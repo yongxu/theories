@@ -1978,20 +1978,6 @@
       "record": "remaining-formal-closures-items-2-8-9-10-11"
     },
     {
-      "module": "CausalMetricEquivalence",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-causal-order-to-conformal-metric-wep-tidal-curvature-no-signaling-and-myrheim-meyer-dimension",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "causal-metric-equivalence/CausalMetricEquivalence.lean",
-      "receipt": "causal-metric-equivalence/causal-metric-equivalence-verification.json",
-      "checker": "causal-metric-equivalence/check_causal_metric_equivalence.py",
-      "tamper_test": "causal-metric-equivalence/test_causal_metric_equivalence_tampers.py"
-    },
-    {
       "module": "GravityAttractionBridge",
       "region": "knowing",
       "layer": "bridges-domain",
@@ -2004,34 +1990,6 @@
       "receipt": "gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
       "checker": "gravity-attraction-bridge/check_gravity_attraction_bridge.py",
       "tamper_test": "gravity-attraction-bridge/test_gravity_attraction_bridge_tampers.py"
-    },
-    {
-      "module": "CausalContinuumPreGeometry",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-kleitman-rothschild-suppression-discrete-lorentzian-null-distance-and-causal-rg-pregeometry",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
-      "receipt": "causal-continuum-pregeometry/causal-continuum-pregeometry-verification.json",
-      "checker": "causal-continuum-pregeometry/check_causal_continuum_pregeometry.py",
-      "tamper_test": "causal-continuum-pregeometry/test_causal_continuum_pregeometry_tampers.py"
-    },
-    {
-      "module": "LorentzianContinuumEmergence",
-      "region": "knowing",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "loomis-carlip-kr-phase-suppression-sormani-vega-null-distance-synthetic-tcd-and-conditional-4d-selection",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
-      "receipt": "lorentzian-continuum-emergence/lorentzian-continuum-emergence-verification.json",
-      "checker": "lorentzian-continuum-emergence/check_lorentzian_continuum_emergence.py",
-      "tamper_test": "lorentzian-continuum-emergence/test_lorentzian_continuum_emergence_tampers.py"
     },
     {
       "module": "AttentionCommonsFraming",
@@ -2062,20 +2020,6 @@
       "tamper_test": "typeiii-qnec/test_typeiii_qnec_tampers.py"
     },
     {
-      "module": "DiscreteLorentzianSplitting",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-discrete-busemann-co-ray-gluing-radar-metric-minkowski-splitting-and-curved-cone-separation",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
-      "receipt": "discrete-lorentzian-splitting/discrete-lorentzian-splitting-verification.json",
-      "checker": "discrete-lorentzian-splitting/check_discrete_lorentzian_splitting.py",
-      "tamper_test": "discrete-lorentzian-splitting/test_discrete_lorentzian_splitting_tampers.py"
-    },
-    {
       "module": "LivingMindMap",
       "region": "knowing",
       "layer": "L1-L3-constructive",
@@ -2088,20 +2032,6 @@
       "receipt": "living-mind-map/living-mind-map-verification.json",
       "checker": "living-mind-map/check_living_mind_map.py",
       "tamper_test": "living-mind-map/test_living_mind_map_tampers.py"
-    },
-    {
-      "module": "NonlinearNullConeGravity",
-      "region": "knowing",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "mathlib-palatini-deser-nonlinear-gr-strong-field-solutions-and-nullcone-mogni-walls",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
-      "receipt": "nonlinear-nullcone-gravity/nonlinear-nullcone-gravity-verification.json",
-      "checker": "nonlinear-nullcone-gravity/check_nonlinear_nullcone_gravity.py",
-      "tamper_test": "nonlinear-nullcone-gravity/test_nonlinear_nullcone_gravity_tampers.py"
     },
     {
       "module": "Wall2QuantumGravityNoGo",
@@ -2118,20 +2048,6 @@
       "tamper_test": "wall2-qg-nogo/test_wall2_nogo_tampers.py"
     },
     {
-      "module": "LorentzianSplittingTheorem",
-      "region": "knowing",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "mathlib-analytic-lorentzian-splitting-elliptic-p-dalembertian-radar-product-isometry-and-tcd-blowup",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
-      "receipt": "lorentzian-splitting-theorem/lorentzian-splitting-theorem-verification.json",
-      "checker": "lorentzian-splitting-theorem/check_lorentzian_splitting_theorem.py",
-      "tamper_test": "lorentzian-splitting-theorem/test_lorentzian_splitting_theorem_tampers.py"
-    },
-    {
       "module": "ApproxHSMIAndEffectiveQNEC",
       "region": "knowing",
       "layer": "bridges-domain",
@@ -2144,6 +2060,34 @@
       "receipt": "approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",
       "checker": "approx-hsmi-effective-qnec/check_approx_hsmi_effective_qnec.py",
       "tamper_test": "approx-hsmi-effective-qnec/test_approx_hsmi_effective_qnec_tampers.py"
+    },
+    {
+      "module": "DiscreteCausalSpacetime",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-discrete-causal-spacetime-conformal-metric-wep-kr-suppression-null-distance-and-busemann-radar-splitting",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
+      "receipt": "discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
+      "checker": "discrete-causal-spacetime/check_discrete_causal_spacetime.py",
+      "tamper_test": "discrete-causal-spacetime/test_discrete_causal_spacetime_tampers.py"
+    },
+    {
+      "module": "LorentzianSpacetimeGravity",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "mathlib-lorentzian-spacetime-gravity-kr-phase-tcd-4d-palatini-deser-gr-mogni-walls-and-elliptic-p-splitting",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
+      "receipt": "lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
+      "checker": "lorentzian-spacetime-gravity/check_lorentzian_spacetime_gravity.py",
+      "tamper_test": "lorentzian-spacetime-gravity/test_lorentzian_spacetime_gravity_tampers.py"
     },
     {
       "module": "ApproxHSMIAndFiniteCapacityQNEC",

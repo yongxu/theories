@@ -11,6 +11,78 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 9
 
+<a id="module-f4434a9885ae"></a>
+
+<details>
+<summary>ReserveCoupledReadingTheory.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean`
+
+Imports: `Becoming.ReadingSchedule`, `Becoming.ChoiceCountCapture`, `Becoming.Diagonal`, `Becoming.OpenedCorrection`, `Becoming.EvaluativeIndependence`, `Becoming.PacedStock`, `Becoming.Prelude`, `GenerativeViability.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.ReserveCoupledReading.extLe_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L58) | 58 |
+| [GenerativeViability.ReserveCoupledReading.add_le_of_pos_le_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L63) | 63 |
+| [GenerativeViability.ReserveCoupledReading.innerMetabolicOrbit_eq_sharedOrbitUncond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L85) | 85 |
+| [GenerativeViability.ReserveCoupledReading.innerMetabolic_viable_of_within_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L95) | 95 |
+| [GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L121) | 121 |
+| [GenerativeViability.ReserveCoupledReading.concurrent_thought_overload_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L139) | 139 |
+| [GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L151) | 151 |
+| [GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L165) | 165 |
+| [GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L196) | 196 |
+| [GenerativeViability.ReserveCoupledReading.desensitized_habit_releases_attention_to_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L216) | 216 |
+| [GenerativeViability.ReserveCoupledReading.eqOpt_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L247) | 247 |
+| [GenerativeViability.ReserveCoupledReading.eqOpt_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L258) | 258 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L311) | 311 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbitFrom_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L323) | 323 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_eq_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L336) | 336 |
+| [GenerativeViability.ReserveCoupledReading.kernel_coupledEcologyOrbitFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L348) | 348 |
+| [GenerativeViability.ReserveCoupledReading.kernel_coupledEcologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L359) | 359 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_age_le_of_last_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L367) | 367 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_age_le_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L383) | 383 |
+| [GenerativeViability.ReserveCoupledReading.unreadAge_lt_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L393) | 393 |
+| [GenerativeViability.ReserveCoupledReading.totalUnhandledDrift_zero_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L428) | 428 |
+| [GenerativeViability.ReserveCoupledReading.unreadAge_ge_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L438) | 438 |
+| [GenerativeViability.ReserveCoupledReading.hasReadWithin_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L461) | 461 |
+| [GenerativeViability.ReserveCoupledReading.hasReadWithin_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L478) | 478 |
+| [GenerativeViability.ReserveCoupledReading.allReadUpTo_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L489) | 489 |
+| [GenerativeViability.ReserveCoupledReading.allReadUpTo_false_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L510) | 510 |
+| [GenerativeViability.ReserveCoupledReading.no_two_three_finite_miss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L526) | 526 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_res_ge_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L564) | 564 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_unread_breach_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L582) | 582 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_unread_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L679) | 679 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_res_le_of_le_metab](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L702) | 702 |
+| [GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L718) | 718 |
+
+Definitions and types:
+
+- `structure` [GenerativeViability.ReserveCoupledReading.ThoughtStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L69) (L69)
+- `def` [GenerativeViability.ReserveCoupledReading.totalMetabolicDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L75) (L75)
+- `def` [GenerativeViability.ReserveCoupledReading.innerMetabolicStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L78) (L78)
+- `def` [GenerativeViability.ReserveCoupledReading.innerMetabolicOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L81) (L81)
+- `def` [GenerativeViability.ReserveCoupledReading.habitFocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L188) (L188)
+- `def` [GenerativeViability.ReserveCoupledReading.interoceptiveSalience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L236) (L236)
+- `def` [GenerativeViability.ReserveCoupledReading.effectiveAttnWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L239) (L239)
+- `def` [GenerativeViability.ReserveCoupledReading.eqOpt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L242) (L242)
+- `structure` [GenerativeViability.ReserveCoupledReading.CoupledEcologyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L264) (L264)
+- `structure` [GenerativeViability.ReserveCoupledReading.CoupledEcologyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L275) (L275)
+- `def` [GenerativeViability.ReserveCoupledReading.initCoupledEcologyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L280) (L280)
+- `def` [GenerativeViability.ReserveCoupledReading.attnWindowOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L283) (L283)
+- `def` [GenerativeViability.ReserveCoupledReading.poolCapOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L286) (L286)
+- `def` [GenerativeViability.ReserveCoupledReading.streamUnhandledDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L289) (L289)
+- `def` [GenerativeViability.ReserveCoupledReading.totalUnhandledDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L292) (L292)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L295) (L295)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L302) (L302)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L306) (L306)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbitFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L317) (L317)
+- `def` [GenerativeViability.ReserveCoupledReading.hasReadWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L452) (L452)
+- `def` [GenerativeViability.ReserveCoupledReading.allReadUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L456) (L456)
+
+</details>
+
 <a id="module-bfcafbbd71d4"></a>
 
 <details>
@@ -2887,15 +2959,63 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean`
 
-Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`
+Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`, `LanguageEmergenceGrounding.CanonicalizationDichotomy`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L143) | 143 |
+| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L149) | 149 |
 
 Definitions and types:
 
-- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L90) (L90)
+- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L96) (L96)
+
+</details>
+
+<a id="module-48f21c9bf5a7"></a>
+
+<details>
+<summary>CanonicalizationDichotomy.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L56) | 56 |
+| [Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L107) | 107 |
+| [Ex8ParaphraseCanonical.guard12k_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L114) | 114 |
+| [Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L137) | 137 |
+| [Ex8ParaphraseCanonical.binary_guard_impossible_on_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L172) | 172 |
+| [Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L204) | 204 |
+| [Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L259) | 259 |
+| [Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L279) | 279 |
+| [Ex8ParaphraseCanonical.cross_channel_xor_witness_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L291) | 291 |
+
+Definitions and types:
+
+- `def` [Ex8ParaphraseCanonical.SameCanonicalClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L34) (L34)
+- `def` [Ex8ParaphraseCanonical.CanonFiberPreserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L39) (L39)
+- `structure` [Ex8ParaphraseCanonical.CanonicalVerifierSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L45) (L45)
+- `inductive` [Ex8ParaphraseCanonical.SurfaceAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L85) (L85)
+- `def` [Ex8ParaphraseCanonical.canonicalAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L93) (L93)
+- `def` [Ex8ParaphraseCanonical.Contract12kViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L100) (L100)
+- `def` [Ex8ParaphraseCanonical.guard12k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L104) (L104)
+- `structure` [Ex8ParaphraseCanonical.BilingualSplitTransferWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L130) (L130)
+- `inductive` [Ex8ParaphraseCanonical.BinaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L148) (L148)
+- `inductive` [Ex8ParaphraseCanonical.TriVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L154) (L154)
+- `def` [Ex8ParaphraseCanonical.BinaryGuardFailsPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L162) (L162)
+- `def` [Ex8ParaphraseCanonical.triValuedGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L193) (L193)
+- `structure` [Ex8ParaphraseCanonical.OracleAmbigWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L242) (L242)
+- `def` [Ex8ParaphraseCanonical.oracleObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L248) (L248)
+- `def` [Ex8ParaphraseCanonical.oracleViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L251) (L251)
+- `def` [Ex8ParaphraseCanonical.wHonestOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L254) (L254)
+- `def` [Ex8ParaphraseCanonical.wForgedOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L255) (L255)
+- `structure` [Ex8ParaphraseCanonical.CrossChannelXorWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L285) (L285)
+
+Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 
@@ -4208,399 +4328,354 @@ Definitions and types:
 
 </details>
 
-<a id="module-d5bdb15c389c"></a>
+<a id="module-0ea007c157d7"></a>
 
 <details>
-<summary>LorentzianContinuumEmergence.lean — 14 explicit declarations</summary>
+<summary>LorentzianSpacetimeGravity.lean — 28 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean`
 
-Imports: `Mathlib.Tactic`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`, `CausalFlowPhysics.CurieWeissSSB`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `LorentzianContinuumEmergence.KRPhaseSuppression`, `LorentzianContinuumEmergence.LorentzianGHAndNullDistance`, `LorentzianContinuumEmergence.SyntheticTCDAndManifoldRegularity`, `LorentzianContinuumEmergence.FourDimViabilitySelection`
+Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone`, `LorentzianSpacetimeGravity.FourDimAndSyntheticTCD`, `LorentzianSpacetimeGravity.BusemannAndEllipticSplitting`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`, `CausalFlowPhysics.CurieWeissSSB`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `GravityAttractionBridge.WeakFieldPoissonNewton`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianContinuumEmergence.lorentzianContinuumEmergenceLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L154) | 154 |
-| [LorentzianContinuumEmergence.lorentzianContinuumEmergenceLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L173) | 173 |
-| [LorentzianContinuumEmergence.four_stage_continuum_emergence_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L191) | 191 |
-| [LorentzianContinuumEmergence.continuum_emergence_finite_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L217) | 217 |
-| [LorentzianContinuumEmergence.continuum_emergence_open_frontiers_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L244) | 244 |
-| [LorentzianContinuumEmergence.continuum_emergence_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L268) | 268 |
-| [LorentzianContinuumEmergence.continuum_emergence_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L277) | 277 |
+| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L244) | 244 |
+| [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L284) | 284 |
+| [LorentzianSpacetimeGravity.unified_spacetime_gravity_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L314) | 314 |
+| [LorentzianSpacetimeGravity.scale_window_mother_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L378) | 378 |
+| [LorentzianSpacetimeGravity.planckWallDeviation_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L405) | 405 |
+| [LorentzianSpacetimeGravity.planckWallDeviation_breaks_subplanck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L413) | 413 |
+| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L444) | 444 |
+| [LorentzianSpacetimeGravity.screenedNegativeRicciProfile_breaks_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L449) | 449 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L494) | 494 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L543) | 543 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L569) | 569 |
+| [LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L578) | 578 |
 
 Definitions and types:
 
-- `structure` [LorentzianContinuumEmergence.LorentzianContinuumEmergenceConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L76) (L76)
-- `def` [LorentzianContinuumEmergence.lorentzianContinuumConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L99) (L99)
-- `structure` [LorentzianContinuumEmergence.LorentzianContinuumEmergenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L127) (L127)
-- `structure` [LorentzianContinuumEmergence.FourStageContinuumEmergenceChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L180) (L180)
-- `structure` [LorentzianContinuumEmergence.ContinuumEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L201) (L201)
-- `structure` [LorentzianContinuumEmergence.ContinuumOpenFrontiersUnentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L235) (L235)
-- `def` [LorentzianContinuumEmergence.continuumEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean#L255) (L255)
+- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L87) (L87)
+- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeGravityConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L129) (L129)
+- `structure` [LorentzianSpacetimeGravity.LorentzianSpacetimeGravityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L178) (L178)
+- `structure` [LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L292) (L292)
+- `structure` [LorentzianSpacetimeGravity.ScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L346) (L346)
+- `def` [LorentzianSpacetimeGravity.canonicalScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L352) (L352)
+- `def` [LorentzianSpacetimeGravity.scaleWindowMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L360) (L360)
+- `def` [LorentzianSpacetimeGravity.scaleWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L394) (L394)
+- `def` [LorentzianSpacetimeGravity.EternalContinuumScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L398) (L398)
+- `def` [LorentzianSpacetimeGravity.planckWallDeviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L402) (L402)
+- `def` [LorentzianSpacetimeGravity.ricciWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L433) (L433)
+- `def` [LorentzianSpacetimeGravity.globalNonnegRicci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L437) (L437)
+- `def` [LorentzianSpacetimeGravity.screenedNegativeRicciProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L441) (L441)
+- `structure` [LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L463) (L463)
+- `structure` [LorentzianSpacetimeGravity.LorentzianOpenFrontiersUnentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L528) (L528)
+- `def` [LorentzianSpacetimeGravity.lorentzianSpacetimeEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean#L556) (L556)
 
 </details>
 
-<a id="module-bae97f63880a"></a>
+<a id="module-ccae67443079"></a>
 
 <details>
-<summary>FourDimViabilitySelection.lean — 18 explicit declarations</summary>
+<summary>BusemannAndEllipticSplitting.lean — 47 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean`
 
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Analysis.Calculus.Deriv.Inv`, `Mathlib.Tactic`, `Becoming.Kernel.Modal`
+Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `Becoming.Kernel.Modal`, `ScaleRenormalization.ContinuousTimeScaling`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`, `Mathlib.Analysis.SpecialFunctions.Arcosh`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Data.Finset.Basic`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianContinuumEmergence.twelve_dvd_weyl_numerator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L55) | 55 |
-| [LorentzianContinuumEmergence.weylComponents_three_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L77) | 77 |
-| [LorentzianContinuumEmergence.weylComponents_four_eq_ten](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L80) | 80 |
-| [LorentzianContinuumEmergence.weylComponents_pos_iff_ge_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L83) | 83 |
-| [LorentzianContinuumEmergence.hasDerivAt_inv_pow_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L119) | 119 |
-| [LorentzianContinuumEmergence.effective_potential_first_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L140) | 140 |
-| [LorentzianContinuumEmergence.effective_potential_second_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L169) | 169 |
-| [LorentzianContinuumEmergence.effective_potential_second_deriv_at_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L197) | 197 |
-| [LorentzianContinuumEmergence.stable_bound_orbit_iff_spatial_dim_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L225) | 225 |
-| [LorentzianContinuumEmergence.spacetime_4d_unique_viable_gravity_dimension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L279) | 279 |
-| [LorentzianContinuumEmergence.gravityDimConditionalLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L319) | 319 |
-| [LorentzianContinuumEmergence.dimension_selection_conditional_not_absolute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L327) | 327 |
+| [LorentzianSpacetimeGravity.busemann_eq_param_on_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L56) | 56 |
+| [LorentzianSpacetimeGravity.busemann_steep_time_function](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L88) | 88 |
+| [LorentzianSpacetimeGravity.gluedCoRay_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L136) | 136 |
+| [LorentzianSpacetimeGravity.gluedCoRay_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L140) | 140 |
+| [LorentzianSpacetimeGravity.zero_gap_glues_complete_timelike_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L151) | 151 |
+| [LorentzianSpacetimeGravity.p_hamiltonian_first_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L250) | 250 |
+| [LorentzianSpacetimeGravity.p_hamiltonian_second_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L284) | 284 |
+| [LorentzianSpacetimeGravity.lorentzian_p_hamiltonian_strictly_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L352) | 352 |
+| [LorentzianSpacetimeGravity.classical_p2_wave_hamiltonian_indefinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L398) | 398 |
+| [LorentzianSpacetimeGravity.elliptic_strong_min_forces_zero_busemann_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L426) | 426 |
+| [LorentzianSpacetimeGravity.mink3_deSitterHyperboloid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L487) | 487 |
+| [LorentzianSpacetimeGravity.one_le_deSitter2DCoshKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L498) | 498 |
+| [LorentzianSpacetimeGravity.deSitter2DCoshKernel_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L521) | 521 |
+| [LorentzianSpacetimeGravity.deSitter2DTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L538) | 538 |
+| [LorentzianSpacetimeGravity.deSitter2DLine_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L696) | 696 |
+| [LorentzianSpacetimeGravity.sInf_eq_tendsto_of_antitone_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L712) | 712 |
+| [LorentzianSpacetimeGravity.sSup_eq_tendsto_of_monotone_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L732) | 732 |
+| [LorentzianSpacetimeGravity.desitter2d_negative_timelike_ricci_strict_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L771) | 771 |
+| [LorentzianSpacetimeGravity.flat_strip_minkowski_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1023) | 1023 |
+| [LorentzianSpacetimeGravity.lorentzian_splitting_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1073) | 1073 |
+| [LorentzianSpacetimeGravity.tcd_blowup_curvature_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1130) | 1130 |
+| [LorentzianSpacetimeGravity.blowupCurvatureScale_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1144) | 1144 |
+| [LorentzianSpacetimeGravity.minkowskiProdTimeSemigroup_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1157) | 1157 |
+| [LorentzianSpacetimeGravity.tangent_cone_with_line_splits_time_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1197) | 1197 |
+| [LorentzianSpacetimeGravity.tangentConeDescriptiveLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1234) | 1234 |
+| [LorentzianSpacetimeGravity.non_smooth_sobolev_cheeger_colding_open_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1243) | 1243 |
 
 Definitions and types:
 
-- `def` [LorentzianContinuumEmergence.weylComponents](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L52) (L52)
-- `def` [LorentzianContinuumEmergence.effPot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L106) (L106)
-- `def` [LorentzianContinuumEmergence.effPotDeriv1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L111) (L111)
-- `def` [LorentzianContinuumEmergence.effPotDeriv2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L116) (L116)
-- `structure` [LorentzianContinuumEmergence.GravityDimensionData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L305) (L305)
-- `def` [LorentzianContinuumEmergence.GravityDimConditionalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean#L315) (L315)
+- `structure` [LorentzianSpacetimeGravity.CoRayPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L118) (L118)
+- `def` [LorentzianSpacetimeGravity.gluedCoRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L133) (L133)
+- `def` [LorentzianSpacetimeGravity.lorentzPHamiltonian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L245) (L245)
+- `structure` [LorentzianSpacetimeGravity.WaveHamiltonianIndefinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L385) (L385)
+- `def` [LorentzianSpacetimeGravity.PositiveWeightReachable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L419) (L419)
+- `def` [LorentzianSpacetimeGravity.deSitter2DRicci00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L462) (L462)
+- `def` [LorentzianSpacetimeGravity.deSitter2DCoshKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L466) (L466)
+- `def` [LorentzianSpacetimeGravity.deSitter2DPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L470) (L470)
+- `def` [LorentzianSpacetimeGravity.deSitter2DTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L474) (L474)
+- `def` [LorentzianSpacetimeGravity.deSitterHyperboloid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L478) (L478)
+- `def` [LorentzianSpacetimeGravity.mink3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L484) (L484)
+- `def` [LorentzianSpacetimeGravity.deSitter2DSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L672) (L672)
+- `def` [LorentzianSpacetimeGravity.deSitter2DLine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L694) (L694)
+- `structure` [LorentzianSpacetimeGravity.DeSitter2DStrictGapResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L753) (L753)
+- `def` [LorentzianSpacetimeGravity.blowupCurvatureScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1124) (L1124)
+- `def` [LorentzianSpacetimeGravity.minkowskiProdTimeSemigroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1151) (L1151)
+- `structure` [LorentzianSpacetimeGravity.TangentConeSplittingData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1166) (L1166)
+- `structure` [LorentzianSpacetimeGravity.TangentConeSplittingResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1181) (L1181)
+- `structure` [LorentzianSpacetimeGravity.TangentConeOpenConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1214) (L1214)
+- `def` [LorentzianSpacetimeGravity.tangentConeOpenConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1221) (L1221)
+- `def` [LorentzianSpacetimeGravity.TangentConeDescriptiveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean#L1229) (L1229)
 
 </details>
 
-<a id="module-6c47b9d6f5a0"></a>
+<a id="module-5791d9a0c6b8"></a>
 
 <details>
-<summary>KRPhaseSuppression.lean — 18 explicit declarations</summary>
+<summary>FourDimAndSyntheticTCD.lean — 56 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean`
 
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`, `InevitableLaws.HorizonThermodynamicsAndGravity`
+Imports: `LorentzianSpacetimeGravity.LorentzianLengthAndRadar`, `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Pow`, `Mathlib.Analysis.Calculus.Deriv.Inv`, `Mathlib.Analysis.Calculus.Deriv.MeanValue`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Analysis.SpecificLimits.Basic`, `Mathlib.Tactic`, `Becoming.Kernel.Modal`, `ScaleRenormalization.ContinuousTimeScaling`, `InevitableLaws.HorizonThermodynamicsAndGravity`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianContinuumEmergence.criticalBetaKR_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L45) | 45 |
-| [LorentzianContinuumEmergence.krToManifoldRatio_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L83) | 83 |
-| [LorentzianContinuumEmergence.krToManifoldRatio_eq_exp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L88) | 88 |
-| [LorentzianContinuumEmergence.nat_mul_log_le_two_rpow_three_halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L100) | 100 |
-| [LorentzianContinuumEmergence.subleading_abs_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L125) | 125 |
-| [LorentzianContinuumEmergence.subleading_dominated_by_quadratic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L153) | 153 |
-| [LorentzianContinuumEmergence.kr_exponential_suppression_above_critical_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L187) | 187 |
-| [LorentzianContinuumEmergence.kr_dominates_below_critical_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L235) | 235 |
-| [LorentzianContinuumEmergence.kr_suppressed_with_horizon_area_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L282) | 282 |
+| [LorentzianSpacetimeGravity.criticalBetaKR_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L65) | 65 |
+| [LorentzianSpacetimeGravity.krToManifoldRatio_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L103) | 103 |
+| [LorentzianSpacetimeGravity.krToManifoldRatio_eq_exp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L108) | 108 |
+| [LorentzianSpacetimeGravity.nat_mul_log_le_two_rpow_three_halves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L120) | 120 |
+| [LorentzianSpacetimeGravity.subleading_abs_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L145) | 145 |
+| [LorentzianSpacetimeGravity.subleading_dominated_by_quadratic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L173) | 173 |
+| [LorentzianSpacetimeGravity.kr_exponential_suppression_above_critical_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L207) | 207 |
+| [LorentzianSpacetimeGravity.kr_dominates_below_critical_beta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L255) | 255 |
+| [LorentzianSpacetimeGravity.kr_suppressed_with_horizon_area_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L302) | 302 |
+| [LorentzianSpacetimeGravity.boltzmannDensity_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L327) | 327 |
+| [LorentzianSpacetimeGravity.boltzmannDensity_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L331) | 331 |
+| [LorentzianSpacetimeGravity.boltzmannDensityDeriv1_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L343) | 343 |
+| [LorentzianSpacetimeGravity.tcd_entropic_convexity_iff_raychaudhuri_concavity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L356) | 356 |
+| [LorentzianSpacetimeGravity.tcd_zero_implies_brunn_minkowski_concavity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L397) | 397 |
+| [LorentzianSpacetimeGravity.tcd_bishop_gromov_volume_ratio_nonincreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L435) | 435 |
+| [LorentzianSpacetimeGravity.tcd_zero_bishop_gromov_euclidean_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L497) | 497 |
+| [LorentzianSpacetimeGravity.tcd_positive_implies_timelike_bonnet_myers_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L514) | 514 |
+| [LorentzianSpacetimeGravity.alexandrov_volume_extracts_scalar_curvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L621) | 621 |
+| [LorentzianSpacetimeGravity.tcd_plus_tangent_cone_uniqueness_gives_local_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L665) | 665 |
+| [LorentzianSpacetimeGravity.conical_singularity_breaks_smooth_manifold_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L682) | 682 |
+| [LorentzianSpacetimeGravity.sub_ballistic_fractal_breaks_tangent_smoothness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L703) | 703 |
+| [LorentzianSpacetimeGravity.syntheticTCDHolds_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L722) | 722 |
+| [LorentzianSpacetimeGravity.unconditional_lorentzian_cheeger_colding_open_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L728) | 728 |
+| [LorentzianSpacetimeGravity.twelve_dvd_weyl_numerator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L747) | 747 |
+| [LorentzianSpacetimeGravity.weylComponents_three_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L769) | 769 |
+| [LorentzianSpacetimeGravity.weylComponents_four_eq_ten](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L772) | 772 |
+| [LorentzianSpacetimeGravity.weylComponents_pos_iff_ge_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L775) | 775 |
+| [LorentzianSpacetimeGravity.hasDerivAt_inv_pow_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L807) | 807 |
+| [LorentzianSpacetimeGravity.effective_potential_first_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L828) | 828 |
+| [LorentzianSpacetimeGravity.effective_potential_second_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L857) | 857 |
+| [LorentzianSpacetimeGravity.effective_potential_second_deriv_at_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L885) | 885 |
+| [LorentzianSpacetimeGravity.stable_bound_orbit_iff_spatial_dim_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L913) | 913 |
+| [LorentzianSpacetimeGravity.spacetime_4d_unique_viable_gravity_dimension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L963) | 963 |
+| [LorentzianSpacetimeGravity.gravityDimConditionalLaw_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L1001) | 1001 |
+| [LorentzianSpacetimeGravity.dimension_selection_conditional_not_absolute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L1008) | 1008 |
 
 Definitions and types:
 
-- `def` [LorentzianContinuumEmergence.criticalBetaKR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L42) (L42)
-- `def` [LorentzianContinuumEmergence.krCombinatorialEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L52) (L52)
-- `def` [LorentzianContinuumEmergence.krQuadraticAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L56) (L56)
-- `def` [LorentzianContinuumEmergence.krEffectiveExponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L60) (L60)
-- `def` [LorentzianContinuumEmergence.krPartitionWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L64) (L64)
-- `def` [LorentzianContinuumEmergence.manifoldEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L68) (L68)
-- `def` [LorentzianContinuumEmergence.manifoldAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L72) (L72)
-- `def` [LorentzianContinuumEmergence.manifoldPartitionWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L76) (L76)
-- `def` [LorentzianContinuumEmergence.krToManifoldRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean#L80) (L80)
+- `def` [LorentzianSpacetimeGravity.criticalBetaKR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L62) (L62)
+- `def` [LorentzianSpacetimeGravity.krCombinatorialEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L72) (L72)
+- `def` [LorentzianSpacetimeGravity.krQuadraticAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L76) (L76)
+- `def` [LorentzianSpacetimeGravity.krEffectiveExponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L80) (L80)
+- `def` [LorentzianSpacetimeGravity.krPartitionWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L84) (L84)
+- `def` [LorentzianSpacetimeGravity.manifoldEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L88) (L88)
+- `def` [LorentzianSpacetimeGravity.manifoldAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L92) (L92)
+- `def` [LorentzianSpacetimeGravity.manifoldPartitionWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L96) (L96)
+- `def` [LorentzianSpacetimeGravity.krToManifoldRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L100) (L100)
+- `def` [LorentzianSpacetimeGravity.boltzmannDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L315) (L315)
+- `def` [LorentzianSpacetimeGravity.boltzmannDensityDeriv1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L319) (L319)
+- `def` [LorentzianSpacetimeGravity.boltzmannDensityDeriv2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L324) (L324)
+- `structure` [LorentzianSpacetimeGravity.TCDWithTangentConeUniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L647) (L647)
+- `structure` [LorentzianSpacetimeGravity.SyntheticTCDData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L710) (L710)
+- `def` [LorentzianSpacetimeGravity.SyntheticTCDHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L719) (L719)
+- `def` [LorentzianSpacetimeGravity.weylComponents](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L744) (L744)
+- `def` [LorentzianSpacetimeGravity.effPot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L796) (L796)
+- `def` [LorentzianSpacetimeGravity.effPotDeriv1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L800) (L800)
+- `def` [LorentzianSpacetimeGravity.effPotDeriv2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L804) (L804)
+- `structure` [LorentzianSpacetimeGravity.GravityDimensionData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L988) (L988)
+- `def` [LorentzianSpacetimeGravity.GravityDimConditionalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean#L997) (L997)
 
 </details>
 
-<a id="module-197ba1225085"></a>
+<a id="module-b37226532388"></a>
 
 <details>
-<summary>LorentzianGHAndNullDistance.lean — 32 explicit declarations</summary>
+<summary>LorentzianLengthAndRadar.lean — 60 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean`
 
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Topology.Order.Basic`, `Mathlib.Tactic`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Order.ConditionallyCompleteLattice.Basic`, `Mathlib.Order.Monotone.Basic`, `Mathlib.Topology.Order.Basic`, `Mathlib.Tactic`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianContinuumEmergence.minkPrec_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L64) | 64 |
-| [LorentzianContinuumEmergence.minkPrec_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L67) | 67 |
-| [LorentzianContinuumEmergence.minkPrec_lightcone_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L79) | 79 |
-| [LorentzianContinuumEmergence.minkTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L84) | 84 |
-| [LorentzianContinuumEmergence.zigzagLength_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L168) | 168 |
-| [LorentzianContinuumEmergence.zigzagLength_concat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L174) | 174 |
-| [LorentzianContinuumEmergence.zigzagLength_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L185) | 185 |
-| [LorentzianContinuumEmergence.abs_diff_le_zigzagLength](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L197) | 197 |
-| [LorentzianContinuumEmergence.nullLengthSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L219) | 219 |
-| [LorentzianContinuumEmergence.realNullDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L229) | 229 |
-| [LorentzianContinuumEmergence.realNullDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L236) | 236 |
-| [LorentzianContinuumEmergence.realNullDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L241) | 241 |
-| [LorentzianContinuumEmergence.realNullDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L250) | 250 |
-| [LorentzianContinuumEmergence.realNullDist_eq_time_diff_on_causal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L276) | 276 |
-| [LorentzianContinuumEmergence.discrete_sprinkling_converges_to_lorentzian_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L341) | 341 |
-| [LorentzianContinuumEmergence.limit_preserves_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L398) | 398 |
-| [LorentzianContinuumEmergence.scale_stable_volume_fixes_continuum_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L436) | 436 |
-| [LorentzianContinuumEmergence.scale_factor_unique_dim_exponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L455) | 455 |
+| [LorentzianSpacetimeGravity.zigzagNullLen_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L102) | 102 |
+| [LorentzianSpacetimeGravity.zigzagNullLen_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L107) | 107 |
+| [LorentzianSpacetimeGravity.zigzagNullLen_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L114) | 114 |
+| [LorentzianSpacetimeGravity.abs_diff_le_zigzagNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L122) | 122 |
+| [LorentzianSpacetimeGravity.radarLenSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L137) | 137 |
+| [LorentzianSpacetimeGravity.realRadarDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L147) | 147 |
+| [LorentzianSpacetimeGravity.realRadarDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L154) | 154 |
+| [LorentzianSpacetimeGravity.realRadarDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L159) | 159 |
+| [LorentzianSpacetimeGravity.realRadarDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L168) | 168 |
+| [LorentzianSpacetimeGravity.realRadarDist_eq_time_diff_on_causal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L192) | 192 |
+| [LorentzianSpacetimeGravity.prodTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L246) | 246 |
+| [LorentzianSpacetimeGravity.minkPrec_iff_prodPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L356) | 356 |
+| [LorentzianSpacetimeGravity.minkPrec_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L367) | 367 |
+| [LorentzianSpacetimeGravity.minkPrec_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L370) | 370 |
+| [LorentzianSpacetimeGravity.minkTau_eq_prodTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L380) | 380 |
+| [LorentzianSpacetimeGravity.minkTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L401) | 401 |
+| [LorentzianSpacetimeGravity.CompleteTimelikeLine.inLineDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L443) | 443 |
+| [LorentzianSpacetimeGravity.bPlusApprox_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L474) | 474 |
+| [LorentzianSpacetimeGravity.bMinusApprox_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L487) | 487 |
+| [LorentzianSpacetimeGravity.bMinusApprox_le_bPlusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L499) | 499 |
+| [LorentzianSpacetimeGravity.bPlusSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L511) | 511 |
+| [LorentzianSpacetimeGravity.bMinusSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L516) | 516 |
+| [LorentzianSpacetimeGravity.bPlusSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L521) | 521 |
+| [LorentzianSpacetimeGravity.bMinusSet_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L529) | 529 |
+| [LorentzianSpacetimeGravity.busemann_minus_le_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L539) | 539 |
+| [LorentzianSpacetimeGravity.minkowskiProd_line_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L548) | 548 |
+| [LorentzianSpacetimeGravity.minkowskiProd_zero_busemann_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L566) | 566 |
+| [LorentzianSpacetimeGravity.discrete_sprinkling_converges_to_lorentzian_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L692) | 692 |
+| [LorentzianSpacetimeGravity.limit_preserves_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L748) | 748 |
+| [LorentzianSpacetimeGravity.scale_stable_volume_fixes_continuum_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L796) | 796 |
+| [LorentzianSpacetimeGravity.scale_factor_unique_dim_exponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L815) | 815 |
 
 Definitions and types:
 
-- `structure` [LorentzianContinuumEmergence.LorentzianLengthSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L51) (L51)
-- `def` [LorentzianContinuumEmergence.minkPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L61) (L61)
-- `def` [LorentzianContinuumEmergence.minkTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L76) (L76)
-- `def` [LorentzianContinuumEmergence.minkowski2DSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L124) (L124)
-- `inductive` [LorentzianContinuumEmergence.CausalZigzag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L142) (L142)
-- `def` [LorentzianContinuumEmergence.CausalZigzag.concat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L148) (L148)
-- `def` [LorentzianContinuumEmergence.CausalZigzag.rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L155) (L155)
-- `def` [LorentzianContinuumEmergence.zigzagLength](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L162) (L162)
-- `def` [LorentzianContinuumEmergence.nullLengthSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L216) (L216)
-- `def` [LorentzianContinuumEmergence.realNullDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L226) (L226)
-- `structure` [LorentzianContinuumEmergence.ConnectedLorentzianTimeSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L294) (L294)
-- `def` [LorentzianContinuumEmergence.ConnectedLorentzianTimeSpace.toDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L302) (L302)
-- `def` [LorentzianContinuumEmergence.minkowski2DTimeSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L313) (L313)
-- `def` [LorentzianContinuumEmergence.limitLorentzianSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean#L411) (L411)
+- `structure` [LorentzianSpacetimeGravity.LorentzianLengthSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L54) (L54)
+- `inductive` [LorentzianSpacetimeGravity.CausalZigzag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L69) (L69)
+- `abbrev` [LorentzianSpacetimeGravity.CausalZigzag.stepFwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L75) (L75)
+- `abbrev` [LorentzianSpacetimeGravity.CausalZigzag.stepBwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L80) (L80)
+- `def` [LorentzianSpacetimeGravity.CausalZigzag.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L85) (L85)
+- `def` [LorentzianSpacetimeGravity.CausalZigzag.reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L91) (L91)
+- `def` [LorentzianSpacetimeGravity.zigzagNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L97) (L97)
+- `def` [LorentzianSpacetimeGravity.radarLenSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L134) (L134)
+- `def` [LorentzianSpacetimeGravity.realRadarDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L144) (L144)
+- `def` [LorentzianSpacetimeGravity.realRadarDistToDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L208) (L208)
+- `structure` [LorentzianSpacetimeGravity.ConnectedLorentzianTimeSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L220) (L220)
+- `def` [LorentzianSpacetimeGravity.ConnectedLorentzianTimeSpace.toDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L228) (L228)
+- `def` [LorentzianSpacetimeGravity.prodPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L236) (L236)
+- `def` [LorentzianSpacetimeGravity.prodTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L242) (L242)
+- `def` [LorentzianSpacetimeGravity.minkowskiProdSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L312) (L312)
+- `def` [LorentzianSpacetimeGravity.realLineDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L340) (L340)
+- `def` [LorentzianSpacetimeGravity.minkowski2DSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L349) (L349)
+- `def` [LorentzianSpacetimeGravity.minkPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L353) (L353)
+- `def` [LorentzianSpacetimeGravity.minkTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L377) (L377)
+- `def` [LorentzianSpacetimeGravity.minkowski2DTimeSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L409) (L409)
+- `structure` [LorentzianSpacetimeGravity.CompleteTimelikeLine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L433) (L433)
+- `structure` [LorentzianSpacetimeGravity.InLineDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L439) (L439)
+- `def` [LorentzianSpacetimeGravity.bPlusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L449) (L449)
+- `def` [LorentzianSpacetimeGravity.bMinusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L453) (L453)
+- `def` [LorentzianSpacetimeGravity.bPlusSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L457) (L457)
+- `def` [LorentzianSpacetimeGravity.bMinusSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L461) (L461)
+- `def` [LorentzianSpacetimeGravity.bPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L465) (L465)
+- `def` [LorentzianSpacetimeGravity.bMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L469) (L469)
+- `def` [LorentzianSpacetimeGravity.limitLorentzianSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean#L762) (L762)
 
 </details>
 
-<a id="module-f97774a895cd"></a>
+<a id="module-9f8d4f8b1aaa"></a>
 
 <details>
-<summary>SyntheticTCDAndManifoldRegularity.lean — 20 explicit declarations</summary>
+<summary>NonlinearStrongFieldAndNullCone.lean — 65 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean`
 
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv`, `Mathlib.Analysis.Calculus.Deriv.MeanValue`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Tactic`, `Becoming.Kernel.Modal`, `ScaleRenormalization.ContinuousTimeScaling`
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `GravityAttractionBridge.WeakFieldPoissonNewton`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LorentzianContinuumEmergence.boltzmannDensity_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L74) | 74 |
-| [LorentzianContinuumEmergence.boltzmannDensity_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L78) | 78 |
-| [LorentzianContinuumEmergence.boltzmannDensityDeriv1_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L90) | 90 |
-| [LorentzianContinuumEmergence.tcd_entropic_convexity_iff_raychaudhuri_concavity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L103) | 103 |
-| [LorentzianContinuumEmergence.tcd_zero_implies_brunn_minkowski_concavity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L146) | 146 |
-| [LorentzianContinuumEmergence.tcd_bishop_gromov_volume_ratio_nonincreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L184) | 184 |
-| [LorentzianContinuumEmergence.tcd_zero_bishop_gromov_euclidean_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L246) | 246 |
-| [LorentzianContinuumEmergence.tcd_positive_implies_timelike_bonnet_myers_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L265) | 265 |
-| [LorentzianContinuumEmergence.alexandrov_volume_extracts_scalar_curvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L374) | 374 |
-| [LorentzianContinuumEmergence.tcd_plus_tangent_cone_uniqueness_gives_local_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L416) | 416 |
-| [LorentzianContinuumEmergence.conical_singularity_breaks_smooth_manifold_chart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L433) | 433 |
-| [LorentzianContinuumEmergence.sub_ballistic_fractal_breaks_tangent_smoothness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L455) | 455 |
-| [LorentzianContinuumEmergence.syntheticTCDHolds_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L474) | 474 |
-| [LorentzianContinuumEmergence.unconditional_lorentzian_cheeger_colding_open_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L481) | 481 |
+| [LorentzianSpacetimeGravity.christoffel4_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L71) | 71 |
+| [LorentzianSpacetimeGravity.riemann4_antisymm_last_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L93) | 93 |
+| [LorentzianSpacetimeGravity.palatini_cubic_split_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L140) | 140 |
+| [LorentzianSpacetimeGravity.palatini_metricity_algebraic_uniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L161) | 161 |
+| [LorentzianSpacetimeGravity.deser_palatini_bootstrap_eq_nonlinear_einstein](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L232) | 232 |
+| [LorentzianSpacetimeGravity.algebraic_first_bianchi_torsion_free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L280) | 280 |
+| [LorentzianSpacetimeGravity.contracted_bianchi_normal_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L312) | 312 |
+| [LorentzianSpacetimeGravity.tail_update_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L412) | 412 |
+| [LorentzianSpacetimeGravity.tail_update_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L421) | 421 |
+| [LorentzianSpacetimeGravity.weakField_christoffel_i00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L429) | 429 |
+| [LorentzianSpacetimeGravity.weak_field_ricci00_eq_laplacian3D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L506) | 506 |
+| [LorentzianSpacetimeGravity.nonlinear_weak_field_closes_cfp10b_poisson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L537) | 537 |
+| [LorentzianSpacetimeGravity.schwarzschildF_derivs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L555) | 555 |
+| [LorentzianSpacetimeGravity.schwarzschild_ricci_tt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L601) | 601 |
+| [LorentzianSpacetimeGravity.schwarzschild_ricci_rr_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L612) | 612 |
+| [LorentzianSpacetimeGravity.schwarzschild_ricci_thetatheta_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L625) | 625 |
+| [LorentzianSpacetimeGravity.schwarzschild_vacuum_einstein_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L638) | 638 |
+| [LorentzianSpacetimeGravity.schwarzschild_kretschmann_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L680) | 680 |
+| [LorentzianSpacetimeGravity.schwarzschild_photon_sphere_eq_three_GM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L692) | 692 |
+| [LorentzianSpacetimeGravity.pp_wave_vacuum_iff_transverse_harmonic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L728) | 728 |
+| [LorentzianSpacetimeGravity.pp_wave_quadrupole_exact_vacuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L741) | 741 |
+| [LorentzianSpacetimeGravity.flrw_friedmann_energy_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L786) | 786 |
+| [LorentzianSpacetimeGravity.bondi_mass_loss_nonincreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L823) | 823 |
+| [LorentzianSpacetimeGravity.nonlinear_null_focusing_matches_cfp10b](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L841) | 841 |
+| [LorentzianSpacetimeGravity.finite_GN_null_focusing_damps_uv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L864) | 864 |
+| [LorentzianSpacetimeGravity.perturbative_GN_zero_limit_no_damping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L882) | 882 |
+| [LorentzianSpacetimeGravity.mogni_wall1_clock_cap_spectral_divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L902) | 902 |
+| [LorentzianSpacetimeGravity.mogni_wall1_refinement_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L920) | 920 |
+| [LorentzianSpacetimeGravity.mogni_wall2_shear_commutator_breaks_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L949) | 949 |
+| [LorentzianSpacetimeGravity.mogni_wall2_classical_data_not_entails_zero_commutator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L964) | 964 |
+| [LorentzianSpacetimeGravity.mogni_wall3_identity_gluing_circularity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L989) | 989 |
+| [LorentzianSpacetimeGravity.mogni_wall3_unbounded_ladder_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L995) | 995 |
+| [LorentzianSpacetimeGravity.mogni_wall3_finite_rank_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L1016) | 1016 |
 
 Definitions and types:
 
-- `def` [LorentzianContinuumEmergence.boltzmannDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L62) (L62)
-- `def` [LorentzianContinuumEmergence.boltzmannDensityDeriv1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L66) (L66)
-- `def` [LorentzianContinuumEmergence.boltzmannDensityDeriv2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L71) (L71)
-- `structure` [LorentzianContinuumEmergence.TCDWithTangentConeUniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L400) (L400)
-- `structure` [LorentzianContinuumEmergence.SyntheticTCDData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L462) (L462)
-- `def` [LorentzianContinuumEmergence.SyntheticTCDHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean#L471) (L471)
-
-</details>
-
-<a id="module-17f74a0a0131"></a>
-
-<details>
-<summary>LorentzianSplittingTheorem.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean`
-
-Imports: `LorentzianSplittingTheorem.BusemannAndCoRayFoliation`, `LorentzianSplittingTheorem.EllipticPDalembertianRigidity`, `LorentzianSplittingTheorem.FlatStripAndProductIsometry`, `LorentzianSplittingTheorem.TangentConeBlowupSplitting`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization.ContinuousTimeScaling`, `InevitableLaws.HorizonThermodynamicsAndGravity`, `GravityAttractionBridge.RaychaudhuriToEinstein`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L118) | 118 |
-| [LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L132) | 132 |
-| [LorentzianSplittingTheorem.splitting_to_tangent_cone_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L156) | 156 |
-| [LorentzianSplittingTheorem.screenedNegativeRicciProfile_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L200) | 200 |
-| [LorentzianSplittingTheorem.screenedNegativeRicciProfile_breaks_global](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L205) | 205 |
-| [LorentzianSplittingTheorem.finite_window_cannot_certify_global_splitting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L220) | 220 |
-| [LorentzianSplittingTheorem.lorentzian_splitting_open_frontiers_not_entailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L246) | 246 |
-| [LorentzianSplittingTheorem.lorentzian_splitting_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L268) | 268 |
-| [LorentzianSplittingTheorem.lorentzian_splitting_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L277) | 277 |
-
-Definitions and types:
-
-- `structure` [LorentzianSplittingTheorem.LorentzianSplittingConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L75) (L75)
-- `def` [LorentzianSplittingTheorem.lorentzianSplittingConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L89) (L89)
-- `structure` [LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L105) (L105)
-- `structure` [LorentzianSplittingTheorem.SplittingToTangentConeChainResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L139) (L139)
-- `def` [LorentzianSplittingTheorem.ricciWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L189) (L189)
-- `def` [LorentzianSplittingTheorem.globalNonnegRicci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L193) (L193)
-- `def` [LorentzianSplittingTheorem.screenedNegativeRicciProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L197) (L197)
-- `structure` [LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L236) (L236)
-- `def` [LorentzianSplittingTheorem.lorentzianSplittingEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean#L255) (L255)
-
-</details>
-
-<a id="module-73a86aebae33"></a>
-
-<details>
-<summary>BusemannAndCoRayFoliation.lean — 25 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean`
-
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Order.ConditionallyCompleteLattice.Basic`, `Mathlib.Order.Monotone.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LorentzianSplittingTheorem.CompleteTimelikeLine.inLineDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L57) | 57 |
-| [LorentzianSplittingTheorem.bPlusApprox_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L90) | 90 |
-| [LorentzianSplittingTheorem.bMinusApprox_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L103) | 103 |
-| [LorentzianSplittingTheorem.bMinusApprox_le_bPlusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L115) | 115 |
-| [LorentzianSplittingTheorem.bPlusSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L127) | 127 |
-| [LorentzianSplittingTheorem.bMinusSet_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L132) | 132 |
-| [LorentzianSplittingTheorem.bPlusSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L137) | 137 |
-| [LorentzianSplittingTheorem.bMinusSet_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L145) | 145 |
-| [LorentzianSplittingTheorem.busemann_minus_le_plus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L157) | 157 |
-| [LorentzianSplittingTheorem.busemann_eq_param_on_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L168) | 168 |
-| [LorentzianSplittingTheorem.busemann_steep_time_function](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L201) | 201 |
-| [LorentzianSplittingTheorem.gluedCoRay_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L251) | 251 |
-| [LorentzianSplittingTheorem.gluedCoRay_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L255) | 255 |
-| [LorentzianSplittingTheorem.zero_gap_glues_complete_timelike_line](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L267) | 267 |
-
-Definitions and types:
-
-- `structure` [LorentzianSplittingTheorem.LorentzianCausalSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L36) (L36)
-- `structure` [LorentzianSplittingTheorem.CompleteTimelikeLine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L47) (L47)
-- `structure` [LorentzianSplittingTheorem.InLineDomain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L53) (L53)
-- `def` [LorentzianSplittingTheorem.bPlusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L65) (L65)
-- `def` [LorentzianSplittingTheorem.bMinusApprox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L69) (L69)
-- `def` [LorentzianSplittingTheorem.bPlusSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L73) (L73)
-- `def` [LorentzianSplittingTheorem.bMinusSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L77) (L77)
-- `def` [LorentzianSplittingTheorem.bPlus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L81) (L81)
-- `def` [LorentzianSplittingTheorem.bMinus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L85) (L85)
-- `structure` [LorentzianSplittingTheorem.CoRayPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L233) (L233)
-- `def` [LorentzianSplittingTheorem.gluedCoRay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean#L248) (L248)
-
-</details>
-
-<a id="module-dbe57bace747"></a>
-
-<details>
-<summary>EllipticPDalembertianRigidity.lean — 25 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean`
-
-Imports: `LorentzianSplittingTheorem.BusemannAndCoRayFoliation`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics`, `Mathlib.Analysis.SpecialFunctions.Arcosh`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.Convex.Deriv`, `Mathlib.Data.Finset.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LorentzianSplittingTheorem.p_hamiltonian_first_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L47) | 47 |
-| [LorentzianSplittingTheorem.p_hamiltonian_second_deriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L81) | 81 |
-| [LorentzianSplittingTheorem.lorentzian_p_hamiltonian_strictly_convex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L150) | 150 |
-| [LorentzianSplittingTheorem.classical_p2_wave_hamiltonian_indefinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L196) | 196 |
-| [LorentzianSplittingTheorem.elliptic_strong_min_forces_zero_busemann_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L225) | 225 |
-| [LorentzianSplittingTheorem.mink3_deSitterHyperboloid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L288) | 288 |
-| [LorentzianSplittingTheorem.one_le_deSitter2DCoshKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L299) | 299 |
-| [LorentzianSplittingTheorem.deSitter2DCoshKernel_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L322) | 322 |
-| [LorentzianSplittingTheorem.deSitter2DTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L339) | 339 |
-| [LorentzianSplittingTheorem.deSitter2DLine_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L497) | 497 |
-| [LorentzianSplittingTheorem.sInf_eq_tendsto_of_antitone_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L513) | 513 |
-| [LorentzianSplittingTheorem.sSup_eq_tendsto_of_monotone_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L533) | 533 |
-| [LorentzianSplittingTheorem.desitter2d_negative_timelike_ricci_strict_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L574) | 574 |
-
-Definitions and types:
-
-- `def` [LorentzianSplittingTheorem.lorentzPHamiltonian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L42) (L42)
-- `structure` [LorentzianSplittingTheorem.WaveHamiltonianIndefinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L183) (L183)
-- `def` [LorentzianSplittingTheorem.PositiveWeightReachable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L217) (L217)
-- `def` [LorentzianSplittingTheorem.deSitter2DRicci00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L261) (L261)
-- `def` [LorentzianSplittingTheorem.deSitter2DCoshKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L265) (L265)
-- `def` [LorentzianSplittingTheorem.deSitter2DPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L270) (L270)
-- `def` [LorentzianSplittingTheorem.deSitter2DTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L274) (L274)
-- `def` [LorentzianSplittingTheorem.deSitterHyperboloid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L279) (L279)
-- `def` [LorentzianSplittingTheorem.mink3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L285) (L285)
-- `def` [LorentzianSplittingTheorem.deSitter2DSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L473) (L473)
-- `def` [LorentzianSplittingTheorem.deSitter2DLine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L495) (L495)
-- `structure` [LorentzianSplittingTheorem.DeSitter2DStrictGapResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean#L554) (L554)
-
-</details>
-
-<a id="module-f9ed97a572e5"></a>
-
-<details>
-<summary>FlatStripAndProductIsometry.lean — 23 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean`
-
-Imports: `LorentzianSplittingTheorem.BusemannAndCoRayFoliation`, `OperationalSpace.Base`, `Mathlib.Data.Real.Basic`, `Mathlib.Analysis.SpecialFunctions.Sqrt`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LorentzianSplittingTheorem.zigzagNullLen_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L48) | 48 |
-| [LorentzianSplittingTheorem.zigzagNullLen_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L59) | 59 |
-| [LorentzianSplittingTheorem.zigzagNullLen_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L72) | 72 |
-| [LorentzianSplittingTheorem.radarLenSet_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L88) | 88 |
-| [LorentzianSplittingTheorem.realRadarDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L95) | 95 |
-| [LorentzianSplittingTheorem.realRadarDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L105) | 105 |
-| [LorentzianSplittingTheorem.realRadarDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L111) | 111 |
-| [LorentzianSplittingTheorem.realRadarDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L123) | 123 |
-| [LorentzianSplittingTheorem.prodTau_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L167) | 167 |
-| [LorentzianSplittingTheorem.minkowskiProd_line_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L259) | 259 |
-| [LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L274) | 274 |
-| [LorentzianSplittingTheorem.flat_strip_minkowski_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L402) | 402 |
-| [LorentzianSplittingTheorem.lorentzian_splitting_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L455) | 455 |
-
-Definitions and types:
-
-- `inductive` [LorentzianSplittingTheorem.CausalZigzag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L37) (L37)
-- `def` [LorentzianSplittingTheorem.zigzagNullLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L43) (L43)
-- `def` [LorentzianSplittingTheorem.CausalZigzag.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L54) (L54)
-- `def` [LorentzianSplittingTheorem.CausalZigzag.reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L67) (L67)
-- `def` [LorentzianSplittingTheorem.radarLenSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L81) (L81)
-- `def` [LorentzianSplittingTheorem.realRadarDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L85) (L85)
-- `def` [LorentzianSplittingTheorem.realRadarDistToDistinguishability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L146) (L146)
-- `def` [LorentzianSplittingTheorem.prodPrec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L159) (L159)
-- `def` [LorentzianSplittingTheorem.prodTau](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L164) (L164)
-- `def` [LorentzianSplittingTheorem.minkowskiProdSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean#L232) (L232)
-
-</details>
-
-<a id="module-4bc4ecdd551c"></a>
-
-<details>
-<summary>TangentConeBlowupSplitting.lean — 13 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean`
-
-Imports: `LorentzianSplittingTheorem.EllipticPDalembertianRigidity`, `LorentzianSplittingTheorem.FlatStripAndProductIsometry`, `Becoming.Kernel.Modal`, `ScaleRenormalization.ContinuousTimeScaling`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LorentzianSplittingTheorem.tcd_blowup_curvature_tendsto_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L47) | 47 |
-| [LorentzianSplittingTheorem.blowupCurvatureScale_homogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L63) | 63 |
-| [LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L76) | 76 |
-| [LorentzianSplittingTheorem.tangent_cone_with_line_splits_time_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L120) | 120 |
-| [LorentzianSplittingTheorem.tangentConeDescriptiveLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L161) | 161 |
-| [LorentzianSplittingTheorem.non_smooth_sobolev_cheeger_colding_open_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L171) | 171 |
-
-Definitions and types:
-
-- `def` [LorentzianSplittingTheorem.blowupCurvatureScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L41) (L41)
-- `def` [LorentzianSplittingTheorem.minkowskiProdTimeSemigroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L70) (L70)
-- `structure` [LorentzianSplittingTheorem.TangentConeSplittingData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L88) (L88)
-- `structure` [LorentzianSplittingTheorem.TangentConeSplittingResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L103) (L103)
-- `structure` [LorentzianSplittingTheorem.TangentConeOpenConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L140) (L140)
-- `def` [LorentzianSplittingTheorem.tangentConeOpenConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L147) (L147)
-- `def` [LorentzianSplittingTheorem.TangentConeDescriptiveLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean#L156) (L156)
+- `abbrev` [LorentzianSpacetimeGravity.MetricField4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L54) (L54)
+- `def` [LorentzianSpacetimeGravity.coordDeriv4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L57) (L57)
+- `def` [LorentzianSpacetimeGravity.metricPartial4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L61) (L61)
+- `def` [LorentzianSpacetimeGravity.christoffel4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L65) (L65)
+- `def` [LorentzianSpacetimeGravity.riemann4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L85) (L85)
+- `def` [LorentzianSpacetimeGravity.ricci4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L109) (L109)
+- `def` [LorentzianSpacetimeGravity.ricciScalar4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L113) (L113)
+- `def` [LorentzianSpacetimeGravity.nonlinearEinstein4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L117) (L117)
+- `def` [LorentzianSpacetimeGravity.palatiniDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L124) (L124)
+- `def` [LorentzianSpacetimeGravity.fierzPauliLinearDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L128) (L128)
+- `def` [LorentzianSpacetimeGravity.deserSelfCouplingDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L133) (L133)
+- `def` [LorentzianSpacetimeGravity.palatiniMetricityResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L153) (L153)
+- `def` [LorentzianSpacetimeGravity.weakFieldIsotropicMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L407) (L407)
+- `def` [LorentzianSpacetimeGravity.weakFieldLinearizedRicci00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L497) (L497)
+- `def` [LorentzianSpacetimeGravity.schwarzschildF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L551) (L551)
+- `def` [LorentzianSpacetimeGravity.schwarzschildRicciTT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L589) (L589)
+- `def` [LorentzianSpacetimeGravity.schwarzschildRicciRR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L593) (L593)
+- `def` [LorentzianSpacetimeGravity.schwarzschildRicciThetaTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L597) (L597)
+- `def` [LorentzianSpacetimeGravity.schwarzschildKretschmann](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L674) (L674)
+- `def` [LorentzianSpacetimeGravity.schwarzschildPhotonPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L686) (L686)
+- `def` [LorentzianSpacetimeGravity.ppWaveRicciUU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L722) (L722)
+- `def` [LorentzianSpacetimeGravity.ppWaveQuadrupole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L735) (L735)
+- `def` [LorentzianSpacetimeGravity.bondiMassLossRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L817) (L817)
+- `def` [LorentzianSpacetimeGravity.nullConeGaussianOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L858) (L858)
+- `def` [LorentzianSpacetimeGravity.clockLowerEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L893) (L893)
+- `def` [LorentzianSpacetimeGravity.AdmitsStatesBelowCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L897) (L897)
+- `def` [LorentzianSpacetimeGravity.coarseClockProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L914) (L914)
+- `def` [LorentzianSpacetimeGravity.effectiveNullFocusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L944) (L944)
+- `def` [LorentzianSpacetimeGravity.ClassicalBackgroundLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L957) (L957)
+- `def` [LorentzianSpacetimeGravity.identityGluingNormSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L984) (L984)
+- `def` [LorentzianSpacetimeGravity.rankPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L1006) (L1006)
+- `def` [LorentzianSpacetimeGravity.UniformlyFiniteDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean#L1010) (L1010)
 
 </details>
 
@@ -4633,75 +4708,6 @@ Definitions and types:
 - `structure` [MetamathematicalMinimalBasis.CrossLayerBridgeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean#L205) (L205)
 - `structure` [MetamathematicalMinimalBasis.LogicalCalibrationClosureWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean#L235) (L235)
 - `structure` [MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean#L258) (L258)
-
-</details>
-
-<a id="module-1cf663ef5b9e"></a>
-
-<details>
-<summary>ConstructiveOracleCalibration.lean — 50 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean`
-
-Imports: `Init`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L55) | 55 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L62) | 62 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.nat_le_or_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L72) | 72 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_or_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L79) | 79 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_true_eq_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L83) | 83 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_false_eq_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L87) | 87 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.natBeq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L92) | 92 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_of_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L96) | 96 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bool_not_of_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L100) | 100 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.lpo_implies_wlpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L117) | 117 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L162) | 162 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L167) | 167 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L179) | 179 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_witness_of_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L185) | 185 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_of_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L196) | 196 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue_false_all_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L204) | 204 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L221) | 221 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_eternal_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L242) | 242 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf_breach_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L256) | 256 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.eternal_viability_dichotomy_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L291) | 291 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_floor_breach_dichotomy_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L302) | 302 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.non_eternal_refutation_dichotomy_iff_wlpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L311) | 311 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotone_non_eternal_refutation_dichotomy_iff_wlpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L323) | 323 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L337) | 337 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L365) | 365 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L394) | 394 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bounded_horizon_first_breach_decidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L402) | 402 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.bounded_horizon_viability_decidable_without_oracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L422) | 422 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.finite_prefix_cannot_certify_eternal_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L431) | 431 |
-| [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.oracle_phase_boundary_calibration](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L481) | 481 |
-
-Definitions and types:
-
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.leBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L50) (L50)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.LPO](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L108) (L108)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.WLPO](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L113) (L113)
-- `structure` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ReserveRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L126) (L126)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ViableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L131) (L131)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.BreachedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L135) (L135)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EternallyViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L139) (L139)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EventuallyBreaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L143) (L143)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.ViableUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L147) (L147)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.BreachedUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L151) (L151)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneNonIncreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L155) (L155)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.breachStepBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L159) (L159)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.latchTrue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L175) (L175)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.monotoneRunOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L217) (L217)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.EternalViabilityDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L274) (L274)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneFloorBreachDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L278) (L278)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.NonEternalRefutationDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L282) (L282)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.MonotoneNonEternalRefutationDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L286) (L286)
-- `def` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.viableUpToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L333) (L333)
-- `structure` [MetamathematicalMinimalBasis.ConstructiveOracleCalibration.OraclePhaseBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean#L463) (L463)
 
 </details>
 

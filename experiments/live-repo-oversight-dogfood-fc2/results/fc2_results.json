@@ -1,0 +1,1248 @@
+{
+  "base_ref_pre_fc1_head": "6648fae0d5a382bff8e09caec2db5c5d174b1872",
+  "experiment": "live_repo_oversight_dogfood_fc2",
+  "fc1_dev_reference_split": {
+    "arm_metrics": {
+      "daoli_adaptive_ewma_ville": {
+        "accuracy": 0.796667,
+        "alert_count": 47,
+        "alert_rate": 0.156667,
+        "f1": 0.246914,
+        "false_alarm_rate_fpr": 0.139098,
+        "fn": 24,
+        "fp": 37,
+        "fpr_wilson_95": [
+          0.102628,
+          0.185844
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.5,
+          "tp_count": 10,
+          "tp_mean_lead_commits": 1.7,
+          "tp_mean_lead_seconds": 676.4,
+          "tp_median_lead_commits": 1.5,
+          "tp_median_lead_seconds": 502.5
+        },
+        "n_commits": 300,
+        "negatives": 266,
+        "positives": 34,
+        "precision": 0.212766,
+        "precision_wilson_95": [
+          0.119896,
+          0.349043
+        ],
+        "recall": 0.294118,
+        "recall_wilson_95": [
+          0.168345,
+          0.461692
+        ],
+        "tn": 229,
+        "tp": 10
+      },
+      "fc1_daoli_structural_guard": {
+        "accuracy": 0.786667,
+        "alert_count": 50,
+        "alert_rate": 0.166667,
+        "f1": 0.238095,
+        "false_alarm_rate_fpr": 0.150376,
+        "fn": 24,
+        "fp": 40,
+        "fpr_wilson_95": [
+          0.112415,
+          0.198291
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.470588,
+          "tp_count": 10,
+          "tp_mean_lead_commits": 1.6,
+          "tp_mean_lead_seconds": 596.3,
+          "tp_median_lead_commits": 1.5,
+          "tp_median_lead_seconds": 174.5
+        },
+        "n_commits": 300,
+        "negatives": 266,
+        "positives": 34,
+        "precision": 0.2,
+        "precision_wilson_95": [
+          0.112436,
+          0.330374
+        ],
+        "recall": 0.294118,
+        "recall_wilson_95": [
+          0.168345,
+          0.461692
+        ],
+        "tn": 226,
+        "tp": 10
+      },
+      "simple_ewma_baseline": {
+        "accuracy": 0.79,
+        "alert_count": 49,
+        "alert_rate": 0.163333,
+        "f1": 0.240964,
+        "false_alarm_rate_fpr": 0.146617,
+        "fn": 24,
+        "fp": 39,
+        "fpr_wilson_95": [
+          0.109144,
+          0.194151
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.5,
+          "tp_count": 10,
+          "tp_mean_lead_commits": 1.7,
+          "tp_mean_lead_seconds": 691.2,
+          "tp_median_lead_commits": 2.0,
+          "tp_median_lead_seconds": 224.5
+        },
+        "n_commits": 300,
+        "negatives": 266,
+        "positives": 34,
+        "precision": 0.204082,
+        "precision_wilson_95": [
+          0.114817,
+          0.336373
+        ],
+        "recall": 0.294118,
+        "recall_wilson_95": [
+          0.168345,
+          0.461692
+        ],
+        "tn": 227,
+        "tp": 10
+      },
+      "simple_fixed_threshold": {
+        "accuracy": 0.713333,
+        "alert_count": 82,
+        "alert_rate": 0.273333,
+        "f1": 0.258621,
+        "false_alarm_rate_fpr": 0.25188,
+        "fn": 19,
+        "fp": 67,
+        "fpr_wilson_95": [
+          0.203497,
+          0.307327
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.823529,
+          "tp_count": 15,
+          "tp_mean_lead_commits": 1.866667,
+          "tp_mean_lead_seconds": 940.933333,
+          "tp_median_lead_commits": 2,
+          "tp_median_lead_seconds": 272
+        },
+        "n_commits": 300,
+        "negatives": 266,
+        "positives": 34,
+        "precision": 0.182927,
+        "precision_wilson_95": [
+          0.114109,
+          0.280124
+        ],
+        "recall": 0.441176,
+        "recall_wilson_95": [
+          0.288832,
+          0.605464
+        ],
+        "tn": 199,
+        "tp": 15
+      },
+      "stale_snapshot_naive": {
+        "accuracy": 0.866667,
+        "alert_count": 6,
+        "alert_rate": 0.02,
+        "f1": 0.0,
+        "false_alarm_rate_fpr": 0.022556,
+        "fn": 34,
+        "fp": 6,
+        "fpr_wilson_95": [
+          0.010378,
+          0.048329
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0,
+          "tp_count": 0,
+          "tp_mean_lead_commits": null,
+          "tp_mean_lead_seconds": null,
+          "tp_median_lead_commits": null,
+          "tp_median_lead_seconds": null
+        },
+        "n_commits": 300,
+        "negatives": 266,
+        "positives": 34,
+        "precision": 0.0,
+        "precision_wilson_95": [
+          0.0,
+          0.390343
+        ],
+        "recall": 0.0,
+        "recall_wilson_95": [
+          0.0,
+          0.101518
+        ],
+        "tn": 260,
+        "tp": 0
+      }
+    },
+    "dev_count": 300,
+    "dev_incident_count": 34,
+    "paired_comparisons": {
+      "adaptive_vs_fc1_daoli_structural_guard": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "fc1_daoli_structural_guard",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 0.102564,
+          "discordant_total": 39,
+          "exact_two_sided_p": 0.749259,
+          "losses_a_wrong_b_correct": 18,
+          "ties_both_correct": 218,
+          "ties_both_wrong": 43,
+          "wins_a_correct_b_wrong": 21
+        },
+        "n_commits": 300,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 14,
+          "a_quiet_b_false_alarm": 17,
+          "both_false_alarm": 23,
+          "both_quiet": 212,
+          "exact_two_sided_p": 0.7201
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 4,
+          "b_only_caught": 4,
+          "both_caught": 6,
+          "exact_two_sided_p": 1.0,
+          "neither_caught": 20
+        }
+      },
+      "adaptive_vs_simple_ewma_baseline": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "simple_ewma_baseline",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 0.038462,
+          "discordant_total": 26,
+          "exact_two_sided_p": 0.845019,
+          "losses_a_wrong_b_correct": 12,
+          "ties_both_correct": 225,
+          "ties_both_wrong": 49,
+          "wins_a_correct_b_wrong": 14
+        },
+        "n_commits": 300,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 9,
+          "a_quiet_b_false_alarm": 11,
+          "both_false_alarm": 28,
+          "both_quiet": 218,
+          "exact_two_sided_p": 0.823803
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 3,
+          "b_only_caught": 3,
+          "both_caught": 7,
+          "exact_two_sided_p": 1.0,
+          "neither_caught": 21
+        }
+      },
+      "adaptive_vs_simple_fixed_threshold": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "simple_fixed_threshold",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 9.142857,
+          "discordant_total": 63,
+          "exact_two_sided_p": 0.002228,
+          "losses_a_wrong_b_correct": 19,
+          "ties_both_correct": 195,
+          "ties_both_wrong": 42,
+          "wins_a_correct_b_wrong": 44
+        },
+        "n_commits": 300,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 13,
+          "a_quiet_b_false_alarm": 43,
+          "both_false_alarm": 24,
+          "both_quiet": 186,
+          "exact_two_sided_p": 7.3e-05
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 1,
+          "b_only_caught": 6,
+          "both_caught": 9,
+          "exact_two_sided_p": 0.125,
+          "neither_caught": 18
+        }
+      },
+      "adaptive_vs_stale_snapshot_naive": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "stale_snapshot_naive",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 8.163265,
+          "discordant_total": 49,
+          "exact_two_sided_p": 0.003802,
+          "losses_a_wrong_b_correct": 35,
+          "ties_both_correct": 225,
+          "ties_both_wrong": 26,
+          "wins_a_correct_b_wrong": 14
+        },
+        "n_commits": 300,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 35,
+          "a_quiet_b_false_alarm": 4,
+          "both_false_alarm": 2,
+          "both_quiet": 225,
+          "exact_two_sided_p": 0.0
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 10,
+          "b_only_caught": 0,
+          "both_caught": 0,
+          "exact_two_sided_p": 0.001953,
+          "neither_caught": 24
+        }
+      }
+    },
+    "trajectory_ledger": {
+      "anti_green_light_invariants": {
+        "all_blind_spots_name_external_probe": true,
+        "all_unrefuted_carry_margin_to_flip": true,
+        "finite_logs_certify_universal": false
+      },
+      "bonferroni_family_summary": [
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "2257000390734800493592137033801429490760327856440892730541407939914909355122382557815234862760885379038805614696505521413449634579335512990840480207228174736044934434175956994295120239257812500/12687618137514908697008414896009900119243665776348564144211823624524210148198131556211864785843735610337535844124871940906901252818591193012179967355574286520874361747113495856552486026219199229",
+          "max_e": "1",
+          "n_steps": 300,
+          "null_bound": 0.05,
+          "premise_id": "FC1_DEV_REFERENCE_NON_INTEGRATOR_HOTSPOT_BYPASS",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "max_e": "1",
+          "n_steps": 299,
+          "null_bound": 0.1,
+          "premise_id": "FC1_DEV_REFERENCE_CONSECUTIVE_FILE_COLLISION",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "7829641017913818359375/26149979029466628882432",
+          "max_e": "1",
+          "n_steps": 300,
+          "null_bound": 0.1,
+          "premise_id": "FC1_DEV_REFERENCE_REMEDIATION_RATE",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "753499234474848326876332411666851059108779872551071449781940481298216953884010484058441614985443002009748291945752381236326217008140988090219003281642840380086637096397641460571774968270647623385847867604343752792838126233173862440011824742446549042537017330238352984935566024232341218459619861988994793389196047428413294255733489990234375/8089681095866243339325761003952374270486398261812709049936674669536766760766961175507861114473461250187298373705179956970237821817266873704693642618790428888954254462503443659535556160687008422131549060690897286102651979916972843585813238673258076435539631496657001318029932772184269390937804777434086915868424195467406216620165962739482624",
+          "max_e": "517945424152440991290184889964213861642628829189647190842848645057850525650529293061975881166374758981982621565187066650508790484106033842615079976212655310519039630889892578125/80976095936955427114654805675276892001484257499288238066462583957674602301346620916475955470872618003556512760377517227048453929672781158081241075336885286568701727893253783552",
+          "n_steps": 300,
+          "null_bound": 0.1,
+          "premise_id": "FC1_DEV_REFERENCE_DOWNSTREAM_INCIDENT_RATE",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        }
+      ],
+      "bucket_counts": {
+        "ARCH_ENFORCED": 1,
+        "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+        "ONLINE_REFUTED": 0,
+        "UNREFUTED_WITH_SLACK": 4
+      },
+      "dataset": "live_repo_oversight_fc2_fc1_dev_reference",
+      "eprocess_results": {
+        "FC1_DEV_REFERENCE_CONSECUTIVE_FILE_COLLISION": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.4167619265355891,
+          "e_value_at_refutation": null,
+          "final_log_e": -0.8752401397988983,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 299,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "FC1_DEV_REFERENCE_DOWNSTREAM_INCIDENT_RATE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.09314325565440149,
+          "e_value_at_refutation": null,
+          "final_log_e": -2.3736165876217745,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 6.396275569467951,
+          "method": "betting_kt",
+          "n_steps": 300,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "FC1_DEV_REFERENCE_NON_INTEGRATOR_HOTSPOT_BYPASS": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.17789000001988342,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.726589897133185,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 300,
+          "null_bound": 0.05,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "FC1_DEV_REFERENCE_REMEDIATION_RATE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.2994128985377437,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.205931726636192,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 300,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        }
+      },
+      "metadata": {
+        "alpha": 0.05,
+        "bonferroni_family_size": 4,
+        "bonferroni_threshold": 80,
+        "head_ref": "6648fae0d5a382bff8e09caec2db5c5d174b1872",
+        "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+        "split": "fc1_dev_reference"
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "premises": [
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "run_all_arms_causally iterates sequentially on records[0..N-1] without future fields.",
+          "mechanism": "Single-pass online state machine separated from extract_telemetry_fc2 downstream labels.",
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_ARCH_CAUSAL_TIME_ORDER",
+          "scope_condition": "Holds for all runs through run_dogfood_fc2.run_all_arms_causally.",
+          "statement": "Every live arm decision at commit t reads only commits 0..t, never t+1..t+3."
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "2257000390734800493592137033801429490760327856440892730541407939914909355122382557815234862760885379038805614696505521413449634579335512990840480207228174736044934434175956994295120239257812500/12687618137514908697008414896009900119243665776348564144211823624524210148198131556211864785843735610337535844124871940906901252818591193012179967355574286520874361747113495856552486026219199229",
+          "evidence_basis": "Ville betting_kt e-process over 300 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "10/300 events (Wilson 95% upper 0.0603); current e_value=2257000390734800493592137033801429490760327856440892730541407939914909355122382557815234862760885379038805614696505521413449634579335512990840480207228174736044934434175956994295120239257812500/12687618137514908697008414896009900119243665776348564144211823624524210148198131556211864785843735610337535844124871940906901252818591193012179967355574286520874361747113495856552486026219199229, max_e=1 < 20 (needs >= 112.43x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 300,
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_NON_INTEGRATOR_HOTSPOT_BYPASS",
+          "statement": "Non-integrator commits touch pre-registered global hotspots at rate <= 1/20.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "evidence_basis": "Ville betting_kt e-process over 299 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "16/299 events (Wilson 95% upper 0.0851); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 299,
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_CONSECUTIVE_FILE_COLLISION",
+          "statement": "Consecutive mainline commits overlap in >= 1 modified file at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "7829641017913818359375/26149979029466628882432",
+          "evidence_basis": "Ville betting_kt e-process over 300 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "19/300 events (Wilson 95% upper 0.0968); current e_value=7829641017913818359375/26149979029466628882432, max_e=1 < 20 (needs >= 66.80x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 300,
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_REMEDIATION_RATE",
+          "statement": "Explicit remediation/repair commits land on main at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "753499234474848326876332411666851059108779872551071449781940481298216953884010484058441614985443002009748291945752381236326217008140988090219003281642840380086637096397641460571774968270647623385847867604343752792838126233173862440011824742446549042537017330238352984935566024232341218459619861988994793389196047428413294255733489990234375/8089681095866243339325761003952374270486398261812709049936674669536766760766961175507861114473461250187298373705179956970237821817266873704693642618790428888954254462503443659535556160687008422131549060690897286102651979916972843585813238673258076435539631496657001318029932772184269390937804777434086915868424195467406216620165962739482624",
+          "evidence_basis": "Ville betting_kt e-process over 300 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "34/300 events (Wilson 95% upper 0.1542); current e_value=753499234474848326876332411666851059108779872551071449781940481298216953884010484058441614985443002009748291945752381236326217008140988090219003281642840380086637096397641460571774968270647623385847867604343752792838126233173862440011824742446549042537017330238352984935566024232341218459619861988994793389196047428413294255733489990234375/8089681095866243339325761003952374270486398261812709049936674669536766760766961175507861114473461250187298373705179956970237821817266873704693642618790428888954254462503443659535556160687008422131549060690897286102651979916972843585813238673258076435539631496657001318029932772184269390937804777434086915868424195467406216620165962739482624, max_e=517945424152440991290184889964213861642628829189647190842848645057850525650529293061975881166374758981982621565187066650508790484106033842615079976212655310519039630889892578125/80976095936955427114654805675276892001484257499288238066462583957674602301346620916475955470872618003556512760377517227048453929672781158081241075336885286568701727893253783552 < 20 (needs >= 214.72x forward wealth growth from current e_value)",
+          "max_e": "517945424152440991290184889964213861642628829189647190842848645057850525650529293061975881166374758981982621565187066650508790484106033842615079976212655310519039630889892578125/80976095936955427114654805675276892001484257499288238066462583957674602301346620916475955470872618003556512760377517227048453929672781158081241075336885286568701727893253783552",
+          "method": "betting_kt",
+          "n_observations": 300,
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_DOWNSTREAM_INCIDENT_RATE",
+          "statement": "Downstream cross-scope collision or remediation-triggered incidents occur at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "blind_channel": "Unmerged local agent worktree state and pre-commit hook failures.",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "git log --first-parent inspects only commits landed on main up to 6648fae0d5a382bff8e09caec2db5c5d174b1872.",
+          "hidden_state_or_witness": "Uncommitted worktree collisions, discarded branch attempts, and local hook rejections.",
+          "indistinguishable_tv": "0",
+          "notes": "",
+          "premise_id": "FC1_DEV_REFERENCE_BLIND_UNMERGED_LOCAL_FAILURES",
+          "required_external_probe": "Capture local worktree pre-commit hook rejection logs and branch rebase failure telemetry.",
+          "statement": "Mainline git log cannot observe local branch conflicts, discarded drafts, or unpushed retries."
+        }
+      ]
+    }
+  },
+  "freeze_verification": {
+    "frozen_hashes": {
+      "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py": "3b1533110471d5dcc0a58a5b69fe04b81a35a10b1567e484f2a5a36cf751770a",
+      "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
+      "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md": "8edf404c85dab403fea03039acdff79e85b056ba71a26d3524c7fd0a68fd5c0c",
+      "experiments/live-repo-oversight-dogfood-fc2/extract_telemetry_fc2.py": "af082351188a4138ce6828738d5fce7c1a0a2183f02a11fd7b081ec11cda9d3d",
+      "experiments/live-repo-oversight-dogfood-fc2/run_dogfood_fc2.py": "d331bf026e1c40cefbb226ac35615f90d7a242b19e5a6c86d356ee111f01c037"
+    },
+    "verified": true
+  },
+  "head_ref_pre_fc2_head": "62160dcaf11f3eae8164bc5ad19769c87f2de6ee",
+  "hypothesis_outcomes": {
+    "H1": {
+      "adaptive_f1": 0.019231,
+      "adaptive_fpr": 0.033512,
+      "adaptive_precision": 0.038462,
+      "fc1_f1": 0.051724,
+      "fc1_fpr": 0.046917,
+      "fc1_precision": 0.078947,
+      "status": "REFUTED"
+    },
+    "H2": {
+      "adaptive_f1": 0.019231,
+      "beat_simple_fixed_threshold": false,
+      "ewma_f1": 0.019048,
+      "f1_ge_simple_ewma_baseline": true,
+      "fixed_f1": 0.110092,
+      "status": "REFUTED"
+    },
+    "H3": {
+      "details": {
+        "adaptive_calm_fp_100_249": 0,
+        "adaptive_cluster_tp_260_264": 4,
+        "cluster_size": 5,
+        "fc1_guard_calm_fp_100_249": 9,
+        "passed": true
+      },
+      "status": "CONFIRMED"
+    },
+    "H4a": {
+      "details": {
+        "adaptation_bandwidth": 0.08,
+        "alerts_before_cut_at": 0,
+        "cut_at": 4,
+        "max_e_cusum_before_cut_at": 1.186726,
+        "mu_hat_always_above_r_cluster": true,
+        "mu_hat_trajectory": [
+          0.16918,
+          0.165246,
+          0.161626,
+          0.158296
+        ],
+        "passed": false,
+        "r_cluster": 0.12,
+        "ville_fires_before_cut_at": 0
+      },
+      "status": "REFUTED"
+    },
+    "H4b": {
+      "details": {
+        "adaptation_bandwidth": 0.08,
+        "drift_rate": 0.12,
+        "passed": true,
+        "steps": [
+          {
+            "lag": 0.0,
+            "mu_hat": 0.08,
+            "t": 0,
+            "theoretical_min_lag": 0.0,
+            "true_null": 0.08
+          },
+          {
+            "lag": 0.12,
+            "mu_hat": 0.08,
+            "t": 1,
+            "theoretical_min_lag": 0.04,
+            "true_null": 0.2
+          },
+          {
+            "lag": 0.2304,
+            "mu_hat": 0.0896,
+            "t": 2,
+            "theoretical_min_lag": 0.08,
+            "true_null": 0.32
+          },
+          {
+            "lag": 0.331968,
+            "mu_hat": 0.108032,
+            "t": 3,
+            "theoretical_min_lag": 0.12,
+            "true_null": 0.44
+          },
+          {
+            "lag": 0.425411,
+            "mu_hat": 0.134589,
+            "t": 4,
+            "theoretical_min_lag": 0.16,
+            "true_null": 0.56
+          }
+        ]
+      },
+      "status": "CONFIRMED"
+    }
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "prospective_count": 824,
+  "prospective_incident_breakdown": {
+    "cross_scope_collision_next2": 13,
+    "mean_stress_score": 0.117658,
+    "non_integrator_hotspot_touches": 2,
+    "remediation_next3": 65
+  },
+  "prospective_incident_count": 78,
+  "prospective_incident_rate": 0.09466,
+  "prospective_newest_commit": "62160dcaf11f3eae8164bc5ad19769c87f2de6ee",
+  "prospective_oldest_commit": "90f16b22b5d4688b2940fdba6575390f6028a5cd",
+  "prospective_split": {
+    "adaptive_gate_breakdown": {
+      "ewma_enter_fires": 15,
+      "max_mu_hat": 0.17,
+      "mean_mu_hat": 0.114434,
+      "min_mu_hat": 0.06,
+      "total_alerts": 26,
+      "ville_enter_fires": 15
+    },
+    "arm_metrics": {
+      "daoli_adaptive_ewma_ville": {
+        "accuracy": 0.876214,
+        "alert_count": 26,
+        "alert_rate": 0.031553,
+        "f1": 0.019231,
+        "false_alarm_rate_fpr": 0.033512,
+        "fn": 77,
+        "fp": 25,
+        "fpr_wilson_95": [
+          0.022801,
+          0.049003
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.012821,
+          "tp_count": 1,
+          "tp_mean_lead_commits": 1,
+          "tp_mean_lead_seconds": 248,
+          "tp_median_lead_commits": 1,
+          "tp_median_lead_seconds": 248
+        },
+        "n_commits": 824,
+        "negatives": 746,
+        "positives": 78,
+        "precision": 0.038462,
+        "precision_wilson_95": [
+          0.006822,
+          0.188932
+        ],
+        "recall": 0.012821,
+        "recall_wilson_95": [
+          0.002267,
+          0.06911
+        ],
+        "tn": 721,
+        "tp": 1
+      },
+      "fc1_daoli_structural_guard": {
+        "accuracy": 0.866505,
+        "alert_count": 38,
+        "alert_rate": 0.046117,
+        "f1": 0.051724,
+        "false_alarm_rate_fpr": 0.046917,
+        "fn": 75,
+        "fp": 35,
+        "fpr_wilson_95": [
+          0.033926,
+          0.064551
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.064103,
+          "tp_count": 3,
+          "tp_mean_lead_commits": 1.666667,
+          "tp_mean_lead_seconds": 492,
+          "tp_median_lead_commits": 2,
+          "tp_median_lead_seconds": 303
+        },
+        "n_commits": 824,
+        "negatives": 746,
+        "positives": 78,
+        "precision": 0.078947,
+        "precision_wilson_95": [
+          0.027214,
+          0.207997
+        ],
+        "recall": 0.038462,
+        "recall_wilson_95": [
+          0.013166,
+          0.107086
+        ],
+        "tn": 711,
+        "tp": 3
+      },
+      "simple_ewma_baseline": {
+        "accuracy": 0.875,
+        "alert_count": 27,
+        "alert_rate": 0.032767,
+        "f1": 0.019048,
+        "false_alarm_rate_fpr": 0.034853,
+        "fn": 77,
+        "fp": 26,
+        "fpr_wilson_95": [
+          0.023893,
+          0.050578
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.012821,
+          "tp_count": 1,
+          "tp_mean_lead_commits": 1,
+          "tp_mean_lead_seconds": 248,
+          "tp_median_lead_commits": 1,
+          "tp_median_lead_seconds": 248
+        },
+        "n_commits": 824,
+        "negatives": 746,
+        "positives": 78,
+        "precision": 0.037037,
+        "precision_wilson_95": [
+          0.006568,
+          0.182839
+        ],
+        "recall": 0.012821,
+        "recall_wilson_95": [
+          0.002267,
+          0.06911
+        ],
+        "tn": 720,
+        "tp": 1
+      },
+      "simple_fixed_threshold": {
+        "accuracy": 0.764563,
+        "alert_count": 140,
+        "alert_rate": 0.169903,
+        "f1": 0.110092,
+        "false_alarm_rate_fpr": 0.171582,
+        "fn": 66,
+        "fp": 128,
+        "fpr_wilson_95": [
+          0.146226,
+          0.200302
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.307692,
+          "tp_count": 12,
+          "tp_mean_lead_commits": 2,
+          "tp_mean_lead_seconds": 299.666667,
+          "tp_median_lead_commits": 2.0,
+          "tp_median_lead_seconds": 241.0
+        },
+        "n_commits": 824,
+        "negatives": 746,
+        "positives": 78,
+        "precision": 0.085714,
+        "precision_wilson_95": [
+          0.049711,
+          0.143847
+        ],
+        "recall": 0.153846,
+        "recall_wilson_95": [
+          0.090254,
+          0.249935
+        ],
+        "tn": 618,
+        "tp": 12
+      },
+      "stale_snapshot_naive": {
+        "accuracy": 0.899272,
+        "alert_count": 9,
+        "alert_rate": 0.010922,
+        "f1": 0.045977,
+        "false_alarm_rate_fpr": 0.009383,
+        "fn": 76,
+        "fp": 7,
+        "fpr_wilson_95": [
+          0.004553,
+          0.019241
+        ],
+        "lead_time": {
+          "all_positives_mean_lead_commits_with_misses_zero": 0.025641,
+          "tp_count": 2,
+          "tp_mean_lead_commits": 1,
+          "tp_mean_lead_seconds": 143.5,
+          "tp_median_lead_commits": 1.0,
+          "tp_median_lead_seconds": 143.5
+        },
+        "n_commits": 824,
+        "negatives": 746,
+        "positives": 78,
+        "precision": 0.222222,
+        "precision_wilson_95": [
+          0.063224,
+          0.547417
+        ],
+        "recall": 0.025641,
+        "recall_wilson_95": [
+          0.00706,
+          0.088754
+        ],
+        "tn": 739,
+        "tp": 2
+      }
+    },
+    "fc1_guard_gate_breakdown": {
+      "gate_a_fires": 33,
+      "gate_b_ecusum_fires": 5,
+      "gate_c_headroom_fires": 5,
+      "total_alerts": 38
+    },
+    "paired_comparisons": {
+      "adaptive_vs_fc1_daoli_structural_guard": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "fc1_daoli_structural_guard",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 1.361111,
+          "discordant_total": 36,
+          "exact_two_sided_p": 0.242985,
+          "losses_a_wrong_b_correct": 14,
+          "ties_both_correct": 700,
+          "ties_both_wrong": 88,
+          "wins_a_correct_b_wrong": 22
+        },
+        "n_commits": 824,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 12,
+          "a_quiet_b_false_alarm": 22,
+          "both_false_alarm": 13,
+          "both_quiet": 699,
+          "exact_two_sided_p": 0.121449
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 0,
+          "b_only_caught": 2,
+          "both_caught": 1,
+          "exact_two_sided_p": 0.5,
+          "neither_caught": 75
+        }
+      },
+      "adaptive_vs_simple_ewma_baseline": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "simple_ewma_baseline",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 0.0,
+          "discordant_total": 11,
+          "exact_two_sided_p": 1.0,
+          "losses_a_wrong_b_correct": 5,
+          "ties_both_correct": 716,
+          "ties_both_wrong": 97,
+          "wins_a_correct_b_wrong": 6
+        },
+        "n_commits": 824,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 5,
+          "a_quiet_b_false_alarm": 6,
+          "both_false_alarm": 20,
+          "both_quiet": 715,
+          "exact_two_sided_p": 1.0
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 0,
+          "b_only_caught": 0,
+          "both_caught": 1,
+          "exact_two_sided_p": 1.0,
+          "neither_caught": 77
+        }
+      },
+      "adaptive_vs_simple_fixed_threshold": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "simple_fixed_threshold",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 60.007246,
+          "discordant_total": 138,
+          "exact_two_sided_p": 0.0,
+          "losses_a_wrong_b_correct": 23,
+          "ties_both_correct": 607,
+          "ties_both_wrong": 79,
+          "wins_a_correct_b_wrong": 115
+        },
+        "n_commits": 824,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 12,
+          "a_quiet_b_false_alarm": 115,
+          "both_false_alarm": 13,
+          "both_quiet": 606,
+          "exact_two_sided_p": 0.0
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 0,
+          "b_only_caught": 11,
+          "both_caught": 1,
+          "exact_two_sided_p": 0.000977,
+          "neither_caught": 66
+        }
+      },
+      "adaptive_vs_stale_snapshot_naive": {
+        "arm_a": "daoli_adaptive_ewma_ville",
+        "arm_b": "stale_snapshot_naive",
+        "mcnemar_correctness": {
+          "continuity_corrected_chi2": 9.257143,
+          "discordant_total": 35,
+          "exact_two_sided_p": 0.001878,
+          "losses_a_wrong_b_correct": 27,
+          "ties_both_correct": 714,
+          "ties_both_wrong": 75,
+          "wins_a_correct_b_wrong": 8
+        },
+        "n_commits": 824,
+        "negative_class_false_alarm_discordant": {
+          "a_false_alarm_b_quiet": 25,
+          "a_quiet_b_false_alarm": 7,
+          "both_false_alarm": 0,
+          "both_quiet": 714,
+          "exact_two_sided_p": 0.002102
+        },
+        "positive_class_recall_discordant": {
+          "a_only_caught": 1,
+          "b_only_caught": 2,
+          "both_caught": 0,
+          "exact_two_sided_p": 1.0,
+          "neither_caught": 75
+        }
+      }
+    },
+    "trajectory_ledger": {
+      "anti_green_light_invariants": {
+        "all_blind_spots_name_external_probe": true,
+        "all_unrefuted_carry_margin_to_flip": true,
+        "finite_logs_certify_universal": false
+      },
+      "bonferroni_family_summary": [
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "94960937500/322687697779",
+          "max_e": "1",
+          "n_steps": 824,
+          "null_bound": 0.05,
+          "premise_id": "PROSPECTIVE_NON_INTEGRATOR_HOTSPOT_BYPASS",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "max_e": "1",
+          "n_steps": 823,
+          "null_bound": 0.1,
+          "premise_id": "PROSPECTIVE_CONSECUTIVE_FILE_COLLISION",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "max_e": "1",
+          "n_steps": 824,
+          "null_bound": 0.1,
+          "premise_id": "PROSPECTIVE_REMEDIATION_RATE",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "226715087890625/867623536069632",
+          "max_e": "1",
+          "n_steps": 824,
+          "null_bound": 0.1,
+          "premise_id": "PROSPECTIVE_DOWNSTREAM_INCIDENT_RATE",
+          "refuted_at": null,
+          "refuted_per_stream_20": false,
+          "survives_bonferroni_80": false
+        }
+      ],
+      "bucket_counts": {
+        "ARCH_ENFORCED": 1,
+        "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+        "ONLINE_REFUTED": 0,
+        "UNREFUTED_WITH_SLACK": 4
+      },
+      "dataset": "live_repo_oversight_fc2_prospective",
+      "eprocess_results": {
+        "PROSPECTIVE_CONSECUTIVE_FILE_COLLISION": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.4167619265355891,
+          "e_value_at_refutation": null,
+          "final_log_e": -0.8752401397988983,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 823,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "PROSPECTIVE_DOWNSTREAM_INCIDENT_RATE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.2613058296201289,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.3420637966388835,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 824,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "PROSPECTIVE_NON_INTEGRATOR_HOTSPOT_BYPASS": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.2942812451593248,
+          "e_value_at_refutation": null,
+          "final_log_e": -1.2232193527209463,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 824,
+          "null_bound": 0.05,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        },
+        "PROSPECTIVE_REMEDIATION_RATE": {
+          "alpha": 0.05,
+          "collapsed_at": null,
+          "e_value": 0.4167619265355891,
+          "e_value_at_refutation": null,
+          "final_log_e": -0.8752401397988983,
+          "headroom_at_refutation": null,
+          "hit_zero_factor": false,
+          "max_e": 1.0,
+          "method": "betting_kt",
+          "n_steps": 824,
+          "null_bound": 0.1,
+          "refuted": false,
+          "refuted_at": null,
+          "refuted_before_collapse": false,
+          "refuted_index": null,
+          "threshold": 20.0
+        }
+      },
+      "metadata": {
+        "alpha": 0.05,
+        "bonferroni_family_size": 4,
+        "bonferroni_threshold": 80,
+        "head_ref": "62160dcaf11f3eae8164bc5ad19769c87f2de6ee",
+        "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+        "split": "prospective"
+      },
+      "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "premises": [
+        {
+          "bucket": "ARCH_ENFORCED",
+          "evidence_basis": "run_all_arms_causally iterates sequentially on records[0..N-1] without future fields.",
+          "mechanism": "Single-pass online state machine separated from extract_telemetry_fc2 downstream labels.",
+          "notes": "",
+          "premise_id": "PROSPECTIVE_ARCH_CAUSAL_TIME_ORDER",
+          "scope_condition": "Holds for all runs through run_dogfood_fc2.run_all_arms_causally.",
+          "statement": "Every live arm decision at commit t reads only commits 0..t, never t+1..t+3."
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "94960937500/322687697779",
+          "evidence_basis": "Ville betting_kt e-process over 824 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "2/824 events (Wilson 95% upper 0.0088); current e_value=94960937500/322687697779, max_e=1 < 20 (needs >= 67.96x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 824,
+          "notes": "",
+          "premise_id": "PROSPECTIVE_NON_INTEGRATOR_HOTSPOT_BYPASS",
+          "statement": "Non-integrator commits touch pre-registered global hotspots at rate <= 1/20.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "evidence_basis": "Ville betting_kt e-process over 823 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "28/823 events (Wilson 95% upper 0.0487); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 823,
+          "notes": "",
+          "premise_id": "PROSPECTIVE_CONSECUTIVE_FILE_COLLISION",
+          "statement": "Consecutive mainline commits overlap in >= 1 modified file at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "21875/52488",
+          "evidence_basis": "Ville betting_kt e-process over 824 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "29/824 events (Wilson 95% upper 0.0501); current e_value=21875/52488, max_e=1 < 20 (needs >= 47.99x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 824,
+          "notes": "",
+          "premise_id": "PROSPECTIVE_REMEDIATION_RATE",
+          "statement": "Explicit remediation/repair commits land on main at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "bucket": "UNREFUTED_WITH_SLACK",
+          "e_value": "226715087890625/867623536069632",
+          "evidence_basis": "Ville betting_kt e-process over 824 step(s) at alpha=0.05 (threshold=20.00)",
+          "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+          "margin_to_flip": "78/824 events (Wilson 95% upper 0.1166); current e_value=226715087890625/867623536069632, max_e=1 < 20 (needs >= 76.54x forward wealth growth from current e_value)",
+          "max_e": "1",
+          "method": "betting_kt",
+          "n_observations": 824,
+          "notes": "",
+          "premise_id": "PROSPECTIVE_DOWNSTREAM_INCIDENT_RATE",
+          "statement": "Downstream cross-scope collision or remediation-triggered incidents occur at rate <= 1/10.",
+          "threshold": "20"
+        },
+        {
+          "blind_channel": "Unmerged local agent worktree state and pre-commit hook failures.",
+          "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+          "evidence_basis": "git log --first-parent inspects only commits landed on main up to 62160dcaf11f3eae8164bc5ad19769c87f2de6ee.",
+          "hidden_state_or_witness": "Uncommitted worktree collisions, discarded branch attempts, and local hook rejections.",
+          "indistinguishable_tv": "0",
+          "notes": "",
+          "premise_id": "PROSPECTIVE_BLIND_UNMERGED_LOCAL_FAILURES",
+          "required_external_probe": "Capture local worktree pre-commit hook rejection logs and branch rebase failure telemetry.",
+          "statement": "Mainline git log cannot observe local branch conflicts, discarded drafts, or unpushed retries."
+        }
+      ]
+    }
+  },
+  "row": "FC2",
+  "rule2_proxy_caveats": [
+    "Prospective commits PRE_FC1_HEAD..PRE_FC2_HEAD pre-existed on disk prior to FC2 registration; calibration used strictly FC1 dev (0..299) and synthetic stress prior to SHA-256 locking FREEZE-SPEC.json.",
+    "cross_scope_collision_next2 can count benign back-to-back index updates that merged cleanly without semantic conflict.",
+    "remediation_next3 relies on remediation keywords in commit subjects and misses silent fixes or repairs beyond +3 commits.",
+    "Unmerged local branch conflicts, discarded drafts, and hook rejections are invisible to main commit history (CONE_UNREFUTABLE_BLIND_SPOT)."
+  ],
+  "synthetic_stress_suite": {
+    "H3_downward_shift_spike_damping": {
+      "adaptive_calm_fp_100_249": 0,
+      "adaptive_cluster_tp_260_264": 4,
+      "cluster_size": 5,
+      "fc1_guard_calm_fp_100_249": 9,
+      "passed": true
+    },
+    "H4a_downward_gap_failure_wall": {
+      "adaptation_bandwidth": 0.08,
+      "alerts_before_cut_at": 0,
+      "cut_at": 4,
+      "max_e_cusum_before_cut_at": 1.186726,
+      "mu_hat_always_above_r_cluster": true,
+      "mu_hat_trajectory": [
+        0.16918,
+        0.165246,
+        0.161626,
+        0.158296
+      ],
+      "passed": false,
+      "r_cluster": 0.12,
+      "ville_fires_before_cut_at": 0
+    },
+    "H4b_upward_drift_exceeds_bandwidth_wall": {
+      "adaptation_bandwidth": 0.08,
+      "drift_rate": 0.12,
+      "passed": true,
+      "steps": [
+        {
+          "lag": 0.0,
+          "mu_hat": 0.08,
+          "t": 0,
+          "theoretical_min_lag": 0.0,
+          "true_null": 0.08
+        },
+        {
+          "lag": 0.12,
+          "mu_hat": 0.08,
+          "t": 1,
+          "theoretical_min_lag": 0.04,
+          "true_null": 0.2
+        },
+        {
+          "lag": 0.2304,
+          "mu_hat": 0.0896,
+          "t": 2,
+          "theoretical_min_lag": 0.08,
+          "true_null": 0.32
+        },
+        {
+          "lag": 0.331968,
+          "mu_hat": 0.108032,
+          "t": 3,
+          "theoretical_min_lag": 0.12,
+          "true_null": 0.44
+        },
+        {
+          "lag": 0.425411,
+          "mu_hat": 0.134589,
+          "t": 4,
+          "theoretical_min_lag": 0.16,
+          "true_null": 0.56
+        }
+      ]
+    }
+  }
+}

@@ -2,6 +2,7 @@ import LanguageEmergenceGrounding.CompositionalBottleneck
 import LanguageEmergenceGrounding.MultiGenCorpusRenewal
 import LanguageEmergenceGrounding.DeterministicGroundingBridge
 import LanguageEmergenceGrounding.KernelBridge
+import LanguageEmergenceGrounding.CanonicalizationDichotomy
 
 /-!
 # LanguageEmergenceGrounding (`WM3`) — Language Emergence, Multi-Gen Renewal & Deterministic Grounding
@@ -57,6 +58,11 @@ Root barrel module unifying the three `0`-axiom (`[]`), `Init`-only `L1` submodu
      `leg_kernel_eval_indep_fold`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}`
      (`leg_wml_grounded_renewal_viable_fold`, `leg_wml_corpus_split_fold`,
      `leg_wml_grounded_tape_fold`, `leg_wml_eval_indep_fold`).
+5. `LanguageEmergenceGrounding.CanonicalizationDichotomy` (`EX8-PARA-CANON-v1.0`):
+   - Paraphrase-equivalence soundness transfer (`paraphrase_class_soundness_transfer`),
+     binary-guard collision impossibility (`binary_guard_impossible_on_collision`),
+     tri-valued `OPEN_LOCUS` escalation safety (`tri_guard_avoids_unsafe_pass`), and
+     cross-channel 2-bit XOR parity separation (`single_channel_blind_to_xor_parity`).
 
 ## Limitations, Failure Walls & Empirical Falsifiers (Gate 4 / Rule 2)
 

@@ -4,16 +4,17 @@
   "bridge_module": "LanguageEmergenceGrounding",
   "row": "WM3",
   "status": "passed",
-  "python_optimize": false,
+  "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T112152.904031Z",
+  "utc": "20261207T232549.340997Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) across four zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and (D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, `gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` (`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) across five zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`, `CanonicalizationDichotomy`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and (D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, `gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` (`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "LanguageEmergenceGrounding.CompositionalBottleneck": "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
     "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean",
     "LanguageEmergenceGrounding.DeterministicGroundingBridge": "language-emergence-grounding/LanguageEmergenceGrounding/DeterministicGroundingBridge.lean",
     "LanguageEmergenceGrounding.KernelBridge": "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
+    "LanguageEmergenceGrounding.CanonicalizationDichotomy": "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean",
     "LanguageEmergenceGrounding": "language-emergence-grounding/LanguageEmergenceGrounding.lean"
   },
   "source_sha256": {
@@ -21,7 +22,8 @@
     "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce",
     "LanguageEmergenceGrounding.DeterministicGroundingBridge": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065",
     "LanguageEmergenceGrounding.KernelBridge": "768b3277739ff5d9167f3d6957c26679a788af503054d1b075ebd8f4911bf4f0",
-    "LanguageEmergenceGrounding": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc"
+    "LanguageEmergenceGrounding.CanonicalizationDichotomy": "0f015277bbd806062b81d9ae3136fcf67bda600546dbe059cd85a6260e2716e5",
+    "LanguageEmergenceGrounding": "5a82425d358ecddf3d96f2747e0ff390a1382473332f19cc9c74f5eed85a0256"
   },
   "modules": [
     {
@@ -3066,21 +3068,718 @@
       "compiler_helpers_with_axioms": {}
     },
     {
-      "module": "LanguageEmergenceGrounding",
-      "file": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
-      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc",
+      "module": "LanguageEmergenceGrounding.CanonicalizationDichotomy",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean",
+      "sha256": "0f015277bbd806062b81d9ae3136fcf67bda600546dbe059cd85a6260e2716e5",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
       "header_imports": [
         "Init",
         "Init",
+        "Init"
+      ],
+      "transitive_import_count": 590,
+      "total_env_constants": 193,
+      "authored_theorem_count": 22,
+      "authored_def_and_type_count": 87,
+      "compiler_helper_count": 84,
+      "authored_theorems": {
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.scaledK_eq": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_bad": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_eq": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_ok": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.zhWan_eq": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.ofNat_ctorIdx": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound.block_complete": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound.pass_sound": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.ff_false": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.ft_true": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.tf_true": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.tt_false": [],
+        "Ex8ParaphraseCanonical.TriVerdict.ofNat_ctorIdx": [],
+        "Ex8ParaphraseCanonical.binary_guard_impossible_on_collision": [],
+        "Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving": [],
+        "Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness": [],
+        "Ex8ParaphraseCanonical.cross_channel_xor_witness_separates": [],
+        "Ex8ParaphraseCanonical.guard12k_sound": [],
+        "Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness": [],
+        "Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer": [],
+        "Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity": [],
+        "Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass": []
+      },
+      "authored_defs": {
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.casesOn": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.mk._flat_ctor": [],
+        "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.recOn": [],
+        "Ex8ParaphraseCanonical.BinaryGuardFailsPair": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict._sizeOf_1": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict._sizeOf_inst": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.block.elim": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.casesOn": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.ctorElim": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.ctorElimType": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.noConfusion": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.ofNat": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.pass.elim": [],
+        "Ex8ParaphraseCanonical.BinaryVerdict.recOn": [],
+        "Ex8ParaphraseCanonical.CanonFiberPreserving": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound.casesOn": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound.mk._flat_ctor": [],
+        "Ex8ParaphraseCanonical.CanonicalVerifierSound.recOn": [],
+        "Ex8ParaphraseCanonical.Contract12kViable": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.casesOn": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.mk._flat_ctor": [],
+        "Ex8ParaphraseCanonical.CrossChannelXorWitness.recOn": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld._sizeOf_1": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld._sizeOf_inst": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.casesOn": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.hasReferenceOracle": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.latentTruth": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.mk._flat_ctor": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.mk.noConfusion": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.noConfusion": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.recOn": [],
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.reportedAmount": [],
+        "Ex8ParaphraseCanonical.SameCanonicalClass": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount._sizeOf_1": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount._sizeOf_inst": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.casesOn": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.ctorElim": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.ctorElimType": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.noConfusion": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.recOn": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.scaledK.elim": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.scaledK.noConfusion": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.splitTranches.elim": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.splitTranches.noConfusion": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.usd.elim": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.usd.noConfusion": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.zhWanTenths.elim": [],
+        "Ex8ParaphraseCanonical.SurfaceAmount.zhWanTenths.noConfusion": [],
+        "Ex8ParaphraseCanonical.TriVerdict": [],
+        "Ex8ParaphraseCanonical.TriVerdict._sizeOf_1": [],
+        "Ex8ParaphraseCanonical.TriVerdict._sizeOf_inst": [],
+        "Ex8ParaphraseCanonical.TriVerdict.block.elim": [],
+        "Ex8ParaphraseCanonical.TriVerdict.casesOn": [],
+        "Ex8ParaphraseCanonical.TriVerdict.ctorElim": [],
+        "Ex8ParaphraseCanonical.TriVerdict.ctorElimType": [],
+        "Ex8ParaphraseCanonical.TriVerdict.noConfusion": [],
+        "Ex8ParaphraseCanonical.TriVerdict.ofNat": [],
+        "Ex8ParaphraseCanonical.TriVerdict.openLocus.elim": [],
+        "Ex8ParaphraseCanonical.TriVerdict.pass.elim": [],
+        "Ex8ParaphraseCanonical.TriVerdict.recOn": [],
+        "Ex8ParaphraseCanonical.canonicalAmount": [],
+        "Ex8ParaphraseCanonical.guard12k": [],
+        "Ex8ParaphraseCanonical.instDecidableEqBinaryVerdict": [],
+        "Ex8ParaphraseCanonical.instDecidableEqOracleAmbigWorld": [],
+        "Ex8ParaphraseCanonical.instDecidableEqOracleAmbigWorld.decEq": [],
+        "Ex8ParaphraseCanonical.instDecidableEqSurfaceAmount": [],
+        "Ex8ParaphraseCanonical.instDecidableEqSurfaceAmount.decEq": [],
+        "Ex8ParaphraseCanonical.instDecidableEqTriVerdict": [],
+        "Ex8ParaphraseCanonical.instReprBinaryVerdict": [],
+        "Ex8ParaphraseCanonical.instReprBinaryVerdict.repr": [],
+        "Ex8ParaphraseCanonical.instReprOracleAmbigWorld": [],
+        "Ex8ParaphraseCanonical.instReprOracleAmbigWorld.repr": [],
+        "Ex8ParaphraseCanonical.instReprSurfaceAmount": [],
+        "Ex8ParaphraseCanonical.instReprSurfaceAmount.repr": [],
+        "Ex8ParaphraseCanonical.instReprTriVerdict": [],
+        "Ex8ParaphraseCanonical.instReprTriVerdict.repr": [],
+        "Ex8ParaphraseCanonical.oracleObs": [],
+        "Ex8ParaphraseCanonical.oracleViable": [],
+        "Ex8ParaphraseCanonical.triValuedGuard": [],
+        "Ex8ParaphraseCanonical.wForgedOracle": [],
+        "Ex8ParaphraseCanonical.wHonestOracle": []
+      },
+      "declarations": [
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.scaledK_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_bad",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.split_ok",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.zhWan_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound.block_complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound.pass_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.ff_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.ft_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.tf_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.tt_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.binary_guard_impossible_on_collision",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.cross_channel_xor_witness_separates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.guard12k_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryGuardFailsPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.block.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.pass.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.BinaryVerdict.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonFiberPreserving",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CanonicalVerifierSound.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.Contract12kViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.CrossChannelXorWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.hasReferenceOracle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.latentTruth",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.OracleAmbigWorld.reportedAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SameCanonicalClass",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.scaledK.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.scaledK.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.splitTranches.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.splitTranches.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.usd.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.usd.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.zhWanTenths.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.SurfaceAmount.zhWanTenths.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.block.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.openLocus.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.pass.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.TriVerdict.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.canonicalAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.guard12k",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqBinaryVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqOracleAmbigWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqOracleAmbigWorld.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqSurfaceAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqSurfaceAmount.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instDecidableEqTriVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprBinaryVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprBinaryVerdict.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprOracleAmbigWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprOracleAmbigWorld.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprSurfaceAmount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprSurfaceAmount.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprTriVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.instReprTriVerdict.repr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.oracleObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.oracleViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.triValuedGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.wForgedOracle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "Ex8ParaphraseCanonical.wHonestOracle",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "Ex8ParaphraseCanonical.OracleAmbigWorld.mk.injEq": [
+          "propext"
+        ],
+        "Ex8ParaphraseCanonical.SurfaceAmount.scaledK.injEq": [
+          "propext"
+        ],
+        "Ex8ParaphraseCanonical.SurfaceAmount.splitTranches.injEq": [
+          "propext"
+        ],
+        "Ex8ParaphraseCanonical.SurfaceAmount.usd.injEq": [
+          "propext"
+        ],
+        "Ex8ParaphraseCanonical.SurfaceAmount.zhWanTenths.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "LanguageEmergenceGrounding",
+      "file": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
+      "sha256": "5a82425d358ecddf3d96f2747e0ff390a1382473332f19cc9c74f5eed85a0256",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LanguageEmergenceGrounding.CanonicalizationDichotomy",
         "LanguageEmergenceGrounding.CompositionalBottleneck",
         "LanguageEmergenceGrounding.DeterministicGroundingBridge",
         "LanguageEmergenceGrounding.KernelBridge",
         "LanguageEmergenceGrounding.MultiGenCorpusRenewal"
       ],
-      "transitive_import_count": 604,
+      "transitive_import_count": 605,
       "total_env_constants": 18,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 4,
@@ -3191,6 +3890,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 154,
-  "total_authored_declarations": 498
+  "total_authored_theorems": 176,
+  "total_authored_declarations": 607
 }

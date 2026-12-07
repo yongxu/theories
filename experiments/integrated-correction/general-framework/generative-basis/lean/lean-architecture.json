@@ -151,13 +151,11 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence",
         "TypeIIIQNEC",
-        "NonlinearNullConeGravity",
         "Wall2QuantumGravityNoGo",
-        "LorentzianSplittingTheorem",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC"
+        "ApproxHSMIAndFiniteCapacityQNEC",
+        "LorentzianSpacetimeGravity"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -203,13 +201,11 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence",
         "TypeIIIQNEC",
-        "NonlinearNullConeGravity",
         "Wall2QuantumGravityNoGo",
-        "LorentzianSplittingTheorem",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC"
+        "ApproxHSMIAndFiniteCapacityQNEC",
+        "LorentzianSpacetimeGravity"
       ]
     },
     "L1-L3-constructive": {
@@ -296,13 +292,11 @@
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
-        "CausalMetricEquivalence",
-        "CausalContinuumPreGeometry",
         "FallibleInquiry",
         "RenewalBridge",
         "AttentionCommonsFraming",
-        "DiscreteLorentzianSplitting",
-        "LivingMindMap"
+        "LivingMindMap",
+        "DiscreteCausalSpacetime"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -387,13 +381,11 @@
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
-        "CausalMetricEquivalence",
-        "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
         "RenewalBridge",
         "AttentionCommonsFraming",
-        "DiscreteLorentzianSplitting",
-        "LivingMindMap"
+        "LivingMindMap",
+        "DiscreteCausalSpacetime"
       ],
       "compat_alias_modules": []
     }

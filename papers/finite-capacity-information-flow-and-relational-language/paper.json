@@ -11,6 +11,6 @@
   "manifest_kind": "citations_json_script",
   "manifest": "papers/finite-capacity-information-flow-and-relational-language/citations.json",
   "verifier": "papers/finite-capacity-information-flow-and-relational-language/verify_citations.py",
-  "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, CausalMetricEquivalence 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs.",
+  "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs.",
   "core_topics": "穿透有限容量：贯通涌现引力、非标量表征与可执行关系信息流语言的四条结构不变量（`PP8` · Paper B）"
 }
