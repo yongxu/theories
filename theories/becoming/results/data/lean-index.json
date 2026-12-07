@@ -8635,6 +8635,7 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md",
         "experiments/live-repo-oversight-dogfood-fc2/RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"

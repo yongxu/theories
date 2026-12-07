@@ -7047,6 +7047,12 @@
         "theories/becoming/history/NONINSTRUMENTAL-CONCERN.md"
       ]
     },
+    "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md": {
+      "title": "Live Repository Operational Oversight Prospective Follow-Up Protocol (`FC2`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean"
+      ]
+    },
     "experiments/live-repo-oversight-dogfood-fc2/RESULTS.md": {
       "title": "Live Repository Operational Oversight Prospective Follow-Up Results (`Row FC2`)",
       "local_links": [
