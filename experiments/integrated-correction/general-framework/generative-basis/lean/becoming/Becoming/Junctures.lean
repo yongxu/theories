@@ -143,11 +143,18 @@ theorem loss_passes_juncture_from (returns : Returns P s) :
       | .inr gone => none ⟨x, a, m, Reach.refl P x, step, ⟨as, rest⟩, gone,
           step_back returns back, a, m, step, gone⟩
 
-/-- **Every loss of a returning configuration passes a juncture**, up to double negation. -/
+/-- **Every loss of a returning configuration passes a juncture**, up to double negation (`«失必经机»`). -/
 theorem loss_passes_juncture (returns : Returns P s) {t : S} {as : List A}
     (path : Trace P s as t) (lost : ¬ Reach P t s) :
     ¬¬ ∃ y a z, Reach P s y ∧ P.step y a z ∧ Reach P z t ∧ ¬ Reach P z s ∧ Juncture P s y :=
-  loss_passes_juncture_from returns path (Reach.refl P s) lost
+  fun none =>
+    «失必经机» (returns_iff_reaches.mp returns) (withinClosure_of_trace path)
+        (fun w => lost (reach_iff_withinClosure.mpr w))
+      fun ⟨y, z, sy, ⟨a, step⟩, zt, nz, ⟨y', ⟨a', step'⟩, y's⟩⟩ =>
+        none ⟨y, a, z, reach_iff_withinClosure.mpr sy, step, reach_iff_withinClosure.mpr zt,
+          fun r => nz (reach_iff_withinClosure.mp r),
+          ⟨⟨a', y', step', reach_iff_withinClosure.mpr y's⟩,
+           a, z, step, fun r => nz (reach_iff_withinClosure.mp r)⟩⟩
 
 /-- A returning configuration possibly drawn has, not not, a juncture on its course. -/
 theorem PossiblyDrawn.passes_juncture (returns : Returns P s) (drawn : PossiblyDrawn P s) :

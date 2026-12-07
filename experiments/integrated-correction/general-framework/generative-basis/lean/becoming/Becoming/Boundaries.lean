@@ -434,17 +434,20 @@ theorem bounded_closure_least (rel : F → F → Prop) (center : Pos → F) :
 
 /-- The two scopes. From standpoint `p`, “whatever lies definitely within the self has
 significance”, the operator “however the boundary is drawn” at narrow scope, is the
-presupposition sub-true; “however the boundary is drawn, everything within the self has
-significance”, the operator at wide scope, is the continuation condition at that standpoint. -/
+presupposition sub-true (`«所闭即最狭闭域»`); “however the boundary is drawn, everything within the
+self has significance”, the operator at wide scope, is the continuation condition at that standpoint. -/
 theorem presupposition_scopes (rel : F → F → Prop) (f : F) (sig : Pos → Nat → F → Prop)
     (p : Pos) :
     ((∀ t g, SuperTrue (Boundary rel f) (fun region => region g) → sig p t g) ↔
         SubTrue (Boundary rel f) (SignificantWithin sig p)) ∧
       (SuperTrue (Boundary rel f) (SignificantWithin sig p) ↔ ∀ t g, sig p t g) :=
-  ⟨⟨fun narrow => subTrue_significantWithin_iff.mpr fun t g within =>
-       narrow t g (superTrue_member_iff.mpr within),
-    fun sub t g definite => subTrue_significantWithin_iff.mp sub t g
-       (superTrue_member_iff.mp definite)⟩,
+  ⟨(⟨fun narrow g within t => narrow t g (superTrue_member_iff.mpr within),
+     fun all t g definite => all g (superTrue_member_iff.mp definite) t⟩ :
+      (∀ t g, SuperTrue (Boundary rel f) (fun region => region g) → sig p t g) ↔
+        ∀ g, «所闭» rel f g → ∀ t, sig p t g).trans
+    ((«所闭即最狭闭域» rel f (fun g => ∀ t, sig p t g)).trans
+      ⟨fun ⟨P, closed, holds, within⟩ => ⟨P, ⟨closed, holds⟩, fun g hg t => within g hg t⟩,
+       fun ⟨P, ⟨closed, holds⟩, within⟩ => ⟨P, closed, holds, fun g hg t => within g hg t⟩⟩),
    superTrue_significantWithin_iff (Boundary.whole f)⟩
 
 /-! ## The continuation condition from the presupposition -/
