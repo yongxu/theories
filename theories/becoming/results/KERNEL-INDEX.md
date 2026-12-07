@@ -24,8 +24,8 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `263` (`27+236`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `106` (`4+102`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `265` (`27+238`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `108` (`4+104`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.EvaluativeIndependence` | `mother_kernel` | `103` (`5+98`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.Viability` | `mother_kernel` | `101` (`11+90`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
 | `Becoming.CoreHelpers` | `mother_kernel` | `72` (`35+37`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
@@ -52,7 +52,7 @@
 
 ## 3. Extended Domains Summary (`periphery-manifest.json`)
 
-- **Total active modules:** `147` (`106` Mathlib, `41` non-Mathlib)
+- **Total active modules:** `148` (`107` Mathlib, `41` non-Mathlib)
 
 | Layer | Modules |
 |---|---:|
@@ -60,7 +60,7 @@
 | `L1-L3-constructive` | `85` |
 | `L2-continuous` | `16` |
 | `L3-operator` | `4` |
-| `bridges-domain` | `41` |
+| `bridges-domain` | `42` |
 
 ## 4. Core Subtraction & Refactoring Backlog (Rule 4 / Rule 9)
 

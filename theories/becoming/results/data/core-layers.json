@@ -20,11 +20,11 @@
       "L1-L3-constructive": 85,
       "L2-continuous": 16,
       "L3-operator": 4,
-      "bridges-domain": 41
+      "bridges-domain": 42
     },
-    "mathlib": 106,
+    "mathlib": 107,
     "non_mathlib": 41,
-    "total": 147
+    "total": 148
   },
   "legacy_debt_audit": {
     "legacy_prelude_importers": 52,
@@ -2241,11 +2241,11 @@
       "layer": "mother_kernel",
       "loc": 105,
       "module": "Becoming.FinitePrefixFirewall",
-      "periphery_importers": 102,
+      "periphery_importers": 104,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "theorems": 6,
-      "total_importers": 106
+      "total_importers": 108
     },
     {
       "core_importers": 0,
@@ -3606,11 +3606,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 236,
+      "periphery_importers": 238,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 263
+      "total_importers": 265
     },
     {
       "core_importers": 7,
@@ -8253,11 +8253,11 @@
       "layer": "mother_kernel",
       "loc": 737,
       "module": "Becoming.Kernel.Modal",
-      "periphery_importers": 236,
+      "periphery_importers": 238,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
       "theorems": 67,
-      "total_importers": 263
+      "total_importers": 265
     },
     {
       "core_importers": 4,
@@ -8266,11 +8266,11 @@
       "layer": "mother_kernel",
       "loc": 105,
       "module": "Becoming.FinitePrefixFirewall",
-      "periphery_importers": 102,
+      "periphery_importers": 104,
       "record_bindings": 0,
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
       "theorems": 6,
-      "total_importers": 106
+      "total_importers": 108
     },
     {
       "core_importers": 5,

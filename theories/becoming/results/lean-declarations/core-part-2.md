@@ -3363,6 +3363,21 @@ Contains 25 textual `#print axioms` commands; their results belong to the origin
 
 </details>
 
+<a id="module-974992016cf5"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean`
+
+Imports: `NonlinearNullConeGravity`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-1114c518d8b7"></a>
 
 <details>
