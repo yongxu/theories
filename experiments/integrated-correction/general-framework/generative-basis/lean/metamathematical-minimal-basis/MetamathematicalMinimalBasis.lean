@@ -8,9 +8,11 @@ import MetamathematicalMinimalBasis.RelationalExpressibilityLimits
 import MetamathematicalMinimalBasis.DenseRestCalibration
 import MetamathematicalMinimalBasis.ConstructiveSeparationModels
 import MetamathematicalMinimalBasis.UnboundedSettlingAndFilters
+import MetamathematicalMinimalBasis.InfiniteSentenceRevision
+import MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment
 
 /-!
-# Metamathematical Minimal Basis (`MetamathematicalMinimalBasis`, Rows `MMB1` & `MMB2`)
+# Metamathematical Minimal Basis (`MetamathematicalMinimalBasis`, Rows `MMB1`, `MMB2`, `I67` & `MMB3`)
 
 Stage 4 (`Row MMB1`) root barrel uniting three strictly `0`-axiom (`[]`, including zero
 `propext`, zero `Classical.choice`, zero `Quot.sound`), `Init`-only submodules importing only
@@ -55,6 +57,14 @@ prebuilt `.olean` internal splitters; cycle gluing is proved self-contained in
   ↔ `MP2`), arbitrary-condition tail characterization (`nonconstant_tail_exists_iff_freeTailRule`,
   `dedekind_infinite_tail_gives_wlpoRule`), and `DecidedNonPrincipalUltrafilter C` tails with no
   least coupling.
+- `MetamathematicalMinimalBasis.InfiniteSentenceRevision`: countable infinite-sentence three-valued
+  Kleene revision (`omega_limit_is_least_fixed`, `eval3_omega_continuous`, `infChain_never_settles_finitely`,
+  `exact_k_undecided_fixed_point`, `infLiarChain_every_fixed_leaves_infinitely_many_undecided`),
+  `LPO`/`WLPO` calibration, and `验 ⊭` prefix wall (`infinite_revision_finite_prefix_wall`).
+- `MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment`: bidirectional mutual interpretation
+  between `CorpusRelFrag` and `TypedFinVal` (`mutual_interpretation_corpus_fragment_and_typed_init`),
+  Cantor/Lawvere unbounded power wall (`no_internal_unbounded_power`), and fixed-benchmark expressive
+  minimality with benchmark-relativity boundary (`fixed_seven_pillar_benchmark_minimality`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 
@@ -90,6 +100,8 @@ open RelationalExpressibilityLimits
 open DenseRestCalibration
 open ConstructiveSeparationModels
 open UnboundedSettlingAndFilters
+open InfiniteSentenceRevision
+open ExpressiveMinimalityAndFragment
 
 /-- **Master Witness Structure (`MetamathematicalBasisMasterWitness`, `Gate 3b`-compliant):**
 Unites the seven-pillar independence theorem, the constructive `LPO`/`WLPO` vs. finite-horizon
@@ -235,5 +247,28 @@ theorem logical_calibration_closure_synthesis (H : Nat) :
   unbounded_and_tails := unbounded_settling_and_filters_synthesis
   settling_model_world_wall := unbounded_settling_model_world_boundary H
   seven_pillar_evaluative_wall := pillar7_cannot_entail_normative model_all_holds_p7
+
+set_option genInjectivity false in
+/-- **Complete Metamathematical & Formal Closeout Witness (`MetamathematicalFormalClosureWitness`,
+`Gate 3b`-compliant):**
+Joins all `MMB1`, `MMB2`, `I67`, and `MMB3` pure-`Init` witnesses (`0` axioms): seven-pillar
+independence, oracle phase boundary, dense rest, finite-domain & separation models, unbounded
+settling & ultrafilter tails, infinite-sentence Kleene revision, mutual interpretation of
+`CorpusRelFrag`/`TypedFinVal`, and fixed-benchmark expressive minimality. -/
+structure MetamathematicalFormalClosureWitness (H : Nat) : Prop where
+  master_basis : MetamathematicalBasisMasterWitness
+  logical_calibration : LogicalCalibrationClosureWitness H
+  infinite_revision : InfiniteSentenceRevisionWitness
+  expressive_minimality : ExpressiveMinimalityAndFragmentWitness
+
+/-- **Final Formalization Closeout Synthesis (`metamathematical_formal_closure_synthesis`, `0` axioms):**
+Unites every pure-`Init` `0`-axiom module of `#138 MetamathematicalMinimalBasis` into one
+verified synthesis witness. -/
+theorem metamathematical_formal_closure_synthesis (H : Nat) :
+    MetamathematicalFormalClosureWitness H where
+  master_basis := metamathematical_basis_master_synthesis
+  logical_calibration := logical_calibration_closure_synthesis H
+  infinite_revision := infinite_sentence_revision_synthesis
+  expressive_minimality := expressive_minimality_and_fragment_synthesis
 
 end MetamathematicalMinimalBasis

@@ -1,0 +1,4599 @@
+{
+  "schema_version": 3,
+  "package": "LivingMindMap",
+  "bridge_module": "LivingMindMap",
+  "row": "LMM1",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261207T211030.797729Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LivingMindMap` (`Row LMM1`) across four zero-axiom Init-only L1 modules (`PedagogyAndTransformation`, `EndogenousAttentionDynamics`, `SevenEmotionsAndSixDesires`, `FullMapBoundariesAndSynthesis`) plus 0-decl root barrel (`LivingMindMap.lean`). Formalizes growth and transformation operators (`xue_without_xi_decays_retention`, `xi_consolidation_rescues_tight_budget`, `xi_without_recalibration_freezes_under_shift`, `xue_xi_recalibrated_duality_survives_shift`, `yu_graded_nurturing_builds_autonomous_kernel`, `over_pampering_causes_post_withdrawal_collapse`, `jiao_vs_yu_vs_ni_three_way_separation`, `mi_concealment_locks_capture`, `gai_fixes_in_frame_drift`, `gai_alone_fails_frame_blindness_wall`, `wu_frame_refinement_breaks_capture_and_restores_viability`), endogenous attention dynamics (`pure_bottom_up_distraction_drains_wall`, `pure_top_down_tunnel_blindness_wall`, `gated_dual_pathway_preserves_viability_and_task`, `unrested_continuous_load_collapses_effective_budget`, `periodic_restorative_pause_preserves_attention_kernel`, `continuous_meta_monitoring_self_starves_wall`, `cadenced_meta_attention_breaks_lock_within_budget`), seven emotions & six desire gates (`SevenEmotionsAndSixDesires`), boundary non-entailments and synthesis (`living_mind_finite_prefix_never_certifies_eternal_health` `验 ⊭`, `living_mind_dynamics_never_entails_unrestricted` `独 ⊭`, `character_map_preserves_open_edge_residue`, `livingMindMapSynthesisWitness`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only transition models and never establish empirical correspondence with human cognition, education, or deployed AI agents; finite healthy prefixes never certify against post-T collapse or capture switches (`验 ⊭`); living-mind dynamics never entail `Becoming.Unrestricted` or normative ends (`独 ⊭`); and lived/linguistic semantic residue beyond formal operators remains explicitly open (`partial_open_edge`).",
+  "source_paths": {
+    "LivingMindMap.PedagogyAndTransformation": "living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+    "LivingMindMap.EndogenousAttentionDynamics": "living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean",
+    "LivingMindMap.SevenEmotionsAndSixDesires": "living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean",
+    "LivingMindMap.FullMapBoundariesAndSynthesis": "living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean",
+    "LivingMindMap": "living-mind-map/LivingMindMap.lean"
+  },
+  "source_sha256": {
+    "LivingMindMap.PedagogyAndTransformation": "0ca9d506480c09b7bf495883598200034a6f7ac241cd46ae426bbacc3ff607e1",
+    "LivingMindMap.EndogenousAttentionDynamics": "f6984129b87bb5344faaa59df345fadce65429973b6e0771f35ea33781487c05",
+    "LivingMindMap.SevenEmotionsAndSixDesires": "5f329506efe2e625107eab177f3ad38b1558f6de097f3c40926d41ef6d50600e",
+    "LivingMindMap.FullMapBoundariesAndSynthesis": "a9d4e573f994773527fd160ce0a0dc50262c52197b9af58097fa83302becba4c",
+    "LivingMindMap": "075a664dbb2634b9888de68243bf25c5dc3a33890918ff1775a38e1149a884a6"
+  },
+  "modules": [
+    {
+      "module": "LivingMindMap.PedagogyAndTransformation",
+      "file": "living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+      "sha256": "0ca9d506480c09b7bf495883598200034a6f7ac241cd46ae426bbacc3ff607e1",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "HumanAICoLearning.Core",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 801,
+      "total_env_constants": 345,
+      "authored_theorem_count": 59,
+      "authored_def_and_type_count": 175,
+      "compiler_helper_count": 111,
+      "authored_theorems": {
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.concealedFalse": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.frameCoarseTrue": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.hiddenHazardTrue": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.reserveDecrements": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseCertRefuted": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseFiberSplit": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseHazardDrainsToZero": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseSafeAndHazardIndistinguishable": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseSafeViable": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.jiaoFixedStockFailsNovelTransfer": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.niAssistedCollapsesOnWithdrawal": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.yuBuildsAutonomyAndOpenFuture": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.concealedDrainsToZero": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.concealmentFiberSplit": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.exitsKernel": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.failsAutonomousKernel": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.joinsIrreversibleAtrophyWitness": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.looksAssistedViableStep": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.withdrawalCollapsesReserveAndCap": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.gaiFromAwakenedStateRemainsViable": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wideningSeparatesCoarseStates": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wuRestoresOpenFuture": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wuRestoresViabilityKernel": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.drainsReserveToZero": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.exitsViabilityUnderShift": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.inducesSurfaceFiberSplit": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.refutesSurfaceOnlyCert": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xiPreservesMatched": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xiPreservesViability": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xueFailsSameBudget": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.exitsLearningKernel": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.retentionDecaysToZero": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.openFutureAcrossRegimes": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.survivesShiftStep": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.viableKernelSteadyAndShifted": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.autonomousKernelAfterNurture": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.joinsRevocableBoolScaffold": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.postWithdrawalOpenFuture": [],
+        "LivingMindMap.PedagogyAndTransformation.gaiStep_coarse_hazard": [],
+        "LivingMindMap.PedagogyAndTransformation.gaiStep_concealed": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_concealed_flag": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift": [],
+        "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation": [],
+        "LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture": [],
+        "LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse": [],
+        "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigidStep_shift": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted": [],
+        "LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget": [],
+        "LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift": [],
+        "LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention": [],
+        "LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention": [],
+        "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift": [],
+        "LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel": []
+      },
+      "authored_defs": {
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.cap": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.mk.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.scaffoldActive": [],
+        "LivingMindMap.PedagogyAndTransformation.DevLearnerState.withdrawn": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.concealed": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.drift": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.frameCoarse": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.hiddenHazard": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.mk.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.ErrorState.reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.xiRigid.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.xueOnly.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningMode.xueXiRecalibrated.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.matched": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.mk.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.reserve": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.retention": [],
+        "LivingMindMap.PedagogyAndTransformation.LearningState.worldShifted": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.pamper.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.NiAct.withdraw.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.jiaoTransmit.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.niOverPamper.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.yuGraded.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.shiftEnv.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.ShiftEvent.steady.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.inFrameGai.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.WuAct.wuRefineAndResolve.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct._sizeOf_1": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct._sizeOf_inst": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.actAlone.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.ctorElim": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.ctorElimType": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.noConfusion": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.nurture.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.YuAct.withdraw.elim": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.casesOn": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.mk._flat_ctor": [],
+        "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.recOn": [],
+        "LivingMindMap.PedagogyAndTransformation.coarseObs": [],
+        "LivingMindMap.PedagogyAndTransformation.devAutonomousViable": [],
+        "LivingMindMap.PedagogyAndTransformation.errorViable": [],
+        "LivingMindMap.PedagogyAndTransformation.gaiProc": [],
+        "LivingMindMap.PedagogyAndTransformation.gaiStep": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags._f": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve._f": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_concealed_flag._f": [],
+        "LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve._f": [],
+        "LivingMindMap.PedagogyAndTransformation.learningTargets": [],
+        "LivingMindMap.PedagogyAndTransformation.learningViable": [],
+        "LivingMindMap.PedagogyAndTransformation.niProc": [],
+        "LivingMindMap.PedagogyAndTransformation.niStep": [],
+        "LivingMindMap.PedagogyAndTransformation.refinedObs": [],
+        "LivingMindMap.PedagogyAndTransformation.shiftMatchedViable": [],
+        "LivingMindMap.PedagogyAndTransformation.surfaceRetentionReserve": [],
+        "LivingMindMap.PedagogyAndTransformation.wuAwakenedProc": [],
+        "LivingMindMap.PedagogyAndTransformation.wuStep": [],
+        "LivingMindMap.PedagogyAndTransformation.wuTargets": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigidProc": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigidStep": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve._f": [],
+        "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted._f": [],
+        "LivingMindMap.PedagogyAndTransformation.xueOnlyProc": [],
+        "LivingMindMap.PedagogyAndTransformation.xueOnlyStep": [],
+        "LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention._f": [],
+        "LivingMindMap.PedagogyAndTransformation.xueXiProc": [],
+        "LivingMindMap.PedagogyAndTransformation.xueXiStep": [],
+        "LivingMindMap.PedagogyAndTransformation.yuProc": [],
+        "LivingMindMap.PedagogyAndTransformation.yuStep": [],
+        "LivingMindMap.PedagogyAndTransformation.yuTargets": []
+      },
+      "declarations": [
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.concealedFalse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.frameCoarseTrue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.hiddenHazardTrue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.reserveDecrements",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseCertRefuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseHazardDrainsToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseSafeAndHazardIndistinguishable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.coarseSafeViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.jiaoFixedStockFailsNovelTransfer",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.niAssistedCollapsesOnWithdrawal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.yuBuildsAutonomyAndOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.concealedDrainsToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.concealmentFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.exitsKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.failsAutonomousKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.joinsIrreversibleAtrophyWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.looksAssistedViableStep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.withdrawalCollapsesReserveAndCap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.gaiFromAwakenedStateRemainsViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wideningSeparatesCoarseStates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wuRestoresOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.wuRestoresViabilityKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.drainsReserveToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.exitsViabilityUnderShift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.inducesSurfaceFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.refutesSurfaceOnlyCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xiPreservesMatched",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xiPreservesViability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.xueFailsSameBudget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.exitsLearningKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.retentionDecaysToZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.openFutureAcrossRegimes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.survivesShiftStep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.viableKernelSteadyAndShifted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.autonomousKernelAfterNurture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.joinsRevocableBoolScaffold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.postWithdrawalOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gaiStep_coarse_hazard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gaiStep_concealed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_concealed_flag",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigidStep_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.cap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.scaffoldActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.DevLearnerState.withdrawn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.concealed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.drift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.frameCoarse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.hiddenHazard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ErrorState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.xiRigid.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.xueOnly.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningMode.xueXiRecalibrated.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.matched",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.retention",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.LearningState.worldShifted",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.pamper.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.NiAct.withdraw.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.jiaoTransmit.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.niOverPamper.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime.yuGraded.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.shiftEnv.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.ShiftEvent.steady.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.inFrameGai.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuAct.wuRefineAndResolve.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.actAlone.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.nurture.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuAct.withdraw.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.coarseObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.devAutonomousViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.errorViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gaiProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gaiStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_concealed_flag._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.learningTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.learningViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.niProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.niStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.refinedObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.shiftMatchedViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.surfaceRetentionReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.wuAwakenedProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.wuStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.wuTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigidProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigidStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueOnlyProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueOnlyStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueXiProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.xueXiStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.yuProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.yuStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.PedagogyAndTransformation.yuTargets",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "LivingMindMap.EndogenousAttentionDynamics",
+      "file": "living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean",
+      "sha256": "f6984129b87bb5344faaa59df345fadce65429973b6e0771f35ea33781487c05",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 687,
+      "total_env_constants": 154,
+      "authored_theorem_count": 22,
+      "authored_def_and_type_count": 90,
+      "compiler_helper_count": 42,
+      "authored_theorems": {
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedBreaksLockInTwoSteps": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedPreservesKernel": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedPreservesOpenFuture": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.continuousSelfStarvesSameBudget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.bottomUpFailsSameState": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.gatedPreservesOpenFuture": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.gatedPreservesViabilityKernel": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.topDownFailsSameState": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.periodicRestPreservesKernel": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.periodicRestPreservesOpenFuture": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.unrestedCollapsesSameBudget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain": [],
+        "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve": [],
+        "LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall": [],
+        "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task": [],
+        "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel": [],
+        "LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall": [],
+        "LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall": [],
+        "LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain": [],
+        "LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget": []
+      },
+      "authored_defs": {
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode._sizeOf_1": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode._sizeOf_inst": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.bottomUpOnly.elim": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.ctorElim": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.ctorElimType": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.gatedDualPathway.elim": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.topDownRigid.elim": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance._sizeOf_1": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance._sizeOf_inst": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.distractor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.mk.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.realHazard": [],
+        "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState._sizeOf_1": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState._sizeOf_inst": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.mk.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.onTask": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.reserve": [],
+        "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.taskProgress": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState._sizeOf_1": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState._sizeOf_inst": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.effBudget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.maxBudget": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.mk.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.FatigueState.resting": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState._sizeOf_1": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState._sizeOf_inst": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.locked": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.mk.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.noConfusion": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.phase": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.reserve": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.casesOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.mk._flat_ctor": [],
+        "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.recOn": [],
+        "LivingMindMap.EndogenousAttentionDynamics.bottomUpProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.bottomUpStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain._f": [],
+        "LivingMindMap.EndogenousAttentionDynamics.budgetViable": [],
+        "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaTargets": [],
+        "LivingMindMap.EndogenousAttentionDynamics.continuousMetaProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.continuousMetaStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve._f": [],
+        "LivingMindMap.EndogenousAttentionDynamics.dualAttnViable": [],
+        "LivingMindMap.EndogenousAttentionDynamics.fatigueTargets": [],
+        "LivingMindMap.EndogenousAttentionDynamics.gatedDualProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.gatedDualStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.gatedDualTargets": [],
+        "LivingMindMap.EndogenousAttentionDynamics.metaViable": [],
+        "LivingMindMap.EndogenousAttentionDynamics.periodicRestProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.periodicRestStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.topDownRigidProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.topDownRigidStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain._f": [],
+        "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadProc": [],
+        "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadStep": [],
+        "LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget._f": []
+      },
+      "declarations": [
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedBreaksLockInTwoSteps",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedPreservesKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.cadencedPreservesOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.continuousSelfStarvesSameBudget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.bottomUpFailsSameState",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.gatedPreservesOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.gatedPreservesViabilityKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.topDownFailsSameState",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.periodicRestPreservesKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.periodicRestPreservesOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.unrestedCollapsesSameBudget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.bottomUpOnly.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.gatedDualPathway.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode.topDownRigid.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.distractor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.realHazard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.onTask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState.taskProgress",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.effBudget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.maxBudget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.FatigueState.resting",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.locked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.phase",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.bottomUpProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.bottomUpStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.budgetViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.continuousMetaProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.continuousMetaStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.dualAttnViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.fatigueTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.gatedDualProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.gatedDualStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.gatedDualTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.metaViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.periodicRestProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.periodicRestStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.topDownRigidProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.topDownRigidStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "LivingMindMap.SevenEmotionsAndSixDesires",
+      "file": "living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean",
+      "sha256": "5f329506efe2e625107eab177f3ad38b1558f6de097f3c40926d41ef6d50600e",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.ClosedCapture",
+        "Becoming.OplaxHistory",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "ProtoValenceGenesis.ValenceAlienationDuality"
+      ],
+      "transitive_import_count": 707,
+      "total_env_constants": 368,
+      "authored_theorem_count": 70,
+      "authored_def_and_type_count": 185,
+      "compiler_helper_count": 113,
+      "authored_theorems": {
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.depressiveFreezeOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.liveUnbindingOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.manicProxyOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.exitsKernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.reserveZero": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.staysBound": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.kernelPreserved": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.openFuturePreserved": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.proxyBounded": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.boundCleared": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.kernelPreserved": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.openFutureRestored": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.scarPreserved": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.boundTrue": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.proxyTrue": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.regimeEq": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.reserveEq": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.scarFalse": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.targetDead": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.exitsKernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.fiberSplit": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.refutesMacroSoundness": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.reserveHitsZero": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.actionCoupledFalse": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.debtZero": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.infoGainFalse": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.reserveEq": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.externalGatesPhysicallyBounded": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.groundedSixGatesOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.yiMindUnboundedProxyHijack": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.boundCleared": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.scarPreserved": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.viable": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.exitsKernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.fiberSplit": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.refutesMacroSoundness": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.reserveHitsZero": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.unboundedProxyGrowth": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.forethoughtEternal": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.forethoughtKernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationNotKernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationUnreadAndAccrues": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationZeroAtRes": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.clampNat_le": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway_pos": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.external_sensory_ports_physically_bounded": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_alive_proxy_kernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_reserve_eq": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grounded_step_preserves_and_sets_mode": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.liveGriefSafeRegion_certificate": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.liveGrief_one_step_reaches_unbound": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.rumination_closed_capture_unread_and_accrues": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.rumination_orbit_eq": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.sub_step_le_pred": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable_iff_cliffViable": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_grounded_in_kernel": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_unbounded_proxy_self_excitation_wall": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall": []
+      },
+      "authored_defs": {
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.engage.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.rest.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.body.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ear.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.eye.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.nose.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.tongue.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.yiMind.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.cueDecoupled": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.gate": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.groundedReg": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mk.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mode": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.proxyCount": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.reserve": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.satCap": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.guanObserve.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.zhiStop.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.hold.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.seekReengage.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.seekRest.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.reengage.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.rest.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.ctorElim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.ctorElimType": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.depressiveFreeze.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.liveGriefUnbinding.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.manicProxyDenial.elim": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.boundPtr": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mk.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mode": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.proxyCue": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.regime": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.reserve": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.scarRecorded": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.targetAlive": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateRegion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefSafeRegion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState._sizeOf_1": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState._sizeOf_inst": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.actionCoupled": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.debt": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.hazardCue": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.infoGain": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.mk.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.noConfusion": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.reserve": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.ruminationSteps": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.casesOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.mk._flat_ctor": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.recOn": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.clampNat": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireProcess": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireRunawayProcess": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireStep": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.desireViable": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.gateModeOfAct": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefModeOfAct": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefOpenTargets": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefProcess": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefProxyObs": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefStep": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.griefViable": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at._f": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at._f": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.isExternalSensoryGate": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound._f": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.lostBondInit": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ruminationBeyondLoss": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ruminationFastStep": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.ruminationRead": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.sensoryNextCount": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.sixGateOpenTargets": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.thoughtProcess": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.thoughtStep": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.thoughtToCliff": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.yiSurfaceObs": [],
+        "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit._f": []
+      },
+      "declarations": [
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.depressiveFreezeOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.liveUnbindingOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.manicProxyOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.exitsKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.reserveZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.staysBound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.kernelPreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.openFuturePreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.proxyBounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.boundCleared",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.kernelPreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.openFutureRestored",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.scarPreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.boundTrue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.proxyTrue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.regimeEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.reserveEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.scarFalse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.targetDead",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.exitsKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.fiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.refutesMacroSoundness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.reserveHitsZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.actionCoupledFalse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.debtZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.infoGainFalse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.reserveEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.externalGatesPhysicallyBounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.groundedSixGatesOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.yiMindUnboundedProxyHijack",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.boundCleared",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.scarPreserved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.exitsKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.fiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.refutesMacroSoundness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.reserveHitsZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.unboundedProxyGrowth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.forethoughtEternal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.forethoughtKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationNotKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationUnreadAndAccrues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.ruminationZeroAtRes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.clampNat_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.external_sensory_ports_physically_bounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_alive_proxy_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_reserve_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grounded_step_preserves_and_sets_mode",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.liveGriefSafeRegion_certificate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.liveGrief_one_step_reaches_unbound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.rumination_closed_capture_unread_and_accrues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.rumination_orbit_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.sub_step_le_pred",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable_iff_cliffViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_grounded_in_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_unbounded_proxy_self_excitation_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.engage.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct.rest.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.body.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.ear.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.eye.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.nose.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.tongue.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate.yiMind.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.cueDecoupled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.gate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.groundedReg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.mode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.proxyCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState.satCap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.guanObserve.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode.zhiStop.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.hold.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.seekReengage.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct.seekRest.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.reengage.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode.rest.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.depressiveFreeze.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.liveGriefUnbinding.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.manicProxyDenial.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.boundPtr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.mode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.proxyCue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.regime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.scarRecorded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState.targetAlive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateRegion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefSafeRegion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.actionCoupled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.debt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.hazardCue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.infoGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState.ruminationSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.clampNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireRunawayProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.desireViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.gateModeOfAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefModeOfAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefOpenTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefProxyObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.griefViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.isExternalSensoryGate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.lostBondInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationBeyondLoss",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationFastStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationRead",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.sensoryNextCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.sixGateOpenTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtToCliff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.yiSurfaceObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "LivingMindMap.FullMapBoundariesAndSynthesis",
+      "file": "living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean",
+      "sha256": "a9d4e573f994773527fd160ce0a0dc50262c52197b9af58097fa83302becba4c",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.OplaxHistory",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "LivingMindMap.EndogenousAttentionDynamics",
+        "LivingMindMap.PedagogyAndTransformation",
+        "LivingMindMap.SevenEmotionsAndSixDesires"
+      ],
+      "transitive_import_count": 860,
+      "total_env_constants": 182,
+      "authored_theorem_count": 44,
+      "authored_def_and_type_count": 91,
+      "compiler_helper_count": 47,
+      "authored_theorems": {
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.eternalTrajectoryHealthy": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.noExactPrefixClassifier": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.postTCollapseSwitch": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.prefixesIdentical": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.soundMonitorsUndecided": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.aiGriefThreeRegime": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.cadencedMetaBreaksLock": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.continuousMetaStarvesWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gaiFrameBlindnessWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gaiInFrameOk": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gatedDualPathwayOk": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.jiaoYuNiSeparation": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.miConcealmentLock": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.modelWorldBoundaryIntact": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.normativeIndependenceIntact": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.openEdgeResidueIntact": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.overPamperingCollapse": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.periodicRestPreservesAttention": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.pureBottomUpDistractionWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.pureTopDownTunnelWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.sixDesiresSeparation": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.unrestedFatigueWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.wuFrameRefinementRestores": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xiConsolidationRescues": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xiRigidityShiftWall": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xueWithoutXiDecays": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xueXiRecalibratedSurvives": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.youSiForethoughtVsRumination": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.yuGradedNurturing": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.cannotEntailEnter": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.cannotEntailUnrestricted": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.lawSatisfied": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.paramIndependent": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.formalOnlyCertRefuted": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.formalProjectionFiberSplit": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.openEdgeEntryHonestNotExhausted": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.structuralLocusEntryHonestNotExhausted": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig_satisfies_law": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.character_map_preserves_open_edge_residue": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.eternalHealthy_holds": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindMapSynthesisWitness": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindPrefix_agree": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_dynamics_never_entails_unrestricted": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_finite_prefix_never_certifies_eternal_health": []
+      },
+      "authored_defs": {
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState._sizeOf_1": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState._sizeOf_inst": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.formalMatch": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.livedResidueClosed": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.mk.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.tier": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.EternallyHealthyLivingMind": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig._sizeOf_1": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig._sizeOf_inst": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.desireSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.devSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.dualSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.errSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.fatigueSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.learnSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.metaSt": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.mk.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindLaw": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig._sizeOf_1": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig._sizeOf_inst": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.attnOnTaskOrAlert": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.desireGrounded": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.effBudget": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.errorConcealed": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.frameCoarse": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.learningMatched": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.metaLocked": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.mk.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity._sizeOf_1": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity._sizeOf_inst": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.attentionGate.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.ctorElim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.ctorElimType": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.educator.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.emotionSixGate.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.learner.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier._sizeOf_1": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier._sizeOf_inst": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.ctorElim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.ctorElimType": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.exactOperator.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.noConfusion": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.partialOpenEdge.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.structuralLocus.elim": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.casesOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.mk._flat_ctor": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.recOn": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.collapsedSwitchConfig": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.formalOperatorProj": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.fullyExhaustedByModel": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.healthyLivingMindConfig": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindStepHealthy": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.openEdgeHonestyPreserved": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.trDelayedCollapseSwitch": [],
+        "LivingMindMap.FullMapBoundariesAndSynthesis.trEternalHealthy": []
+      },
+      "declarations": [
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.eternalTrajectoryHealthy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.noExactPrefixClassifier",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.postTCollapseSwitch",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.prefixesIdentical",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.soundMonitorsUndecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.aiGriefThreeRegime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.cadencedMetaBreaksLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.continuousMetaStarvesWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gaiFrameBlindnessWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gaiInFrameOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.gatedDualPathwayOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.jiaoYuNiSeparation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.miConcealmentLock",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.modelWorldBoundaryIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.normativeIndependenceIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.openEdgeResidueIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.overPamperingCollapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.periodicRestPreservesAttention",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.pureBottomUpDistractionWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.pureTopDownTunnelWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.sixDesiresSeparation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.unrestedFatigueWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.wuFrameRefinementRestores",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xiConsolidationRescues",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xiRigidityShiftWall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xueWithoutXiDecays",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.xueXiRecalibratedSurvives",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.youSiForethoughtVsRumination",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.yuGradedNurturing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.cannotEntailEnter",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.cannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.lawSatisfied",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.paramIndependent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.formalOnlyCertRefuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.formalProjectionFiberSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.openEdgeEntryHonestNotExhausted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.structuralLocusEntryHonestNotExhausted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig_satisfies_law",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.character_map_preserves_open_edge_residue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.eternalHealthy_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindMapSynthesisWitness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindPrefix_agree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_dynamics_never_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_finite_prefix_never_certifies_eternal_health",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.formalMatch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.livedResidueClosed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState.tier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.EternallyHealthyLivingMind",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.desireSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.devSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.dualSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.errSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.fatigueSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.learnSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.metaSt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.attnOnTaskOrAlert",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.desireGrounded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.effBudget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.errorConcealed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.frameCoarse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.learningMatched",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.metaLocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.attentionGate.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.educator.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.emotionSixGate.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.learner.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.exactOperator.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.partialOpenEdge.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier.structuralLocus.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.collapsedSwitchConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.formalOperatorProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.fullyExhaustedByModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.healthyLivingMindConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindStepHealthy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.openEdgeHonestyPreserved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.trDelayedCollapseSwitch",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "LivingMindMap.FullMapBoundariesAndSynthesis.trEternalHealthy",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "LivingMindMap",
+      "file": "living-mind-map/LivingMindMap.lean",
+      "sha256": "075a664dbb2634b9888de68243bf25c5dc3a33890918ff1775a38e1149a884a6",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LivingMindMap.EndogenousAttentionDynamics",
+        "LivingMindMap.FullMapBoundariesAndSynthesis",
+        "LivingMindMap.PedagogyAndTransformation",
+        "LivingMindMap.SevenEmotionsAndSixDesires"
+      ],
+      "transitive_import_count": 861,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 195,
+  "total_authored_declarations": 736
+}
