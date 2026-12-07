@@ -13,30 +13,30 @@ step 为 由 S 至 由 A 至 由 S 至 命。
 nil (s 为 S) 为 Trace.{u, v} S A P s (List.nil.{v} A) s、 cons (s 为 S) (m 为 S) (t 为 S) (a 为 A) (as 为 List.{v} A) (hs 为 @Process.step.{u, v} S A P s a m) (ht 为 Trace.{u, v} S A P m as t) 为 Trace.{u, v} S A P s (List.cons.{v} A a as) t。
 型 Le (n 为 数) 为 由 数 至 命 曰
 refl 为 Le n n、 step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
-定 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 曰
-@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq。
-定 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 曰
-eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x)。
-定 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 曰
-eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1。
-定 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 曰
-并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h。
-定 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 曰
-并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h。
-定 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 曰
-Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx。
-定 and_elim (A 为 命) (B 为 命) (G 为 命) (h 为 并 A B) (k 为 A 即 B 即 G) 为 G 曰
-并之归 A B (函 (_ 为 并 A B) => G) k h。
-定 iff_refl (P 为 命) 为 (P ↔ P) 曰
-@并证 (P 即 P) (P 即 P) (函 (h 为 P) => h) (函 (h 为 P) => h)。
-定 iff_symm (P 为 命) (Q 为 命) (h 为 P ↔ Q) 为 (Q ↔ P) 曰
-@并证 (Q 即 P) (P 即 Q) (sndP (P 即 Q) (Q 即 P) h) (fstP (P 即 Q) (Q 即 P) h)。
-定 iff_trans (P 为 命) (Q 为 命) (R 为 命) (h1 为 P ↔ Q) (h2 为 Q ↔ R) 为 (P ↔ R) 曰
-@并证 (P 即 R) (R 即 P) (函 (p 为 P) => (fstP (Q 即 R) (R 即 Q) h2) ((fstP (P 即 Q) (Q 即 P) h1) p)) (函 (r 为 R) => (sndP (P 即 Q) (Q 即 P) h1) ((sndP (Q 即 R) (R 即 Q) h2) r))。
-定 le_of_succ_le (n 为 数) (m 为 数) (h 为 Le (继 n) m) 为 Le n m 曰
-Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h。
-定 le_trans (n 为 数) (m 为 数) (k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 曰
-Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2。
+律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
+律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+律 and_elim (A 为 命) (B 为 命) (G 为 命) (h 为 并 A B) (k 为 A 即 B 即 G) 为 G 证
+  确 (并之归 A B (函 (_ 为 并 A B) => G) k h)。
+律 iff_refl (P 为 命) 为 (P ↔ P) 证
+  确 (@并证 (P 即 P) (P 即 P) (函 (h 为 P) => h) (函 (h 为 P) => h))。
+律 iff_symm (P 为 命) (Q 为 命) (h 为 P ↔ Q) 为 (Q ↔ P) 证
+  确 (@并证 (Q 即 P) (P 即 Q) (sndP (P 即 Q) (Q 即 P) h) (fstP (P 即 Q) (Q 即 P) h))。
+律 iff_trans (P 为 命) (Q 为 命) (R 为 命) (h1 为 P ↔ Q) (h2 为 Q ↔ R) 为 (P ↔ R) 证
+  确 (@并证 (P 即 R) (R 即 P) (函 (p 为 P) => (fstP (Q 即 R) (R 即 Q) h2) ((fstP (P 即 Q) (Q 即 P) h1) p)) (函 (r 为 R) => (sndP (P 即 Q) (Q 即 P) h1) ((sndP (Q 即 R) (R 即 Q) h2) r)))。
+律 le_of_succ_le (n 为 数) (m 为 数) (h 为 Le (继 n) m) 为 Le n m 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h)。
+律 le_trans (n 为 数) (m 为 数) (k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 证
+  确 (Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2)。
 // 1. 统一关系模态必算（Box & Closed）
 定 Box.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰
 凡 (y 为 S)，R x y 即 P y。
@@ -175,5 +175,5 @@ Exists.{succ u} S (函 (y 为 S) => 并 (R1 x y) (R2 y z))。
 律 lfp_box_nonrecurrent.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (g 为 由 数 至 S) (T 为 数) (hLfp 为 Lfp.{u} S (Box.{u} S R) (g T)) 为 非 (凡 (N 为 数)，Le T N 即 非 (非 (Exists.{1} 数 (函 (t 为 数) => 并 (Le N t) (R (g N) (g (继 t))))))) 证
 入 hRec、 确 (hLfp (函 (x 为 S) => 凡 (T' 为 数)，g T' 同于 x 即 (凡 (N 为 数)，Le T' N 即 非 (非 (Exists.{1} 数 (函 (t 为 数) => 并 (Le N t) (R (g N) (g (继 t))))))) 即 悖) (函 x hBox T' hx hRec' => hRec' T' (Le.refl T') (函 hEx => ex_elim.{1} 数 (函 (t 为 数) => 并 (Le T' t) (R (g T') (g (继 t)))) 悖 hEx (函 t ht => hBox (g (继 t)) (eq_subst.{u} S (函 (z 为 S) => R z (g (继 t))) (g T') x hx (sndP (Le T' t) (R (g T') (g (继 t))) ht)) (继 t) (@自同.{succ u} S (g (继 t))) (函 N hN => hRec' N (le_trans T' t N (fstP (Le T' t) (R (g T') (g (继 t))) ht) (le_of_succ_le t N hN)))))) T (@自同.{succ u} S (g T)) hRec)。
 // 6. 总束律
-律 Modal_all.{u, v, w, x} (P 为 命) (h 为 P) 为 P 证
-  确 (令 t0 := @box_antitone_rel.{u}、令 t1 := @closed_iff_respects.{u}、令 t2 := @closed_iff_process_invariant.{u, v}、令 t3 := @Closed.cannot_entail.{u}、令 t4 := @factorizing_cert_iff_closed.{u}、令 t5 := @agree_refutes_closed_cert.{u}、令 t6 := @widening_preserves_closed.{u}、令 t7 := @merged_refutes_judge.{u, v, w, x}、令 t8 := @exactSummary_iff_closed_fibers.{u, v, w}、令 t9 := @paramIndep_iff_closed.{u, v}、令 t10 := @paramIndep_of_dynamics.{u, v}、令 t11 := @ParamIndep.cannot_entail.{u, v}、令 t12 := @ParamIndep.entails_iff_universal.{u, v}、令 t13 := @ParamIndep.implies_target.{u, v}、令 t14 := @gfp_fixed.{u}、令 t15 := @gfp_mono.{u}、令 t16 := @SoundFor.within_best.{u}、令 t17 := @best_soundFor.{u}、令 t18 := @SoundFor.refuses_blurred.{u}、令 t19 := @gfp_step_viability.{u, v}、令 t20 := @closed_iff_postFixed.{u}、令 t21 := @box_not_diamond_not.{u}、令 t22 := @lfp_fixed.{u}、令 t23 := @lfp_box_not_gfp_diamond.{u}、令 t24 := @relClosure_refl.{u}、令 t25 := @relClosure_step.{u}、令 t26 := @relClosure_trans.{u}、令 t27 := @lfp_box_nonrecurrent.{u}、h)。
+律 Modal_all (P 为 命) (h 为 P) 为 P 证
+  确 (令 t0 := @box_antitone_rel.{0}、令 t1 := @closed_iff_respects.{0}、令 t2 := @closed_iff_process_invariant.{0, 0}、令 t3 := @Closed.cannot_entail.{0}、令 t4 := @factorizing_cert_iff_closed.{0}、令 t5 := @agree_refutes_closed_cert.{0}、令 t6 := @widening_preserves_closed.{0}、令 t7 := @merged_refutes_judge.{0, 0, 0, 0}、令 t8 := @exactSummary_iff_closed_fibers.{0, 0, 0}、令 t9 := @paramIndep_iff_closed.{0, 0}、令 t10 := @paramIndep_of_dynamics.{0, 0}、令 t11 := @ParamIndep.cannot_entail.{0, 0}、令 t12 := @ParamIndep.entails_iff_universal.{0, 0}、令 t13 := @ParamIndep.implies_target.{0, 0}、令 t14 := @gfp_fixed.{0}、令 t15 := @gfp_mono.{0}、令 t16 := @SoundFor.within_best.{0}、令 t17 := @best_soundFor.{0}、令 t18 := @SoundFor.refuses_blurred.{0}、令 t19 := @gfp_step_viability.{0, 0}、令 t20 := @closed_iff_postFixed.{0}、令 t21 := @box_not_diamond_not.{0}、令 t22 := @lfp_fixed.{0}、令 t23 := @lfp_box_not_gfp_diamond.{0}、令 t24 := @relClosure_refl.{0}、令 t25 := @relClosure_step.{0}、令 t26 := @relClosure_trans.{0}、令 t27 := @lfp_box_nonrecurrent.{0}、h)。

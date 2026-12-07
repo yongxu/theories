@@ -1061,7 +1061,7 @@ def emitSynthDeclJson (env : Environment) (sd : SynthDef) : Json :=
   let canonDeps := sd.deps.foldl (fun (acc : NameSet) d =>
     let dc := canonConst env d
     if dc == sd.name then acc else acc.insert dc) {}
-  let mut fields : List (String × Json) := [
+  let baseFields : List (String × Json) := [
     ("name", Json.str sd.name.toString),
     ("kind", Json.str sd.kind),
     ("module", Json.str sd.module.toString),
@@ -1080,8 +1080,9 @@ def emitSynthDeclJson (env : Environment) (sd : SynthDef) : Json :=
     ("ty", exprToJson env sd.levelParams sd.ty),
     ("val", exprToJson env sd.levelParams sd.val)
   ]
-  if sd.kind == "def" then
-    fields := ("transparent", Json.bool sd.transparent) :: fields
+  let fields :=
+    if sd.kind == "def" then ("transparent", Json.bool sd.transparent) :: baseFields
+    else baseFields
   Json.mkObj fields
 
 def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : LowerCtx)

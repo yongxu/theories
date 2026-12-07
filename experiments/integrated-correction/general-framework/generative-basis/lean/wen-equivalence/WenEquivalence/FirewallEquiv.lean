@@ -49,7 +49,7 @@ theorem dand_iff_and (A B : Prop) : DAnd A B ↔ A ∧ B :=
   ⟨fun h => ⟨fstP A B h, sndP A B h⟩, fun ⟨a, b⟩ => DAnd.conj a b⟩
 
 theorem dnot_iff_not (A : Prop) : (A → DFalse) ↔ ¬ A :=
-  ⟨fun h a => nomatch (h a), fun h a => False.elim (h a)⟩
+  ⟨fun h a => DFalse.rec (fun _ => False) (h a), fun h a => False.elim (h a)⟩
 
 theorem dexists_iff_exists {α : Type u} (P : α → Prop) :
     DaoliKernelExport.Exists.{u + 1} α P ↔ ∃ x : α, P x :=
@@ -139,12 +139,12 @@ theorem prefix_factored_closed_equiv :
     have hc := h Tr Q (fun dn => prefixOf (natOfDn dn)) (dnOfNat T) clf x
     have hT : natOfDn (dnOfNat T) = T := natOfDn_dnOfNat T
     rw [hT] at hc
-    exact hc hx y ((deq_iff_eq _ _).mpr (by rw [hT]; exact heq))
+    exact hc hx y ((deq_iff_eq _ _).mpr heq)
   · intro h Tr Q prefixOf T clf x hx y heq
     have hc := h Tr Q (fun n => prefixOf (dnOfNat n)) (natOfDn T) clf x
     have hT : dnOfNat (natOfDn T) = T := dnOfNat_natOfDn T
     rw [hT] at hc
-    exact hc hx y ((deq_iff_eq _ _).mp (by rw [hT]; exact heq))
+    exact hc hx y ((deq_iff_eq _ _).mp heq)
 
 -- 3. sound_prefix_monitor_passes_bad
 
@@ -183,11 +183,12 @@ theorem sound_prefix_monitor_passes_bad_equiv :
   · intro h Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound
     have hT : natOfDn (dnOfNat T) = T := natOfDn_dnOfNat T
     have res := h Tr Q (fun dn => prefixOf (natOfDn dn)) (dnOfNat T) TailProp tGood tBad
-      ((deq_iff_eq _ _).mpr (by rw [hT]; exact hAgree))
+      ((deq_iff_eq _ _).mpr (by dsimp only; rw [hT]; exact hAgree))
       hYes
       (fun q => dbOfBool (refutes q))
-      (fun t ht => (deq_iff_eq _ _).mpr (by rw [hT, hSound t ht]; rfl))
+      (fun t ht => (deq_iff_eq _ _).mpr (by dsimp only; rw [hT, hSound t ht]; rfl))
     have resEq := (deq_iff_eq _ _).mp res
+    dsimp only at resEq
     rw [hT] at resEq
     have resBool := congrArg boolOfDb resEq
     rw [boolOfDb_dbOfBool] at resBool
@@ -195,12 +196,13 @@ theorem sound_prefix_monitor_passes_bad_equiv :
   · intro h Tr Q prefixOf T TailProp tGood tBad hAgree hYes refutes hSound
     have hT : dnOfNat (natOfDn T) = T := dnOfNat_natOfDn T
     have res := h Tr Q (fun n => prefixOf (dnOfNat n)) (natOfDn T) TailProp tGood tBad
-      (by rw [hT]; exact (deq_iff_eq _ _).mp hAgree)
+      (by dsimp only; rw [hT]; exact (deq_iff_eq _ _).mp hAgree)
       hYes
       (fun q => boolOfDb (refutes q))
       (fun t ht => by
         have eqDb := (deq_iff_eq _ _).mp (hSound t ht)
-        rw [hT, eqDb]; rfl)
+        dsimp only; rw [hT, eqDb]; rfl)
+    dsimp only at res
     rw [hT] at res
     have eqDb := congrArg dbOfBool res
     rw [dbOfBool_boolOfDb] at eqDb

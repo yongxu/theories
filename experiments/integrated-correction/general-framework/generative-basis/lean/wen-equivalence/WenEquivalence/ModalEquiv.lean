@@ -35,38 +35,45 @@ theorem deq_iff_eq {A : Type u} (a b : A) : DEq.{u + 1} A a b ↔ a = b :=
 theorem dand_iff_and (A B : Prop) : DAnd A B ↔ A ∧ B :=
   ⟨fun h => ⟨fstP A B h, sndP A B h⟩, fun ⟨a, b⟩ => DAnd.conj a b⟩
 
+theorem dand_to_iff {A B : Prop} (h : DAnd (A → B) (B → A)) : A ↔ B :=
+  have ⟨h1, h2⟩ := (dand_iff_and _ _).mp h
+  ⟨h1, h2⟩
+
+theorem iff_to_dand {A B : Prop} (h : A ↔ B) : DAnd (A → B) (B → A) :=
+  (dand_iff_and _ _).mpr ⟨h.1, h.2⟩
+
 theorem dnot_iff_not (A : Prop) : (A → DFalse) ↔ ¬ A :=
-  ⟨fun h a => nomatch (h a), fun h a => False.elim (h a)⟩
+  ⟨fun h a => DFalse.rec (fun _ => False) (h a), fun h a => False.elim (h a)⟩
 
 theorem dexists_iff_exists {α : Type u} (P : α → Prop) :
     DaoliKernelExport.Exists.{u + 1} α P ↔ ∃ y : α, P y :=
   ⟨fun h => @DaoliKernelExport.Exists.rec.{u + 1} α P (fun _ => ∃ y : α, P y) (fun z hz => ⟨z, hz⟩) h,
    fun ⟨z, hz⟩ => DaoliKernelExport.Exists.mk z hz⟩
 
-def prodToLean {A : Type u} {B : Type v} (p : DaoliKernelExport.Prod.{u, v} A B) : A × B :=
+noncomputable def prodToLean {A : Type u} {B : Type v} (p : DaoliKernelExport.Prod.{u, v} A B) : A × B :=
   (DaoliKernelExport.Prod.fst.{u, v} A B p, DaoliKernelExport.Prod.snd.{u, v} A B p)
 
-def leanToProd {A : Type u} {B : Type v} (p : A × B) : DaoliKernelExport.Prod.{u, v} A B :=
-  DaoliKernelExport.Prod.mk.{u, v} A B p.1 p.2
+noncomputable def leanToProd {A : Type u} {B : Type v} (p : A × B) : DaoliKernelExport.Prod.{u, v} A B :=
+  DaoliKernelExport.Prod.mk p.1 p.2
 
 theorem prodToLean_leanToProd {A : Type u} {B : Type v} (p : A × B) :
-    prodToLean (leanToProd p) = p := by
-  cases p; rfl
+    prodToLean (leanToProd p) = p :=
+  Prod.ext rfl rfl
 
 theorem leanToProd_prodToLean {A : Type u} {B : Type v} (p : DaoliKernelExport.Prod.{u, v} A B) :
-    leanToProd (prodToLean p) = p := by
-  cases p; rfl
+    leanToProd (prodToLean p) = p :=
+  @DaoliKernelExport.Prod.rec.{0, u, v} A B (fun q => leanToProd (prodToLean q) = q) (fun _ _ => rfl) p
 
-def listToLean {A : Type u} : DaoliKernelExport.List.{u} A → List A
+noncomputable def listToLean {A : Type u} : DaoliKernelExport.List.{u} A → _root_.List A
   | DaoliKernelExport.List.nil => []
   | DaoliKernelExport.List.cons hd tl => hd :: listToLean tl
 
-def leanToList {A : Type u} : List A → DaoliKernelExport.List.{u} A
+noncomputable def leanToList {A : Type u} : _root_.List A → DaoliKernelExport.List.{u} A
   | [] => DaoliKernelExport.List.nil
   | hd :: tl => DaoliKernelExport.List.cons hd (leanToList tl)
 
 theorem listToLean_leanToList {A : Type u} :
-    ∀ xs : List A, listToLean (leanToList xs) = xs
+    ∀ xs : _root_.List A, listToLean (leanToList xs) = xs
   | [] => rfl
   | _ :: tl => congrArg _ (listToLean_leanToList tl)
 
@@ -75,33 +82,33 @@ theorem leanToList_listToLean {A : Type u} :
   | DaoliKernelExport.List.nil => rfl
   | DaoliKernelExport.List.cons _ tl => congrArg _ (leanToList_listToLean tl)
 
-def procToLean {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) : Becoming.Process S A :=
+noncomputable def procToLean {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) : Generative.Process S A :=
   ⟨fun s a t => DaoliKernelExport.Process.step.{u, v} S A P s a t⟩
 
-def leanToProc {S : Type u} {A : Type v} (P : Becoming.Process S A) : DaoliKernelExport.Process.{u, v} S A :=
-  DaoliKernelExport.Process.mk.{u, v} S A P.step
+noncomputable def leanToProc {S : Type u} {A : Type v} (P : Generative.Process S A) : DaoliKernelExport.Process.{u, v} S A :=
+  DaoliKernelExport.Process.mk P.step
 
 theorem trace_of_dtrace {S : Type u} {A : Type v} {P : DaoliKernelExport.Process.{u, v} S A}
     {s t : S} {as : DaoliKernelExport.List.{v} A}
     (h : DaoliKernelExport.Trace.{u, v} S A P s as t) :
-    Becoming.Trace (procToLean P) s (listToLean as) t :=
+    Generative.Trace (procToLean P) s (listToLean as) t :=
   @DaoliKernelExport.Trace.rec.{u, v} S A P
-    (fun s' as' t' _ => Becoming.Trace (procToLean P) s' (listToLean as') t')
-    (fun s' => Becoming.Trace.nil s')
-    (fun _ _ _ _ _ hs _ ih => Becoming.Trace.cons hs ih)
+    (fun s' as' t' _ => Generative.Trace (procToLean P) s' (listToLean as') t')
+    (fun s' => Generative.Trace.nil s')
+    (fun _ _ _ _ _ hs _ ih => Generative.Trace.cons hs ih)
     s as t h
 
-theorem dtrace_of_trace {S : Type u} {A : Type v} {P : Becoming.Process S A}
-    {s t : S} {as : List A} (h : Becoming.Trace P s as t) :
+theorem dtrace_of_trace {S : Type u} {A : Type v} {P : Generative.Process S A}
+    {s t : S} {as : _root_.List A} (h : Generative.Trace P s as t) :
     DaoliKernelExport.Trace.{u, v} S A (leanToProc P) s (leanToList as) t := by
   induction h with
   | nil s' => exact DaoliKernelExport.Trace.nil s'
   | @cons s' m' t' a' as' hStep _ ih =>
     exact DaoliKernelExport.Trace.cons s' m' t' a' (leanToList as') hStep ih
 
-theorem dtrace_iff_trace {S : Type u} {A : Type v} {P : Becoming.Process S A}
-    {s t : S} {as : List A} :
-    DaoliKernelExport.Trace.{u, v} S A (leanToProc P) s (leanToList as) t ↔ Becoming.Trace P s as t :=
+theorem dtrace_iff_trace {S : Type u} {A : Type v} {P : Generative.Process S A}
+    {s t : S} {as : _root_.List A} :
+    DaoliKernelExport.Trace.{u, v} S A (leanToProc P) s (leanToList as) t ↔ Generative.Trace P s as t :=
   ⟨fun h => by
     have ht := trace_of_dtrace h
     rw [listToLean_leanToList] at ht
@@ -115,7 +122,7 @@ theorem dnatLe_of_natLe {m n : Nat} (h : m ≤ n) : DaoliKernelExport.Le (dnOfNa
 
 theorem natLe_of_dnatLe {m n : DNat} (h : DaoliKernelExport.Le m n) : natOfDn m ≤ natOfDn n :=
   @DaoliKernelExport.Le.rec m (fun k _ => natOfDn m ≤ natOfDn k)
-    (Nat.le_refl (natOfDn m)) (fun _ _ ih => Nat.le_step ih) n h
+    (Nat.le_refl (natOfDn m)) (fun _ _ ih => Nat.le_succ_of_le ih) n h
 
 -- Definition pointwise equivalences
 
@@ -125,7 +132,7 @@ theorem box_iff {S : Type u} (R : S → S → Prop) (P : S → Prop) (z : S) :
 theorem closed_iff {S : Type u} (R : S → S → Prop) (P : S → Prop) :
     DaoliKernelExport.Closed.{u} S R P ↔ Becoming.Kernel.Modal.Closed R P := Iff.rfl
 
-theorem procStepRel_iff {S : Type u} {A : Type v} (P : Becoming.Process S A) (s t : S) :
+theorem procStepRel_iff {S : Type u} {A : Type v} (P : Generative.Process S A) (s t : S) :
     DaoliKernelExport.procStepRel.{u, v} S A (leanToProc P) s t ↔
     Becoming.Kernel.Modal.procStepRel P s t :=
   dexists_iff_exists _
@@ -143,8 +150,8 @@ theorem fiberDecode_iff {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop)
 
 theorem contextEq_iff {C : Type u} {S : Type v} (live : C → S → Prop) (s t : S) :
     DaoliKernelExport.ContextEq.{u, v} C S live s t ↔ Becoming.Kernel.Modal.ContextEq live s t :=
-  ⟨fun h c => (dand_iff_and _ _).mp (h c),
-   fun h c => (dand_iff_and _ _).mpr ⟨(h c).1, (h c).2⟩⟩
+  ⟨fun h c => dand_to_iff (h c),
+   fun h c => iff_to_dand (h c)⟩
 
 theorem exactSummary_iff {C : Type u} {S : Type v} {Q : Type w}
     (live : C → S → Prop) (q : S → Q) :
@@ -154,9 +161,9 @@ theorem exactSummary_iff {C : Type u} {S : Type v} {Q : Type w}
   constructor
   · intro h
     rcases (dexists_iff_exists _).mp h with ⟨dec, hDec⟩
-    exact ⟨dec, fun c s => (dand_iff_and _ _).mp (hDec c s)⟩
+    exact ⟨dec, fun c s => dand_to_iff (hDec c s)⟩
   · intro ⟨dec, hDec⟩
-    exact DaoliKernelExport.Exists.mk dec (fun c s => (dand_iff_and _ _).mpr ⟨(hDec c s).1, (hDec c s).2⟩)
+    exact DaoliKernelExport.Exists.mk dec (fun c s => iff_to_dand (hDec c s))
 
 theorem paramIndep_iff {D : Type u} {V : Type v} (law : D → V → Prop) :
     DaoliKernelExport.ParamIndep.{u, v} D V law ↔ Becoming.Kernel.Modal.ParamIndep law := Iff.rfl
@@ -186,14 +193,10 @@ theorem soundFor_iff {U : Type u} (Agree : U → U → Prop) (S T : U → Prop) 
   dand_iff_and _ _
 
 theorem bestSound_iff {U : Type u} (Agree : U → U → Prop) (T : U → Prop) (z : U) :
-    DaoliKernelExport.BestSound.{u} U Agree T z ↔ Becoming.Kernel.Modal.BestSound Agree T z := by
-  unfold DaoliKernelExport.BestSound Becoming.Kernel.Modal.BestSound
-  rw [gfp_iff]
-  constructor
-  · intro ⟨K, hPost, hKz⟩
-    exact ⟨K, fun y hy => (guardBoxOp_iff _ _ _ _).mp (hPost y hy), hKz⟩
-  · intro ⟨K, hPost, hKz⟩
-    exact ⟨K, fun y hy => (guardBoxOp_iff _ _ _ _).mpr (hPost y hy), hKz⟩
+    DaoliKernelExport.BestSound.{u} U Agree T z ↔ Becoming.Kernel.Modal.BestSound Agree T z :=
+  Iff.trans (gfp_iff _ z)
+    ⟨fun ⟨K, hPost, hKz⟩ => ⟨K, fun y hy => (guardBoxOp_iff _ _ _ _).mp (hPost y hy), hKz⟩,
+     fun ⟨K, hPost, hKz⟩ => ⟨K, fun y hy => (guardBoxOp_iff _ _ _ _).mpr (hPost y hy), hKz⟩⟩
 
 theorem diamond_iff {S : Type u} (R : S → S → Prop) (P : S → Prop) (z : S) :
     DaoliKernelExport.Diamond.{u} S R P z ↔ Becoming.Kernel.Modal.Diamond R P z := by
@@ -271,8 +274,8 @@ theorem closed_iff_respects_becoming_witness : closed_iff_respects_becoming_stmt
   @Becoming.Kernel.Modal.closed_iff_respects.{u}
 theorem closed_iff_respects_equiv :
     closed_iff_respects_wen_stmt.{u} ↔ closed_iff_respects_becoming_stmt.{u} :=
-  ⟨fun h S R P => (dand_iff_and _ _).mp (h S R P),
-   fun h S R P => (dand_iff_and _ _).mpr ⟨(h S R P).1, (h S R P).2⟩⟩
+  ⟨fun h S R P => dand_to_iff (h S R P),
+   fun h S R P => iff_to_dand (h S R P)⟩
 
 def closed_antitone_rel_wen_stmt : Prop :=
   ∀ (S : Type u) (R R' : S → S → Prop),
@@ -299,7 +302,7 @@ def closed_iff_process_invariant_wen_stmt : Prop :=
             DaoliKernelExport.Closed.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) I)
 
 def closed_iff_process_invariant_becoming_stmt : Prop :=
-  ∀ (S : Type u) (A : Type v) (P : Becoming.Process S A) (I : S → Prop),
+  ∀ (S : Type u) (A : Type v) (P : Generative.Process S A) (I : S → Prop),
     Becoming.Kernel.Modal.Closed (Becoming.Kernel.Modal.procStepRel P) I ↔
     ∀ s a t, P.step s a t → I s → I t
 
@@ -308,23 +311,23 @@ theorem closed_iff_process_invariant_wen_witness :
   @DaoliKernelExport.closed_iff_process_invariant.{u, v}
 theorem closed_iff_process_invariant_becoming_witness :
     closed_iff_process_invariant_becoming_stmt.{u, v} :=
-  @Becoming.Kernel.Modal.closed_iff_process_invariant.{u, v}
+  fun S A P I => @Becoming.Kernel.Modal.closed_iff_process_invariant.{u, v} S A P I
 theorem closed_iff_process_invariant_equiv :
     closed_iff_process_invariant_wen_stmt.{u, v} ↔
     closed_iff_process_invariant_becoming_stmt.{u, v} := by
   constructor
   · intro h S A P I
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S A (leanToProc P) I)
-    exact ⟨fun hc => h1 (fun s hs t ht => hc s hs t ((procStepRel_iff P s t).mpr ht)),
-           fun hi s hs t ht => h2 hi s hs t ((procStepRel_iff P s t).mp ht)⟩
+    exact ⟨fun hc => h1 (fun s hs t ht => hc s hs t ((procStepRel_iff P s t).mp ht)),
+           fun hi s hs t ht => h2 hi s hs t ((procStepRel_iff P s t).mpr ht)⟩
   · intro h S A P
     cases P with
     | mk stepFn =>
       intro I
       have ⟨h1, h2⟩ := h S A ⟨stepFn⟩ I
       exact (dand_iff_and _ _).mpr
-        ⟨fun hc => h1 (fun s hs t ht => hc s hs t ((dexists_iff_exists _).mp ht)),
-         fun hi s hs t ht => h2 hi s hs t ((dexists_iff_exists _).mpr ht)⟩
+        ⟨fun hc => h1 (fun s hs t ht => hc s hs t ((dexists_iff_exists _).mpr ht)),
+         fun hi s hs t ht => h2 hi s hs t ((dexists_iff_exists _).mp ht)⟩
 
 def respecting_reads_alike_wen_stmt : Prop :=
   ∀ (U : Type u) (W : Type v) (V : Type w) (R : U → U → Prop)
@@ -425,10 +428,10 @@ theorem factorizing_cert_iff_closed_equiv :
     · intro h
       rcases (dexists_iff_exists _).mp h with ⟨cert, hc⟩
       have ⟨hCl, hIff⟩ := (dand_iff_and _ _).mp hc
-      exact ⟨cert, hCl, fun z => (dand_iff_and _ _).mp (hIff z)⟩
+      exact ⟨cert, hCl, fun z => dand_to_iff (hIff z)⟩
     · intro ⟨cert, hCl, hIff⟩
       exact DaoliKernelExport.Exists.mk cert
-        ((dand_iff_and _ _).mpr ⟨hCl, fun z => (dand_iff_and _ _).mpr ⟨(hIff z).1, (hIff z).2⟩⟩)
+        ((dand_iff_and _ _).mpr ⟨hCl, fun z => iff_to_dand (hIff z)⟩)
   constructor
   · intro h U Agree PropU
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h U Agree PropU)
@@ -823,9 +826,8 @@ theorem ParamIndep_entails_iff_universal_becoming_witness :
 theorem ParamIndep_entails_iff_universal_equiv :
     ParamIndep_entails_iff_universal_wen_stmt.{u, v} ↔
     ParamIndep_entails_iff_universal_becoming_stmt.{u, v} :=
-  ⟨fun h D V law ind Target d a holds => (dand_iff_and _ _).mp (h D V law ind Target d a holds),
-   fun h D V law ind Target d a holds =>
-     (dand_iff_and _ _).mpr ⟨(h D V law ind Target d a holds).1, (h D V law ind Target d a holds).2⟩⟩
+  ⟨fun h D V law ind Target d a holds => dand_to_iff (h D V law ind Target d a holds),
+   fun h D V law ind Target d a holds => iff_to_dand (h D V law ind Target d a holds)⟩
 
 def ParamIndep_implies_target_wen_stmt : Prop :=
   ∀ (D : Type u) (V : Type v) (help : D → V → Prop),
@@ -1085,9 +1087,9 @@ def postFixed_trace_preserved_wen_stmt : Prop :=
       DaoliKernelExport.Trace.{u, v} S A P s as t → K s → K t
 
 def postFixed_trace_preserved_becoming_stmt : Prop :=
-  ∀ (S : Type u) (A : Type v) (P : Becoming.Process S A) (guard K : S → Prop),
+  ∀ (S : Type u) (A : Type v) (P : Generative.Process S A) (guard K : S → Prop),
     Becoming.Kernel.Modal.PostFixed (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) K →
-    ∀ (s t : S) (as : List A), Becoming.Trace P s as t → K s → K t
+    ∀ (s t : S) (as : _root_.List A), Generative.Trace P s as t → K s → K t
 
 theorem postFixed_trace_preserved_wen_witness : postFixed_trace_preserved_wen_stmt.{u, v} :=
   @DaoliKernelExport.postFixed_trace_preserved.{u, v}
@@ -1097,7 +1099,7 @@ theorem postFixed_trace_preserved_becoming_witness :
     @Becoming.Kernel.Modal.postFixed_trace_preserved.{u, v} S A P guard K hPost s t as hTr
 theorem postFixed_trace_preserved_equiv :
     postFixed_trace_preserved_wen_stmt.{u, v} ↔ postFixed_trace_preserved_becoming_stmt.{u, v} := by
-  have pfBridge : ∀ {S : Type u} {A : Type v} (P : Becoming.Process S A) (guard K : S → Prop),
+  have pfBridge : ∀ {S : Type u} {A : Type v} (P : Generative.Process S A) (guard K : S → Prop),
       DaoliKernelExport.PostFixed.{u} S
         (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A (leanToProc P)) guard) K ↔
       Becoming.Kernel.Modal.PostFixed
@@ -1129,22 +1131,21 @@ def gfp_step_viability_wen_stmt : Prop :=
             DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) guard) s)
 
 def gfp_step_viability_becoming_stmt : Prop :=
-  ∀ (S : Type u) (A : Type v) (P : Becoming.Process S A) (guard : S → Prop) (s : S),
+  ∀ (S : Type u) (A : Type v) (P : Generative.Process S A) (guard : S → Prop) (s : S),
     Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s ↔
-    ∀ t, (∃ as, Becoming.Trace P s as t) → guard t
+    ∀ t, (∃ as, Generative.Trace P s as t) → guard t
 
 theorem gfp_step_viability_wen_witness : gfp_step_viability_wen_stmt.{u, v} :=
   @DaoliKernelExport.gfp_step_viability.{u, v}
 theorem gfp_step_viability_becoming_witness : gfp_step_viability_becoming_stmt.{u, v} :=
-  @Becoming.Kernel.Modal.gfp_step_viability.{u, v}
+  fun S A P guard s => @Becoming.Kernel.Modal.gfp_step_viability.{u, v} S A P guard s
 theorem gfp_step_viability_equiv :
     gfp_step_viability_wen_stmt.{u, v} ↔ gfp_step_viability_becoming_stmt.{u, v} := by
-  have gfpBridge : ∀ {S : Type u} {A : Type v} (P : Becoming.Process S A) (guard : S → Prop) (s : S),
+  have gfpBridge : ∀ {S : Type u} {A : Type v} (P : Generative.Process S A) (guard : S → Prop) (s : S),
       DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A (leanToProc P)) guard) s ↔
       Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s := by
     intro S A P guard s
-    rw [gfp_iff]
-    refine gfp_congr ?_ s
+    refine Iff.trans (gfp_iff _ s) (gfp_congr ?_ s)
     intro K z
     constructor
     · intro h
@@ -1152,10 +1153,10 @@ theorem gfp_step_viability_equiv :
       exact ⟨hg, fun y hy => hb y ((procStepRel_iff P z y).mpr hy)⟩
     · intro ⟨hg, hb⟩
       exact (guardBoxOp_iff _ _ _ _).mpr ⟨hg, fun y hy => hb y ((procStepRel_iff P z y).mp hy)⟩
-  have reachBridge : ∀ {S : Type u} {A : Type v} (P : Becoming.Process S A) (s t : S),
+  have reachBridge : ∀ {S : Type u} {A : Type v} (P : Generative.Process S A) (s t : S),
       DaoliKernelExport.Exists.{v + 1} (DaoliKernelExport.List.{v} A)
         (fun as => DaoliKernelExport.Trace.{u, v} S A (leanToProc P) s as t) ↔
-      ∃ as, Becoming.Trace P s as t := by
+      ∃ as, Generative.Trace P s as t := by
     intro S A P s t
     constructor
     · intro h
@@ -1194,8 +1195,8 @@ theorem closed_iff_postFixed_becoming_witness : closed_iff_postFixed_becoming_st
   @Becoming.Kernel.Modal.closed_iff_postFixed.{u}
 theorem closed_iff_postFixed_equiv :
     closed_iff_postFixed_wen_stmt.{u} ↔ closed_iff_postFixed_becoming_stmt.{u} :=
-  ⟨fun h S R P => (dand_iff_and _ _).mp (h S R P),
-   fun h S R P => (dand_iff_and _ _).mpr ⟨(h S R P).1, (h S R P).2⟩⟩
+  ⟨fun h S R P => dand_to_iff (h S R P),
+   fun h S R P => iff_to_dand (h S R P)⟩
 
 def diamond_mono_wen_stmt : Prop :=
   ∀ (S : Type u) (R : S → S → Prop) (P Q : S → Prop),
@@ -1293,8 +1294,8 @@ def lfp_fixed_becoming_stmt : Prop :=
 theorem lfp_fixed_wen_witness : lfp_fixed_wen_stmt.{u} := @DaoliKernelExport.lfp_fixed.{u}
 theorem lfp_fixed_becoming_witness : lfp_fixed_becoming_stmt.{u} := @Becoming.Kernel.Modal.lfp_fixed.{u}
 theorem lfp_fixed_equiv : lfp_fixed_wen_stmt.{u} ↔ lfp_fixed_becoming_stmt.{u} :=
-  ⟨fun h S F hM z => (dand_iff_and _ _).mp (h S F hM z),
-   fun h S F hM z => (dand_iff_and _ _).mpr ⟨(h S F hM z).1, (h S F hM z).2⟩⟩
+  ⟨fun h S F hM z => dand_to_iff (h S F hM z),
+   fun h S F hM z => iff_to_dand (h S F hM z)⟩
 
 def lfp_box_not_gfp_diamond_wen_stmt : Prop :=
   ∀ (S : Type u) (R : S → S → Prop) (z : S),
@@ -1316,11 +1317,10 @@ theorem lfp_box_not_gfp_diamond_equiv :
       DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.Diamond.{u} S R) z ↔
       Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.Diamond R) z := by
     intro S R z
-    rw [gfp_iff]
-    exact gfp_congr (fun K y => diamond_iff R K y) z
+    exact Iff.trans (gfp_iff _ z) (gfp_congr (fun K y => diamond_iff R K y) z)
   constructor
   · intro h S R z hL hG
-    exact nomatch (h S R z hL ((gBridge S R z).mpr hG))
+    exact DFalse.rec (fun _ => False) (h S R z hL ((gBridge S R z).mpr hG))
   · intro h S R z hL hG
     exact False.elim (h S R z hL ((gBridge S R z).mp hG))
 
@@ -1394,21 +1394,19 @@ theorem lfp_box_nonrecurrent_equiv :
         have l := natLe_of_dnatLe hTN
         rw [hT] at l
         exact l
-      apply hRec (natOfDn N) hNatLe
-      intro ⟨t, hNt, hR⟩
-      apply (dnot_iff_not _).mp hNo
-      refine DaoliKernelExport.Exists.mk (dnOfNat t) ((dand_iff_and _ _).mpr ⟨?_, ?_⟩)
-      · have ld := dnatLe_of_natLe hNt
-        rw [dnOfNat_natOfDn] at ld
-        exact ld
-      · have ht : natOfDn (dnOfNat t) = t := natOfDn_dnOfNat t
-        change R (g (natOfDn N)) (g (natOfDn (dnOfNat t) + 1))
-        rw [ht]
-        exact hR
-    exact nomatch raw
+      exact False.elim (hRec (natOfDn N) hNatLe fun ⟨t, hNt, hR⟩ =>
+        DFalse.rec (fun _ => False) (hNo (DaoliKernelExport.Exists.mk (dnOfNat t) ((dand_iff_and _ _).mpr ⟨by
+          have ld := dnatLe_of_natLe hNt
+          rw [dnOfNat_natOfDn] at ld
+          exact ld, by
+          have ht : natOfDn (dnOfNat t) = t := natOfDn_dnOfNat t
+          change R (g (natOfDn N)) (g (natOfDn (dnOfNat t) + 1))
+          rw [ht]
+          exact hR⟩))))
+    exact DFalse.rec (fun _ => False) raw
   · intro h S R g T hL hRec
     have hT : dnOfNat (natOfDn T) = T := dnOfNat_natOfDn T
-    have hL' : Becoming.Kernel.Modal.Lfp (Becoming.Kernel.Modal.Box R) (g (dnOfNat (natOfNat T))) := by
+    have hL' : Becoming.Kernel.Modal.Lfp (Becoming.Kernel.Modal.Box R) (g (dnOfNat (natOfDn T))) := by
       rw [hT]; exact hL
     apply False.elim
     refine h S R (fun n => g (dnOfNat n)) (natOfDn T) hL' fun N hTN hNo => ?_
@@ -1416,19 +1414,18 @@ theorem lfp_box_nonrecurrent_equiv :
       have ld := dnatLe_of_natLe hTN
       rw [hT] at ld
       exact ld
-    apply (dnot_iff_not _).mp (hRec (dnOfNat N) hDLe)
-    intro hex
-    apply hNo
-    rcases (dexists_iff_exists _).mp hex with ⟨t, ht⟩
-    have ⟨hNt, hR⟩ := (dand_iff_and _ _).mp ht
-    refine ⟨natOfDn t, ?_, ?_⟩
-    · have ln := natLe_of_dnatLe hNt
-      rw [natOfDn_dnOfNat] at ln
-      exact ln
-    · have ht' : dnOfNat (natOfDn t) = t := dnOfNat_natOfDn t
-      change R (g (dnOfNat N)) (g (DNat.succ (dnOfNat (natOfDn t))))
-      rw [ht']
-      exact hR
+    exact DFalse.rec (fun _ => False) (hRec (dnOfNat N) hDLe fun hex => False.elim (by
+      apply hNo
+      rcases (dexists_iff_exists _).mp hex with ⟨t, ht⟩
+      have ⟨hNt, hR⟩ := (dand_iff_and _ _).mp ht
+      refine ⟨natOfDn t, ?_, ?_⟩
+      · have ln := natLe_of_dnatLe hNt
+        rw [natOfDn_dnOfNat] at ln
+        exact ln
+      · have ht' : dnOfNat (natOfDn t) = t := dnOfNat_natOfDn t
+        change R (g (dnOfNat N)) (g (DNat.succ (dnOfNat (natOfDn t))))
+        rw [ht']
+        exact hR))
 
 -- Axiom audit across witnesses and structural ↔ proofs
 #print axioms agree_refutes_closed_cert_equiv
