@@ -13,19 +13,17 @@
   "zero_fan_in_total": 56,
   "duplicate_primitives": {
     "baseline": {
-      "FiberSplit": 1,
+      "FiberSplit": 0,
       "ParamIndep": 0,
       "FinitePrefix": 0
     },
     "observed": {
-      "FiberSplit": 1,
+      "FiberSplit": 0,
       "ParamIndep": 0,
       "FinitePrefix": 0
     },
     "locations": {
-      "FiberSplit": [
-        "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean (1)"
-      ],
+      "FiberSplit": [],
       "ParamIndep": [],
       "FinitePrefix": []
     }

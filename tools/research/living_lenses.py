@@ -31,15 +31,13 @@ OUT_JSON = ROOT / "theories/becoming/results/data/living-lenses.json"
 OUT_EN = ROOT / "theories/becoming/LIVING-LENSES.md"
 OUT_ZH = ROOT / "theories/becoming/LIVING-LENSES.zh.md"
 
-# Current recorded baseline of primitive declarations across active periphery `.lean`
+# Current recorded baseline of duplicate primitive declarations across active periphery `.lean`
 # files (non-`Becoming.*`). Ratcheted non-increasing by tests: `0` duplicates remain
-# (`ParamIndep` and `FinitePrefix` are `0` in periphery, and
-# `ScaleRenormalization.RenormalizationCore.FiberSplit` is the single canonical
-# `FiberSplit` home exported across the `CrossScaleUnification` / `Tier1UnifiedSpine` /
-# `CFP9AnalyticFrontiers` / `AestheticMirrorDeepening` hierarchy, as `Becoming.Kernel.Modal`
-# defines `Closed`).
+# (`ParamIndep`, `FinitePrefix`, and `FiberSplit` all reuse `Becoming.Kernel.Modal.*` /
+# `Becoming.FinitePrefixFirewall`, with `ScaleRenormalization.RenormalizationCore.FiberSplit`
+# exporting `Becoming.Kernel.Modal.FiberSplit`).
 DUPLICATE_BASELINE = {
-    "FiberSplit": 1,
+    "FiberSplit": 0,
     "ParamIndep": 0,
     "FinitePrefix": 0,
 }
