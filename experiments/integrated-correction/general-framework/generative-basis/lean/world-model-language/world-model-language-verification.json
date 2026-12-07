@@ -1,13 +1,13 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_world_model_language.py": "b3509eb57517eb27e7ff528971b0c48e8fe87fe41e3b222127cd2af658ffb264",
+    "check_world_model_language.py": "1a4547d843a3bdf9b903edf465713eec0edd6c5224277d9e344a548a932c2d2f",
     "test_world_model_language_tampers.py": "231c7f8c0d1a7fdd19ad5570256e17b9ded26dc79014e76f8f6f56895d0785fd"
   },
   "counts": {
-    "def": 284,
-    "theorem": 563,
-    "type": 49
+    "def": 360,
+    "theorem": 816,
+    "type": 51
   },
   "modules": {
     "WorldModelLanguage.MetaPolarity": {
@@ -3561,6 +3561,1349 @@
       "sha256": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
       "union_axioms": []
     },
+    "WorldModelLanguage.GrokkingScaling": {
+      "authored": {
+        "WorldModelLanguage.GrokkingScaling.nat_beq_eq_true_of_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_eq_of_beq_eq_true": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_pow_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_pow_le_pow_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_lt_of_mul_lt_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_lt_of_ble_eq_false": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_bernoulli_pow": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_pow_linear_gap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.nat_pow_shrinkage_crosses": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_zero_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_one_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sub_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sub_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_lt_of_lt_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_lt_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_add_lt_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_add_lt_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_le_of_sub_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_lt_of_sub_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sub_pos_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul_lt_mul_of_pos_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul_lt_mul_of_pos_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_le_of_mul_le_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_le_of_mul_le_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_lt_of_mul_lt_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_ofNat_lt_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_ofNat_le_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_zero_lt_ofNat": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sq_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_of_two_mul_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sq_lt_sq_of_nonneg_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.absZ_mul_absZ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sq_le_sq_of_nonneg_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_sq_le_sq_of_absZ_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_mul_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_const": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_mul_sumIdx": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_offDiag_const": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow_ofNat_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.signedInterference": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_cauchy_schwarz_sum_sq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.frobenius_gram_identity": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.frobenius_gram_diag_lower": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.exact_welch_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.welch_forces_pos_coherence": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.welch_k_sparse_capacity_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.orthoStdDict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumIdx_single_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.orthoStdDict_coherent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.orthogonal_condensation_above_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.capacity_wall_concrete_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.concrete_welch_bound_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.ortho_condensation_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.lookupEnergy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.norm_gap_flips_at_critical_data": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.c4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.s4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.a4": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4Feat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4Head": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4ProdVec": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4CircuitLogit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4CircuitEnergy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.fin4_cases": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4_shared_freq_exact": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.mod4_norm_flip_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.intPow_mul_le_of_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_pow_shrinkage_crosses": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.two_timescale_crosses_coherence_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.two_timescale_grokking_recovers_symbols": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.zero_wd_never_crosses": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.over_wd_collapses_signal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.two_mul_div2_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayNuanceDict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayC": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayC_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayC_halves": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayNuance_t0_fails_margin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.decayNuance_crosses_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.zero_wd_stall_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.over_wd_collapse_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.recovery_from_abs_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.signed_cancellation_recovers_masks": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.cancelDict": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.cancelFeat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.cancelDict_coherent": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.signed_recovery_beats_l1_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.signBit": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.consSign": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.signedSum": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.l1Norm": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.badCount": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.failCount": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_const": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.sumSignCube_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_mul4_swap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.int_add_sq_add_neg_add_sq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.signed_sum_second_moment_eq_l2_sq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.l1_vs_rms_n_gap": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.chebyshev_sign_tail_bound": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.rms_margin_certifies_high_prob_recovery": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.chebyshev_beats_l1_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.coupled_ratio_step_pow": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.coupled_ratio_crosses_threshold": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.coupled_lower_shift_pow": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.precursor_strictly_precedes_tight_margin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.coupled_lead_lag_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.JointRecoverable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.critDataScan": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.critData": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.critDataScan_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.critData_spec": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.critData_monotone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.joint_capacity_data_phase_cone": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.joint_phase_cone_witness": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.finite_grok_prefix_undecided": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.GrokPhaseViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.GrokkingScaling.grokPhaseWitness_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.GrokkingScaling.grok_phase_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 28,
+      "authored_theorem_count": 106,
+      "authored_type_count": 1,
+      "file": "world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+      "header_imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "sha256": "94b99bfebb9f7a38317796d79330445afc793b1f425542226554e7572ff946d0",
+      "union_axioms": []
+    },
+    "WorldModelLanguage.ParityOrderReduction": {
+      "authored": {
+        "WorldModelLanguage.ParityOrderReduction.ite_true_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.ite_false_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.dite_true_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_blt_true_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_blt_false_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_beq_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_pow_two_succ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_pow_two_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_add_left_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_zero_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_one_mul": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_assoc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_nonneg_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_le_refl": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_le_trans": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_le_total": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_le_add_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_le_add_right": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_add_le_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_sub_le_sub_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_nonneg_of_le_zero_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul_le_mul_of_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_sq_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_ne_zero_of_nat_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.intEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.intEq_true_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.finEqOfVal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.finDecEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.consFin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.tailFin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.tailFin_consFin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.bitSign": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.bitSign_sq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumFin_delta": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_const": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_add": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_sub": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_mul_left": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_sumFin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.flipCoord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.ExtCubeFn": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.extCubeFn_cons": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_flip_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_ext": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_sq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.boolEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.boolEq_true_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.maskEq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.finBool_eq_or_exists_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.maskEq_true_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_of_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parity_k_blind_to_lower_degree": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_witness_d4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.innerSign": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3Slice": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parity3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.zeroMask": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setTrue": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setFalse": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask1": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask2": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask3": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_zeroMask": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_setTrue": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setFalse_apply_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setFalse_apply_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setTrue_setFalse_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_zeroMask": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_setTrue": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_setFalse": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_mul_bitSign_true": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setTrue_apply_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.setTrue_apply_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_mask1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_mask1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask1_false_of_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_mask2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_mask2": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask2_false_of_ne": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_mask3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_mask3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask3_mem_a": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask3_mem_b": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask3_mem_c": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mask3_not_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_parity3_triple_same": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_parity3_triple_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_mul4_rearrange": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3Slice_parity3_expand": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3_slice_recovers_parity3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3_slice_parity3_witness_d4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.exists_min_le_avg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.coordBasis": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3_slice_coord_probe_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.allFin": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.list_length_map": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mem_map_elim": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.allFin_length": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.StrictInc": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.strictInc_map_succ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.allFin_strictInc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseVal": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseVal_length_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mem_eraseVal_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.strictInc_eraseVal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseVal_not_mem_of_strictInc": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.foldl_eraseVal_invariants": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.coord_probes_miss_triple": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3_slice_dilution_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein3_slice_dilution_witness_d4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parityList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sliceProd": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steinIterSlice": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.ListNodup": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.listMask": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseCoord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.permSliceCoords": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prodSliceCoords": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.listMask_mem_iff": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.listMask_not_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.walsh_listMask": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_listMask": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.mem_eraseCoord_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nodup_eraseCoord": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseCoord_length_succ": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.eraseCoord_not_mem": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.listMask_eraseCoord_eq_setFalse": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_walsh_sliceProd_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCube_parityList_sliceProd_perm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parity_cancel_ab": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_recovers_parity_perm": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.TargetedSlices": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.permSliceCoords_zero_of_all_zero": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.permSliceCoords_eq_prod_of_targeted": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_recovers_parity": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.listNodup_pair": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_witness_d4_k4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumSq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prodSq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prodIntList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.EnergyBoundList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prodSq_nonneg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.exists_min_le_avg_of_pos": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steink_exponential_dilution_wall": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.steink_dilution_witness_d4_k4": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prefixMask": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.cotTape": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prefixMask_zero_false": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prefixMask_lt_false": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.prefixMask_succ_eq_setTrue": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.cotTape_eq_walsh": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.popcount_prefixMask": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein1Coord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein2Coord": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein2Pair": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.cot_step_stein2_maximal": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.midlayer_stein2_catches_cot_parity3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCubeNat": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sumCubeNat_eq_sumCube": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.IsSignValued": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.errCount": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.sign_disagree_prod_neg": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.stein2Coord_errCount_exact": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_nat_le_of_nat_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.int_nat_lt_of_nat_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.noisy_cot_preserves_stein2_margin": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.noisy_cot_oversight_witness_d3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_div_go_step": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_div_go_congr": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.nat_div6_gt_two_of_ge_18": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.cot_linear_steps_vs_choose3": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.cot_complexity_witness_d5": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.ParityOrderLaw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parityOrderWitness_holds": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.parity_eval_indep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "WorldModelLanguage.ParityOrderReduction.finite_probe_prefix_undecided": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 48,
+      "authored_theorem_count": 147,
+      "authored_type_count": 1,
+      "file": "world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+      "header_imports": [
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "sha256": "70d7e58cec54f8b9d3c67ff7dfe32c88372622454c1413ad3d44b2221c966f9d",
+      "union_axioms": []
+    },
     "WorldModelLanguage": {
       "authored": {},
       "authored_def_count": 0,
@@ -3577,16 +4920,18 @@
         "WorldModelLanguage.PerformativeCoadaptation",
         "WorldModelLanguage.AttentionRoutingICL",
         "WorldModelLanguage.IncentiveGroundedSignaling",
-        "WorldModelLanguage.KernelFolding"
+        "WorldModelLanguage.KernelFolding",
+        "WorldModelLanguage.GrokkingScaling",
+        "WorldModelLanguage.ParityOrderReduction"
       ],
-      "sha256": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277",
+      "sha256": "de6910ba964bf88298bbaca86d500dad115c51a001140d08dbee1fb2fb70b7ad",
       "union_axioms": []
     }
   },
   "package": "WorldModelLanguage",
-  "row": "WM1-WM2-WM6-WM8",
+  "row": "WM1-WM2-WM6-WM8-WM9",
   "schema_version": 3,
-  "scope": "WorldModelLanguage (Rows WM1-WM2-WM6-WM8, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): formalizes the World <-> Neural <-> Language map across ten authored modules plus root barrel: (1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, plus finite-prefix and ParamIndep evaluative boundaries); (2) WorldModelLanguage.NeuralToLanguage (superposition-to-symbol condensation over coherent Int dictionaries via coherent_sparse_recovers_masks and symbol_condense_exact_iff_fiberClosed, intersubjective symbol alignment, M > d aliasing FiberSplit witness, dual-timescale concept birth vs reserve over-fragmentation wall, plus boundary preservation); (3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries); (4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries); (5) WorldModelLanguage.NonlinearDecomposition (EX7_H3 degree-<=2 Walsh zero correlation on parity3, parity3_degree2_refutes_closed_cert, O(log k) X-meta ParityTree decomposition, and 3-regime discrete grokking phase transition); (6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with tight_compression_slack_witness); (7) WorldModelLanguage.PerformativeCoadaptation (discrete RRM contraction vs oscillation via rrm_contraction_converges_to_ps / rrm_supercritical_oscillates, performative stability vs optimality substrate drain perf_stable_zero_emp_risk_drains_substrate, coupled multi-agent instability and grounded residual damping rescue, plus performative_prefix_undecided and performative_dynamics_eval_indep); (8) WorldModelLanguage.AttentionRoutingICL (discrete simplex self-attention Dobrushin spread contraction & iterated_pure_attention_rank_collapse -> rank_collapse_induces_closed_blindness, residual pass-through anti-collapse, ICL context dilution & zero-weight hijack vs grounded_hard_routing_rescues_icl, plus icl_finite_context_undecided and attention_icl_eval_indep); (9) WorldModelLanguage.IncentiveGroundedSignaling (Spence single-crossing separation spence_separating_iff vs uniform_burden_refutes_separation, universal finite-list groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and signaling_dynamics_eval_indep); (10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability). Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop certification from finite logs, and derivation of normative commitments from dynamical laws.",
+  "scope": "WorldModelLanguage (Rows WM1-WM2-WM6-WM8-WM9, 0-axiom constructive L1-L3 package over Init + Becoming.Kernel): formalizes the World <-> Neural <-> Language map across twelve authored modules plus root barrel: (1) WorldModelLanguage.MetaPolarity (up/down/pass-through polarity, quotient packaging vs FiberSplit via exists_sound_package_iff_viable_fiberClosed, guarded oplax viability kernels, multi-layer handoff option loss, higher-order lift vs scale-condensation non-conflation, plus finite-prefix and ParamIndep evaluative boundaries); (2) WorldModelLanguage.NeuralToLanguage (superposition-to-symbol condensation over coherent Int dictionaries via coherent_sparse_recovers_masks and symbol_condense_exact_iff_fiberClosed, intersubjective symbol alignment, M > d aliasing FiberSplit witness, dual-timescale concept birth vs reserve over-fragmentation wall, plus boundary preservation); (3) WorldModelLanguage.LanguageToLearning (pre-training corpus sediment inheritance via corpus_only_blind_orbit and world_residual_passthrough_separates, externalized CoT/tape capacity vs ungrounded symbolic attractor drain, 3-way RLHF/DPO beta regime dual wall and guarded pass-through rescue, plus closed-loop finite-prefix and ParamIndep boundaries); (4) WorldModelLanguage.CoLanguage (heterogeneous co-language without co-blindness: misaligned lexicon vs assimilated consensus zero-gain FiberSplit vs disagreement-triggered non-possessive complementary split with external residual, cone anti-bloat sandwich, revocable scaffold against atrophy, IT12 scope-margin lift, plus finite-prefix and ParamIndep boundaries); (5) WorldModelLanguage.NonlinearDecomposition (EX7_H3 degree-<=2 Walsh zero correlation on parity3, parity3_degree2_refutes_closed_cert, O(log k) X-meta ParityTree decomposition, and 3-regime discrete grokking phase transition); (6) WorldModelLanguage.CompressionSlackMinimax (PathResidualSim.comp eliminating epoch_proj1, ThreeLayerNonExact witness, and quantitative compression_slack_minimax_tradeoff with tight_compression_slack_witness); (7) WorldModelLanguage.PerformativeCoadaptation (discrete RRM contraction vs oscillation via rrm_contraction_converges_to_ps / rrm_supercritical_oscillates, performative stability vs optimality substrate drain perf_stable_zero_emp_risk_drains_substrate, coupled multi-agent instability and grounded residual damping rescue, plus performative_prefix_undecided and performative_dynamics_eval_indep); (8) WorldModelLanguage.AttentionRoutingICL (discrete simplex self-attention Dobrushin spread contraction & iterated_pure_attention_rank_collapse -> rank_collapse_induces_closed_blindness, residual pass-through anti-collapse, ICL context dilution & zero-weight hijack vs grounded_hard_routing_rescues_icl, plus icl_finite_context_undecided and attention_icl_eval_indep); (9) WorldModelLanguage.IncentiveGroundedSignaling (Spence single-crossing separation spence_separating_iff vs uniform_burden_refutes_separation, universal finite-list groves_truthful_dominant & bilateral_exchange_ir_eff_ic_deficit_wall, co-fate shared-substrate truthfulness vs insulated_sender_defects_wall, plus signaling_finite_prefix_undecided and signaling_dynamics_eval_indep); (10) WorldModelLanguage.KernelFolding (18 explicit proof-term folds onto Becoming.Kernel.*, Becoming.ReflexivePrediction, Becoming.FinitePrefixFirewall, Becoming.EvaluativeIndependence, and Becoming.MultiScaleViability); (11) WorldModelLanguage.GrokkingScaling (exact integer Welch bound, k-sparse capacity wall, Z4 data-fraction norm flip, two-timescale crossing + dual regularization wall, signed/RMS Chebyshev concentration O(1/sqrt(N)), coupled ratio crossing & precursor lead-lag, joint (d, f) capacity-data phase cone, plus finite_grok_prefix_undecided and grok_phase_eval_indep); (12) WorldModelLanguage.ParityOrderReduction (arbitrary-d/degree-k Walsh orthogonality, 3rd-order and iterated degree-k Stein slice contraction, 1/d and 1/d^(k-2) dilution walls, CoT degree-2 order reduction & noise-robust mid-layer Stein-2 oversight, plus finite_probe_prefix_undecided and parity_eval_indep). Not proved and outside this package (Rule 2 limitations): continuous measure spaces, infinite-dimensional activation embeddings, empirical SGD/RLHF/attention training trajectories or strategic human/LLM equilibria on real networks, circuit depth lower bounds beyond degree-<=2 Walsh polynomials and binary ParityTree decomposition, eternal closed-loop certification from finite logs, and derivation of normative commitments from dynamical laws.",
   "source_paths": {
     "WorldModelLanguage.MetaPolarity": "world-model-language/WorldModelLanguage/MetaPolarity.lean",
     "WorldModelLanguage.NeuralToLanguage": "world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -3598,6 +4943,8 @@
     "WorldModelLanguage.AttentionRoutingICL": "world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
     "WorldModelLanguage.IncentiveGroundedSignaling": "world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
     "WorldModelLanguage.KernelFolding": "world-model-language/WorldModelLanguage/KernelFolding.lean",
+    "WorldModelLanguage.GrokkingScaling": "world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+    "WorldModelLanguage.ParityOrderReduction": "world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
     "WorldModelLanguage": "world-model-language/WorldModelLanguage.lean"
   },
   "source_sha256": {
@@ -3611,7 +4958,9 @@
     "WorldModelLanguage.AttentionRoutingICL": "695ac343bbe80e9873245cd9527b1924b4143817cadd01fa222d83b31b99af22",
     "WorldModelLanguage.IncentiveGroundedSignaling": "d24f8c0a45b3c7b736f47fee372d2921563046511c413dac44ff000d8a2515d1",
     "WorldModelLanguage.KernelFolding": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
-    "WorldModelLanguage": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277"
+    "WorldModelLanguage.GrokkingScaling": "94b99bfebb9f7a38317796d79330445afc793b1f425542226554e7572ff946d0",
+    "WorldModelLanguage.ParityOrderReduction": "70d7e58cec54f8b9d3c67ff7dfe32c88372622454c1413ad3d44b2221c966f9d",
+    "WorldModelLanguage": "de6910ba964bf88298bbaca86d500dad115c51a001140d08dbee1fb2fb70b7ad"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -3629,10 +4978,12 @@
     "tamper_kernel_folding_broken_proof_rejected": "passed",
     "tamper_performative_broken_proof_rejected": "passed",
     "tamper_attention_icl_broken_proof_rejected": "passed",
-    "tamper_signaling_broken_proof_rejected": "passed"
+    "tamper_signaling_broken_proof_rejected": "passed",
+    "tamper_grokking_scaling_broken_proof_rejected": "passed",
+    "tamper_parity_order_broken_proof_rejected": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T232412.851963Z",
+  "utc": "20261207T051638.056454Z",
   "zero_axiom_modules": [
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",
@@ -3644,6 +4995,8 @@
     "WorldModelLanguage.AttentionRoutingICL",
     "WorldModelLanguage.IncentiveGroundedSignaling",
     "WorldModelLanguage.KernelFolding",
+    "WorldModelLanguage.GrokkingScaling",
+    "WorldModelLanguage.ParityOrderReduction",
     "WorldModelLanguage"
   ]
 }

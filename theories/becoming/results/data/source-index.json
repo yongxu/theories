@@ -4402,6 +4402,21 @@
         "experiments/valuer-agreement/README.md"
       ]
     },
+    "experiments/grokking-scaling-phase-lab/README.md": {
+      "title": "Grokking Coherence Ratios (`ρ_wc` vs `ρ_rms`) & `(d, f, λ)` Scaling Phase Diagram (`WM9` Lab 1 & 2)",
+      "local_links": [
+        "experiments/grokking-scaling-phase-lab/FREEZE-SPEC.json",
+        "experiments/grokking-scaling-phase-lab/PROTOCOL.md",
+        "experiments/grokking-scaling-phase-lab/RESULTS.md",
+        "experiments/grokking-scaling-phase-lab/TESTS_ENTRY.json",
+        "experiments/grokking-scaling-phase-lab/results.json",
+        "experiments/grokking-scaling-phase-lab/run_lab12.py",
+        "experiments/grokking-scaling-phase-lab/test_lab12.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ]
+    },
     "experiments/hard-unknowns/lean-cone-handoff/README.md": {
       "title": "Causal-Cone & Handoff Option-Entry Lean Modules — Promoted to Core `Becoming/`",
       "local_links": [
@@ -7136,6 +7151,19 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/MultiGenCorpusRenewal.lean"
       ]
     },
+    "experiments/parity-order-reduction-lab/README.md": {
+      "title": "Experiment 3: Degree-3 Parity Order Reduction & Stein Slice Lab (`WM9`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+        "experiments/parity-order-reduction-lab/FREEZE-SPEC.json",
+        "experiments/parity-order-reduction-lab/PROTOCOL.md",
+        "experiments/parity-order-reduction-lab/RESULTS.md",
+        "experiments/parity-order-reduction-lab/TESTS_ENTRY.json",
+        "experiments/parity-order-reduction-lab/results.json",
+        "experiments/parity-order-reduction-lab/run_lab3.py",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ]
+    },
     "experiments/real-llm-colanguage-trial/PROTOCOL.md": {
       "title": "Pre-Registered Protocol: Real-LLM Co-Language Without Co-Blindness (`WM5`)",
       "local_links": [
@@ -8590,6 +8618,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReadingsSpread.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/PracticalPriorityIdentification.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/universal-ethics/generative-capacity/priority-identification-verification.json",
         "experiments/non-possessive-support-lab/RESULTS.md",
@@ -8701,6 +8731,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/generated-contraction-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/recognitional-binding-verification.json",
         "experiments/integrated-correction/general-framework/generative-basis/lean/deeper/reflective-identity-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
@@ -13579,6 +13611,7 @@
         "daoli/colanguage_runtime.py",
         "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/grokking-scaling-phase-lab/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
@@ -13587,11 +13620,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
+        "experiments/parity-order-reduction-lab/RESULTS.md",
         "experiments/real-llm-colanguage-trial/RESULTS.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
@@ -13601,6 +13637,7 @@
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "sources/15-codex-theory-conversations/2026-12-07-wm7-pillar2-proof-connectivity-closure.md",
         "sources/15-codex-theory-conversations/2026-12-07-wm8-deep-formal-frontiers.md",
+        "sources/15-codex-theory-conversations/2026-12-07-wm9-grokking-welch-parity-fold.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-ROSETTA.md",
@@ -13621,6 +13658,7 @@
         "daoli/colanguage_runtime.py",
         "experiments/co-language-without-coblindness-lab/RESULTS.md",
         "experiments/computational-neuro-mechanisms/RESULTS.md",
+        "experiments/grokking-scaling-phase-lab/RESULTS.md",
         "experiments/integrated-correction/general-framework/generative-basis/lean/corpus-coevolution/CorpusCoevolution/KernelBridge.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/UnifiedCoScopeBridge.lean",
@@ -13629,11 +13667,14 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/MetaPolarity.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
+        "experiments/parity-order-reduction-lab/RESULTS.md",
         "experiments/real-llm-colanguage-trial/RESULTS.md",
         "experiments/real-llm-gpu-followup/results/ex7_nonlinear_sandbagging/ex7_nonlinear_report.json",
         "experiments/real-llm-gpu-followup/results/ex8_hybrid_airgap/ex8_hybrid_airgap_report.json",
@@ -13643,6 +13684,7 @@
         "sources/15-codex-theory-conversations/2026-12-07-meta-operator-and-world-model-language-map.md",
         "sources/15-codex-theory-conversations/2026-12-07-wm7-pillar2-proof-connectivity-closure.md",
         "sources/15-codex-theory-conversations/2026-12-07-wm8-deep-formal-frontiers.md",
+        "sources/15-codex-theory-conversations/2026-12-07-wm9-grokking-welch-parity-fold.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-ROSETTA.zh.md",

@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3142,
-    "distinct_byte_contents": 2764,
+    "lean_paths": 3144,
+    "distinct_byte_contents": 2766,
     "byte_identical_duplicate_groups": 113,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1948
+      "working-source": 1950
     },
-    "working_named_theorem_lemma_occurrences": 55407,
-    "working_explicit_named_declaration_occurrences": 86355,
+    "working_named_theorem_lemma_occurrences": 55660,
+    "working_explicit_named_declaration_occurrences": 86686,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 669,
+      "becoming-periphery": 671,
       "becoming-ring": 19,
       "concern": 15,
       "core": 187,
@@ -24153,6 +24153,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/chapters/08-METHOD.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
       ],
@@ -24753,7 +24755,9 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
-        "experiments/mind-genesis-framing-lab/README.md"
+        "experiments/mind-genesis-framing-lab/README.md",
+        "theories/becoming/chapters/07-SIGNIFICANCE.md",
+        "theories/becoming/chapters/08-METHOD.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -30548,7 +30552,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
-      "sha256": "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277",
+      "sha256": "de6910ba964bf88298bbaca86d500dad115c51a001140d08dbee1fb2fb70b7ad",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -30590,6 +30594,19 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
+      "sha256": "94b99bfebb9f7a38317796d79330445afc793b1f425542226554e7572ff946d0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/grokking-scaling-phase-lab/README.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -30656,6 +30673,19 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
+      "sha256": "70d7e58cec54f8b9d3c67ff7dfe32c88372622454c1413ad3d44b2221c966f9d",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/parity-order-reduction-lab/README.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
+        "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -52906,32 +52936,6 @@
       "declaration_counts": {
         "theorem": 4
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "0652606ee5d4798efe8d1352d8da74fcbf6aff9abba50ee632223f893038b277": {
-      "byte_size": 8184,
-      "line_count": 104,
-      "imports": [
-        "WorldModelLanguage.MetaPolarity",
-        "WorldModelLanguage.NeuralToLanguage",
-        "WorldModelLanguage.LanguageToLearning",
-        "WorldModelLanguage.CoLanguage",
-        "WorldModelLanguage.NonlinearDecomposition",
-        "WorldModelLanguage.CompressionSlackMinimax",
-        "WorldModelLanguage.PerformativeCoadaptation",
-        "WorldModelLanguage.AttentionRoutingICL",
-        "WorldModelLanguage.IncentiveGroundedSignaling",
-        "WorldModelLanguage.KernelFolding"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -391508,6 +391512,1204 @@
       },
       "print_axioms_commands": 40
     },
+    "70d7e58cec54f8b9d3c67ff7dfe32c88372622454c1413ad3d44b2221c966f9d": {
+      "byte_size": 131173,
+      "line_count": 2697,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "ite_true_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ite_true_eq",
+          "line": 44
+        },
+        {
+          "kind": "theorem",
+          "name": "ite_false_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ite_false_eq",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "dite_true_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.dite_true_eq",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_blt_true_iff",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_blt_true_iff",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_blt_false_of_le",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_blt_false_of_le",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_beq_refl",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_beq_refl",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_two_succ",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_pow_two_succ",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_two_pos",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_pow_two_pos",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_left_neg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_add_left_neg",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_neg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_neg",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_mul",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_zero_mul",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_zero",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "int_one_mul",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_one_mul",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_one",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_one",
+          "line": 106
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_assoc",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_assoc",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_add",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_nonneg_add",
+          "line": 151
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_refl",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_le_refl",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_trans",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_le_trans",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_total",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_le_total",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_add_left",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_le_add_left",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_add_right",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_le_add_right",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_add_le_add",
+          "line": 199
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_left",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_sub_le_sub_left",
+          "line": 202
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nonneg_of_le_zero_neg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_nonneg_of_le_zero_neg",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_nonneg",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_le_mul_of_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul_le_mul_of_nonneg",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_sq_nonneg",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ne_zero_of_nat_pos",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_ne_zero_of_nat_pos",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "intEq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.intEq",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "intEq_true_iff",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.intEq_true_iff",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "finEqOfVal",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.finEqOfVal",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "finDecEq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.finDecEq",
+          "line": 295
+        },
+        {
+          "kind": "def",
+          "name": "consFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.consFin",
+          "line": 300
+        },
+        {
+          "kind": "def",
+          "name": "tailFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.tailFin",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "tailFin_consFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.tailFin_consFin",
+          "line": 307
+        },
+        {
+          "kind": "def",
+          "name": "bitSign",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.bitSign",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "bitSign_sq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.bitSign_sq",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "sumFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_congr",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin_congr",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin_zero",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin_mul_left",
+          "line": 336
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin_nonneg",
+          "line": 344
+        },
+        {
+          "kind": "theorem",
+          "name": "sumFin_delta",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumFin_delta",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "sumCube",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_congr",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_congr",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_const",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_const",
+          "line": 412
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_one",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_one",
+          "line": 421
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_zero",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_add",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_add",
+          "line": 427
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_sub",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_sub",
+          "line": 442
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_mul_left",
+          "line": 462
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_sumFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_sumFin",
+          "line": 470
+        },
+        {
+          "kind": "def",
+          "name": "flipCoord",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.flipCoord",
+          "line": 482
+        },
+        {
+          "kind": "def",
+          "name": "ExtCubeFn",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ExtCubeFn",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "extCubeFn_cons",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.extCubeFn_cons",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_flip_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_flip_eq",
+          "line": 502
+        },
+        {
+          "kind": "def",
+          "name": "walsh",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh",
+          "line": 584
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_ext",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_ext",
+          "line": 590
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_sq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_sq",
+          "line": 603
+        },
+        {
+          "kind": "def",
+          "name": "boolEq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.boolEq",
+          "line": 620
+        },
+        {
+          "kind": "theorem",
+          "name": "boolEq_true_iff",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.boolEq_true_iff",
+          "line": 626
+        },
+        {
+          "kind": "def",
+          "name": "maskEq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.maskEq",
+          "line": 634
+        },
+        {
+          "kind": "theorem",
+          "name": "finBool_eq_or_exists_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.finBool_eq_or_exists_ne",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "maskEq_true_iff",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.maskEq_true_iff",
+          "line": 667
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_orthogonality_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_eq",
+          "line": 697
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_orthogonality_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_ne",
+          "line": 704
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_orthogonality",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality",
+          "line": 771
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_orthogonality_of_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_of_eq",
+          "line": 787
+        },
+        {
+          "kind": "def",
+          "name": "popcount",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount",
+          "line": 792
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_congr",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_congr",
+          "line": 796
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_k_blind_to_lower_degree",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parity_k_blind_to_lower_degree",
+          "line": 808
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_orthogonality_witness_d4",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_orthogonality_witness_d4",
+          "line": 821
+        },
+        {
+          "kind": "def",
+          "name": "innerSign",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.innerSign",
+          "line": 836
+        },
+        {
+          "kind": "def",
+          "name": "stein3Slice",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3Slice",
+          "line": 840
+        },
+        {
+          "kind": "def",
+          "name": "parity3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parity3",
+          "line": 844
+        },
+        {
+          "kind": "def",
+          "name": "zeroMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.zeroMask",
+          "line": 847
+        },
+        {
+          "kind": "def",
+          "name": "setTrue",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setTrue",
+          "line": 849
+        },
+        {
+          "kind": "def",
+          "name": "setFalse",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setFalse",
+          "line": 852
+        },
+        {
+          "kind": "def",
+          "name": "mask1",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask1",
+          "line": 855
+        },
+        {
+          "kind": "def",
+          "name": "mask2",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask2",
+          "line": 858
+        },
+        {
+          "kind": "def",
+          "name": "mask3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask3",
+          "line": 861
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_zeroMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_zeroMask",
+          "line": 864
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_setTrue",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_setTrue",
+          "line": 871
+        },
+        {
+          "kind": "theorem",
+          "name": "setFalse_apply_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setFalse_apply_eq",
+          "line": 941
+        },
+        {
+          "kind": "theorem",
+          "name": "setFalse_apply_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setFalse_apply_ne",
+          "line": 945
+        },
+        {
+          "kind": "theorem",
+          "name": "setTrue_setFalse_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setTrue_setFalse_eq",
+          "line": 950
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_zeroMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_zeroMask",
+          "line": 962
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_setTrue",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_setTrue",
+          "line": 969
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_setFalse",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_setFalse",
+          "line": 1024
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_mul_bitSign_true",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_mul_bitSign_true",
+          "line": 1030
+        },
+        {
+          "kind": "theorem",
+          "name": "setTrue_apply_eq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setTrue_apply_eq",
+          "line": 1038
+        },
+        {
+          "kind": "theorem",
+          "name": "setTrue_apply_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.setTrue_apply_ne",
+          "line": 1042
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_mask1",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_mask1",
+          "line": 1047
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_mask1",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_mask1",
+          "line": 1052
+        },
+        {
+          "kind": "theorem",
+          "name": "mask1_false_of_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask1_false_of_ne",
+          "line": 1056
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_mask2",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_mask2",
+          "line": 1061
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_mask2",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_mask2",
+          "line": 1066
+        },
+        {
+          "kind": "theorem",
+          "name": "mask2_false_of_ne",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask2_false_of_ne",
+          "line": 1070
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_mask3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_mask3",
+          "line": 1076
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_mask3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_mask3",
+          "line": 1084
+        },
+        {
+          "kind": "theorem",
+          "name": "mask3_mem_a",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask3_mem_a",
+          "line": 1090
+        },
+        {
+          "kind": "theorem",
+          "name": "mask3_mem_b",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask3_mem_b",
+          "line": 1093
+        },
+        {
+          "kind": "theorem",
+          "name": "mask3_mem_c",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask3_mem_c",
+          "line": 1099
+        },
+        {
+          "kind": "theorem",
+          "name": "mask3_not_mem",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mask3_not_mem",
+          "line": 1109
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_parity3_triple_same",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_parity3_triple_same",
+          "line": 1115
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_parity3_triple_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_parity3_triple_zero",
+          "line": 1129
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul4_rearrange",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_mul4_rearrange",
+          "line": 1183
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3Slice_parity3_expand",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3Slice_parity3_expand",
+          "line": 1189
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3_slice_recovers_parity3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3_slice_recovers_parity3",
+          "line": 1219
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3_slice_parity3_witness_d4",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3_slice_parity3_witness_d4",
+          "line": 1257
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_min_le_avg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.exists_min_le_avg",
+          "line": 1281
+        },
+        {
+          "kind": "def",
+          "name": "coordBasis",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.coordBasis",
+          "line": 1327
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3_slice_coord_probe_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3_slice_coord_probe_zero",
+          "line": 1330
+        },
+        {
+          "kind": "def",
+          "name": "allFin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.allFin",
+          "line": 1357
+        },
+        {
+          "kind": "theorem",
+          "name": "list_length_map",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.list_length_map",
+          "line": 1361
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_map_elim",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mem_map_elim",
+          "line": 1366
+        },
+        {
+          "kind": "theorem",
+          "name": "allFin_length",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.allFin_length",
+          "line": 1377
+        },
+        {
+          "kind": "def",
+          "name": "StrictInc",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.StrictInc",
+          "line": 1383
+        },
+        {
+          "kind": "theorem",
+          "name": "strictInc_map_succ",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.strictInc_map_succ",
+          "line": 1387
+        },
+        {
+          "kind": "theorem",
+          "name": "allFin_strictInc",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.allFin_strictInc",
+          "line": 1395
+        },
+        {
+          "kind": "def",
+          "name": "eraseVal",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseVal",
+          "line": 1402
+        },
+        {
+          "kind": "theorem",
+          "name": "eraseVal_length_le",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseVal_length_le",
+          "line": 1406
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_eraseVal_mem",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mem_eraseVal_mem",
+          "line": 1421
+        },
+        {
+          "kind": "theorem",
+          "name": "strictInc_eraseVal",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.strictInc_eraseVal",
+          "line": 1440
+        },
+        {
+          "kind": "theorem",
+          "name": "eraseVal_not_mem_of_strictInc",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseVal_not_mem_of_strictInc",
+          "line": 1450
+        },
+        {
+          "kind": "theorem",
+          "name": "foldl_eraseVal_invariants",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.foldl_eraseVal_invariants",
+          "line": 1478
+        },
+        {
+          "kind": "theorem",
+          "name": "coord_probes_miss_triple",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.coord_probes_miss_triple",
+          "line": 1508
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3_slice_dilution_wall",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3_slice_dilution_wall",
+          "line": 1564
+        },
+        {
+          "kind": "theorem",
+          "name": "stein3_slice_dilution_witness_d4",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein3_slice_dilution_witness_d4",
+          "line": 1581
+        },
+        {
+          "kind": "def",
+          "name": "parityList",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parityList",
+          "line": 1595
+        },
+        {
+          "kind": "def",
+          "name": "sliceProd",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sliceProd",
+          "line": 1600
+        },
+        {
+          "kind": "def",
+          "name": "steinIterSlice",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steinIterSlice",
+          "line": 1605
+        },
+        {
+          "kind": "def",
+          "name": "ListNodup",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ListNodup",
+          "line": 1610
+        },
+        {
+          "kind": "def",
+          "name": "listMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.listMask",
+          "line": 1615
+        },
+        {
+          "kind": "def",
+          "name": "eraseCoord",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseCoord",
+          "line": 1620
+        },
+        {
+          "kind": "def",
+          "name": "permSliceCoords",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.permSliceCoords",
+          "line": 1625
+        },
+        {
+          "kind": "def",
+          "name": "prodSliceCoords",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prodSliceCoords",
+          "line": 1633
+        },
+        {
+          "kind": "theorem",
+          "name": "listMask_mem_iff",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.listMask_mem_iff",
+          "line": 1639
+        },
+        {
+          "kind": "theorem",
+          "name": "listMask_not_mem",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.listMask_not_mem",
+          "line": 1659
+        },
+        {
+          "kind": "theorem",
+          "name": "walsh_listMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.walsh_listMask",
+          "line": 1665
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_listMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_listMask",
+          "line": 1673
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_eraseCoord_mem",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.mem_eraseCoord_mem",
+          "line": 1682
+        },
+        {
+          "kind": "theorem",
+          "name": "nodup_eraseCoord",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nodup_eraseCoord",
+          "line": 1701
+        },
+        {
+          "kind": "theorem",
+          "name": "eraseCoord_length_succ",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseCoord_length_succ",
+          "line": 1711
+        },
+        {
+          "kind": "theorem",
+          "name": "eraseCoord_not_mem",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.eraseCoord_not_mem",
+          "line": 1730
+        },
+        {
+          "kind": "theorem",
+          "name": "listMask_eraseCoord_eq_setFalse",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.listMask_eraseCoord_eq_setFalse",
+          "line": 1752
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_walsh_sliceProd_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_walsh_sliceProd_zero",
+          "line": 1794
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCube_parityList_sliceProd_perm",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCube_parityList_sliceProd_perm",
+          "line": 1857
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_cancel_ab",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parity_cancel_ab",
+          "line": 1937
+        },
+        {
+          "kind": "theorem",
+          "name": "steink_iterated_slice_recovers_parity_perm",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_recovers_parity_perm",
+          "line": 1953
+        },
+        {
+          "kind": "def",
+          "name": "TargetedSlices",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.TargetedSlices",
+          "line": 1976
+        },
+        {
+          "kind": "theorem",
+          "name": "permSliceCoords_zero_of_all_zero",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.permSliceCoords_zero_of_all_zero",
+          "line": 1985
+        },
+        {
+          "kind": "theorem",
+          "name": "permSliceCoords_eq_prod_of_targeted",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.permSliceCoords_eq_prod_of_targeted",
+          "line": 2003
+        },
+        {
+          "kind": "theorem",
+          "name": "steink_iterated_slice_recovers_parity",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_recovers_parity",
+          "line": 2049
+        },
+        {
+          "kind": "theorem",
+          "name": "listNodup_pair",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.listNodup_pair",
+          "line": 2057
+        },
+        {
+          "kind": "theorem",
+          "name": "steink_iterated_slice_witness_d4_k4",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steink_iterated_slice_witness_d4_k4",
+          "line": 2071
+        },
+        {
+          "kind": "def",
+          "name": "sumSq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumSq",
+          "line": 2111
+        },
+        {
+          "kind": "def",
+          "name": "prodSq",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prodSq",
+          "line": 2115
+        },
+        {
+          "kind": "def",
+          "name": "prodIntList",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prodIntList",
+          "line": 2121
+        },
+        {
+          "kind": "def",
+          "name": "EnergyBoundList",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.EnergyBoundList",
+          "line": 2125
+        },
+        {
+          "kind": "theorem",
+          "name": "prodSq_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prodSq_nonneg",
+          "line": 2131
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_min_le_avg_of_pos",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.exists_min_le_avg_of_pos",
+          "line": 2140
+        },
+        {
+          "kind": "theorem",
+          "name": "steink_exponential_dilution_wall",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steink_exponential_dilution_wall",
+          "line": 2148
+        },
+        {
+          "kind": "theorem",
+          "name": "steink_dilution_witness_d4_k4",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.steink_dilution_witness_d4_k4",
+          "line": 2175
+        },
+        {
+          "kind": "def",
+          "name": "prefixMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prefixMask",
+          "line": 2187
+        },
+        {
+          "kind": "def",
+          "name": "cotTape",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.cotTape",
+          "line": 2192
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_zero_false",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prefixMask_zero_false",
+          "line": 2196
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_lt_false",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prefixMask_lt_false",
+          "line": 2199
+        },
+        {
+          "kind": "theorem",
+          "name": "prefixMask_succ_eq_setTrue",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.prefixMask_succ_eq_setTrue",
+          "line": 2202
+        },
+        {
+          "kind": "theorem",
+          "name": "cotTape_eq_walsh",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.cotTape_eq_walsh",
+          "line": 2221
+        },
+        {
+          "kind": "theorem",
+          "name": "popcount_prefixMask",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.popcount_prefixMask",
+          "line": 2244
+        },
+        {
+          "kind": "def",
+          "name": "stein1Coord",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein1Coord",
+          "line": 2255
+        },
+        {
+          "kind": "def",
+          "name": "stein2Coord",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein2Coord",
+          "line": 2259
+        },
+        {
+          "kind": "def",
+          "name": "stein2Pair",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein2Pair",
+          "line": 2263
+        },
+        {
+          "kind": "theorem",
+          "name": "cot_step_stein2_maximal",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.cot_step_stein2_maximal",
+          "line": 2270
+        },
+        {
+          "kind": "theorem",
+          "name": "midlayer_stein2_catches_cot_parity3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.midlayer_stein2_catches_cot_parity3",
+          "line": 2328
+        },
+        {
+          "kind": "def",
+          "name": "sumCubeNat",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCubeNat",
+          "line": 2370
+        },
+        {
+          "kind": "theorem",
+          "name": "sumCubeNat_eq_sumCube",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sumCubeNat_eq_sumCube",
+          "line": 2375
+        },
+        {
+          "kind": "def",
+          "name": "IsSignValued",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.IsSignValued",
+          "line": 2392
+        },
+        {
+          "kind": "def",
+          "name": "errCount",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.errCount",
+          "line": 2396
+        },
+        {
+          "kind": "theorem",
+          "name": "sign_disagree_prod_neg",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.sign_disagree_prod_neg",
+          "line": 2399
+        },
+        {
+          "kind": "theorem",
+          "name": "stein2Coord_errCount_exact",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.stein2Coord_errCount_exact",
+          "line": 2411
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nat_le_of_nat_le",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_nat_le_of_nat_le",
+          "line": 2455
+        },
+        {
+          "kind": "theorem",
+          "name": "int_nat_lt_of_nat_lt",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.int_nat_lt_of_nat_lt",
+          "line": 2458
+        },
+        {
+          "kind": "theorem",
+          "name": "noisy_cot_preserves_stein2_margin",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.noisy_cot_preserves_stein2_margin",
+          "line": 2466
+        },
+        {
+          "kind": "theorem",
+          "name": "noisy_cot_oversight_witness_d3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.noisy_cot_oversight_witness_d3",
+          "line": 2531
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div_go_step",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_div_go_step",
+          "line": 2565
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div_go_congr",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_div_go_congr",
+          "line": 2582
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_div6_gt_two_of_ge_18",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.nat_div6_gt_two_of_ge_18",
+          "line": 2588
+        },
+        {
+          "kind": "theorem",
+          "name": "cot_linear_steps_vs_choose3",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.cot_linear_steps_vs_choose3",
+          "line": 2624
+        },
+        {
+          "kind": "theorem",
+          "name": "cot_complexity_witness_d5",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.cot_complexity_witness_d5",
+          "line": 2638
+        },
+        {
+          "kind": "structure",
+          "name": "ParityOrderConfig",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ParityOrderConfig",
+          "line": 2645
+        },
+        {
+          "kind": "def",
+          "name": "ParityOrderLaw",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.ParityOrderLaw",
+          "line": 2651
+        },
+        {
+          "kind": "theorem",
+          "name": "parityOrderWitness_holds",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parityOrderWitness_holds",
+          "line": 2654
+        },
+        {
+          "kind": "theorem",
+          "name": "parity_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.parity_eval_indep",
+          "line": 2660
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_probe_prefix_undecided",
+          "qualified_name_hint": "WorldModelLanguage.ParityOrderReduction.finite_probe_prefix_undecided",
+          "line": 2673
+        }
+      ],
+      "declaration_counts": {
+        "def": 48,
+        "structure": 1,
+        "theorem": 147
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "7105d9d506367dc010b68b176c1844bb568ea686274574e8ca7a6e0ebbf4cd5f": {
       "byte_size": 8026,
       "line_count": 194,
@@ -503851,6 +505053,839 @@
         "unsafe": []
       },
       "print_axioms_commands": 1
+    },
+    "94b99bfebb9f7a38317796d79330445afc793b1f425542226554e7572ff946d0": {
+      "byte_size": 120610,
+      "line_count": 2352,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_beq_eq_true_of_eq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_beq_eq_true_of_eq",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_eq_of_beq_eq_true",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_eq_of_beq_eq_true",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_pos",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_pow_pos",
+          "line": 63
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_le_pow_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_pow_le_pow_left",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_mul_lt_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_lt_of_mul_lt_mul_left",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_ble_eq_false",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_lt_of_ble_eq_false",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_bernoulli_pow",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_bernoulli_pow",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_linear_gap",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_pow_linear_gap",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_pow_shrinkage_crosses",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.nat_pow_shrinkage_crosses",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_mul",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_zero_mul",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "int_one_mul",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_one_mul",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_one",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul_one",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_mul",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sub_mul",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_zero",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sub_zero",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_lt_of_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_lt_of_lt_of_le",
+          "line": 180
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_trans",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_lt_trans",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_lt_add_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_add_lt_add_left",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_lt_add_right",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_add_lt_add_right",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_sub_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_le_of_sub_nonneg",
+          "line": 195
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_sub_pos",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_lt_of_sub_pos",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_pos_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sub_pos_of_lt",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_pos",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul_pos",
+          "line": 215
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul_nonneg",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_lt_mul_of_pos_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul_lt_mul_of_pos_left",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul_lt_mul_of_pos_right",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul_lt_mul_of_pos_right",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_mul_le_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_le_of_mul_le_mul_left",
+          "line": 257
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_mul_le_mul_right",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_le_of_mul_le_mul_right",
+          "line": 281
+        },
+        {
+          "kind": "theorem",
+          "name": "int_lt_of_mul_lt_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_lt_of_mul_lt_mul_left",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_lt_of_lt",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_ofNat_lt_of_lt",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_le_of_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_ofNat_le_of_le",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_lt_ofNat",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_zero_lt_ofNat",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sq_nonneg",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "int_of_two_mul_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_of_two_mul_nonneg",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_lt_sq_of_nonneg_lt",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sq_lt_sq_of_nonneg_lt",
+          "line": 357
+        },
+        {
+          "kind": "theorem",
+          "name": "absZ_mul_absZ",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.absZ_mul_absZ",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_le_sq_of_nonneg_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sq_le_sq_of_nonneg_le",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sq_le_sq_of_absZ_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_sq_le_sq_of_absZ_le",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_sub",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_sub",
+          "line": 386
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_mul_right",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_mul_right",
+          "line": 391
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_const",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_const",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_nonneg",
+          "line": 408
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_mul_sumIdx",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_mul_sumIdx",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_offDiag_const",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_offDiag_const",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "intPow",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow",
+          "line": 437
+        },
+        {
+          "kind": "theorem",
+          "name": "intPow_ofNat_eq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow_ofNat_eq",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "intPow_pos",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow_pos",
+          "line": 448
+        },
+        {
+          "kind": "theorem",
+          "name": "intPow_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow_nonneg",
+          "line": 452
+        },
+        {
+          "kind": "theorem",
+          "name": "intPow_add",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow_add",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "signedInterference",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signedInterference",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "int_cauchy_schwarz_sum_sq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_cauchy_schwarz_sum_sq",
+          "line": 471
+        },
+        {
+          "kind": "theorem",
+          "name": "frobenius_gram_identity",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.frobenius_gram_identity",
+          "line": 518
+        },
+        {
+          "kind": "theorem",
+          "name": "frobenius_gram_diag_lower",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.frobenius_gram_diag_lower",
+          "line": 573
+        },
+        {
+          "kind": "theorem",
+          "name": "exact_welch_bound",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.exact_welch_bound",
+          "line": 596
+        },
+        {
+          "kind": "theorem",
+          "name": "welch_forces_pos_coherence",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.welch_forces_pos_coherence",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "welch_k_sparse_capacity_wall",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.welch_k_sparse_capacity_wall",
+          "line": 698
+        },
+        {
+          "kind": "def",
+          "name": "orthoStdDict",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.orthoStdDict",
+          "line": 779
+        },
+        {
+          "kind": "theorem",
+          "name": "sumIdx_single_one",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumIdx_single_one",
+          "line": 782
+        },
+        {
+          "kind": "theorem",
+          "name": "orthoStdDict_coherent",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.orthoStdDict_coherent",
+          "line": 800
+        },
+        {
+          "kind": "theorem",
+          "name": "orthogonal_condensation_above_threshold",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.orthogonal_condensation_above_threshold",
+          "line": 831
+        },
+        {
+          "kind": "theorem",
+          "name": "capacity_wall_concrete_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.capacity_wall_concrete_witness",
+          "line": 884
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_welch_bound_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.concrete_welch_bound_witness",
+          "line": 896
+        },
+        {
+          "kind": "theorem",
+          "name": "ortho_condensation_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.ortho_condensation_witness",
+          "line": 903
+        },
+        {
+          "kind": "def",
+          "name": "lookupEnergy",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.lookupEnergy",
+          "line": 909
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_gap_flips_at_critical_data",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.norm_gap_flips_at_critical_data",
+          "line": 918
+        },
+        {
+          "kind": "def",
+          "name": "c4",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.c4",
+          "line": 947
+        },
+        {
+          "kind": "def",
+          "name": "s4",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.s4",
+          "line": 954
+        },
+        {
+          "kind": "def",
+          "name": "a4",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.a4",
+          "line": 961
+        },
+        {
+          "kind": "def",
+          "name": "mod4Feat",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4Feat",
+          "line": 968
+        },
+        {
+          "kind": "def",
+          "name": "mod4Head",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4Head",
+          "line": 974
+        },
+        {
+          "kind": "def",
+          "name": "mod4ProdVec",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4ProdVec",
+          "line": 980
+        },
+        {
+          "kind": "def",
+          "name": "mod4CircuitLogit",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4CircuitLogit",
+          "line": 986
+        },
+        {
+          "kind": "def",
+          "name": "mod4CircuitEnergy",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4CircuitEnergy",
+          "line": 989
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4_cases",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.fin4_cases",
+          "line": 993
+        },
+        {
+          "kind": "theorem",
+          "name": "mod4_shared_freq_exact",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4_shared_freq_exact",
+          "line": 1008
+        },
+        {
+          "kind": "theorem",
+          "name": "mod4_norm_flip_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.mod4_norm_flip_witness",
+          "line": 1025
+        },
+        {
+          "kind": "theorem",
+          "name": "intPow_mul_le_of_step",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.intPow_mul_le_of_step",
+          "line": 1034
+        },
+        {
+          "kind": "theorem",
+          "name": "int_pow_shrinkage_crosses",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_pow_shrinkage_crosses",
+          "line": 1059
+        },
+        {
+          "kind": "theorem",
+          "name": "two_timescale_crosses_coherence_threshold",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.two_timescale_crosses_coherence_threshold",
+          "line": 1115
+        },
+        {
+          "kind": "theorem",
+          "name": "two_timescale_grokking_recovers_symbols",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.two_timescale_grokking_recovers_symbols",
+          "line": 1138
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_wd_never_crosses",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.zero_wd_never_crosses",
+          "line": 1163
+        },
+        {
+          "kind": "theorem",
+          "name": "over_wd_collapses_signal",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.over_wd_collapses_signal",
+          "line": 1181
+        },
+        {
+          "kind": "theorem",
+          "name": "two_mul_div2_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.two_mul_div2_le",
+          "line": 1187
+        },
+        {
+          "kind": "def",
+          "name": "decayNuanceDict",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayNuanceDict",
+          "line": 1195
+        },
+        {
+          "kind": "def",
+          "name": "decayC",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayC",
+          "line": 1199
+        },
+        {
+          "kind": "theorem",
+          "name": "decayC_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayC_nonneg",
+          "line": 1203
+        },
+        {
+          "kind": "theorem",
+          "name": "decayC_halves",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayC_halves",
+          "line": 1207
+        },
+        {
+          "kind": "theorem",
+          "name": "decayNuance_t0_fails_margin",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayNuance_t0_fails_margin",
+          "line": 1219
+        },
+        {
+          "kind": "theorem",
+          "name": "decayNuance_crosses_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.decayNuance_crosses_witness",
+          "line": 1223
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_wd_stall_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.zero_wd_stall_witness",
+          "line": 1291
+        },
+        {
+          "kind": "theorem",
+          "name": "over_wd_collapse_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.over_wd_collapse_witness",
+          "line": 1297
+        },
+        {
+          "kind": "theorem",
+          "name": "recovery_from_abs_bound",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.recovery_from_abs_bound",
+          "line": 1308
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_cancellation_recovers_masks",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signed_cancellation_recovers_masks",
+          "line": 1351
+        },
+        {
+          "kind": "def",
+          "name": "cancelDict",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.cancelDict",
+          "line": 1373
+        },
+        {
+          "kind": "def",
+          "name": "cancelFeat",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.cancelFeat",
+          "line": 1379
+        },
+        {
+          "kind": "theorem",
+          "name": "cancelDict_coherent",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.cancelDict_coherent",
+          "line": 1385
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_recovery_beats_l1_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signed_recovery_beats_l1_witness",
+          "line": 1398
+        },
+        {
+          "kind": "def",
+          "name": "signBit",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signBit",
+          "line": 1411
+        },
+        {
+          "kind": "def",
+          "name": "consSign",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.consSign",
+          "line": 1414
+        },
+        {
+          "kind": "def",
+          "name": "sumSignCube",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube",
+          "line": 1418
+        },
+        {
+          "kind": "def",
+          "name": "signedSum",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signedSum",
+          "line": 1424
+        },
+        {
+          "kind": "def",
+          "name": "sumSq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSq",
+          "line": 1427
+        },
+        {
+          "kind": "def",
+          "name": "l1Norm",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.l1Norm",
+          "line": 1430
+        },
+        {
+          "kind": "def",
+          "name": "badCount",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.badCount",
+          "line": 1433
+        },
+        {
+          "kind": "def",
+          "name": "failCount",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.failCount",
+          "line": 1436
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_congr",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_congr",
+          "line": 1439
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_add",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_add",
+          "line": 1450
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_mul_left",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_mul_left",
+          "line": 1468
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_const",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_const",
+          "line": 1480
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_le",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_le",
+          "line": 1491
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSignCube_nonneg",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.sumSignCube_nonneg",
+          "line": 1498
+        },
+        {
+          "kind": "theorem",
+          "name": "int_mul4_swap",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_mul4_swap",
+          "line": 1505
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_sq_add_neg_add_sq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.int_add_sq_add_neg_add_sq",
+          "line": 1509
+        },
+        {
+          "kind": "theorem",
+          "name": "signed_sum_second_moment_eq_l2_sq",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.signed_sum_second_moment_eq_l2_sq",
+          "line": 1540
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_vs_rms_n_gap",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.l1_vs_rms_n_gap",
+          "line": 1591
+        },
+        {
+          "kind": "theorem",
+          "name": "chebyshev_sign_tail_bound",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.chebyshev_sign_tail_bound",
+          "line": 1612
+        },
+        {
+          "kind": "theorem",
+          "name": "rms_margin_certifies_high_prob_recovery",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.rms_margin_certifies_high_prob_recovery",
+          "line": 1630
+        },
+        {
+          "kind": "theorem",
+          "name": "chebyshev_beats_l1_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.chebyshev_beats_l1_witness",
+          "line": 1711
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_ratio_step_pow",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.coupled_ratio_step_pow",
+          "line": 1725
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_ratio_crosses_threshold",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.coupled_ratio_crosses_threshold",
+          "line": 1781
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_lower_shift_pow",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.coupled_lower_shift_pow",
+          "line": 1883
+        },
+        {
+          "kind": "theorem",
+          "name": "precursor_strictly_precedes_tight_margin",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.precursor_strictly_precedes_tight_margin",
+          "line": 1956
+        },
+        {
+          "kind": "theorem",
+          "name": "coupled_lead_lag_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.coupled_lead_lag_witness",
+          "line": 2102
+        },
+        {
+          "kind": "def",
+          "name": "JointRecoverable",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.JointRecoverable",
+          "line": 2170
+        },
+        {
+          "kind": "def",
+          "name": "critDataScan",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.critDataScan",
+          "line": 2176
+        },
+        {
+          "kind": "def",
+          "name": "critData",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.critData",
+          "line": 2180
+        },
+        {
+          "kind": "theorem",
+          "name": "critDataScan_spec",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.critDataScan_spec",
+          "line": 2183
+        },
+        {
+          "kind": "theorem",
+          "name": "critData_spec",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.critData_spec",
+          "line": 2206
+        },
+        {
+          "kind": "theorem",
+          "name": "critData_monotone",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.critData_monotone",
+          "line": 2215
+        },
+        {
+          "kind": "theorem",
+          "name": "joint_capacity_data_phase_cone",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.joint_capacity_data_phase_cone",
+          "line": 2233
+        },
+        {
+          "kind": "theorem",
+          "name": "joint_phase_cone_witness",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.joint_phase_cone_witness",
+          "line": 2254
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_grok_prefix_undecided",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.finite_grok_prefix_undecided",
+          "line": 2281
+        },
+        {
+          "kind": "structure",
+          "name": "GrokPhaseConfig",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.GrokPhaseConfig",
+          "line": 2321
+        },
+        {
+          "kind": "def",
+          "name": "GrokPhaseViable",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.GrokPhaseViable",
+          "line": 2328
+        },
+        {
+          "kind": "theorem",
+          "name": "grokPhaseWitness_viable",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.grokPhaseWitness_viable",
+          "line": 2333
+        },
+        {
+          "kind": "theorem",
+          "name": "grok_phase_eval_indep",
+          "qualified_name_hint": "WorldModelLanguage.GrokkingScaling.grok_phase_eval_indep",
+          "line": 2341
+        }
+      ],
+      "declaration_counts": {
+        "def": 28,
+        "structure": 1,
+        "theorem": 106
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "94c2b713e99c49b39bab393598f74ab8bccce94291796f0eded65b88ffdce30c": {
       "byte_size": 7926,
@@ -744072,6 +746107,34 @@
       "byte_size": 368,
       "line_count": 5,
       "imports": [],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "de6910ba964bf88298bbaca86d500dad115c51a001140d08dbee1fb2fb70b7ad": {
+      "byte_size": 10064,
+      "line_count": 127,
+      "imports": [
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage",
+        "WorldModelLanguage.LanguageToLearning",
+        "WorldModelLanguage.CoLanguage",
+        "WorldModelLanguage.NonlinearDecomposition",
+        "WorldModelLanguage.CompressionSlackMinimax",
+        "WorldModelLanguage.PerformativeCoadaptation",
+        "WorldModelLanguage.AttentionRoutingICL",
+        "WorldModelLanguage.IncentiveGroundedSignaling",
+        "WorldModelLanguage.KernelFolding",
+        "WorldModelLanguage.GrokkingScaling",
+        "WorldModelLanguage.ParityOrderReduction"
+      ],
       "declarations": [],
       "declaration_counts": {},
       "textual_markers": {
