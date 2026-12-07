@@ -7,7 +7,11 @@ open TypeIIIQNEC
 open Becoming.Kernel.Modal
 open Becoming.FinitePrefixFirewall
 open OperationalSpace
+open OperationalSpace.InfiniteDim
+open InfiniteDimOperational
 open QuantumOperatorLayer
+open QuantumMultiBody
+open CausalFlowPhysics
 open UmegakiDPI
 open InevitableLaws
 open QuantumFrontierFoundations
@@ -168,27 +172,27 @@ example : ∀ {n : Type*} [Fintype n] [DecidableEq n] {Ψ Ω : DensityState n}
           matrixComplexPower (posSpectralWitnessOfPosDef hΩ) (-s)) :=
   @TypeIIIQNEC.matrixConnesCocycle_law
 
-example : ∀ {lam : ℝ} (h0 : 0 < lam) {k n : ℕ} (hkn : k ≤ n)
-    {φk : DensityState (QubitConfig k)}, IsPosDef φk.mat →
+example : ∀ {lam : ℝ} (h0 : 0 < lam) {k n : ℕ}, k ≤ n →
+    {φk : DensityState (QubitConfig k)} → IsPosDef φk.mat →
     IsPosDef ((localPerturbSeq lam h0 k φk).state n).mat :=
   @TypeIIIQNEC.localPerturb_isPosDef
 
 example : ∀ {lam : ℝ} (h0 : 0 < lam) (k : ℕ)
     (φk : DensityState (QubitConfig k)) (hφ : IsPosDef φk.mat) (s : ℝ),
     (∀ {n : ℕ} (hkn : k ≤ n),
-      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s =
+      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s =
         embedCylinderMat hkn
-          (matrixConnesCocycle hφ (powersCylinderMat_isPosDef h0 k) s)) ∧
+          (matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s)) ∧
     (∀ {n m : ℕ} (hkn : k ≤ n) (hnm : n ≤ m),
       embedCylinderMat hnm
-        (matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s) =
+        (matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s) =
         matrixConnesCocycle (localPerturb_isPosDef h0 (le_trans hkn hnm) hφ)
-          (powersCylinderMat_isPosDef h0 m) s) ∧
+          (powersCylinderState_isPosDef h0 m) s) ∧
     (∀ {n : ℕ} (hkn : k ≤ n) (A : Matrix (QubitConfig k) (QubitConfig k) ℂ),
       powersCylinderExpect lam n (embedCylinderMat hkn A *
-        matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s) =
+        matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s) =
         powersCylinderExpect lam k (A *
-          matrixConnesCocycle hφ (powersCylinderMat_isPosDef h0 k) s)) :=
+          matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s)) :=
   @TypeIIIQNEC.powersConnesCocycle_cutoff_independent
 
 example : ∀ (f f' f'' : ℝ → ℝ) (w : ℝ) (stripANEC : ℝ → ℝ → ℝ),
@@ -218,9 +222,9 @@ example : ∀ (sys : NullCutArakiSystem)
     (∀ x : ℝ, 0 ≤ sys.f'' x) ∧
     ConvexOn ℝ Set.univ f ∧
     IsEmpty (FaithfulFiniteTrace M) ∧
-    (∀ (T : UnitalPositiveMap M.toStarSubalgebra M.toStarSubalgebra)
+    (letI : CStarAlgebra M.toStarSubalgebra := vonNeumannCStarAlgebra M
+    ∀ (T : UnitalPositiveMap M.toStarSubalgebra M.toStarSubalgebra)
         (ρ σ : CStarHermSpan M.toStarSubalgebra),
-      letI : CStarAlgebra M.toStarSubalgebra := vonNeumannCStarAlgebra M
       (cstarBaseNormSpace M.toStarSubalgebra).baseDist
           (T.pullbackUnitMap.map ρ) (T.pullbackUnitMap.map σ) ≤
         (cstarBaseNormSpace M.toStarSubalgebra).baseDist ρ σ) :=
@@ -323,12 +327,12 @@ example : ∀ (cfg : TypeIIIQNECConfig), TypeIIIQNECLaw cfg :=
 example : TypeIIIQNECLaw typeIIIQNECConfigWitness :=
   @TypeIIIQNEC.typeIIIQNECLaw_inhabited
 
-example : ∀ (spec : FourDInteractingQFTSpec),
+example : FourDInteractingQFTSpec →
     ParamIndep TypeIIIQNECWith4DQFT ∧
     ¬ ∀ cfg s, TypeIIIQNECWith4DQFT cfg s → FourDInteractingQFTCertified s :=
   @TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence
 
-example : ∀ (spec : CurvedSpacetimeQFCSpec),
+example : CurvedSpacetimeQFCSpec →
     ParamIndep TypeIIIQNECWithCurvedQFC ∧
     ¬ ∀ cfg s, TypeIIIQNECWithCurvedQFC cfg s → CurvedSpacetimeQFCCertified s :=
   @TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc
@@ -345,7 +349,7 @@ example : ∀ {Pos F : Type} (p : Pos) (f : F),
     ¬ Becoming.Unrestricted w.adverseEval :=
   @TypeIIIQNEC.typeIII_qnec_evaluative_non_entails
 
-example : ∀ {Eval : Type} (target : Eval → Prop) (v v₀ : Eval),
+example : ∀ {Eval : Type} (target : Eval → Prop), Eval → ∀ (v₀ : Eval),
     ¬ target v₀ →
     ParamIndep (fun (cfg : TypeIIIQNECConfig) (_ : Eval) => TypeIIIQNECLaw cfg) ∧
     ¬ ∀ cfg e, TypeIIIQNECLaw cfg → target e :=

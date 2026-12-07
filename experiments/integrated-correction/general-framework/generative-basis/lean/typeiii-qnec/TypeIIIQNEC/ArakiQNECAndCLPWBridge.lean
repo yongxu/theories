@@ -45,7 +45,12 @@ namespace TypeIIIQNEC
 open scoped BigOperators Matrix
 open Filter Topology
 open Becoming.Kernel.Modal
+open OperationalSpace
+open OperationalSpace.InfiniteDim
+open InfiniteDimOperational
 open QuantumOperatorLayer
+open QuantumMultiBody
+open CausalFlowPhysics
 open UmegakiDPI
 open InevitableLaws
 open QuantumFrontierFoundations
@@ -134,9 +139,9 @@ theorem typeIII_qnec_from_hsmi_and_anec (sys : NullCutArakiSystem)
     (∀ x : ℝ, 0 ≤ sys.f'' x) ∧
     ConvexOn ℝ Set.univ f ∧
     IsEmpty (FaithfulFiniteTrace M) ∧
-    (∀ (T : UnitalPositiveMap M.toStarSubalgebra M.toStarSubalgebra)
+    (letI : CStarAlgebra M.toStarSubalgebra := vonNeumannCStarAlgebra M
+    ∀ (T : UnitalPositiveMap M.toStarSubalgebra M.toStarSubalgebra)
         (ρ σ : CStarHermSpan M.toStarSubalgebra),
-      letI : CStarAlgebra M.toStarSubalgebra := vonNeumannCStarAlgebra M
       (cstarBaseNormSpace M.toStarSubalgebra).baseDist
           (T.pullbackUnitMap.map ρ) (T.pullbackUnitMap.map σ) ≤
         (cstarBaseNormSpace M.toStarSubalgebra).baseDist ρ σ) := by
@@ -351,8 +356,8 @@ theorem anec_violation_breaks_qnec_convexity :
     have hMul : HasDerivAt (fun y : ℝ => 2 * y) 2 x := by
       simpa using (hasDerivAt_id x).const_mul (2 : ℝ)
     have hExp := (Real.hasDerivAt_exp (2 * x)).comp x hMul
-    have hAdd := (hasDerivAt_const x (1 : ℝ)).add hExp
-    simpa [mul_comm] using hAdd
+    convert (hasDerivAt_const x (1 : ℝ)).add hExp using 1
+    ring
   have hDeriv1 : ∀ x : ℝ, HasDerivAt f (f' x) x := by
     intro x
     have hInv := (hExp2Deriv x).inv (hDenPos x).ne'
@@ -379,13 +384,15 @@ theorem anec_violation_breaks_qnec_convexity :
   have hFPos : ∀ x : ℝ, 0 < f x := fun x => inv_pos.mpr (hDenPos x)
   have hF'Neg : ∀ x : ℝ, f' x < 0 := by
     intro x
-    have hNum : -(2 * Real.exp (2 * x)) < 0 := by positivity [Real.exp_pos (2 * x)]
+    have hNum : -(2 * Real.exp (2 * x)) < 0 :=
+      neg_neg_of_pos (mul_pos (by norm_num) (Real.exp_pos (2 * x)))
     have hDen : 0 < (1 + Real.exp (2 * x)) ^ 2 := sq_pos_of_pos (hDenPos x)
     exact div_neg_of_neg_of_pos hNum hDen
   have hF''Neg : f'' (-1) < 0 := by
     have hExpLt : Real.exp (2 * (-1 : ℝ)) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
     have hNum : 4 * Real.exp (2 * (-1 : ℝ)) * (Real.exp (2 * (-1 : ℝ)) - 1) < 0 :=
-      mul_neg_of_pos_of_neg (by positivity [Real.exp_pos (2 * (-1 : ℝ))]) (sub_neg.mpr hExpLt)
+      mul_neg_of_pos_of_neg (mul_pos (by norm_num) (Real.exp_pos (2 * (-1 : ℝ))))
+        (sub_neg.mpr hExpLt)
     have hDen : 0 < (1 + Real.exp (2 * (-1 : ℝ))) ^ 3 := pow_pos (hDenPos (-1 : ℝ)) 3
     exact div_neg_of_neg_of_pos hNum hDen
   exact ⟨hFPos, fun x => ⟨hDeriv1 x, hF'Neg x⟩, hDeriv2, hF''Neg⟩
@@ -402,11 +409,12 @@ theorem curved_shear_breaks_exact_hsmi (G σSq δ : ℝ)
     (∀ t lam : ℝ,
       affineBoostOp t * affineTransOp lam * affineBoostOp (-t) ≠
         affineTransOp (Real.exp (-2 * Real.pi * t) * lam + δ)) := by
-  refine ⟨div_neg_of_neg_of_pos (neg_neg_of_pos hσ) (by positivity), ?_⟩
+  refine ⟨div_neg_of_neg_of_pos (neg_neg_of_pos hσ) (mul_pos (by norm_num) hG), ?_⟩
   intro t lam hEq
   rw [affine_borchers_wiesbrock] at hEq
   let y := Real.exp (-2 * Real.pi * t) * lam
   have hApp := congrArg (fun op : L2Real →L[ℂ] L2Real => (op (l2RealBasis 0)) y) hEq
+  dsimp only at hApp
   have hL : (affineTransOp y (l2RealBasis 0)) y = (1 : ℂ) := by
     change (if y - y = 0 then (1 : ℂ) else 0) = 1
     simp
@@ -414,6 +422,7 @@ theorem curved_shear_breaks_exact_hsmi (G σSq δ : ℝ)
     change (if y - (y + δ) = 0 then (1 : ℂ) else 0) = 0
     have hNe : y - (y + δ) ≠ 0 := by intro h; apply hδ; linarith
     rw [if_neg hNe]
+  dsimp only [y] at hL hR
   rw [hL, hR] at hApp
   exact one_ne_zero hApp
 

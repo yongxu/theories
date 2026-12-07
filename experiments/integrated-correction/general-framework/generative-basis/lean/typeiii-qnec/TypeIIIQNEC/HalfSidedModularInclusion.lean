@@ -35,7 +35,8 @@ and Mathlib `VonNeumannAlgebra` / `HasDerivAt`.
 
 namespace TypeIIIQNEC
 
-open scoped BigOperators
+open scoped BigOperators ENNReal
+open QuantumOperatorLayer
 open QuantumFrontierFoundations
 
 /-! ## Section 1: Abstract `HalfSidedModularInclusion` on `VonNeumannAlgebra H` -/
@@ -235,7 +236,6 @@ theorem star_permOp (σ : ℝ ≃ ℝ) : star (permOp σ) = permOp σ.symm := by
   refine (σ.symm.tsum_eq (fun x : ℝ => inner ℂ (f (σ x)) (g x))).symm.trans ?_
   refine tsum_congr fun x => ?_
   simp only [Equiv.apply_symm_apply]
-  rfl
 
 theorem permOp_unitary (σ : ℝ ≃ ℝ) :
     star (permOp σ) * permOp σ = 1 ∧ permOp σ * star (permOp σ) = 1 := by
@@ -250,8 +250,10 @@ noncomputable def boostEquiv (t : ℝ) : ℝ ≃ ℝ where
   toFun x := Real.exp (2 * Real.pi * t) * x
   invFun x := Real.exp (-(2 * Real.pi * t)) * x
   left_inv x := by
+    dsimp only
     rw [← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
   right_inv x := by
+    dsimp only
     rw [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
 
 /-- Null translation bijection `x ↦ x - λ` on `ℝ`. -/
@@ -272,7 +274,8 @@ noncomputable def affineTransOp (lam : ℝ) : L2Real →L[ℂ] L2Real :=
 theorem affineBoostOp_zero : affineBoostOp 0 = 1 := by
   have hEq : boostEquiv 0 = Equiv.refl ℝ := by
     ext x
-    simp [boostEquiv]
+    dsimp only [boostEquiv, Equiv.coe_fn_mk, Equiv.refl_apply]
+    simp
   rw [affineBoostOp, hEq, permOp_refl]
 
 theorem affineBoostOp_add (s t : ℝ) :
@@ -280,7 +283,7 @@ theorem affineBoostOp_add (s t : ℝ) :
   rw [affineBoostOp, affineBoostOp, affineBoostOp, permOp_trans]
   congr 1
   ext x
-  simp only [boostEquiv, Equiv.trans_apply, Equiv.coe_fn_mk]
+  dsimp only [boostEquiv, Equiv.trans_apply, Equiv.coe_fn_mk]
   have hExp : Real.exp (2 * Real.pi * (s + t)) =
       Real.exp (2 * Real.pi * t) * Real.exp (2 * Real.pi * s) := by
     rw [← Real.exp_add]
@@ -307,15 +310,16 @@ theorem affine_borchers_wiesbrock (t lam : ℝ) :
       affineTransOp (Real.exp (-2 * Real.pi * t) * lam) := by
   have hNeg : boostEquiv (-t) = (boostEquiv t).symm := by
     ext x
-    simp only [boostEquiv, Equiv.symm_apply_eq, Equiv.coe_fn_mk]
-    rw [mul_neg, neg_neg, ← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul]
+    change Real.exp (2 * Real.pi * (-t)) * x = Real.exp (-(2 * Real.pi * t)) * x
+    rw [mul_neg]
   rw [affineBoostOp, affineTransOp, affineBoostOp, hNeg, permOp_trans, permOp_trans, affineTransOp]
   congr 1
   ext x
-  simp only [boostEquiv, transEquiv, Equiv.trans_apply, Equiv.coe_fn_symm_apply, Equiv.coe_fn_mk]
+  change Real.exp (-(2 * Real.pi * t)) * (Real.exp (2 * Real.pi * t) * x - lam) =
+    x - Real.exp (-2 * Real.pi * t) * lam
   rw [mul_sub, ← mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, one_mul]
-  congr 1
-  ring_nf
+  congr 2
+  ring
 
 /-- Single-point projection `f ↦ (x ↦ if x = y then f y else 0)` on `L2Real`. -/
 noncomputable def pointProjFun (y : ℝ) (f : L2Real) : L2Real :=
@@ -386,9 +390,10 @@ theorem trans_conj_pointProj (lam y : ℝ) :
   apply ContinuousLinearMap.ext
   intro f
   apply lp.ext; funext x
-  change (if x - lam = y then f (y + lam) else 0) = if x = y + lam then f (y + lam) else 0
+  change (if x - lam = y then f (y - (-lam)) else 0) = if x = y + lam then f (y + lam) else 0
   have hIff : x - lam = y ↔ x = y + lam := ⟨fun h => by linarith, fun h => by linarith⟩
-  simp only [hIff]
+  have hArg : y - (-lam) = y + lam := by ring
+  simp only [hIff, hArg]
 
 theorem boost_conj_pointProj (t y : ℝ) :
     affineBoostOp t * pointProj y * affineBoostOp (-t) =
@@ -417,8 +422,10 @@ theorem boost_conj_pointProj (t y : ℝ) :
               simp
   by_cases hx : x = Real.exp (-2 * Real.pi * t) * y
   · rw [if_pos (hIff.mpr hx), if_pos hx]
-    congr 2
-    ring_nf
+    have hArg : Real.exp (2 * Real.pi * (-t)) * y = Real.exp (-2 * Real.pi * t) * y := by
+      congr 1
+      ring
+    rw [hArg]
   · rw [if_neg (fun h => hx (hIff.mp h)), if_neg hx]
 
 /-- Concrete half-sided von Neumann algebra `A_λ` on `L2Real` generated as the commutant of
@@ -452,6 +459,8 @@ noncomputable def affineHSMIWitness : HalfSidedModularInclusion L2Real where
   V_add := affineTransOp_add
   affine_comm := affine_borchers_wiesbrock
   nested {lam} hlam b hb := by
+    change b ∈ affineAlgAt lam at hb
+    change b ∈ affineAlgAt 0
     rw [mem_affineAlgAt_iff] at hb ⊢
     intro y hy
     exact hb y (le_trans hy hlam)
@@ -466,7 +475,8 @@ noncomputable def affineHSMIWitness : HalfSidedModularInclusion L2Real where
         intro y hy
         have hComm : pointProj (y + lam) * b = b * pointProj (y + lam) := hb (y + lam) (by linarith)
         have hConj : pointProj y = affineTransOp (-lam) * pointProj (y + lam) * affineTransOp lam := by
-          rw [trans_conj_pointProj (-lam) (y + lam), add_neg_cancel_right]
+          simpa only [neg_neg, add_neg_cancel_right] using
+            (trans_conj_pointProj (-lam) (y + lam)).symm
         rw [hConj]
         calc
           affineTransOp (-lam) * pointProj (y + lam) * affineTransOp lam *
@@ -568,6 +578,7 @@ noncomputable def l2RealBasis (x : ℝ) : L2Real :=
 theorem affineTransOp_one_ne_one : affineTransOp 1 ≠ 1 := by
   intro hEq
   have hApp := congrArg (fun op : L2Real →L[ℂ] L2Real => (op (l2RealBasis 0)) 1) hEq
+  dsimp only at hApp
   have hL : (affineTransOp 1 (l2RealBasis 0)) 1 = (1 : ℂ) := by
     change (if (1 : ℝ) - 1 = 0 then (1 : ℂ) else 0) = 1
     simp
@@ -689,16 +700,16 @@ theorem misaligned_boost_breaks_hsmi_scaling (a : ℝ) (ha : 0 < a) :
   intro hAffine
   have hSpec1 := hAffine 1 1
   simp only [one_mul, mul_one] at hSpec1
-  have hDiff : affineTransOp 1 = affineTransOp (Real.exp (-2 * Real.pi * 1)) := hSpec1
-  have hApp := congrArg (fun op : L2Real →L[ℂ] L2Real => (op (l2RealBasis 0)) 1) hDiff
+  have hApp := congrArg (fun op : L2Real →L[ℂ] L2Real => (op (l2RealBasis 0)) 1) hSpec1
+  dsimp only at hApp
   have hL : (affineTransOp 1 (l2RealBasis 0)) 1 = (1 : ℂ) := by
     change (if (1 : ℝ) - 1 = 0 then (1 : ℂ) else 0) = 1
     simp
-  have hNeg : Real.exp (-2 * Real.pi * 1) < 1 := by
+  have hNeg : Real.exp (-2 * Real.pi) < 1 := by
     rw [Real.exp_lt_one_iff]
     nlinarith [Real.pi_pos]
-  have hR : (affineTransOp (Real.exp (-2 * Real.pi * 1)) (l2RealBasis 0)) 1 = (0 : ℂ) := by
-    change (if (1 : ℝ) - Real.exp (-2 * Real.pi * 1) = 0 then (1 : ℂ) else 0) = 0
+  have hR : (affineTransOp (Real.exp (-2 * Real.pi)) (l2RealBasis 0)) 1 = (0 : ℂ) := by
+    change (if (1 : ℝ) - Real.exp (-2 * Real.pi) = 0 then (1 : ℂ) else 0) = 0
     rw [if_neg (by linarith)]
   rw [hL, hR] at hApp
   exact one_ne_zero hApp

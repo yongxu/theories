@@ -1,0 +1,3003 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "anti_drift_gates": {
+    "declarations_scanned": 92,
+    "findings": {
+      "gate2_underscore_premises": [],
+      "gate3a_empty_firewall2": [],
+      "gate3b_tuple_conjunctions": [],
+      "gate3c_firewall_boilerplate": [],
+      "gate4_admission_card": []
+    },
+    "gate_module": "tools/research/tests/test_anti_drift_gates.py",
+    "positive_controls": {
+      "gate2": true,
+      "gate3a": true,
+      "gate3b": true,
+      "gate3c": true
+    },
+    "theorems_scanned": 56
+  },
+  "bridge_module": "TypeIIIQNEC",
+  "checker_files": {
+    "HeadlineContracts.lean": "35f297963943e65a7105fe9b13dcbe72c858b3c2c70da75f0f7539805a876be9",
+    "check_typeiii_qnec.py": "a386a97350c7730967a1226c03a654188a01d3264be7907b0383857c550fab4a",
+    "test_typeiii_qnec_tampers.py": "e790390e9ca59933eba8223c7b0e817be566ff3af81593f5e83a605ba3a9a04d"
+  },
+  "counts": {
+    "def": 27,
+    "theorem": 56,
+    "type": 9
+  },
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "GenerativeCore.lean",
+      "lean-toolchain",
+      "becoming/Becoming/Kernel",
+      "operational-space/OperationalSpace",
+      "infinite-dim-operational/InfiniteDimOperational",
+      "infinite-dim-operational/InfiniteDimOperational.lean",
+      "quantum-ontic-foundations/QuantumOnticFoundations",
+      "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "quantum-uniqueness/QuantumUniqueness",
+      "quantum-uniqueness/QuantumUniqueness.lean",
+      "quantum-deep-foundations/QuantumDeepFoundations",
+      "quantum-deep-foundations/QuantumDeepFoundations.lean",
+      "quantum-frontier-foundations/QuantumFrontierFoundations",
+      "quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+      "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers",
+      "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md",
+      "_process/FOUNDATION-FREEZE-v1.json"
+    ],
+    "head": "d94c2e2c7caddc4df889b67bc6cbf83015c75af7",
+    "main": "4bb3be972befd356d64591866c59076de3f5a363",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contract_count": 45,
+  "headline_contracts_verified": true,
+  "modules": {
+    "TypeIIIQNEC": {
+      "authored": {
+        "TypeIIIQNEC.CurvedSpacetimeQFCCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 189
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 176
+        },
+        "TypeIIIQNEC.FourDInteractingQFTCertified": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 158
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 145
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 75
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 90
+        },
+        "TypeIIIQNEC.TypeIIIQNECWith4DQFT": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 155
+        },
+        "TypeIIIQNEC.TypeIIIQNECWithCurvedQFC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 186
+        },
+        "TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 217
+        },
+        "TypeIIIQNEC.typeIIIQNECBoundaryWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 226
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 124
+        },
+        "TypeIIIQNEC.typeIIIQNECLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 108
+        },
+        "TypeIIIQNEC.typeIIIQNECLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 135
+        },
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 164
+        },
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 196
+        },
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 249
+        },
+        "TypeIIIQNEC.typeIII_qnec_evaluative_non_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 239
+        },
+        "TypeIIIQNEC.unproved4DInteractingQFT": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 150
+        },
+        "TypeIIIQNEC.unprovedCurvedQFC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 181
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 7,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "TypeIIIQNEC.typeIIIQNECLaw_holds",
+        "TypeIIIQNEC.typeIIIQNECLaw_inhabited",
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_4d_interacting_qft_existence",
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_general_curved_qfc",
+        "TypeIIIQNEC.finite_cut_prefix_cannot_certify_typeIII_qnec",
+        "TypeIIIQNEC.typeIII_qnec_evaluative_non_entails",
+        "TypeIIIQNEC.typeIII_qnec_cannot_entail_target"
+      ],
+      "file": "TypeIIIQNEC.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.qfcCertifiedAllSpacetimes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.ricciNull": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.CurvedSpacetimeQFCSpec.shearSq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.constructiveExists": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.coupling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.massGapLower": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.FourDInteractingQFTSpec.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.G": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.cShift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.h0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.h1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.hG": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.hφ": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.k": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.lam": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECConfig.φk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.arakiQnec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.clpwLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.cocycleCutoffIndep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.cocycleUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.hsmiAffine": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.noTraceL2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.TypeIIIQNECLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.typeIIIQNECBoundaryWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.typeIIIQNECConfigWitness._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TypeIIIQNEC.ArakiQNECAndCLPWBridge": {
+      "authored": {
+        "TypeIIIQNEC.NullCutArakiSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 66
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 432
+        },
+        "TypeIIIQNEC.anec_violation_breaks_qnec_convexity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 337
+        },
+        "TypeIIIQNEC.araki_qnec_finite_while_vn_diverges": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 186
+        },
+        "TypeIIIQNEC.araki_qnec_focusing_sign_matches_raychaudhuri": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 313
+        },
+        "TypeIIIQNEC.araki_qnec_iff_stress_tensor_qnec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 230
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 89
+        },
+        "TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 258
+        },
+        "TypeIIIQNEC.curved_shear_breaks_exact_hsmi": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 405
+        },
+        "TypeIIIQNEC.typeIII_qnec_from_hsmi_and_anec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 133
+        },
+        "TypeIIIQNEC.typeIII_trace_obstruction_vs_araki_survival": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 454
+        }
+      },
+      "authored_def_count": 1,
+      "authored_theorem_count": 8,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "TypeIIIQNEC.typeIII_qnec_from_hsmi_and_anec",
+        "TypeIIIQNEC.araki_qnec_finite_while_vn_diverges",
+        "TypeIIIQNEC.araki_qnec_iff_stress_tensor_qnec",
+        "TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc",
+        "TypeIIIQNEC.araki_qnec_focusing_sign_matches_raychaudhuri",
+        "TypeIIIQNEC.anec_violation_breaks_qnec_convexity",
+        "TypeIIIQNEC.curved_shear_breaks_exact_hsmi",
+        "TypeIIIQNEC.typeIII_trace_obstruction_vs_araki_survival"
+      ],
+      "file": "TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "TypeIIIQNEC.HalfSidedModularInclusion",
+        "TypeIIIQNEC.ConnesCocycleAndKMSStrip",
+        "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets",
+        "Becoming.Kernel.Modal",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "QuantumFrontierFoundations.generalizedEntropy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "QuantumFrontierFoundations.typeIIRenormGenEntropy.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.bdd": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.f'": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.f''": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.hStripPos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.hSumRule": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.hasDeriv1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.hasDeriv2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.hw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.nonneg_at": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.resChannel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.res_ref": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.res_state": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.seqAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.stripANEC": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.supp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.w": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.NullCutArakiSystem.ωSeq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.arakiLocalFinite": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.boundedOpNoTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.l2LeftNoTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.noKMSTrace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.TypeIIITraceVsArakiSummary.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_10": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.canonicalNullCutArakiSystem._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TypeIIIQNEC.ConnesCocycleAndKMSStrip": {
+      "authored": {
+        "TypeIIIQNEC.ConnesCocycleFlow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 55
+        },
+        "TypeIIIQNEC.cocycle_flow_intertwining": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 63
+        },
+        "TypeIIIQNEC.cocycle_flow_preserves_algebra_expectation": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 78
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 571
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 274
+        },
+        "TypeIIIQNEC.localPerturb_isPosDef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 349
+        },
+        "TypeIIIQNEC.matrixComplexPower": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 105
+        },
+        "TypeIIIQNEC.matrixComplexPower_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 121
+        },
+        "TypeIIIQNEC.matrixComplexPower_conjTranspose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 145
+        },
+        "TypeIIIQNEC.matrixComplexPower_eq_of_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 169
+        },
+        "TypeIIIQNEC.matrixComplexPower_isUnitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 158
+        },
+        "TypeIIIQNEC.matrixComplexPower_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 109
+        },
+        "TypeIIIQNEC.matrixConnesCocycle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 197
+        },
+        "TypeIIIQNEC.matrixConnesCocycleFlow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 262
+        },
+        "TypeIIIQNEC.matrixConnesCocycle_law": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 230
+        },
+        "TypeIIIQNEC.matrixConnesCocycle_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 209
+        },
+        "TypeIIIQNEC.matrixConnesCocycle_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 202
+        },
+        "TypeIIIQNEC.powersConnesCocycle_cutoff_independent": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 382
+        },
+        "TypeIIIQNEC.powersCylinderSpectralWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 364
+        },
+        "TypeIIIQNEC.powersCylinderState_isPosDef": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 359
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 14,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "TypeIIIQNEC.cocycle_flow_intertwining",
+        "TypeIIIQNEC.cocycle_flow_preserves_algebra_expectation",
+        "TypeIIIQNEC.matrixComplexPower_zero",
+        "TypeIIIQNEC.matrixComplexPower_add",
+        "TypeIIIQNEC.matrixComplexPower_conjTranspose",
+        "TypeIIIQNEC.matrixComplexPower_isUnitary",
+        "TypeIIIQNEC.matrixComplexPower_eq_of_witness",
+        "TypeIIIQNEC.matrixConnesCocycle_zero",
+        "TypeIIIQNEC.matrixConnesCocycle_unitary",
+        "TypeIIIQNEC.matrixConnesCocycle_law",
+        "TypeIIIQNEC.localPerturb_isPosDef",
+        "TypeIIIQNEC.powersConnesCocycle_cutoff_independent",
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity"
+      ],
+      "file": "TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "QuantumOperatorLayer.PosSpectralWitness.mk.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.cocycle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.u": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.u_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.ConnesCocycleFlow.unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.kms_strip_sum_rule_convexity._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness._simp_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.localPerturbSpectralWitness.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.powersCylinderSpectralWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.powersCylinderSpectralWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.powersCylinderSpectralWitness.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "9414821550b997cc00844cc0356214eee0a015ade89415a2b0763755e1d19d72",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "TypeIIIQNEC.HalfSidedModularInclusion": {
+      "authored": {
+        "TypeIIIQNEC.HSMIGeneratorPair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 600
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 51
+        },
+        "TypeIIIQNEC.L2Real": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 171
+        },
+        "TypeIIIQNEC.affineAlgAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 433
+        },
+        "TypeIIIQNEC.affineBoostOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 267
+        },
+        "TypeIIIQNEC.affineBoostOp_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 281
+        },
+        "TypeIIIQNEC.affineBoostOp_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 274
+        },
+        "TypeIIIQNEC.affineHSMIWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 450
+        },
+        "TypeIIIQNEC.affineTransOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 271
+        },
+        "TypeIIIQNEC.affineTransOp_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 300
+        },
+        "TypeIIIQNEC.affineTransOp_one_ne_one": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 578
+        },
+        "TypeIIIQNEC.affineTransOp_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 294
+        },
+        "TypeIIIQNEC.affine_borchers_wiesbrock": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 308
+        },
+        "TypeIIIQNEC.boostEquiv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 249
+        },
+        "TypeIIIQNEC.boost_conj_pointProj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 398
+        },
+        "TypeIIIQNEC.hsmi_affine_comm_star": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 96
+        },
+        "TypeIIIQNEC.hsmi_anec_positivity": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 617
+        },
+        "TypeIIIQNEC.hsmi_boost_scales_alg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 131
+        },
+        "TypeIIIQNEC.hsmi_boost_star_eq_neg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 71
+        },
+        "TypeIIIQNEC.hsmi_modular_hamiltonian_shift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 640
+        },
+        "TypeIIIQNEC.hsmi_nested_of_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 105
+        },
+        "TypeIIIQNEC.hsmi_trans_star_eq_neg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 83
+        },
+        "TypeIIIQNEC.l2RealBasis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 569
+        },
+        "TypeIIIQNEC.l2Real_norm_sq_eq_tsum": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 181
+        },
+        "TypeIIIQNEC.mem_affineAlgAt_iff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 436
+        },
+        "TypeIIIQNEC.memℓp_real_two_iff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 173
+        },
+        "TypeIIIQNEC.misaligned_boost_breaks_hsmi_scaling": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 689
+        },
+        "TypeIIIQNEC.permFun": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 187
+        },
+        "TypeIIIQNEC.permFun_norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 192
+        },
+        "TypeIIIQNEC.permOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 199
+        },
+        "TypeIIIQNEC.permOp_apply": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 211
+        },
+        "TypeIIIQNEC.permOp_refl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 214
+        },
+        "TypeIIIQNEC.permOp_trans": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 220
+        },
+        "TypeIIIQNEC.permOp_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 240
+        },
+        "TypeIIIQNEC.pointProj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 348
+        },
+        "TypeIIIQNEC.pointProjFun": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 325
+        },
+        "TypeIIIQNEC.pointProjFun_norm_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 334
+        },
+        "TypeIIIQNEC.pointProj_star": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 366
+        },
+        "TypeIIIQNEC.shiftedModularOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 608
+        },
+        "TypeIIIQNEC.star_permOp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 227
+        },
+        "TypeIIIQNEC.transEquiv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 260
+        },
+        "TypeIIIQNEC.trans_conj_pointProj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 388
+        }
+      },
+      "authored_def_count": 13,
+      "authored_theorem_count": 27,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "TypeIIIQNEC.hsmi_boost_star_eq_neg",
+        "TypeIIIQNEC.hsmi_trans_star_eq_neg",
+        "TypeIIIQNEC.hsmi_affine_comm_star",
+        "TypeIIIQNEC.hsmi_nested_of_le",
+        "TypeIIIQNEC.hsmi_boost_scales_alg",
+        "TypeIIIQNEC.affineBoostOp_zero",
+        "TypeIIIQNEC.affineBoostOp_add",
+        "TypeIIIQNEC.affineTransOp_zero",
+        "TypeIIIQNEC.affineTransOp_add",
+        "TypeIIIQNEC.affine_borchers_wiesbrock",
+        "TypeIIIQNEC.trans_conj_pointProj",
+        "TypeIIIQNEC.boost_conj_pointProj",
+        "TypeIIIQNEC.mem_affineAlgAt_iff",
+        "TypeIIIQNEC.affineTransOp_one_ne_one",
+        "TypeIIIQNEC.hsmi_anec_positivity",
+        "TypeIIIQNEC.hsmi_modular_hamiltonian_shift",
+        "TypeIIIQNEC.misaligned_boost_breaks_hsmi_scaling"
+      ],
+      "file": "TypeIIIQNEC/HalfSidedModularInclusion.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "QuantumFrontierFoundations.AlgebraicQFTAndModularFlow",
+        "Mathlib.Analysis.Calculus.Deriv.Basic",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "TypeIIIQNEC.HSMIGeneratorPair.K₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.P": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.P_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.hsm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.HSMIGeneratorPair.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.U": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.U_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.U_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.U_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.V": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.V_add": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.V_unitary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.V_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.affine_comm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.algAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.boost_fixes_alg0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.nested": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "TypeIIIQNEC.HalfSidedModularInclusion.shift_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.L2Real._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineAlgAt._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineBoostOp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_10": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_11": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_12": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_13": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineHSMIWitness._proof_9": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.affineTransOp.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.boostEquiv._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.boostEquiv._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.l2RealBasis._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.permFun._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.permOp._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.permOp._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.permOp._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.permOp._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.pointProj._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.pointProj._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.pointProj._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.pointProjFun._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.shiftedModularOp._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.shiftedModularOp._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.shiftedModularOp._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.transEquiv._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.transEquiv._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "TypeIIIQNEC.transEquiv.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "TypeIIIQNEC",
+  "python_optimize": true,
+  "row": "CFP11C",
+  "scope": "Type III Algebraic QFT & Quantum Null Energy Condition via Connes Cocycle Flow & HSMI (CFP11C): (1) HalfSidedModularInclusion: HalfSidedModularInclusion on VonNeumannAlgebra H with nested algebras A_lambda <= A_0 (lambda >= 0), unitary boost/modular group U(t) and null translation V(lambda) obeying exact Borchers-Wiesbrock affine commutation U(t) V(lambda) U(-t) = V(exp(-2*pi*t)*lambda) and shift covariance V(lambda) A_0 V(-lambda) = A_lambda <= A_0, concrete inhabited operator witness affineHSMIWitness on L2Real = lp (fun _ : Real => Complex) 2, ANEC positivity P >= 0, modular shift K_0 - K_lambda = lambda * P, Bisognano-Wichmann second derivative d^2/dlambda^2 <K_lambda> = 2*pi*<T_kk(lambda)> via Mathlib HasDerivAt, and misaligned-boost countermodel extending QuantumFrontierFoundations; (2) ConnesCocycleAndKMSStrip: ConnesCocycleFlow (unitarity, u_0 = 1, 1-cocycle law u(s+t) = u(s) sigma_s(u(t)), expectation invariance), concrete matrix and Powers R_lambda cocycle u_s = rho_Psi^{is} rho_Omega^{-is} proving exact UV-cutoff independence across all cylinder cutoffs N >= k, and kms_strip_sum_rule_convexity via Mathlib HasDerivAt / ConvexOn; (3) ArakiQNECAndCLPWBridge: trace-free Type III QNEC (S_rel >= 0, S_rel' <= 0 from arakiRelEnt_dpi + WH1 baseDist DPI survival, S_rel'' >= 0), finite UV-stable Araki QNEC vs. linear slice vN entropy divergence (powersCylinder_vonNeumannEntropy_diverges), stress-tensor QNEC equivalence S_rel'' >= 0 <-> S_out'' <= 2*pi*<T_kk>, CLPW Type III -> Type II QFC bridge S_gen_II'' <= 0 invariant under cShift, plus three countermodels (ANEC violation, curved null shear, and Type III no-trace obstruction vs. Araki/WH1 survival); (4) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 (ParamIndep / MetaethicalFirewallWitness), and two open-frontier non-entailments. Explicit limitations and open frontiers (Not proved): 4D interacting constructive QFT existence, general dynamical curved-spacetime QFC, general unbounded Tomita-Takesaki beyond L2Real/Powers core, and finite-cut certification of eternal Type III QNEC.",
+  "source_paths": {
+    "TypeIIIQNEC": "typeiii-qnec/TypeIIIQNEC.lean",
+    "TypeIIIQNEC.ArakiQNECAndCLPWBridge": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+    "TypeIIIQNEC.ConnesCocycleAndKMSStrip": "typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+    "TypeIIIQNEC.HalfSidedModularInclusion": "typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean"
+  },
+  "source_sha256": {
+    "TypeIIIQNEC": "70b97bc14f754f2a33786e8f37883e8778982bc249dfac5080848e36d695541d",
+    "TypeIIIQNEC.ArakiQNECAndCLPWBridge": "9c0778cd495dbf666f2557d374394025c07319ab4b02871c000eac53409a77e1",
+    "TypeIIIQNEC.ConnesCocycleAndKMSStrip": "9414821550b997cc00844cc0356214eee0a015ade89415a2b0763755e1d19d72",
+    "TypeIIIQNEC.HalfSidedModularInclusion": "6385a97f22d6b020295dbe133542d7793621b03397e294905aaf1f6619e04f9a"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "anec_violation_qnec_wall": "passed",
+    "anti_drift_gate_positive_controls": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence_wall": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "hsmi_misaligned_boost_wall": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "open_frontier_4d_qft_wall": "passed",
+    "positive_control": "passed",
+    "source_hygiene": "passed",
+    "typeIII_no_faithful_trace_wall": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "upstream_cache": {
+    "direct_upstream_digests": {
+      "Becoming.FinitePrefixFirewall": {
+        "lake_uint64_hash": "0020c54dcf8dfed9",
+        "lean_sha256": "ceab58a28038aafce1fa47b619716c1c7fb27f7f5fbd04649983893fa9fb1783",
+        "olean_sha256": "2560420bfc18d55fb6f10bcc6cb5379b5a9a0e0d5a97da754571e42ec2526350"
+      },
+      "Becoming.Kernel.Modal": {
+        "lake_uint64_hash": "00603bbab2d740c8",
+        "lean_sha256": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
+        "olean_sha256": "3327142dde1b8e66578bf3999940c2995dbf960920d0d716d21deb55677fa98b"
+      },
+      "CFP9AnalyticFrontiers.PowersTypeIIIFactors": {
+        "lake_uint64_hash": "1d084d8e9bdcd440",
+        "lean_sha256": "27e615e40d5a4961d147c9b23c3aa87d14f74bb3960440a8b8bde985aadee9bb",
+        "olean_sha256": "61a38062d81ff42f38ded533e3752cc8829db3ffd3fce60b191c3194b04f4806"
+      },
+      "OperationalSpace.Base": {
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
+      },
+      "QuantumFrontierFoundations.AlgebraicQFTAndModularFlow": {
+        "lake_uint64_hash": "fb7a7b28d3385a10",
+        "lean_sha256": "a3da56e6acc497e071e865bc8c6f50a8b584b4b155595e04670df0b7b509351d",
+        "olean_sha256": "2b544f61a4d7c48c593e48c383c056be28a3bc31d9fbd18f4109a22f46b77a69"
+      },
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets": {
+        "lake_uint64_hash": "9547e1f870789dc1",
+        "lean_sha256": "7893f99648b88943e3b6ae5c12baf2e11055c8da57f04746778b5bfa1401ca5a",
+        "olean_sha256": "a6d2a087975c56d390671a81d2c3ee3de7d9886e0f973b6aa9b02b9949d78644"
+      }
+    },
+    "direct_upstream_targets": [
+      "Becoming.FinitePrefixFirewall",
+      "Becoming.Kernel.Modal",
+      "CFP9AnalyticFrontiers.PowersTypeIIIFactors",
+      "OperationalSpace.Base",
+      "QuantumFrontierFoundations.AlgebraicQFTAndModularFlow",
+      "QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets"
+    ],
+    "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
+    "leaf_olean_bytes_matched_trace": true,
+    "mode": "lake_no_build_and_leaf_trace_verified",
+    "rehash_enabled": false
+  },
+  "utc": "20261207T124652Z",
+  "zero_axiom_expected": []
+}

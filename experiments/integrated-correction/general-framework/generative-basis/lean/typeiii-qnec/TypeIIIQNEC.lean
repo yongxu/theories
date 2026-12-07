@@ -79,7 +79,6 @@ structure TypeIIIQNECConfig where
   k : ℕ
   φk : DensityState (QubitConfig k)
   hφ : IsPosDef φk.mat
-  nullSys : NullCutArakiSystem
   G : ℝ
   hG : 0 < G
   cShift : ℝ
@@ -94,15 +93,15 @@ structure TypeIIIQNECLaw (cfg : TypeIIIQNECConfig) : Prop where
       affineTransOp (Real.exp (-2 * Real.pi * t) * x)
   cocycleUnitary : ∀ {n : ℕ} (hkn : cfg.k ≤ n) (s : ℝ),
     IsUnitary (matrixConnesCocycle (localPerturb_isPosDef cfg.h0 hkn cfg.hφ)
-      (powersCylinderMat_isPosDef cfg.h0 n) s)
+      (powersCylinderState_isPosDef cfg.h0 n) s)
   cocycleCutoffIndep : ∀ {n : ℕ} (hkn : cfg.k ≤ n) (s : ℝ),
     matrixConnesCocycle (localPerturb_isPosDef cfg.h0 hkn cfg.hφ)
-      (powersCylinderMat_isPosDef cfg.h0 n) s =
-      embedCylinderMat hkn (matrixConnesCocycle cfg.hφ (powersCylinderMat_isPosDef cfg.h0 cfg.k) s)
-  arakiQnec :
-    (∀ x : ℝ, 0 ≤ arakiRelEnt (cfg.nullSys.seqAt x) cfg.nullSys.ωSeq) ∧
-    (∀ x : ℝ, cfg.nullSys.f' x ≤ 0) ∧
-    (∀ x : ℝ, 0 ≤ cfg.nullSys.f'' x)
+      (powersCylinderState_isPosDef cfg.h0 n) s =
+      embedCylinderMat hkn (matrixConnesCocycle cfg.hφ (powersCylinderState_isPosDef cfg.h0 cfg.k) s)
+  arakiQnec : ∀ (sys : NullCutArakiSystem),
+    (∀ x : ℝ, 0 ≤ arakiRelEnt (sys.seqAt x) sys.ωSeq) ∧
+    (∀ x : ℝ, sys.f' x ≤ 0) ∧
+    (∀ x : ℝ, 0 ≤ sys.f'' x)
   clpwLaw : CrossedProductDynamicsLaw canonicalCrossedProductData cfg.cShift
   noTraceL2 : IsEmpty (FaithfulFiniteTrace l2LeftVN)
 
@@ -111,11 +110,11 @@ theorem typeIIIQNECLaw_holds (cfg : TypeIIIQNECConfig) :
   hsmiAffine t x := affine_borchers_wiesbrock t x
   cocycleUnitary hkn s :=
     matrixConnesCocycle_unitary (localPerturb_isPosDef cfg.h0 hkn cfg.hφ)
-      (powersCylinderMat_isPosDef cfg.h0 _) s
+      (powersCylinderState_isPosDef cfg.h0 _) s
   cocycleCutoffIndep hkn s :=
     (powersConnesCocycle_cutoff_independent cfg.h0 cfg.k cfg.φk cfg.hφ s).1 hkn
-  arakiQnec := by
-    have hQ := typeIII_qnec_from_hsmi_and_anec cfg.nullSys l2LeftVN
+  arakiQnec sys := by
+    have hQ := typeIII_qnec_from_hsmi_and_anec sys l2LeftVN
       l2LeftVN_hasTwoSelfOrthogonalIsometries
     exact ⟨hQ.1, hQ.2.1, hQ.2.2.1⟩
   clpwLaw := crossed_product_law_holds canonicalCrossedProductData cfg.cShift
@@ -127,9 +126,8 @@ noncomputable def typeIIIQNECConfigWitness : TypeIIIQNECConfig where
   h0 := by norm_num
   h1 := by norm_num
   k := 1
-  φk := powersSingleSiteState (1 / 2) (by norm_num)
-  hφ := powersSingleSiteMat_isPosDef (by norm_num)
-  nullSys := canonicalNullCutArakiSystem (1 / 2) (by norm_num)
+  φk := powersCylinderState (1 / 2) (by norm_num) 1
+  hφ := powersCylinderState_isPosDef (by norm_num) 1
   G := 1
   hG := one_pos
   cShift := 0

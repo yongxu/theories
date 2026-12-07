@@ -40,10 +40,14 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''intro h
   have hC := anec_violation_breaks_qnec_convexity
   dsimp only at hC
-  have hLe := h _ _ _ hC.1 hC.2.1 hC.2.2.1
+  have hLe := h
+    (fun x => (1 + Real.exp (2 * x))⁻¹)
+    (fun x => -(2 * Real.exp (2 * x)) / (1 + Real.exp (2 * x)) ^ 2)
+    (fun x => 4 * Real.exp (2 * x) * (Real.exp (2 * x) - 1) / (1 + Real.exp (2 * x)) ^ 3)
+    hC.1 hC.2.1 hC.2.2.1
   linarith [hC.2.2.2]''',
         '''intro f f' f'' _ _ _
-  exact le_rfl''',
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
     'typeIII_no_faithful_trace_wall': (
@@ -272,10 +276,14 @@ def run_tests(build: Path, context, modules: dict) -> dict[str, str]:
         audit_probe('import Foreign\ntheorem fake.proof_1 : False := foreignFact\n', 'disallowed axioms: fake.proof_1')
 
     def headline_drift() -> None:
-        subject = build / 'ContractFixture.lean'
+        subject = build / 'TypeIIIQNEC' / 'ContractFixture.lean'
+        subject.parent.mkdir(parents=True, exist_ok=True)
         contract = build / 'ContractTest.lean'
-        name = 'ContractFixture.headline'
-        contract.write_text(f'import ContractFixture\nexample : False → False := @{name}\n', encoding='utf-8')
+        name = 'TypeIIIQNEC.ContractFixture.headline'
+        contract.write_text(
+            f'import TypeIIIQNEC.ContractFixture\nexample : False → False := @{name}\n',
+            encoding='utf-8',
+        )
 
         def compile_subject(statement: str) -> None:
             subject.write_text(f'theorem {name} : {statement}\n', encoding='utf-8')

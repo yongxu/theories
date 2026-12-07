@@ -68,8 +68,8 @@ theorem cocycle_flow_intertwining {A : Type*} [Ring A] [StarRing A]
     (flow : ConnesCocycleFlow σ) (s t : ℝ) (a : A) :
     flow.u (s + t) * σ (s + t) a * star (flow.u (s + t)) =
       flow.u s * σ s (flow.u t * σ t a * star (flow.u t)) * star (flow.u s) := by
-  rw [flow.cocycle s t, hσ_add s t a, star_mul, hσ_star, hσ_mul, hσ_mul]
-  simp only [mul_assoc]
+  rw [flow.cocycle s t, hσ_add s t a, star_mul, ← hσ_star]
+  simp only [hσ_mul, mul_assoc]
 
 /-- **Algebraic Expectation Preservation (`cocycle_flow_preserves_algebra_expectation`):**
 For any observable `a : A` commuting with the cocycle unitary `flow.u s` (e.g., `a ∈ A_λ` and
@@ -151,7 +151,7 @@ theorem matrixComplexPower_conjTranspose {n : Type*} [Fintype n] [DecidableEq n]
   congr 2
   apply congrArg Matrix.diagonal
   funext k
-  rw [← Complex.exp_conj]
+  rw [Pi.star_apply, Complex.star_def, ← Complex.exp_conj]
   congr 1
   simp
 
@@ -294,17 +294,17 @@ noncomputable def localPerturbSpectralWitness {lam : ℝ} (h0 : 0 < lam) {k n : 
         simp [localPerturbSeq, dif_pos hkn, KrausChannel.applyDensity]
       rw [hState]
       ext y₁ y₂
-      rw [appendPowersChannel_apply hkn lam h0]
-      simp only [Matrix.mul_apply, Matrix.mul_diagonal, embedCylinderMat_conjTranspose,
-        embedCylinderMat, Matrix.of_apply]
+      rw [appendPowersChannel_apply hkn lam h0, embedCylinderMat_conjTranspose, Matrix.mul_assoc,
+        Matrix.mul_apply]
+      simp_rw [Matrix.diagonal_mul, embedCylinderMat, Matrix.of_apply]
       rw [← (splitConfigEquiv hkn).symm.sum_comp, Fintype.sum_prod_type]
       have hTerm : ∀ (x : QubitConfig k) (t : TailIdx k n → Fin 2),
-          (if tailConfig (n := k) y₁ = tailConfig (joinConfig (x, t)) then
+          (if tailConfig (n := k) y₁ = tailConfig (n := k) (joinConfig (x, t)) then
               wφ.U (restrictConfig hkn y₁) (restrictConfig hkn (joinConfig (x, t))) else 0) *
             (((wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
-                tailPowersWeight lam (tailConfig (joinConfig (x, t))) : ℝ) : ℂ)) *
-            (if tailConfig (joinConfig (x, t)) = tailConfig (n := k) y₂ then
-              wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0) =
+                tailPowersWeight lam (tailConfig (n := k) (joinConfig (x, t))) : ℝ) : ℂ) *
+              (if tailConfig (n := k) (joinConfig (x, t)) = tailConfig (n := k) y₂ then
+                wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0)) =
             if tailConfig (n := k) y₁ = t ∧ t = tailConfig (n := k) y₂ then
               (tailPowersWeight lam t : ℂ) *
                 (wφ.U (restrictConfig hkn y₁) x * (wφ.eigs x : ℂ) * wφ.Uᴴ x (restrictConfig hkn y₂))
@@ -315,10 +315,11 @@ noncomputable def localPerturbSpectralWitness {lam : ℝ} (h0 : 0 < lam) {k n : 
         · by_cases h2 : t = tailConfig (n := k) y₂
           · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩, Complex.ofReal_mul]
             ring
-          · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 h.2), mul_zero]
-        · rw [if_neg h1, zero_mul, zero_mul, if_neg (fun h => h1 h.1)]
-      change (∑ x : QubitConfig k, ∑ t : TailIdx k n → Fin 2, _) = _
-      simp_rw [hTerm]
+          · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 h.2), mul_zero, mul_zero]
+        · rw [if_neg h1, zero_mul, if_neg (fun h => h1 h.1)]
+      have hSymm : ∀ p : QubitConfig k × (TailIdx k n → Fin 2),
+          (splitConfigEquiv hkn).symm p = joinConfig p := fun _ => rfl
+      simp_rw [hSymm, hTerm]
       rw [Finset.sum_comm]
       by_cases hy : tailConfig (n := k) y₁ = tailConfig (n := k) y₂
       · rw [if_pos hy, Finset.sum_eq_single (tailConfig (n := k) y₁)]
@@ -332,14 +333,16 @@ noncomputable def localPerturbSpectralWitness {lam : ℝ} (h0 : 0 < lam) {k n : 
               (tailPowersWeight lam (tailConfig (n := k) y₁) : ℂ) *
                 (wφ.U * Matrix.diagonal (fun x => (wφ.eigs x : ℂ)) * wφ.Uᴴ)
                   (restrictConfig hkn y₁) (restrictConfig hkn y₂) := by
-            simp only [hy, and_self, ↓reduceIte, ← Finset.mul_sum, Matrix.mul_apply,
-              Matrix.mul_diagonal]
+            simp only [hy, and_self, ↓reduceIte, ← Finset.mul_sum]
+            rw [Matrix.mul_apply]
+            simp_rw [Matrix.mul_diagonal]
           rw [hInner, ← wφ.decomp]
         · intro t _ ht
           refine Finset.sum_eq_zero fun x _ => ?_
           rw [if_neg (fun h => ht h.1.symm)]
         · intro hmem; exact absurd (Finset.mem_univ _) hmem
       · rw [if_neg hy]
+        symm
         refine Finset.sum_eq_zero fun t _ => Finset.sum_eq_zero fun x _ => ?_
         rw [if_neg (fun h => hy (h.1.trans h.2))] }
 
@@ -347,36 +350,15 @@ theorem localPerturb_isPosDef {lam : ℝ} (h0 : 0 < lam) {k n : ℕ} (hkn : k �
     {φk : DensityState (QubitConfig k)} (hφ : IsPosDef φk.mat) :
     IsPosDef ((localPerturbSeq lam h0 k φk).state n).mat := by
   let w := localPerturbSpectralWitness h0 hkn hφ
-  rw [isPosDef_iff_mathlib]
-  have hHerm : Matrix.IsHermitian ((localPerturbSeq lam h0 k φk).state n).mat :=
-    ((localPerturbSeq lam h0 k φk).state n).isHermitian
-  rw [Matrix.IsHermitian.posDef_iff_eigenvalues_pos hHerm]
-  intro i
-  let v : QubitConfig n → ℂ := fun r => (Matrix.IsHermitian.eigenvectorUnitary hHerm : Matrix _ _ ℂ) r i
-  have hv_ne : v ≠ 0 := by
-    intro hv0
-    have hUnit := Matrix.mem_unitaryGroup_iff'.mp (Matrix.IsHermitian.eigenvectorUnitary hHerm).prop
-    have h1 := congrArg (fun M : Matrix (QubitConfig n) (QubitConfig n) ℂ => M i i) hUnit
-    have h0' : (∑ r, ((Matrix.IsHermitian.eigenvectorUnitary hHerm : Matrix _ _ ℂ)ᴴ) i r * v r) = 0 :=
-      Finset.sum_eq_zero fun r _ => by simp [congrFun hv0 r]
-    change (∑ r, ((Matrix.IsHermitian.eigenvectorUnitary hHerm : Matrix _ _ ℂ)ᴴ) i r * v r) = 1 at h1
-    rw [h0'] at h1
-    exact zero_ne_one h1
-  have hEval := Matrix.IsHermitian.eigenvalues_eq hHerm i
-  have hQuad : 0 < (star v ⬝ᵥ (((localPerturbSeq lam h0 k φk).state n).mat *ᵥ v)).re := by
-    rw [w.decomp]
-    rw [quadForm_conj_right w.U (Matrix.diagonal fun x => (w.eigs x : ℂ)) v]
-    have hw_ne : w.Uᴴ *ᵥ v ≠ 0 :=
-      (show IsUnitary w.U from w.unitary).conjTranspose.mulVec_ne_zero hv_ne
-    have hPosD : IsPosDef (Matrix.diagonal fun x : QubitConfig n => (w.eigs x : ℂ)) :=
-      IsPosDef.diagonal w.pos
-    exact hPosD.2 (w.Uᴴ *ᵥ v) hw_ne
-  change (star (fun j => (Matrix.IsHermitian.eigenvectorUnitary hHerm : Matrix _ _ ℂ) j i) ⬝ᵥ
-      (((localPerturbSeq lam h0 k φk).state n).mat *ᵥ
-        fun j => (Matrix.IsHermitian.eigenvectorUnitary hHerm : Matrix _ _ ℂ) j i)).re =
-    Matrix.IsHermitian.eigenvalues hHerm i at hEval
-  rw [← hEval]
-  exact hQuad
+  refine ⟨((localPerturbSeq lam h0 k φk).state n).isHermitian, fun v hv => ?_⟩
+  rw [w.decomp, quadForm_conj_right w.U (Matrix.diagonal fun x => (w.eigs x : ℂ)) v]
+  have hw_ne : w.Uᴴ *ᵥ v ≠ 0 :=
+    (show IsUnitary w.U from w.unitary).conjTranspose.mulVec_ne_zero hv
+  exact (IsPosDef.diagonal w.pos).2 (w.Uᴴ *ᵥ v) hw_ne
+
+theorem powersCylinderState_isPosDef {lam : ℝ} (h0 : 0 < lam) (n : ℕ) :
+    IsPosDef (powersCylinderState lam h0 n).mat :=
+  powersCylinderMat_isPosDef h0 n
 
 /-- Canonical diagonal `PosSpectralWitness` for `powersCylinderMat lam n`. -/
 noncomputable def powersCylinderSpectralWitness {lam : ℝ} (h0 : 0 < lam) (n : ℕ) :
@@ -400,22 +382,22 @@ For any local perturbation `φ_k` (`IsPosDef φk.mat`) on `k` sites embedded int
 theorem powersConnesCocycle_cutoff_independent {lam : ℝ} (h0 : 0 < lam) (k : ℕ)
     (φk : DensityState (QubitConfig k)) (hφ : IsPosDef φk.mat) (s : ℝ) :
     (∀ {n : ℕ} (hkn : k ≤ n),
-      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s =
+      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s =
         embedCylinderMat hkn
-          (matrixConnesCocycle hφ (powersCylinderMat_isPosDef h0 k) s)) ∧
+          (matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s)) ∧
     (∀ {n m : ℕ} (hkn : k ≤ n) (hnm : n ≤ m),
       embedCylinderMat hnm
-        (matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s) =
+        (matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s) =
         matrixConnesCocycle (localPerturb_isPosDef h0 (le_trans hkn hnm) hφ)
-          (powersCylinderMat_isPosDef h0 m) s) ∧
+          (powersCylinderState_isPosDef h0 m) s) ∧
     (∀ {n : ℕ} (hkn : k ≤ n) (A : Matrix (QubitConfig k) (QubitConfig k) ℂ),
       powersCylinderExpect lam n (embedCylinderMat hkn A *
-        matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s) =
+        matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s) =
         powersCylinderExpect lam k (A *
-          matrixConnesCocycle hφ (powersCylinderMat_isPosDef h0 k) s)) := by
+          matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s)) := by
   have hMain : ∀ {n : ℕ} (hkn : k ≤ n),
-      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderMat_isPosDef h0 n) s =
-        embedCylinderMat hkn (matrixConnesCocycle hφ (powersCylinderMat_isPosDef h0 k) s) := by
+      matrixConnesCocycle (localPerturb_isPosDef h0 hkn hφ) (powersCylinderState_isPosDef h0 n) s =
+        embedCylinderMat hkn (matrixConnesCocycle hφ (powersCylinderState_isPosDef h0 k) s) := by
     classical
     intro n hkn
     let wφ := posSpectralWitnessOfPosDef hφ
@@ -424,18 +406,33 @@ theorem powersConnesCocycle_cutoff_independent {lam : ℝ} (h0 : 0 < lam) (k : �
     let wωn := powersCylinderSpectralWitness h0 n
     have hψn_eq : matrixComplexPower (posSpectralWitnessOfPosDef (localPerturb_isPosDef h0 hkn hφ)) s =
         matrixComplexPower wψn s := matrixComplexPower_eq_of_witness _ wψn s
-    have hωn_eq : matrixComplexPower (posSpectralWitnessOfPosDef (powersCylinderMat_isPosDef h0 n)) (-s) =
+    have hωn_eq : matrixComplexPower (posSpectralWitnessOfPosDef (powersCylinderState_isPosDef h0 n)) (-s) =
         matrixComplexPower wωn (-s) := matrixComplexPower_eq_of_witness _ wωn (-s)
-    have hωk_eq : matrixComplexPower (posSpectralWitnessOfPosDef (powersCylinderMat_isPosDef h0 k)) (-s) =
+    have hωk_eq : matrixComplexPower (posSpectralWitnessOfPosDef (powersCylinderState_isPosDef h0 k)) (-s) =
         matrixComplexPower wωk (-s) := matrixComplexPower_eq_of_witness _ wωk (-s)
     unfold matrixConnesCocycle
     rw [hψn_eq, hωn_eq, hωk_eq]
     ext y₁ y₂
     unfold matrixComplexPower
     simp only [wωn, powersCylinderSpectralWitness, Matrix.one_mul, Matrix.conjTranspose_one,
-      Matrix.mul_one, Matrix.mul_diagonal, wψn, localPerturbSpectralWitness,
-      embedCylinderMat_conjTranspose, embedCylinderMat, Matrix.of_apply]
-    rw [← (splitConfigEquiv hkn).symm.sum_comp, Fintype.sum_prod_type]
+      Matrix.mul_one, Matrix.mul_diagonal, wψn, localPerturbSpectralWitness]
+    rw [embedCylinderMat_conjTranspose]
+    have hMatLHS :
+        (embedCylinderMat hkn wφ.U *
+            Matrix.diagonal (fun y => Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn y) *
+              tailPowersWeight lam (tailConfig (n := k) y)) : ℝ) : ℂ))) *
+            embedCylinderMat hkn wφ.Uᴴ) y₁ y₂ =
+          ∑ x : QubitConfig k, ∑ t : TailIdx k n → Fin 2,
+            (if tailConfig (n := k) y₁ = tailConfig (n := k) (joinConfig (x, t)) then
+                wφ.U (restrictConfig hkn y₁) (restrictConfig hkn (joinConfig (x, t))) else 0) *
+              (Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
+                tailPowersWeight lam (tailConfig (n := k) (joinConfig (x, t)))) : ℝ) : ℂ)) *
+                (if tailConfig (n := k) (joinConfig (x, t)) = tailConfig (n := k) y₂ then
+                  wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0)) := by
+      rw [Matrix.mul_assoc, Matrix.mul_apply]
+      simp_rw [Matrix.diagonal_mul, embedCylinderMat, Matrix.of_apply]
+      rw [← (splitConfigEquiv hkn).symm.sum_comp, Fintype.sum_prod_type]
+      rfl
     have hTailPos : ∀ y : QubitConfig n, 0 < tailPowersWeight lam (tailConfig (n := k) y) :=
       fun y => Finset.prod_pos fun j _ => powersWeight_pos h0 _
     have hProdPhase : ∀ y : QubitConfig n,
@@ -462,12 +459,12 @@ theorem powersConnesCocycle_cutoff_independent {lam : ℝ} (h0 : 0 < lam) (k : �
       push_cast
       ring
     have hTerm : ∀ (x : QubitConfig k) (t : TailIdx k n → Fin 2),
-        (if tailConfig (n := k) y₁ = tailConfig (joinConfig (x, t)) then
+        (if tailConfig (n := k) y₁ = tailConfig (n := k) (joinConfig (x, t)) then
             wφ.U (restrictConfig hkn y₁) (restrictConfig hkn (joinConfig (x, t))) else 0) *
-          Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
-            tailPowersWeight lam (tailConfig (joinConfig (x, t)))) : ℝ) : ℂ)) *
-          (if tailConfig (joinConfig (x, t)) = tailConfig (n := k) y₂ then
-            wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0) =
+          (Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
+            tailPowersWeight lam (tailConfig (n := k) (joinConfig (x, t)))) : ℝ) : ℂ)) *
+            (if tailConfig (n := k) (joinConfig (x, t)) = tailConfig (n := k) y₂ then
+              wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0)) =
           if tailConfig (n := k) y₁ = t ∧ t = tailConfig (n := k) y₂ then
             Complex.exp (Complex.I * ((s * Real.log (tailPowersWeight lam t) : ℝ) : ℂ)) *
               (wφ.U (restrictConfig hkn y₁) x *
@@ -480,16 +477,16 @@ theorem powersConnesCocycle_cutoff_independent {lam : ℝ} (h0 : 0 < lam) (k : �
       · by_cases h2 : t = tailConfig (n := k) y₂
         · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩]
           ring
-        · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 h.2), mul_zero]
-      · rw [if_neg h1, zero_mul, zero_mul, if_neg (fun h => h1 h.1)]
+        · rw [if_pos h1, if_neg h2, if_neg (fun h => h2 h.2), mul_zero, mul_zero]
+      · rw [if_neg h1, zero_mul, if_neg (fun h => h1 h.1)]
     have hSumSwap :
         (∑ x : QubitConfig k, ∑ t : TailIdx k n → Fin 2,
-          (if tailConfig (n := k) y₁ = tailConfig (joinConfig (x, t)) then
+          (if tailConfig (n := k) y₁ = tailConfig (n := k) (joinConfig (x, t)) then
               wφ.U (restrictConfig hkn y₁) (restrictConfig hkn (joinConfig (x, t))) else 0) *
-            Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
-              tailPowersWeight lam (tailConfig (joinConfig (x, t)))) : ℝ) : ℂ)) *
-            (if tailConfig (joinConfig (x, t)) = tailConfig (n := k) y₂ then
-              wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0)) *
+            (Complex.exp (Complex.I * ((s * Real.log (wφ.eigs (restrictConfig hkn (joinConfig (x, t))) *
+              tailPowersWeight lam (tailConfig (n := k) (joinConfig (x, t)))) : ℝ) : ℂ)) *
+              (if tailConfig (n := k) (joinConfig (x, t)) = tailConfig (n := k) y₂ then
+                wφ.Uᴴ (restrictConfig hkn (joinConfig (x, t))) (restrictConfig hkn y₂) else 0))) *
           Complex.exp (Complex.I * ((-s * Real.log (cylinderProdWeight lam y₂) : ℝ) : ℂ)) =
         if tailConfig (n := k) y₁ = tailConfig (n := k) y₂ then
           (∑ x : QubitConfig k,
@@ -532,12 +529,15 @@ theorem powersConnesCocycle_cutoff_independent {lam : ℝ} (h0 : 0 < lam) (k : �
           refine Finset.sum_eq_zero fun t _ => Finset.sum_eq_zero fun x _ => ?_
           rw [if_neg (fun h => hy (h.1.trans h.2))]
         rw [hZero, zero_mul]
-    change (∑ x : QubitConfig k, ∑ t : TailIdx k n → Fin 2, _) * _ = _
-    rw [hSumSwap]
+    dsimp only [wφ] at hMatLHS
+    rw [hMatLHS, hSumSwap, embedCylinderMat, Matrix.of_apply]
     by_cases hy : tailConfig (n := k) y₁ = tailConfig (n := k) y₂
     · rw [if_pos hy, if_pos hy]
-      simp only [Matrix.mul_apply, Matrix.mul_diagonal, wωk, powersCylinderSpectralWitness,
-        Matrix.one_mul, Matrix.conjTranspose_one]
+      simp only [wωk, powersCylinderSpectralWitness, Matrix.one_mul, Matrix.conjTranspose_one,
+        Matrix.mul_one]
+      rw [Matrix.mul_diagonal, Matrix.mul_apply]
+      simp_rw [Matrix.mul_diagonal]
+      rfl
     · rw [if_neg hy, if_neg hy]
   refine ⟨hMain, ?_, ?_⟩
   · intro n m hkn hnm
@@ -598,7 +598,7 @@ theorem kms_strip_sum_rule_convexity
             = h⁻¹ * (w * stripANEC (-1 / 2) x * h) := by field_simp [hpos.ne']
         _ ≤ h⁻¹ * (f' (x + h) - f' x) :=
             mul_le_mul_of_nonneg_left hMul (inv_nonneg.mpr hpos.le)
-    exact le_of_tendsto hTend hEv
+    exact le_of_tendsto_of_tendsto tendsto_const_nhds hTend hEv
   have hNonneg2 : ∀ x : ℝ, 0 ≤ f'' x := by
     intro x
     have hANEC : 0 ≤ w * stripANEC (-1 / 2) x :=
