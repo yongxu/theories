@@ -209,11 +209,21 @@
     Plain(t) => eq(bytes.len(t),0);
     Callable(q,s) => and(and(typeFits(r,s),eq(erasedType(r),erasedType(s))),sameParams(p,q)); }; };
 }
+函 joinParams(a:Params,b:Params) -> Params {
+  返 配 a { NoParams => NoParams; Param(n,t,rest) => 配 b {
+    NoParams => a; Param(k,u,more) => Param(n,若(bytes.len(t),t,u),joinParams(rest,more)); }; };
+}
 函 joinSig(f:Frame,a:Sig,b:Sig) -> Sig {
   令 sa=sigName(a);
   令 sb=sigName(b);
   令 ok=required(f,and(and(typeFits(sa,sb),eq(erasedType(sa),erasedType(sb))),and(sameCall(a,b),sameCall(b,a))),3);
-  返 若(bytes.len(sa),a,b);
+  返 配 a {
+    Plain(t) => 若(bytes.len(t),a,b);
+    Callable(p,r) => 配 b {
+      Plain(u) => a;
+      Callable(q,s) => Callable(joinParams(p,q),若(bytes.len(r),r,s));
+    };
+  };
 }
 函 lowerLet(f:Frame,n:Bytes,rawT:Bytes,v:Value,body:Expr,scope:Scope,prior:Stream,tail:i64) -> Value {
   返 配 v { V(r,s,e,after) => {
