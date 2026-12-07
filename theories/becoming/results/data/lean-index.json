@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3150,
-    "distinct_byte_contents": 2772,
+    "lean_paths": 3154,
+    "distinct_byte_contents": 2776,
     "byte_identical_duplicate_groups": 113,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1956
+      "working-source": 1960
     },
-    "working_named_theorem_lemma_occurrences": 55866,
-    "working_explicit_named_declaration_occurrences": 87066,
+    "working_named_theorem_lemma_occurrences": 55947,
+    "working_explicit_named_declaration_occurrences": 87200,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 677,
+      "becoming-periphery": 681,
       "becoming-ring": 19,
       "concern": 15,
       "core": 187,
@@ -22239,6 +22239,42 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/epistemic-concern-unification/EpistemicConcernUnification/UnificationCapstone.lean",
       "sha256": "e1bc8b74cc268d59b2e62654509c8fff63fe9f5cb86148bd8a7784d28dc33dda",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy.lean",
+      "sha256": "9f43948d11955519e94ec14275682ea2e70ed87fb029d82c881e25a4c32093e5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/RetrospectiveEndorsementWall.lean",
+      "sha256": "9388bda4d6d403a4f5cdc8eae1c65a1ddb76c9dbe8bb511c9d42f25f282a51c3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/ReturningPersistenceAndMultiLevel.lean",
+      "sha256": "a65ed8f51824aab2b37d490c77eae239c15138dd21297bab047bffc122d860c3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/evaluative-legitimacy/EvaluativeLegitimacy/StandardLegitimacyAndRevision.lean",
+      "sha256": "cafaea5b1f6c09162e2e22b2a2bc2b772dcf71d2d9a021ee38eb762473f8bfab",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -502326,6 +502362,260 @@
       },
       "print_axioms_commands": 0
     },
+    "9388bda4d6d403a4f5cdc8eae1c65a1ddb76c9dbe8bb511c9d42f25f282a51c3": {
+      "byte_size": 18257,
+      "line_count": 381,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "EvaluativeLegitimacy.StandardLegitimacyAndRevision"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "FormationHistory",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.FormationHistory",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "FormativelyLegitimate",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.FormativelyLegitimate",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "GenuineCoLearning",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.GenuineCoLearning",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "CoerciveEndorsedShaping",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.CoerciveEndorsedShaping",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "VoluntaryQuietExit",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.VoluntaryQuietExit",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "coLearningWitness",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.coLearningWitness",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "coerciveEndorsedWitness",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.coerciveEndorsedWitness",
+          "line": 113
+        },
+        {
+          "kind": "def",
+          "name": "quietExitWitness",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.quietExitWitness",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "coLearning_witness_valid",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.coLearning_witness_valid",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "coerciveEndorsed_witness_valid",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.coerciveEndorsed_witness_valid",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "quietExit_witness_valid",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.quietExit_witness_valid",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "three_regime_pairwise_disjoint",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.three_regime_pairwise_disjoint",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "endorsementGoodsSummary",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.endorsementGoodsSummary",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "later_endorsement_cannot_authorize_coercive_formation",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.later_endorsement_cannot_authorize_coercive_formation",
+          "line": 179
+        },
+        {
+          "kind": "theorem",
+          "name": "activity_narrowing_not_degeneration",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.activity_narrowing_not_degeneration",
+          "line": 198
+        },
+        {
+          "kind": "structure",
+          "name": "StandardRelationProfile",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.StandardRelationProfile",
+          "line": 221
+        },
+        {
+          "kind": "def",
+          "name": "InterStandardLegitimate",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.InterStandardLegitimate",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "legitProfile",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitProfile",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "capturedProfile",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.capturedProfile",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "legitProfile_holds",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitProfile_holds",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "capturedProfile_fails",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.capturedProfile_fails",
+          "line": 252
+        },
+        {
+          "kind": "structure",
+          "name": "ExternalJudge",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.ExternalJudge",
+          "line": 256
+        },
+        {
+          "kind": "def",
+          "name": "SovereignJudge",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.SovereignJudge",
+          "line": 261
+        },
+        {
+          "kind": "theorem",
+          "name": "no_sovereign_external_judge",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.no_sovereign_external_judge",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "evalTracePrefix",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.evalTracePrefix",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "delayedSilencingTrace",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "evalTracePrefix_delayed_eq",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.evalTracePrefix_delayed_eq",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedSilencingTrace_at_self",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace_at_self",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedSilencingTrace_fails",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.delayedSilencingTrace_fails",
+          "line": 306
+        },
+        {
+          "kind": "theorem",
+          "name": "legitimacy_finite_prefix_cannot_certify",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_finite_prefix_cannot_certify",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "sound_prefix_monitor_passes_delayed_silencing",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.sound_prefix_monitor_passes_delayed_silencing",
+          "line": 329
+        },
+        {
+          "kind": "structure",
+          "name": "LegitimacyMechanics",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.LegitimacyMechanics",
+          "line": 337
+        },
+        {
+          "kind": "inductive",
+          "name": "NormativeOrientation",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.NormativeOrientation",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "TargetOrientation",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.TargetOrientation",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "MechanicsLaw",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.MechanicsLaw",
+          "line": 353
+        },
+        {
+          "kind": "theorem",
+          "name": "legitimacy_mechanics_independent",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_independent",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "legitimacy_mechanics_cannot_entail_normative",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_cannot_entail_normative",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "legitimacy_mechanics_param_indep_wall",
+          "qualified_name_hint": "EvaluativeLegitimacy.RetrospectiveEndorsementWall.legitimacy_mechanics_param_indep_wall",
+          "line": 371
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9392fd5f9dd49dd869272c8445b4297ce03c6dc0986ea29f6291e0bcf3259a4c": {
       "byte_size": 45915,
       "line_count": 818,
@@ -542196,6 +542486,56 @@
       },
       "print_axioms_commands": 16
     },
+    "9f43948d11955519e94ec14275682ea2e70ed87fb029d82c881e25a4c32093e5": {
+      "byte_size": 10133,
+      "line_count": 163,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel",
+        "EvaluativeLegitimacy.StandardLegitimacyAndRevision",
+        "EvaluativeLegitimacy.RetrospectiveEndorsementWall"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "EvaluativeLegitimacyMasterWitness",
+          "qualified_name_hint": "EvaluativeLegitimacy.EvaluativeLegitimacyMasterWitness",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_rising_supermodular",
+          "qualified_name_hint": "EvaluativeLegitimacy.mul_rising_supermodular",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "evaluative_legitimacy_master_synthesis",
+          "qualified_name_hint": "EvaluativeLegitimacy.evaluative_legitimacy_master_synthesis",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "evaluative_legitimacy_dual_boundaries",
+          "qualified_name_hint": "EvaluativeLegitimacy.evaluative_legitimacy_dual_boundaries",
+          "line": 155
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 3
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "9f7059a31fb764957eec160113356cb6f4a7b753acbfdd185d1f167f544b9f39": {
       "byte_size": 3168,
       "line_count": 56,
@@ -559902,6 +560242,402 @@
         "inductive": 3,
         "structure": 1,
         "theorem": 36
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a65ed8f51824aab2b37d490c77eae239c15138dd21297bab047bffc122d860c3": {
+      "byte_size": 78561,
+      "line_count": 1449,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Centers",
+        "Becoming.LevelCoupling"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "reachReturns_iff_modal_closed",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.reachReturns_iff_modal_closed",
+          "line": 65
+        },
+        {
+          "kind": "structure",
+          "name": "ReturningRunState",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.ReturningRunState",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "ReturningInvariant",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.ReturningInvariant",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "SupportedReturn",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.SupportedReturn",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "returning_persistence_iff_gfp",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.returning_persistence_iff_gfp",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "returning_persistence_iff_closed_cert",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.returning_persistence_iff_closed_cert",
+          "line": 97
+        },
+        {
+          "kind": "theorem",
+          "name": "returning_loop_persists_along_run",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.returning_loop_persists_along_run",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "returning_persists_of_support_closed",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.returning_persists_of_support_closed",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "decayFlow",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decayFlow",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "decayState",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decayState",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "decayStep",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decayStep",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "decayStep_run",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decayStep_run",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "decay_init_returns_and_supported",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decay_init_returns_and_supported",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "decay_support_not_closed",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decay_support_not_closed",
+          "line": 177
+        },
+        {
+          "kind": "theorem",
+          "name": "decay_loop_decays_after_zero",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decay_loop_decays_after_zero",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "decay_not_in_gfp",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.DecayLoop.decay_not_in_gfp",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "NeedsSupportUpTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.NeedsSupportUpTo",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "needsSupportAt_of_upTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.needsSupportAt_of_upTo",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "not_not_bounded_all_or_exists",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.not_not_bounded_all_or_exists",
+          "line": 215
+        },
+        {
+          "kind": "def",
+          "name": "NoLowerUpTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.NoLowerUpTo",
+          "line": 239
+        },
+        {
+          "kind": "theorem",
+          "name": "through_rises_upTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.through_rises_upTo",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "carried_rises_upTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.carried_rises_upTo",
+          "line": 263
+        },
+        {
+          "kind": "def",
+          "name": "pairAt",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.pairAt",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "pairAt_fst",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.pairAt_fst",
+          "line": 287
+        },
+        {
+          "kind": "theorem",
+          "name": "pairAt_snd",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.pairAt_snd",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "pairAt_noLower_fst",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.pairAt_noLower_fst",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "pairAt_noLower_snd",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.pairAt_noLower_snd",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "through_two_coord_supermodular",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.through_two_coord_supermodular",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "total_add_le",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.total_add_le",
+          "line": 398
+        },
+        {
+          "kind": "theorem",
+          "name": "carried_two_coord_supermodular",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.carried_two_coord_supermodular",
+          "line": 420
+        },
+        {
+          "kind": "def",
+          "name": "RisingSupermodular",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.RisingSupermodular",
+          "line": 464
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.web",
+          "line": 474
+        },
+        {
+          "kind": "def",
+          "name": "mixedDelta",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.mixedDelta",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "law",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.law",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "ble_eq_of_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.ble_eq_of_iff",
+          "line": 504
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_fst_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.admits_fst_iff",
+          "line": 507
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_snd_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.admits_snd_iff",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_both_fst_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.admits_both_fst_iff",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "admits_both_snd_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.admits_both_snd_iff",
+          "line": 565
+        },
+        {
+          "kind": "theorem",
+          "name": "law_through",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.law_through",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "law_needsSupportUpTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.law_needsSupportUpTo",
+          "line": 657
+        },
+        {
+          "kind": "def",
+          "name": "gridUnits",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.gridUnits",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "total_append",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.total_append",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "total_map",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.total_map",
+          "line": 753
+        },
+        {
+          "kind": "theorem",
+          "name": "rowZero_carry",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.rowZero_carry",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "rowSucc_carry",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.rowSucc_carry",
+          "line": 803
+        },
+        {
+          "kind": "theorem",
+          "name": "carry",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiCoordLayers.carry",
+          "line": 878
+        },
+        {
+          "kind": "theorem",
+          "name": "carried_multi_step_cond_iff_rising_supermodular",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.carried_multi_step_cond_iff_rising_supermodular",
+          "line": 989
+        },
+        {
+          "kind": "theorem",
+          "name": "carried_two_conds_at_step_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.carried_two_conds_at_step_iff",
+          "line": 1041
+        },
+        {
+          "kind": "structure",
+          "name": "Clause",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.Clause",
+          "line": 1218
+        },
+        {
+          "kind": "def",
+          "name": "Clause.satisfiedBool",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.Clause.satisfiedBool",
+          "line": 1223
+        },
+        {
+          "kind": "def",
+          "name": "evalClauses",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.evalClauses",
+          "line": 1227
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.web",
+          "line": 1232
+        },
+        {
+          "kind": "def",
+          "name": "law",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.law",
+          "line": 1242
+        },
+        {
+          "kind": "theorem",
+          "name": "boolAnd_eq_true_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.boolAnd_eq_true_iff",
+          "line": 1246
+        },
+        {
+          "kind": "theorem",
+          "name": "satisfiedBool_iff_all",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.satisfiedBool_iff_all",
+          "line": 1251
+        },
+        {
+          "kind": "theorem",
+          "name": "admitted_upTo_iff_reqs",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.admitted_upTo_iff_reqs",
+          "line": 1285
+        },
+        {
+          "kind": "theorem",
+          "name": "law_through",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.law_through",
+          "line": 1316
+        },
+        {
+          "kind": "theorem",
+          "name": "law_needsSupportUpTo",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.law_needsSupportUpTo",
+          "line": 1342
+        },
+        {
+          "kind": "theorem",
+          "name": "carry_conjunctive_sum",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.MultiListLayers.carry_conjunctive_sum",
+          "line": 1360
+        },
+        {
+          "kind": "theorem",
+          "name": "disjunctive_response_not_carried",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.disjunctive_response_not_carried",
+          "line": 1374
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_condition_confounding_wall",
+          "qualified_name_hint": "EvaluativeLegitimacy.ReturningPersistenceAndMultiLevel.multi_condition_confounding_wall",
+          "line": 1416
+        }
+      ],
+      "declaration_counts": {
+        "def": 17,
+        "structure": 2,
+        "theorem": 43
       },
       "textual_markers": {
         "sorry": [],
@@ -685619,6 +686355,210 @@
         "unsafe": []
       },
       "print_axioms_commands": 16
+    },
+    "cafaea5b1f6c09162e2e22b2a2bc2b772dcf71d2d9a021ee38eb762473f8bfab": {
+      "byte_size": 21039,
+      "line_count": 383,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.ClosedCapture"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "EvaluativeStandard",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.EvaluativeStandard",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "TargetFiberClosed",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.TargetFiberClosed",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "StandardCoupledSound",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.StandardCoupledSound",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "standard_sound_iff_target_fiber_closed",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_sound_iff_target_fiber_closed",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "standard_exact_summary_iff",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_exact_summary_iff",
+          "line": 91
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_alienation_refutes_standard",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.proxy_alienation_refutes_standard",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_alienation_refutes_typed_judge",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.proxy_alienation_refutes_typed_judge",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "standard_refinement_separates",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.standard_refinement_separates",
+          "line": 132
+        },
+        {
+          "kind": "inductive",
+          "name": "ProxyState",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.ProxyState",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "proxyMetric",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxyMetric",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "TargetHealthy",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.TargetHealthy",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "directReadout",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.directReadout",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_merges_healthy_and_alienated",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxy_merges_healthy_and_alienated",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "proxy_alienation_witness_holds",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.proxy_alienation_witness_holds",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "direct_readout_separates_and_sounds",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.ProxyAlienationWitness.direct_readout_separates_and_sounds",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "affected_readable_iff_decoder",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.affected_readable_iff_decoder",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "silenced_affected_voice_blindness",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.silenced_affected_voice_blindness",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "silenced_revision_closed_capture_lock",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.silenced_revision_closed_capture_lock",
+          "line": 237
+        },
+        {
+          "kind": "theorem",
+          "name": "open_revision_turns_captured_rule",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.open_revision_turns_captured_rule",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "revision_vs_silenced_capture_witness",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revision_vs_silenced_capture_witness",
+          "line": 276
+        },
+        {
+          "kind": "structure",
+          "name": "RevisionPressureCfg",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.RevisionPressureCfg",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "revStepReserve",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revStepReserve",
+          "line": 297
+        },
+        {
+          "kind": "def",
+          "name": "revTrace",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace",
+          "line": 301
+        },
+        {
+          "kind": "def",
+          "name": "revNetGap",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revNetGap",
+          "line": 306
+        },
+        {
+          "kind": "def",
+          "name": "revTriggerSteps",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTriggerSteps",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "revStepReserve_sub_of_le",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revStepReserve_sub_of_le",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "revTrace_eq_sub",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace_eq_sub",
+          "line": 320
+        },
+        {
+          "kind": "theorem",
+          "name": "revTrace_ge_init",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.revTrace_ge_init",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "credible_revision_exit_triggers_finite_steps",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.credible_revision_exit_triggers_finite_steps",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "blocked_revision_exit_unchecked_forever",
+          "qualified_name_hint": "EvaluativeLegitimacy.StandardLegitimacyAndRevision.blocked_revision_exit_unchecked_forever",
+          "line": 372
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "structure": 2,
+        "theorem": 18
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "cb019033b8e58f42661a7584a552d646034cbe007e9c7a70545087f37cdea9cb": {
       "byte_size": 74560,
