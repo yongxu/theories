@@ -249,6 +249,11 @@ fn split(ts:&[Tok],sep:&str)->Vec<Vec<Tok>> {
     out
 }
 fn binder(ts:&[Tok],aliases:&BTreeMap<String,String>,props:&BTreeSet<String>)->Result<Binder> {
+    if ts.len()==1&&is_ident_word(&ts[0]) {
+        return Ok(Binder {
+            name:w(&ts[0]).into(),ty:Ty::Auto,eff:TaintEffect::clean_s1()
+        })
+    }
     if ts.len()!=3||!is_ident_word(&ts[0])||!matches!(w(&ts[1]),":"|"为")||!is_ident_word(&ts[2]) {
         return Err("E-PARSE:BINDER")
     }
@@ -344,7 +349,7 @@ pub fn parse(source:&str)->Result<Module> {
     let mut m=if source.trim_start().starts_with('{'){from_json(&json::parse(source)?)?}else{parse_surface(source)?};
     coerce_nat_literals(&mut m)?;
     for name in m.functions.iter().map(|f|&f.name).chain(m.ctors.iter().map(|c|&c.name)){
-        if crate::anf::prim_arity(name).is_some(){return Err("E-NAME:RESERVED")}
+        if crate::anf::is_reserved_prim(name){return Err("E-NAME:RESERVED")}
     }
     if m.nodes.len()>40000||m.functions.len()>1024{return Err("E-LIMIT:NODES")}
     Ok(m)
@@ -1021,56 +1026,213 @@ mod tests {
     }
 
     #[test]
-    fn wen4b_classical_surface_and_rejections() {
+    fn wen5_classical_surface_and_rejections() {
         let ok_clean = r#"
 入口 主。
-型 态 曰 存、亡(值 为 整)。
-型 树 曰 叶、叉(左 为 树、右 为 树)。
-函 留(命甲 为 命、值 为 整、证 为 命甲) 为 整 曰 返 值。
-函 求深(木 为 树) 为 整 曰
-  返 配 木 曰 叶 则 零、叉(左、右) 则 加(然、求深(右)) 止。
-函 无为(法则 为 整) 为 整 曰 返 加(法则、1)。
-函 止步 为 整 曰 返 3。
-函 主 为 整 曰
-  令 加一 为 闭函 曰 函(甲 为 整) 曰 加(甲、1)、
-  令 乙 曰 (令 丙 为 整 曰 加一(40)、返 丙)、
+型 态 曰 存、亡(值)。
+型 树 曰 叶、叉(左、右)。
+型 偶 曰 与(甲、乙)。
+型 列 曰 空列、接列(首、尾)。
+函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。
+函 求深(木) 曰
+  返 配 木 曰 叶 则 零、叉(左、右) 则 加(一、求深(右)) 止。
+函 无为(法则) 曰 返 加(法则、一)。
+函 止步 曰 返 3。
+函 主 曰
+  令 加一 曰 函(甲) 曰 加(甲、一)、
+  令 乙 曰 (令 丙 曰 加一(40)、返 丙)、
   令 字 曰 「见道」、
-  令 态值 曰 亡(加(1、配 叶 曰 叶 则 零、叉(左、右) 则 求深(右) 止))、
+  令 对 曰 与(一、41)、
+  令 态值 曰 亡(加(一、配 叶 曰 叶 则 零、叉(左、右) 则 求深(右) 止))、
+  令 判 曰 且(不(大(2、3))、或(否、并(2、4)))、
   返 配 态值 曰
-    存 则 字节长(字)、
-    亡(值) 则 加(乙、配 态值 曰 存 则 0、亡(内) 则 加(内、留(固、零、固然)) 止)
+    存 则 bytes.len(字)、
+    亡(值) 则 加(加(乙、判)、配 对 曰 与(甲、丙) 则 留(固、甲、固然) 止)
   止。
 "#;
         crate::compile(ok_clean, crate::WasmProfile::Mvp).unwrap();
+        crate::compile(ok_clean, crate::WasmProfile::TailCall).unwrap();
 
-        let fullwidth_nat = "入口 主。函 主 为 数 曰 返 数加（100000000000000000000、23）。";
+        let fullwidth_nat = "入口 主。函 主 为 数 曰 返 Nat.add（100000000000000000000、23）。";
         crate::compile(fullwidth_nat, crate::WasmProfile::Mvp).unwrap();
+        crate::compile("入口 主。函 主 为 数 曰 返 Nat.add(一、零)。", crate::WasmProfile::Mvp).unwrap();
+        crate::compile("入口 主。函 主 为 数 曰 返 Nat.succ(零)。", crate::WasmProfile::Mvp).unwrap();
 
         let shadow = r#"
 入口 主。
-型 甲 曰 零、然(值 为 整)、加(右 为 整)。
-函 主 为 整 曰
+型 甲 曰 零、一(值)、然(实)、与(左、右)。
+函 主 曰
   令 否 曰 7、
-  返 配 然(否) 曰 零 则 0、然(实) 则 实、加(右) 则 右 止。
+  返 配 然(否) 曰 零 则 0、一(值) 则 值、然(实) 则 实、与(左、右) 则 加(左、右) 止。
 "#;
         crate::compile(shadow, crate::WasmProfile::Mvp).unwrap();
 
+        // Subtracted C-style Chinese type names are freely definable as user ADTs.
+        for freed in ["整", "小整", "列", "闭函"] {
+            let src = alloc::format!("入口 主。型 {freed} 曰 空。函 主 曰 返 配 空 曰 空 则 一 止。");
+            crate::compile(&src, crate::WasmProfile::Mvp).unwrap();
+        }
+
         for (bad, code) in [
-            ("入口 主。函 主 为 整 曰 返 1", "E-PARSE:BODY"),
+            ("入口 主。函 主 曰 返 1", "E-PARSE:BODY"),
             ("型 色 曰 红、蓝", "E-PARSE:INDUCTIVE"),
             ("型 色 曰 红、。", "E-PARSE:CTOR"),
-            ("型 整 曰 空。", "E-NAME:DUPLICATE"),
-            ("型 色 曰 甲。入口 主。函 主 为 整 曰 返 配 甲 曰 甲 则 1。", "E-PARSE:MATCH"),
-            ("型 色 曰 甲。入口 主。函 主 为 整 曰 返 配 甲 曰 止。", "E-PARSE:MATCH"),
-            ("型 色 曰 甲。入口 主。函 主 为 整 曰 返 配 甲 曰 甲 则 1、止。", "E-PARSE:MATCH"),
+            ("型 数 曰 空。", "E-NAME:DUPLICATE"),
+            ("型 命 曰 空。", "E-NAME:DUPLICATE"),
+            ("型 然否 曰 空。", "E-NAME:DUPLICATE"),
+            ("型 限数 曰 空。", "E-NAME:DUPLICATE"),
+            ("型 字节 曰 空。", "E-NAME:DUPLICATE"),
+            ("型 色 曰 甲。入口 主。函 主 曰 返 配 甲 曰 甲 则 1。", "E-PARSE:MATCH"),
+            ("型 色 曰 甲。入口 主。函 主 曰 返 配 甲 曰 止。", "E-PARSE:MATCH"),
+            ("型 色 曰 甲。入口 主。函 主 曰 返 配 甲 曰 甲 则 1、止。", "E-PARSE:MATCH"),
             ("入口 主。函 主 为 字节 曰 返 「未闭。", "E-PARSE:STRING"),
-            ("入口 主。函 留(命甲 为 命、值 为 整、证 为 命甲) 为 整 曰 返 值。函 主 为 整 曰 返 留(悖、42、固然)。", "E-TYPE:MISMATCH"),
+            ("入口 主。函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。函 主 曰 返 留(悖、42、固然)。", "E-TYPE:MISMATCH"),
         ] {
             assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err(code), "{bad}");
         }
 
-        crate::compile("入口 主。函 主 为 数 曰 返 数继(零)。", crate::WasmProfile::Mvp).unwrap();
-        crate::compile("入口 主。函 取(零 为 整) 为 整 曰 返 加(零、1)。函 主 为 整 曰 返 取(41)。", crate::WasmProfile::Mvp).unwrap();
+        crate::compile("入口 主。函 取(零) 曰 返 加(零、一)。函 主 曰 返 取(41)。", crate::WasmProfile::Mvp).unwrap();
+    }
+
+    #[test]
+    fn wen5_reserved_and_subtracted_primitives() {
+        // Direct Chinese aliases, compositional Chinese prims, and ASCII prims are reserved.
+        for prim in ["加", "减", "乘", "除", "同", "小", "染", "不", "大", "且", "并", "或", "add", "lt", "taint", "bytes.len"] {
+            let as_fn = alloc::format!("入口 主。函 {prim}(甲) 曰 返 甲。函 主 曰 返 零。");
+            assert_eq!(parse(&as_fn).err(), Some("E-NAME:RESERVED"), "fn {prim}");
+            let as_ctor = alloc::format!("入口 主。型 器 曰 {prim}(甲)。函 主 曰 返 零。");
+            assert_eq!(parse(&as_ctor).err(), Some("E-NAME:RESERVED"), "ctor {prim}");
+        }
+
+        // `与` is NOT reserved so product ADTs and fns can freely use it.
+        crate::compile("入口 主。型 偶 曰 与(甲、乙)。函 主 曰 返 配 与(20、22) 曰 与(甲、乙) 则 加(甲、乙) 止。", crate::WasmProfile::Mvp).unwrap();
+        crate::compile("入口 主。函 与(甲、乙) 曰 返 加(甲、乙)。函 主 曰 返 与(20、22)。", crate::WasmProfile::Mvp).unwrap();
+
+        // Subtracted welded/hanfu primitives are no longer built-in.
+        for (removed, args) in [
+            ("不大于", "1、2"),
+            ("余", "5、2"),
+            ("升", "1"),
+            ("异或", "1、2"),
+            ("左移", "1、2"),
+            ("右移", "4、1"),
+            ("小加", "1、2"),
+            ("小右移", "4、1"),
+            ("字节建", "4"),
+            ("字节长", "「道」"),
+            ("字节变长", "12"),
+            ("列建", "0"),
+            ("列接", "1、2"),
+            ("首元", "1"),
+            ("次元", "1"),
+            ("悖消", "1"),
+            ("数加", "1、2"),
+            ("数继", "零"),
+            ("数自整", "1"),
+            ("数转文", "1"),
+            ("数自文", "「1」"),
+            ("限数", "1、2"),
+            ("限值", "1"),
+        ] {
+            let src = alloc::format!("入口 主。函 主 曰 返 {removed}({args})。");
+            assert_eq!(crate::compile(&src, crate::WasmProfile::Mvp), Err("E-NAME:UNKNOWN"), "{removed}");
+        }
+
+        // ASCII machine substrate remains intact.
+        for src in [
+            "fn main(){return rem(le(xor(shl(1,2),shr(8,1)),10),2);}",
+            "fn main(){return i32.add(1,2);}",
+            "fn main(){return bytes.len(bytes.alloc(4));}",
+            "fn main(){return vec.len(vec.push(vec.new(0),65));}",
+            "inductive P{Mk(a:i64,b:i64);} fn main(){return add(field0(Mk(1,2)),field1(Mk(1,2)));}",
+            "fn main(){return Nat.eq(Nat.add(Nat.of_u64(1),Nat.succ(0)),Nat.of_u64(2));}",
+            "fn main(){return Fin.val(Fin.mk(1,3));}",
+            "fn main(){return promote(42);}",
+        ] {
+            crate::compile(src, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{src}: {e}"));
+        }
+    }
+
+    #[test]
+    fn wen5_type_optional_soundness_and_match_join() {
+        // Malformed binders still fail with E-PARSE:BINDER.
+        for bad in [
+            "fn f(x:){return 0;} fn main(){return 0;}",
+            "fn f(x y){return 0;} fn main(){return 0;}",
+            "fn f(123){return 0;} fn main(){return 0;}",
+            "fn f(x,){return 0;} fn main(){return 0;}",
+            "fn f(:i64){return 0;} fn main(){return 0;}",
+            "入口 主。函 甲(乙 为) 曰 返 零。函 主 曰 返 零。",
+        ] {
+            assert_eq!(parse(bad).err(), Some("E-PARSE:BINDER"), "{bad}");
+        }
+
+        // Erased values (Proof / Sort) cannot flow into untyped (Ty::Auto) params or ADT fields.
+        for bad in [
+            "fn f(x){return x;} fn main(){return f(proof);}",
+            "fn f(x){return x;} fn main(){return f(Prop);}",
+            "fn main(){let f=lam(x){return x;}; return f(proof);}",
+            "fn main(){let f=lam(x){return x;}; return f(Type);}",
+            "fn f(a,b){return add(a,b);} fn main(){let g=f(1); return g(proof);}",
+            "入口 主。型 盒 曰 装(值)。函 主 曰 返 装(固然)。",
+            "入口 主。型 盒 曰 装(值)。函 主 曰 返 装(命)。",
+            "入口 主。函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。函 主 曰 返 留(固、固然、固然)。",
+            // Branch join must not allow forging Proof/Sort from untyped Auto in either arm order.
+            "fn f(x){return if(1,x,proof);} fn main(){return 0;}",
+            "fn f(x){return if(1,proof,x);} fn main(){return 0;}",
+            "inductive T{A;B;} fn f(x){return match A{A=>x;B=>proof;};} fn main(){return 0;}",
+            "inductive T{A;B;} fn f(x){return match A{A=>proof;B=>x;};} fn main(){return 0;}",
+            // Auto-first-arm in match must still detect mismatch between arm 2 and arm 3.
+            "inductive T{A;B;C;} fn f(x){return match A{A=>x;B=>1;C=>bytes(\"hi\");};} fn main(){return f(0);}",
+            // Compositional prim type errors.
+            "入口 主。函 主 曰 返 不(固然)。",
+            "入口 主。函 主 曰 返 不(「字」)。",
+            "入口 主。函 主 曰 返 大(一、固然)。",
+            "入口 主。函 主 曰 返 且(「字」、一)。",
+            "入口 主。函 主 曰 返 并(一、命)。",
+            "入口 主。函 主 曰 返 或(固然、一)。",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+
+        // Auto-first-arm in match must detect closure signature mismatch between arm 2 and arm 3.
+        assert_eq!(
+            crate::compile(
+                "inductive T{A;B;C;} fn f(x){return match A{A=>x;B=>lam(a:i64){return a;};C=>lam(a:Bytes){return a;};};} fn main(){return 0;}",
+                crate::WasmProfile::Mvp,
+            ),
+            Err("E-TYPE:CLOSURE-SIGNATURE")
+        );
+
+        // Compositional prim arity errors.
+        for bad in [
+            "入口 主。函 主 曰 返 不(一、零)。",
+            "入口 主。函 主 曰 返 大(一)。",
+            "入口 主。函 主 曰 返 且(一)。",
+            "入口 主。函 主 曰 返 并(一)。",
+            "入口 主。函 主 曰 返 或(一)。",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-ARITY"), "{bad}");
+        }
+
+        // Sound erased patterns remain valid: untyped let, omitted proof return, mixed typed+untyped, K-ATK-14 opaque closure.
+        for ok in [
+            "fn main(){let p=proof; return 0;}",
+            "fn id_p(P:Prop,h:P){return h;} fn main()->True{return id_p(True,proof);}",
+            "fn f(x:i64,h:True){return add(x,2);} fn apply(k:Closure){let w=k(40); return w(proof);} fn main(){return apply(f);}",
+        ] {
+            crate::compile(ok, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        }
+
+        // Mixed typed proof + untyped computational preserves exact relevance mask [false, true, false].
+        let mixed = crate::lower_source("入口 主。函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。函 主 曰 返 留(固、42、固然)。").unwrap();
+        let keep = mixed.functions.iter().find(|f| f.name == "留").unwrap();
+        assert_eq!(keep.saturation.relevance_mask, alloc::vec![false, true, false]);
+
+        // Auto-first-arm in match infers concrete result type from later arm.
+        let inferred = crate::lower_source("inductive T{A;B;} fn f(x){return match A{A=>x;B=>42;};} fn main(){return f(1);}").unwrap();
+        let f_fn = inferred.functions.iter().find(|f| f.name == "f").unwrap();
+        assert_eq!(f_fn.result_type, Ty::I64);
     }
     #[test]
 fn deep() {
@@ -1099,6 +1261,7 @@ fn deep() {
 /// Expected Nat positions elaborate literals exactly, without changing explicit machine arithmetic.
 fn coerce_nat_literals(m:&mut Module)->Result<()> {
     let zero_decl=m.functions.iter().any(|f|f.name=="零")||m.ctors.iter().any(|c|c.name=="零");
+    let one_decl=m.functions.iter().any(|f|f.name=="一")||m.ctors.iter().any(|c|c.name=="一");
     let mut jobs=Vec::new();
     for f in &m.functions{
         let bound:BTreeSet<String>=f.params.iter().map(|p|p.name.clone()).collect();
@@ -1110,6 +1273,9 @@ fn coerce_nat_literals(m:&mut Module)->Result<()> {
             Kind::Int(n) if expected==Ty::Nat=>{if n<0{return Err("E-NAT:NEGATIVE")}m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::from_u64(n as u64).limbs().to_vec());},
             Kind::Var(ref n) if expected==Ty::Nat&&n=="零"&&!zero_decl&&!bound.contains("零")=>{
                 m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::from_u64(0).limbs().to_vec());
+            },
+            Kind::Var(ref n) if expected==Ty::Nat&&n=="一"&&!one_decl&&!bound.contains("一")=>{
+                m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::from_u64(1).limbs().to_vec());
             },
             Kind::Var(ref n) if !n.is_empty()&&n.bytes().all(|b|b.is_ascii_digit())=>{m.nodes[id].kind=Kind::Nat(daoli_core::rat::BigNat::parse(n)?.limbs().to_vec());},
             Kind::Let(b,v,body)=>{

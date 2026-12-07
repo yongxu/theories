@@ -40,6 +40,7 @@ fn check_branch(a: &Info, b: &Info) -> Result<()> {
     match (&a.ty, &b.ty) {
         (Ty::Closure(Some(left)), Ty::Closure(Some(right))) if left == right => Ok(()),
         (Ty::Closure(_), Ty::Closure(_)) => Err("E-TYPE:CLOSURE-SIGNATURE"),
+        (Ty::Auto, other) | (other, Ty::Auto) if !other.relevant() => Err("E-TYPE:MISMATCH"),
         _ => require(&a.ty, &b.ty),
     }
 }
@@ -92,7 +93,7 @@ pub fn check(m:&Module)->Result<Checked> {
                             else if matches!(n.as_str(),"proof"|"固然") {
                                 Info::ty(Ty::Proof("True".into()))
                             }
-                            else if matches!(n.as_str(),"零"|"然"|"否") {
+                            else if matches!(n.as_str(),"零"|"一"|"然"|"否") {
                                 Info::ty(Ty::I64)
                             }
                             else {
@@ -175,18 +176,23 @@ pub fn check(m:&Module)->Result<Checked> {
                             Kind::Let(_,_,b)=>infos[*b].clone(),Kind::If(c,a,b)=> {
                                 require(&infos[*c].ty,&Ty::I64)?;
                                 check_branch(&infos[*a],&infos[*b])?;
-                                if infos[*a].ty==Ty::Auto {
+                                if matches!(infos[*a].ty, Ty::Auto | Ty::Never) && infos[*b].ty != Ty::Never {
                                     infos[*b].clone()
                                 }
                                 else {
                                     infos[*a].clone()
                                 }
                             }, Kind::Match(_,bs)=> {
-                                let first=bs.first().ok_or("E-MATCH:EMPTY")?.2;
-                                for b in bs {
-                                    check_branch(&infos[b.2],&infos[first])?
+                                let mut iter=bs.iter();
+                                let first=iter.next().ok_or("E-MATCH:EMPTY")?.2;
+                                let mut acc=infos[first].clone();
+                                for b in iter {
+                                    check_branch(&infos[b.2],&acc)?;
+                                    if acc.ty==Ty::Never || (acc.ty==Ty::Auto && infos[b.2].ty!=Ty::Auto && infos[b.2].ty!=Ty::Never) {
+                                        acc=infos[b.2].clone();
+                                    }
                                 }
-                                infos[first].clone()
+                                acc
                             },_=>return Err("E-TYPE:INTERNAL")
                         };
                     }, Work::Call(id,name,call_scope)=> {
@@ -199,10 +205,22 @@ pub fn check(m:&Module)->Result<Checked> {
                                     return Err("E-ARITY")
                                 }
                                 for(&a,p)in args.iter().zip(&ctor.fields) {
-                                    require(&infos[a].ty,&p.ty)?
+                                    require(&infos[a].ty,&p.ty)?;
+                                    if p.ty==Ty::Auto && !infos[a].ty.relevant() {
+                                        return Err("E-TYPE:MISMATCH")
+                                    }
                                 }
                                 masks.insert(id,ctor.fields.iter().map(|p|p.ty.relevant()).collect());
                                 Info::ty(Ty::Adt(ctor.family.clone()))
+                            }
+                            else if let Some(arity)=crate::anf::compositional_prim_arity(&n) {
+                                if args.len()!=arity {
+                                    return Err("E-ARITY")
+                                }
+                                for &a in args {
+                                    require(&infos[a].ty,&Ty::I64)?;
+                                }
+                                Info::ty(Ty::I64)
                             }
                             else {
                                 let cn=crate::anf::canonical_prim(&n);
@@ -307,6 +325,9 @@ pub fn check(m:&Module)->Result<Checked> {
                                 let mut result = sig.result.clone();
                                 for (i, &arg) in args.iter().enumerate() {
                                     require(&infos[arg].ty, &params[i])?;
+                                    if params[i] == Ty::Auto && !infos[arg].ty.relevant() {
+                                        return Err("E-TYPE:MISMATCH");
+                                    }
                                     if params[i] == Ty::Sort(0) {
                                         let Kind::Var(prop) = &m.nodes[arg].kind else { return Err("E-TYPE:PROPOSITION-INSTANCE"); };
                                         let resolved = match call_scope.get(prop) {

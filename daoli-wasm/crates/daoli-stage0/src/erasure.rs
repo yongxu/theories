@@ -112,12 +112,12 @@ pub(crate) fn canonical_prop_name(name: &str) -> &str {
 pub(crate) fn is_builtin_type_name(name: &str) -> bool {
     matches!(
         name,
-        "i32" | "Bool" | "小整" | "然否"
-            | "i64" | "整"
+        "i32" | "Bool" | "然否"
+            | "i64"
             | "Nat" | "Fin" | "数" | "限数"
             | "Bytes" | "字节"
-            | "Vec" | "列"
-            | "Closure" | "闭函"
+            | "Vec"
+            | "Closure"
             | "Prop" | "命"
             | "Type" | "型"
             | "True" | "固"
@@ -140,12 +140,12 @@ pub fn normalize(name: &str, aliases: &BTreeMap<String,String>, props: &BTreeSet
     }
     Ok(match n {
         _ if props.contains(n) => Ty::Proof(n.into()),
-        "i32" | "Bool" | "小整" | "然否" => Ty::I32,
-        "i64" | "整" => Ty::I64,
+        "i32" | "Bool" | "然否" => Ty::I32,
+        "i64" => Ty::I64,
         "Nat" | "Fin" | "数" | "限数" => Ty::Nat,
         "Bytes" | "字节" => Ty::Bytes,
-        "Vec" | "列" => Ty::Adt("$Vec".into()),
-        "Closure" | "闭函" => Ty::Closure(None),
+        "Vec" => Ty::Adt("$Vec".into()),
+        "Closure" => Ty::Closure(None),
         "Prop" | "命" => Ty::Sort(0),
         "Type" | "型" => Ty::Sort(1),
         "False" | "悖" => Ty::Proof("False".into()),
@@ -181,12 +181,8 @@ pub fn fin_literal(value: i64, bound: i64) -> Result<i64> {
         let aliases = BTreeMap::new();
         let props = BTreeSet::new();
         for (zh, expected, relevant) in [
-            ("整", Ty::I64, true),
-            ("小整", Ty::I32, true),
             ("然否", Ty::I32, true),
             ("字节", Ty::Bytes, true),
-            ("列", Ty::Adt("$Vec".into()), true),
-            ("闭函", Ty::Closure(None), true),
             ("数", Ty::Nat, true),
             ("限数", Ty::Nat, true),
             ("命", Ty::Sort(0), false),
@@ -198,6 +194,27 @@ pub fn fin_literal(value: i64, bound: i64) -> Result<i64> {
             assert_eq!(ty, expected, "{zh}");
             assert_eq!(ty.relevant(), relevant, "{zh}");
             assert!(is_builtin_type_name(zh), "{zh}");
+        }
+        for removed in ["整", "小整", "列", "闭函"] {
+            assert!(!is_builtin_type_name(removed), "{removed}");
+            assert_eq!(normalize(removed, &aliases, &props).unwrap(), Ty::Adt(removed.into()), "{removed}");
+        }
+        for (ascii, expected) in [
+            ("i32", Ty::I32),
+            ("Bool", Ty::I32),
+            ("i64", Ty::I64),
+            ("Nat", Ty::Nat),
+            ("Fin", Ty::Nat),
+            ("Bytes", Ty::Bytes),
+            ("Vec", Ty::Adt("$Vec".into())),
+            ("Closure", Ty::Closure(None)),
+            ("Prop", Ty::Sort(0)),
+            ("Type", Ty::Sort(1)),
+            ("True", Ty::Proof("True".into())),
+            ("False", Ty::Proof("False".into())),
+        ] {
+            assert!(is_builtin_type_name(ascii), "{ascii}");
+            assert_eq!(normalize(ascii, &aliases, &props).unwrap(), expected, "{ascii}");
         }
         assert_eq!(canonical_prop_name("固"), "True");
         assert_eq!(canonical_prop_name("悖"), "False");

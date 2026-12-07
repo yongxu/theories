@@ -62,61 +62,23 @@ pub(crate) fn canonical_prim(s: &str) -> &str {
         "减" => "sub",
         "乘" => "mul",
         "除" => "div",
-        "余" => "rem",
         "同" => "eq",
         "小" => "lt",
-        "不大于" => "le",
-        "且" => "and",
-        "或" => "or",
-        "异或" => "xor",
-        "左移" => "shl",
-        "右移" => "shr",
-        "小加" => "i32.add",
-        "小减" => "i32.sub",
-        "小乘" => "i32.mul",
-        "小除" => "i32.div",
-        "小余" => "i32.rem",
-        "小同" => "i32.eq",
-        "小小" => "i32.lt",
-        "小且" => "i32.and",
-        "小或" => "i32.or",
-        "小异或" => "i32.xor",
-        "小左移" => "i32.shl",
-        "小右移" => "i32.shr",
-        "字节建" => "bytes.alloc",
-        "字节长" => "bytes.len",
-        "字节取" => "bytes.get",
-        "字节置" => "bytes.set",
-        "字节取四" => "bytes.u32_le",
-        "字节置四" => "bytes.put_u32_le",
-        "字节取区" => "bytes.from_buffer",
-        "字节切" => "bytes.slice",
-        "字节接" => "bytes.concat",
-        "字节同" => "bytes.eq",
-        "字节变长" => "bytes.leb128",
-        "列建" => "vec.new",
-        "列长" => "vec.len",
-        "列成" => "vec.bytes",
-        "列推" => "vec.push",
-        "列接" => "vec.append",
         "染" => "taint",
-        "升" => "promote",
-        "首元" => "field0",
-        "次元" => "field1",
-        "悖消" => "False.elim",
-        "数加" => "Nat.add",
-        "数乘" => "Nat.mul",
-        "数同" => "Nat.eq",
-        "数小" => "Nat.lt",
-        "数继" => "Nat.succ",
-        "数前" => "Nat.pred",
-        "数自整" => "Nat.of_u64",
-        "数转文" => "Nat.to_decimal",
-        "数自文" => "Nat.from_decimal",
-        "限数" => "Fin.mk",
-        "限值" => "Fin.val",
         _ => s,
     }
+}
+
+pub(crate) fn compositional_prim_arity(s: &str) -> Option<usize> {
+    Some(match s {
+        "不" => 1,
+        "大" | "且" | "并" | "或" => 2,
+        _ => return None,
+    })
+}
+
+pub(crate) fn is_reserved_prim(s: &str) -> bool {
+    prim_arity(canonical_prim(s)).is_some() || compositional_prim_arity(s).is_some()
 }
 
 pub(crate) fn prim_arity(s:&str)->Option<usize> {
@@ -192,7 +154,7 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                             else if matches!(n.as_str(),"零"|"否") {
                                 push(&mut f,id,Op::Int(dst,0));
                             }
-                            else if n=="然" {
+                            else if matches!(n.as_str(),"一"|"然") {
                                 push(&mut f,id,Op::Int(dst,1));
                             }
                             else {
@@ -357,6 +319,36 @@ pub fn lower(m:&Module)->Result<AnfModule> {
                                     }
                                     tasks.push(Task::Emit(id,Op::Ctor(dst,ctor.tag,rs.iter().zip(&ctor.fields).filter(|(_,p)|p.ty.relevant()).map(|(r,_)|*r).collect())));
                                 }
+                                else if let Some(arity)=compositional_prim_arity(n) {
+                                    if args.len()!=arity {
+                                        return Err("E-ARITY")
+                                    }
+                                    match n {
+                                        "不"=> {
+                                            let z=reg(&mut f)?;
+                                            tasks.push(Task::Emit(id,Op::Prim(dst,"eq".into(),vec![rs[0],z])));
+                                            tasks.push(Task::Emit(id,Op::Int(z,0)));
+                                        },
+                                        "大"=> {
+                                            tasks.push(Task::Emit(id,Op::Prim(dst,"lt".into(),vec![rs[1],rs[0]])));
+                                        },
+                                        "且"|"并"|"或"=> {
+                                            let z=reg(&mut f)?;
+                                            let t0=reg(&mut f)?;
+                                            let b0=reg(&mut f)?;
+                                            let t1=reg(&mut f)?;
+                                            let b1=reg(&mut f)?;
+                                            let comb=if n=="或" { "or" } else { "and" };
+                                            tasks.push(Task::Emit(id,Op::Prim(dst,comb.into(),vec![b0,b1])));
+                                            tasks.push(Task::Emit(id,Op::Prim(b1,"eq".into(),vec![t1,z])));
+                                            tasks.push(Task::Emit(id,Op::Prim(t1,"eq".into(),vec![rs[1],z])));
+                                            tasks.push(Task::Emit(id,Op::Prim(b0,"eq".into(),vec![t0,z])));
+                                            tasks.push(Task::Emit(id,Op::Prim(t0,"eq".into(),vec![rs[0],z])));
+                                            tasks.push(Task::Emit(id,Op::Int(z,0)));
+                                        },
+                                        _=>unreachable!(),
+                                    }
+                                }
                                 else if let Some(arity)=prim_arity(canonical_prim(n)) {
                                     let cn=canonical_prim(n);
                                     if args.len()!=arity {
@@ -495,5 +487,103 @@ mod capture_tests {
         assert_eq!(entry.anf_eff, effect);
         assert_eq!(creation.anf_eff, effect);
         assert_eq!(worker.anf_eff, effect);
+    }
+
+    fn eval_scalar_entry(src: &str) -> (AnfModule, i64) {
+        let m = crate::lower_source(src).unwrap_or_else(|e| panic!("{src}: {e}"));
+        crate::compile(src, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("mvp {src}: {e}"));
+        crate::compile(src, crate::WasmProfile::TailCall).unwrap_or_else(|e| panic!("tail {src}: {e}"));
+        let entry = &m.functions[m.entry];
+        let mut regs = vec![0i64; entry.registers as usize];
+        let mut ret = None;
+        for expr in &entry.code {
+            match &expr.op {
+                Op::Int(d, v) => regs[*d as usize] = *v,
+                Op::Move(d, s) => regs[*d as usize] = regs[*s as usize],
+                Op::Prim(d, op, args) => {
+                    let a = regs[args[0] as usize];
+                    let b = regs[args[1] as usize];
+                    regs[*d as usize] = match op.as_str() {
+                        "add" => a.wrapping_add(b),
+                        "sub" => a.wrapping_sub(b),
+                        "mul" => a.wrapping_mul(b),
+                        "div" => a / b,
+                        "eq" => i64::from(a == b),
+                        "lt" => i64::from(a < b),
+                        "and" => a & b,
+                        "or" => a | b,
+                        "taint" => b,
+                        other => panic!("unexpected op {other}"),
+                    };
+                }
+                Op::Return(r) => ret = Some(regs[*r as usize]),
+                other => panic!("unexpected ANF op {other:?}"),
+            }
+        }
+        (m, ret.expect("entry must return"))
+    }
+
+    #[test]
+    fn wen5_compositional_prims_semantics_order_and_taint() {
+        for (expr, expected) in [
+            ("不(零)", 1),
+            ("不(一)", 0),
+            ("不(5)", 0),
+            ("不(-3)", 0),
+            ("不(不(5))", 1),
+            ("大(5、3)", 1),
+            ("大(3、3)", 0),
+            ("大(2、5)", 0),
+            ("大(-1、-2)", 1),
+            ("不(大(3、3))", 1),
+            ("不(大(5、3))", 0),
+            ("不(大(2、5))", 1),
+            ("且(2、4)", 1),
+            ("并(2、4)", 1),
+            ("且(0、4)", 0),
+            ("并(4、0)", 0),
+            ("且(0、0)", 0),
+            ("或(0、5)", 1),
+            ("或(5、0)", 1),
+            ("或(2、4)", 1),
+            ("或(0、0)", 0),
+            ("加(一、零)", 1),
+            ("加(然、否)", 1),
+        ] {
+            let src = alloc::format!("入口 主。函 主 曰 返 {expr}。");
+            let (_, val) = eval_scalar_entry(&src);
+            assert_eq!(val, expected, "{expr}");
+        }
+
+        // Verify strict left-to-right eval order for `大(10、20)` -> Int(r0, 10), Int(r1, 20), lt(r1, r0).
+        let (gt_mod, gt_val) = eval_scalar_entry("入口 主。函 主 曰 返 大(10、20)。");
+        assert_eq!(gt_val, 0);
+        let code = &gt_mod.functions[gt_mod.entry].code;
+        let (r0, r1) = match (&code[0].op, &code[1].op) {
+            (Op::Int(r0, 10), Op::Int(r1, 20)) => (*r0, *r1),
+            other => panic!("expected left-to-right eval of 大 args, got {other:?}"),
+        };
+        assert!(matches!(&code[2].op, Op::Prim(_, op, args) if op == "lt" && args == &vec![r1, r0]));
+
+        // Verify ANF taint propagation tracks BOTH arguments identically to normal primitives.
+        for (expr, offers) in [
+            ("不(染(7、零))", vec![7u32]),
+            ("大(染(7、1)、染(8、2))", vec![7, 8]),
+            ("且(染(7、0)、染(8、4))", vec![7, 8]),
+            ("并(染(7、2)、染(8、0))", vec![7, 8]),
+            ("或(染(7、1)、染(8、0))", vec![7, 8]),
+        ] {
+            let src = alloc::format!("入口 主。函 主 曰 返 {expr}。");
+            let (m, _) = eval_scalar_entry(&src);
+            let expected_eff = TaintEffect::s2(offers.into_iter().collect());
+            let entry = &m.functions[m.entry];
+            assert_eq!(entry.anf_eff, expected_eff, "{expr} entry eff");
+            let call_src = entry.body;
+            let call_nodes: Vec<_> = entry.code.iter().filter(|n| n.source == call_src).collect();
+            assert!(!call_nodes.is_empty(), "{expr} call nodes");
+            for node in call_nodes {
+                assert_eq!(node.anf_eff, expected_eff, "{expr} op {:?}", node.op);
+            }
+        }
     }
 }
