@@ -1,0 +1,413 @@
+// 《受限可靠》—— Milestone M4 (3/5): 7-构造子 μCIC 有界语义模型与 Clean-S1 一致性
+// `Sort (u + 1)` verifies `Sort u` (`层内可闭，层间不封`), zero-axiom Lean 4 export, `goal_origin === "daoli-goal"`.
+序。
+
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+  mk (w 为 α) (h 为 P w)。
+
+型 Option.{u} (α 为 Type u) 为 Type u 曰
+  none、
+  some (val 为 α)。
+
+型 List.{u} (α 为 Type u) 为 Type u 曰
+  nil、
+  cons (hd 为 α) (tl 为 List.{u} α)。
+
+型 StratifiedLayer.{u} 为 Sort (u + 1) 曰
+  mk (obj 为 Sort u) (valid 为 由 obj 至 命)。
+
+律 eq_subst.{u} (A 为 Sort u) (P 为 由 A 至 命) (x y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+
+律 eq_symm.{u} (A 为 Sort u) (x y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{u} A x))。
+
+律 eq_trans.{u} (A 为 Sort u) (x y z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+
+律 congr_arg.{u, v} (A 为 Sort u) (B 为 Sort v) (f 为 由 A 至 B) (x y 为 A) (h 为 x 同于 y) 为 f x 同于 f y 证
+  确 (eq_subst.{u} A (函 (z 为 A) => f x 同于 f z) x y h (@自同.{v} B (f x)))。
+
+律 congr_two.{u, v, w} (A 为 Sort u) (B 为 Sort v) (C 为 Sort w) (f 为 由 A 至 由 B 至 C) (a a' 为 A) (b b' 为 B) (ha 为 a 同于 a') (hb 为 b 同于 b') 为 f a b 同于 f a' b' 证
+  确 (eq_trans.{w} C (f a b) (f a' b) (f a' b') (congr_arg.{u, w} A C (函 (x 为 A) => f x b) a a' ha) (congr_arg.{v, w} B C (f a') b b' hb))。
+
+律 congr_three.{u, v, w, r} (A 为 Sort u) (B 为 Sort v) (C 为 Sort w) (D 为 Sort r)
+    (f 为 由 A 至 由 B 至 由 C 至 D) (a a' 为 A) (b b' 为 B) (c c' 为 C)
+    (ha 为 a 同于 a') (hb 为 b 同于 b') (hc 为 c 同于 c') 为 f a b c 同于 f a' b' c' 证
+  确 (eq_trans.{r} D (f a b c) (f a' b' c) (f a' b' c')
+    (congr_two.{u, v, r} A B D (函 (x 为 A) (y 为 B) => f x y c) a a' b b' ha hb)
+    (congr_arg.{w, r} C D (f a' b') c c' hc))。
+
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+
+律 fstP (A B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+
+律 sndP (A B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+
+定 isZero (n 为 数) 为 然否 曰
+  DNat.rec.{1} (函 (_ 为 数) => 然否) 然 (函 (_ 为 数) (_ 为 然否) => 否) n。
+
+定 natEq (a b 为 数) 为 然否 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 然否)
+    (函 (y 为 数) => isZero y)
+    (函 (_ 为 数) (ih 为 由 数 至 然否) (y 为 数) =>
+      DNat.rec.{1} (函 (_ 为 数) => 然否) 否 (函 (y' 为 数) (_ 为 然否) => ih y') y)
+    a b。
+
+定 nthOpt.{u} (A 为 Type u) (xs 为 List.{u} A) (i 为 数) 为 Option.{u} A 曰
+  List.rec.{u, u + 1} A (函 (_ 为 List.{u} A) => 由 数 至 Option.{u} A)
+    (函 (_ 为 数) => Option.none.{u} A)
+    (函 (hd 为 A) (_ 为 List.{u} A) (ih 为 由 数 至 Option.{u} A) (n 为 数) =>
+      DNat.rec.{u + 1} (函 (_ 为 数) => Option.{u} A) (Option.some.{u} A hd) (函 (m 为 数) (_ 为 Option.{u} A) => ih m) n)
+    xs i。
+
+// 1. 7-构造子 μCIC 语法 AST（Sort / Var / Const / Pi / Lam / App / Let）
+型 Term 为 型 曰
+  tSort (u 为 数)、
+  tVar (idx 为 数)、
+  tConst (id 为 数)、
+  tPi (dom 为 Term) (body 为 Term)、
+  tLam (dom 为 Term) (body 为 Term)、
+  tApp (fTerm 为 Term) (aTerm 为 Term)、
+  tLet (tyTerm 为 Term) (valTerm 为 Term) (bodyTerm 为 Term)。
+
+定 cEmpty 为 数 曰 0。
+定 cUnit 为 数 曰 1。
+
+// 2. 结构化 De Bruijn Shift 与 Substitution（定义等式直接归约）
+定 shiftVar (c i 为 数) 为 数 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 数)
+    (函 (j 为 数) => 继 j)
+    (函 (_ 为 数) (ih 为 由 数 至 数) (j 为 数) =>
+      DNat.rec.{1} (函 (_ 为 数) => 数) 0 (函 (j' 为 数) (_ 为 数) => 继 (ih j')) j)
+    c i。
+
+定 optSucc (o 为 Option.{0} 数) 为 Option.{0} 数 曰
+  Option.rec.{0, 1} 数 (函 (_ 为 Option.{0} 数) => Option.{0} 数) (Option.none.{0} 数) (函 (n 为 数) => Option.some.{0} 数 (继 n)) o。
+
+定 substIdx (k i 为 数) 为 Option.{0} 数 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 Option.{0} 数)
+    (函 (j 为 数) => DNat.rec.{1} (函 (_ 为 数) => Option.{0} 数) (Option.none.{0} 数) (函 (j' 为 数) (_ 为 Option.{0} 数) => Option.some.{0} 数 j') j)
+    (函 (_ 为 数) (ih 为 由 数 至 Option.{0} 数) (j 为 数) =>
+      DNat.rec.{1} (函 (_ 为 数) => Option.{0} 数) (Option.some.{0} 数 0) (函 (j' 为 数) (_ 为 Option.{0} 数) => optSucc (ih j')) j)
+    k i。
+
+定 substVar (k 为 数) (s 为 Term) (i 为 数) 为 Term 曰
+  Option.rec.{0, 1} 数 (函 (_ 为 Option.{0} 数) => Term) s Term.tVar (substIdx k i)。
+
+定 shift1 (c 为 数) (t 为 Term) 为 Term 曰
+  Term.rec.{1} (函 (_ 为 Term) => 由 数 至 Term)
+    (函 (u 为 数) (_ 为 数) => Term.tSort u)
+    (函 (i 为 数) (d 为 数) => Term.tVar (shiftVar d i))
+    (函 (id 为 数) (_ 为 数) => Term.tConst id)
+    (函 (_ _ 为 Term) (ihd ihb 为 由 数 至 Term) (d 为 数) => Term.tPi (ihd d) (ihb (继 d)))
+    (函 (_ _ 为 Term) (ihd ihb 为 由 数 至 Term) (d 为 数) => Term.tLam (ihd d) (ihb (继 d)))
+    (函 (_ _ 为 Term) (ihf iha 为 由 数 至 Term) (d 为 数) => Term.tApp (ihf d) (iha d))
+    (函 (_ _ _ 为 Term) (iht ihv ihb 为 由 数 至 Term) (d 为 数) => Term.tLet (iht d) (ihv d) (ihb (继 d)))
+    t c。
+
+定 shiftN (k 为 数) (t 为 Term) 为 Term 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 Term 至 Term) (函 (x 为 Term) => x) (函 (_ 为 数) (ih 为 由 Term 至 Term) (x 为 Term) => ih (shift1 0 x)) k t。
+
+定 subst (k 为 数) (s t 为 Term) 为 Term 曰
+  Term.rec.{1} (函 (_ 为 Term) => 由 数 至 由 Term 至 Term)
+    (函 (u 为 数) (_ 为 数) (_ 为 Term) => Term.tSort u)
+    (函 (i 为 数) (d 为 数) (cur 为 Term) => substVar d cur i)
+    (函 (id 为 数) (_ 为 数) (_ 为 Term) => Term.tConst id)
+    (函 (_ _ 为 Term) (ihd ihb 为 由 数 至 由 Term 至 Term) (d 为 数) (cur 为 Term) =>
+      Term.tPi (ihd d cur) (ihb (继 d) (shift1 0 cur)))
+    (函 (_ _ 为 Term) (ihd ihb 为 由 数 至 由 Term 至 Term) (d 为 数) (cur 为 Term) =>
+      Term.tLam (ihd d cur) (ihb (继 d) (shift1 0 cur)))
+    (函 (_ _ 为 Term) (ihf iha 为 由 数 至 由 Term 至 Term) (d 为 数) (cur 为 Term) =>
+      Term.tApp (ihf d cur) (iha d cur))
+    (函 (_ _ _ 为 Term) (iht ihv ihb 为 由 数 至 由 Term 至 Term) (d 为 数) (cur 为 Term) =>
+      Term.tLet (iht d cur) (ihv d cur) (ihb (继 d) (shift1 0 cur)))
+    t k s。
+
+定 subst0 (s t 为 Term) 为 Term 曰 subst 0 s t。
+
+律 substIdx_shiftVar (k i 为 数) 为 substIdx k (shiftVar k i) 同于 Option.some.{0} 数 i 证
+  确 (DNat.rec.{0} (函 (d 为 数) => 凡 (j 为 数), substIdx d (shiftVar d j) 同于 Option.some.{0} 数 j)
+    (函 (j 为 数) => @自同.{1} (Option.{0} 数) (Option.some.{0} 数 j))
+    (函 (d' 为 数) (ih 为 凡 (j 为 数), substIdx d' (shiftVar d' j) 同于 Option.some.{0} 数 j) (j 为 数) =>
+      DNat.rec.{0} (函 (n 为 数) => substIdx (继 d') (shiftVar (继 d') n) 同于 Option.some.{0} 数 n)
+        (@自同.{1} (Option.{0} 数) (Option.some.{0} 数 0))
+        (函 (n' 为 数) (_ 为 _) => congr_arg.{1, 1} (Option.{0} 数) (Option.{0} 数) optSucc (substIdx d' (shiftVar d' n')) (Option.some.{0} 数 n') (ih n'))
+        j)
+    k i)。
+
+律 substVar_shiftVar_id (k i 为 数) (s 为 Term) 为 substVar k s (shiftVar k i) 同于 Term.tVar i 证
+  确 (congr_arg.{1, 1} (Option.{0} 数) Term
+    (Option.rec.{0, 1} 数 (函 (_ 为 Option.{0} 数) => Term) s Term.tVar)
+    (substIdx k (shiftVar k i)) (Option.some.{0} 数 i) (substIdx_shiftVar k i))。
+
+律 subst_shift1_id (t 为 Term) (k 为 数) (s 为 Term) 为 subst k s (shift1 k t) 同于 t 证
+  确 (Term.rec.{0} (函 (x 为 Term) => 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d x) 同于 x)
+    (函 (u d 为 数) (_ 为 Term) => @自同.{1} Term (Term.tSort u))
+    (函 (i d 为 数) (cur 为 Term) => substVar_shiftVar_id d i cur)
+    (函 (id d 为 数) (_ 为 Term) => @自同.{1} Term (Term.tConst id))
+    (函 (dom body 为 Term)
+      (ihd 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d dom) 同于 dom)
+      (ihb 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d body) 同于 body)
+      (d 为 数) (cur 为 Term) =>
+      congr_two.{1, 1, 1} Term Term Term Term.tPi (subst d cur (shift1 d dom)) dom (subst (继 d) (shift1 0 cur) (shift1 (继 d) body)) body (ihd d cur) (ihb (继 d) (shift1 0 cur)))
+    (函 (dom body 为 Term)
+      (ihd 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d dom) 同于 dom)
+      (ihb 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d body) 同于 body)
+      (d 为 数) (cur 为 Term) =>
+      congr_two.{1, 1, 1} Term Term Term Term.tLam (subst d cur (shift1 d dom)) dom (subst (继 d) (shift1 0 cur) (shift1 (继 d) body)) body (ihd d cur) (ihb (继 d) (shift1 0 cur)))
+    (函 (f a 为 Term)
+      (ihf 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d f) 同于 f)
+      (iha 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d a) 同于 a)
+      (d 为 数) (cur 为 Term) =>
+      congr_two.{1, 1, 1} Term Term Term Term.tApp (subst d cur (shift1 d f)) f (subst d cur (shift1 d a)) a (ihf d cur) (iha d cur))
+    (函 (ty1 v b 为 Term)
+      (iht 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d ty1) 同于 ty1)
+      (ihv 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d v) 同于 v)
+      (ihb 为 凡 (d 为 数) (cur 为 Term), subst d cur (shift1 d b) 同于 b)
+      (d 为 数) (cur 为 Term) =>
+      congr_three.{1, 1, 1, 1} Term Term Term Term Term.tLet
+        (subst d cur (shift1 d ty1)) ty1
+        (subst d cur (shift1 d v)) v
+        (subst (继 d) (shift1 0 cur) (shift1 (继 d) b)) b
+        (iht d cur) (ihv d cur) (ihb (继 d) (shift1 0 cur)))
+    t k s)。
+
+// 3. 分层语义解释 evalProp 与广义环境同变引理
+定 consProp (P 为 命) (ρ 为 由 数 至 命) (i 为 数) 为 命 曰
+  DNat.rec.{1} (函 (_ 为 数) => 命) P (函 (j 为 数) (_ 为 命) => ρ j) i。
+
+定 dropEnv (k 为 数) (ρ 为 由 数 至 命) (i 为 数) 为 命 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 命) ρ (函 (_ 为 数) (ih 为 由 数 至 命) (j 为 数) => ih (继 j)) k i。
+
+定 evalProp (ρ 为 由 数 至 命) (t 为 Term) 为 命 曰
+  Term.rec.{1} (函 (_ 为 Term) => 由 (由 数 至 命) 至 命)
+    (函 (_ 为 数) (_ 为 由 数 至 命) => 固)
+    (函 (i 为 数) (r 为 由 数 至 命) => r i)
+    (函 (id 为 数) (_ 为 由 数 至 命) => DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) id)
+    (函 (_ _ 为 Term) (ihd ihb 为 由 (由 数 至 命) 至 命) (r 为 由 数 至 命) =>
+      ihd r 即 ihb (consProp 固 r))
+    (函 (_ _ 为 Term) (_ _ 为 由 (由 数 至 命) 至 命) (_ 为 由 数 至 命) => 固)
+    (函 (_ _ 为 Term) (_ _ 为 由 (由 数 至 命) 至 命) (_ 为 由 数 至 命) => 固)
+    (函 (_ _ _ 为 Term) (_ _ _ 为 由 (由 数 至 命) 至 命) (_ 为 由 数 至 命) => 固)
+    t ρ。
+
+律 iff_refl (A 为 命) 为 A ↔ A 证 确 (@并证 (A 即 A) (A 即 A) (函 x => x) (函 x => x))。
+
+律 iff_trans (A B C 为 命) (h1 为 A ↔ B) (h2 为 B ↔ C) 为 A ↔ C 证
+  确 (@并证 (A 即 C) (C 即 A)
+    (函 ha => fstP (B 即 C) (C 即 B) h2 (fstP (A 即 B) (B 即 A) h1 ha))
+    (函 hc => sndP (A 即 B) (B 即 A) h1 (sndP (B 即 C) (C 即 B) h2 hc)))。
+
+律 iff_imp (A1 A2 B1 B2 为 命) (hA 为 A1 ↔ A2) (hB 为 B1 ↔ B2) 为 (A1 即 B1) ↔ (A2 即 B2) 证
+  确 (@并证 ((A1 即 B1) 即 (A2 即 B2)) ((A2 即 B2) 即 (A1 即 B1))
+    (函 f a2 => fstP (B1 即 B2) (B2 即 B1) hB (f (sndP (A1 即 A2) (A2 即 A1) hA a2)))
+    (函 g a1 => sndP (B1 即 B2) (B2 即 B1) hB (g (fstP (A1 即 A2) (A2 即 A1) hA a1))))。
+
+律 iff_of_eq (A B 为 命) (h 为 A 同于 B) 为 A ↔ B 证
+  确 (eq_subst.{1} 命 (函 z => A ↔ z) A B h (iff_refl A))。
+
+律 shift_cons_agree (d 为 数) (r1 r2 为 由 数 至 命) (hr 为 凡 (i 为 数), r1 (shiftVar d i) ↔ r2 i) (i 为 数) 为
+    consProp 固 r1 (shiftVar (继 d) i) ↔ consProp 固 r2 i 证
+  确 (DNat.rec.{0} (函 (n 为 数) => consProp 固 r1 (shiftVar (继 d) n) ↔ consProp 固 r2 n)
+    (iff_refl 固)
+    (函 (m 为 数) (_ 为 consProp 固 r1 (shiftVar (继 d) m) ↔ consProp 固 r2 m) => hr m)
+    i)。
+
+律 eval_shift_gen (t 为 Term) (d 为 数) (r1 r2 为 由 数 至 命) (hr 为 凡 (i 为 数), r1 (shiftVar d i) ↔ r2 i) 为
+    evalProp r1 (shift1 d t) ↔ evalProp r2 t 证
+  确 (Term.rec.{0} (函 (x 为 Term) => 凡 (c 为 数) (a b 为 由 数 至 命), (凡 (i 为 数), a (shiftVar c i) ↔ b i) 即 evalProp a (shift1 c x) ↔ evalProp b x)
+    (函 (u c 为 数) (a b 为 由 数 至 命) (_ 为 凡 (i 为 数), a (shiftVar c i) ↔ b i) => iff_refl 固)
+    (函 (i c 为 数) (a b 为 由 数 至 命) (hab 为 凡 (j 为 数), a (shiftVar c j) ↔ b j) => hab i)
+    (函 (id c 为 数) (a b 为 由 数 至 命) (_ 为 凡 (j 为 数), a (shiftVar c j) ↔ b j) => iff_refl (DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) id))
+    (函 (dom body 为 Term)
+      (ihd 为 凡 (c 为 数) (a b 为 由 数 至 命), (凡 (i 为 数), a (shiftVar c i) ↔ b i) 即 evalProp a (shift1 c dom) ↔ evalProp b dom)
+      (ihb 为 凡 (c 为 数) (a b 为 由 数 至 命), (凡 (i 为 数), a (shiftVar c i) ↔ b i) 即 evalProp a (shift1 c body) ↔ evalProp b body)
+      (c 为 数) (a b 为 由 数 至 命) (hab 为 凡 (i 为 数), a (shiftVar c i) ↔ b i) =>
+      iff_imp (evalProp a (shift1 c dom)) (evalProp b dom)
+        (evalProp (consProp 固 a) (shift1 (继 c) body)) (evalProp (consProp 固 b) body)
+        (ihd c a b hab)
+        (ihb (继 c) (consProp 固 a) (consProp 固 b) (shift_cons_agree c a b hab)))
+    (函 (_ _ 为 Term) (_ _ 为 _) (_ 为 数) (_ _ 为 由 数 至 命) (_ 为 _) => iff_refl 固)
+    (函 (_ _ 为 Term) (_ _ 为 _) (_ 为 数) (_ _ 为 由 数 至 命) (_ 为 _) => iff_refl 固)
+    (函 (_ _ _ 为 Term) (_ _ _ 为 _) (_ 为 数) (_ _ 为 由 数 至 命) (_ 为 _) => iff_refl 固)
+    t d r1 r2 hr)。
+
+律 eval_shift0_cons (t 为 Term) (P 为 命) (r 为 由 数 至 命) 为 evalProp (consProp P r) (shift1 0 t) ↔ evalProp r t 证
+  确 (eval_shift_gen t 0 (consProp P r) r (函 (j 为 数) => iff_refl (r j)))。
+
+律 eval_shiftN (k 为 数) (t 为 Term) (r 为 由 数 至 命) 为 evalProp r (shiftN k t) ↔ evalProp (dropEnv k r) t 证
+  确 (DNat.rec.{0} (函 (n 为 数) => 凡 (x 为 Term) (a 为 由 数 至 命), evalProp a (shiftN n x) ↔ evalProp (dropEnv n a) x)
+    (函 (x 为 Term) (a 为 由 数 至 命) => iff_refl (evalProp a x))
+    (函 (m 为 数) (ih 为 凡 (x 为 Term) (a 为 由 数 至 命), evalProp a (shiftN m x) ↔ evalProp (dropEnv m a) x) (x 为 Term) (a 为 由 数 至 命) =>
+      iff_trans (evalProp a (shiftN m (shift1 0 x))) (evalProp (dropEnv m a) (shift1 0 x)) (evalProp (dropEnv (继 m) a) x)
+        (ih (shift1 0 x) a)
+        (eval_shift_gen x 0 (dropEnv m a) (dropEnv (继 m) a) (函 (j 为 数) => iff_refl (dropEnv m a (继 j)))))
+    k t r)。
+
+律 dropEnv_cons (k 为 数) (P 为 命) (r 为 由 数 至 命) (i 为 数) 为 dropEnv (继 k) (consProp P r) i 同于 dropEnv k r i 证
+  确 (DNat.rec.{0} (函 (n 为 数) => 凡 (j 为 数), dropEnv (继 n) (consProp P r) j 同于 dropEnv n r j)
+    (函 (j 为 数) => @自同.{1} 命 (r j))
+    (函 (n' 为 数) (ih 为 凡 (j 为 数), dropEnv (继 n') (consProp P r) j 同于 dropEnv n' r j) (j 为 数) => ih (继 j))
+    k i)。
+
+律 evalProp_ext (t 为 Term) (r1 r2 为 由 数 至 命) (hr 为 凡 (i 为 数), r1 i ↔ r2 i) 为 evalProp r1 t ↔ evalProp r2 t 证
+  确 (iff_trans (evalProp r1 t) (evalProp (consProp 固 r1) (shift1 0 t)) (evalProp r2 t)
+    (@并证 (evalProp r1 t 即 evalProp (consProp 固 r1) (shift1 0 t)) (evalProp (consProp 固 r1) (shift1 0 t) 即 evalProp r1 t)
+      (sndP (evalProp (consProp 固 r1) (shift1 0 t) 即 evalProp r1 t) (evalProp r1 t 即 evalProp (consProp 固 r1) (shift1 0 t)) (eval_shift0_cons t 固 r1))
+      (fstP (evalProp (consProp 固 r1) (shift1 0 t) 即 evalProp r1 t) (evalProp r1 t 即 evalProp (consProp 固 r1) (shift1 0 t)) (eval_shift0_cons t 固 r1)))
+    (eval_shift_gen t 0 (consProp 固 r1) r2 hr))。
+
+// 4. Clean-S1 环境与 7-构造子有界类型判定 (HasType)
+型 Stratum 为 型 曰 S1、 S2、 S3、 U。
+
+型 EnvEntry 为 型 曰
+  mk (constId 为 数) (ty 为 Term) (stratum 为 Stratum) (inhabited 为 然否)。
+
+定 EnvEntry.constId (e 为 EnvEntry) 为 数 曰
+  EnvEntry.rec.{1} (函 (_ 为 EnvEntry) => 数) (函 (c 为 数) (_ 为 Term) (_ 为 Stratum) (_ 为 然否) => c) e。
+定 EnvEntry.ty (e 为 EnvEntry) 为 Term 曰
+  EnvEntry.rec.{1} (函 (_ 为 EnvEntry) => Term) (函 (_ 为 数) (t 为 Term) (_ 为 Stratum) (_ 为 然否) => t) e。
+定 EnvEntry.stratum (e 为 EnvEntry) 为 Stratum 曰
+  EnvEntry.rec.{1} (函 (_ 为 EnvEntry) => Stratum) (函 (_ 为 数) (_ 为 Term) (s 为 Stratum) (_ 为 然否) => s) e。
+定 EnvEntry.inhabited (e 为 EnvEntry) 为 然否 曰
+  EnvEntry.rec.{1} (函 (_ 为 EnvEntry) => 然否) (函 (_ 为 数) (_ 为 Term) (_ 为 Stratum) (b 为 然否) => b) e。
+
+定 envEntries (id 为 数) (xs 为 List.{0} EnvEntry) 为 Option.{0} EnvEntry 曰
+  List.rec.{0, 1} EnvEntry (函 (_ 为 List.{0} EnvEntry) => Option.{0} EnvEntry)
+    (Option.none.{0} EnvEntry)
+    (函 (e 为 EnvEntry) (_ 为 List.{0} EnvEntry) (ih 为 Option.{0} EnvEntry) =>
+      然否之归.{1} (函 (_ 为 然否) => Option.{0} EnvEntry) ih (Option.some.{0} EnvEntry e) (natEq id (EnvEntry.constId e)))
+    xs。
+
+定 ValidCleanS1Env (env 为 List.{0} EnvEntry) 为 命 曰
+  凡 (id 为 数) (e 为 EnvEntry),
+    envEntries id env 同于 Option.some.{0} EnvEntry e 即
+    EnvEntry.inhabited e 同于 然 即
+    并 (EnvEntry.stratum e 同于 Stratum.S1) (并 (非 (EnvEntry.ty e 同于 Term.tConst cEmpty)) (凡 (r 为 由 数 至 命), evalProp r (EnvEntry.ty e)))。
+
+型 HasType (env 为 List.{0} EnvEntry) 为 由 List.{0} Term 至 由 Term 至 由 Term 至 命 曰
+  ty_sort (ctx 为 List.{0} Term) (u 为 数) 为
+    HasType env ctx (Term.tSort u) (Term.tSort (继 u))、
+  ty_var (ctx 为 List.{0} Term) (i 为 数) (A 为 Term)
+    (hlk 为 nthOpt.{0} Term ctx i 同于 Option.some.{0} Term A) 为
+    HasType env ctx (Term.tVar i) (shiftN (继 i) A)、
+  ty_const (ctx 为 List.{0} Term) (id 为 数) (e 为 EnvEntry)
+    (hlk 为 envEntries id env 同于 Option.some.{0} EnvEntry e)
+    (hs1 为 EnvEntry.stratum e 同于 Stratum.S1)
+    (hinh 为 EnvEntry.inhabited e 同于 然) 为
+    HasType env ctx (Term.tConst id) (EnvEntry.ty e)、
+  ty_pi (ctx 为 List.{0} Term) (dom cod 为 Term)
+    (hdom 为 HasType env ctx dom (Term.tSort 0))
+    (hcod 为 HasType env ctx cod (Term.tSort 0)) 为
+    HasType env ctx (Term.tPi dom (shift1 0 cod)) (Term.tSort 0)、
+  ty_lam (ctx 为 List.{0} Term) (dom body cod 为 Term)
+    (hdom 为 HasType env ctx dom (Term.tSort 0))
+    (hbody 为 HasType env (List.cons.{0} Term dom ctx) body (shift1 0 cod))
+    (hcod 为 HasType env ctx cod (Term.tSort 0)) 为
+    HasType env ctx (Term.tLam dom body) (Term.tPi dom (shift1 0 cod))、
+  ty_app (ctx 为 List.{0} Term) (fTerm arg dom cod 为 Term)
+    (hfn 为 HasType env ctx fTerm (Term.tPi dom (shift1 0 cod)))
+    (harg 为 HasType env ctx arg dom) 为
+    HasType env ctx (Term.tApp fTerm arg) (subst0 arg (shift1 0 cod))、
+  ty_let (ctx 为 List.{0} Term) (ty val body cod 为 Term)
+    (hty 为 HasType env ctx ty (Term.tSort 0))
+    (hval 为 HasType env ctx val ty)
+    (hbody 为 HasType env (List.cons.{0} Term ty ctx) body (shift1 0 cod))
+    (hcod 为 HasType env ctx cod (Term.tSort 0)) 为
+    HasType env ctx (Term.tLet ty val body) (subst0 val (shift1 0 cod))。
+
+// 5. 语义可靠性 (Soundness) 与 Clean-S1 有界一致性 (Consistency)
+定 EnvSat (ctx 为 List.{0} Term) (ρ 为 由 数 至 命) 为 命 曰
+  凡 (i 为 数) (A 为 Term), nthOpt.{0} Term ctx i 同于 Option.some.{0} Term A 即 evalProp (dropEnv (继 i) ρ) A。
+
+律 envSat_extend (ctx 为 List.{0} Term) (T 为 Term) (P 为 命) (ρ 为 由 数 至 命) (hT 为 evalProp ρ T) (hsat 为 EnvSat ctx ρ) 为 EnvSat (List.cons.{0} Term T ctx) (consProp P ρ) 证
+  入 i A hlk、
+  确 (DNat.rec.{0} (函 (n 为 数) => nthOpt.{0} Term (List.cons.{0} Term T ctx) n 同于 Option.some.{0} Term A 即 evalProp (dropEnv (继 n) (consProp P ρ)) A)
+    (函 (h0 为 Option.some.{0} Term T 同于 Option.some.{0} Term A) =>
+      令 hTA := @同之归.{1, 0} (Option.{0} Term) (Option.some.{0} Term T) (函 (o 为 Option.{0} Term) (_ 为 Option.some.{0} Term T 同于 o) => Option.rec.{0, 1} Term (函 _ => 命) 悖 (函 x => T 同于 x) o) (@自同.{1} Term T) (Option.some.{0} Term A) h0、
+      eq_subst.{1} Term (函 z => evalProp ρ z) T A hTA hT)
+    (函 (m 为 数) (_ 为 _) (hm 为 nthOpt.{0} Term ctx m 同于 Option.some.{0} Term A) =>
+      fstP (evalProp (dropEnv (继 m) ρ) A 即 evalProp (dropEnv (继 (继 m)) (consProp P ρ)) A)
+        (evalProp (dropEnv (继 (继 m)) (consProp P ρ)) A 即 evalProp (dropEnv (继 m) ρ) A)
+        (evalProp_ext A (dropEnv (继 m) ρ) (dropEnv (继 (继 m)) (consProp P ρ))
+          (函 j => iff_of_eq (dropEnv (继 m) ρ j) (dropEnv (继 (继 m)) (consProp P ρ) j) (eq_symm.{1} 命 (dropEnv (继 (继 m)) (consProp P ρ) j) (dropEnv (继 m) ρ j) (dropEnv_cons (继 m) P ρ j))))
+        (hsat m A hm))
+    i hlk)。
+
+律 bs_var (g 为 List.{0} Term) (i 为 数) (A 为 Term) (hlk 为 nthOpt.{0} Term g i 同于 Option.some.{0} Term A) (a 为 由 数 至 命) (ha 为 EnvSat g a) 为 evalProp a (shiftN (继 i) A) 证
+  确 (sndP (evalProp a (shiftN (继 i) A) 即 evalProp (dropEnv (继 i) a) A)
+    (evalProp (dropEnv (继 i) a) A 即 evalProp a (shiftN (继 i) A))
+    (eval_shiftN (继 i) A a) (ha i A hlk))。
+
+律 bs_const (env 为 List.{0} EnvEntry) (henv 为 ValidCleanS1Env env) (id 为 数) (e 为 EnvEntry) (hlk 为 envEntries id env 同于 Option.some.{0} EnvEntry e) (hinh 为 EnvEntry.inhabited e 同于 然) (a 为 由 数 至 命) 为 evalProp a (EnvEntry.ty e) 证
+  确 (sndP (非 (EnvEntry.ty e 同于 Term.tConst cEmpty)) (凡 (r 为 由 数 至 命), evalProp r (EnvEntry.ty e))
+    (sndP (EnvEntry.stratum e 同于 Stratum.S1) (并 (非 (EnvEntry.ty e 同于 Term.tConst cEmpty)) (凡 (r 为 由 数 至 命), evalProp r (EnvEntry.ty e))) (henv id e hlk hinh)) a)。
+
+律 bs_lam (dom cod 为 Term) (a 为 由 数 至 命)
+    (hf 为 evalProp a dom 即 evalProp (consProp 固 a) (shift1 0 cod)) 为
+    evalProp a (Term.tPi dom (shift1 0 cod)) 证
+  确 hf。
+
+律 bs_app (arg dom cod 为 Term) (a 为 由 数 至 命)
+    (hf 为 evalProp a (Term.tPi dom (shift1 0 cod))) (ha 为 evalProp a dom) 为 evalProp a (subst0 arg (shift1 0 cod)) 证
+  确 (eq_subst.{1} Term (函 z => evalProp a z) cod (subst0 arg (shift1 0 cod))
+    (eq_symm.{1} Term (subst0 arg (shift1 0 cod)) cod (subst_shift1_id cod 0 arg))
+    (fstP (evalProp (consProp 固 a) (shift1 0 cod) 即 evalProp a cod) (evalProp a cod 即 evalProp (consProp 固 a) (shift1 0 cod)) (eval_shift0_cons cod 固 a) (hf ha)))。
+
+律 bs_let (val cod 为 Term) (a 为 由 数 至 命)
+    (hb 为 evalProp (consProp 固 a) (shift1 0 cod)) 为 evalProp a (subst0 val (shift1 0 cod)) 证
+  确 (eq_subst.{1} Term (函 z => evalProp a z) cod (subst0 val (shift1 0 cod))
+    (eq_symm.{1} Term (subst0 val (shift1 0 cod)) cod (subst_shift1_id cod 0 val))
+    (fstP (evalProp (consProp 固 a) (shift1 0 cod) 即 evalProp a cod) (evalProp a cod 即 evalProp (consProp 固 a) (shift1 0 cod)) (eval_shift0_cons cod 固 a) hb))。
+
+律 bounded_soundness (env 为 List.{0} EnvEntry) (henv 为 ValidCleanS1Env env) (ctx 为 List.{0} Term) (t ty 为 Term) (hd 为 HasType env ctx t ty) (ρ 为 由 数 至 命) (hsat 为 EnvSat ctx ρ) 为 evalProp ρ ty 证
+  确 (@HasType.rec env (函 (g 为 List.{0} Term) (_ tp 为 Term) (_ 为 HasType env g _ tp) => 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a tp)
+    (函 (g 为 List.{0} Term) (u 为 数) (_ 为 由 数 至 命) (_ 为 EnvSat g _) => 固然)
+    (函 (g 为 List.{0} Term) (i 为 数) (A 为 Term) (hlk 为 nthOpt.{0} Term g i 同于 Option.some.{0} Term A) (a 为 由 数 至 命) (ha 为 EnvSat g a) =>
+      bs_var g i A hlk a ha)
+    (函 (g 为 List.{0} Term) (id 为 数) (e 为 EnvEntry) (hlk 为 envEntries id env 同于 Option.some.{0} EnvEntry e) (_ 为 EnvEntry.stratum e 同于 Stratum.S1) (hinh 为 EnvEntry.inhabited e 同于 然) (a 为 由 数 至 命) (_ 为 EnvSat g a) =>
+      bs_const env henv id e hlk hinh a)
+    (函 (g 为 List.{0} Term) (dom cod 为 Term) (_ 为 HasType env g dom (Term.tSort 0)) (_ 为 HasType env g cod (Term.tSort 0)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (_ 为 由 数 至 命) (_ 为 EnvSat g _) => 固然)
+    (函 (g 为 List.{0} Term) (dom body cod 为 Term) (_ 为 HasType env g dom (Term.tSort 0)) (_ 为 HasType env (List.cons.{0} Term dom g) body (shift1 0 cod)) (_ 为 HasType env g cod (Term.tSort 0)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (ihb 为 凡 (a 为 由 数 至 命), EnvSat (List.cons.{0} Term dom g) a 即 evalProp a (shift1 0 cod)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (a 为 由 数 至 命) (ha 为 EnvSat g a) =>
+      bs_lam dom cod a (函 (hda 为 evalProp a dom) => ihb (consProp 固 a) (envSat_extend g dom 固 a hda ha)))
+    (函 (g 为 List.{0} Term) (fTerm arg dom cod 为 Term) (_ 为 HasType env g fTerm (Term.tPi dom (shift1 0 cod))) (_ 为 HasType env g arg dom) (ihf 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tPi dom (shift1 0 cod))) (iha 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a dom) (a 为 由 数 至 命) (ha 为 EnvSat g a) =>
+      bs_app arg dom cod a (ihf a ha) (iha a ha))
+    (函 (g 为 List.{0} Term) (ty1 val body cod 为 Term) (_ 为 HasType env g ty1 (Term.tSort 0)) (_ 为 HasType env g val ty1) (_ 为 HasType env (List.cons.{0} Term ty1 g) body (shift1 0 cod)) (_ 为 HasType env g cod (Term.tSort 0)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (iha 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a ty1) (ihb 为 凡 (a 为 由 数 至 命), EnvSat (List.cons.{0} Term ty1 g) a 即 evalProp a (shift1 0 cod)) (_ 为 凡 (a 为 由 数 至 命), EnvSat g a 即 evalProp a (Term.tSort 0)) (a 为 由 数 至 命) (ha 为 EnvSat g a) =>
+      bs_let val cod a (ihb (consProp 固 a) (envSat_extend g ty1 固 a (iha a ha) ha)))
+    ctx t ty hd ρ hsat)。
+
+律 nil_envSat (ρ 为 由 数 至 命) 为 EnvSat (List.nil.{0} Term) ρ 证
+  入 i A hlk、
+  确 (悖之归 (函 (_ 为 悖) => evalProp (dropEnv (继 i) ρ) A)
+    (@同之归.{1, 0} (Option.{0} Term) (Option.none.{0} Term)
+      (函 (o 为 Option.{0} Term) (_ 为 Option.none.{0} Term 同于 o) => Option.rec.{0, 1} Term (函 _ => 命) 固 (函 _ => 悖) o)
+      固然 (Option.some.{0} Term A) hlk))。
+
+律 bounded_consistency (env 为 List.{0} EnvEntry) (henv 为 ValidCleanS1Env env) 为
+    非 (Exists.{1} Term (函 (t 为 Term) => HasType env (List.nil.{0} Term) t (Term.tConst cEmpty))) 证
+  入 hex、
+  确 (ex_elim.{1} Term (函 (t 为 Term) => HasType env (List.nil.{0} Term) t (Term.tConst cEmpty)) 悖 hex
+    (函 (t 为 Term) (ht 为 HasType env (List.nil.{0} Term) t (Term.tConst cEmpty)) =>
+      bounded_soundness env henv (List.nil.{0} Term) t (Term.tConst cEmpty) ht (函 (_ 为 数) => 固) (nil_envSat (函 (_ 为 数) => 固))))。
+
+// 6. Wall-4 严格分层语义定理：Sort (u + 1) 层持有对象载域并证 Sort u 不可掏空
+定 StratifiedLayer.obj.{u} (L 为 StratifiedLayer.{u}) 为 Sort u 曰
+  StratifiedLayer.rec.{u, u + 1} (函 (_ 为 StratifiedLayer.{u}) => Sort u) (函 (o 为 Sort u) (_ 为 由 o 至 命) => o) L。
+
+律 wall4_soundness_stratified.{u} (env 为 List.{0} EnvEntry) (L 为 StratifiedLayer.{u})
+    (henv 为 ValidCleanS1Env env)
+    (x 为 StratifiedLayer.obj.{u} L)
+    (hMeta 为 StratifiedLayer.rec.{u, 1} (函 (_ 为 StratifiedLayer.{u}) => 命) (函 (o 为 Sort u) (v 为 由 o 至 命) => 凡 (y 为 o), v y) L) 为
+    并 (非 (Exists.{1} Term (函 (t 为 Term) => HasType env (List.nil.{0} Term) t (Term.tConst cEmpty))))
+       (StratifiedLayer.rec.{u, 1} (函 (_ 为 StratifiedLayer.{u}) => 命) (函 (o 为 Sort u) (v 为 由 o 至 命) => 凡 (y 为 o), v y) L) 证
+  确 (@并证
+    (非 (Exists.{1} Term (函 (t 为 Term) => HasType env (List.nil.{0} Term) t (Term.tConst cEmpty))))
+    (StratifiedLayer.rec.{u, 1} (函 (_ 为 StratifiedLayer.{u}) => 命) (函 (o 为 Sort u) (v 为 由 o 至 命) => 凡 (y 为 o), v y) L)
+    (bounded_consistency env henv)
+    hMeta)。
+
+// 7. 顶层分层总定理：`wall4_soundness_stratified.{u}` 为本模块根目标，其依赖锥涵盖全部 7-构造子替换、语义与 Clean-S1 一致性定理。

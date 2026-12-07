@@ -1,0 +1,510 @@
+// 《层次代数》—— Milestone M4 (1/5): Wall-4 Stratified Level Algebra & Acyclic Constraints
+// `Sort (u + 1)` verifies `Sort u` (`层内可闭，层间不封`), zero-axiom Lean 4 export, `goal_origin === "daoli-goal"`.
+序。
+
+// 0. 基础逻辑与序数辅助构造（Exists / List / Le / StratifiedLayer）
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+  mk (w 为 α) (h 为 P w)。
+
+型 List.{u} (α 为 Type u) 为 Type u 曰
+  nil、
+  cons (hd 为 α) (tl 为 List.{u} α)。
+
+定 InList.{u} (α 为 Type u) (x 为 α) (xs 为 List.{u} α) 为 命 曰
+  List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 命) 悖 (函 (h 为 α) (_ 为 List.{u} α) (ih 为 命) => 择 (@DEq.{u + 1} α x h) ih) xs。
+
+型 Le (n 为 数) 为 由 数 至 命 曰
+  refl 为 Le n n、
+  step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
+
+// Wall-4 分层验证器：对象载体位于 Sort u，元验证域位于 Sort (u + 1)
+型 StratifiedLayer.{u} 为 Sort (u + 1) 曰
+  mk (obj 为 Sort u) (valid 为 由 obj 至 命)。
+
+律 eq_subst.{u} (A 为 Sort u) (P 为 由 A 至 命) (x y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+
+律 eq_symm.{u} (A 为 Sort u) (x y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{u} A x))。
+
+律 eq_trans.{u} (A 为 Sort u) (x y z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+
+律 congr_arg.{u, v} (A 为 Sort u) (B 为 Sort v) (f 为 由 A 至 B) (x y 为 A) (h 为 x 同于 y) 为 f x 同于 f y 证
+  确 (eq_subst.{u} A (函 (z 为 A) => f x 同于 f z) x y h (@自同.{v} B (f x)))。
+
+律 congr_two.{u, v, w} (A 为 Sort u) (B 为 Sort v) (C 为 Sort w) (f 为 由 A 至 由 B 至 C) (a a' 为 A) (b b' 为 B) (ha 为 a 同于 a') (hb 为 b 同于 b') 为 f a b 同于 f a' b' 证
+  确 (eq_trans.{w} C (f a b) (f a' b) (f a' b') (congr_arg.{u, w} A C (函 (x 为 A) => f x b) a a' ha) (congr_arg.{v, w} B C (f a') b b' hb))。
+
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+
+律 fstP (A B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+
+律 sndP (A B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+
+律 否同然得悖 (h 为 否 同于 然) 为 悖 证
+  确 (@同之归.{1, 0} 然否 否 (函 (z 为 然否) (_ 为 否 同于 z) => 然否之归.{1} (函 (_ 为 然否) => 命) 固 悖 z) 固然 然 h)。
+
+律 eq_of_bfalse.{u} (A 为 Sort u) (x y 为 A) (h 为 否 同于 然) 为 x 同于 y 证
+  确 (悖之归 (函 (_ 为 悖) => x 同于 y) (否同然得悖 h))。
+
+律 le_trans (n m k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 证
+  确 (Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2)。
+
+律 le_zero (n 为 数) 为 Le 0 n 证
+  归 n、
+  · 确 (Le.refl 0)、
+  · 确 (Le.step 0 n ih)。
+
+律 le_succ_succ (n m 为 数) (h 为 Le n m) 为 Le (继 n) (继 m) 证
+  确 (Le.rec n (函 (k 为 数) (_ 为 Le n k) => Le (继 n) (继 k)) (Le.refl (继 n)) (函 (k 为 数) (_ 为 Le n k) (ih 为 Le (继 n) (继 k)) => Le.step (继 n) (继 k) ih) m h)。
+
+律 le_of_succ_le (n m 为 数) (h 为 Le (继 n) m) 为 Le n m 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h)。
+
+律 le_of_succ_le_succ (n m 为 数) (h 为 Le (继 n) (继 m)) 为 Le n m 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => 凡 (x 为 数)，k 同于 继 x 即 Le n x)
+    (函 (x 为 数) (heq 为 继 n 同于 继 x) =>
+      eq_subst.{1} 数 (Le n) n x (congr_arg.{1, 1} 数 数 (函 (t 为 数) => DNat.rec.{1} (函 (_ 为 数) => 数) 0 (函 (p _ 为 数) => p) t) (继 n) (继 x) heq) (Le.refl n))
+    (函 (k 为 数) (hk 为 Le (继 n) k) (_ 为 凡 (x 为 数)，k 同于 继 x 即 Le n x) (x 为 数) (heq 为 继 k 同于 继 x) =>
+      eq_subst.{1} 数 (Le n) k x (congr_arg.{1, 1} 数 数 (函 (t 为 数) => DNat.rec.{1} (函 (_ 为 数) => 数) 0 (函 (p _ 为 数) => p) t) (继 k) (继 x) heq) (le_of_succ_le n k hk))
+    (继 m) h m (@自同.{1} 数 (继 m)))。
+
+律 not_succ_le_self (n 为 数) 为 非 (Le (继 n) n) 证
+  归 n、
+  · 入 h、
+    确 (Le.rec 1 (函 (k 为 数) (_ 为 Le 1 k) => k 同于 0 即 悖)
+      (函 (heq 为 1 同于 0) => @同之归.{1, 0} 数 1 (函 (z 为 数) (_ 为 1 同于 z) => DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) z) 固然 0 heq)
+      (函 (k 为 数) (_ 为 Le 1 k) (_ 为 k 同于 0 即 悖) (heq 为 继 k 同于 0) =>
+        @同之归.{1, 0} 数 (继 k) (函 (z 为 数) (_ 为 继 k 同于 z) => DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) z) 固然 0 heq)
+      0 h (@自同.{1} 数 0))、
+  · 入 h、确 (ih (le_of_succ_le_succ (继 n) n h))。
+
+律 le_add_right (a b 为 数) 为 Le a (加 a b) 证
+  归 a、
+  · 确 (le_zero (加 0 b))、
+  · 确 (le_succ_succ a (加 a b) ih)。
+
+律 add_le_add_right (a b d 为 数) (h 为 Le a b) 为 Le (加 a d) (加 b d) 证
+  确 (Le.rec a (函 (k 为 数) (_ 为 Le a k) => Le (加 a d) (加 k d)) (Le.refl (加 a d)) (函 (k 为 数) (_ 为 Le a k) (ih 为 Le (加 a d) (加 k d)) => Le.step (加 a d) (加 k d) ih) b h)。
+
+律 add_zero_nat (n 为 数) 为 加 n 0 同于 n 证
+  归 n、
+  · 自反、
+  · 确 (congr_arg.{1, 1} 数 数 继 (加 n 0) n ih)。
+
+律 add_succ_eq (a b 为 数) 为 加 a (继 b) 同于 继 (加 a b) 证
+  归 a、
+  · 自反、
+  · 确 (congr_arg.{1, 1} 数 数 继 (加 a (继 b)) (继 (加 a b)) ih)。
+
+律 add_assoc_nat (a b c 为 数) 为 加 (加 a b) c 同于 加 a (加 b c) 证
+  归 a、
+  · 自反、
+  · 确 (congr_arg.{1, 1} 数 数 继 (加 (加 a b) c) (加 a (加 b c)) ih)。
+
+// 1. 可判定数序、极大与隐大算子
+定 数小等 (a b 为 数) 为 然否 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 然否)
+    (函 (_ 为 数) => 然)
+    (函 (_ 为 数) (ih 为 由 数 至 然否) (y 为 数) =>
+      DNat.rec.{1} (函 (_ 为 数) => 然否) 否 (函 (y' 为 数) (_ 为 然否) => ih y') y)
+    a b。
+
+定 数等 (a b 为 数) 为 然否 曰
+  兼 (数小等 a b) (数小等 b a)。
+
+定 数极大 (a b 为 数) 为 数 曰
+  然否之归.{1} (函 (_ 为 然否) => 数) a b (数小等 a b)。
+
+定 数隐大 (a b 为 数) 为 数 曰
+  DNat.rec.{1} (函 (_ 为 数) => 数) 0 (函 (k _ 为 数) => 数极大 a (继 k)) b。
+
+律 数小等分 (a 为 数) 为 凡 (b 为 数), 择 (并 (数小等 a b 同于 然) (Le a b)) (并 (数小等 a b 同于 否) (Le b a)) 证
+  归 a、
+  · 入 b、确 (左择 (@并证 (数小等 0 b 同于 然) (Le 0 b) (@自同.{1} 然否 然) (le_zero b)))、
+  · 入 b、
+    分 b、
+    · 确 (右择 (@并证 (数小等 (继 a) 0 同于 否) (Le 0 (继 a)) (@自同.{1} 然否 否) (le_zero (继 a))))、
+    · 拆 (ih b) 曰 ⟨hl | hr⟩、
+      · 拆 hl 曰 ⟨hl1, hl2⟩、
+        确 (左择 (@并证 (数小等 (继 a) (继 b) 同于 然) (Le (继 a) (继 b)) hl1 (le_succ_succ a b hl2)))、
+      · 拆 hr 曰 ⟨hr1, hr2⟩、
+        确 (右择 (@并证 (数小等 (继 a) (继 b) 同于 否) (Le (继 b) (继 a)) hr1 (le_succ_succ b a hr2)))。
+
+律 数等可靠 (a 为 数) 为 凡 (b 为 数), 数等 a b 同于 然 即 a 同于 b 证
+  归 a、
+  · 入 b、
+    分 b、
+    · 入 _、自反、
+    · 入 h、确 (eq_of_bfalse.{1} 数 0 (继 b) h)、
+  · 入 b、
+    分 b、
+    · 入 h、确 (eq_of_bfalse.{1} 数 (继 a) 0 h)、
+    · 入 h、确 (congr_arg.{1, 1} 数 数 继 a b (ih b h))。
+
+律 数极大左 (a b 为 数) 为 Le a (数极大 a b) 证
+  拆 (数小等分 a b) 曰 ⟨hl | hr⟩、
+  · 拆 hl 曰 ⟨hl1, hl2⟩、
+    确 (eq_subst.{1} 然否 (函 (z 为 然否) => Le a (然否之归.{1} (函 (_ 为 然否) => 数) a b z)) 然 (数小等 a b) (eq_symm.{1} 然否 (数小等 a b) 然 hl1) hl2)、
+  · 拆 hr 曰 ⟨hr1, _⟩、
+    确 (eq_subst.{1} 然否 (函 (z 为 然否) => Le a (然否之归.{1} (函 (_ 为 然否) => 数) a b z)) 否 (数小等 a b) (eq_symm.{1} 然否 (数小等 a b) 否 hr1) (Le.refl a))。
+
+律 数极大右 (a b 为 数) 为 Le b (数极大 a b) 证
+  拆 (数小等分 a b) 曰 ⟨hl | hr⟩、
+  · 拆 hl 曰 ⟨hl1, _⟩、
+    确 (eq_subst.{1} 然否 (函 (z 为 然否) => Le b (然否之归.{1} (函 (_ 为 然否) => 数) a b z)) 然 (数小等 a b) (eq_symm.{1} 然否 (数小等 a b) 然 hl1) (Le.refl b))、
+  · 拆 hr 曰 ⟨hr1, hr2⟩、
+    确 (eq_subst.{1} 然否 (函 (z 为 然否) => Le b (然否之归.{1} (函 (_ 为 然否) => 数) a b z)) 否 (数小等 a b) (eq_symm.{1} 然否 (数小等 a b) 否 hr1) hr2)。
+
+律 数隐大右 (a b 为 数) 为 Le b (数隐大 a b) 证
+  分 b、
+  · 确 (Le.refl 0)、
+  · 确 (数极大右 a (继 b))。
+
+律 数隐大合等 (a a' b b' 为 数) (ha 为 a 同于 a') (hb 为 b 同于 b') 为 数隐大 a b 同于 数隐大 a' b' 证
+  确 (congr_two.{1, 1, 1} 数 数 数 数隐大 a a' b b' ha hb)。
+
+// 2. 符号层次 AST（Level）与自然数赋值语义
+型 Level 为 型 曰
+  lzero、
+  lsucc (l 为 Level)、
+  lmax (a b 为 Level)、
+  limax (a b 为 Level)、
+  lparam (p 为 数)。
+
+定 eval (l 为 Level) (v 为 由 数 至 数) 为 数 曰
+  Level.rec.{1} (函 (_ 为 Level) => 数)
+    0
+    (函 (_ 为 Level) (ih 为 数) => 继 ih)
+    (函 (_ _ 为 Level) (iha ihb 为 数) => 数极大 iha ihb)
+    (函 (_ _ 为 Level) (iha ihb 为 数) => 数隐大 iha ihb)
+    (函 (p 为 数) => v p)
+    l。
+
+定 levelSemEq (a b 为 Level) 为 命 曰
+  凡 (v 为 由 数 至 数), eval a v 同于 eval b v。
+
+律 levelSemEq_symm (a b 为 Level) (h 为 levelSemEq a b) 为 levelSemEq b a 证
+  入 v、确 (eq_symm.{1} 数 (eval a v) (eval b v) (h v))。
+
+律 levelSemEq_trans (a b c 为 Level) (h1 为 levelSemEq a b) (h2 为 levelSemEq b c) 为 levelSemEq a c 证
+  入 v、确 (eq_trans.{1} 数 (eval a v) (eval b v) (eval c v) (h1 v) (h2 v))。
+
+律 eval_imax_succ_eq_max (a b 为 Level) 为 levelSemEq (Level.limax a (Level.lsucc b)) (Level.lmax a (Level.lsucc b)) 证
+  入 v、自反。
+
+// 3. 可判定正规化与 levelEq 可靠性
+定 levelIsZero (l 为 Level) 为 然否 曰
+  Level.rec.{1} (函 (_ 为 Level) => 然否) 然 (函 (_ 为 Level) (_ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ 为 数) => 否) l。
+
+律 levelIsZero_sound (l 为 Level) 为 levelIsZero l 同于 然 即 l 同于 Level.lzero 证
+  分 l、
+  · 入 _、自反、
+  · 入 h、确 (eq_of_bfalse.{1} Level (Level.lsucc l) Level.lzero h)、
+  · 入 h、确 (eq_of_bfalse.{1} Level (Level.lmax f0 f1) Level.lzero h)、
+  · 入 h、确 (eq_of_bfalse.{1} Level (Level.limax f0 f1) Level.lzero h)、
+  · 入 h'、确 (eq_of_bfalse.{1} Level (Level.lparam h) Level.lzero h')。
+
+定 levelStructEq (a b 为 Level) 为 然否 曰
+  Level.rec.{1} (函 (_ 为 Level) => 由 Level 至 然否)
+    (函 (y 为 Level) => levelIsZero y)
+    (函 (_ 为 Level) (iha 为 由 Level 至 然否) (y 为 Level) =>
+      Level.rec.{1} (函 (_ 为 Level) => 然否) 否 (函 (y' 为 Level) (_ 为 然否) => iha y') (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ 为 数) => 否) y)
+    (函 (_ _ 为 Level) (iha ihb 为 由 Level 至 然否) (y 为 Level) =>
+      Level.rec.{1} (函 (_ 为 Level) => 然否) 否 (函 (_ 为 Level) (_ 为 然否) => 否) (函 (a2 b2 为 Level) (_ _ 为 然否) => 兼 (iha a2) (ihb b2)) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ 为 数) => 否) y)
+    (函 (_ _ 为 Level) (iha ihb 为 由 Level 至 然否) (y 为 Level) =>
+      Level.rec.{1} (函 (_ 为 Level) => 然否) 否 (函 (_ 为 Level) (_ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (a2 b2 为 Level) (_ _ 为 然否) => 兼 (iha a2) (ihb b2)) (函 (_ 为 数) => 否) y)
+    (函 (p1 为 数) (y 为 Level) =>
+      Level.rec.{1} (函 (_ 为 Level) => 然否) 否 (函 (_ 为 Level) (_ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (_ _ 为 Level) (_ _ 为 然否) => 否) (函 (p2 为 数) => 数等 p1 p2) y)
+    a b。
+
+律 bool_and_fst (a b 为 然否) 为 兼 a b 同于 然 即 a 同于 然 证
+  分 a、
+  · 入 h、确 (eq_of_bfalse.{1} 然否 否 然 h)、
+  · 入 _、自反。
+
+律 bool_and_snd (a b 为 然否) 为 兼 a b 同于 然 即 b 同于 然 证
+  分 a、
+  · 入 h、确 (eq_of_bfalse.{1} 然否 b 然 h)、
+  · 入 h、确 h。
+
+律 levelStructEq_sound (a 为 Level) 为 凡 (b 为 Level), levelStructEq a b 同于 然 即 a 同于 b 证
+  确 (Level.rec.{0} (函 (x 为 Level) => 凡 (y 为 Level), levelStructEq x y 同于 然 即 x 同于 y)
+    (函 (y 为 Level) (h 为 levelIsZero y 同于 然) => eq_symm.{1} Level y Level.lzero (levelIsZero_sound y h))
+    (函 (x1 为 Level) (ih1 为 凡 (y 为 Level), levelStructEq x1 y 同于 然 即 x1 同于 y) (y 为 Level) =>
+      Level.rec.{0} (函 (y0 为 Level) => levelStructEq (Level.lsucc x1) y0 同于 然 即 Level.lsucc x1 同于 y0)
+        (eq_of_bfalse.{1} Level (Level.lsucc x1) Level.lzero)
+        (函 (y1 为 Level) (_ 为 _) (h 为 levelStructEq x1 y1 同于 然) => congr_arg.{1, 1} Level Level Level.lsucc x1 y1 (ih1 y1 h))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.lsucc x1) (Level.lmax a2 b2))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.lsucc x1) (Level.limax a2 b2))
+        (函 (p2 为 数) => eq_of_bfalse.{1} Level (Level.lsucc x1) (Level.lparam p2))
+        y)
+    (函 (a1 b1 为 Level) (iha 为 凡 (y 为 Level), levelStructEq a1 y 同于 然 即 a1 同于 y) (ihb 为 凡 (y 为 Level), levelStructEq b1 y 同于 然 即 b1 同于 y) (y 为 Level) =>
+      Level.rec.{0} (函 (y0 为 Level) => levelStructEq (Level.lmax a1 b1) y0 同于 然 即 Level.lmax a1 b1 同于 y0)
+        (eq_of_bfalse.{1} Level (Level.lmax a1 b1) Level.lzero)
+        (函 (y1 为 Level) (_ 为 _) => eq_of_bfalse.{1} Level (Level.lmax a1 b1) (Level.lsucc y1))
+        (函 (a2 b2 为 Level) (_ _ 为 _) (h 为 兼 (levelStructEq a1 a2) (levelStructEq b1 b2) 同于 然) =>
+          congr_two.{1, 1, 1} Level Level Level Level.lmax a1 a2 b1 b2
+            (iha a2 (bool_and_fst (levelStructEq a1 a2) (levelStructEq b1 b2) h))
+            (ihb b2 (bool_and_snd (levelStructEq a1 a2) (levelStructEq b1 b2) h)))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.lmax a1 b1) (Level.limax a2 b2))
+        (函 (p2 为 数) => eq_of_bfalse.{1} Level (Level.lmax a1 b1) (Level.lparam p2))
+        y)
+    (函 (a1 b1 为 Level) (iha 为 凡 (y 为 Level), levelStructEq a1 y 同于 然 即 a1 同于 y) (ihb 为 凡 (y 为 Level), levelStructEq b1 y 同于 然 即 b1 同于 y) (y 为 Level) =>
+      Level.rec.{0} (函 (y0 为 Level) => levelStructEq (Level.limax a1 b1) y0 同于 然 即 Level.limax a1 b1 同于 y0)
+        (eq_of_bfalse.{1} Level (Level.limax a1 b1) Level.lzero)
+        (函 (y1 为 Level) (_ 为 _) => eq_of_bfalse.{1} Level (Level.limax a1 b1) (Level.lsucc y1))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.limax a1 b1) (Level.lmax a2 b2))
+        (函 (a2 b2 为 Level) (_ _ 为 _) (h 为 兼 (levelStructEq a1 a2) (levelStructEq b1 b2) 同于 然) =>
+          congr_two.{1, 1, 1} Level Level Level Level.limax a1 a2 b1 b2
+            (iha a2 (bool_and_fst (levelStructEq a1 a2) (levelStructEq b1 b2) h))
+            (ihb b2 (bool_and_snd (levelStructEq a1 a2) (levelStructEq b1 b2) h)))
+        (函 (p2 为 数) => eq_of_bfalse.{1} Level (Level.limax a1 b1) (Level.lparam p2))
+        y)
+    (函 (p1 为 数) (y 为 Level) =>
+      Level.rec.{0} (函 (y0 为 Level) => levelStructEq (Level.lparam p1) y0 同于 然 即 Level.lparam p1 同于 y0)
+        (eq_of_bfalse.{1} Level (Level.lparam p1) Level.lzero)
+        (函 (y1 为 Level) (_ 为 _) => eq_of_bfalse.{1} Level (Level.lparam p1) (Level.lsucc y1))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.lparam p1) (Level.lmax a2 b2))
+        (函 (a2 b2 为 Level) (_ _ 为 _) => eq_of_bfalse.{1} Level (Level.lparam p1) (Level.limax a2 b2))
+        (函 (p2 为 数) (h 为 数等 p1 p2 同于 然) => congr_arg.{1, 1} 数 Level Level.lparam p1 p2 (数等可靠 p1 p2 h))
+        y)
+    a)。
+
+定 normMaxNonZero (a b 为 Level) 为 Level 曰
+  Level.rec.{1} (函 (_ 为 Level) => Level) a (函 (_ 为 Level) (_ 为 Level) => Level.lmax a b) (函 (_ _ 为 Level) (_ _ 为 Level) => Level.lmax a b) (函 (_ _ 为 Level) (_ _ 为 Level) => Level.lmax a b) (函 (_ 为 数) => Level.lmax a b) b。
+
+定 normMax (a b 为 Level) 为 Level 曰
+  Level.rec.{1} (函 (_ 为 Level) => Level) b (函 (_ 为 Level) (_ 为 Level) => normMaxNonZero a b) (函 (_ _ 为 Level) (_ _ 为 Level) => normMaxNonZero a b) (函 (_ _ 为 Level) (_ _ 为 Level) => normMaxNonZero a b) (函 (_ 为 数) => normMaxNonZero a b) a。
+
+定 normImax (a b 为 Level) 为 Level 曰
+  Level.rec.{1} (函 (_ 为 Level) => Level) Level.lzero (函 (b' 为 Level) (_ 为 Level) => Level.lmax a (Level.lsucc b')) (函 (_ _ 为 Level) (_ _ 为 Level) => Level.limax a b) (函 (_ _ 为 Level) (_ _ 为 Level) => Level.limax a b) (函 (_ 为 数) => Level.limax a b) b。
+
+定 levelNorm (l 为 Level) 为 Level 曰
+  Level.rec.{1} (函 (_ 为 Level) => Level) Level.lzero (函 (_ 为 Level) (ih 为 Level) => Level.lsucc ih) (函 (_ _ 为 Level) (iha ihb 为 Level) => normMax iha ihb) (函 (_ _ 为 Level) (iha ihb 为 Level) => normImax iha ihb) (函 (p 为 数) => Level.lparam p) l。
+
+定 levelEq (a b 为 Level) 为 然否 曰
+  levelStructEq (levelNorm a) (levelNorm b)。
+
+律 max_zero_left (n 为 数) 为 数极大 0 n 同于 n 证 自反。
+
+律 max_zero_right (n 为 数) 为 数极大 n 0 同于 n 证
+  分 n、· 自反、· 自反。
+
+律 normMaxNonZero_eval (a b 为 Level) (v 为 由 数 至 数) 为 eval (normMaxNonZero a b) v 同于 数极大 (eval a v) (eval b v) 证
+  分 b、
+  · 确 (eq_symm.{1} 数 (数极大 (eval a v) 0) (eval a v) (max_zero_right (eval a v)))、
+  · 自反、· 自反、· 自反、· 自反。
+
+律 normMax_eval (a b 为 Level) (v 为 由 数 至 数) 为 eval (normMax a b) v 同于 数极大 (eval a v) (eval b v) 证
+  分 a、
+  · 确 (eq_symm.{1} 数 (数极大 0 (eval b v)) (eval b v) (max_zero_left (eval b v)))、
+  · 确 (normMaxNonZero_eval (Level.lsucc a) b v)、
+  · 确 (normMaxNonZero_eval (Level.lmax f0 f1) b v)、
+  · 确 (normMaxNonZero_eval (Level.limax f0 f1) b v)、
+  · 确 (normMaxNonZero_eval (Level.lparam h) b v)。
+
+律 normImax_eval (a b 为 Level) (v 为 由 数 至 数) 为 eval (normImax a b) v 同于 数隐大 (eval a v) (eval b v) 证
+  分 b、· 自反、· 自反、· 自反、· 自反、· 自反。
+
+律 levelNorm_sound (l 为 Level) 为 levelSemEq (levelNorm l) l 证
+  归 l、
+  · 入 v、自反、
+  · 入 v、确 (congr_arg.{1, 1} 数 数 继 (eval (levelNorm l) v) (eval l v) (ih v))、
+  · 入 v、确 (eq_trans.{1} 数 (eval (normMax (levelNorm f0) (levelNorm f1)) v) (数极大 (eval (levelNorm f0) v) (eval (levelNorm f1) v)) (数极大 (eval f0 v) (eval f1 v)) (normMax_eval (levelNorm f0) (levelNorm f1) v) (congr_two.{1, 1, 1} 数 数 数 数极大 (eval (levelNorm f0) v) (eval f0 v) (eval (levelNorm f1) v) (eval f1 v) (ih v) (ih1 v)))、
+  · 入 v、确 (eq_trans.{1} 数 (eval (normImax (levelNorm f0) (levelNorm f1)) v) (数隐大 (eval (levelNorm f0) v) (eval (levelNorm f1) v)) (数隐大 (eval f0 v) (eval f1 v)) (normImax_eval (levelNorm f0) (levelNorm f1) v) (数隐大合等 (eval (levelNorm f0) v) (eval f0 v) (eval (levelNorm f1) v) (eval f1 v) (ih v) (ih1 v)))、
+  · 入 v、自反。
+
+律 levelEq_sound (a b 为 Level) (h 为 levelEq a b 同于 然) 为 levelSemEq a b 证
+  确 (levelSemEq_trans a (levelNorm a) b
+    (levelSemEq_symm (levelNorm a) a (levelNorm_sound a))
+    (eq_subst.{1} Level (函 (z 为 Level) => levelSemEq z b) (levelNorm b) (levelNorm a) (eq_symm.{1} Level (levelNorm a) (levelNorm b) (levelStructEq_sound (levelNorm a) (levelNorm b) h)) (levelNorm_sound b)))。
+
+// K-ATK-1 反例：max u 1 ≠ 1 且 u ≠ succ u
+律 katk1_max_u_1_ne_1 为 非 (levelSemEq (Level.lmax (Level.lparam 0) (Level.lsucc Level.lzero)) (Level.lsucc Level.lzero)) 证
+  入 h、
+  确 (@同之归.{1, 0} 数 2 (函 (z 为 数) (_ 为 2 同于 z) => DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (k 为 数) (_ 为 命) => DNat.rec.{1} (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) k) z) 固然 1 (h (函 (_ 为 数) => 2)))。
+
+律 katk1_u_ne_succ_u (p 为 数) 为 非 (levelSemEq (Level.lparam p) (Level.lsucc (Level.lparam p))) 证
+  入 h、
+  确 (@同之归.{1, 0} 数 0 (函 (z 为 数) (_ 为 0 同于 z) => DNat.rec.{1} (函 (_ 为 数) => 命) 固 (函 (_ 为 数) (_ 为 命) => 悖) z) 固然 1 (h (函 (_ 为 数) => 0)))。
+
+// 4. 层次约束、依赖链与无环可满足性
+构 Constraint 为 型 曰
+  lhs 为 数、
+  rhs 为 Level。
+
+定 SatisfiesConstraints (cs 为 List.{0} Constraint) (v 为 由 数 至 数) 为 命 曰
+  List.rec.{0, 1} Constraint (函 (_ 为 List.{0} Constraint) => 命)
+    固
+    (函 (c 为 Constraint) (_ 为 List.{0} Constraint) (ih 为 命) => 并 (v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v) ih)
+    cs。
+
+律 satisfies_inList (cs 为 List.{0} Constraint) (v 为 由 数 至 数) (c 为 Constraint) (hSat 为 SatisfiesConstraints cs v) (hMem 为 InList.{0} Constraint c cs) 为 v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v 证
+  确 (List.rec.{0, 0} Constraint (函 (xs 为 List.{0} Constraint) => SatisfiesConstraints xs v 即 InList.{0} Constraint c xs 即 v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v)
+    (函 (_ 为 固) (hf 为 悖) => 悖之归 (函 (_ 为 悖) => v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v) hf)
+    (函 (hd 为 Constraint) (tl 为 List.{0} Constraint) (ih 为 SatisfiesConstraints tl v 即 InList.{0} Constraint c tl 即 v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v) (hs 为 并 (v (Constraint.lhs hd) 同于 eval (Constraint.rhs hd) v) (SatisfiesConstraints tl v)) (hm 为 择 (c 同于 hd) (InList.{0} Constraint c tl)) =>
+      择之归 (c 同于 hd) (InList.{0} Constraint c tl) (函 (_ 为 择 (c 同于 hd) (InList.{0} Constraint c tl)) => v (Constraint.lhs c) 同于 eval (Constraint.rhs c) v)
+        (函 (heq 为 c 同于 hd) => eq_subst.{1} Constraint (函 (z 为 Constraint) => v (Constraint.lhs z) 同于 eval (Constraint.rhs z) v) hd c (eq_symm.{1} Constraint c hd heq) (fstP _ _ hs))
+        (函 (htl 为 InList.{0} Constraint c tl) => ih (sndP _ _ hs) htl)
+        hm)
+    cs hSat hMem)。
+
+型 LevelDep (p 为 数) 为 由 Level 至 由 数 至 命 曰
+  dparam 为 LevelDep p (Level.lparam p) 0、
+  dsucc (a 为 Level) (k 为 数) (h 为 LevelDep p a k) 为 LevelDep p (Level.lsucc a) (继 k)、
+  dmaxLeft (a b 为 Level) (k 为 数) (h 为 LevelDep p a k) 为 LevelDep p (Level.lmax a b) k、
+  dmaxRight (a b 为 Level) (k 为 数) (h 为 LevelDep p b k) 为 LevelDep p (Level.lmax a b) k、
+  dimaxLeft (a b 为 Level) (k 为 数) (h 为 LevelDep p a k) (hpos 为 凡 (v 为 由 数 至 数), Le 1 (eval b v)) 为 LevelDep p (Level.limax a b) k、
+  dimaxRight (a b 为 Level) (k 为 数) (h 为 LevelDep p b k) 为 LevelDep p (Level.limax a b) k。
+
+律 imax_pos_le_left (a b 为 数) (h 为 Le 1 b) 为 Le a (数隐大 a b) 证
+  确 (Le.rec 1 (函 (z 为 数) (_ 为 Le 1 z) => Le a (数隐大 a z))
+    (数极大左 a 1)
+    (函 (m 为 数) (_ 为 Le 1 m) (_ 为 Le a (数隐大 a m)) => 数极大左 a (继 m))
+    b h)。
+
+律 levelDep_bound (p 为 数) (l 为 Level) (k 为 数) (h 为 LevelDep p l k) (v 为 由 数 至 数) 为 Le (加 (v p) k) (eval l v) 证
+  确 (LevelDep.rec p (函 (l0 为 Level) (k0 为 数) (_ 为 LevelDep p l0 k0) => Le (加 (v p) k0) (eval l0 v))
+    (eq_subst.{1} 数 (函 (z 为 数) => Le z (v p)) (v p) (加 (v p) 0) (eq_symm.{1} 数 (加 (v p) 0) (v p) (add_zero_nat (v p))) (Le.refl (v p)))
+    (函 (a 为 Level) (k0 为 数) (_ 为 LevelDep p a k0) (ih 为 Le (加 (v p) k0) (eval a v)) =>
+      eq_subst.{1} 数 (函 (z 为 数) => Le z (继 (eval a v))) (继 (加 (v p) k0)) (加 (v p) (继 k0)) (eq_symm.{1} 数 (加 (v p) (继 k0)) (继 (加 (v p) k0)) (add_succ_eq (v p) k0)) (le_succ_succ (加 (v p) k0) (eval a v) ih))
+    (函 (a b 为 Level) (k0 为 数) (_ 为 LevelDep p a k0) (ih 为 Le (加 (v p) k0) (eval a v)) =>
+      le_trans (加 (v p) k0) (eval a v) (数极大 (eval a v) (eval b v)) ih (数极大左 (eval a v) (eval b v)))
+    (函 (a b 为 Level) (k0 为 数) (_ 为 LevelDep p b k0) (ih 为 Le (加 (v p) k0) (eval b v)) =>
+      le_trans (加 (v p) k0) (eval b v) (数极大 (eval a v) (eval b v)) ih (数极大右 (eval a v) (eval b v)))
+    (函 (a b 为 Level) (k0 为 数) (_ 为 LevelDep p a k0) (hpos 为 凡 (w 为 由 数 至 数), Le 1 (eval b w)) (ih 为 Le (加 (v p) k0) (eval a v)) =>
+      le_trans (加 (v p) k0) (eval a v) (eval (Level.limax a b) v) ih (imax_pos_le_left (eval a v) (eval b v) (hpos v)))
+    (函 (a b 为 Level) (k0 为 数) (_ 为 LevelDep p b k0) (ih 为 Le (加 (v p) k0) (eval b v)) =>
+      le_trans (加 (v p) k0) (eval b v) (eval (Level.limax a b) v) ih (数隐大右 (eval a v) (eval b v)))
+    l k h)。
+
+型 DepChain (cs 为 List.{0} Constraint) (p 为 数) 为 由 数 至 由 数 至 命 曰
+  refl 为 DepChain cs p p 0、
+  step (q k r d 为 数) (l 为 Level) (hPrev 为 DepChain cs p q k) (hMem 为 InList.{0} Constraint (Constraint.mk r l) cs) (hDep 为 LevelDep q l d) 为 DepChain cs p r (加 k d)。
+
+律 depChain_bound (cs 为 List.{0} Constraint) (p q k 为 数) (hChain 为 DepChain cs p q k) (v 为 由 数 至 数) (hSat 为 SatisfiesConstraints cs v) 为 Le (加 (v p) k) (v q) 证
+  确 (DepChain.rec cs p (函 (q0 k0 为 数) (_ 为 DepChain cs p q0 k0) => Le (加 (v p) k0) (v q0))
+    (eq_subst.{1} 数 (函 (z 为 数) => Le z (v p)) (v p) (加 (v p) 0) (eq_symm.{1} 数 (加 (v p) 0) (v p) (add_zero_nat (v p))) (Le.refl (v p)))
+    (函 (q0 k0 r d 为 数) (l 为 Level) (_ 为 DepChain cs p q0 k0) (hMem 为 InList.{0} Constraint (Constraint.mk r l) cs) (hDep 为 LevelDep q0 l d) (ih 为 Le (加 (v p) k0) (v q0)) =>
+      eq_subst.{1} 数 (函 (z 为 数) => Le z (v r)) (加 (加 (v p) k0) d) (加 (v p) (加 k0 d)) (add_assoc_nat (v p) k0 d)
+        (le_trans (加 (加 (v p) k0) d) (加 (v q0) d) (v r)
+          (add_le_add_right (加 (v p) k0) (v q0) d ih)
+          (eq_subst.{1} 数 (函 (z 为 数) => Le (加 (v q0) d) z) (eval l v) (v r)
+            (eq_symm.{1} 数 (v r) (eval l v) (satisfies_inList cs v (Constraint.mk r l) hSat hMem))
+            (levelDep_bound q0 l d hDep v))))
+    q k hChain)。
+
+律 strict_cycle_unsat (cs 为 List.{0} Constraint) (p k 为 数) (hCycle 为 DepChain cs p p (继 k)) 为 非 (Exists.{1} (由 数 至 数) (SatisfiesConstraints cs)) 证
+  入 hEx、
+  确 (ex_elim.{1} (由 数 至 数) (SatisfiesConstraints cs) 悖 hEx (函 (v 为 由 数 至 数) (hv 为 SatisfiesConstraints cs v) =>
+    not_succ_le_self (v p) (le_trans (继 (v p)) (加 (v p) (继 k)) (v p)
+      (eq_subst.{1} 数 (Le (继 (v p))) (继 (加 (v p) k)) (加 (v p) (继 k)) (eq_symm.{1} 数 (加 (v p) (继 k)) (继 (加 (v p) k)) (add_succ_eq (v p) k)) (le_succ_succ (v p) (加 (v p) k) (le_add_right (v p) k)))
+      (depChain_bound cs p p (继 k) hCycle v hv))))。
+
+律 cyclic_succ_unsat (p 为 数) 为 非 (Exists.{1} (由 数 至 数) (SatisfiesConstraints (List.cons.{0} Constraint (Constraint.mk p (Level.lsucc (Level.lparam p))) (List.nil.{0} Constraint)))) 证
+  确 (strict_cycle_unsat (List.cons.{0} Constraint (Constraint.mk p (Level.lsucc (Level.lparam p))) (List.nil.{0} Constraint)) p 0
+    (DepChain.step (List.cons.{0} Constraint (Constraint.mk p (Level.lsucc (Level.lparam p))) (List.nil.{0} Constraint)) p p 0 p 1 (Level.lsucc (Level.lparam p))
+      (DepChain.refl _ p)
+      (左择 (@自同.{1} Constraint (Constraint.mk p (Level.lsucc (Level.lparam p)))))
+      (LevelDep.dsucc p (Level.lparam p) 0 (LevelDep.dparam p))))。
+
+律 mutual_cyclic_unsat 为 非 (Exists.{1} (由 数 至 数) (SatisfiesConstraints (List.cons.{0} Constraint (Constraint.mk 0 (Level.lparam 1)) (List.cons.{0} Constraint (Constraint.mk 1 (Level.lsucc (Level.lparam 0))) (List.nil.{0} Constraint))))) 证
+  确 (令 cs := List.cons.{0} Constraint (Constraint.mk 0 (Level.lparam 1)) (List.cons.{0} Constraint (Constraint.mk 1 (Level.lsucc (Level.lparam 0))) (List.nil.{0} Constraint))、
+    strict_cycle_unsat cs 1 0
+      (DepChain.step cs 1 0 0 1 1 (Level.lsucc (Level.lparam 0))
+        (DepChain.step cs 1 1 0 0 0 (Level.lparam 1)
+          (DepChain.refl cs 1)
+          (左择 (@自同.{1} Constraint (Constraint.mk 0 (Level.lparam 1))))
+          (LevelDep.dparam 1))
+        (右择 (左择 (@自同.{1} Constraint (Constraint.mk 1 (Level.lsucc (Level.lparam 0))))))
+        (LevelDep.dsucc 0 (Level.lparam 0) 0 (LevelDep.dparam 0))))。
+
+// 有序无环约束的可满足性（拓扑序）
+定 InScope (n 为 数) (l 为 Level) 为 命 曰
+  Level.rec.{1} (函 (_ 为 Level) => 命) 固 (函 (_ 为 Level) (ih 为 命) => ih) (函 (_ _ 为 Level) (iha ihb 为 命) => 并 iha ihb) (函 (_ _ 为 Level) (iha ihb 为 命) => 并 iha ihb) (函 (q 为 数) => Le (继 q) n) l。
+
+律 eval_agree_below (l 为 Level) (n 为 数) (v w 为 由 数 至 数) (hAgree 为 凡 (q 为 数), Le (继 q) n 即 v q 同于 w q) 为 InScope n l 即 eval l v 同于 eval l w 证
+  归 l、
+  · 入 _、自反、
+  · 入 hScope、确 (congr_arg.{1, 1} 数 数 继 (eval l v) (eval l w) (ih hScope))、
+  · 入 hScope、确 (congr_two.{1, 1, 1} 数 数 数 数极大 (eval f0 v) (eval f0 w) (eval f1 v) (eval f1 w) (ih (fstP _ _ hScope)) (ih1 (sndP _ _ hScope)))、
+  · 入 hScope、确 (数隐大合等 (eval f0 v) (eval f0 w) (eval f1 v) (eval f1 w) (ih (fstP _ _ hScope)) (ih1 (sndP _ _ hScope)))、
+  · 入 hScope、确 (hAgree h hScope)。
+
+型 BoundedConstraints 为 由 数 至 由 (List.{0} Constraint) 至 命 曰
+  nil (bound 为 数) 为 BoundedConstraints bound (List.nil.{0} Constraint)、
+  cons (bound p 为 数) (rhs 为 Level) (tl 为 List.{0} Constraint) (hLt 为 Le (继 p) bound) (hScope 为 InScope p rhs) (hTl 为 BoundedConstraints p tl) 为 BoundedConstraints bound (List.cons.{0} Constraint (Constraint.mk p rhs) tl)。
+
+律 neq_of_lt (a b 为 数) (h 为 Le (继 a) b) 为 非 (a 同于 b) 证
+  入 heq、确 (not_succ_le_self a (eq_subst.{1} 数 (Le (继 a)) b a (eq_symm.{1} 数 a b heq) h))。
+
+律 bool_split (b 为 然否) 为 择 (b 同于 否) (b 同于 然) 证
+  分 b、
+  · 确 (左择 (@自同.{1} 然否 否))、
+  · 确 (右择 (@自同.{1} 然否 然))。
+
+律 数等自反 (p 为 数) 为 数等 p p 同于 然 证
+  归 p、
+  · 自反、
+  · 确 ih。
+
+律 数等小等为否 (q p 为 数) (h 为 Le (继 q) p) 为 数等 q p 同于 否 证
+  拆 (bool_split (数等 q p)) 曰 ⟨hf | ht⟩、
+  · 确 hf、
+  · 确 (悖之归 (函 (_ 为 悖) => 数等 q p 同于 否) (neq_of_lt q p h (数等可靠 q p ht)))。
+
+律 satisfies_bounded_agree (bound 为 数) (cs 为 List.{0} Constraint) (hBc 为 BoundedConstraints bound cs) (v w 为 由 数 至 数) (hAgree 为 凡 (q 为 数), Le (继 q) bound 即 v q 同于 w q) (hSat 为 SatisfiesConstraints cs v) 为 SatisfiesConstraints cs w 证
+  确 (BoundedConstraints.rec (函 (bd 为 数) (xs 为 List.{0} Constraint) (_ 为 BoundedConstraints bd xs) => (凡 (q 为 数), Le (继 q) bd 即 v q 同于 w q) 即 SatisfiesConstraints xs v 即 SatisfiesConstraints xs w)
+    (函 (_ 为 数) (_ 为 _) (_ 为 _) => 固然)
+    (函 (bd p 为 数) (rhs 为 Level) (tl 为 List.{0} Constraint) (hLt 为 Le (继 p) bd) (hSc 为 InScope p rhs) (_ 为 BoundedConstraints p tl) (ihTl 为 (凡 (q 为 数), Le (继 q) p 即 v q 同于 w q) 即 SatisfiesConstraints tl v 即 SatisfiesConstraints tl w) (hAg 为 凡 (q 为 数), Le (继 q) bd 即 v q 同于 w q) (hS 为 并 (v p 同于 eval rhs v) (SatisfiesConstraints tl v)) =>
+      令 hAgP := 函 (q 为 数) (hq 为 Le (继 q) p) => hAg q (le_trans (继 q) p bd hq (le_of_succ_le p bd hLt))、
+      @并证 (w p 同于 eval rhs w) (SatisfiesConstraints tl w)
+        (eq_trans.{1} 数 (w p) (v p) (eval rhs w)
+          (eq_symm.{1} 数 (v p) (w p) (hAg p hLt))
+          (eq_trans.{1} 数 (v p) (eval rhs v) (eval rhs w)
+            (fstP _ _ hS)
+            (eval_agree_below rhs p v w hAgP hSc)))
+        (ihTl hAgP (sndP _ _ hS)))
+    bound cs hBc hAgree hSat)。
+
+律 acyclic_sat (bound 为 数) (cs 为 List.{0} Constraint) (hBc 为 BoundedConstraints bound cs) 为 Exists.{1} (由 数 至 数) (SatisfiesConstraints cs) 证
+  确 (BoundedConstraints.rec (函 (bd 为 数) (xs 为 List.{0} Constraint) (_ 为 BoundedConstraints bd xs) => Exists.{1} (由 数 至 数) (SatisfiesConstraints xs))
+    (函 (_ 为 数) => Exists.mk.{1} (由 数 至 数) (SatisfiesConstraints (List.nil.{0} Constraint)) (函 (_ 为 数) => 0) 固然)
+    (函 (bd p 为 数) (rhs 为 Level) (tl 为 List.{0} Constraint) (hLt 为 Le (继 p) bd) (hSc 为 InScope p rhs) (hTl 为 BoundedConstraints p tl) (ih 为 Exists.{1} (由 数 至 数) (SatisfiesConstraints tl)) =>
+      ex_elim.{1} (由 数 至 数) (SatisfiesConstraints tl) (Exists.{1} (由 数 至 数) (SatisfiesConstraints (List.cons.{0} Constraint (Constraint.mk p rhs) tl))) ih
+        (函 (v 为 由 数 至 数) (hv 为 SatisfiesConstraints tl v) =>
+          令 w := 函 (q 为 数) => 然否之归.{1} (函 (_ 为 然否) => 数) (v q) (eval rhs v) (数等 q p)、
+          令 hAgree := 函 (q 为 数) (hq 为 Le (继 q) p) =>
+            eq_subst.{1} 然否 (函 (z 为 然否) => v q 同于 然否之归.{1} (函 (_ 为 然否) => 数) (v q) (eval rhs v) z) 否 (数等 q p) (eq_symm.{1} 然否 (数等 q p) 否 (数等小等为否 q p hq)) (@自同.{1} 数 (v q))、
+          Exists.mk.{1} (由 数 至 数) (SatisfiesConstraints (List.cons.{0} Constraint (Constraint.mk p rhs) tl)) w
+            (@并证 (w p 同于 eval rhs w) (SatisfiesConstraints tl w)
+              (eq_trans.{1} 数 (w p) (eval rhs v) (eval rhs w)
+                (eq_subst.{1} 然否 (函 (z 为 然否) => 然否之归.{1} (函 (_ 为 然否) => 数) (v p) (eval rhs v) z 同于 eval rhs v) 然 (数等 p p) (eq_symm.{1} 然否 (数等 p p) 然 (数等自反 p)) (@自同.{1} 数 (eval rhs v)))
+                (eval_agree_below rhs p v w hAgree hSc))
+              (satisfies_bounded_agree p tl hTl v w hAgree hv))))
+    bound cs hBc)。
+
+// 5. Wall-4 严格分层定律：Sort (u + 1) 层校验 Sort u 对象层（层内可闭，层间不封）
+定 makeLayer.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 StratifiedLayer.{u} 曰
+  StratifiedLayer.mk.{u} α P。
+
+律 wall4_level_stratified.{u} (α 为 Sort u) (P 为 由 α 至 命) (x 为 α) (a b 为 Level)
+    (hEq 为 levelEq a b 同于 然) (hBridge 为 levelSemEq a b 即 P x)
+    (metaPred 为 由 StratifiedLayer.{u} 至 命) (hMeta 为 metaPred (makeLayer.{u} α P)) 为
+    并 (levelSemEq a b) (并 (P x) (metaPred (makeLayer.{u} α P))) 证
+  确 (令 hSem := levelEq_sound a b hEq、
+    @并证 (levelSemEq a b) (并 (P x) (metaPred (makeLayer.{u} α P))) hSem (@并证 (P x) (metaPred (makeLayer.{u} α P)) (hBridge hSem) hMeta))。
+
+// 6. 总束律（将全部主定理及其传递依赖锥纳入根验证闭环）
+律 层次代数总束 (P 为 命) (h 为 P) 为 P 证
+  确 (令 t0 := eval_imax_succ_eq_max、令 t1 := levelNorm_sound、令 t2 := levelEq_sound、
+    令 t3 := katk1_max_u_1_ne_1、令 t4 := katk1_u_ne_succ_u、
+    令 t5 := levelDep_bound、令 t6 := depChain_bound、令 t7 := strict_cycle_unsat、
+    令 t8 := cyclic_succ_unsat、令 t9 := mutual_cyclic_unsat、令 t10 := acyclic_sat、
+    令 t11 := @wall4_level_stratified.{0}、令 t12 := @wall4_level_stratified.{1}、
+    h)。

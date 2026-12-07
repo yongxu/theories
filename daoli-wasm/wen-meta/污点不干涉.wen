@@ -1,0 +1,514 @@
+// 《污点不干涉》—— Milestone M4 (2/5): FW2 Taint Lattice, U Isolation & Non-Interference
+// `Sort (u + 1)` verifies `Sort u` (`层内可闭，层间不封`), zero-axiom Lean 4 export, `goal_origin === "daoli-goal"`.
+序。
+
+// 0. 基础逻辑与辅助构造
+型 Option.{u} (α 为 Type u) 为 Type u 曰
+  none、
+  some (val 为 α)。
+
+型 List.{u} (α 为 Type u) 为 Type u 曰
+  nil、
+  cons (hd 为 α) (tl 为 List.{u} α)。
+
+定 InList.{u} (α 为 Type u) (x 为 α) (xs 为 List.{u} α) 为 命 曰
+  List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 命) 悖 (函 (h 为 α) (_ 为 List.{u} α) (ih 为 命) => 择 (@DEq.{u + 1} α x h) ih) xs。
+
+定 appendList.{u} (α 为 Type u) (xs ys 为 List.{u} α) 为 List.{u} α 曰
+  List.rec.{u, u + 1} α (函 (_ 为 List.{u} α) => List.{u} α) ys (函 (h 为 α) (_ 为 List.{u} α) (ih 为 List.{u} α) => List.cons.{u} α h ih) xs。
+
+型 StratifiedLayer.{u} 为 Sort (u + 1) 曰
+  mk (obj 为 Sort u) (valid 为 由 obj 至 命)。
+
+律 eq_subst.{u} (A 为 Sort u) (P 为 由 A 至 命) (x y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+
+律 eq_symm.{u} (A 为 Sort u) (x y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{u} A x))。
+
+律 eq_trans.{u} (A 为 Sort u) (x y z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+
+律 congr_arg.{u, v} (A 为 Sort u) (B 为 Sort v) (f 为 由 A 至 B) (x y 为 A) (h 为 x 同于 y) 为 f x 同于 f y 证
+  确 (eq_subst.{u} A (函 (z 为 A) => f x 同于 f z) x y h (@自同.{v} B (f x)))。
+
+律 fstP (A B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+
+律 sndP (A B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+
+律 否同然得悖 (h 为 否 同于 然) 为 悖 证
+  确 (@同之归.{1, 0} 然否 否 (函 (z 为 然否) (_ 为 否 同于 z) => 然否之归.{1} (函 (_ 为 然否) => 命) 固 悖 z) 固然 然 h)。
+
+律 option_none_ne_some.{u} (A 为 Type u) (x 为 A) (h 为 Option.none.{u} A 同于 Option.some.{u} A x) 为 悖 证
+  确 (@同之归.{u + 1, 0} (Option.{u} A) (Option.none.{u} A)
+    (函 (o 为 Option.{u} A) (_ 为 Option.none.{u} A 同于 o) => Option.rec.{u, 1} A (函 (_ 为 Option.{u} A) => 命) 固 (函 (_ 为 A) => 悖) o)
+    固然 (Option.some.{u} A x) h)。
+
+定 optionOr.{u} (A 为 Type u) (d 为 A) (o 为 Option.{u} A) 为 A 曰
+  Option.rec.{u, u + 1} A (函 (_ 为 Option.{u} A) => A) d (函 (x 为 A) => x) o。
+
+律 option_some_inj.{u} (A 为 Type u) (x y 为 A) (h 为 Option.some.{u} A x 同于 Option.some.{u} A y) 为 x 同于 y 证
+  确 (@同之归.{u + 1, 0} (Option.{u} A) (Option.some.{u} A x)
+    (函 (o 为 Option.{u} A) (_ 为 Option.some.{u} A x 同于 o) => x 同于 optionOr.{u} A x o)
+    (@自同.{u + 1} A x) (Option.some.{u} A y) h)。
+
+律 appendList_mem_left (α 为 Type 0) (x 为 α) (xs ys 为 List.{0} α) 为 InList.{0} α x xs 即 InList.{0} α x (appendList.{0} α xs ys) 证
+  归 xs、
+  · 入 hf、确 (悖之归 (函 (_ 为 悖) => InList.{0} α x ys) hf)、
+  · 入 hm、拆 hm 曰 ⟨heq | htl⟩、· 确 (左择 heq)、· 确 (右择 (ih htl))。
+
+律 appendList_mem_right (α 为 Type 0) (x 为 α) (xs ys 为 List.{0} α) 为 InList.{0} α x ys 即 InList.{0} α x (appendList.{0} α xs ys) 证
+  归 xs、· 入 hy、确 hy、· 入 hy、确 (右择 (ih hy))。
+
+律 appendList_mem_elim (α 为 Type 0) (x 为 α) (xs ys 为 List.{0} α) 为 InList.{0} α x (appendList.{0} α xs ys) 即 择 (InList.{0} α x xs) (InList.{0} α x ys) 证
+  归 xs、
+  · 入 hy、确 (右择 hy)、
+  · 入 hm、
+    拆 hm 曰 ⟨heq | htl⟩、
+    · 确 (左择 (左择 heq))、
+    · 拆 (ih htl) 曰 ⟨hl | hr⟩、· 确 (左择 (右择 hl))、· 确 (右择 hr)。
+
+// 1. FW2 污点分层归纳序（S1 <= S2 <= S3，U 绝对隔离）
+型 Stratum 为 型 曰
+  S1、S2、S3、U。
+
+型 StratumLe 为 由 Stratum 至 由 Stratum 至 命 曰
+  refl (s 为 Stratum) 为 StratumLe s s、
+  s1_s2 为 StratumLe Stratum.S1 Stratum.S2、
+  s2_s3 为 StratumLe Stratum.S2 Stratum.S3、
+  s1_s3 为 StratumLe Stratum.S1 Stratum.S3。
+
+定 isU (s 为 Stratum) 为 然否 曰
+  Stratum.rec.{1} (函 (_ 为 Stratum) => 然否) 否 否 否 然 s。
+
+构 TaintEffect 为 型 曰
+  stratum 为 Stratum、
+  offers 为 List.{0} 数、
+  effVars 为 List.{0} 数。
+
+定 cleanS1 为 TaintEffect 曰
+  TaintEffect.mk Stratum.S1 (List.nil.{0} 数) (List.nil.{0} 数)。
+
+定 readingU 为 TaintEffect 曰
+  TaintEffect.mk Stratum.U (List.nil.{0} 数) (List.nil.{0} 数)。
+
+定 forbidReadingU (e 为 TaintEffect) 为 然否 曰
+  然否之归.{1} (函 (_ 为 然否) => 然否) 然 否 (isU (TaintEffect.stratum e))。
+
+律 stratum_s1_ne_u (h 为 Stratum.S1 同于 Stratum.U) 为 悖 证
+  确 (@同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.U h)。
+
+律 stratum_s2_ne_u (h 为 Stratum.S2 同于 Stratum.U) 为 悖 证
+  确 (@同之归.{1, 0} Stratum Stratum.S2 (函 (z 为 Stratum) (_ 为 Stratum.S2 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 悖 固 悖 悖 z) 固然 Stratum.U h)。
+
+律 stratum_s3_ne_u (h 为 Stratum.S3 同于 Stratum.U) 为 悖 证
+  确 (@同之归.{1, 0} Stratum Stratum.S3 (函 (z 为 Stratum) (_ 为 Stratum.S3 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 悖 悖 固 悖 z) 固然 Stratum.U h)。
+
+律 stratum_split_U (s 为 Stratum) 为 择 (非 (s 同于 Stratum.U)) (s 同于 Stratum.U) 证
+  分 s、
+  · 确 (左择 stratum_s1_ne_u)、
+  · 确 (左择 stratum_s2_ne_u)、
+  · 确 (左择 stratum_s3_ne_u)、
+  · 确 (右择 (@自同.{1} Stratum Stratum.U))。
+
+律 stratum_nonU_rec (P 为 由 Stratum 至 命) (s 为 Stratum) (hs 为 非 (s 同于 Stratum.U)) (h1 为 P Stratum.S1) (h2 为 P Stratum.S2) (h3 为 P Stratum.S3) 为 P s 证
+  确 (Stratum.rec.{0} (函 (z 为 Stratum) => 非 (z 同于 Stratum.U) 即 P z)
+    (函 _ => h1) (函 _ => h2) (函 _ => h3)
+    (函 hu => 悖之归 (函 (_ 为 悖) => P Stratum.U) (hu (@自同.{1} Stratum Stratum.U)))
+    s hs)。
+
+律 stratum_ne_u_iff (a b 为 Stratum) (ha 为 非 (a 同于 Stratum.U)) (hb 为 非 (b 同于 Stratum.U)) 为 (a 同于 Stratum.U ↔ b 同于 Stratum.U) 证
+  立、· 入 h、确 (悖之归 (函 (_ 为 悖) => b 同于 Stratum.U) (ha h))、· 入 h、确 (悖之归 (函 (_ 为 悖) => a 同于 Stratum.U) (hb h))。
+
+律 isU_false_of_ne (s 为 Stratum) (h 为 非 (s 同于 Stratum.U)) 为 isU s 同于 否 证
+  确 (Stratum.rec.{0} (函 (z 为 Stratum) => 非 (z 同于 Stratum.U) 即 isU z 同于 否)
+    (函 _ => @自同.{1} 然否 否) (函 _ => @自同.{1} 然否 否) (函 _ => @自同.{1} 然否 否)
+    (函 hu => 悖之归 (函 (_ 为 悖) => 然 同于 否) (hu (@自同.{1} Stratum Stratum.U)))
+    s h)。
+
+律 isU_true_of_eq (s 为 Stratum) (h 为 s 同于 Stratum.U) 为 isU s 同于 然 证
+  确 (eq_subst.{1} Stratum (函 (z 为 Stratum) => isU z 同于 然) Stratum.U s (eq_symm.{1} Stratum s Stratum.U h) (@自同.{1} 然否 然))。
+
+律 forbidReadingU_iff (e 为 TaintEffect) 为 forbidReadingU e 同于 然 ↔ 非 (TaintEffect.stratum e 同于 Stratum.U) 证
+  分 e、
+  分 f0、
+  · 立、· 入 _ h、确 (stratum_s1_ne_u h)、· 入 _、自反、
+  · 立、· 入 _ h、确 (stratum_s2_ne_u h)、· 入 _、自反、
+  · 立、· 入 _ h、确 (stratum_s3_ne_u h)、· 入 _、自反、
+  · 立、· 入 hf _、确 (否同然得悖 hf)、· 入 hnu、确 (悖之归 (函 (_ 为 悖) => 否 同于 然) (hnu (@自同.{1} Stratum Stratum.U)))。
+
+律 stratumLe_u_isolated (a b 为 Stratum) (h 为 StratumLe a b) 为 (a 同于 Stratum.U ↔ b 同于 Stratum.U) 证
+  确 (StratumLe.rec (函 (x y 为 Stratum) (_ 为 StratumLe x y) => (x 同于 Stratum.U ↔ y 同于 Stratum.U))
+    (函 s => @并证 (s 同于 Stratum.U 即 s 同于 Stratum.U) (s 同于 Stratum.U 即 s 同于 Stratum.U) (函 p => p) (函 p => p))
+    (stratum_ne_u_iff Stratum.S1 Stratum.S2 stratum_s1_ne_u stratum_s2_ne_u)
+    (stratum_ne_u_iff Stratum.S2 Stratum.S3 stratum_s2_ne_u stratum_s3_ne_u)
+    (stratum_ne_u_iff Stratum.S1 Stratum.S3 stratum_s1_ne_u stratum_s3_ne_u)
+    a b h)。
+
+律 stratumLe_s2_elim (c 为 Stratum) (h 为 StratumLe Stratum.S2 c) 为 择 (c 同于 Stratum.S2) (c 同于 Stratum.S3) 证
+  确 (StratumLe.rec (函 (x y 为 Stratum) (_ 为 StratumLe x y) => x 同于 Stratum.S2 即 择 (y 同于 Stratum.S2) (y 同于 Stratum.S3))
+    (函 s hs => 左择 hs)
+    (函 h12 => 悖之归 (函 (_ 为 悖) => 择 (Stratum.S2 同于 Stratum.S2) (Stratum.S2 同于 Stratum.S3)) (@同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S2 h12))
+    (函 _ => 右择 (@自同.{1} Stratum Stratum.S3))
+    (函 h13 => 悖之归 (函 (_ 为 悖) => 择 (Stratum.S3 同于 Stratum.S2) (Stratum.S3 同于 Stratum.S3)) (@同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S2 h13))
+    Stratum.S2 c h (@自同.{1} Stratum Stratum.S2))。
+
+律 stratumLe_s3_elim (c 为 Stratum) (h 为 StratumLe Stratum.S3 c) 为 c 同于 Stratum.S3 证
+  确 (StratumLe.rec (函 (x y 为 Stratum) (_ 为 StratumLe x y) => x 同于 Stratum.S3 即 y 同于 Stratum.S3)
+    (函 s hs => hs)
+    (函 h13 => 悖之归 (函 (_ 为 悖) => Stratum.S2 同于 Stratum.S3) (@同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S3 h13))
+    (函 h23 => 悖之归 (函 (_ 为 悖) => Stratum.S3 同于 Stratum.S3) (@同之归.{1, 0} Stratum Stratum.S2 (函 (z 为 Stratum) (_ 为 Stratum.S2 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 悖 固 悖 悖 z) 固然 Stratum.S3 h23))
+    (函 h13 => 悖之归 (函 (_ 为 悖) => Stratum.S3 同于 Stratum.S3) (@同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S3 h13))
+    Stratum.S3 c h (@自同.{1} Stratum Stratum.S3))。
+
+律 stratumLe_trans (a b c 为 Stratum) (hab 为 StratumLe a b) (hbc 为 StratumLe b c) 为 StratumLe a c 证
+  确 (StratumLe.rec (函 (x y 为 Stratum) (_ 为 StratumLe x y) => StratumLe y c 即 StratumLe x c)
+    (函 _ h => h)
+    (函 hy => 择之归 (c 同于 Stratum.S2) (c 同于 Stratum.S3) (函 _ => StratumLe Stratum.S1 c)
+      (函 hc2 => eq_subst.{1} Stratum (StratumLe Stratum.S1) Stratum.S2 c (eq_symm.{1} Stratum c Stratum.S2 hc2) StratumLe.s1_s2)
+      (函 hc3 => eq_subst.{1} Stratum (StratumLe Stratum.S1) Stratum.S3 c (eq_symm.{1} Stratum c Stratum.S3 hc3) StratumLe.s1_s3)
+      (stratumLe_s2_elim c hy))
+    (函 hy => eq_subst.{1} Stratum (StratumLe Stratum.S2) Stratum.S3 c (eq_symm.{1} Stratum c Stratum.S3 (stratumLe_s3_elim c hy)) StratumLe.s2_s3)
+    (函 hy => eq_subst.{1} Stratum (StratumLe Stratum.S1) Stratum.S3 c (eq_symm.{1} Stratum c Stratum.S3 (stratumLe_s3_elim c hy)) StratumLe.s1_s3)
+    a b hab hbc)。
+
+// 2. TaintEffect 格序与孤立定理
+定 SubList (xs ys 为 List.{0} 数) 为 命 曰
+  凡 (x 为 数), InList.{0} 数 x xs 即 InList.{0} 数 x ys。
+
+定 TaintLe (a b 为 TaintEffect) 为 命 曰
+  并 (StratumLe (TaintEffect.stratum a) (TaintEffect.stratum b))
+    (非 (TaintEffect.stratum a 同于 Stratum.U) 即
+      并 (SubList (TaintEffect.offers a) (TaintEffect.offers b))
+        (SubList (TaintEffect.effVars a) (TaintEffect.effVars b)))。
+
+律 taintLe_u_isolated (a b 为 TaintEffect) (h 为 TaintLe a b) 为 (TaintEffect.stratum a 同于 Stratum.U ↔ TaintEffect.stratum b 同于 Stratum.U) 证
+  确 (stratumLe_u_isolated (TaintEffect.stratum a) (TaintEffect.stratum b) (fstP _ _ h))。
+
+律 taintLe_refl (a 为 TaintEffect) 为 TaintLe a a 证
+  确 (@并证 (StratumLe (TaintEffect.stratum a) (TaintEffect.stratum a))
+    (非 (TaintEffect.stratum a 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers a) (TaintEffect.offers a)) (SubList (TaintEffect.effVars a) (TaintEffect.effVars a)))
+    (StratumLe.refl (TaintEffect.stratum a))
+    (函 _ => @并证 (SubList (TaintEffect.offers a) (TaintEffect.offers a)) (SubList (TaintEffect.effVars a) (TaintEffect.effVars a)) (函 _ hx => hx) (函 _ hx => hx)))。
+
+律 taintLe_trans (a b c 为 TaintEffect) (hab 为 TaintLe a b) (hbc 为 TaintLe b c) 为 TaintLe a c 证
+  拆 hab 曰 ⟨hs1, ht1⟩、
+  拆 hbc 曰 ⟨hs2, ht2⟩、
+  确 (@并证 (StratumLe (TaintEffect.stratum a) (TaintEffect.stratum c))
+    (非 (TaintEffect.stratum a 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers a) (TaintEffect.offers c)) (SubList (TaintEffect.effVars a) (TaintEffect.effVars c)))
+    (stratumLe_trans (TaintEffect.stratum a) (TaintEffect.stratum b) (TaintEffect.stratum c) hs1 hs2)
+    (函 (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) =>
+      令 hb := 函 (hbu 为 TaintEffect.stratum b 同于 Stratum.U) => ha (sndP _ _ (stratumLe_u_isolated (TaintEffect.stratum a) (TaintEffect.stratum b) hs1) hbu)、
+      令 p1 := ht1 ha、
+      令 p2 := ht2 hb、
+      @并证 (SubList (TaintEffect.offers a) (TaintEffect.offers c)) (SubList (TaintEffect.effVars a) (TaintEffect.effVars c))
+        (函 z hz => fstP _ _ p2 z (fstP _ _ p1 z hz))
+        (函 z hz => sndP _ _ p2 z (sndP _ _ p1 z hz))))。
+
+律 cleanS1_bot (a 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) 为 TaintLe cleanS1 a 证
+  确 (@并证 (StratumLe Stratum.S1 (TaintEffect.stratum a))
+    (非 (Stratum.S1 同于 Stratum.U) 即 并 (SubList (List.nil.{0} 数) (TaintEffect.offers a)) (SubList (List.nil.{0} 数) (TaintEffect.effVars a)))
+    (Stratum.rec.{0} (函 (s 为 Stratum) => 非 (s 同于 Stratum.U) 即 StratumLe Stratum.S1 s)
+      (函 _ => StratumLe.refl Stratum.S1) (函 _ => StratumLe.s1_s2) (函 _ => StratumLe.s1_s3)
+      (函 hu => 悖之归 (函 (_ 为 悖) => StratumLe Stratum.S1 Stratum.U) (hu (@自同.{1} Stratum Stratum.U)))
+      (TaintEffect.stratum a) ha)
+    (函 _ => @并证 (SubList (List.nil.{0} 数) (TaintEffect.offers a)) (SubList (List.nil.{0} 数) (TaintEffect.effVars a))
+      (函 x hf => 悖之归 (函 (_ 为 悖) => InList.{0} 数 x (TaintEffect.offers a)) hf)
+      (函 x hf => 悖之归 (函 (_ 为 悖) => InList.{0} 数 x (TaintEffect.effVars a)) hf)))。
+
+律 no_s1_le_u (os es 为 List.{0} 数) 为 非 (TaintLe (TaintEffect.mk Stratum.S1 os es) readingU) 证
+  入 h、确 (stratum_s1_ne_u (sndP _ _ (taintLe_u_isolated (TaintEffect.mk Stratum.S1 os es) readingU h) (@自同.{1} Stratum Stratum.U)))。
+
+// 3. 污点并（joinTaint）与单调性、S1 洁净晋升防御、U 混入拒收
+定 isEmptyNat (xs 为 List.{0} 数) 为 然否 曰
+  List.rec.{0, 1} 数 (函 (_ 为 List.{0} 数) => 然否) 然 (函 (_ 为 数) (_ 为 List.{0} 数) (_ 为 然否) => 否) xs。
+
+定 maxStratum (s t 为 Stratum) 为 Stratum 曰
+  Stratum.rec.{1} (函 (_ 为 Stratum) => 由 Stratum 至 Stratum)
+    (函 (b 为 Stratum) => b)
+    (Stratum.rec.{1} (函 (_ 为 Stratum) => Stratum) Stratum.S2 Stratum.S2 Stratum.S3 Stratum.U)
+    (Stratum.rec.{1} (函 (_ 为 Stratum) => Stratum) Stratum.S3 Stratum.S3 Stratum.S3 Stratum.U)
+    (函 (_ 为 Stratum) => Stratum.U)
+    s t。
+
+定 promoteStratum (s 为 Stratum) (os 为 List.{0} 数) 为 Stratum 曰
+  Stratum.rec.{1} (函 (_ 为 Stratum) => Stratum)
+    (然否之归.{1} (函 (_ 为 然否) => Stratum) Stratum.S2 Stratum.S1 (isEmptyNat os))
+    Stratum.S2 Stratum.S3 Stratum.U s。
+
+定 joined (a b 为 TaintEffect) 为 TaintEffect 曰
+  TaintEffect.mk
+    (promoteStratum (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b)))
+    (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b))
+    (appendList.{0} 数 (TaintEffect.effVars a) (TaintEffect.effVars b))。
+
+定 joinTaint (a b 为 TaintEffect) 为 Option.{0} TaintEffect 曰
+  然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect)
+    (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect)
+      (Option.some.{0} TaintEffect (joined a b))
+      (Option.none.{0} TaintEffect)
+      (isU (TaintEffect.stratum b)))
+    (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect)
+      (Option.none.{0} TaintEffect)
+      (Option.some.{0} TaintEffect readingU)
+      (isU (TaintEffect.stratum b)))
+    (isU (TaintEffect.stratum a))。
+
+律 maxStratum_le_left (s t 为 Stratum) (hs 为 非 (s 同于 Stratum.U)) (ht 为 非 (t 同于 Stratum.U)) 为 StratumLe s (maxStratum s t) 证
+  确 (stratum_nonU_rec (函 (x 为 Stratum) => StratumLe x (maxStratum x t)) s hs
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe Stratum.S1 y) t ht (StratumLe.refl Stratum.S1) StratumLe.s1_s2 StratumLe.s1_s3)
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe Stratum.S2 (maxStratum Stratum.S2 y)) t ht (StratumLe.refl Stratum.S2) (StratumLe.refl Stratum.S2) StratumLe.s2_s3)
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe Stratum.S3 (maxStratum Stratum.S3 y)) t ht (StratumLe.refl Stratum.S3) (StratumLe.refl Stratum.S3) (StratumLe.refl Stratum.S3)))。
+
+律 maxStratum_le_right (s t 为 Stratum) (hs 为 非 (s 同于 Stratum.U)) (ht 为 非 (t 同于 Stratum.U)) 为 StratumLe t (maxStratum s t) 证
+  确 (stratum_nonU_rec (函 (x 为 Stratum) => StratumLe t (maxStratum x t)) s hs
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe y y) t ht (StratumLe.refl Stratum.S1) (StratumLe.refl Stratum.S2) (StratumLe.refl Stratum.S3))
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe y (maxStratum Stratum.S2 y)) t ht StratumLe.s1_s2 (StratumLe.refl Stratum.S2) (StratumLe.refl Stratum.S3))
+    (stratum_nonU_rec (函 (y 为 Stratum) => StratumLe y (maxStratum Stratum.S3 y)) t ht StratumLe.s1_s3 StratumLe.s2_s3 (StratumLe.refl Stratum.S3)))。
+
+律 maxStratum_lub (s t u 为 Stratum) (hs 为 StratumLe s u) (ht 为 StratumLe t u) 为 StratumLe (maxStratum s t) u 证
+  确 (Stratum.rec.{0} (函 (x 为 Stratum) => 凡 (y 为 Stratum), StratumLe x u 即 StratumLe y u 即 StratumLe (maxStratum x y) u)
+    (函 y _ hy => hy)
+    (函 y hx hy => Stratum.rec.{0} (函 (z 为 Stratum) => StratumLe z u 即 StratumLe (maxStratum Stratum.S2 z) u)
+      (函 _ => hx) (函 _ => hx) (函 hz => hz) (函 hz => hz) y hy)
+    (函 y hx hy => Stratum.rec.{0} (函 (z 为 Stratum) => StratumLe z u 即 StratumLe (maxStratum Stratum.S3 z) u)
+      (函 _ => hx) (函 _ => hx) (函 _ => hx) (函 hz => hz) y hy)
+    (函 _ hx _ => hx)
+    s t hs ht)。
+
+律 promote_le (s 为 Stratum) (os 为 List.{0} 数) 为 StratumLe s (promoteStratum s os) 证
+  分 s、
+  · 确 (List.rec.{0, 0} 数 (函 (xs 为 List.{0} 数) => StratumLe Stratum.S1 (promoteStratum Stratum.S1 xs)) (StratumLe.refl Stratum.S1) (函 _ _ _ => StratumLe.s1_s2) os)、
+  · 确 (StratumLe.refl Stratum.S2)、
+  · 确 (StratumLe.refl Stratum.S3)、
+  · 确 (StratumLe.refl Stratum.U)。
+
+定 wfEffect (e 为 TaintEffect) 为 命 曰
+  TaintEffect.stratum e 同于 Stratum.S1 即 TaintEffect.offers e 同于 List.nil.{0} 数。
+
+律 raw_s2_offer_cannot_enter_s1 (e 为 TaintEffect) (x 为 数) (hx 为 InList.{0} 数 x (TaintEffect.offers e)) (hwf 为 wfEffect e) 为 非 (TaintEffect.stratum e 同于 Stratum.S1) 证
+  入 hs1、确 (eq_subst.{1} (List.{0} 数) (函 (os 为 List.{0} 数) => InList.{0} 数 x os 即 悖) (List.nil.{0} 数) (TaintEffect.offers e) (eq_symm.{1} (List.{0} 数) _ _ (hwf hs1)) (函 (h 为 悖) => h) hx)。
+
+律 promote_lub_of_wf (s 为 Stratum) (d 为 TaintEffect) (os 为 List.{0} 数)
+    (hs 为 StratumLe s (TaintEffect.stratum d))
+    (hd_ne_u 为 非 (TaintEffect.stratum d 同于 Stratum.U))
+    (hwf 为 wfEffect d)
+    (hsub 为 SubList os (TaintEffect.offers d)) 为
+    StratumLe (promoteStratum s os) (TaintEffect.stratum d) 证
+  确 (Stratum.rec.{0} (函 (sx 为 Stratum) => StratumLe sx (TaintEffect.stratum d) 即 StratumLe (promoteStratum sx os) (TaintEffect.stratum d))
+    (函 h1 => List.rec.{0, 0} 数 (函 (xs 为 List.{0} 数) => SubList xs (TaintEffect.offers d) 即 StratumLe (promoteStratum Stratum.S1 xs) (TaintEffect.stratum d))
+      (函 _ => h1)
+      (函 hd _ _ hxs =>
+        令 hne_s1 := raw_s2_offer_cannot_enter_s1 d hd (hxs hd (左择 (@自同.{1} 数 hd))) hwf、
+        Stratum.rec.{0} (函 (sd 为 Stratum) => 非 (sd 同于 Stratum.U) 即 非 (sd 同于 Stratum.S1) 即 StratumLe Stratum.S2 sd)
+          (函 _ hs1 => 悖之归 (函 (_ 为 悖) => StratumLe Stratum.S2 Stratum.S1) (hs1 (@自同.{1} Stratum Stratum.S1)))
+          (函 _ _ => StratumLe.refl Stratum.S2)
+          (函 _ _ => StratumLe.s2_s3)
+          (函 hu _ => 悖之归 (函 (_ 为 悖) => StratumLe Stratum.S2 Stratum.U) (hu (@自同.{1} Stratum Stratum.U)))
+          (TaintEffect.stratum d) hd_ne_u hne_s1)
+      os hsub)
+    (函 h2 => h2) (函 h3 => h3) (函 hu => hu)
+    s hs)。
+
+律 join_u_mix_none_left (a b 为 TaintEffect) (ha 为 TaintEffect.stratum a 同于 Stratum.U) (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U)) 为 joinTaint a b 同于 Option.none.{0} TaintEffect 证
+  确 (eq_trans.{1} (Option.{0} TaintEffect) (joinTaint a b)
+    (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))
+    (Option.none.{0} TaintEffect)
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b))) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))) (isU (TaintEffect.stratum a)) 然 (isU_true_of_eq (TaintEffect.stratum a) ha))
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU)) (isU (TaintEffect.stratum b)) 否 (isU_false_of_ne (TaintEffect.stratum b) hb)))。
+
+律 join_u_mix_none_right (a b 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) (hb 为 TaintEffect.stratum b 同于 Stratum.U) 为 joinTaint a b 同于 Option.none.{0} TaintEffect 证
+  确 (eq_trans.{1} (Option.{0} TaintEffect) (joinTaint a b)
+    (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b)))
+    (Option.none.{0} TaintEffect)
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b))) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))) (isU (TaintEffect.stratum a)) 否 (isU_false_of_ne (TaintEffect.stratum a) ha))
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect)) (isU (TaintEffect.stratum b)) 然 (isU_true_of_eq (TaintEffect.stratum b) hb)))。
+
+律 join_uu_some (a b 为 TaintEffect) (ha 为 TaintEffect.stratum a 同于 Stratum.U) (hb 为 TaintEffect.stratum b 同于 Stratum.U) 为 joinTaint a b 同于 Option.some.{0} TaintEffect readingU 证
+  确 (eq_trans.{1} (Option.{0} TaintEffect) (joinTaint a b)
+    (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))
+    (Option.some.{0} TaintEffect readingU)
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b))) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))) (isU (TaintEffect.stratum a)) 然 (isU_true_of_eq (TaintEffect.stratum a) ha))
+    (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU)) (isU (TaintEffect.stratum b)) 然 (isU_true_of_eq (TaintEffect.stratum b) hb)))。
+
+律 join_nonU_joined_eq (a b c 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U)) (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 joined a b 同于 c 证
+  确 (option_some_inj.{0} TaintEffect (joined a b) c
+    (eq_trans.{1} (Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (joinTaint a b) (Option.some.{0} TaintEffect c)
+      (eq_symm.{1} (Option.{0} TaintEffect) _ _
+        (eq_trans.{1} (Option.{0} TaintEffect) (joinTaint a b)
+          (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b)))
+          (Option.some.{0} TaintEffect (joined a b))
+          (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect) (isU (TaintEffect.stratum b))) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (isU (TaintEffect.stratum b)))) (isU (TaintEffect.stratum a)) 否 (isU_false_of_ne (TaintEffect.stratum a) ha))
+          (congr_arg.{1, 1} 然否 (Option.{0} TaintEffect) (然否之归.{1} (函 (_ 为 然否) => Option.{0} TaintEffect) (Option.some.{0} TaintEffect (joined a b)) (Option.none.{0} TaintEffect)) (isU (TaintEffect.stratum b)) 否 (isU_false_of_ne (TaintEffect.stratum b) hb))))
+      hjoin))。
+
+律 join_nonU_left (a b c 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U)) (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 TaintLe a c 证
+  确 (eq_subst.{1} TaintEffect (TaintLe a) (joined a b) c (join_nonU_joined_eq a b c ha hb hjoin)
+    (@并证 (StratumLe (TaintEffect.stratum a) (TaintEffect.stratum (joined a b)))
+      (非 (TaintEffect.stratum a 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers a) (TaintEffect.offers (joined a b))) (SubList (TaintEffect.effVars a) (TaintEffect.effVars (joined a b))))
+      (stratumLe_trans (TaintEffect.stratum a) (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) (TaintEffect.stratum (joined a b))
+        (maxStratum_le_left (TaintEffect.stratum a) (TaintEffect.stratum b) ha hb)
+        (promote_le (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b))))
+      (函 _ => @并证 (SubList (TaintEffect.offers a) (TaintEffect.offers (joined a b))) (SubList (TaintEffect.effVars a) (TaintEffect.effVars (joined a b)))
+        (函 z hz => appendList_mem_left 数 z (TaintEffect.offers a) (TaintEffect.offers b) hz)
+        (函 z hz => appendList_mem_left 数 z (TaintEffect.effVars a) (TaintEffect.effVars b) hz))))。
+
+律 join_nonU_right (a b c 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U)) (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 TaintLe b c 证
+  确 (eq_subst.{1} TaintEffect (TaintLe b) (joined a b) c (join_nonU_joined_eq a b c ha hb hjoin)
+    (@并证 (StratumLe (TaintEffect.stratum b) (TaintEffect.stratum (joined a b)))
+      (非 (TaintEffect.stratum b 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers b) (TaintEffect.offers (joined a b))) (SubList (TaintEffect.effVars b) (TaintEffect.effVars (joined a b))))
+      (stratumLe_trans (TaintEffect.stratum b) (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) (TaintEffect.stratum (joined a b))
+        (maxStratum_le_right (TaintEffect.stratum a) (TaintEffect.stratum b) ha hb)
+        (promote_le (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b))))
+      (函 _ => @并证 (SubList (TaintEffect.offers b) (TaintEffect.offers (joined a b))) (SubList (TaintEffect.effVars b) (TaintEffect.effVars (joined a b)))
+        (函 z hz => appendList_mem_right 数 z (TaintEffect.offers a) (TaintEffect.offers b) hz)
+        (函 z hz => appendList_mem_right 数 z (TaintEffect.effVars a) (TaintEffect.effVars b) hz))))。
+
+律 join_nonU_both (a b c 为 TaintEffect) (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U)) (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U)) (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 并 (TaintLe a c) (TaintLe b c) 证
+  确 (@并证 (TaintLe a c) (TaintLe b c) (join_nonU_left a b c ha hb hjoin) (join_nonU_right a b c ha hb hjoin))。
+
+律 u_le_readingU (x 为 TaintEffect) (hx 为 TaintEffect.stratum x 同于 Stratum.U) 为 TaintLe x readingU 证
+  确 (@并证 (StratumLe (TaintEffect.stratum x) Stratum.U)
+    (非 (TaintEffect.stratum x 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers x) (List.nil.{0} 数)) (SubList (TaintEffect.effVars x) (List.nil.{0} 数)))
+    (eq_subst.{1} Stratum (函 (z 为 Stratum) => StratumLe z Stratum.U) Stratum.U (TaintEffect.stratum x) (eq_symm.{1} Stratum _ _ hx) (StratumLe.refl Stratum.U))
+    (函 hnu => 悖之归 (函 (_ 为 悖) => 并 (SubList (TaintEffect.offers x) (List.nil.{0} 数)) (SubList (TaintEffect.effVars x) (List.nil.{0} 数))) (hnu hx)))。
+
+律 join_le_both (a b c 为 TaintEffect) (h 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 并 (TaintLe a c) (TaintLe b c) 证
+  拆 (stratum_split_U (TaintEffect.stratum a)) 曰 ⟨ha_n | ha_u⟩、
+  · 拆 (stratum_split_U (TaintEffect.stratum b)) 曰 ⟨hb_n | hb_u⟩、
+    · 确 (join_nonU_both a b c ha_n hb_n h)、
+    · 确 (悖之归 (函 (_ 为 悖) => 并 (TaintLe a c) (TaintLe b c)) (option_none_ne_some.{0} TaintEffect c (eq_trans.{1} (Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (joinTaint a b) (Option.some.{0} TaintEffect c) (eq_symm.{1} (Option.{0} TaintEffect) _ _ (join_u_mix_none_right a b ha_n hb_u)) h)))、
+  · 拆 (stratum_split_U (TaintEffect.stratum b)) 曰 ⟨hb_n | hb_u⟩、
+    · 确 (悖之归 (函 (_ 为 悖) => 并 (TaintLe a c) (TaintLe b c)) (option_none_ne_some.{0} TaintEffect c (eq_trans.{1} (Option.{0} TaintEffect) (Option.none.{0} TaintEffect) (joinTaint a b) (Option.some.{0} TaintEffect c) (eq_symm.{1} (Option.{0} TaintEffect) _ _ (join_u_mix_none_left a b ha_u hb_n)) h)))、
+    · 确 (eq_subst.{1} TaintEffect (函 (v 为 TaintEffect) => 并 (TaintLe a v) (TaintLe b v)) readingU c
+        (option_some_inj.{0} TaintEffect readingU c (eq_trans.{1} (Option.{0} TaintEffect) (Option.some.{0} TaintEffect readingU) (joinTaint a b) (Option.some.{0} TaintEffect c) (eq_symm.{1} (Option.{0} TaintEffect) _ _ (join_uu_some a b ha_u hb_u)) h))
+        (@并证 (TaintLe a readingU) (TaintLe b readingU) (u_le_readingU a ha_u) (u_le_readingU b hb_u)))。
+
+律 join_le_left (a b c 为 TaintEffect) (h 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 TaintLe a c 证
+  确 (fstP (TaintLe a c) (TaintLe b c) (join_le_both a b c h))。
+
+律 join_le_right (a b c 为 TaintEffect) (h 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) 为 TaintLe b c 证
+  确 (sndP (TaintLe a c) (TaintLe b c) (join_le_both a b c h))。
+
+律 s2_promote_blocks_s1 (a b c 为 TaintEffect) (x 为 数) (hx 为 InList.{0} 数 x (TaintEffect.offers a)) (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c) (hwf 为 wfEffect c) 为 非 (TaintEffect.stratum c 同于 Stratum.S1) 证
+  入 hs1、
+  确 (令 hle := join_le_left a b c hjoin、
+    令 hc_ne_u := 函 (hu 为 TaintEffect.stratum c 同于 Stratum.U) => stratum_s1_ne_u (eq_trans.{1} Stratum Stratum.S1 (TaintEffect.stratum c) Stratum.U (eq_symm.{1} Stratum _ _ hs1) hu)、
+    令 ha_ne_u := 函 (hu 为 TaintEffect.stratum a 同于 Stratum.U) => hc_ne_u (fstP _ _ (taintLe_u_isolated a c hle) hu)、
+    raw_s2_offer_cannot_enter_s1 c x (fstP _ _ (sndP _ _ hle ha_ne_u) x hx) hwf hs1)。
+
+律 join_nonU_lub (a b c d 为 TaintEffect)
+    (ha 为 非 (TaintEffect.stratum a 同于 Stratum.U))
+    (hb 为 非 (TaintEffect.stratum b 同于 Stratum.U))
+    (hjoin 为 joinTaint a b 同于 Option.some.{0} TaintEffect c)
+    (had 为 TaintLe a d)
+    (hbd 为 TaintLe b d)
+    (hwfd 为 wfEffect d) 为 TaintLe c d 证
+  拆 had 曰 ⟨rsa, hta⟩、
+  拆 hbd 曰 ⟨rsb, htb⟩、
+  确 (令 hd := 函 (hdu 为 TaintEffect.stratum d 同于 Stratum.U) => ha (sndP _ _ (stratumLe_u_isolated (TaintEffect.stratum a) (TaintEffect.stratum d) rsa) hdu)、
+    令 pa := hta ha、
+    令 pb := htb hb、
+    令 hoff := 函 (z 为 数) (hz 为 InList.{0} 数 z (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b))) =>
+      择之归 (InList.{0} 数 z (TaintEffect.offers a)) (InList.{0} 数 z (TaintEffect.offers b)) (函 _ => InList.{0} 数 z (TaintEffect.offers d))
+        (fstP _ _ pa z) (fstP _ _ pb z) (appendList_mem_elim 数 z (TaintEffect.offers a) (TaintEffect.offers b) hz)、
+    令 heff := 函 (z 为 数) (hz 为 InList.{0} 数 z (appendList.{0} 数 (TaintEffect.effVars a) (TaintEffect.effVars b))) =>
+      择之归 (InList.{0} 数 z (TaintEffect.effVars a)) (InList.{0} 数 z (TaintEffect.effVars b)) (函 _ => InList.{0} 数 z (TaintEffect.effVars d))
+        (sndP _ _ pa z) (sndP _ _ pb z) (appendList_mem_elim 数 z (TaintEffect.effVars a) (TaintEffect.effVars b) hz)、
+    eq_subst.{1} TaintEffect (函 (v 为 TaintEffect) => TaintLe v d) (joined a b) c (join_nonU_joined_eq a b c ha hb hjoin)
+      (@并证 (StratumLe (TaintEffect.stratum (joined a b)) (TaintEffect.stratum d))
+        (非 (TaintEffect.stratum (joined a b) 同于 Stratum.U) 即 并 (SubList (TaintEffect.offers (joined a b)) (TaintEffect.offers d)) (SubList (TaintEffect.effVars (joined a b)) (TaintEffect.effVars d)))
+        (promote_lub_of_wf (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) d (appendList.{0} 数 (TaintEffect.offers a) (TaintEffect.offers b))
+          (maxStratum_lub (TaintEffect.stratum a) (TaintEffect.stratum b) (TaintEffect.stratum d) rsa rsb) hd hwfd hoff)
+        (函 _ => @并证 (SubList (TaintEffect.offers (joined a b)) (TaintEffect.offers d)) (SubList (TaintEffect.effVars (joined a b)) (TaintEffect.effVars d)) hoff heff)))。
+
+// 4. 非干涉（Non-Interference）与环境投影隔离
+定 数同 (a b 为 数) 为 然否 曰
+  DNat.rec.{1} (函 (_ 为 数) => 由 数 至 然否)
+    (函 (y 为 数) => DNat.rec.{1} (函 (_ 为 数) => 然否) 然 (函 (_ 为 数) (_ 为 然否) => 否) y)
+    (函 (_ 为 数) (ih 为 由 数 至 然否) (y 为 数) => DNat.rec.{1} (函 (_ 为 数) => 然否) 否 (函 (y' 为 数) (_ 为 然否) => ih y') y)
+    a b。
+
+构 EnvEntry 为 型 曰
+  name 为 数、
+  stratum 为 Stratum、
+  payload 为 数。
+
+定 isCleanS1Stratum (s 为 Stratum) 为 然否 曰
+  Stratum.rec.{1} (函 (_ 为 Stratum) => 然否) 然 否 否 否 s。
+
+定 projectS1 (g 为 List.{0} EnvEntry) 为 List.{0} EnvEntry 曰
+  List.rec.{0, 1} EnvEntry (函 (_ 为 List.{0} EnvEntry) => List.{0} EnvEntry)
+    (List.nil.{0} EnvEntry)
+    (函 (e 为 EnvEntry) (_ 为 List.{0} EnvEntry) (ih 为 List.{0} EnvEntry) =>
+      然否之归.{1} (函 (_ 为 然否) => List.{0} EnvEntry) ih (List.cons.{0} EnvEntry e ih) (isCleanS1Stratum (EnvEntry.stratum e)))
+    g。
+
+定 lookupCleanS1 (g 为 List.{0} EnvEntry) (q 为 数) 为 数 曰
+  List.rec.{0, 1} EnvEntry (函 (_ 为 List.{0} EnvEntry) => 数)
+    0
+    (函 (e 为 EnvEntry) (_ 为 List.{0} EnvEntry) (ih 为 数) =>
+      然否之归.{1} (函 (_ 为 然否) => 数) ih (EnvEntry.payload e) (数同 q (EnvEntry.name e)))
+    (projectS1 g)。
+
+定 EnvAgreeS1 (g1 g2 为 List.{0} EnvEntry) 为 命 曰
+  projectS1 g1 同于 projectS1 g2。
+
+律 s1_noninterference_of_s2_s3_offers (g1 g2 为 List.{0} EnvEntry) (hagree 为 EnvAgreeS1 g1 g2) (q 为 数) 为
+    lookupCleanS1 g1 q 同于 lookupCleanS1 g2 q 证
+  确 (congr_arg.{1, 1} (List.{0} EnvEntry) 数
+    (函 (xs 为 List.{0} EnvEntry) =>
+      List.rec.{0, 1} EnvEntry (函 (_ 为 List.{0} EnvEntry) => 数) 0
+        (函 (e 为 EnvEntry) (_ 为 List.{0} EnvEntry) (ih 为 数) =>
+          然否之归.{1} (函 (_ 为 然否) => 数) ih (EnvEntry.payload e) (数同 q (EnvEntry.name e)))
+        xs)
+    (projectS1 g1) (projectS1 g2) hagree)。
+
+律 push_s2_s3_u_preserves_s1 (e 为 EnvEntry) (hnon 为 非 (EnvEntry.stratum e 同于 Stratum.S1)) (g 为 List.{0} EnvEntry) 为
+    EnvAgreeS1 (List.cons.{0} EnvEntry e g) g 证
+  确 (EnvEntry.rec.{0} (函 (x 为 EnvEntry) => 非 (EnvEntry.stratum x 同于 Stratum.S1) 即 projectS1 (List.cons.{0} EnvEntry x g) 同于 projectS1 g)
+    (函 (n 为 数) (s 为 Stratum) (p 为 数) =>
+      Stratum.rec.{0} (函 (z 为 Stratum) => 非 (z 同于 Stratum.S1) 即 projectS1 (List.cons.{0} EnvEntry (EnvEntry.mk n z p) g) 同于 projectS1 g)
+        (函 hs1 => 悖之归 (函 (_ 为 悖) => List.cons.{0} EnvEntry (EnvEntry.mk n Stratum.S1 p) (projectS1 g) 同于 projectS1 g) (hs1 (@自同.{1} Stratum Stratum.S1)))
+        (函 _ => @自同.{1} (List.{0} EnvEntry) (projectS1 g))
+        (函 _ => @自同.{1} (List.{0} EnvEntry) (projectS1 g))
+        (函 _ => @自同.{1} (List.{0} EnvEntry) (projectS1 g))
+        s)
+    e hnon)。
+
+律 s1_lookup_indep_of_s2_s3_offer (e 为 EnvEntry) (hs 为 择 (EnvEntry.stratum e 同于 Stratum.S2) (EnvEntry.stratum e 同于 Stratum.S3)) (g 为 List.{0} EnvEntry) (q 为 数) 为
+    lookupCleanS1 (List.cons.{0} EnvEntry e g) q 同于 lookupCleanS1 g q 证
+  确 (s1_noninterference_of_s2_s3_offers (List.cons.{0} EnvEntry e g) g
+    (push_s2_s3_u_preserves_s1 e
+      (函 hs1 =>
+        择之归 (EnvEntry.stratum e 同于 Stratum.S2) (EnvEntry.stratum e 同于 Stratum.S3) (函 _ => 悖)
+          (函 hs2 => @同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S2 (eq_trans.{1} Stratum Stratum.S1 (EnvEntry.stratum e) Stratum.S2 (eq_symm.{1} Stratum _ _ hs1) hs2))
+          (函 hs3 => @同之归.{1, 0} Stratum Stratum.S1 (函 (z 为 Stratum) (_ 为 Stratum.S1 同于 z) => Stratum.rec.{1} (函 (_ 为 Stratum) => 命) 固 悖 悖 悖 z) 固然 Stratum.S3 (eq_trans.{1} Stratum Stratum.S1 (EnvEntry.stratum e) Stratum.S3 (eq_symm.{1} Stratum _ _ hs1) hs3))
+          hs)
+      g)
+    q)。
+
+// 5. 四墙分层判定（Sort (u + 1) 验证 Sort u）与总束
+定 MetaTaintClean.{u} (L 为 StratifiedLayer.{u}) (e 为 TaintEffect) 为 命 曰
+  并 (forbidReadingU e 同于 然) (并 (TaintLe cleanS1 e) (TaintEffect.stratum e 同于 Stratum.S1))。
+
+律 wall4_taint_stratified.{u} (L 为 StratifiedLayer.{u}) (e 为 TaintEffect) (he 为 MetaTaintClean.{u} L e) (g1 g2 为 List.{0} EnvEntry) (hg 为 EnvAgreeS1 g1 g2) (q 为 数) 为
+    并 (非 (TaintEffect.stratum e 同于 Stratum.U)) (lookupCleanS1 g1 q 同于 lookupCleanS1 g2 q) 证
+  确 (并证 (fstP (forbidReadingU e 同于 然 即 非 (TaintEffect.stratum e 同于 Stratum.U)) (非 (TaintEffect.stratum e 同于 Stratum.U) 即 forbidReadingU e 同于 然) (forbidReadingU_iff e) (fstP _ _ he))
+    (s1_noninterference_of_s2_s3_offers g1 g2 hg q))。
+
+律 污点不干涉总束 (P 为 命) (h 为 P) 为 P 证
+  确 (令 t0 := forbidReadingU_iff、
+    令 t1 := taintLe_refl、
+    令 t2 := taintLe_trans、
+    令 t3 := join_le_both、
+    令 t4 := join_nonU_lub、
+    令 t5 := s2_promote_blocks_s1、
+    令 t6 := s1_noninterference_of_s2_s3_offers、
+    令 t7 := push_s2_s3_u_preserves_s1、
+    令 t8 := s1_lookup_indep_of_s2_s3_offer、
+    令 t9 := @wall4_taint_stratified.{0}、
+    令 t10 := @wall4_taint_stratified.{1}、
+    h)。
