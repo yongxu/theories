@@ -230,6 +230,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "K3.And",
     },
     WenAtomSpec {
+        glyph: "并",
+        role: AtomRole::FunctionConnective,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K3.And",
+    },
+    WenAtomSpec {
         glyph: "与",
         role: AtomRole::FunctionConnective,
         stratum: Stratum::S1,
@@ -1077,6 +1084,27 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "WML.MetaChoice",
     },
     WenAtomSpec {
+        glyph: "择",
+        role: AtomRole::UnfoldingRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K3.Or",
+    },
+    WenAtomSpec {
+        glyph: "继",
+        role: AtomRole::UnfoldingRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "Nat.Succ",
+    },
+    WenAtomSpec {
+        glyph: "加",
+        role: AtomRole::UnfoldingRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "Nat.Add",
+    },
+    WenAtomSpec {
         glyph: "道",
         role: AtomRole::CarrierRoot,
         stratum: Stratum::S1,
@@ -1343,6 +1371,13 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "K1.False",
     },
     WenAtomSpec {
+        glyph: "否",
+        role: AtomRole::PolarityRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K1.False",
+    },
+    WenAtomSpec {
         glyph: "伪",
         role: AtomRole::PolarityRoot,
         stratum: Stratum::S1,
@@ -1469,6 +1504,20 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         combinator_hint: "LD3.YongMean",
     },
     WenAtomSpec {
+        glyph: "固",
+        role: AtomRole::PolarityRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K1.UnitProp",
+    },
+    WenAtomSpec {
+        glyph: "悖",
+        role: AtomRole::PolarityRoot,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K1.Absurd",
+    },
+    WenAtomSpec {
         glyph: "己",
         role: AtomRole::PronounNumeral,
         stratum: Stratum::S1,
@@ -1502,6 +1551,20 @@ pub const WEN_ATOMS: &[WenAtomSpec] = &[
         stratum: Stratum::S1,
         forbid_lean_anchors: false,
         combinator_hint: "LD3.GuestClient",
+    },
+    WenAtomSpec {
+        glyph: "其",
+        role: AtomRole::PronounNumeral,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "K1.Anaphor",
+    },
+    WenAtomSpec {
+        glyph: "零",
+        role: AtomRole::PronounNumeral,
+        stratum: Stratum::S1,
+        forbid_lean_anchors: false,
+        combinator_hint: "Nat.0",
     },
     WenAtomSpec {
         glyph: "一",

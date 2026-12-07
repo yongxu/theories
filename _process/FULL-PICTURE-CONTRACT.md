@@ -41,6 +41,11 @@
 - **Track B（全仓地图与经纬活镜）**：`WL1` — 独占顶层分类文档与 [`living_lenses.py`](../tools/research/living_lenses.py)。
 - **Track C（「文」统一表层 + `DCERT` 闭环）**：
   - `FC1`（`21879ea5`）：独占 [`tools/lean_to_dcert/`](../tools/lean_to_dcert/)，向 L0 100% `DCERT\x01` 推进；
-  - `WEN1` / `WEN2`：独占 [`spec/`](../spec/)、[`daoli-wasm/`](../daoli-wasm/)、[`daoli/`](../daoli/)、[`tools/daoli_spec_gen.py`](../tools/daoli_spec_gen.py)、[`experiments/wen-cold-reading/`](../experiments/wen-cold-reading/) 与转述防盲护栏；**绝不修改 `daoli-kernel` 与 `tools/lean_to_dcert/`，零重型 Lean 编译**。
+  - `WEN1` / `WEN2` / `WEN3`：独占 [`spec/`](../spec/)、[`daoli-wasm/`](../daoli-wasm/)、[`daoli/`](../daoli/)、[`tools/daoli_spec_gen.py`](../tools/daoli_spec_gen.py)、[`experiments/wen-cold-reading/`](../experiments/wen-cold-reading/) 与转述防盲护栏；**绝不修改 `daoli-kernel` 与 `tools/lean_to_dcert/`，零重型 Lean 编译**。
+
+## 四、`WEN3` 纯文言古典「文」收口补充约定
+
+- **古典零杂符表层**：典范「文」全面收口至无 `{}`、`;`、`|`、`:`、`型0` 的纯文言句读（`为`、`由…至…`、`曰`、`之`、顿号 `、`、句号 `。`、`域` 语境、隐式 `其` 载体与 `数/零/继/加/然否/然/否/反/兼/同/自同/悖/固/固然/并/并证/择/左择/右择/否命` 二十原生别名），同时保持对旧表层的 `100%` 向后兼容。
+- **双裁判同位与 `Op 15` 边界**：`daoli-elab` 与独立裁判 `daoli-goal` 同步落地古典语法，纯古典定理与 `域` 定理须获 `goal_origin === "daoli-goal"` 并通过冻结 `daoli-kernel` `Op 1` / `Op 2` (`#print axioms`) 复核；`daoli-cgg` `Op 15` 对原生新字及 `然否`/`固然`/`自同` 保持零误判 `OPEN_LOCUS`，`如` 仍守 `依然未知`，FW1 / FW2（`[愿@1]`、`[读]`、`ought`）在纯文言表层下同样严格拒止。
 - **Track D（边界尾项与真实接触）**：`CFP9b` / `FSD1` / `EMP1` — 排重型队尾并在冷读/授权实证中验真，尊重冻结实证日志不篡改。
 - **全局热点禁忌**：任何非 `HC1` 列车不得手改 `papers/CATALOG.json`、`sources/README.md`、`_process/DIRECTIVE-INDEX.md`、`_process/BECOMING-WORKBOARD.md` 与生成索引；重型 Lean `swap > 14 GiB` 时严格遵守 `Solo 1`。

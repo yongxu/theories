@@ -295,7 +295,8 @@
         "MindGenesisChain",
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
-        "FiniteSampleNonlinearDiscovery"
+        "FiniteSampleNonlinearDiscovery",
+        "EvaluativeLegitimacy"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -380,7 +381,8 @@
         "MindGenesisChain",
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
-        "FiniteSampleNonlinearDiscovery"
+        "FiniteSampleNonlinearDiscovery",
+        "EvaluativeLegitimacy"
       ],
       "compat_alias_modules": []
     }

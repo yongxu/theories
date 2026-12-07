@@ -193,6 +193,87 @@ class TestItem12ScopePhaseBoundaryTampers(unittest.TestCase):
                     expected_theorems=frozenset({"onlyOne", "endogenous_decoupling_wall_building_trap"}),
                 )
 
+    def test_10_rejects_market_words_identifiers(self) -> None:
+        bad_mkt = [("bad/Bad.lean", "def profit_margin_rate : Nat := 1\n")]
+        with self.assertRaisesRegex(RuntimeError, r"MARKET_WORDS"):
+            checker.check_anti_drift_on_package(bad_mkt, check_expected=False)
+
+    def test_11_rejects_redefining_kernel_primitives(self) -> None:
+        for bad_decl in (
+            "def FiberSplit : Prop := True\n",
+            "def ParamIndep : Prop := True\n",
+            "structure FinitePrefixMonitor where\n  h : Nat\n",
+        ):
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden primitive redefinitions"):
+                checker.check_anti_drift_on_package([("bad/Bad.lean", bad_decl)], check_expected=False)
+
+    def test_12_rejects_gate3a_and_gate3b_regressions(self) -> None:
+        bad_fw2 = [("bad/Bad.lean", "theorem dummy_not_entails (n : Nat) : n = n := rfl\n")]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3a"):
+            checker.check_anti_drift_on_package(bad_fw2, check_expected=False)
+
+        bad_tuple = [(
+            "bad/Bad.lean",
+            "theorem tuple_master : True ∧ True ∧ True ∧ True := ⟨trivial, trivial, trivial, trivial⟩\n",
+        )]
+        with self.assertRaisesRegex(RuntimeError, r"Gate 3b"):
+            checker.check_anti_drift_on_package(bad_tuple, check_expected=False)
+
+    def test_13_rejects_l2_banned_tokens_and_forbidden_imports(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            for idx, (src, pat) in enumerate([
+                ("lemma l2_bad : True := trivial\n", r"lemma"),
+                ("private theorem l2_priv : True := trivial\n", r"private"),
+                ("import ObservationalFidelity\n", r"Forbidden import 'ObservationalFidelity'"),
+            ]):
+                p = Path(td) / f"L2Bad{idx}.lean"
+                p.write_text(src, encoding="utf-8")
+                with self.assertRaisesRegex(RuntimeError, pat):
+                    checker.scan_source(p, checker.PHASE_FORBIDDEN_IMPORTS, checker.COMMON_FORBIDDEN_TOKENS)
+
+    def test_14_rejects_missing_it12c_expected_theorems(self) -> None:
+        clean_only = [("bad/Ok.lean", "theorem ok_only : True := trivial\n")]
+        with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing"):
+            checker.check_anti_drift_on_package(clean_only, check_expected=True)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_15_rejects_missing_continuous_network_theorem_in_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingContinuous.lean"
+            p.write_text("theorem onlyBasic : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*continuous_wall_it12_1_decoupling_trap"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingContinuous",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset({"onlyBasic", "continuous_wall_it12_1_decoupling_trap"}),
+                )
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "Phase 1 EXACT_LEAN=0: Lean kernel tamper test deferred to Phase 2",
+    )
+    def test_16_rejects_unsafe_declaration_in_l2(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "UnsafeL2.lean"
+            p.write_text("unsafe def badPtr : Nat := 0\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden token.*unsafe"):
+                checker.compile_and_audit_module(
+                    p,
+                    "UnsafeL2",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    forbidden_tokens=checker.COMMON_FORBIDDEN_TOKENS,
+                    expected_theorems=frozenset(),
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

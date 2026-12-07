@@ -744,3 +744,8 @@ roots = ["CFP9AnalyticFrontiers"]
 name = "FiniteSampleNonlinearDiscovery"
 srcDir = "finite-sample-nonlinear-discovery"
 roots = ["FiniteSampleNonlinearDiscovery"]
+
+[[lean_lib]]
+name = "EvaluativeLegitimacy"
+srcDir = "evaluative-legitimacy"
+roots = ["EvaluativeLegitimacy"]

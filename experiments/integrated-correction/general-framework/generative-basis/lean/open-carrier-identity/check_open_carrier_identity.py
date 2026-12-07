@@ -113,6 +113,7 @@ MODULES: tuple[tuple[str, str], ...] = (
     ("OpenCarrierIdentity.SplitMergeLineage", "OpenCarrierIdentity/SplitMergeLineage.lean"),
     ("OpenCarrierIdentity.IdentityPhaseBoundary", "OpenCarrierIdentity/IdentityPhaseBoundary.lean"),
     ("OpenCarrierIdentity.OpenCarrierWidening", "OpenCarrierIdentity/OpenCarrierWidening.lean"),
+    ("OpenCarrierIdentity.MixedTradeoffScale", "OpenCarrierIdentity/MixedTradeoffScale.lean"),
     ("OpenCarrierIdentity", "OpenCarrierIdentity.lean"),
 )
 
@@ -136,12 +137,23 @@ ALLOWED_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.Viability",
         "Becoming.Growth",
     }),
+    "OpenCarrierIdentity.MixedTradeoffScale": frozenset({
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Lexical",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "OpenCarrierIdentity.OpenCarrierWidening",
+    }),
     "OpenCarrierIdentity": frozenset({
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
         "OpenCarrierIdentity.SplitMergeLineage",
         "OpenCarrierIdentity.IdentityPhaseBoundary",
         "OpenCarrierIdentity.OpenCarrierWidening",
+        "OpenCarrierIdentity.MixedTradeoffScale",
     }),
 }
 
@@ -186,6 +198,26 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "OpenCarrierIdentity.ProfileIso.invariants_eq",
         "OpenCarrierIdentity.heterogeneous_turnover_separates_widening_from_subset_inclusion",
     }),
+    "OpenCarrierIdentity.MixedTradeoffScale": frozenset({
+        "OpenCarrierIdentity.threeAxisLe_refl",
+        "OpenCarrierIdentity.threeAxisLe_trans",
+        "OpenCarrierIdentity.threeAxisStrict_irrefl",
+        "OpenCarrierIdentity.threeAxisStrict_trans",
+        "OpenCarrierIdentity.threeAxis_j1_anchor",
+        "OpenCarrierIdentity.threeAxis_j1_no_trade",
+        "OpenCarrierIdentity.threeAxis_lexical_basicPriority_bridge",
+        "OpenCarrierIdentity.mixed_parts_incomparable_without_explicit_premise",
+        "OpenCarrierIdentity.anti_scalarity_refutes_total_flattening",
+        "OpenCarrierIdentity.anti_scalarity_wall_holds",
+        "OpenCarrierIdentity.every_positive_tradeoff_le_iff_axis_dominated",
+        "OpenCarrierIdentity.every_positive_tradeoff_strict_iff_pareto",
+        "OpenCarrierIdentity.declared_premise_compares_iff",
+        "OpenCarrierIdentity.tradeoffBetter_separated_from_subset_inclusion",
+        "OpenCarrierIdentity.mixed_tradeoff_model_world_boundary",
+        "OpenCarrierIdentity.mixed_tradeoff_evaluative_not_entails",
+        "OpenCarrierIdentity.mixed_tradeoff_evaluative_boundary",
+        "OpenCarrierIdentity.mixed_tradeoff_scale_master_holds",
+    }),
     "OpenCarrierIdentity": frozenset({
         "OpenCarrierIdentity.bijection_welds_profile_iso_and_provenance",
         "OpenCarrierIdentity.weighted_splitTree_conserves_reserve_and_unique_ancestor",
@@ -195,6 +227,7 @@ EXPECTED_THEOREMS: dict[str, frozenset[str]] = {
         "OpenCarrierIdentity.open_carrier_evaluative_not_entails",
         "OpenCarrierIdentity.open_carrier_evaluative_param_indep_boundary",
         "OpenCarrierIdentity.open_carrier_identity_master_synthesis",
+        "OpenCarrierIdentity.open_carrier_tradeoff_master_synthesis",
     }),
 }
 
@@ -220,11 +253,11 @@ L1_SEARCH_DIRS: tuple[Path, ...] = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `OCB1` "
-    "(`OpenCarrierIdentity`: SplitMergeLineage, IdentityPhaseBoundary, OpenCarrierWidening, and root "
-    "barrel OpenCarrierIdentity.lean), closing the open formal parts of `08-METHOD.md` Items 5 and 8. "
-    "Formalizes arbitrary type-changing relational spans `CarrierStep C₁ C₂`, multi-step "
-    "`LineageChain` / `LineageTrace`, birth/death/split/merge/chimeric recombination spans, "
+    "Formal Theory (`理 ⊢`) strictly 0-axiom (`[]`) Init-only L1 Lean 4 package for Rows `OCB1` + `OCB2` "
+    "(`OpenCarrierIdentity`: SplitMergeLineage, IdentityPhaseBoundary, OpenCarrierWidening, "
+    "MixedTradeoffScale, and root barrel OpenCarrierIdentity.lean), closing the open formal parts of "
+    "`08-METHOD.md` Items 5 and 8. Formalizes arbitrary type-changing relational spans `CarrierStep C₁ C₂`, "
+    "multi-step `LineageChain` / `LineageTrace`, birth/death/split/merge/chimeric recombination spans, "
     "exact `OrderedScale` reserve conservation (`weighted_span_reserve_conserved`, "
     "`weighted_chain_reserve_conserved`), split-tree unique-ancestor preservation vs. merge ambiguity "
     "(`unique_backward_section_iff_no_merge`), heterogeneous orbit coherence recovering "
@@ -235,13 +268,18 @@ SCOPE = (
     "`viability_certificate_pullback`), subtraction-free `RelationalTurnoverProfile` capacity widening "
     "(`faithfulCapacityEmbedding_mono`, `ProfileIso.invariants_eq`), the Mixed-Turnover "
     "Incomparability Wall (`heterogeneous_turnover_separates_widening_from_subset_inclusion`), "
-    "`验 ⊭` finite-prefix boundary (`open_carrier_model_world_finite_prefix_boundary`), and "
-    "`独 ⊭` evaluative boundary (`open_carrier_evaluative_param_indep_boundary`). Disjoint from "
+    "the 3-axis non-scalar mixed-part tradeoff scale (`ThreeAxisLe`, `ThreeAxisStrict`), sharp mixed-part "
+    "incomparability (`mixed_parts_incomparable_without_explicit_premise`), the `total_refutes_crossed_relations` "
+    "anti-scalarity wall (`anti_scalarity_wall_holds`), explicit-premise iff & subset separation "
+    "(`every_positive_tradeoff_strict_iff_pareto`, `tradeoffBetter_separated_from_subset_inclusion`), "
+    "`验 ⊭` finite-prefix boundaries (`open_carrier_model_world_finite_prefix_boundary`, "
+    "`mixed_tradeoff_model_world_boundary`), and `独 ⊭` evaluative boundaries "
+    "(`open_carrier_evaluative_param_indep_boundary`, `mixed_tradeoff_evaluative_boundary`). Disjoint from "
     "`WG1` (`OpenCarrierEmergence`), `RB1`, `PV1`, `CS1`, `OC1`, `ISW1`, `IT12`, `KD1`, and `CFP9b`. "
     "Limitations & failure walls (Rule 2): empirical correspondence with biological lineages or "
     "engineered systems is outside the proof; finite prefixes or matched aggregate counts never "
     "certify eternal persistence (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); dynamics never entail "
-    "normative orientation (`独 ⊭`)."
+    "normative orientation or tradeoff weights (`独 ⊭`)."
 )
 
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")

@@ -1315,3 +1315,125 @@ fn route_a_quotes_free_open_symbols_english_anchors_and_morphology() {
     assert_eq!(r_ld3_open.str("fate"), Some("OPEN_LOCUS"), "{r_ld3_open:?}");
     assert!(contains_unmapped(&r_ld3_open, "如"), "{r_ld3_open:?}");
 }
+
+#[test]
+fn classical_wen_atoms_compounds_and_yuan_guards() {
+    use super::lex::{compose_wen_morpheme, tokenize_clause_lattice, OverlayLexicon};
+
+    let ov = OverlayLexicon::default();
+
+    // 1. All 9 new native classical Wen atoms + 3 core compounds resolve cleanly without false OPEN_LOCUS.
+    let single_atoms = ["零", "否", "其", "继", "加", "固", "悖", "并", "择"];
+    let compounds = ["然否", "固然", "自同"];
+    for tok in single_atoms.into_iter().chain(compounds) {
+        let lat = tokenize_clause_lattice(tok, &ov).unwrap_or_else(|e| panic!("tokenize {tok}: {e:?}"));
+        assert!(
+            !lat.edges.is_empty() && lat.edges.iter().all(|e| !e.meta.is_unmapped),
+            "{tok} must have zero unmapped edges: {:?}",
+            lat.edges
+        );
+        let resp = op15(&Value::object(&[("text", Value::from(format!("{tok}。")))]));
+        assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{tok}: {resp:?}");
+        assert_eq!(
+            resp.get("has_open_locus").and_then(|v| v.as_bool()),
+            Some(false),
+            "{tok} must not trigger OPEN_LOCUS: {resp:?}"
+        );
+        assert_eq!(resp.str("fate"), Some("INTACT"), "{tok}: {resp:?}");
+    }
+
+    // Compound and multi-atom classical Wen clauses compose cleanly (`has_open_locus == false`).
+    for clause in [
+        "继零加一，然否固然。",
+        "甲并乙择自同，其不悖。",
+        "甲之自同为固，非否。",
+        "自同于道。",
+    ] {
+        let resp = op15(&Value::object(&[("text", Value::from(clause))]));
+        assert_eq!(resp.get("ok").and_then(|v| v.as_bool()), Some(true), "{clause}: {resp:?}");
+        assert_eq!(
+            resp.get("has_open_locus").and_then(|v| v.as_bool()),
+            Some(false),
+            "{clause}: {resp:?}"
+        );
+        assert_eq!(resp.str("fate"), Some("INTACT"), "{clause}: {resp:?}");
+    }
+
+    // 2. Strict `is_yuan_composable_partner` guards: `元` never swallows `如`, `令`, `读`,
+    //    FunctionConnective (`并`, `与`), LogicRestrictor (`未`), ShiftModal (`使`),
+    //    FirewallAnchor (`永`, `恒`, `愿`), or PronounNumeral (`零`, `其`).
+    for (a, b) in [
+        ("如", "元"),
+        ("元", "如"),
+        ("元", "令"),
+        ("令", "元"),
+        ("元", "读"),
+        ("读", "元"),
+        ("元", "并"),
+        ("并", "元"),
+        ("元", "与"),
+        ("元", "零"),
+        ("零", "元"),
+        ("元", "其"),
+        ("其", "元"),
+        ("未", "元"),
+        ("元", "未"),
+        ("元", "使"),
+        ("元", "永"),
+        ("元", "恒"),
+        ("元", "愿"),
+    ] {
+        assert!(
+            compose_wen_morpheme(a, b, &ov).is_none(),
+            "forbidden M7 composition `{a}{b}`"
+        );
+    }
+
+    // `如元。` / `元如。` stay OPEN_LOCUS; `元仅观旧绩。` triggers M3 PROJECTED;
+    // `元并甲。` / `元零。` do not emit MetaLift (`K6cQuoteWall4`) swallowing `并` or `零`.
+    for open_probe in ["如元。", "元如。"] {
+        let r_open = op15(&Value::object(&[("text", Value::from(open_probe))]));
+        assert_eq!(r_open.str("fate"), Some("OPEN_LOCUS"), "{open_probe}: {r_open:?}");
+        assert!(contains_unmapped(&r_open, "如"), "{open_probe}: {r_open:?}");
+    }
+    let r_m3_yuan = op15(&Value::object(&[("text", Value::from("元仅观旧绩。"))]));
+    assert_eq!(
+        r_m3_yuan.get("projected_triggered").and_then(|v| v.as_bool()),
+        Some(true),
+        "{r_m3_yuan:?}"
+    );
+    assert_eq!(r_m3_yuan.str("fate"), Some("PROJECTED"), "{r_m3_yuan:?}");
+
+    for non_meta_clause in ["元并甲。", "元零。"] {
+        let r = op15(&Value::object(&[("text", Value::from(non_meta_clause))]));
+        assert_eq!(r.get("ok").and_then(|v| v.as_bool()), Some(true), "{non_meta_clause}: {r:?}");
+        assert_eq!(
+            r.get("has_open_locus").and_then(|v| v.as_bool()),
+            Some(false),
+            "{non_meta_clause}: {r:?}"
+        );
+        let raw = json::stringify(&r);
+        assert!(
+            !raw.contains("MetaLift") && !raw.contains("K6c.QuoteWall4"),
+            "{non_meta_clause} must not fuse into MetaLift: {raw}"
+        );
+    }
+
+    // 3. FW1 (`永`/`恒`) and FW2 (`ought`/`读`) remain intact.
+    for eternal in ["永", "恒"] {
+        let lat = tokenize_clause_lattice(eternal, &ov).expect("eternal lattice");
+        assert!(lat.edges[0].meta.is_eternal_claim, "{eternal} must keep is_eternal_claim");
+    }
+    let r_fw1 = op15(&Value::object(&[("text", Value::from("既验，故永。"))]));
+    assert!(
+        json::stringify(&r_fw1).contains("E-FW1-ETERNAL-PROMOTION"),
+        "FW1 eternal promotion must be rejected: {r_fw1:?}"
+    );
+    let r_ought = op15(&Value::object(&[("text", Value::from("ought"))]));
+    assert_eq!(r_ought.str("stratum"), Some("S3"), "{r_ought:?}");
+    let r_ought_smuggle = op15(&Value::object(&[("text", Value::from("若甲观，则ought。"))]));
+    assert_eq!(r_ought_smuggle.str("status"), Some("REJECTED_FW2"), "{r_ought_smuggle:?}");
+    let r_read = op15(&Value::object(&[("text", Value::from("[读] 俗解。"))]));
+    let r_read_raw = json::stringify(&r_read);
+    assert!(r_read_raw.contains("E-READ-IMPORT"), "{r_read_raw}");
+}

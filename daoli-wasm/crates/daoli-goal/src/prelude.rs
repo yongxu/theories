@@ -6,7 +6,18 @@ pub fn install_prelude(env: &mut Env, names: &mut BTreeMap<String, ConstId>, imp
     if names.contains_key("DBool") { return Ok(()); }
     for d in decode_dcert(PRELUDE_DCERT, budget)?.0.decls { env.add_decl(d.clone(), budget)?; decls.push(d); }
     for &id in env.decl_order() { if let Some(d) = env.get(id) { names.insert(d.name.clone(), id); } }
-    for &(a, id) in &[("Bool",1),("bfalse",2),("btrue",3),("Nat",10),("zero",11),("succ",12),("Eq",20),("refl",21),("False",23),("True",25),("trivial",26),("And",28),("conj",29),("Or",31),("inl",32),("inr",33),("Not",35)] { names.insert(String::from(a), id); }
+    for &(a, id) in &[
+        ("Bool",1),("bfalse",2),("btrue",3),("Nat",10),("zero",11),("succ",12),("Eq",20),("refl",21),("False",23),("True",25),("trivial",26),("And",28),("conj",29),("Or",31),("inl",32),("inr",33),("Not",35),
+        ("然否",1),("否",2),("然否.否",2),("然",3),("然否.然",3),("然否.归",4),
+        ("数",10),("零",11),("数.零",11),("继",12),("数.继",12),("数.归",13),
+        ("加",14),("反",15),("兼",16),
+        ("同",20),("自同",21),("同.自同",21),("同.归",22),
+        ("悖",23),("悖.归",24),
+        ("固",25),("固然",26),("固.证",26),("固.归",27),
+        ("并",28),("并证",29),("并.证",29),("并.归",30),
+        ("择",31),("左择",32),("择.左",32),("右择",33),("择.右",33),("择.归",34),
+        ("否命",35),
+    ] { names.insert(String::from(a), id); }
     for &(id, imp) in &[(21, 1), (29, 2), (32, 2), (33, 2)] { imps.insert(id, imp); }
     *next_id = (*next_id).max(40); Ok(())
 }

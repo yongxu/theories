@@ -1932,6 +1932,20 @@
       "receipt": "finite-sample-nonlinear-discovery/finite-sample-nonlinear-discovery-verification.json",
       "checker": "finite-sample-nonlinear-discovery/check_finite_sample_nonlinear_discovery.py",
       "tamper_test": "finite-sample-nonlinear-discovery/test_finite_sample_nonlinear_discovery_tampers.py"
+    },
+    {
+      "module": "EvaluativeLegitimacy",
+      "region": "significance",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-returning-persistence-multi-level-standard-legitimacy-and-retrospective-endorsement-wall",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "evaluative-legitimacy/EvaluativeLegitimacy.lean",
+      "receipt": "evaluative-legitimacy/evaluative-legitimacy-verification.json",
+      "checker": "evaluative-legitimacy/check_evaluative_legitimacy.py",
+      "tamper_test": "evaluative-legitimacy/test_evaluative_legitimacy_tampers.py"
     }
   ]
 }
