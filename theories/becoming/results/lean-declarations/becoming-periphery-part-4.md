@@ -372,7 +372,7 @@ Imports: `KolmogorovCodes`, `Becoming.DescriptionPairing`
 <details>
 <summary>DiscreteLorentzianSplitting.lean — 5 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean`
 
@@ -396,7 +396,7 @@ Definitions and types:
 <details>
 <summary>DiscreteBusemannAndCoRays.lean — 62 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/DiscreteBusemannAndCoRays.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/DiscreteBusemannAndCoRays.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/DiscreteBusemannAndCoRays.lean`
 
@@ -477,7 +477,7 @@ Definitions and types:
 <details>
 <summary>RadarSpatialMetric.lean — 48 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean`
 
@@ -544,7 +544,7 @@ Definitions and types:
 <details>
 <summary>SplittingViabilityBridge.lean — 10 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean`
 
@@ -4339,6 +4339,78 @@ Definitions and types:
 - `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbitFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L317) (L317)
 - `def` [GenerativeViability.ReserveCoupledReading.hasReadWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L452) (L452)
 - `def` [GenerativeViability.ReserveCoupledReading.allReadUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L456) (L456)
+
+</details>
+
+<a id="module-bfcafbbd71d4"></a>
+
+<details>
+<summary>ReserveCoupledReadingWitnesses.lean — 18 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean`
+
+Imports: `GenerativeViability.ReserveCoupledReadingTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.ReserveCoupledReading.coupledEcology_fin3_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L16) | 16 |
+| [GenerativeViability.ReserveCoupledReading.interoceptive_salience_preempts_silent_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L98) | 98 |
+| [GenerativeViability.ReserveCoupledReading.unbounded_salience_panic_vs_graded_triage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L126) | 126 |
+| [GenerativeViability.ReserveCoupledReading.ecologyOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L221) | 221 |
+| [GenerativeViability.ReserveCoupledReading.kernel_ecologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L226) | 226 |
+| [GenerativeViability.ReserveCoupledReading.scale_ecology_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L236) | 236 |
+| [GenerativeViability.ReserveCoupledReading.scale_ecology_drain_accumulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L250) | 250 |
+| [GenerativeViability.ReserveCoupledReading.scale_ecology_overload_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L275) | 275 |
+| [GenerativeViability.ReserveCoupledReading.findScaleBreachAux_some](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L299) | 299 |
+| [GenerativeViability.ReserveCoupledReading.findScaleBreachAux_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L332) | 332 |
+| [GenerativeViability.ReserveCoupledReading.scale_ecology_overload_breaches_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L362) | 362 |
+| [GenerativeViability.ReserveCoupledReading.nat_ecology_via_ordered_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L424) | 424 |
+
+Definitions and types:
+
+- `structure` [GenerativeViability.ReserveCoupledReading.OrderedEcologySpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L189) (L189)
+- `def` [GenerativeViability.ReserveCoupledReading.ecologyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L211) (L211)
+- `def` [GenerativeViability.ReserveCoupledReading.ecologyProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L214) (L214)
+- `def` [GenerativeViability.ReserveCoupledReading.ecologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L217) (L217)
+- `def` [GenerativeViability.ReserveCoupledReading.findScaleBreachAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L291) (L291)
+- `def` [GenerativeViability.ReserveCoupledReading.natEcologySpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingWitnesses.lean#L378) (L378)
+
+</details>
+
+<a id="module-286a9ff180ec"></a>
+
+<details>
+<summary>GravityAttractionBridge.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean`
+
+Imports: `GravityAttractionBridge.WeakFieldPoissonNewton`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GravityAttractionBridge.gravityAttractionBridgeLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L109) | 109 |
+| [GravityAttractionBridge.gravityAttractionBridgeLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L130) | 130 |
+| [GravityAttractionBridge.dpi_to_newton_attraction_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L151) | 151 |
+| [GravityAttractionBridge.yukawaScreenedForce_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L200) | 200 |
+| [GravityAttractionBridge.yukawaScreenedForce_breaks_at_far_radius](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L208) | 208 |
+| [GravityAttractionBridge.finite_radial_window_cannot_certify_inverse_square](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L237) | 237 |
+| [GravityAttractionBridge.gravity_attraction_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L268) | 268 |
+| [GravityAttractionBridge.gravity_attraction_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L277) | 277 |
+
+Definitions and types:
+
+- `structure` [GravityAttractionBridge.GravityAttractionBridgeConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L66) (L66)
+- `def` [GravityAttractionBridge.gravityAttractionBridgeConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L76) (L76)
+- `structure` [GravityAttractionBridge.GravityAttractionBridgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L88) (L88)
+- `structure` [GravityAttractionBridge.NewtonAttractionChainResult](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L135) (L135)
+- `def` [GravityAttractionBridge.radialWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L188) (L188)
+- `def` [GravityAttractionBridge.eternalInverseSquareForce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L192) (L192)
+- `def` [GravityAttractionBridge.yukawaScreenedForce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L197) (L197)
+- `def` [GravityAttractionBridge.gravityAttractionEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/GravityAttractionBridge.lean#L255) (L255)
 
 </details>
 

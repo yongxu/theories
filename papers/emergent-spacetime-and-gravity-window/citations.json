@@ -1,0 +1,987 @@
+{
+  "schema_version": 2,
+  "paper": "emergent-spacetime-and-gravity-window",
+  "row": "PP8",
+  "receipts": {
+    "CFP10A": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/causal-metric-equivalence-verification.json",
+      "receipt_sha256": "d905016bbf2dd77299c2e1dc30bf1a2b582f95cadb470f7c9b5e5faadb93b740"
+    },
+    "CFP10B": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
+      "receipt_sha256": "01d6df6ed610903ea775ef1d1e4bdfbf07c5fbf2aed728047f2b14869e167737"
+    },
+    "CFP11A": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-continuum-pregeometry/causal-continuum-pregeometry-verification.json",
+      "receipt_sha256": "398ce8561b56203b7e45f0993422e693c5c05efb7096b69494f659b237d8bf40"
+    },
+    "CFP11B": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/lorentzian-continuum-emergence-verification.json",
+      "receipt_sha256": "ad9ab7e2c210aac1dd9736e0acee5a1cd29a67b80c6b664d3574441b209bdb26"
+    },
+    "CFP11C": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+      "receipt_sha256": "ef7d53a1040ad9d850b385a96540679f8e323ba9ba8d258d2836bd81d31c6f52"
+    },
+    "CFP12": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/nonlinear-nullcone-gravity-verification.json",
+      "receipt_sha256": "14457897f4845fe708aa5ec6cffa2d07381cdfb19dbd539d57639bd45188f17f"
+    },
+    "CFP13A": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/discrete-lorentzian-splitting-verification.json",
+      "receipt_sha256": "af8b16a5db1b506b41ecf5fa628e5767b9e095dfe59216fe3946693ec30355b6"
+    },
+    "CFP14": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
+      "receipt_sha256": "60b86a9d1dc67693e85d3b1d0c0d0877204cd940ef0c1ebb5433e757859e9765"
+    }
+  },
+  "anchors": [
+    {
+      "id": "A1",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalOrderToConformalMetric",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
+      "full_name": "CausalMetricEquivalence.properTime_reverse_triangle",
+      "line": 402,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Lorentzian reverse triangle inequality from finite causal order transitivity (0 axioms)"
+    },
+    {
+      "id": "A2",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalOrderToConformalMetric",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
+      "full_name": "CausalMetricEquivalence.order_alone_misses_conformal_volume",
+      "line": 618,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Discrete Malament conformal-vs-volume blindness: order alone induces FiberSplit"
+    },
+    {
+      "id": "A3",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalOrderToConformalMetric",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
+      "full_name": "CausalMetricEquivalence.order_plus_volume_separates_conformal_fibers",
+      "line": 641,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Adjoining Alexandrov interval volume strictly separates conformal fibers"
+    },
+    {
+      "id": "A4",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "full_name": "CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness",
+      "line": 102,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Weak Equivalence Principle: carrier-blind free-fall geodesics coincide across species"
+    },
+    {
+      "id": "A5",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "full_name": "CausalMetricEquivalence.species_coupled_force_breaks_wep",
+      "line": 231,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Species-coupled non-gravitational force splits optimal trajectories (WEP sharpness)"
+    },
+    {
+      "id": "A6",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "full_name": "CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation",
+      "line": 383,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Single-worldline local flatness vs. paired-geodesic tidal curvature separation"
+    },
+    {
+      "id": "A7",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean",
+      "full_name": "CausalMetricEquivalence.spacelike_cannot_influence",
+      "line": 95,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Spacelike-incomparable events have no causal path and commute under local updates"
+    },
+    {
+      "id": "A8",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean",
+      "full_name": "CausalMetricEquivalence.dimension_split_1d_2d_3d",
+      "line": 381,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Constructive Myrheim-Meyer ordering-fraction separation across 1D, 2D, and 3D posets"
+    },
+    {
+      "id": "A9",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.tripartite_ssa_from_umegaki_dpi",
+      "line": 140,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Tripartite strong subadditivity derived from UmegakiDPI.umegakiRelEnt_dpi_kraus"
+    },
+    {
+      "id": "A10",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.mincut_submodular_ssa",
+      "line": 391,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Discrete holographic minimal-cut submodular strong subadditivity"
+    },
+    {
+      "id": "A11",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.qfc_and_raychaudhuri_entail_qnec",
+      "line": 439,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Quantum Focusing Condition + Raychaudhuri equation entail QNEC"
+    },
+    {
+      "id": "A12",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.dpi_qnec_forces_null_focusing",
+      "line": 471,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Positive horizon capacity + QNEC force attractive null focusing (R_kk >= 0)"
+    },
+    {
+      "id": "A13",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.negative_entropy_density_flips_to_repulsion",
+      "line": 493,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Sharp countermodel: negative entropy density eta_S < 0 flips focusing to repulsion"
+    },
+    {
+      "id": "A14",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.infinite_entropy_capacity_decouples_gravity",
+      "line": 514,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Infinite boundary information capacity (eta_S -> infinity) drives G -> 0 (gravity vanishes)"
+    },
+    {
+      "id": "A15",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.quantum_casimir_negative_energy_allowed_by_qnec",
+      "line": 538,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Quantum Casimir negative energy T_kk < 0 remains admissible under QNEC"
+    },
+    {
+      "id": "A16",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.RaychaudhuriToEinstein",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/RaychaudhuriToEinstein.lean",
+      "full_name": "GravityAttractionBridge.sqrt_area_second_deriv_raychaudhuri",
+      "line": 51,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Exact Raychaudhuri differential identity for sqrt(A) double derivative via HasDerivAt"
+    },
+    {
+      "id": "A17",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.RaychaudhuriToEinstein",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/RaychaudhuriToEinstein.lean",
+      "full_name": "GravityAttractionBridge.raychaudhuri_caustic_bound",
+      "line": 152,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Strict concavity of sqrt(A) and finite-affine caustic bound lambda < 2/|theta_0|"
+    },
+    {
+      "id": "A18",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.RaychaudhuriToEinstein",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/RaychaudhuriToEinstein.lean",
+      "full_name": "GravityAttractionBridge.qnec_focusing_fixes_einstein_attraction_sign",
+      "line": 293,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Jacobson Clausius + Bianchi + QNEC fix Einstein equation with positive G and attraction sign"
+    },
+    {
+      "id": "A19",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.WeakFieldPoissonNewton",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "full_name": "GravityAttractionBridge.einstein_dust_implies_ricci00_eq_4piG_rho",
+      "line": 70,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Static dust Einstein equation implies R_00 = 4*pi*G*rho"
+    },
+    {
+      "id": "A20",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.WeakFieldPoissonNewton",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "full_name": "GravityAttractionBridge.newton_potential_harmonic_3d",
+      "line": 290,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "3D point-mass Newtonian potential satisfies radial harmonic equation"
+    },
+    {
+      "id": "A21",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.WeakFieldPoissonNewton",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "full_name": "GravityAttractionBridge.newton_gauss_flux_radius_invariant",
+      "line": 299,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "3D Gauss gravitational flux 4*pi*r^2*(-Phi prime(r)) = -4*pi*G*M is radius-invariant"
+    },
+    {
+      "id": "A22",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.WeakFieldPoissonNewton",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "full_name": "GravityAttractionBridge.newton_radial_attraction_inverse_square",
+      "line": 308,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "3D Newtonian radial acceleration is strictly inward 1/r^2 attraction"
+    },
+    {
+      "id": "A23",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.WeakFieldPoissonNewton",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/WeakFieldPoissonNewton.lean",
+      "full_name": "GravityAttractionBridge.harmonic_potential_d_dim_force_law",
+      "line": 330,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "d-dimensional harmonic force scales as 1/r^(d-1), isolating 1/r^2 to d = 3"
+    },
+    {
+      "id": "A24",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "full_name": "GravityAttractionBridge.finite_radial_window_cannot_certify_inverse_square",
+      "line": 237,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Model-World boundary: finite radial window cannot certify eternal 1/r^2"
+    },
+    {
+      "id": "A25",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "full_name": "GravityAttractionBridge.gravity_attraction_evaluative_non_entails",
+      "line": 268,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Is-Ought boundary: gravitational attraction never entails Becoming.Unrestricted"
+    },
+    {
+      "id": "A26",
+      "receipt_key": "CFP11A",
+      "module": "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean",
+      "full_name": "CausalContinuumPreGeometry.kr_excluded_from_area_law_viability_kernel",
+      "line": 882,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "KR 3-layer posets excluded from area-law viability kernel (0 axioms)"
+    },
+    {
+      "id": "A27",
+      "receipt_key": "CFP11A",
+      "module": "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean",
+      "full_name": "CausalContinuumPreGeometry.kr_vs_manifold_action_gap",
+      "line": 836,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Quadratic KR link growth 4m^2 exceeds manifold area-law action budget"
+    },
+    {
+      "id": "A28",
+      "receipt_key": "CFP11A",
+      "module": "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean",
+      "full_name": "CausalContinuumPreGeometry.nullDist_causal_eq_time_diff",
+      "line": 846,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Discrete Sormani-Vega null distance equals time-function difference on causal pairs"
+    },
+    {
+      "id": "A29",
+      "receipt_key": "CFP11A",
+      "module": "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean",
+      "full_name": "CausalContinuumPreGeometry.nullDist_triangle",
+      "line": 823,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Triangle inequality for discrete Sormani-Vega null distance (0 axioms)"
+    },
+    {
+      "id": "A30",
+      "receipt_key": "CFP11A",
+      "module": "CausalContinuumPreGeometry.CoarseGrainingStability",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean",
+      "full_name": "CausalContinuumPreGeometry.coarse_graining_kr_height_obstruction",
+      "line": 216,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Coarse-graining KR height<=3 obstruction under causal RG"
+    },
+    {
+      "id": "A31",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.KRPhaseSuppression",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean",
+      "full_name": "LorentzianContinuumEmergence.kr_dominates_below_critical_beta",
+      "line": 235,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Kleitman-Rothschild pathology dominates partition sum below critical beta_c"
+    },
+    {
+      "id": "A32",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.KRPhaseSuppression",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/KRPhaseSuppression.lean",
+      "full_name": "LorentzianContinuumEmergence.kr_exponential_suppression_above_critical_beta",
+      "line": 187,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Loomis-Carlip exponential suppression of KR above beta_c"
+    },
+    {
+      "id": "A33",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.LorentzianGHAndNullDistance",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/LorentzianGHAndNullDistance.lean",
+      "full_name": "LorentzianContinuumEmergence.discrete_sprinkling_converges_to_lorentzian_limit",
+      "line": 341,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Discrete causal sprinkling converges to Lorentzian metric limit"
+    },
+    {
+      "id": "A34",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.SyntheticTCDAndManifoldRegularity",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean",
+      "full_name": "LorentzianContinuumEmergence.tcd_entropic_convexity_iff_raychaudhuri_concavity",
+      "line": 103,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Synthetic TCD(K,N) entropic convexity iff Raychaudhuri sqrt(A) concavity"
+    },
+    {
+      "id": "A35",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.SyntheticTCDAndManifoldRegularity",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/SyntheticTCDAndManifoldRegularity.lean",
+      "full_name": "LorentzianContinuumEmergence.tcd_positive_implies_timelike_bonnet_myers_bound",
+      "line": 265,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Positive synthetic TCD(K,N) enforces timelike Bonnet-Myers diameter bound"
+    },
+    {
+      "id": "A36",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.FourDimViabilitySelection",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean",
+      "full_name": "LorentzianContinuumEmergence.spacetime_4d_unique_viable_gravity_dimension",
+      "line": 279,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Conditional D = 3+1 uniqueness from Weyl propagation and bound-orbit stability"
+    },
+    {
+      "id": "A37",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.FourDimViabilitySelection",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean",
+      "full_name": "LorentzianContinuumEmergence.stable_bound_orbit_iff_spatial_dim_three",
+      "line": 225,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Stable circular orbits hold if and only if spatial dimension d = 3"
+    },
+    {
+      "id": "A38",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.FourDimViabilitySelection",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean",
+      "full_name": "LorentzianContinuumEmergence.weylComponents_pos_iff_ge_four",
+      "line": 83,
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Propagating Weyl curvature degrees of freedom exist iff D >= 4"
+    },
+    {
+      "id": "A39",
+      "receipt_key": "CFP11B",
+      "module": "LorentzianContinuumEmergence.FourDimViabilitySelection",
+      "file": "lorentzian-continuum-emergence/LorentzianContinuumEmergence/FourDimViabilitySelection.lean",
+      "full_name": "LorentzianContinuumEmergence.dimension_selection_conditional_not_absolute",
+      "line": 327,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Dimension D = 3+1 selection is conditional (ParamIndep), not absolute"
+    },
+    {
+      "id": "A40",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.typeIII_qnec_from_hsmi_and_anec",
+      "line": 133,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Type III QNEC derived from half-sided modular inclusion (HSMI) and ANEC"
+    },
+    {
+      "id": "A41",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.araki_qnec_finite_while_vn_diverges",
+      "line": 186,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Araki relative-entropy QNEC remains finite while naive slice vN entropy diverges"
+    },
+    {
+      "id": "A42",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc",
+      "line": 258,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "CLPW observer crossed-product lifts Type III QNEC to Type II generalized entropy QFC"
+    },
+    {
+      "id": "A43",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.araki_qnec_focusing_sign_matches_raychaudhuri",
+      "line": 313,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Araki QNEC focusing sign aligns with Raychaudhuri attraction sign"
+    },
+    {
+      "id": "A44",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.curved_shear_breaks_exact_hsmi",
+      "line": 405,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Nonzero null shear breaks exact flat-horizon HSMI"
+    },
+    {
+      "id": "A45",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC",
+      "file": "typeiii-qnec/TypeIIIQNEC.lean",
+      "full_name": "TypeIIIQNEC.typeIII_qnec_evaluative_non_entails",
+      "line": 239,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Is-Ought boundary for Type III QNEC dynamics"
+    },
+    {
+      "id": "A46",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.PalatiniDeserBootstrap",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean",
+      "full_name": "NonlinearNullConeGravity.deser_palatini_bootstrap_eq_nonlinear_einstein",
+      "line": 225,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "First-order Palatini/Deser self-bootstrap yields nonlinear Einstein equation"
+    },
+    {
+      "id": "A47",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.PalatiniDeserBootstrap",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean",
+      "full_name": "NonlinearNullConeGravity.nonlinear_weak_field_closes_cfp10b_poisson",
+      "line": 530,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Nonlinear bootstrap weak-field limit closes onto CFP10B Poisson equation"
+    },
+    {
+      "id": "A48",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.StrongFieldExactSolutions",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean",
+      "full_name": "NonlinearNullConeGravity.schwarzschild_vacuum_einstein_exact",
+      "line": 127,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Exact Schwarzschild exterior vacuum Einstein solution"
+    },
+    {
+      "id": "A49",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.StrongFieldExactSolutions",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean",
+      "full_name": "NonlinearNullConeGravity.pp_wave_quadrupole_exact_vacuum",
+      "line": 230,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Exact nonlinear pp-wave quadrupole vacuum radiation solution"
+    },
+    {
+      "id": "A50",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "full_name": "NonlinearNullConeGravity.finite_GN_null_focusing_damps_uv",
+      "line": 60,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Finite G_N > 0 null focusing provides UV damping absent at G_N = 0"
+    },
+    {
+      "id": "A51",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "full_name": "NonlinearNullConeGravity.mogni_wall1_refinement_fiber_split",
+      "line": 122,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Mogni Wall 1: observer-clock refinement FiberSplit"
+    },
+    {
+      "id": "A52",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "full_name": "NonlinearNullConeGravity.mogni_wall2_shear_commutator_breaks_focusing",
+      "line": 157,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Mogni Wall 2: shear + commutator break naive scalar focusing"
+    },
+    {
+      "id": "A53",
+      "receipt_key": "CFP12",
+      "module": "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+      "file": "nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "full_name": "NonlinearNullConeGravity.mogni_wall3_finite_rank_prefix_wall",
+      "line": 229,
+      "kind": "theorem",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Mogni Wall 3: finite-rank prefix wall against eternal continuum QG"
+    },
+    {
+      "id": "A54",
+      "receipt_key": "CFP13A",
+      "module": "DiscreteLorentzianSplitting.SplittingViabilityBridge",
+      "file": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean",
+      "full_name": "DiscreteLorentzianSplitting.causalPoset_busemann_steep_from_properTime",
+      "line": 203,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Steep discrete Busemann function from causal properTime (0 axioms)"
+    },
+    {
+      "id": "A55",
+      "receipt_key": "CFP13A",
+      "module": "DiscreteLorentzianSplitting.RadarSpatialMetric",
+      "file": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean",
+      "full_name": "DiscreteLorentzianSplitting.minkowskiGrid2D_splits_isometrically",
+      "line": 378,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "2D discrete Minkowski grid splits isometrically via radar spatial metric"
+    },
+    {
+      "id": "A56",
+      "receipt_key": "CFP13A",
+      "module": "DiscreteLorentzianSplitting.RadarSpatialMetric",
+      "file": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean",
+      "full_name": "DiscreteLorentzianSplitting.flat_vs_curved_busemann_gaps",
+      "line": 514,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Flat vs. curved Busemann co-ray gap separation"
+    },
+    {
+      "id": "A57",
+      "receipt_key": "CFP13A",
+      "module": "DiscreteLorentzianSplitting.SplittingViabilityBridge",
+      "file": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean",
+      "full_name": "DiscreteLorentzianSplitting.parallel_lines_persist_in_viability_kernel",
+      "line": 64,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Parallel timelike lines persist in Becoming.Viability.Kernel (Gfp)"
+    },
+    {
+      "id": "A58",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.shear_forbids_stationary_vacuum_horizon",
+      "line": 51,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Wall 2 Pillar 1: nonzero shear sigma^2 > 0 forbids stationary vacuum horizons"
+    },
+    {
+      "id": "A59",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.shear_breaks_flat_hsmi_qnec_cancellation",
+      "line": 110,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Wall 2 Pillar 1: shear breaks flat-horizon HSMI-QNEC cancellation"
+    },
+    {
+      "id": "A60",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.GravitationalDressingMicrocausalityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.gauss_law_forbids_strict_spacelike_microcausality",
+      "line": 48,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Wall 2 Pillar 2: gravitational Gauss dressing forbids strict spacelike microcausality"
+    },
+    {
+      "id": "A61",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.GravitationalDressingMicrocausalityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.dressed_commutator_vanishes_iff_G_zero",
+      "line": 150,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Dressed boundary-interior commutator vanishes iff G = 0"
+    },
+    {
+      "id": "A62",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.AreaExpansionUncertaintyNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.area_expansion_uncertainty_no_go",
+      "line": 45,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Wall 2 Pillar 3: [A, theta] ~ i*hbar*G uncertainty forbids sharp classical trajectories"
+    },
+    {
+      "id": "A63",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.AreaExpansionUncertaintyNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.crossed_branch_geometries_refute_scalar_area_order",
+      "line": 219,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Wall 2 Pillar 3: superposed causal orders refute total scalar area ordering (0 axioms, P3)"
+    },
+    {
+      "id": "A64",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.AreaExpansionUncertaintyNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.branch_mixture_shannon_entropy_excess",
+      "line": 243,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Mixed quantum geometry branches inject ln 2 Shannon entropy missing from <A>/(4G)"
+    },
+    {
+      "id": "A65",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.ShearHSMINoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.approx_hsmi_shear_error_envelope",
+      "line": 199,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Replacement route: approximate HSMI error envelope epsilon(sigma^2, R)"
+    },
+    {
+      "id": "A66",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.GravitationalDressingMicrocausalityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.observer_dressed_clpw_escape_route",
+      "line": 188,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Replacement route: CLPW observer crossed-product relational dressing"
+    },
+    {
+      "id": "A67",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.wall2_nogo_cannot_refute_nonperturbative_qg_law",
+      "line": 172,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Non-overclaim ParamIndep: flat-axiom no-go never refutes replacement non-perturbative QG"
+    },
+    {
+      "id": "A68",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.wall2_nogo_evaluative_non_entails",
+      "line": 230,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Is-Ought boundary for Wall 2 No-Go theorems"
+    }
+  ]
+}

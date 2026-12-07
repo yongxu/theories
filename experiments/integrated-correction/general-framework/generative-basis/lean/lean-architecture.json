@@ -154,7 +154,8 @@
         "LorentzianContinuumEmergence",
         "TypeIIIQNEC",
         "NonlinearNullConeGravity",
-        "Wall2QuantumGravityNoGo"
+        "Wall2QuantumGravityNoGo",
+        "LorentzianSplittingTheorem"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -203,7 +204,8 @@
         "LorentzianContinuumEmergence",
         "TypeIIIQNEC",
         "NonlinearNullConeGravity",
-        "Wall2QuantumGravityNoGo"
+        "Wall2QuantumGravityNoGo",
+        "LorentzianSplittingTheorem"
       ]
     },
     "L1-L3-constructive": {

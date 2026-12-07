@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3219,
-    "distinct_byte_contents": 2842,
+    "lean_paths": 3225,
+    "distinct_byte_contents": 2848,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2025
+      "working-source": 2031
     },
-    "working_named_theorem_lemma_occurrences": 57304,
-    "working_explicit_named_declaration_occurrences": 89506,
+    "working_named_theorem_lemma_occurrences": 57359,
+    "working_explicit_named_declaration_occurrences": 89610,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 736,
+      "becoming-periphery": 741,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 192,
+      "core": 193,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -18843,7 +18843,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18855,7 +18857,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18937,7 +18941,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18949,7 +18955,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -18961,7 +18969,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -22229,7 +22239,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -22238,7 +22251,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -22247,7 +22263,12 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -22256,7 +22277,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -23006,7 +23030,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -23018,7 +23044,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -23030,7 +23058,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
-        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md"
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25199,7 +25229,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25211,7 +25243,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25223,7 +25257,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25235,7 +25271,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25247,7 +25285,81 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
-        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md"
+        "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/HeadlineContracts.lean",
+      "sha256": "4fe4290d4247ce461459e35f592015a7edfd70efaabcc40dc9fbf859b39eddeb",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
+      "sha256": "679bbe4ebaaca65cb6a4df0e1afe7c1b65cb23760bed1283a0e33b3b63b41b67",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean",
+      "sha256": "a108345bf2fc0072609dab76b0d706700596e457e3d04eae0592ea7ac4434676",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean",
+      "sha256": "3eada7f543c8a219946064042b50c2f2b9250c867f2816d0897d876ff19450ff",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean",
+      "sha256": "46d1f77bdd0d0189e5c301f55139add8fdc3169d386b8f18dba01514c8db0b07",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean",
+      "sha256": "de1313b1a4b7170440a1f24f1ddef40e4c72ae700708c7c5d43c4d6522b83013",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.md",
+        "theories/becoming/topics/LORENTZIAN-SPLITTING-THEOREM.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25818,7 +25930,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -29351,6 +29466,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
       ],
@@ -31334,6 +31451,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ],
@@ -31346,6 +31465,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ],
@@ -31358,6 +31479,8 @@
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ],
@@ -229822,6 +229945,185 @@
       },
       "print_axioms_commands": 0
     },
+    "3eada7f543c8a219946064042b50c2f2b9250c867f2816d0897d876ff19450ff": {
+      "byte_size": 41839,
+      "line_count": 822,
+      "imports": [
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.SpecialFunctions.Arcosh",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "lorentzPHamiltonian",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzPHamiltonian",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "p_hamiltonian_first_deriv",
+          "qualified_name_hint": "LorentzianSplittingTheorem.p_hamiltonian_first_deriv",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "p_hamiltonian_second_deriv",
+          "qualified_name_hint": "LorentzianSplittingTheorem.p_hamiltonian_second_deriv",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzian_p_hamiltonian_strictly_convex",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzian_p_hamiltonian_strictly_convex",
+          "line": 150
+        },
+        {
+          "kind": "structure",
+          "name": "WaveHamiltonianIndefinite",
+          "qualified_name_hint": "LorentzianSplittingTheorem.WaveHamiltonianIndefinite",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "classical_p2_wave_hamiltonian_indefinite",
+          "qualified_name_hint": "LorentzianSplittingTheorem.classical_p2_wave_hamiltonian_indefinite",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "PositiveWeightReachable",
+          "qualified_name_hint": "LorentzianSplittingTheorem.PositiveWeightReachable",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "elliptic_strong_min_forces_zero_busemann_gap",
+          "qualified_name_hint": "LorentzianSplittingTheorem.elliptic_strong_min_forces_zero_busemann_gap",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DRicci00",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DRicci00",
+          "line": 261
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DCoshKernel",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DCoshKernel",
+          "line": 265
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DPrec",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DPrec",
+          "line": 270
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DTau",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DTau",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "deSitterHyperboloid",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitterHyperboloid",
+          "line": 279
+        },
+        {
+          "kind": "def",
+          "name": "mink3",
+          "qualified_name_hint": "LorentzianSplittingTheorem.mink3",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "mink3_deSitterHyperboloid",
+          "qualified_name_hint": "LorentzianSplittingTheorem.mink3_deSitterHyperboloid",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "one_le_deSitter2DCoshKernel",
+          "qualified_name_hint": "LorentzianSplittingTheorem.one_le_deSitter2DCoshKernel",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "deSitter2DCoshKernel_shift",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DCoshKernel_shift",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "deSitter2DTau_reverse_triangle",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DTau_reverse_triangle",
+          "line": 339
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DSpace",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DSpace",
+          "line": 473
+        },
+        {
+          "kind": "def",
+          "name": "deSitter2DLine",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DLine",
+          "line": 495
+        },
+        {
+          "kind": "theorem",
+          "name": "deSitter2DLine_complete",
+          "qualified_name_hint": "LorentzianSplittingTheorem.deSitter2DLine_complete",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "sInf_eq_tendsto_of_antitone_tail",
+          "qualified_name_hint": "LorentzianSplittingTheorem.sInf_eq_tendsto_of_antitone_tail",
+          "line": 513
+        },
+        {
+          "kind": "theorem",
+          "name": "sSup_eq_tendsto_of_monotone_tail",
+          "qualified_name_hint": "LorentzianSplittingTheorem.sSup_eq_tendsto_of_monotone_tail",
+          "line": 533
+        },
+        {
+          "kind": "structure",
+          "name": "DeSitter2DStrictGapResult",
+          "qualified_name_hint": "LorentzianSplittingTheorem.DeSitter2DStrictGapResult",
+          "line": 554
+        },
+        {
+          "kind": "theorem",
+          "name": "desitter2d_negative_timelike_ricci_strict_gap",
+          "qualified_name_hint": "LorentzianSplittingTheorem.desitter2d_negative_timelike_ricci_strict_gap",
+          "line": 574
+        }
+      ],
+      "declaration_counts": {
+        "def": 10,
+        "structure": 2,
+        "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "3eb64e26f4128ecf2dc8991806c8010ec636fb123cdc9c89b2999d3a50355abc": {
       "byte_size": 22453,
       "line_count": 488,
@@ -260837,6 +261139,170 @@
         "inductive": 4,
         "structure": 1,
         "theorem": 67
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "46d1f77bdd0d0189e5c301f55139add8fdc3169d386b8f18dba01514c8db0b07": {
+      "byte_size": 26107,
+      "line_count": 505,
+      "imports": [
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "OperationalSpace.Base",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "CausalZigzag",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CausalZigzag",
+          "line": 37
+        },
+        {
+          "kind": "def",
+          "name": "zigzagNullLen",
+          "qualified_name_hint": "LorentzianSplittingTheorem.zigzagNullLen",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagNullLen_nonneg",
+          "qualified_name_hint": "LorentzianSplittingTheorem.zigzagNullLen_nonneg",
+          "line": 48
+        },
+        {
+          "kind": "def",
+          "name": "CausalZigzag.append",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CausalZigzag.append",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagNullLen_append",
+          "qualified_name_hint": "LorentzianSplittingTheorem.zigzagNullLen_append",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "CausalZigzag.reverse",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CausalZigzag.reverse",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "zigzagNullLen_reverse",
+          "qualified_name_hint": "LorentzianSplittingTheorem.zigzagNullLen_reverse",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "radarLenSet",
+          "qualified_name_hint": "LorentzianSplittingTheorem.radarLenSet",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "realRadarDist",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDist",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "radarLenSet_bddBelow",
+          "qualified_name_hint": "LorentzianSplittingTheorem.radarLenSet_bddBelow",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "realRadarDist_nonneg",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDist_nonneg",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "realRadarDist_self",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDist_self",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "realRadarDist_symm",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDist_symm",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "realRadarDist_triangle",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDist_triangle",
+          "line": 123
+        },
+        {
+          "kind": "def",
+          "name": "realRadarDistToDistinguishability",
+          "qualified_name_hint": "LorentzianSplittingTheorem.realRadarDistToDistinguishability",
+          "line": 146
+        },
+        {
+          "kind": "def",
+          "name": "prodPrec",
+          "qualified_name_hint": "LorentzianSplittingTheorem.prodPrec",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "prodTau",
+          "qualified_name_hint": "LorentzianSplittingTheorem.prodTau",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "prodTau_reverse_triangle",
+          "qualified_name_hint": "LorentzianSplittingTheorem.prodTau_reverse_triangle",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiProdSpace",
+          "qualified_name_hint": "LorentzianSplittingTheorem.minkowskiProdSpace",
+          "line": 232
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiProd_line_complete",
+          "qualified_name_hint": "LorentzianSplittingTheorem.minkowskiProd_line_complete",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiProd_zero_busemann_gap",
+          "qualified_name_hint": "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap",
+          "line": 274
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_strip_minkowski_isometry",
+          "qualified_name_hint": "LorentzianSplittingTheorem.flat_strip_minkowski_isometry",
+          "line": 402
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzian_splitting_isometry",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzian_splitting_isometry",
+          "line": 455
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "inductive": 1,
+        "theorem": 13
       },
       "textual_markers": {
         "sorry": [],
@@ -292018,6 +292484,23 @@
         "structure": 1,
         "theorem": 30
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4fe4290d4247ce461459e35f592015a7edfd70efaabcc40dc9fbf859b39eddeb": {
+      "byte_size": 11627,
+      "line_count": 217,
+      "imports": [
+        "LorentzianSplittingTheorem"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -368279,6 +368762,145 @@
         "unsafe": []
       },
       "print_axioms_commands": 14
+    },
+    "679bbe4ebaaca65cb6a4df0e1afe7c1b65cb23760bed1283a0e33b3b63b41b67": {
+      "byte_size": 15827,
+      "line_count": 294,
+      "imports": [
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "LorentzianSplittingTheorem.EllipticPDalembertianRigidity",
+        "LorentzianSplittingTheorem.FlatStripAndProductIsometry",
+        "LorentzianSplittingTheorem.TangentConeBlowupSplitting",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "ScaleRenormalization.ContinuousTimeScaling",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "GravityAttractionBridge.RaychaudhuriToEinstein"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LorentzianSplittingConfig",
+          "qualified_name_hint": "LorentzianSplittingTheorem.LorentzianSplittingConfig",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "lorentzianSplittingConfigWitness",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness",
+          "line": 89
+        },
+        {
+          "kind": "structure",
+          "name": "LorentzianSplittingTheoremLaw",
+          "qualified_name_hint": "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzianSplittingTheoremLaw_holds",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_holds",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzianSplittingTheoremLaw_inhabited",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_inhabited",
+          "line": 132
+        },
+        {
+          "kind": "structure",
+          "name": "SplittingToTangentConeChainResult",
+          "qualified_name_hint": "LorentzianSplittingTheorem.SplittingToTangentConeChainResult",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "splitting_to_tangent_cone_chain",
+          "qualified_name_hint": "LorentzianSplittingTheorem.splitting_to_tangent_cone_chain",
+          "line": 156
+        },
+        {
+          "kind": "def",
+          "name": "ricciWindowAgree",
+          "qualified_name_hint": "LorentzianSplittingTheorem.ricciWindowAgree",
+          "line": 189
+        },
+        {
+          "kind": "def",
+          "name": "globalNonnegRicci",
+          "qualified_name_hint": "LorentzianSplittingTheorem.globalNonnegRicci",
+          "line": 193
+        },
+        {
+          "kind": "def",
+          "name": "screenedNegativeRicciProfile",
+          "qualified_name_hint": "LorentzianSplittingTheorem.screenedNegativeRicciProfile",
+          "line": 197
+        },
+        {
+          "kind": "theorem",
+          "name": "screenedNegativeRicciProfile_agrees",
+          "qualified_name_hint": "LorentzianSplittingTheorem.screenedNegativeRicciProfile_agrees",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "screenedNegativeRicciProfile_breaks_global",
+          "qualified_name_hint": "LorentzianSplittingTheorem.screenedNegativeRicciProfile_breaks_global",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_window_cannot_certify_global_splitting",
+          "qualified_name_hint": "LorentzianSplittingTheorem.finite_window_cannot_certify_global_splitting",
+          "line": 220
+        },
+        {
+          "kind": "structure",
+          "name": "LorentzianSplittingOpenFrontiers",
+          "qualified_name_hint": "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers",
+          "line": 236
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzian_splitting_open_frontiers_not_entailed",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzian_splitting_open_frontiers_not_entailed",
+          "line": 246
+        },
+        {
+          "kind": "def",
+          "name": "lorentzianSplittingEvaluativeWitness",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzianSplittingEvaluativeWitness",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzian_splitting_evaluative_non_entails",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzian_splitting_evaluative_non_entails",
+          "line": 268
+        },
+        {
+          "kind": "theorem",
+          "name": "lorentzian_splitting_cannot_entail_target",
+          "qualified_name_hint": "LorentzianSplittingTheorem.lorentzian_splitting_cannot_entail_target",
+          "line": 277
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "structure": 4,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "67a70081b080d27329a67959d4f17a178296120e3fe0c19b0d7deee3e723b1af": {
       "byte_size": 34676,
@@ -559246,6 +559868,181 @@
         "def": 13,
         "structure": 1,
         "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "a108345bf2fc0072609dab76b0d706700596e457e3d04eae0592ea7ac4434676": {
+      "byte_size": 19395,
+      "line_count": 360,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LorentzianCausalSpace",
+          "qualified_name_hint": "LorentzianSplittingTheorem.LorentzianCausalSpace",
+          "line": 36
+        },
+        {
+          "kind": "structure",
+          "name": "CompleteTimelikeLine",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CompleteTimelikeLine",
+          "line": 47
+        },
+        {
+          "kind": "structure",
+          "name": "InLineDomain",
+          "qualified_name_hint": "LorentzianSplittingTheorem.InLineDomain",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "CompleteTimelikeLine.inLineDomain",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CompleteTimelikeLine.inLineDomain",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "bPlusApprox",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlusApprox",
+          "line": 65
+        },
+        {
+          "kind": "def",
+          "name": "bMinusApprox",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusApprox",
+          "line": 69
+        },
+        {
+          "kind": "def",
+          "name": "bPlusSet",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlusSet",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "bMinusSet",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusSet",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "bPlus",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlus",
+          "line": 81
+        },
+        {
+          "kind": "def",
+          "name": "bMinus",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinus",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "bPlusApprox_antitone",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlusApprox_antitone",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusApprox_monotone",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusApprox_monotone",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusApprox_le_bPlusApprox",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusApprox_le_bPlusApprox",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "bPlusSet_nonempty",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlusSet_nonempty",
+          "line": 127
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusSet_nonempty",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusSet_nonempty",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "bPlusSet_bddBelow",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bPlusSet_bddBelow",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusSet_bddAbove",
+          "qualified_name_hint": "LorentzianSplittingTheorem.bMinusSet_bddAbove",
+          "line": 145
+        },
+        {
+          "kind": "theorem",
+          "name": "busemann_minus_le_plus",
+          "qualified_name_hint": "LorentzianSplittingTheorem.busemann_minus_le_plus",
+          "line": 157
+        },
+        {
+          "kind": "theorem",
+          "name": "busemann_eq_param_on_line",
+          "qualified_name_hint": "LorentzianSplittingTheorem.busemann_eq_param_on_line",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "busemann_steep_time_function",
+          "qualified_name_hint": "LorentzianSplittingTheorem.busemann_steep_time_function",
+          "line": 201
+        },
+        {
+          "kind": "structure",
+          "name": "CoRayPair",
+          "qualified_name_hint": "LorentzianSplittingTheorem.CoRayPair",
+          "line": 233
+        },
+        {
+          "kind": "def",
+          "name": "gluedCoRay",
+          "qualified_name_hint": "LorentzianSplittingTheorem.gluedCoRay",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "gluedCoRay_le_zero",
+          "qualified_name_hint": "LorentzianSplittingTheorem.gluedCoRay_le_zero",
+          "line": 251
+        },
+        {
+          "kind": "theorem",
+          "name": "gluedCoRay_nonneg",
+          "qualified_name_hint": "LorentzianSplittingTheorem.gluedCoRay_nonneg",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_gap_glues_complete_timelike_line",
+          "qualified_name_hint": "LorentzianSplittingTheorem.zero_gap_glues_complete_timelike_line",
+          "line": 267
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 4,
+        "theorem": 14
       },
       "textual_markers": {
         "sorry": [],
@@ -766741,6 +767538,112 @@
         "unsafe": []
       },
       "print_axioms_commands": 31
+    },
+    "de1313b1a4b7170440a1f24f1ddef40e4c72ae700708c7c5d43c4d6522b83013": {
+      "byte_size": 10486,
+      "line_count": 186,
+      "imports": [
+        "LorentzianSplittingTheorem.EllipticPDalembertianRigidity",
+        "LorentzianSplittingTheorem.FlatStripAndProductIsometry",
+        "Becoming.Kernel.Modal",
+        "ScaleRenormalization.ContinuousTimeScaling",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "blowupCurvatureScale",
+          "qualified_name_hint": "LorentzianSplittingTheorem.blowupCurvatureScale",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "tcd_blowup_curvature_tendsto_zero",
+          "qualified_name_hint": "LorentzianSplittingTheorem.tcd_blowup_curvature_tendsto_zero",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "blowupCurvatureScale_homogeneous",
+          "qualified_name_hint": "LorentzianSplittingTheorem.blowupCurvatureScale_homogeneous",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiProdTimeSemigroup",
+          "qualified_name_hint": "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiProdTimeSemigroup_isometry",
+          "qualified_name_hint": "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry",
+          "line": 76
+        },
+        {
+          "kind": "structure",
+          "name": "TangentConeSplittingData",
+          "qualified_name_hint": "LorentzianSplittingTheorem.TangentConeSplittingData",
+          "line": 88
+        },
+        {
+          "kind": "structure",
+          "name": "TangentConeSplittingResult",
+          "qualified_name_hint": "LorentzianSplittingTheorem.TangentConeSplittingResult",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "tangent_cone_with_line_splits_time_factor",
+          "qualified_name_hint": "LorentzianSplittingTheorem.tangent_cone_with_line_splits_time_factor",
+          "line": 120
+        },
+        {
+          "kind": "structure",
+          "name": "TangentConeOpenConfig",
+          "qualified_name_hint": "LorentzianSplittingTheorem.TangentConeOpenConfig",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "tangentConeOpenConfigWitness",
+          "qualified_name_hint": "LorentzianSplittingTheorem.tangentConeOpenConfigWitness",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "TangentConeDescriptiveLaw",
+          "qualified_name_hint": "LorentzianSplittingTheorem.TangentConeDescriptiveLaw",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "tangentConeDescriptiveLaw_holds",
+          "qualified_name_hint": "LorentzianSplittingTheorem.tangentConeDescriptiveLaw_holds",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "non_smooth_sobolev_cheeger_colding_open_boundary",
+          "qualified_name_hint": "LorentzianSplittingTheorem.non_smooth_sobolev_cheeger_colding_open_boundary",
+          "line": 171
+        }
+      ],
+      "declaration_counts": {
+        "def": 4,
+        "structure": 3,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "de294f57f50a891366f1bb11c6a80510d7a9769fdecaa19cfd15a6c53160bbe5": {
       "byte_size": 368,
