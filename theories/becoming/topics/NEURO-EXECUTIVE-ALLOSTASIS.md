@@ -2,7 +2,7 @@
 
 - **Claim / Row:** `NCD3` (`NeuroExecutiveAllostasis`)
 - **Chinese companion:** [`NEURO-EXECUTIVE-ALLOSTASIS.zh.md`](NEURO-EXECUTIVE-ALLOSTASIS.zh.md)
-- **Lean 4 Formal Package (`0` axioms, `Init` + `Becoming.*` only, `57` theorems / `209` declarations):** [`NeuroExecutiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean)
+- **Lean 4 Formal Package (`0` axioms, `Init` + `Becoming.*` only, `57` `NCD3` theorems / `209` declarations, unified into `NeuroBoundaryBridges` under `W3S2`):** [`NeuroBoundaryBridges.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean)
 - **Pre-Registered Empirical Trial (`N8–N10`, `n=50` unseen seeds `60001..60050`, `15` arms):** [`experiments/neuro-executive-allostasis-lab/RESULTS.md`](../../../experiments/neuro-executive-allostasis-lab/RESULTS.md)
 - **Previous Neuroscience Bridges:** [`DL-NEUROSCIENCE-BRIDGE.zh.md`](DL-NEUROSCIENCE-BRIDGE.zh.md) (`NS-01..04`) · [`NEURO-BOUNDARY-BRIDGES.md`](NEURO-BOUNDARY-BRIDGES.md) (`NS-08..10`, Row `NCD2`)
 - **Crosswalk Roadmap:** [`crosswalk-neuroscience.md`](../../../drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md)
@@ -23,10 +23,10 @@ With `NCD1` (`NS-01..04` predictive precision, E/I criticality, STDP homeostasis
 
 | Submodule | Neuro Anchor | Authored Theorems / Decls | Key Proved Walls & Viability Kernels |
 |---|---|---|---|
-| [`ComplementaryLearningReplay.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean) | `NS-06` | `19` / `71` | Sequential overwrite erasure, grounded CLS orbit viability, stale self-replay drain + re-anchoring repair, external-interleaved single-net falsifier, SHY downscale loss, `FiberSplit`, `验 ⊭`, `独 ⊭`. |
-| [`ExecutiveGatingEVC.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean) | `NS-05` | `17` / `64` | Open-gate distractor corruption, latched-gate perseveration, selective PBWM viability orbit, EVC overcontrol drain vs. calibrated viability, `FiberSplit`, `验 ⊭`, `独 ⊭`. |
-| [`InteroceptiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean) | `NS-07` | `21` / `74` | Reactive lag spike breach vs. predictive pre-allocation, McEwen wear ratchet vs. duty-cycled recovery, hyper-anticipatory drain, `FiberSplit`, `验 ⊭`, `独 ⊭` (`qualia`). |
-| [`NeuroExecutiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean) | Import barrel | `0` / `0` | Pure import barrel (`Init` + submodules). |
+| [`ComplementaryLearningReplay.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean) | `NS-06` | `19` / `71` | Sequential overwrite erasure, grounded CLS orbit viability, stale self-replay drain + re-anchoring repair, external-interleaved single-net falsifier, SHY downscale loss, `FiberSplit`, `验 ⊭`, `独 ⊭`. |
+| [`ExecutiveGatingEVC.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean) | `NS-05` | `17` / `64` | Open-gate distractor corruption, latched-gate perseveration, selective PBWM viability orbit, EVC overcontrol drain vs. calibrated viability, `FiberSplit`, `验 ⊭`, `独 ⊭`. |
+| [`InteroceptiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean) | `NS-07` | `21` / `74` | Reactive lag spike breach vs. predictive pre-allocation, McEwen wear ratchet vs. duty-cycled recovery, hyper-anticipatory drain, `FiberSplit`, `验 ⊭`, `独 ⊭` (`qualia`). |
+| [`NeuroBoundaryBridges.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean) | Unified root (`W3S2`) | `108` / `424` | Unified `NCD2+NCD3` import root (`Init` + submodules). |
 
 Verification receipt (`neuro-executive-allostasis-verification.json`, SHA-256 `18f0cdad607c03340b188096fb4f49a5dcc29e85f226d1d26f4bd1477d219c34`): `57` authored theorems, `209` authored declarations, strictly `[]` axioms, `12/12` tamper tests passed under `python3 -B -O`.
 
