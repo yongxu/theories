@@ -548,7 +548,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "30f3c0525b2970b8a07ad34580bdd7a3fef824fd75532833e43aeb8f089b5fe3"
+      "sha256": "cb1c9fe525ef3f66bcfbda4355807b7674b97e37d8ce5a57174854515107027c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
