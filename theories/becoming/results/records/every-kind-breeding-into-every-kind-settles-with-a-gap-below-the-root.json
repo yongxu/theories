@@ -280,7 +280,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
       "role": "proof",
-      "sha256": "c55dceabfd41ac5f0a7db9644c4387498df043410ae8a523d3dda79563819955",
+      "sha256": "5169f8d2749de3189b9ff3b3e37515935ce169ec26f754a1f7c9c50d0c41704d",
       "declarations": [
         "Becoming.Representation.rate"
       ]
@@ -288,19 +288,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "f702f573e5ac1a3e3638ad0fc5d5da07382b4dcc169628bba541f0d07af4bec8",
+      "sha256": "73a712f7a1823aba9cae3cc2bab739810f45d3d6675f77132b8c2f80c50e2f40",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "ed56e9a416bf651b9305b6d00c522d09813fe8c409906d6c4941cef90eff94db",
+      "sha256": "aff09ffdbd8e07481b3a276952ad6439a632c355053a61226a12e5b30a6a0955",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "a590c24e4a6cff51be2d6f18131df60e18c9314df0ad68a901601fdcf2da94bd",
+      "sha256": "fb27bdaa4c0a3d277e5771f9bc24a82d532b15ff1f0d136c761da2b57a14302a",
       "declarations": []
     },
     {
