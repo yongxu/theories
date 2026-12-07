@@ -507,6 +507,32 @@ def load_real_c1_records(
     return clones, sup_records, pop_rounds, dict(skip_counts)
 
 
+def _secondary_fig2_diag(
+    pop_rounds: Sequence[PopRoundRecord],
+    cal_set: set[int],
+    held_set: set[int],
+) -> dict[str, Any]:
+    sec_diag: dict[str, Any] = {"available": False}
+    cal_p = [r for r in pop_rounds if r.treatment in cal_set]
+    held_p = [r for r in pop_rounds if r.treatment in held_set]
+    if cal_p and held_p:
+        y_cal_p = [r.pvd_od_r100_over_r1 >= Fraction(1, 2) for r in cal_p]
+        y_held_p = [r.pvd_od_r100_over_r1 >= Fraction(1, 2) for r in held_p]
+        if any(y_cal_p) and not all(y_cal_p) and any(y_held_p) and not all(y_held_p):
+            t_od_p, _ = fit_best_threshold_bal_acc([r.od_corr_r1 for r in cal_p], y_cal_p)
+            t_pvd_p, _ = fit_best_threshold_bal_acc([r.pvd_od_r1 for r in cal_p], y_cal_p)
+            ba_r1_p = balanced_accuracy(y_held_p, [r.od_corr_r1 >= t_od_p for r in held_p])
+            ba_mh_p = balanced_accuracy(y_held_p, [r.pvd_od_r1 >= t_pvd_p for r in held_p])
+            sec_diag = {
+                "available": True,
+                "heldout_populations": len(held_p),
+                "bal_acc_M_H_pvd_od_r1": rat_str(ba_mh_p),
+                "bal_acc_R1_od_r1": rat_str(ba_r1_p),
+                "advantage": rat_str(ba_mh_p - ba_r1_p),
+            }
+    return sec_diag
+
+
 def _eval_h1(
     clones: Sequence[CloneRecord],
     sup_records: Sequence[SupernatantCloneRecord],
@@ -535,10 +561,60 @@ def _eval_h1(
     require(len(cal_joined) > 0 and len(held_joined) > 0, "Empty H1 calibration or heldout joined set")
 
     y_cal = [s.mean_change_od >= Fraction(1, 2) for _, s in cal_joined]
+    y_held = [s.mean_change_od >= Fraction(1, 2) for _, s in held_joined]
+    sec_diag = _secondary_fig2_diag(pop_rounds, cal_set, held_set)
+
+    cal_pos = sum(1 for y in y_cal if y)
+    cal_neg = len(y_cal) - cal_pos
+    held_pos = sum(1 for y in y_held if y)
+    held_neg = len(y_held) - held_pos
+    if cal_pos == 0 or cal_neg == 0 or held_pos == 0 or held_neg == 0:
+        min_chg = min(s.mean_change_od for _, s in joined)
+        max_chg = max(s.mean_change_od for _, s in joined)
+        # Strictly separated post-hoc exploratory check at ancestral baseline (1/1), NEVER scored as frozen verdict
+        posthoc: dict[str, Any] = {"available": False, "note": "NOT_A_PREREGISTERED_VERDICT"}
+        y_cal_1 = [s.mean_change_od >= Fraction(1, 1) for _, s in cal_joined]
+        y_held_1 = [s.mean_change_od >= Fraction(1, 1) for _, s in held_joined]
+        if any(y_cal_1) and not all(y_cal_1) and any(y_held_1) and not all(y_held_1):
+            ph_tau_od, _ = fit_best_threshold_bal_acc([c.od_rel for c, _ in cal_joined], y_cal_1)
+            ph_tau_pvd, _ = fit_best_threshold_bal_acc([c.pvd_od_rel for c, _ in cal_joined], y_cal_1)
+            ph_pred_r1 = [c.od_rel >= ph_tau_od for c, _ in held_joined]
+            ph_pred_mh = [c.pvd_od_rel >= ph_tau_pvd for c, _ in held_joined]
+            ph_ba_r1 = balanced_accuracy(y_held_1, ph_pred_r1)
+            ph_ba_mh = balanced_accuracy(y_held_1, ph_pred_mh)
+            ph_mcn = exact_mcnemar_one_sided(y_held_1, ph_pred_mh, ph_pred_r1)
+            posthoc = {
+                "available": True,
+                "note": "POSTHOC_EXPLORATORY_AT_ANCESTRAL_BASELINE_1_NOT_FROZEN",
+                "heldout_pos_ge_1": sum(1 for y in y_held_1 if y),
+                "heldout_neg_lt_1": sum(1 for y in y_held_1 if not y),
+                "bal_acc_M_H": rat_str(ph_ba_mh),
+                "bal_acc_R1": rat_str(ph_ba_r1),
+                "bal_acc_advantage": rat_str(ph_ba_mh - ph_ba_r1),
+                "mcnemar_mh_wins": ph_mcn["a_wins_b_loses"],
+                "mcnemar_r1_wins": ph_mcn["b_wins_a_loses"],
+                "mcnemar_p_one_sided": rat_str(ph_mcn["p_one_sided"]),
+            }
+        return {
+            "verdict": "REFUSED_VACUOUS_TARGET",
+            "reason": "Frozen target mean_change_OD >= 1/2 yields zero negatives because mean_change_OD is normalized to ancestral baseline 1.0.",
+            "joined_total": len(joined),
+            "unmatched_supernatant_clones": unmatched_sup,
+            "calibration_n": len(cal_joined),
+            "cal_positive": cal_pos,
+            "cal_negative": cal_neg,
+            "heldout_n": len(held_joined),
+            "heldout_positive": held_pos,
+            "heldout_negative": held_neg,
+            "min_mean_change_od": rat_str(min_chg),
+            "max_mean_change_od": rat_str(max_chg),
+            "secondary_fig2_round1_to_round100": sec_diag,
+            "posthoc_exploratory_not_frozen": posthoc,
+        }
+
     tau_od, cal_ba_r1 = fit_best_threshold_bal_acc([c.od_rel for c, _ in cal_joined], y_cal)
     tau_pvd, cal_ba_mh = fit_best_threshold_bal_acc([c.pvd_od_rel for c, _ in cal_joined], y_cal)
 
-    y_held = [s.mean_change_od >= Fraction(1, 2) for _, s in held_joined]
     pred_r1 = [c.od_rel >= tau_od for c, _ in held_joined]
     pred_mh = [c.pvd_od_rel >= tau_pvd for c, _ in held_joined]
 
@@ -555,26 +631,6 @@ def _eval_h1(
     else:
         verdict = "DEFEATED"
 
-    # Secondary diagnostic: Fig.2 Round_1 -> Round_100
-    sec_diag: dict[str, Any] = {"available": False}
-    cal_p = [r for r in pop_rounds if r.treatment in cal_set]
-    held_p = [r for r in pop_rounds if r.treatment in held_set]
-    if cal_p and held_p:
-        y_cal_p = [r.pvd_od_r100_over_r1 >= Fraction(1, 2) for r in cal_p]
-        y_held_p = [r.pvd_od_r100_over_r1 >= Fraction(1, 2) for r in held_p]
-        if any(y_cal_p) and not all(y_cal_p) and any(y_held_p) and not all(y_held_p):
-            t_od_p, _ = fit_best_threshold_bal_acc([r.od_corr_r1 for r in cal_p], y_cal_p)
-            t_pvd_p, _ = fit_best_threshold_bal_acc([r.pvd_od_r1 for r in cal_p], y_cal_p)
-            ba_r1_p = balanced_accuracy(y_held_p, [r.od_corr_r1 >= t_od_p for r in held_p])
-            ba_mh_p = balanced_accuracy(y_held_p, [r.pvd_od_r1 >= t_pvd_p for r in held_p])
-            sec_diag = {
-                "available": True,
-                "heldout_populations": len(held_p),
-                "bal_acc_M_H_pvd_od_r1": rat_str(ba_mh_p),
-                "bal_acc_R1_od_r1": rat_str(ba_r1_p),
-                "advantage": rat_str(ba_mh_p - ba_r1_p),
-            }
-
     acc_mh = sum(1 for yt, yp in zip(y_held, pred_mh) if yt == yp)
     acc_r1 = sum(1 for yt, yp in zip(y_held, pred_r1) if yt == yp)
     ci_mh = wilson_ci_95(acc_mh, len(y_held))
@@ -586,7 +642,7 @@ def _eval_h1(
         "unmatched_supernatant_clones": unmatched_sup,
         "calibration_n": len(cal_joined),
         "heldout_n": len(held_joined),
-        "heldout_positive_support": sum(1 for y in y_held if y),
+        "heldout_positive_support": held_pos,
         "tau_pvd_rel": rat_str(tau_pvd),
         "tau_od_rel": rat_str(tau_od),
         "cal_bal_acc_M_H": rat_str(cal_ba_mh),
@@ -670,24 +726,37 @@ def _eval_h2(clones: Sequence[CloneRecord], spec: Mapping[str, Any]) -> dict[str
             pop_ties += 1
     p_sign = exact_binomial_upper_tail(pop_wins, pop_wins + pop_losses)
 
-    # Binary retention BalAcc
+    # Binary retention BalAcc (guarded if single-class)
     yb_true = [yt >= ret_thr for yt in y_held]
     yb_mh = [yh >= ret_thr for yh in yhat_mh]
     yb_r2 = [yh >= ret_thr for yh in yhat_r2]
     yb_r3 = [yh >= ret_thr for yh in yhat_r3]
-    ba_mh = balanced_accuracy(yb_true, yb_mh)
-    ba_r2 = balanced_accuracy(yb_true, yb_r2)
-    ba_r3 = balanced_accuracy(yb_true, yb_r3)
-    mcn = exact_mcnemar_one_sided(yb_true, yb_mh, yb_r2)
-    p_mcn = mcn["p_one_sided"]
 
     rmse_gain_ok = exact_sqrt_diff_ge(mse_r2, mse_mh, min_rmse_adv) and p_sign < alpha
-    ba_gain_ok = (ba_mh - ba_r2 >= min_ba_adv) and p_mcn < alpha
     rmse_worse_or_close = exact_sqrt_diff_ge(mse_mh, mse_r2, min_rmse_adv)
-    ba_worse = (ba_r2 - ba_mh >= min_ba_adv)
-
     within_rmse = (not exact_sqrt_diff_ge(mse_r2, mse_mh, min_rmse_adv)) and (not rmse_worse_or_close)
-    within_ba = abs(ba_mh - ba_r2) < min_ba_adv
+
+    if any(yb_true) and not all(yb_true):
+        ba_mh = balanced_accuracy(yb_true, yb_mh)
+        ba_r2 = balanced_accuracy(yb_true, yb_r2)
+        ba_r3 = balanced_accuracy(yb_true, yb_r3)
+        mcn = exact_mcnemar_one_sided(yb_true, yb_mh, yb_r2)
+        p_mcn = mcn["p_one_sided"]
+        ba_gain_ok = (ba_mh - ba_r2 >= min_ba_adv) and p_mcn < alpha
+        within_ba = abs(ba_mh - ba_r2) < min_ba_adv
+        ba_mh_str = rat_str(ba_mh)
+        ba_r2_str = rat_str(ba_r2)
+        ba_r3_str = rat_str(ba_r3)
+        ba_adv_str = rat_str(ba_mh - ba_r2)
+        p_mcn_str = rat_str(p_mcn)
+    else:
+        ba_gain_ok = False
+        within_ba = True
+        ba_mh_str = "VACUOUS_SINGLE_CLASS"
+        ba_r2_str = "VACUOUS_SINGLE_CLASS"
+        ba_r3_str = "VACUOUS_SINGLE_CLASS"
+        ba_adv_str = "0/1"
+        p_mcn_str = "1/1"
 
     if rmse_gain_ok or ba_gain_ok:
         verdict = "PASS"
@@ -715,11 +784,11 @@ def _eval_h2(clones: Sequence[CloneRecord], spec: Mapping[str, Any]) -> dict[str
         "pop_sign_test_r2_wins": pop_losses,
         "pop_sign_test_ties": pop_ties,
         "pop_sign_test_p_one_sided": rat_str(p_sign),
-        "bal_acc_M_H": rat_str(ba_mh),
-        "bal_acc_R2": rat_str(ba_r2),
-        "bal_acc_R3": rat_str(ba_r3),
-        "bal_acc_advantage_MH_minus_R2": rat_str(ba_mh - ba_r2),
-        "mcnemar_p_one_sided": rat_str(p_mcn),
+        "bal_acc_M_H": ba_mh_str,
+        "bal_acc_R2": ba_r2_str,
+        "bal_acc_R3": ba_r3_str,
+        "bal_acc_advantage_MH_minus_R2": ba_adv_str,
+        "mcnemar_p_one_sided": p_mcn_str,
     }
 
 
