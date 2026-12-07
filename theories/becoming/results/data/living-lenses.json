@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 149,
+  "manifest_total_modules": 150,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 133,
+    "living-lens": 134,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 54,
+  "zero_fan_in_total": 55,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 58,
+      "fan_in": 59,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -466,14 +466,14 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 29,
+      "module_count": 30,
       "zero_axiom_count": 4,
-      "mathlib_count": 25,
+      "mathlib_count": 26,
       "verified_pillar_coverage": {
-        "P1": 26,
-        "P2": 26,
-        "P3": 24,
-        "P4": 17
+        "P1": 27,
+        "P2": 27,
+        "P3": 25,
+        "P4": 18
       },
       "modules": [
         "AlgebraicCancellation",
@@ -491,6 +491,7 @@
         "InevitableLaws",
         "InfiniteDimOperational",
         "LorentzianContinuumEmergence",
+        "LorentzianSplittingTheorem",
         "MultiObserverNoGo",
         "NonlinearNullConeGravity",
         "QuantumDeepFoundations",
@@ -891,7 +892,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 8,
+      "fan_in": 9,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1486,7 +1487,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 58,
+      "fan_in": 59,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -2829,7 +2830,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -4171,7 +4172,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4405,6 +4406,33 @@
         "QuantumFrontierFoundations",
         "QuantumOperatorLayer",
         "TypeIIIQNEC"
+      ]
+    },
+    {
+      "module": "LorentzianSplittingTheorem",
+      "source": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "GravityAttractionBridge",
+        "InevitableLaws",
+        "OperationalSpace",
+        "ScaleRenormalization"
       ]
     }
   ]

@@ -2116,6 +2116,20 @@
       "receipt": "wall2-qg-nogo/wall2-qg-nogo-verification.json",
       "checker": "wall2-qg-nogo/check_wall2_nogo.py",
       "tamper_test": "wall2-qg-nogo/test_wall2_nogo_tampers.py"
+    },
+    {
+      "module": "LorentzianSplittingTheorem",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "mathlib-analytic-lorentzian-splitting-elliptic-p-dalembertian-radar-product-isometry-and-tcd-blowup",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
+      "receipt": "lorentzian-splitting-theorem/lorentzian-splitting-theorem-verification.json",
+      "checker": "lorentzian-splitting-theorem/check_lorentzian_splitting_theorem.py",
+      "tamper_test": "lorentzian-splitting-theorem/test_lorentzian_splitting_theorem_tampers.py"
     }
   ]
 }
