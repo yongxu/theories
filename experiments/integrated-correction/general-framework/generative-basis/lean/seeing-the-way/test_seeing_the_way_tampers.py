@@ -54,8 +54,8 @@ def main() -> None:
     )
     expect_fail(
         "private token",
-        "Disallowed token or declaration keyword",
-        lambda: chk.scan_stw_module("SeeingTheWay.Glyphs", b"private def p : Nat := 0\n"),
+        "Unaudited private or unnamed-instance declarations",
+        lambda: chk.scan_stw_module("SeeingTheWay.Glyphs", b"def ok : Nat := 0\nprivate def p : Nat := 0\n"),
     )
     expect_fail(
         "partial token",
@@ -312,7 +312,7 @@ def main() -> None:
             tdir = Path(td)
             pos = tdir / "Pos.lean"
             pos.write_text(
-                "import SeeingTheWay\nopen «见道»\n"
+                "import SeeingTheWay\nopen Becoming «见道»\n"
                 "example : Unrestricted «人机共见构».sig := «人机正见证».2.2.2.2.2.2.2.2.1\n",
                 encoding="utf-8",
             )
@@ -321,8 +321,9 @@ def main() -> None:
 
             neg = tdir / "Neg.lean"
             neg.write_text(
-                "import SeeingTheWay\nopen «见道»\n"
-                "example : Unrestricted «偏私关切» := «去无偏则失普遍关切».2.2.2.2.2.2.1\n",
+                "import SeeingTheWay\nopen Becoming «见道»\n"
+                "#check @«去无偏则失普遍关切»\n"
+                "example : Unrestricted «偏私关切» := «人机正见证».2.2.2.2.2.2.2.2.1\n",
                 encoding="utf-8",
             )
             p_neg = subprocess.run([*command, str(neg)], cwd=str(tdir), env=env, text=True, capture_output=True, timeout=120)

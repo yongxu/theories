@@ -90,7 +90,7 @@ def _run_per_module_env_audit(receipt: dict) -> dict[str, dict]:
     """Enumerate and strictly 0-axiom-audit every kernel constant in all 5 package modules."""
     lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean"))
     mc.require(bool(lean_bin), "Lean binary not found for per-module environment audit")
-    build_lib = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+    build_lib = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
     per_module: dict[str, dict] = {}
     registries: dict[str, list[dict[str, str]]] = {
         mod_name: mc.strict_scan(path.read_text(encoding="utf-8"), target=mod_name)

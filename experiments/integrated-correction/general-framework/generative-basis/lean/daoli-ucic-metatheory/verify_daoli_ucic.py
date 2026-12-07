@@ -165,7 +165,7 @@ def excesses(rows):
 
 def negative_controls(lean, env, directory):
     path = directory / "DaoliUCIC" / "LevelAlgebra.lean"
-    path.parent.mkdir()
+    path.parent.mkdir(parents=True, exist_ok=True)
     prefix = "import Init\n/- /- sorry -/ axiom -/\ndef caption := \"admit\"\n"
     controls = {}
     for token, suffix in [("sorry", "theorem rejected : True := by sorry"),
