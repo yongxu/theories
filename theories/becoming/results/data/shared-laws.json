@@ -67,9 +67,9 @@
   ]
  },
  "counts": {
-  "laws": 5843,
+  "laws": 5849,
   "no_declarations": 10,
-  "outside": 970,
+  "outside": 976,
   "grammar": 1384,
   "balance, represented": 693,
   "anchor, not reached": 211,
@@ -59851,6 +59851,196 @@
     ],
     "grammar": false,
     "dependence": "balance, represented"
+   }
+  ],
+  "remaining-formal-closures-items-2-8-9-10-11": [
+   {
+    "law": 1,
+    "declarations": [
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_livingSignificance_iff_restricted_sig",
+     "RemainingFormalClosures.Item2GenerativeLiving.unrestricted_implies_gen_livingSignificance",
+     "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_of_all_living",
+     "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_iff_all_living",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_extension_of_widens_with_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.widens_with_gen_of_extension",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_narrowed_not_chosen",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_grounded_widening_selected",
+     "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_iff_widens_of_all_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_of_widensWithGen",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.gen_living_breaks_unrestricted_converse",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.widens_not_gen_extension_wall",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.other_more_separates_from_widens_wall",
+     "RemainingFormalClosures.Item2GenerativeLiving.item2_finite_prefix_cannot_certify_further_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.item2_gen_living_param_indep_wall"
+    ],
+    "outside": [
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_livingSignificance_iff_restricted_sig",
+     "RemainingFormalClosures.Item2GenerativeLiving.unrestricted_implies_gen_livingSignificance",
+     "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_of_all_living",
+     "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_iff_all_living",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_extension_of_widens_with_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.widens_with_gen_of_extension",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_narrowed_not_chosen",
+     "RemainingFormalClosures.Item2GenerativeLiving.gen_grounded_widening_selected",
+     "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_iff_widens_of_all_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_of_widensWithGen",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.gen_living_breaks_unrestricted_converse",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.widens_not_gen_extension_wall",
+     "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.other_more_separates_from_widens_wall",
+     "RemainingFormalClosures.Item2GenerativeLiving.item2_finite_prefix_cannot_certify_further_gen",
+     "RemainingFormalClosures.Item2GenerativeLiving.item2_gen_living_param_indep_wall"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_continuations_coset",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_fixed_iff_orbit",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.structural_drift_admits_no_reidentify",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_relation_fixes_equal_standing",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_twins_continue_as_other",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.unique_forward_trajectory_iff_no_split",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.unique_backward_ancestry_iff_no_merge",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.split_daughters_inherit_closed_invariant",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.merge_target_inherits_closed_invariant",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.merge_fiber_split_erases_ancestry",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_witness_holds",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_breaks_single_bijective_continuation",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.merge_witness_holds",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.item8_finite_prefix_cannot_certify_no_split_merge",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.item8_identity_cannot_entail_normative"
+    ],
+    "outside": [
+     "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_continuations_coset",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_fixed_iff_orbit",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.structural_drift_admits_no_reidentify",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_relation_fixes_equal_standing",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_twins_continue_as_other",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.unique_forward_trajectory_iff_no_split",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.unique_backward_ancestry_iff_no_merge",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.split_daughters_inherit_closed_invariant",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.merge_target_inherits_closed_invariant",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.merge_fiber_split_erases_ancestry",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_witness_holds",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_breaks_single_bijective_continuation",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.merge_witness_holds",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.item8_finite_prefix_cannot_certify_no_split_merge",
+     "RemainingFormalClosures.Item8SplitMergeIdentity.item8_identity_cannot_entail_normative"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exogenous_niche_breaks_dependsOnDrawn_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.forms_anew_from_drawing_without_giver_dependence_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.metabolic_bypass_decouples_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupled_transfer_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix_delayed_eq",
+     "RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace_at_self",
+     "RemainingFormalClosures.Item9DescendantCoupling.dependsOnDrawn_of_closed_carrying_pathway",
+     "RemainingFormalClosures.Item9DescendantCoupling.descendant_depends_on_giver_drawn_of_coupling",
+     "RemainingFormalClosures.Item9DescendantCoupling.descendant_requires_giver_drawn_iff",
+     "RemainingFormalClosures.Item9DescendantCoupling.inherits_of_closed_carrying",
+     "RemainingFormalClosures.Item9DescendantCoupling.item9_coupling_cannot_entail_normative",
+     "RemainingFormalClosures.Item9DescendantCoupling.item9_finite_prefix_cannot_certify_no_bypass",
+     "RemainingFormalClosures.Item9DescendantCoupling.multi_gen_coupling_preserves_dependence",
+     "RemainingFormalClosures.Item9DescendantCoupling.world_transmitting_of_closed_carrying"
+    ],
+    "outside": [
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exogenous_niche_breaks_dependsOnDrawn_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.forms_anew_from_drawing_without_giver_dependence_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.metabolic_bypass_decouples_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupled_transfer_wall",
+     "RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix_delayed_eq",
+     "RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace_at_self",
+     "RemainingFormalClosures.Item9DescendantCoupling.dependsOnDrawn_of_closed_carrying_pathway",
+     "RemainingFormalClosures.Item9DescendantCoupling.descendant_depends_on_giver_drawn_of_coupling",
+     "RemainingFormalClosures.Item9DescendantCoupling.descendant_requires_giver_drawn_iff",
+     "RemainingFormalClosures.Item9DescendantCoupling.inherits_of_closed_carrying",
+     "RemainingFormalClosures.Item9DescendantCoupling.item9_coupling_cannot_entail_normative",
+     "RemainingFormalClosures.Item9DescendantCoupling.item9_finite_prefix_cannot_certify_no_bypass",
+     "RemainingFormalClosures.Item9DescendantCoupling.multi_gen_coupling_preserves_dependence",
+     "RemainingFormalClosures.Item9DescendantCoupling.world_transmitting_of_closed_carrying"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_balance_identity",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_end_le_noDraw",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_valued_le_bound",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_zero_draw_attains_and_beats_one_step",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.v_eq_one_indifferent_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.constrained_peak_le_ceiling_bound",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHold_valid_and_attains",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.unreachable_peak_gap_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.outside_mbr_preserves_need_iff",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.non_mbr_long_horizon_strict_dominance",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.suboptimal_overdraw_still_breaks",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.open_whole_multistep_balance",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_replenishment_shields_beyond_iff",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_cutoff_collapse_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_finite_prefix_cannot_certify_self_sustaining",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_optima_cannot_entail_normative"
+    ],
+    "outside": [
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_balance_identity",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_end_le_noDraw",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_valued_le_bound",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_zero_draw_attains_and_beats_one_step",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.v_eq_one_indifferent_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.constrained_peak_le_ceiling_bound",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHold_valid_and_attains",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.unreachable_peak_gap_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.outside_mbr_preserves_need_iff",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.non_mbr_long_horizon_strict_dominance",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.suboptimal_overdraw_still_breaks",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.open_whole_multistep_balance",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_replenishment_shields_beyond_iff",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_cutoff_collapse_wall",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_finite_prefix_cannot_certify_self_sustaining",
+     "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_optima_cannot_entail_normative"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "RemainingFormalClosures.Item11ConditionedLifting.all_lifts_agree_on_singletons",
+     "RemainingFormalClosures.Item11ConditionedLifting.unanimous_implies_hoare_and_smyth",
+     "RemainingFormalClosures.Item11ConditionedLifting.cross_standpoint_unanimous_iff_liftExtension",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_widening_lift_iff",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lifted_reason_all_standpoints",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lift_coherent_excludes_narrowed",
+     "RemainingFormalClosures.Item11ConditionedLifting.mixed_high_three_way_separation",
+     "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.mixed_risk_incomparable_under_unrestricted",
+     "RemainingFormalClosures.Item11ConditionedLifting.dead_response_vacuity_wall",
+     "RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift",
+     "RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule"
+    ],
+    "outside": [
+     "RemainingFormalClosures.Item11ConditionedLifting.all_lifts_agree_on_singletons",
+     "RemainingFormalClosures.Item11ConditionedLifting.unanimous_implies_hoare_and_smyth",
+     "RemainingFormalClosures.Item11ConditionedLifting.cross_standpoint_unanimous_iff_liftExtension",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_widening_lift_iff",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lifted_reason_all_standpoints",
+     "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lift_coherent_excludes_narrowed",
+     "RemainingFormalClosures.Item11ConditionedLifting.mixed_high_three_way_separation",
+     "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.mixed_risk_incomparable_under_unrestricted",
+     "RemainingFormalClosures.Item11ConditionedLifting.dead_response_vacuity_wall",
+     "RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift",
+     "RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "RemainingFormalClosures.remaining_formal_closures_dual_boundaries",
+     "RemainingFormalClosures.remaining_formal_closures_master_synthesis"
+    ],
+    "outside": [
+     "RemainingFormalClosures.remaining_formal_closures_dual_boundaries",
+     "RemainingFormalClosures.remaining_formal_closures_master_synthesis"
+    ]
    }
   ],
   "renewal-bridge-to-keepable-step": [

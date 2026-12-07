@@ -139,13 +139,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/human-ai-colearning-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "13c9e951459e70c266a87c31ebacd1f84c69a555c9de841584e43a91d7ac4775"
+      "sha256": "3781201ce8a83176e9993e1c205bc5bb7289b616a08a0b8175fa68501211ca9a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/human-ai-colearning/test_human_ai_colearning_tampers.py",
       "role": "counterexample",
       "declarations": [],
-      "sha256": "cbfd36b6db59a01ce58d75092ad152e71bd51cf955be13d103ec298d407ac71c"
+      "sha256": "b4b383a59adeda3138b48f072460c40bbe68a52b899aaaf1a572703528ec855a"
     },
     {
       "path": "experiments/human-ai-colearning-lab/RESULTS.md",
