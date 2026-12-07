@@ -87,25 +87,6 @@ def ruleRun {V A : Type} (F : ArrowAggregation.Rule V A) (hist : Nat → ArrowAg
     Run (everyStep (ArrowAggregation.WO A) Unit) :=
   ⟨fun t => F (hist t), fun _ => (), fun _ => trivial⟩
 
-/-! ## Conley Resolution and Listed Separation -/
-
-/-- Reachability bitmask bound for any decidable step graph `edge` realizing a `Generative.Process`. -/
-theorem conleyResolution_reachCode_lt_pow {S : Type u} {A : Type v} [DecidableEq S]
-    (P : Generative.Process S A) (all : List S) (edge : S → S → Bool)
-    (_decides : ∀ s t, edge s t = true ↔ ∃ a, P.step s a t) (x : S) :
-    ConleyResolution.reachCode all edge x < 2 ^ all.length :=
-  ConleyResolution.reachCode_lt_pow (all := all) (edge := edge) x
-
-/-- Listed minimal positive distance on the configuration space of a `Generative.Process`. -/
-theorem conleyListed_listed_resolution {S : Type u} {A : Type v} {V : Type v}
-    (_P : Generative.Process S A) {M : Viability.OrderedScale V} (ord : ConleyListed.TotalOrder M)
-    {d : S → S → V} {all : List S} (every : ∀ x, x ∈ all)
-    (nonneg : ∀ x y, M.le M.zero (d x y)) (separates : ∀ x y, M.le (d x y) M.zero → x = y)
-    (positive : ∃ e, ConleyListed.Strict M M.zero e) :
-    ∃ ε, ConleyListed.Isolates M d ε ∧ ((∃ x y, d x y = ε) ∨ ∀ x y, d x y = M.zero) ∧
-      ∀ x y, ConleyListed.Strict M M.zero (d x y) → M.le ε (d x y) :=
-  ConleyListed.listed_resolution (M := M) ord every nonneg separates positive
-
 /-! ## Lob Derivability on Process Reachability -/
 
 /-- The reachability modality `Kernel.Modal.Box (Reach P)` satisfies Lob derivability conditions. -/
@@ -156,20 +137,6 @@ theorem equilibria_potential_iff_acyclic {I P A : Type} {dev better : I → P �
     (decides : ∀ p q, imp p q = true ↔ Equilibria.Improves dev better p q) :
     (∃ Φ, Equilibria.GenOrdinalPotential dev better Φ) ↔ ¬ Equilibria.ImprovementCycle dev better :=
   Equilibria.potential_iff_acyclic (l := r.state 0 :: rest) every decides
-
-/-- Exact potential on the grid `Process` corresponds to flat cell differences. -/
-theorem equilibria_exact_potential_iff_flat {A : Type} (P' : Generative.Process (Nat × Nat) A)
-    (_r : Run P') {N : Nat} {pay₁ pay₂ : Nat → Nat → Nat} :
-    (∃ Φ, Equilibria.ExactPotential (Equilibria.gridDev N) (Equilibria.twoUtility pay₁ pay₂) Φ) ↔
-      CircleAggregation.Flat N (Equilibria.firstGain pay₁) (Equilibria.secondGain pay₂) :=
-  Equilibria.exact_potential_iff_flat
-
-/-- Local search along a `Law.run next` agrees with single-chooser better-response dynamics. -/
-theorem equilibria_localSearch_iff_betterResponse {P : Type} {near : P → P → Prop}
-    {reward : P → Nat} {next : P → P} (_r : Run (Law.process next)) :
-    Training.LocalSearch near reward next ↔
-      Equilibria.BetterResponse (fun (_ : Unit) => near) (Equilibria.byUtility (fun _ => reward)) next :=
-  Equilibria.localSearch_iff_betterResponse
 
 /-- Equilibrium at `r.state 0` of a `Run` equals frontier satisfaction in every role. -/
 theorem equilibria_equilibrium_iff_frontier {I P A : Type} {dev better : I → P → P → Prop}
@@ -236,14 +203,6 @@ theorem circleAggregation_path_independent {N : Nat} {h v : Nat → Nat → Nat 
       (CircleAggregation.pathSum h v x y (r₂.window 0 k₂)) :=
   CircleAggregation.path_independent flat ep eq' hx hy
 
-/-- Along a `nearProcess`-compatible `NearRule`, stair turns decompose into row and column turns. -/
-theorem circleAggregation_stair_row_add_column {N n : Nat} (five : 5 ≤ n)
-    (F : CircleAggregation.NearRule N n) (_r : Run (nearProcess n)) :
-    Integers.Same (CircleAggregation.stairTurns F.toNearGrid N)
-      (Integers.plus (CircleAggregation.rowTurns F.toNearGrid)
-        (CircleAggregation.columnTurns F.toNearGrid)) :=
-  CircleAggregation.stair_turns_same_row_add_column five F
-
 /-! ## Grid Fixed Points on Runs -/
 
 /-- Every discrete grid map admits a nearly fixed point realized by a run of `everyStep`. -/
@@ -291,13 +250,6 @@ theorem descriptionPairing_prefix_free_reads {ps : List (List Bool)} {L : Nat}
     ReadingSchedule.Within (ReadingSchedule.ofItems (ps.map fun q => (q, q.length)) L).reader
       (some (r.state 0)) (2 ^ (r.state 0).length) :=
   DescriptionPairing.prefix_free_reads free fits (r.state 0) listed
-
-/-- Kraft's inequality holds over prefix-free run words summed by `total`. -/
-theorem descriptionPairing_kraft_of_prefix_free {ps : List (List Bool)} {L : Nat}
-    (free : DescriptionPairing.PrefixFree ps) (fits : ∀ p, p ∈ ps → p.length ≤ L)
-    (_r : Run (everyStep (List (List Bool)) Unit)) :
-    total ps (fun p => 2 ^ (L - p.length)) ≤ 2 ^ L :=
-  DescriptionPairing.kraft_of_prefix_free free fits
 
 /-! ## Multi-Level Selection on `generationsFlow` -/
 
@@ -375,16 +327,23 @@ theorem groupReturns_raises_iff_among_of_kept {α : Type} (G : SelectionTerm.Gen
         SelectionLevels.concordAmong gs (G.offspringNumber t) (G.amount t) :=
   GroupReturns.raises_iff_among_of_kept G gs listed equal kept
 
-/-- Within-group negative covariance prevents among-group raising across `(generationsFlow G).present t`. -/
+/-- Within-group negative covariance prevents among-group raising across `(generationsFlow G).take`. -/
 theorem groupReturns_unraised_of_within {α : Type} (G : SelectionTerm.Generations α)
     {t m : Nat} {gs : List (List α)}
-    (_listed : SelectionLevels.whole gs = (generationsFlow (C := Unit) G).present t)
     (equal : ∀ g, g ∈ gs → g.length = m)
-    (exact : SelectionTerm.Exact (SelectionLevels.whole gs) (G.kids t) (G.amount t) (G.amount (t + 1)))
-    (against : SelectionLevels.concordWithin gs (fun p => (G.kids t p).length) (G.amount t) ≤
-      SelectionLevels.discordWithin gs (fun p => (G.kids t p).length) (G.amount t)) :
-    GroupReturns.raisedAmong gs (G.kids t) (G.amount t) (G.amount (t + 1)) ≤
-      GroupReturns.loweredAmong gs (G.kids t) (G.amount t) (G.amount (t + 1)) :=
+    (exact : SelectionTerm.Exact (SelectionLevels.whole gs) (G.kids t)
+      (fun x => (generationsFlow (C := Unit) G).take t x ())
+      (fun x => (generationsFlow (C := Unit) G).take (t + 1) x ()))
+    (against : SelectionLevels.concordWithin gs (fun p => (G.kids t p).length)
+        (fun x => (generationsFlow (C := Unit) G).take t x ()) ≤
+      SelectionLevels.discordWithin gs (fun p => (G.kids t p).length)
+        (fun x => (generationsFlow (C := Unit) G).take t x ())) :
+    GroupReturns.raisedAmong gs (G.kids t)
+        (fun x => (generationsFlow (C := Unit) G).take t x ())
+        (fun x => (generationsFlow (C := Unit) G).take (t + 1) x ()) ≤
+      GroupReturns.loweredAmong gs (G.kids t)
+        (fun x => (generationsFlow (C := Unit) G).take t x ())
+        (fun x => (generationsFlow (C := Unit) G).take (t + 1) x ()) :=
   GroupReturns.unraised_of_within equal exact against
 
 /-- Across any mixing stretch on `(generationsFlow G).present`, between-group share falls under `d ≤ r`. -/
@@ -920,18 +879,6 @@ theorem pooledDraws_pooled_ahead (p q u d m : Nat) (pp : 0 < p) (qp : 0 < q) (up
 
 /-! ## Search, Internal Models, Pair Forgiveness, Reading Loops, and Shared Codes -/
 
-/-- Fresh search policies satisfy freshness along observation-prefix runs. -/
-theorem noFreeSearch_fresh_on_runs {K : Type} {ks : List K} {next : List (K × Bool) → K}
-    (fresh : NoFreeSearch.Fresh ks next) (_r : Run (everyStep (List (K × Bool)) Unit)) :
-    NoFreeSearch.FreshOnRuns ks next :=
-  NoFreeSearch.fresh_on_runs fresh
-
-/-- Freshness on search runs requires candidate keys to be distinct. -/
-theorem noFreeSearch_fresh_distinct {K : Type} (ks : List K) (next : List (K × Bool) → K)
-    (fresh : NoFreeSearch.FreshOnRuns ks next) (_r : Run (everyStep (List (K × Bool)) Unit)) :
-    Distinct ks :=
-  NoFreeSearch.fresh_distinct ks next fresh
-
 /-- Any two fresh searchers have identical aggregate performance along their `NoFreeSearch.run` executions. -/
 theorem noFreeSearch_same_performance {K : Type} [DecidableEq K] (ks : List K)
     (next next' : List (K × Bool) → K)
@@ -1005,15 +952,6 @@ theorem readingLoop_closed_of_keptBy {W M A O : Type}
     ClosedUnder (fun x y => ∃ a, P.step x a y) (ReadingLoop.Sound B) :=
   fun _ _ ⟨_, hxy⟩ hsound => ReadingLoop.closed_of_keptBy kept act ((hP _ _).mp hxy) hsound
 
-/-- Keeping and continuing together characterize enabled actions on a `ReadingLoop` `Run`. -/
-theorem readingLoop_keeps_continues_iff {W M A O : Type}
-    {world : W → A → W → Prop} {sense : W → O} {update : M → A → O → M}
-    {B : M → W → Prop} {K : W → Prop} (kept : ReadingLoop.KeptBy world sense update B) (act : M → A)
-    (_P : Generative.Process (W × M) Unit) :
-    (ReadingLoop.Keeps world sense update B K act ∧ ReadingLoop.Continues world sense update B act) ↔
-      ∀ m, ReadingLoop.LeadsIntoEnabled world B K m (act m) :=
-  ReadingLoop.keeps_continues_iff kept act
-
 /-- Two blanketed `Law.run` courses connected by a step-preserving relation sense and act alike forever. -/
 theorem readingLoop_observed_alike {I₁ I₂ S A E : Type}
     (b₁ : Blanket.Blanketed I₁ S A E) (b₂ : Blanket.Blanketed I₂ S A E)
@@ -1033,12 +971,6 @@ theorem readingLoop_fitting_closed {H S A E : Type} [DecidableEq S]
     ClosedUnder (fun x y => (Law.process L.law.step).step x () y)
       (fun x => L.Fitting h x ∧ Q x.external) :=
   ReadingLoop.Loop.fitting_closed L stays faithful
-
-/-- Imposing a shared code preserves exchange symmetries on `World`-indexed configurations. -/
-theorem sharedCodes_impose_keeps_exchange {I : Type u} {M : Type v} {F : Type w}
-    (c : M → F) (π : I → I) (_r : Run (everyStep (I → M → F) Unit)) :
-    SharedCodes.KeepsExchange (SharedCodes.impose (I := I) c) π :=
-  SharedCodes.impose_keeps_exchange c π
 
 /-- Coining a fresh symbol under broadcast updates reaches distinct meanings along a broadcast `Run`. -/
 theorem sharedCodes_coined_returns {I : Type u} {M : Type v} {F : Type w}
@@ -1065,15 +997,15 @@ theorem treeWeb_code_count_once (n : Nat) {l : List (List Bool)}
     ((TreeThreshold.confs n).map TreeWeb.code).count w = 1 :=
   TreeWeb.code_count_once n w (((listed.2 w).trans ((TypicalRuns.courses_records (TreeWeb.len n)).2 w).symm).mp mem)
 
-/-- Kept tree paths to any two vertices positively correlate along `TreeWeb` ensembles on a `Run`. -/
-theorem treeWeb_keptPaths_correlate (p q n : Nat) (u v : TreeWeb.Vertex n)
-    (_r : Run (everyStep (TreeWeb.Vertex n) Unit)) :
+/-- Kept tree paths to any two vertices positively correlate along `TreeWeb` ensembles on a vertex-pair `Run`. -/
+theorem treeWeb_keptPaths_correlate (p q n : Nat)
+    (r : Run (everyStep (TreeWeb.Vertex n × TreeWeb.Vertex n) Unit)) :
     let M := Becoming.mass (TreeThreshold.confs n) (Typicality.weight p q)
-    let A := fun t => TreeWeb.keptPathTo n t u
-    let B := fun t => TreeWeb.keptPathTo n t v
+    let A := fun t => TreeWeb.keptPathTo n t (r.state 0).1
+    let B := fun t => TreeWeb.keptPathTo n t (r.state 0).2
     M A * M B ≤ M (fun t => A t && B t) * TreeThreshold.whole p q n ∧
     M (fun t => !A t) * M (fun t => !B t) ≤ M (fun t => !A t && !B t) * TreeThreshold.whole p q n :=
-  TreeWeb.keptPaths_correlate p q n u v
+  TreeWeb.keptPaths_correlate p q n (r.state 0).1 (r.state 0).2
 
 /-- Root reachability share is monotone in natural link ratio along `TreeWeb` depth runs. -/
 theorem treeWeb_reached_share_mono {p q p' q' : Nat} (order : p * q' ≤ p' * q)

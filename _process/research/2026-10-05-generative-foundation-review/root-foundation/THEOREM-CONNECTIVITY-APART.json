@@ -1037,6 +1037,11 @@
       "category": "support",
       "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
     },
+    "Becoming.CircleAggregation.stair_turns_same_row_add_column": {
+      "module": "Becoming.CircleAggregation",
+      "category": "general-structure",
+      "reason": "Decomposition of NearRule stair turns into row and column turns on a discrete grid."
+    },
     "Becoming.CleanStep.ends_where_net_ends": {
       "module": "Becoming.GrammarPath",
       "category": "model-witness",
@@ -1232,6 +1237,11 @@
       "category": "support",
       "reason": "an arithmetic or list lemma, or a one-line unpacking of the module's own definitions"
     },
+    "Becoming.ConleyListed.listed_resolution": {
+      "module": "Becoming.ConleyListed",
+      "category": "general-structure",
+      "reason": "Minimal positive separation on a finite listed metric space; ConleyListed.strict_reach_iff_law already bridges onto base."
+    },
     "Becoming.ConleyListed.separation_iff_bool_choice": {
       "module": "Becoming.ConleyListed",
       "category": "calibration",
@@ -1241,6 +1251,11 @@
       "module": "Becoming.ConleyResolution",
       "category": "model-witness",
       "reason": "Concrete finite model witness, numerical calculation, or boundary/premise-necessity counterexample."
+    },
+    "Becoming.ConleyResolution.reachCode_lt_pow": {
+      "module": "Becoming.ConleyResolution",
+      "category": "support",
+      "reason": "Bitmask upper bound (< 2 ^ all.length) for reachCode over any decidable graph edge."
     },
     "Becoming.ConleySplit.Chain4.counts": {
       "module": "Becoming.ConleySplit",
@@ -2486,6 +2501,16 @@
       "module": "Becoming.Equilibria",
       "category": "restates",
       "reason": "Direct restatement, specialization, or kernel-wrapper equivalence of an already connected or sibling law."
+    },
+    "Becoming.Equilibria.exact_potential_iff_flat": {
+      "module": "Becoming.Equilibria",
+      "category": "general-structure",
+      "reason": "Equivalence of grid exact potential existence and CircleAggregation.Flat cell gains."
+    },
+    "Becoming.Equilibria.localSearch_iff_betterResponse": {
+      "module": "Becoming.Equilibria",
+      "category": "restates",
+      "reason": "Unpacks Training.LocalSearch as single-chooser Equilibria.BetterResponse."
     },
     "Becoming.Equilibria.rule_iff_lpo": {
       "module": "Becoming.Equilibria",
@@ -6016,6 +6041,16 @@
       "module": "Becoming.NoFreeSearch",
       "category": "model-witness",
       "reason": "Concrete finite model witness, numerical calculation, or boundary/premise-necessity counterexample."
+    },
+    "Becoming.NoFreeSearch.fresh_distinct": {
+      "module": "Becoming.NoFreeSearch",
+      "category": "support",
+      "reason": "Helper lemma showing FreshOnRuns entails Distinct candidate keys."
+    },
+    "Becoming.NoFreeSearch.fresh_on_runs": {
+      "module": "Becoming.NoFreeSearch",
+      "category": "general-structure",
+      "reason": "General lift from Fresh search policy to FreshOnRuns across all observation histories."
     },
     "Becoming.NoFreeSearch.half_given_unread": {
       "module": "Becoming.NoFreeSearch",
@@ -10572,6 +10607,11 @@
       "category": "general-structure",
       "reason": "A code whose every sequence of forms resolution reads back tells senses apart, and its course of forms is one state exactly where the course of senses is: a law of every code on any type of senses and forms and of courses of any values (with course_states_iff and course_read, which it uses). A course is the values of a run read through a map and every course is the course of a run of free branching (Parting.freeRun_course), so it holds of the courses of runs without naming one (WL2)."
     },
+    "Becoming.SharedCodes.impose_keeps_exchange": {
+      "module": "Becoming.SharedCodes",
+      "category": "general-structure",
+      "reason": "Constant-imposition exchange symmetry law on multi-agent code tables."
+    },
     "Becoming.SharedCodes.impose_privileges_forms": {
       "module": "Becoming.SharedCodes",
       "category": "general-structure",
@@ -14292,16 +14332,6 @@
       ],
       "reason": "Bridge stair-turn vs diagonal-turn identity onto diagonal Runs of nearProcess."
     },
-    "Becoming.CircleAggregation.stair_turns_same_row_add_column": {
-      "base": [
-        "Generative.Process",
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.circleAggregation_stair_row_add_column"
-      ],
-      "reason": "Bridge NearRule stair-turn decomposition onto nearProcess configurations."
-    },
     "Becoming.ConditionalWeights.fallsWithin_reciprocal": {
       "base": [
         "Becoming.Run"
@@ -14310,24 +14340,6 @@
         "Becoming.ConnectivityInstances.conditionalWeights_fallsWithin_reciprocal"
       ],
       "reason": "Bridge Chebyshev reciprocal deviation share bound onto TypicalRuns.Records."
-    },
-    "Becoming.ConleyListed.listed_resolution": {
-      "base": [
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.conleyListed_listed_resolution"
-      ],
-      "reason": "Bridge minimal positive separation over listed configurations of a Generative.Process."
-    },
-    "Becoming.ConleyResolution.reachCode_lt_pow": {
-      "base": [
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.conleyResolution_reachCode_lt_pow"
-      ],
-      "reason": "Bridge reachability bitmask bound onto any decidable graph realizing Generative.Process.step."
     },
     "Becoming.Counts.listed_over_stretch": {
       "base": [
@@ -14389,15 +14401,6 @@
         "Becoming.Derivation.Scope.relative"
       ],
       "reason": "R32: the instance on the base that the removed pure forwarder `Becoming.Derivation.Scope.relative` stated, applying this law to `Becoming.Scope`, `Generative.Process`"
-    },
-    "Becoming.DescriptionPairing.kraft_of_prefix_free": {
-      "base": [
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.descriptionPairing_kraft_of_prefix_free"
-      ],
-      "reason": "Bridge Kraft inequality over prefix-free word runs."
     },
     "Becoming.DescriptionPairing.prefix_free_reads": {
       "base": [
@@ -14464,16 +14467,6 @@
       ],
       "reason": "Bridge equilibrium vs Requirement.Frontier equivalence at Becoming.Run initial states."
     },
-    "Becoming.Equilibria.exact_potential_iff_flat": {
-      "base": [
-        "Generative.Process",
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.equilibria_exact_potential_iff_flat"
-      ],
-      "reason": "Bridge grid exact potential equivalence onto grid-state Generative.Process runs."
-    },
     "Becoming.Equilibria.exists_equilibrium_of_listed": {
       "base": [
         "Generative.Process",
@@ -14493,15 +14486,6 @@
         "Becoming.ConnectivityInstances.equilibria_improvements_le"
       ],
       "reason": "Bridge improving-step path bound onto Becoming.Run paths of any Generative.Process."
-    },
-    "Becoming.Equilibria.localSearch_iff_betterResponse": {
-      "base": [
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.equilibria_localSearch_iff_betterResponse"
-      ],
-      "reason": "Bridge LocalSearch vs BetterResponse correspondence onto Becoming.Law.run dynamics."
     },
     "Becoming.Equilibria.potential_iff_acyclic": {
       "base": [
@@ -14615,7 +14599,7 @@
       "forwarders": [
         "Becoming.ConnectivityInstances.groupReturns_unraised_of_within"
       ],
-      "reason": "Bridge within-group negative covariance obstruction onto Becoming.Flow.present generationsFlow."
+      "reason": "Bridge within-group negative covariance obstruction directly onto Becoming.Flow.take of generationsFlow."
     },
     "Becoming.Identification.rests_of_lasso": {
       "base": [
@@ -15022,24 +15006,6 @@
       ],
       "reason": "Instantiate Lob trust equivalence on Kernel.Modal.Box (Becoming.Reach P) for any Generative.Process."
     },
-    "Becoming.NoFreeSearch.fresh_distinct": {
-      "base": [
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.noFreeSearch_fresh_distinct"
-      ],
-      "reason": "Bridge distinctness necessity of fresh search onto observation-prefix Runs."
-    },
-    "Becoming.NoFreeSearch.fresh_on_runs": {
-      "base": [
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.noFreeSearch_fresh_on_runs"
-      ],
-      "reason": "Bridge fresh policy property onto observation-prefix Becoming.Run streams."
-    },
     "Becoming.NoFreeSearch.same_performance": {
       "base": [
         "Becoming.Run"
@@ -15441,15 +15407,6 @@
       ],
       "reason": "Bridge kept reading-loop soundness closure onto Frame.ClosedUnder of a Generative.Process."
     },
-    "Becoming.ReadingLoop.keeps_continues_iff": {
-      "base": [
-        "Generative.Process"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.readingLoop_keeps_continues_iff"
-      ],
-      "reason": "Bridge keeps-and-continues equivalence onto Generative.Process loop states."
-    },
     "Becoming.ReadingLoop.observed_alike": {
       "base": [
         "Becoming.Run"
@@ -15732,15 +15689,6 @@
       ],
       "reason": "Bridge coined fresh symbol return under broadcast onto broadcast Becoming.Run states."
     },
-    "Becoming.SharedCodes.impose_keeps_exchange": {
-      "base": [
-        "Becoming.Run"
-      ],
-      "forwarders": [
-        "Becoming.ConnectivityInstances.sharedCodes_impose_keeps_exchange"
-      ],
-      "reason": "Bridge imposed shared code exchange invariance onto configuration Becoming.Run states."
-    },
     "Becoming.SharedCodes.majority_held": {
       "base": [
         "Becoming.Run"
@@ -15787,7 +15735,7 @@
       "forwarders": [
         "Becoming.ConnectivityInstances.treeWeb_keptPaths_correlate"
       ],
-      "reason": "Bridge positive correlation of kept tree paths onto TreeWeb vertex Runs."
+      "reason": "Bridge positive correlation of kept tree paths onto vertex-pair Becoming.Run states."
     },
     "Becoming.TreeWeb.reached_share_mono": {
       "base": [
