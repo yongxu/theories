@@ -4,7 +4,7 @@
 
 [Home](../../../README.md) · [中文](../../../README.zh.md) · **Read** · [One page](../ONE-PAGE.md) · [The theory](../topics/THE-THEORY-OF-BECOMING.md) · [Chapters](../chapters/README.md) · [Uses](../topics/USES.md) · **Check** · [Tests](../../../TESTS.md) · [Results](../../../RESULTS.md) · [Proofs](../../../MAP.md#check-the-proofs-yourself) · [Open questions](../../../OPEN-QUESTIONS.md) · [Reviewers](../review/README.md) · **See** · [Atlas](atlas/ATLAS.md) · [Graph](THEORY-GRAPH.md) · [Connections](atlas/CROSSWALK.md) · [How it grew](../../LINEAGE.md) · [Glossary](../../../GLOSSARY.md) · [Where everything is](../../../MAP.md)
 
-[中文（各章一览）](THEORY-GRAPH.zh.md) · 108–140 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 38–49 minutes.
+[中文（各章一览）](THEORY-GRAPH.zh.md) · 107–140 minutes to read in full; the terrain and the chapters at a glance, what the chapters' picture shows and the edge kinds, with their tables, in 38–49 minutes.
 
 One graph of the theory: the grammar's concepts, the results, the Lean modules, the corpus texts, the chapter sections that state results and the review dossiers, with the edges between them ([data](data/theory-graph.json); regions curated in [regions.json](data/regions.json)). 3864 nodes, 9531 edges. An edge records a dependence, a citation or a registered reading, not an agreement in meaning.
 
@@ -98,7 +98,7 @@ A region's results are the records whose home section is in its chapter, so the 
 
 | Region | Concepts | Results | Modules | Texts |
 |---|---:|---:|---:|---:|
-| The root: relation, condition, class, continuation, core | 31 | 93 | 94 | 0 |
+| The root: relation, condition, class, continuation, core | 31 | 93 | 96 | 0 |
 | The map: generation, keeping, degeneration, orders, capture and the lock | 5 | 158 | 141 | 0 |
 | Knowing and testing | 0 | 214 | 147 | 0 |
 | Life and evolution | 0 | 76 | 52 | 0 |
@@ -107,7 +107,6 @@ A region's results are the records whose home section is in its chapter, so the 
 | Significance and alignment | 0 | 123 | 81 | 0 |
 | Method and the formal core | 0 | 29 | 29 | 0 |
 | To retire | 0 | 7 | 0 | 0 |
-| Not yet assigned | 0 | 0 | 2 | 0 |
 
 <a id="the-spine-what-it-shows-and-does-not-show"></a>
 
@@ -398,7 +397,7 @@ Results (93):
 - [Where two classmates split](records/where-two-classmates-split.md) (recorded-checked)
 - [Which links a closure needs](records/which-links-a-closure-needs.md) (recorded-checked)
 
-Modules (94, 29 stated on the grammar): `BalanceRegions`, `BranchingCorrespondence`, `Carriers`, `CensusBinding`, `CensusCounts`, `CensusFirewall`, `Change`, `Composition`, `ContextualRuns`, `ContinuedClasses`, `Counting`, `CourseRoles`, `Courses`, `Dependence`, `DissipativeOpenWitnesses`, `EdgeClosure`, `ExchangePremises`, `FinerTraces`, `FiniteCycles`, `FormedKinds`, `Fragments`, `Frame`, `Gluing`, `Grammar`, `GrammarCases`, `GrammarCrossing`, `GrammarLaws`, `GrammarRegularity`, `GrammarTransport`, `GrammarWitnesses`, `Granularity`, `Histories`, `HistoryIdeals`, `HistoryIdealsTraces`, `HistoryLanguages`, `Identity`, `Interleavings`, `Joining`, `JoiningCodes`, `JoiningContexts`, `JoiningRoles`, `JointCorrespondence`, `JointPhase`, `Kernel.Diagonal`, `Kernel.DissipativeOpen`, `Kernel.Enriched`, `Kernel.FiniteCounting`, `Kernel.Modal`, `Kernel.PredicateIteration`, `Labelled`, `LabelledRoles`, `Laws`, `Likeness`, `ListedWebs`, `Listing`, `LocalUnits`, `ModelStatements`, `MoveFormation`, `OneEndWhateverOrder`, `OneStep`, `OrderNormal`, `OverExchange`, `ParityReadings`, `Persistence`, `PinwheelTwoThree`, `PlaceTransitionNets`, `Premises`, `Presence`, `Presentations`, `ProcessRepresentation`, `Reading`, `Readings`, `Regions`, `RelationalIdentity`, `Renewal`, `ReorderingGrowth`, `Roles`, `RootForms.Occurrences`, `RootForms.Persistence`, `RootForms.Processes`, `Runs`, `ScopedReach`, `SeedReach`, `SinkTriangleFirings`, `SituationTraces`, `Situations`, `Space`, `TwoCycles`, `Unfolding`, `UnitMatchings`, `UnreadStandings`, `UnreadUnderExchange`, `World`, `WorldRepresentation`
+Modules (96, 31 stated on the grammar): `BalanceRegions`, `BranchingCorrespondence`, `Carriers`, `CensusBinding`, `CensusCounts`, `CensusFirewall`, `Change`, `Composition`, `ContextualRuns`, `ContinuedClasses`, `Counting`, `CourseRoles`, `Courses`, `Dependence`, `DissipativeOpenWitnesses`, `EdgeClosure`, `ExchangePremises`, `FinerTraces`, `FiniteCycles`, `FormedKinds`, `Fragments`, `Frame`, `Gluing`, `Grammar`, `GrammarCases`, `GrammarCrossing`, `GrammarLaws`, `GrammarRegularity`, `GrammarTransport`, `GrammarWitnesses`, `Granularity`, `Histories`, `HistoryIdeals`, `HistoryIdealsTraces`, `HistoryLanguages`, `Identity`, `Interleavings`, `Joining`, `JoiningCodes`, `JoiningContexts`, `JoiningRoles`, `JointCorrespondence`, `JointPhase`, `Kernel.Diagonal`, `Kernel.DissipativeOpen`, `Kernel.Enriched`, `Kernel.FiniteCounting`, `Kernel.Modal`, `Kernel.PredicateIteration`, `Labelled`, `LabelledRoles`, `Laws`, `Likeness`, `ListedWebs`, `Listing`, `LocalUnits`, `ModelStatements`, `MoveFormation`, `OneEndWhateverOrder`, `OneStep`, `OrderNormal`, `OverExchange`, `ParityReadings`, `Persistence`, `PinwheelTwoThree`, `PlaceTransitionNets`, `Premises`, `Presence`, `Presentations`, `ProcessRepresentation`, `Reading`, `Readings`, `Regions`, `RelationalIdentity`, `Renewal`, `ReorderingGrowth`, `Roles`, `RootForms.BoundariesAndCensus`, `RootForms.Connected`, `RootForms.Occurrences`, `RootForms.Persistence`, `RootForms.Processes`, `Runs`, `ScopedReach`, `SeedReach`, `SinkTriangleFirings`, `SituationTraces`, `Situations`, `Space`, `TwoCycles`, `Unfolding`, `UnitMatchings`, `UnreadStandings`, `UnreadUnderExchange`, `World`, `WorldRepresentation`
 
 
 ## The map: generation, keeping, degeneration, orders, capture and the lock
@@ -1184,11 +1183,6 @@ Results (7):
 - [Drawers in turn within capacities](records/drawers-in-turn-within-capacities.md) (superseded) ·
 - [Five-condition acceptance of the conditional foundation](records/conditional-foundation-assessment.md) (superseded) ·
 - [Revision comes to drawing everything](records/revision-comes-to-drawing-everything.md) (superseded) ·
-
-
-## Not yet assigned
-
-Modules (2, 2 stated on the grammar): `RootForms.BoundariesAndCensus`, `RootForms.Connected`
 
 
 ## Not yet on the root

@@ -7,7 +7,7 @@
 
 ## Verdict
 
-Both author branches pass independent Lean build, full-core `check_becoming.py --with-tampers`, `0`-axiom audit (`with_axioms: {}`), and `tools/research/boundary_check.lean` verification with **0 axioms (`[]`)**, **0 `sorry`/`admit`/`unsafe`**, **0 warnings**, and **0 stale periphery receipts (`146/146` active)** (`Becoming.RootForms.Connected` and `Becoming.RootForms.BoundariesAndCensus` are leaf `RootForms` modules).
+Both author branches pass independent Lean build, full-core `check_becoming.py --with-tampers`, `0`-axiom audit (`with_axioms: {}`), and `tools/research/boundary_check.lean` verification with **0 axioms (`[]`)**, **0 `sorry`/`admit`/`unsafe`**, **0 warnings**, and **0 stale periphery receipts (`147/147` active)** (`Becoming.RootForms.Connected` and `Becoming.RootForms.BoundariesAndCensus` are leaf `RootForms` modules).
 
 Standing impact on `theories/becoming/results/records/one-root-to-its-edge.json`:
 - `derived`: `16` (unchanged)

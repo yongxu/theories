@@ -8,16 +8,16 @@
 
 ## 1. Zero-Axiom Core Topology (`Becoming/`, `Init`-only)
 
-- **Receipt UTC:** `20261207T055349.198632Z` (`leanprover/lean4:v4.30.0-rc2`)
-- **Total `Becoming.*` files:** `613` (`484,479` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `149` · **1-importer leaves:** `130`
+- **Receipt UTC:** `20261207T135142.020061Z` (`leanprover/lean4:v4.30.0-rc2`)
+- **Total `Becoming.*` files:** `615` (`487,626` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `148` · **1-importer leaves:** `133`
 
 | Logical Layer | Files | Role in `Seeing the Way` |
 |---|---:|---|
 | `mother_kernel` | `23` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
-| `core_developments` | `422` | Mid-tier theorems & multi-step relational machinery |
+| `core_developments` | `425` | Mid-tier theorems & multi-step relational machinery |
 | `bridges_and_adapters` | `9` | Thin adapters & cross-carrier connectors |
 | `witnesses_and_instances` | `37` | Sharpness counterexamples, finite plants, runs, and witnesses |
-| `standalone_unmapped_yet` | `121` | Independent zero-importer domain developments preserved under Rule 2 |
+| `standalone_unmapped_yet` | `120` | Independent zero-importer domain developments preserved under Rule 2 |
 | `legacy_debt` | `1` | `Becoming.LegacyPrelude` compatibility tail queued for Rule 4 retirement |
 
 ## 2. Top Mother Hubs & Core Pillars
@@ -38,14 +38,14 @@
 | `Becoming.Frame` | `mother_kernel` | `33` (`24+9`) | `52` / `76` | `598` | [Frame.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean) |
 | `Becoming.Kernel.Enriched` | `mother_kernel` | `33` (`12+21`) | `31` / `51` | `575` | [Enriched.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
 | `Becoming.PremiseRecognition` | `mother_kernel` | `29` (`4+25`) | `75` / `111` | `1,516` | [PremiseRecognition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean) |
-| `Becoming.Grammar` | `mother_kernel` | `27` (`18+9`) | `66` / `105` | `750` | [Grammar.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) |
+| `Becoming.Grammar` | `mother_kernel` | `28` (`19+9`) | `66` / `105` | `750` | [Grammar.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Grammar.lean) |
+| `Becoming.GrammarLaws` | `mother_kernel` | `26` (`20+6`) | `260` / `295` | `3,308` | [GrammarLaws.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) |
 | `Becoming.ClosedCapture` | `mother_kernel` | `25` (`10+15`) | `74` / `99` | `1,204` | [ClosedCapture.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean) |
-| `Becoming.GrammarLaws` | `mother_kernel` | `24` (`18+6`) | `260` / `295` | `3,308` | [GrammarLaws.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) |
 | `Becoming.Continuation` | `mother_kernel` | `24` (`14+10`) | `75` / `110` | `1,211` | [Continuation.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Continuation.lean) |
 | `Becoming.Recurrence` | `mother_kernel` | `23` (`20+3`) | `83` / `109` | `980` | [Recurrence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Recurrence.lean) |
-| `Becoming.Significance` | `mother_kernel` | `22` (`9+13`) | `33` / `37` | `545` | [Significance.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean) |
-| `Becoming.Weightings` | `mother_kernel` | `20` (`8+12`) | `387` / `548` | `6,462` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
-| `Becoming.Boundaries` | `mother_kernel` | `20` (`5+15`) | `69` / `77` | `1,083` | [Boundaries.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean) |
+| `Becoming.Significance` | `mother_kernel` | `23` (`10+13`) | `33` / `37` | `545` | [Significance.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean) |
+| `Becoming.Weightings` | `mother_kernel` | `21` (`9+12`) | `387` / `548` | `6,462` | [Weightings.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean) |
+| `Becoming.Boundaries` | `mother_kernel` | `21` (`6+15`) | `69` / `77` | `1,083` | [Boundaries.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean) |
 | `Becoming.OpenComposition` | `mother_kernel` | `20` (`12+8`) | `48` / `123` | `2,719` | [OpenComposition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OpenComposition.lean) |
 | `Becoming.Decidedness` | `mother_kernel` | `19` (`18+1`) | `82` / `90` | `1,200` | [Decidedness.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Decidedness.lean) |
 | `Becoming.OplaxHistory` | `core_developments` | `18` (`7+11`) | `17` / `38` | `620` | [OplaxHistory.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OplaxHistory.lean) |
@@ -66,7 +66,7 @@
 
 - **`Becoming.LegacyPrelude`:** `73` LOC shim still imported by `52` modules.
 - **Files omitted from `Becoming.lean` root:** `1` (`Becoming.FallibleInquiry`)
-- **Zero-importer & zero-record-binding leaves (`149`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BalancedRuin`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CascadeError`, `Becoming.CatalyticDiagonal` ...
+- **Zero-importer & zero-record-binding leaves (`148`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BalancedRuin`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CascadeError`, `Becoming.CatalyticDiagonal` ...
 
 | Monolith Core Files (`>= 3,500` LOC) | LOC | Record Bindings | Source |
 |---|---:|---:|---|
