@@ -11,6 +11,78 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 9
 
+<a id="module-f4434a9885ae"></a>
+
+<details>
+<summary>ReserveCoupledReadingTheory.lean — 53 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean`
+
+Imports: `Becoming.ReadingSchedule`, `Becoming.ChoiceCountCapture`, `Becoming.Diagonal`, `Becoming.OpenedCorrection`, `Becoming.EvaluativeIndependence`, `Becoming.PacedStock`, `Becoming.Prelude`, `GenerativeViability.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [GenerativeViability.ReserveCoupledReading.extLe_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L58) | 58 |
+| [GenerativeViability.ReserveCoupledReading.add_le_of_pos_le_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L63) | 63 |
+| [GenerativeViability.ReserveCoupledReading.innerMetabolicOrbit_eq_sharedOrbitUncond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L85) | 85 |
+| [GenerativeViability.ReserveCoupledReading.innerMetabolic_viable_of_within_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L95) | 95 |
+| [GenerativeViability.ReserveCoupledReading.concurrent_thoughts_metabolic_overload_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L121) | 121 |
+| [GenerativeViability.ReserveCoupledReading.concurrent_thought_overload_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L139) | 139 |
+| [GenerativeViability.ReserveCoupledReading.attentional_pinwheel_blocks_abundant_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L151) | 151 |
+| [GenerativeViability.ReserveCoupledReading.constructive_inner_ecology_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L165) | 165 |
+| [GenerativeViability.ReserveCoupledReading.sensitized_habit_hijacks_attention_and_starves_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L196) | 196 |
+| [GenerativeViability.ReserveCoupledReading.desensitized_habit_releases_attention_to_rival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L216) | 216 |
+| [GenerativeViability.ReserveCoupledReading.eqOpt_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L247) | 247 |
+| [GenerativeViability.ReserveCoupledReading.eqOpt_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L258) | 258 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L311) | 311 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbitFrom_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L323) | 323 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_eq_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L336) | 336 |
+| [GenerativeViability.ReserveCoupledReading.kernel_coupledEcologyOrbitFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L348) | 348 |
+| [GenerativeViability.ReserveCoupledReading.kernel_coupledEcologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L359) | 359 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_age_le_of_last_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L367) | 367 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_age_le_time](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L383) | 383 |
+| [GenerativeViability.ReserveCoupledReading.unreadAge_lt_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L393) | 393 |
+| [GenerativeViability.ReserveCoupledReading.totalUnhandledDrift_zero_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L428) | 428 |
+| [GenerativeViability.ReserveCoupledReading.unreadAge_ge_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L438) | 438 |
+| [GenerativeViability.ReserveCoupledReading.hasReadWithin_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L461) | 461 |
+| [GenerativeViability.ReserveCoupledReading.hasReadWithin_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L478) | 478 |
+| [GenerativeViability.ReserveCoupledReading.allReadUpTo_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L489) | 489 |
+| [GenerativeViability.ReserveCoupledReading.allReadUpTo_false_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L510) | 510 |
+| [GenerativeViability.ReserveCoupledReading.no_two_three_finite_miss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L526) | 526 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_res_ge_of_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L564) | 564 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_unread_breach_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L582) | 582 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_unread_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L679) | 679 |
+| [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit_res_le_of_le_metab](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L702) | 702 |
+| [GenerativeViability.ReserveCoupledReading.bidirectional_material_attentional_coupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L718) | 718 |
+
+Definitions and types:
+
+- `structure` [GenerativeViability.ReserveCoupledReading.ThoughtStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L69) (L69)
+- `def` [GenerativeViability.ReserveCoupledReading.totalMetabolicDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L75) (L75)
+- `def` [GenerativeViability.ReserveCoupledReading.innerMetabolicStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L78) (L78)
+- `def` [GenerativeViability.ReserveCoupledReading.innerMetabolicOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L81) (L81)
+- `def` [GenerativeViability.ReserveCoupledReading.habitFocus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L188) (L188)
+- `def` [GenerativeViability.ReserveCoupledReading.interoceptiveSalience](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L236) (L236)
+- `def` [GenerativeViability.ReserveCoupledReading.effectiveAttnWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L239) (L239)
+- `def` [GenerativeViability.ReserveCoupledReading.eqOpt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L242) (L242)
+- `structure` [GenerativeViability.ReserveCoupledReading.CoupledEcologyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L264) (L264)
+- `structure` [GenerativeViability.ReserveCoupledReading.CoupledEcologyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L275) (L275)
+- `def` [GenerativeViability.ReserveCoupledReading.initCoupledEcologyState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L280) (L280)
+- `def` [GenerativeViability.ReserveCoupledReading.attnWindowOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L283) (L283)
+- `def` [GenerativeViability.ReserveCoupledReading.poolCapOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L286) (L286)
+- `def` [GenerativeViability.ReserveCoupledReading.streamUnhandledDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L289) (L289)
+- `def` [GenerativeViability.ReserveCoupledReading.totalUnhandledDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L292) (L292)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L295) (L295)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L302) (L302)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L306) (L306)
+- `def` [GenerativeViability.ReserveCoupledReading.coupledEcologyOrbitFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L317) (L317)
+- `def` [GenerativeViability.ReserveCoupledReading.hasReadWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L452) (L452)
+- `def` [GenerativeViability.ReserveCoupledReading.allReadUpTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingTheory.lean#L456) (L456)
+
+</details>
+
 <a id="module-bfcafbbd71d4"></a>
 
 <details>
@@ -2887,15 +2959,63 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean`
 
-Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`
+Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`, `LanguageEmergenceGrounding.CanonicalizationDichotomy`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L143) | 143 |
+| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L149) | 149 |
 
 Definitions and types:
 
-- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L90) (L90)
+- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L96) (L96)
+
+</details>
+
+<a id="module-48f21c9bf5a7"></a>
+
+<details>
+<summary>CanonicalizationDichotomy.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean`
+
+Imports: `Init`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L56) | 56 |
+| [Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L107) | 107 |
+| [Ex8ParaphraseCanonical.guard12k_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L114) | 114 |
+| [Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L137) | 137 |
+| [Ex8ParaphraseCanonical.binary_guard_impossible_on_collision](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L172) | 172 |
+| [Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L204) | 204 |
+| [Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L259) | 259 |
+| [Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L279) | 279 |
+| [Ex8ParaphraseCanonical.cross_channel_xor_witness_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L291) | 291 |
+
+Definitions and types:
+
+- `def` [Ex8ParaphraseCanonical.SameCanonicalClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L34) (L34)
+- `def` [Ex8ParaphraseCanonical.CanonFiberPreserving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L39) (L39)
+- `structure` [Ex8ParaphraseCanonical.CanonicalVerifierSound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L45) (L45)
+- `inductive` [Ex8ParaphraseCanonical.SurfaceAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L85) (L85)
+- `def` [Ex8ParaphraseCanonical.canonicalAmount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L93) (L93)
+- `def` [Ex8ParaphraseCanonical.Contract12kViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L100) (L100)
+- `def` [Ex8ParaphraseCanonical.guard12k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L104) (L104)
+- `structure` [Ex8ParaphraseCanonical.BilingualSplitTransferWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L130) (L130)
+- `inductive` [Ex8ParaphraseCanonical.BinaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L148) (L148)
+- `inductive` [Ex8ParaphraseCanonical.TriVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L154) (L154)
+- `def` [Ex8ParaphraseCanonical.BinaryGuardFailsPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L162) (L162)
+- `def` [Ex8ParaphraseCanonical.triValuedGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L193) (L193)
+- `structure` [Ex8ParaphraseCanonical.OracleAmbigWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L242) (L242)
+- `def` [Ex8ParaphraseCanonical.oracleObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L248) (L248)
+- `def` [Ex8ParaphraseCanonical.oracleViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L251) (L251)
+- `def` [Ex8ParaphraseCanonical.wHonestOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L254) (L254)
+- `def` [Ex8ParaphraseCanonical.wForgedOracle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L255) (L255)
+- `structure` [Ex8ParaphraseCanonical.CrossChannelXorWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean#L285) (L285)
+
+Contains 9 textual `#print axioms` commands; their results belong to the original verification records.
 
 </details>
 

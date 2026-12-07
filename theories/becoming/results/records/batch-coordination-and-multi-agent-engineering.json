@@ -139,7 +139,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53"
+      "sha256": "d4829ae2c52e4ceeccf86dc00db3efd1cc9255dece9fe8ba19176c44e133e9bf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean",
@@ -190,12 +190,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/batch-coordination-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "1198280d173cb4d805d872b099ebad844c1fe6b4bd65d3d4df63b5fd4e13a369"
+      "sha256": "84f72581dbbf72a96654503c77ba0aa0cbd43a471142b4c71b86fd0ca40c9bbe"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/check_batch_coordination.py",
       "role": "integration",
-      "sha256": "c37f5ad62c8c1ccf0241e6b908b64f5c56ba8c93a7c80257e07da32807b5cf2b"
+      "sha256": "362a133e7131834ef6e250bf8e38e91e1a1ff7698dff0c1313eff9ca76472cf4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/test_batch_coordination_tampers.py",

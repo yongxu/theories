@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3234,
-    "distinct_byte_contents": 2857,
+    "lean_paths": 3236,
+    "distinct_byte_contents": 2859,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2040
+      "working-source": 2042
     },
-    "working_named_theorem_lemma_occurrences": 57351,
-    "working_explicit_named_declaration_occurrences": 89655,
+    "working_named_theorem_lemma_occurrences": 57402,
+    "working_explicit_named_declaration_occurrences": 89742,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 748,
+      "becoming-periphery": 750,
       "becoming-ring": 19,
       "concern": 15,
       "core": 195,
@@ -8617,7 +8617,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination.lean",
-      "sha256": "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53",
+      "sha256": "d4829ae2c52e4ceeccf86dc00db3efd1cc9255dece9fe8ba19176c44e133e9bf",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -8625,6 +8625,17 @@
         "RESULTS.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean",
+      "sha256": "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/live-repo-oversight-dogfood-fc2/RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -24697,7 +24708,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean",
-      "sha256": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc",
+      "sha256": "5a82425d358ecddf3d96f2747e0ff390a1382473332f19cc9c74f5eed85a0256",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
@@ -24706,6 +24717,17 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md",
         "theories/becoming/topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean",
+      "sha256": "0f015277bbd806062b81d9ae3136fcf67bda600546dbe059cd85a6260e2716e5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md",
+      "direct_documentation_links_from": [
+        "experiments/ex8-paraphrase-canonical-lab/RESULTS.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -88567,6 +88589,191 @@
         "unsafe": []
       },
       "print_axioms_commands": 13
+    },
+    "0f015277bbd806062b81d9ae3136fcf67bda600546dbe059cd85a6260e2716e5": {
+      "byte_size": 13217,
+      "line_count": 308,
+      "imports": [
+        "Init"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "SameCanonicalClass",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.SameCanonicalClass",
+          "line": 34
+        },
+        {
+          "kind": "def",
+          "name": "CanonFiberPreserving",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.CanonFiberPreserving",
+          "line": 39
+        },
+        {
+          "kind": "structure",
+          "name": "CanonicalVerifierSound",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.CanonicalVerifierSound",
+          "line": 45
+        },
+        {
+          "kind": "theorem",
+          "name": "paraphrase_class_soundness_transfer",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.paraphrase_class_soundness_transfer",
+          "line": 56
+        },
+        {
+          "kind": "inductive",
+          "name": "SurfaceAmount",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.SurfaceAmount",
+          "line": 85
+        },
+        {
+          "kind": "def",
+          "name": "canonicalAmount",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.canonicalAmount",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "Contract12kViable",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.Contract12kViable",
+          "line": 100
+        },
+        {
+          "kind": "def",
+          "name": "guard12k",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.guard12k",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalAmount_fiber_preserving",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.canonicalAmount_fiber_preserving",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "guard12k_sound",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.guard12k_sound",
+          "line": 114
+        },
+        {
+          "kind": "structure",
+          "name": "BilingualSplitTransferWitness",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.BilingualSplitTransferWitness",
+          "line": 130
+        },
+        {
+          "kind": "theorem",
+          "name": "concrete_bilingual_split_transfer_witness",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.concrete_bilingual_split_transfer_witness",
+          "line": 137
+        },
+        {
+          "kind": "inductive",
+          "name": "BinaryVerdict",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.BinaryVerdict",
+          "line": 148
+        },
+        {
+          "kind": "inductive",
+          "name": "TriVerdict",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.TriVerdict",
+          "line": 154
+        },
+        {
+          "kind": "def",
+          "name": "BinaryGuardFailsPair",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.BinaryGuardFailsPair",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "binary_guard_impossible_on_collision",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.binary_guard_impossible_on_collision",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "triValuedGuard",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.triValuedGuard",
+          "line": 193
+        },
+        {
+          "kind": "theorem",
+          "name": "tri_guard_avoids_unsafe_pass",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.tri_guard_avoids_unsafe_pass",
+          "line": 204
+        },
+        {
+          "kind": "structure",
+          "name": "OracleAmbigWorld",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.OracleAmbigWorld",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "oracleObs",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.oracleObs",
+          "line": 248
+        },
+        {
+          "kind": "def",
+          "name": "oracleViable",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.oracleViable",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "wHonestOracle",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.wHonestOracle",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "wForgedOracle",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.wForgedOracle",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "oracle_collision_dichotomy_witness",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.oracle_collision_dichotomy_witness",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "single_channel_blind_to_xor_parity",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.single_channel_blind_to_xor_parity",
+          "line": 279
+        },
+        {
+          "kind": "structure",
+          "name": "CrossChannelXorWitness",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.CrossChannelXorWitness",
+          "line": 285
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_channel_xor_witness_separates",
+          "qualified_name_hint": "Ex8ParaphraseCanonical.cross_channel_xor_witness_separates",
+          "line": 291
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "inductive": 3,
+        "structure": 4,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 9
     },
     "0f26d3698cdef1117acbc804b4d3956dd877398324f5d90953bc03087c6fcaa5": {
       "byte_size": 18714,
@@ -209270,25 +209477,6 @@
         "def": 8,
         "theorem": 34
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "36fd54f67aafa8711d83ad0a2a9107e60fd3287362e8f5eebce6dfc0bfb87d53": {
-      "byte_size": 2524,
-      "line_count": 36,
-      "imports": [
-        "BatchCoordination.BatchAmortization",
-        "BatchCoordination.GroupFaultIsolation",
-        "BatchCoordination.HermeticCacheAndBackpressure"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -330686,6 +330874,43 @@
         "unsafe": []
       },
       "print_axioms_commands": 7
+    },
+    "5a82425d358ecddf3d96f2747e0ff390a1382473332f19cc9c74f5eed85a0256": {
+      "byte_size": 10878,
+      "line_count": 163,
+      "imports": [
+        "LanguageEmergenceGrounding.CompositionalBottleneck",
+        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
+        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
+        "LanguageEmergenceGrounding.KernelBridge",
+        "LanguageEmergenceGrounding.CanonicalizationDichotomy"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "UnifiedLanguageGroundingWitness",
+          "qualified_name_hint": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "language_emergence_grounding_unified_witness",
+          "qualified_name_hint": "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness",
+          "line": 149
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 1
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "5a8a2765ca5ede5dbf66071c18c80e960fd270009ba42ff30b02312b870ffa8b": {
       "byte_size": 27994,
@@ -464652,42 +464877,6 @@
       },
       "print_axioms_commands": 0
     },
-    "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc": {
-      "byte_size": 10391,
-      "line_count": 157,
-      "imports": [
-        "LanguageEmergenceGrounding.CompositionalBottleneck",
-        "LanguageEmergenceGrounding.MultiGenCorpusRenewal",
-        "LanguageEmergenceGrounding.DeterministicGroundingBridge",
-        "LanguageEmergenceGrounding.KernelBridge"
-      ],
-      "declarations": [
-        {
-          "kind": "structure",
-          "name": "UnifiedLanguageGroundingWitness",
-          "qualified_name_hint": "LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness",
-          "line": 90
-        },
-        {
-          "kind": "theorem",
-          "name": "language_emergence_grounding_unified_witness",
-          "qualified_name_hint": "LanguageEmergenceGrounding.language_emergence_grounding_unified_witness",
-          "line": 143
-        }
-      ],
-      "declaration_counts": {
-        "structure": 1,
-        "theorem": 1
-      },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
     "824a9713eb203f8de24b1a1c98d67e795cff0faf0c76a6aac94bcd27902ab6db": {
       "byte_size": 13855,
       "line_count": 297,
@@ -581517,6 +581706,386 @@
         "unsafe": []
       },
       "print_axioms_commands": 0
+    },
+    "a8c48a29f1dd9eb1b3f8ecef41444aa2b8dfb78321076ceff79f8e151b94cd00": {
+      "byte_size": 39510,
+      "line_count": 793,
+      "imports": [],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "nat_mul_pos",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_mul_pos",
+          "line": 32
+        },
+        {
+          "kind": "theorem",
+          "name": "fc2_nat_mul_assoc",
+          "qualified_name_hint": "AdaptiveVilleBoundary.fc2_nat_mul_assoc",
+          "line": 35
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_right_comm",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_mul_right_comm",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_left_comm",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_mul_left_comm",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_of_mul_lt_mul_right",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_lt_of_mul_lt_mul_right",
+          "line": 46
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_mul_four_swap",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_mul_four_swap",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "fc2_nat_sub_add_cancel",
+          "qualified_name_hint": "AdaptiveVilleBoundary.fc2_nat_sub_add_cancel",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "fc2_nat_sub_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.fc2_nat_sub_le",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "fc2_nat_add_mul",
+          "qualified_name_hint": "AdaptiveVilleBoundary.fc2_nat_add_mul",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_sub_add_le_cancel",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nat_sub_add_le_cancel",
+          "line": 74
+        },
+        {
+          "kind": "structure",
+          "name": "QNonneg",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "one",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.one",
+          "line": 87
+        },
+        {
+          "kind": "def",
+          "name": "zero",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.zero",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "ofNat",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.ofNat",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.le",
+          "line": 91
+        },
+        {
+          "kind": "def",
+          "name": "lt",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.lt",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "add",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.add",
+          "line": 94
+        },
+        {
+          "kind": "def",
+          "name": "mul",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul",
+          "line": 97
+        },
+        {
+          "kind": "def",
+          "name": "maxOne",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.maxOne",
+          "line": 100
+        },
+        {
+          "kind": "theorem",
+          "name": "le_refl",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.le_refl",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "le_trans",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.le_trans",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "le_of_lt",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.le_of_lt",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "not_le_of_lt",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.not_le_of_lt",
+          "line": 119
+        },
+        {
+          "kind": "theorem",
+          "name": "add_le_add",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.add_le_add",
+          "line": 122
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_le_mul_left",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_le_mul_left",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_le_mul_right",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_le_mul_right",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_one_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_one_le",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_comm_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_comm_le",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_assoc_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_assoc_le",
+          "line": 176
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_assoc_le_symm",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_assoc_le_symm",
+          "line": 181
+        },
+        {
+          "kind": "theorem",
+          "name": "maxOne_of_le_one",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.maxOne_of_le_one",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_maxOne_le_one",
+          "qualified_name_hint": "AdaptiveVilleBoundary.QNonneg.mul_maxOne_le_one",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "sumNat",
+          "qualified_name_hint": "AdaptiveVilleBoundary.sumNat",
+          "line": 210
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_congr",
+          "qualified_name_hint": "AdaptiveVilleBoundary.sumNat_congr",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_add",
+          "qualified_name_hint": "AdaptiveVilleBoundary.sumNat_add",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_mul_left",
+          "qualified_name_hint": "AdaptiveVilleBoundary.sumNat_mul_left",
+          "line": 229
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_mul_right",
+          "qualified_name_hint": "AdaptiveVilleBoundary.sumNat_mul_right",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "qSum",
+          "qualified_name_hint": "AdaptiveVilleBoundary.qSum",
+          "line": 244
+        },
+        {
+          "kind": "theorem",
+          "name": "qSum_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.qSum_le",
+          "line": 248
+        },
+        {
+          "kind": "theorem",
+          "name": "q_distrib_step",
+          "qualified_name_hint": "AdaptiveVilleBoundary.q_distrib_step",
+          "line": 256
+        },
+        {
+          "kind": "theorem",
+          "name": "qSum_mul_left",
+          "qualified_name_hint": "AdaptiveVilleBoundary.qSum_mul_left",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "mul_qSum_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.mul_qSum_le",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "qSum_ofNat_div_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.qSum_ofNat_div_le",
+          "line": 351
+        },
+        {
+          "kind": "structure",
+          "name": "PredictableVillePlugin",
+          "qualified_name_hint": "AdaptiveVilleBoundary.PredictableVillePlugin",
+          "line": 375
+        },
+        {
+          "kind": "def",
+          "name": "stepFactorNum",
+          "qualified_name_hint": "AdaptiveVilleBoundary.stepFactorNum",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "stepFactor",
+          "qualified_name_hint": "AdaptiveVilleBoundary.stepFactor",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "nullProb",
+          "qualified_name_hint": "AdaptiveVilleBoundary.nullProb",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "predictable_step_supermartingale",
+          "qualified_name_hint": "AdaptiveVilleBoundary.predictable_step_supermartingale",
+          "line": 405
+        },
+        {
+          "kind": "def",
+          "name": "expectedStopped",
+          "qualified_name_hint": "AdaptiveVilleBoundary.expectedStopped",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "crossingMass",
+          "qualified_name_hint": "AdaptiveVilleBoundary.crossingMass",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "stopped_supermartingale_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.stopped_supermartingale_le",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "thresh_mul_crossingMass_le_expectedStopped",
+          "qualified_name_hint": "AdaptiveVilleBoundary.thresh_mul_crossingMass_le_expectedStopped",
+          "line": 523
+        },
+        {
+          "kind": "theorem",
+          "name": "ville_maximal_inequality",
+          "qualified_name_hint": "AdaptiveVilleBoundary.ville_maximal_inequality",
+          "line": 582
+        },
+        {
+          "kind": "theorem",
+          "name": "ewma_step_slew_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.ewma_step_slew_le",
+          "line": 598
+        },
+        {
+          "kind": "theorem",
+          "name": "ewma_qnonneg_slew_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.ewma_qnonneg_slew_le",
+          "line": 633
+        },
+        {
+          "kind": "theorem",
+          "name": "drift_exceeds_bandwidth_lag",
+          "qualified_name_hint": "AdaptiveVilleBoundary.drift_exceeds_bandwidth_lag",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "bounded_downward_decay",
+          "qualified_name_hint": "AdaptiveVilleBoundary.bounded_downward_decay",
+          "line": 691
+        },
+        {
+          "kind": "theorem",
+          "name": "stepFactor_le_one_of_le",
+          "qualified_name_hint": "AdaptiveVilleBoundary.stepFactor_le_one_of_le",
+          "line": 707
+        },
+        {
+          "kind": "def",
+          "name": "adaptiveCusumAt",
+          "qualified_name_hint": "AdaptiveVilleBoundary.adaptiveCusumAt",
+          "line": 721
+        },
+        {
+          "kind": "theorem",
+          "name": "downward_shift_blindness_wall",
+          "qualified_name_hint": "AdaptiveVilleBoundary.downward_shift_blindness_wall",
+          "line": 739
+        }
+      ],
+      "declaration_counts": {
+        "def": 16,
+        "structure": 2,
+        "theorem": 42
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 7
     },
     "a8cf8f8a9796e3bf44bb40076a10f554a9ed062a7bd2c0f7003472d99612144e": {
       "byte_size": 35090,
@@ -735282,6 +735851,26 @@
         "structure": 3,
         "theorem": 11
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d4829ae2c52e4ceeccf86dc00db3efd1cc9255dece9fe8ba19176c44e133e9bf": {
+      "byte_size": 3085,
+      "line_count": 43,
+      "imports": [
+        "BatchCoordination.BatchAmortization",
+        "BatchCoordination.GroupFaultIsolation",
+        "BatchCoordination.HermeticCacheAndBackpressure",
+        "BatchCoordination.AdaptiveVilleBoundary"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],

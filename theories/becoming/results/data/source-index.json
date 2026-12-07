@@ -4073,6 +4073,12 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/encounter-entry-verification.json"
       ]
     },
+    "experiments/ex8-paraphrase-canonical-lab/RESULTS.md": {
+      "title": "EX8 Paraphrase Canonicalization & Nonlinear Witness Lab Results",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean"
+      ]
+    },
     "experiments/ex8-wasm-grounding-lab/README.md": {
       "title": "EX8 WASM Grounding Lab (`experiments/ex8-wasm-grounding-lab`)",
       "local_links": [
@@ -7039,6 +7045,14 @@
         "experiments/shared-renewal-capability/regulation/retention/formation/learning-interface/recording/continuing-dependency/SCOPE.md",
         "theories/becoming/history/DEEPER-GENERATIVE-ROOT.md",
         "theories/becoming/history/NONINSTRUMENTAL-CONCERN.md"
+      ]
+    },
+    "experiments/live-repo-oversight-dogfood-fc2/RESULTS.md": {
+      "title": "Live Repository Operational Oversight Prospective Follow-Up Results (`Row FC2`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean",
+        "experiments/live-repo-oversight-dogfood-fc2/FREEZE-SPEC.json",
+        "experiments/live-repo-oversight-dogfood-fc2/results/fc2_results.json"
       ]
     },
     "experiments/living-mind-map-lab/README.md": {

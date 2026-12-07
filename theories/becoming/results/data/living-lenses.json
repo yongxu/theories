@@ -3708,7 +3708,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P3"
@@ -3786,7 +3786,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P3",
