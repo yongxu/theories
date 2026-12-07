@@ -11,54 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 5 of 9
 
-<a id="module-eddc1d7ed268"></a>
-
-<details>
-<summary>ReserveCoupledReadingBridgesWitnesses.lean — 29 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean`
-
-Imports: `GenerativeViability.ReserveCoupledReadingBridgesTheory`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [GenerativeViability.ReserveCoupledReadingBridges.bernoulliProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L24) | 24 |
-| [GenerativeViability.ReserveCoupledReadingBridges.sum_bernoulliProb_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L28) | 28 |
-| [GenerativeViability.ReserveCoupledReadingBridges.bernoulliProb_single_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L39) | 39 |
-| [GenerativeViability.ReserveCoupledReadingBridges.bernoulliProb_pair_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L55) | 55 |
-| [GenerativeViability.ReserveCoupledReadingBridges.cf2Fst_ne_cf2Snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L120) | 120 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expectedResetCount_succ_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L147) | 147 |
-| [GenerativeViability.ReserveCoupledReadingBridges.bernoulliProb_succ_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L151) | 151 |
-| [GenerativeViability.ReserveCoupledReadingBridges.sum_fin_succ_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L157) | 157 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_resetConfirmCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L175) | 175 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_preHoldDraw_2tick_reset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L272) | 272 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_preHoldDraw_1tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L278) | 278 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_preHoldDraw_2tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L286) | 286 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_preHoldDraw_2tick_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L299) | 299 |
-| [GenerativeViability.ReserveCoupledReadingBridges.expected_preHoldDraw_2tick_lt_1tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L305) | 305 |
-| [GenerativeViability.ReserveCoupledReadingBridges.hazardHoldDraw_2tick_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L320) | 320 |
-| [GenerativeViability.ReserveCoupledReadingBridges.cf2_precision_agility_tradeoff_l2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L334) | 334 |
-| [GenerativeViability.ReserveCoupledReadingBridges.l2_stochastic_hold_precision_calibration_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L419) | 419 |
-| [GenerativeViability.ReserveCoupledReadingBridges.cf2_calibration_iff_alignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L452) | 452 |
-| [GenerativeViability.ReserveCoupledReadingBridges.l2_plasticity_learning_rate_viability_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L521) | 521 |
-
-Definitions and types:
-
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.bernoulliProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L21) (L21)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.preHoldDraw_1tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L111) (L111)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.cf2Fst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L114) (L114)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.cf2Snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L117) (L117)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.preHoldDraw_2tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L127) (L127)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.resetConfirmCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L130) (L130)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.preHoldDraw_2tick_reset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L139) (L139)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.expectedResetCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L142) (L142)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.hazardHoldDraw_1tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L314) (L314)
-- `def` [GenerativeViability.ReserveCoupledReadingBridges.hazardHoldDraw_2tick](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/generative-viability/GenerativeViability/ReserveCoupledReadingBridgesWitnesses.lean#L317) (L317)
-
-</details>
-
 <a id="module-f4434a9885ae"></a>
 
 <details>
@@ -4043,6 +3995,302 @@ Definitions and types:
 
 </details>
 
+<a id="module-83ac24d31703"></a>
+
+<details>
+<summary>LivingMindMap.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean) · [Theory](../../topics/LIVING-MIND-FULL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean`
+
+Imports: `LivingMindMap.PedagogyAndTransformation`, `LivingMindMap.EndogenousAttentionDynamics`, `LivingMindMap.SevenEmotionsAndSixDesires`, `LivingMindMap.FullMapBoundariesAndSynthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-4f2f2aa6216c"></a>
+
+<details>
+<summary>EndogenousAttentionDynamics.lean — 39 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean) · [Theory](../../topics/LIVING-MIND-FULL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OplaxHistory`, `Becoming.CoreHelpers`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L93) | 93 |
+| [LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L109) | 109 |
+| [LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L135) | 135 |
+| [LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L151) | 151 |
+| [LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L199) | 199 |
+| [LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L253) | 253 |
+| [LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L268) | 268 |
+| [LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L312) | 312 |
+| [LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L441) | 441 |
+| [LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L456) | 456 |
+| [LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L503) | 503 |
+
+Definitions and types:
+
+- `inductive` [LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L58) (L58)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L66) (L66)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.DualAttnState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L72) (L72)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.dualAttnViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L77) (L77)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.bottomUpStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L82) (L82)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.bottomUpProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L90) (L90)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.topDownRigidStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L127) (L127)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.topDownRigidProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L132) (L132)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.gatedDualStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L172) (L172)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.gatedDualProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L177) (L177)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.gatedDualTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L180) (L180)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L184) (L184)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.FatigueState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L237) (L237)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.budgetViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L242) (L242)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.unrestedLoadStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L247) (L247)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.unrestedLoadProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L250) (L250)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.periodicRestStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L287) (L287)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.periodicRestProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L292) (L292)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.fatigueTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L295) (L295)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L299) (L299)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.MetaAttnState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L425) (L425)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.metaViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L430) (L430)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.continuousMetaStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L435) (L435)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.continuousMetaProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L438) (L438)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.cadencedMetaStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L474) (L474)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.cadencedMetaProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L481) (L481)
+- `def` [LivingMindMap.EndogenousAttentionDynamics.cadencedMetaTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L484) (L484)
+- `structure` [LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean#L487) (L487)
+
+</details>
+
+<a id="module-f7d094aa45e4"></a>
+
+<details>
+<summary>FullMapBoundariesAndSynthesis.lean — 27 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean) · [Theory](../../topics/LIVING-MIND-FULL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.PremiseRecognition`, `Becoming.ScopeDynamics`, `Becoming.CoreHelpers`, `Becoming.Viability`, `Becoming.OplaxHistory`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `LivingMindMap.PedagogyAndTransformation`, `LivingMindMap.EndogenousAttentionDynamics`, `LivingMindMap.SevenEmotionsAndSixDesires`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingMindMap.FullMapBoundariesAndSynthesis.eternalHealthy_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L107) | 107 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.livingMindPrefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L110) | 110 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_finite_prefix_never_certifies_eternal_health](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L147) | 147 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig_satisfies_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L247) | 247 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_dynamics_never_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L274) | 274 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.character_map_preserves_open_edge_residue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L353) | 353 |
+| [LivingMindMap.FullMapBoundariesAndSynthesis.livingMindMapSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L439) | 439 |
+
+Definitions and types:
+
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L61) (L61)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.healthyLivingMindConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L70) (L70)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.collapsedSwitchConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L79) (L79)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.livingMindStepHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L88) (L88)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.trEternalHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L96) (L96)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.trDelayedCollapseSwitch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L99) (L99)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.EternallyHealthyLivingMind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L104) (L104)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L117) (L117)
+- `inductive` [LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L213) (L213)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L220) (L220)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L229) (L229)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L238) (L238)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L258) (L258)
+- `inductive` [LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L299) (L299)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L308) (L308)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.formalOperatorProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L314) (L314)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.fullyExhaustedByModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L318) (L318)
+- `def` [LivingMindMap.FullMapBoundariesAndSynthesis.openEdgeHonestyPreserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L323) (L323)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L329) (L329)
+- `structure` [LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean#L382) (L382)
+
+</details>
+
+<a id="module-7942867def5a"></a>
+
+<details>
+<summary>PedagogyAndTransformation.lean — 65 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean) · [Theory](../../topics/LIVING-MIND-FULL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OplaxHistory`, `Becoming.CoreHelpers`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`, `HumanAICoLearning.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L106) | 106 |
+| [LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L127) | 127 |
+| [LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L174) | 174 |
+| [LivingMindMap.PedagogyAndTransformation.xiRigidStep_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L198) | 198 |
+| [LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L204) | 204 |
+| [LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L216) | 216 |
+| [LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L249) | 249 |
+| [LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L308) | 308 |
+| [LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L428) | 428 |
+| [LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L475) | 475 |
+| [LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L502) | 502 |
+| [LivingMindMap.PedagogyAndTransformation.gaiStep_concealed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L558) | 558 |
+| [LivingMindMap.PedagogyAndTransformation.gai_concealed_flag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L564) | 564 |
+| [LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L576) | 576 |
+| [LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L602) | 602 |
+| [LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L638) | 638 |
+| [LivingMindMap.PedagogyAndTransformation.gaiStep_coarse_hazard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L663) | 663 |
+| [LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L668) | 668 |
+| [LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L683) | 683 |
+| [LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L716) | 716 |
+| [LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L793) | 793 |
+
+Definitions and types:
+
+- `inductive` [LivingMindMap.PedagogyAndTransformation.LearningMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L76) (L76)
+- `structure` [LivingMindMap.PedagogyAndTransformation.LearningState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L82) (L82)
+- `def` [LivingMindMap.PedagogyAndTransformation.learningViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L89) (L89)
+- `def` [LivingMindMap.PedagogyAndTransformation.shiftMatchedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L93) (L93)
+- `def` [LivingMindMap.PedagogyAndTransformation.xueOnlyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L98) (L98)
+- `def` [LivingMindMap.PedagogyAndTransformation.xueOnlyProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L103) (L103)
+- `structure` [LivingMindMap.PedagogyAndTransformation.XueDecayOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L118) (L118)
+- `def` [LivingMindMap.PedagogyAndTransformation.xiRigidStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L148) (L148)
+- `def` [LivingMindMap.PedagogyAndTransformation.xiRigidProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L159) (L159)
+- `structure` [LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L162) (L162)
+- `def` [LivingMindMap.PedagogyAndTransformation.surfaceRetentionReserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L230) (L230)
+- `structure` [LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L233) (L233)
+- `inductive` [LivingMindMap.PedagogyAndTransformation.ShiftEvent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L274) (L274)
+- `def` [LivingMindMap.PedagogyAndTransformation.xueXiStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L280) (L280)
+- `def` [LivingMindMap.PedagogyAndTransformation.xueXiProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L289) (L289)
+- `def` [LivingMindMap.PedagogyAndTransformation.learningTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L292) (L292)
+- `structure` [LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L296) (L296)
+- `inductive` [LivingMindMap.PedagogyAndTransformation.PedagogyRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L355) (L355)
+- `structure` [LivingMindMap.PedagogyAndTransformation.DevLearnerState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L361) (L361)
+- `def` [LivingMindMap.PedagogyAndTransformation.devAutonomousViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L367) (L367)
+- `inductive` [LivingMindMap.PedagogyAndTransformation.YuAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L371) (L371)
+- `def` [LivingMindMap.PedagogyAndTransformation.yuStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L376) (L376)
+- `def` [LivingMindMap.PedagogyAndTransformation.yuProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L388) (L388)
+- `def` [LivingMindMap.PedagogyAndTransformation.yuTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L391) (L391)
+- `inductive` [LivingMindMap.PedagogyAndTransformation.NiAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L395) (L395)
+- `def` [LivingMindMap.PedagogyAndTransformation.niStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L399) (L399)
+- `def` [LivingMindMap.PedagogyAndTransformation.niProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L407) (L407)
+- `structure` [LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L410) (L410)
+- `structure` [LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L458) (L458)
+- `structure` [LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L489) (L489)
+- `structure` [LivingMindMap.PedagogyAndTransformation.ErrorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L519) (L519)
+- `def` [LivingMindMap.PedagogyAndTransformation.errorViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L526) (L526)
+- `def` [LivingMindMap.PedagogyAndTransformation.coarseObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L531) (L531)
+- `def` [LivingMindMap.PedagogyAndTransformation.refinedObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L535) (L535)
+- `def` [LivingMindMap.PedagogyAndTransformation.gaiStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L544) (L544)
+- `def` [LivingMindMap.PedagogyAndTransformation.gaiProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L555) (L555)
+- `structure` [LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L589) (L589)
+- `structure` [LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L657) (L657)
+- `structure` [LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L696) (L696)
+- `inductive` [LivingMindMap.PedagogyAndTransformation.WuAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L753) (L753)
+- `def` [LivingMindMap.PedagogyAndTransformation.wuStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L757) (L757)
+- `def` [LivingMindMap.PedagogyAndTransformation.wuAwakenedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L772) (L772)
+- `def` [LivingMindMap.PedagogyAndTransformation.wuTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L775) (L775)
+- `structure` [LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean#L778) (L778)
+
+</details>
+
+<a id="module-a7293c095612"></a>
+
+<details>
+<summary>SevenEmotionsAndSixDesires.lean — 74 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean) · [Theory](../../topics/LIVING-MIND-FULL-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean`
+
+Imports: `Becoming.Viability`, `Becoming.ClosedCapture`, `Becoming.OplaxHistory`, `ProtoValenceGenesis.ValenceAlienationDuality`, `ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LivingMindMap.SevenEmotionsAndSixDesires.clampNat_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L74) | 74 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.sub_step_le_pred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L81) | 81 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L93) | 93 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L198) | 198 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L238) | 238 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L270) | 270 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_reserve_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L316) | 316 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_alive_proxy_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L322) | 322 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L354) | 354 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.liveGriefSafeRegion_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L384) | 384 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.liveGrief_one_step_reaches_unbound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L431) | 431 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L470) | 470 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L533) | 533 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable_iff_cliffViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L559) | 559 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L598) | 598 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.rumination_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L639) | 639 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L679) | 679 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.rumination_closed_capture_unread_and_accrues](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L712) | 712 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L736) | 736 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.external_sensory_ports_physically_bounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L856) | 856 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L950) | 950 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L960) | 960 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_grounded_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L996) | 996 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_unbounded_proxy_self_excitation_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1041) | 1041 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.grounded_step_preserves_and_sets_mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1086) | 1086 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1134) | 1134 |
+| [LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1184) | 1184 |
+
+Definitions and types:
+
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.clampNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L68) (L68)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L109) (L109)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.GriefMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L116) (L116)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.GriefAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L121) (L121)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.GriefState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L127) (L127)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L137) (L137)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefProxyObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L141) (L141)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefModeOfAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L145) (L145)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L153) (L153)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L176) (L176)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.griefOpenTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L182) (L182)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.lostBondInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L188) (L188)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L227) (L227)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L260) (L260)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L340) (L340)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefSafeRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L378) (L378)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L424) (L424)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L459) (L459)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L522) (L522)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L542) (L542)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L551) (L551)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.thoughtToCliff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L555) (L555)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.thoughtStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L570) (L570)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.thoughtProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L592) (L592)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L631) (L631)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.ruminationFastStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L701) (L701)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.ruminationRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L704) (L704)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.ruminationBeyondLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L707) (L707)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L718) (L718)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.DesireGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L747) (L747)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.isExternalSensoryGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L757) (L757)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.GateMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L767) (L767)
+- `inductive` [LivingMindMap.SevenEmotionsAndSixDesires.DesireAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L772) (L772)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.DesireState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L779) (L779)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.desireViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L789) (L789)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.yiSurfaceObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L794) (L794)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.gateModeOfAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L798) (L798)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.sensoryNextCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L804) (L804)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.desireStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L816) (L816)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.desireProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L843) (L843)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.sixGateOpenTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L848) (L848)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L927) (L927)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.desireRunawayProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L946) (L946)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1020) (L1020)
+- `def` [LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1081) (L1081)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1125) (L1125)
+- `structure` [LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean#L1164) (L1164)
+
+</details>
+
 <a id="module-d5bdb15c389c"></a>
 
 <details>
@@ -4456,63 +4704,6 @@ Definitions and types:
 - `def` [MetamathematicalMinimalBasis.ConstructiveSeparationModels.flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean#L694) (L694)
 - `structure` [MetamathematicalMinimalBasis.ConstructiveSeparationModels.StepTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean#L758) (L758)
 - `structure` [MetamathematicalMinimalBasis.ConstructiveSeparationModels.SeparationModelsWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean#L781) (L781)
-
-</details>
-
-<a id="module-f9d15810c25f"></a>
-
-<details>
-<summary>DenseRestCalibration.lean — 38 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean`
-
-Imports: `Init`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MetamathematicalMinimalBasis.DenseRestCalibration.addSubOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L39) | 39 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.leSubOfAddLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L47) | 47 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.rests_refutes_endless_fall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L85) | 85 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_implies_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L98) | 98 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicStrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L110) | 110 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_has_endless_fall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L120) | 120 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dyadic_not_everyRunRests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L125) | 125 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolStrictOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L136) | 136 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L141) | 141 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_false_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L150) | 150 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.bool_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L156) | 156 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream_rest_to_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L176) | 176 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_boolRun_rest](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L216) | 216 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_bool_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L233) | 233 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone_from](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L240) | 240 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L249) | 249 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.rests_of_shiftNatRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L262) | 262 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_rests_of_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L271) | 271 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.natRun_not_not_rests_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L277) | 277 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.nat_not_not_rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L295) | 295 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.nat_noEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L299) | 299 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.boolRun_rests_of_natRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L316) | 316 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.lpo_to_natRun_rest_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L334) | 334 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.everyRunRests_nat_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L354) | 354 |
-| [MetamathematicalMinimalBasis.DenseRestCalibration.dense_rest_calibration_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L375) | 375 |
-
-Definitions and types:
-
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.StrictOrderRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L58) (L58)
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.NonIncreasingRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L64) (L64)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.Rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L69) (L69)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.EveryRunRests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L73) (L73)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.HasEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L77) (L77)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.NoEndlessFall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L81) (L81)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L106) (L106)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.dyadicHalvingRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L115) (L115)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.boolLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L132) (L132)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.boolRunOfStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L164) (L164)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.shiftNatRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L255) (L255)
-- `def` [MetamathematicalMinimalBasis.DenseRestCalibration.natRunOfBoolRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L305) (L305)
-- `structure` [MetamathematicalMinimalBasis.DenseRestCalibration.DenseRestCalibrationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean#L363) (L363)
 
 </details>
 

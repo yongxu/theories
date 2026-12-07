@@ -769,3 +769,18 @@ roots = ["AttentionCommonsFraming"]
 name = "TypeIIIQNEC"
 srcDir = "typeiii-qnec"
 roots = ["TypeIIIQNEC"]
+
+[[lean_lib]]
+name = "DiscreteLorentzianSplitting"
+srcDir = "discrete-lorentzian-splitting"
+roots = ["DiscreteLorentzianSplitting"]
+
+[[lean_lib]]
+name = "LivingMindMap"
+srcDir = "living-mind-map"
+roots = ["LivingMindMap"]
+
+[[lean_lib]]
+name = "NonlinearNullConeGravity"
+srcDir = "nonlinear-nullcone-gravity"
+roots = ["NonlinearNullConeGravity"]

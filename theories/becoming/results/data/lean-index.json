@@ -20,25 +20,25 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3200,
-    "distinct_byte_contents": 2823,
+    "lean_paths": 3214,
+    "distinct_byte_contents": 2837,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 2006
+      "working-source": 2020
     },
-    "working_named_theorem_lemma_occurrences": 57081,
-    "working_explicit_named_declaration_occurrences": 89045,
+    "working_named_theorem_lemma_occurrences": 57277,
+    "working_explicit_named_declaration_occurrences": 89458,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 599,
-      "becoming-periphery": 719,
+      "becoming-periphery": 732,
       "becoming-ring": 19,
       "concern": 15,
-      "core": 190,
+      "core": 191,
       "ethics": 139,
       "inquiry": 71,
       "learning": 51,
@@ -22224,6 +22224,42 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
+      "sha256": "30beb21ca58ab0436c2810092de11c1935f8666ca2184c2dadfae84f6772264b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/DiscreteBusemannAndCoRays.lean",
+      "sha256": "264a028990eb40a06febae64cb14d6ed185b7b2c50d12b1d43b61e024ee3259a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/RadarSpatialMetric.lean",
+      "sha256": "373d4413b6f8269a50659e6a09b1edb1318b4d9b4e32c57e129095a7097a664b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-lorentzian-splitting/DiscreteLorentzianSplitting/SplittingViabilityBridge.lean",
+      "sha256": "24f46e6605d9c501a458c12280728a8ff36e2dd7fc62539b4310773a3335532a",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/encounter-entry/EncounterEntry.lean",
       "sha256": "f7c3f507cd992ec72358c81141bb7dcfd5ab7d612ae70ddc0cdd2854c4cd453f",
       "role": "working-source",
@@ -25086,6 +25122,67 @@
       "proof_status": "not_assessed_by_catalogue"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean",
+      "sha256": "075a664dbb2634b9888de68243bf25c5dc3a33890918ff1775a38e1149a884a6",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/living-mind-map-lab/README.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean",
+      "sha256": "f6984129b87bb5344faaa59df345fadce65429973b6e0771f35ea33781487c05",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean",
+      "sha256": "a9d4e573f994773527fd160ce0a0dc50262c52197b9af58097fa83302becba4c",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+      "sha256": "0ca9d506480c09b7bf495883598200034a6f7ac241cd46ae426bbacc3ff607e1",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean",
+      "sha256": "5f329506efe2e625107eab177f3ad38b1558f6de097f3c40926d41ef6d50600e",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean",
       "sha256": "2ecdff55ebf40f5ac490b09600a859b073ffab444e41245afd9521f76db34c10",
       "role": "working-source",
@@ -25686,6 +25783,51 @@
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean",
+      "sha256": "5228c6e9c89e9834bfde3f39752eb71fdd92e679a1668d8deb429e8e8832d189",
+      "role": "working-source",
+      "group": "core",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
+      "sha256": "47c5902055b3cd4ad6eb3a2673ed6e2661bfc4745b639d55d88f62f4bbb80054",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean",
+      "sha256": "74d7adedaacebbf1d1fd6b178fd78d35cba7f99971ac5982cd7e5d065f0789ac",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean",
+      "sha256": "4ba346d1a1bdab7e077bfb35f38227c5e55654e8ed52237a63d9314ae14ef51b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean",
+      "sha256": "c17f47ab0617031ef7d97f43cf7069dba593d03e9a957ea5d1bcaf75bbf5ee91",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -56251,6 +56393,26 @@
       },
       "print_axioms_commands": 0
     },
+    "075a664dbb2634b9888de68243bf25c5dc3a33890918ff1775a38e1149a884a6": {
+      "byte_size": 2895,
+      "line_count": 42,
+      "imports": [
+        "LivingMindMap.PedagogyAndTransformation",
+        "LivingMindMap.EndogenousAttentionDynamics",
+        "LivingMindMap.SevenEmotionsAndSixDesires",
+        "LivingMindMap.FullMapBoundariesAndSynthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "075f260809d23b439726ef0c93673d8140353afa0595705ab388f1a052af8c3c": {
       "byte_size": 13002,
       "line_count": 220,
@@ -81369,6 +81531,424 @@
         "def": 11,
         "structure": 3,
         "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "0ca9d506480c09b7bf495883598200034a6f7ac241cd46ae426bbacc3ff607e1": {
+      "byte_size": 41806,
+      "line_count": 854,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.OplaxHistory",
+        "Becoming.CoreHelpers",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "HumanAICoLearning.Core"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "LearningMode",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.LearningMode",
+          "line": 76
+        },
+        {
+          "kind": "structure",
+          "name": "LearningState",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.LearningState",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "learningViable",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.learningViable",
+          "line": 89
+        },
+        {
+          "kind": "def",
+          "name": "shiftMatchedViable",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.shiftMatchedViable",
+          "line": 93
+        },
+        {
+          "kind": "def",
+          "name": "xueOnlyStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xueOnlyStep",
+          "line": 98
+        },
+        {
+          "kind": "def",
+          "name": "xueOnlyProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xueOnlyProc",
+          "line": 103
+        },
+        {
+          "kind": "theorem",
+          "name": "xueOnly_iter_retention",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xueOnly_iter_retention",
+          "line": 106
+        },
+        {
+          "kind": "structure",
+          "name": "XueDecayOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.XueDecayOutcome",
+          "line": 118
+        },
+        {
+          "kind": "theorem",
+          "name": "xue_without_xi_decays_retention",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xue_without_xi_decays_retention",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "xiRigidStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xiRigidStep",
+          "line": 148
+        },
+        {
+          "kind": "def",
+          "name": "xiRigidProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xiRigidProc",
+          "line": 159
+        },
+        {
+          "kind": "structure",
+          "name": "XiSteadyRescueOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.XiSteadyRescueOutcome",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "xi_consolidation_rescues_tight_budget",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xi_consolidation_rescues_tight_budget",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "xiRigidStep_shift",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xiRigidStep_shift",
+          "line": 198
+        },
+        {
+          "kind": "theorem",
+          "name": "xiRigid_shift_iter_worldShifted",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_worldShifted",
+          "line": 204
+        },
+        {
+          "kind": "theorem",
+          "name": "xiRigid_shift_iter_reserve",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xiRigid_shift_iter_reserve",
+          "line": 216
+        },
+        {
+          "kind": "def",
+          "name": "surfaceRetentionReserve",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.surfaceRetentionReserve",
+          "line": 230
+        },
+        {
+          "kind": "structure",
+          "name": "XiRigidityShiftWallOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.XiRigidityShiftWallOutcome",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "xi_without_recalibration_freezes_under_shift",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xi_without_recalibration_freezes_under_shift",
+          "line": 249
+        },
+        {
+          "kind": "inductive",
+          "name": "ShiftEvent",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.ShiftEvent",
+          "line": 274
+        },
+        {
+          "kind": "def",
+          "name": "xueXiStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xueXiStep",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "xueXiProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xueXiProc",
+          "line": 289
+        },
+        {
+          "kind": "def",
+          "name": "learningTargets",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.learningTargets",
+          "line": 292
+        },
+        {
+          "kind": "structure",
+          "name": "XueXiRecalibratedOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.XueXiRecalibratedOutcome",
+          "line": 296
+        },
+        {
+          "kind": "theorem",
+          "name": "xue_xi_recalibrated_duality_survives_shift",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.xue_xi_recalibrated_duality_survives_shift",
+          "line": 308
+        },
+        {
+          "kind": "inductive",
+          "name": "PedagogyRegime",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.PedagogyRegime",
+          "line": 355
+        },
+        {
+          "kind": "structure",
+          "name": "DevLearnerState",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.DevLearnerState",
+          "line": 361
+        },
+        {
+          "kind": "def",
+          "name": "devAutonomousViable",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.devAutonomousViable",
+          "line": 367
+        },
+        {
+          "kind": "inductive",
+          "name": "YuAct",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.YuAct",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "yuStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.yuStep",
+          "line": 376
+        },
+        {
+          "kind": "def",
+          "name": "yuProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.yuProc",
+          "line": 388
+        },
+        {
+          "kind": "def",
+          "name": "yuTargets",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.yuTargets",
+          "line": 391
+        },
+        {
+          "kind": "inductive",
+          "name": "NiAct",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.NiAct",
+          "line": 395
+        },
+        {
+          "kind": "def",
+          "name": "niStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.niStep",
+          "line": 399
+        },
+        {
+          "kind": "def",
+          "name": "niProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.niProc",
+          "line": 407
+        },
+        {
+          "kind": "structure",
+          "name": "YuGradedNurturingOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.YuGradedNurturingOutcome",
+          "line": 410
+        },
+        {
+          "kind": "theorem",
+          "name": "yu_graded_nurturing_builds_autonomous_kernel",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.yu_graded_nurturing_builds_autonomous_kernel",
+          "line": 428
+        },
+        {
+          "kind": "structure",
+          "name": "OverPamperingCollapseOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.OverPamperingCollapseOutcome",
+          "line": 458
+        },
+        {
+          "kind": "theorem",
+          "name": "over_pampering_causes_post_withdrawal_collapse",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.over_pampering_causes_post_withdrawal_collapse",
+          "line": 475
+        },
+        {
+          "kind": "structure",
+          "name": "JiaoYuNiSeparationOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.JiaoYuNiSeparationOutcome",
+          "line": 489
+        },
+        {
+          "kind": "theorem",
+          "name": "jiao_vs_yu_vs_ni_three_way_separation",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.jiao_vs_yu_vs_ni_three_way_separation",
+          "line": 502
+        },
+        {
+          "kind": "structure",
+          "name": "ErrorState",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.ErrorState",
+          "line": 519
+        },
+        {
+          "kind": "def",
+          "name": "errorViable",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.errorViable",
+          "line": 526
+        },
+        {
+          "kind": "def",
+          "name": "coarseObs",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.coarseObs",
+          "line": 531
+        },
+        {
+          "kind": "def",
+          "name": "refinedObs",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.refinedObs",
+          "line": 535
+        },
+        {
+          "kind": "def",
+          "name": "gaiStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gaiStep",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "gaiProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gaiProc",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "gaiStep_concealed",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gaiStep_concealed",
+          "line": 558
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_concealed_flag",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_concealed_flag",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_concealed_iter_reserve",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_concealed_iter_reserve",
+          "line": 576
+        },
+        {
+          "kind": "structure",
+          "name": "MiConcealmentOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.MiConcealmentOutcome",
+          "line": 589
+        },
+        {
+          "kind": "theorem",
+          "name": "mi_concealment_locks_capture",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture",
+          "line": 602
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_fixes_in_frame_drift",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift",
+          "line": 638
+        },
+        {
+          "kind": "structure",
+          "name": "GaiCoarseHazardStepOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.GaiCoarseHazardStepOutcome",
+          "line": 657
+        },
+        {
+          "kind": "theorem",
+          "name": "gaiStep_coarse_hazard",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gaiStep_coarse_hazard",
+          "line": 663
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_coarse_hazard_flags",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_flags",
+          "line": 668
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_coarse_hazard_iter_reserve",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_coarse_hazard_iter_reserve",
+          "line": 683
+        },
+        {
+          "kind": "structure",
+          "name": "GaiFrameBlindnessOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.GaiFrameBlindnessOutcome",
+          "line": 696
+        },
+        {
+          "kind": "theorem",
+          "name": "gai_alone_fails_frame_blindness_wall",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall",
+          "line": 716
+        },
+        {
+          "kind": "inductive",
+          "name": "WuAct",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.WuAct",
+          "line": 753
+        },
+        {
+          "kind": "def",
+          "name": "wuStep",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.wuStep",
+          "line": 757
+        },
+        {
+          "kind": "def",
+          "name": "wuAwakenedProc",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.wuAwakenedProc",
+          "line": 772
+        },
+        {
+          "kind": "def",
+          "name": "wuTargets",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.wuTargets",
+          "line": 775
+        },
+        {
+          "kind": "structure",
+          "name": "WuFrameRefinementOutcome",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.WuFrameRefinementOutcome",
+          "line": 778
+        },
+        {
+          "kind": "theorem",
+          "name": "wu_frame_refinement_breaks_capture_and_restores_viability",
+          "qualified_name_hint": "LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability",
+          "line": 793
+        }
+      ],
+      "declaration_counts": {
+        "def": 24,
+        "inductive": 6,
+        "structure": 14,
+        "theorem": 21
       },
       "textual_markers": {
         "sorry": [],
@@ -154536,6 +155116,93 @@
       },
       "print_axioms_commands": 0
     },
+    "24f46e6605d9c501a458c12280728a8ff36e2dd7fc62539b4310773a3335532a": {
+      "byte_size": 12191,
+      "line_count": 222,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CausalMetricEquivalence.CausalOrderToConformalMetric",
+        "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
+        "DiscreteLorentzianSplitting.DiscreteBusemannAndCoRays",
+        "DiscreteLorentzianSplitting.RadarSpatialMetric"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "parallelShiftProcess",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.parallelShiftProcess",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "OnCompleteParallelLine",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.OnCompleteParallelLine",
+          "line": 49
+        },
+        {
+          "kind": "def",
+          "name": "ParallelZeroGapFiber",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.ParallelZeroGapFiber",
+          "line": 55
+        },
+        {
+          "kind": "theorem",
+          "name": "parallel_lines_persist_in_viability_kernel",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.parallel_lines_persist_in_viability_kernel",
+          "line": 64
+        },
+        {
+          "kind": "theorem",
+          "name": "parallel_zero_gap_fiber_gfp",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.parallel_zero_gap_fiber_gfp",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "ParallelGeodesicAnchor",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.ParallelGeodesicAnchor",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "parallel_lines_seqGrowth_gfp",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.parallel_lines_seqGrowth_gfp",
+          "line": 120
+        },
+        {
+          "kind": "theorem",
+          "name": "causalPoset_rel_self_false",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.causalPoset_rel_self_false",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "causalPosetToSignedCausalSpace",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.causalPosetToSignedCausalSpace",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "causalPoset_busemann_steep_from_properTime",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.causalPoset_busemann_steep_from_properTime",
+          "line": 203
+        }
+      ],
+      "declaration_counts": {
+        "def": 5,
+        "theorem": 5
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "24f8eb4269927017b6e65841011c3a4a52002bfe405bf5d09d8a99be7c0cf273": {
       "byte_size": 11167,
       "line_count": 247,
@@ -160879,6 +161546,401 @@
         "def": 24,
         "inductive": 1,
         "theorem": 73
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "264a028990eb40a06febae64cb14d6ed185b7b2c50d12b1d43b61e024ee3259a": {
+      "byte_size": 45932,
+      "line_count": 849,
+      "imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "posPart",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.posPart",
+          "line": 39
+        },
+        {
+          "kind": "def",
+          "name": "negPart",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.negPart",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_of_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.subNatNat_of_le",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "int_eq_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_eq_subNatNat",
+          "line": 51
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_eq_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_ofNat_eq_subNatNat",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_of_lt",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.subNatNat_of_lt",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_lt_add_succ",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.nat_lt_add_succ",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "subNatNat_eq_of_add_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.subNatNat_eq_of_add_eq",
+          "line": 77
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_subNatNat",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_neg_subNatNat",
+          "line": 182
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_subNatNat",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_subNatNat_of_add_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_le_subNatNat_of_add_le",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_of_le_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_le_of_le_subNatNat",
+          "line": 221
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_refl",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_le_refl",
+          "line": 234
+        },
+        {
+          "kind": "theorem",
+          "name": "nat_add4_swap",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.nat_add4_swap",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_eq_subNatNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_zero_eq_subNatNat",
+          "line": 242
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_trans",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_le_trans",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_antisymm",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_le_antisymm",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "int_ofNat_le_of_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_ofNat_le_of_le",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "int_le_of_ofNat_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_le_of_ofNat_le",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_comm",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_comm",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_assoc",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_assoc",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_eq",
+          "line": 298
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_neg_cancel",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_neg_cancel",
+          "line": 300
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_self_zero",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_self_zero",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_zero_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_zero_eq",
+          "line": 307
+        },
+        {
+          "kind": "theorem",
+          "name": "int_zero_add_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_zero_add_eq",
+          "line": 310
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_zero_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_zero_eq",
+          "line": 313
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_cancel_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_add_cancel_eq",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_sub_cancel_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_sub_cancel_eq",
+          "line": 319
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_add_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_neg_add_eq",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "int_add_le_add_both",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_add_le_add_both",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_le_neg_of_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_neg_le_neg_of_le",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_ofNat_le_ofNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_neg_ofNat_le_ofNat",
+          "line": 354
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_neg_add_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_neg_add_eq",
+          "line": 358
+        },
+        {
+          "kind": "theorem",
+          "name": "int_neg_ofNat_sub_neg_ofNat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_neg_ofNat_sub_neg_ofNat",
+          "line": 361
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_self_sub_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_self_sub_eq",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_neg_sub_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_neg_sub_eq",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "int_rearrange_bPlus",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_rearrange_bPlus",
+          "line": 373
+        },
+        {
+          "kind": "theorem",
+          "name": "int_rearrange_bMinus",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_rearrange_bMinus",
+          "line": 392
+        },
+        {
+          "kind": "theorem",
+          "name": "int_rearrange_sandwich",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_rearrange_sandwich",
+          "line": 411
+        },
+        {
+          "kind": "theorem",
+          "name": "int_steep_bPlus",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_steep_bPlus",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "int_steep_bMinus",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_steep_bMinus",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "int_not_ofNat_le_negSucc",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_not_ofNat_le_negSucc",
+          "line": 434
+        },
+        {
+          "kind": "structure",
+          "name": "SignedCausalSpace",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.SignedCausalSpace",
+          "line": 445
+        },
+        {
+          "kind": "structure",
+          "name": "IsCompleteTimelikeLine",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.IsCompleteTimelikeLine",
+          "line": 455
+        },
+        {
+          "kind": "structure",
+          "name": "IsFutureTimelikeRay",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.IsFutureTimelikeRay",
+          "line": 460
+        },
+        {
+          "kind": "structure",
+          "name": "IsPastTimelikeRay",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.IsPastTimelikeRay",
+          "line": 465
+        },
+        {
+          "kind": "def",
+          "name": "bPlusApprox",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.bPlusApprox",
+          "line": 472
+        },
+        {
+          "kind": "def",
+          "name": "bMinusApprox",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.bMinusApprox",
+          "line": 476
+        },
+        {
+          "kind": "def",
+          "name": "busemannGap",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.busemannGap",
+          "line": 480
+        },
+        {
+          "kind": "theorem",
+          "name": "bPlusApprox_antitone",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.bPlusApprox_antitone",
+          "line": 486
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusApprox_monotone",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.bMinusApprox_monotone",
+          "line": 498
+        },
+        {
+          "kind": "theorem",
+          "name": "bMinusApprox_le_bPlusApprox",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.bMinusApprox_le_bPlusApprox",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "busemannGap_nonneg",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.busemannGap_nonneg",
+          "line": 527
+        },
+        {
+          "kind": "theorem",
+          "name": "busemann_gap_vanishes_on_line",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.busemann_gap_vanishes_on_line",
+          "line": 539
+        },
+        {
+          "kind": "theorem",
+          "name": "busemann_steep_time_function",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.busemann_steep_time_function",
+          "line": 560
+        },
+        {
+          "kind": "def",
+          "name": "gluedLine",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.gluedLine",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_gap_segment_equality",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.zero_gap_segment_equality",
+          "line": 582
+        },
+        {
+          "kind": "structure",
+          "name": "ZeroGapCoRayPair",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.ZeroGapCoRayPair",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_ray_tau_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.cross_ray_tau_eq",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_gap_glues_complete_line",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.zero_gap_glues_complete_line",
+          "line": 795
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "structure": 5,
+        "theorem": 51
       },
       "textual_markers": {
         "sorry": [],
@@ -189334,6 +190396,61 @@
       },
       "print_axioms_commands": 0
     },
+    "30beb21ca58ab0436c2810092de11c1935f8666ca2184c2dadfae84f6772264b": {
+      "byte_size": 10461,
+      "line_count": 179,
+      "imports": [
+        "DiscreteLorentzianSplitting.DiscreteBusemannAndCoRays",
+        "DiscreteLorentzianSplitting.RadarSpatialMetric",
+        "DiscreteLorentzianSplitting.SplittingViabilityBridge",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Significance"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "DiscreteLorentzianSplittingLaw",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.DiscreteLorentzianSplittingLaw",
+          "line": 56
+        },
+        {
+          "kind": "theorem",
+          "name": "discreteLorentzianSplittingLaw_holds",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.discreteLorentzianSplittingLaw_holds",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_splitting_prefix_never_certifies_global",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.discrete_splitting_prefix_never_certifies_global",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_splitting_dynamics_not_entails_normative",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.discrete_splitting_dynamics_not_entails_normative",
+          "line": 156
+        },
+        {
+          "kind": "theorem",
+          "name": "discrete_splitting_unrestricted_countermodel",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.discrete_splitting_unrestricted_countermodel",
+          "line": 166
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 4
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "30c83684166ad1400ca941995128e33927f858475036b2f84039cbee45c4c4ce": {
       "byte_size": 27040,
       "line_count": 493,
@@ -207664,6 +208781,318 @@
       "declaration_counts": {
         "def": 1,
         "theorem": 11
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "373d4413b6f8269a50659e6a09b1edb1318b4d9b4e32c57e129095a7097a664b": {
+      "byte_size": 26307,
+      "line_count": 561,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "DiscreteLorentzianSplitting.DiscreteBusemannAndCoRays"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "int_sub_telescope",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_telescope",
+          "line": 37
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_add_sub_pair",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_add_sub_pair",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_left_zero",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_le_sub_left_zero",
+          "line": 52
+        },
+        {
+          "kind": "theorem",
+          "name": "int_sub_le_sub_right_zero",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_sub_le_sub_right_zero",
+          "line": 56
+        },
+        {
+          "kind": "def",
+          "name": "intBle",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.intBle",
+          "line": 61
+        },
+        {
+          "kind": "theorem",
+          "name": "intBle_true_iff",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.intBle_true_iff",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "firstHitAux",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "firstHitAux_le_add",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux_le_add",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "firstHitAux_ge",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux_ge",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "firstHitAux_le_of_true",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux_le_of_true",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "firstHitAux_spec",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux_spec",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "firstHitAux_eq_zero",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.firstHitAux_eq_zero",
+          "line": 140
+        },
+        {
+          "kind": "structure",
+          "name": "RadarCausalSlice",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.RadarCausalSlice",
+          "line": 152
+        },
+        {
+          "kind": "def",
+          "name": "radarDist",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist",
+          "line": 164
+        },
+        {
+          "kind": "theorem",
+          "name": "radarDist_hits",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist_hits",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "radarDist_le_of_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist_le_of_le",
+          "line": 173
+        },
+        {
+          "kind": "theorem",
+          "name": "radarDist_self",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist_self",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "radarDist_triangle",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist_triangle",
+          "line": 196
+        },
+        {
+          "kind": "structure",
+          "name": "TimeReversalInvolution",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.TimeReversalInvolution",
+          "line": 218
+        },
+        {
+          "kind": "theorem",
+          "name": "radarDist_symm_of_time_reversal",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.radarDist_symm_of_time_reversal",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_eq_parts",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_natAbs_eq_parts",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_subNatNat_le",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_natAbs_subNatNat_le",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_add_le_zero",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_natAbs_add_le_zero",
+          "line": 266
+        },
+        {
+          "kind": "theorem",
+          "name": "int_natAbs_sub_triangle",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.int_natAbs_sub_triangle",
+          "line": 280
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiSpace",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowskiSpace",
+          "line": 286
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiLeBool",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowskiLeBool",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiSlice",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowskiSlice",
+          "line": 322
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowski_radarDist_eq",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowski_radarDist_eq",
+          "line": 337
+        },
+        {
+          "kind": "def",
+          "name": "minkowskiTimeReversal",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowskiTimeReversal",
+          "line": 350
+        },
+        {
+          "kind": "structure",
+          "name": "IsometricProductSplitting",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.IsometricProductSplitting",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "minkowskiGrid2D_splits_isometrically",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.minkowskiGrid2D_splits_isometrically",
+          "line": 378
+        },
+        {
+          "kind": "abbrev",
+          "name": "TwoLineCarrier",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.TwoLineCarrier",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "twoLineBase",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.twoLineBase",
+          "line": 412
+        },
+        {
+          "kind": "def",
+          "name": "twoLineOff",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.twoLineOff",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "boolSep",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.boolSep",
+          "line": 418
+        },
+        {
+          "kind": "theorem",
+          "name": "boolSep_triangle",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.boolSep_triangle",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "boolSep_nonneg",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.boolSep_nonneg",
+          "line": 427
+        },
+        {
+          "kind": "def",
+          "name": "flatParallelSpace",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.flatParallelSpace",
+          "line": 431
+        },
+        {
+          "kind": "def",
+          "name": "curvedConeSpace",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.curvedConeSpace",
+          "line": 458
+        },
+        {
+          "kind": "def",
+          "name": "LineOnlyAgree",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.LineOnlyAgree",
+          "line": 484
+        },
+        {
+          "kind": "def",
+          "name": "LineAndGapAgree",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.LineAndGapAgree",
+          "line": 489
+        },
+        {
+          "kind": "def",
+          "name": "ZeroOffLineBusemannGap",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.ZeroOffLineBusemannGap",
+          "line": 494
+        },
+        {
+          "kind": "theorem",
+          "name": "twoLineBase_complete_flat",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.twoLineBase_complete_flat",
+          "line": 497
+        },
+        {
+          "kind": "theorem",
+          "name": "twoLineBase_complete_curved",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.twoLineBase_complete_curved",
+          "line": 506
+        },
+        {
+          "kind": "theorem",
+          "name": "flat_vs_curved_busemann_gaps",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.flat_vs_curved_busemann_gaps",
+          "line": 514
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_lt_two_int",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.zero_lt_two_int",
+          "line": 519
+        },
+        {
+          "kind": "theorem",
+          "name": "two_ne_zero_int",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.two_ne_zero_int",
+          "line": 521
+        },
+        {
+          "kind": "theorem",
+          "name": "curved_cone_gap_strictly_positive",
+          "qualified_name_hint": "DiscreteLorentzianSplitting.curved_cone_gap_strictly_positive",
+          "line": 531
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 15,
+        "structure": 3,
+        "theorem": 29
       },
       "textual_markers": {
         "sorry": [],
@@ -264821,6 +266250,141 @@
       },
       "print_axioms_commands": 0
     },
+    "47c5902055b3cd4ad6eb3a2673ed6e2661bfc4745b639d55d88f62f4bbb80054": {
+      "byte_size": 15795,
+      "line_count": 306,
+      "imports": [
+        "NonlinearNullConeGravity.StrongFieldExactSolutions",
+        "NonlinearNullConeGravity.NullConeFocusingAndMogniWalls",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "NonlinearNullConeConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.NonlinearNullConeConfig",
+          "line": 74
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearNullConeConfigWitness",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeConfigWitness",
+          "line": 87
+        },
+        {
+          "kind": "structure",
+          "name": "NonlinearNullConeGravityLaw",
+          "qualified_name_hint": "NonlinearNullConeGravity.NonlinearNullConeGravityLaw",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinearNullConeGravityLaw_holds",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeGravityLaw_holds",
+          "line": 137
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinearNullConeGravityLaw_inhabited",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeGravityLaw_inhabited",
+          "line": 152
+        },
+        {
+          "kind": "structure",
+          "name": "CFP12ScaleWindowConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.CFP12ScaleWindowConfig",
+          "line": 159
+        },
+        {
+          "kind": "def",
+          "name": "canonicalCFP12ScaleWindowConfig",
+          "qualified_name_hint": "NonlinearNullConeGravity.canonicalCFP12ScaleWindowConfig",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "cfp12ScaleWindowMotherSystem",
+          "qualified_name_hint": "NonlinearNullConeGravity.cfp12ScaleWindowMotherSystem",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "cfp12_scale_window_mother_holds",
+          "qualified_name_hint": "NonlinearNullConeGravity.cfp12_scale_window_mother_holds",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "scaleWindowAgree",
+          "qualified_name_hint": "NonlinearNullConeGravity.scaleWindowAgree",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "EternalContinuumScale",
+          "qualified_name_hint": "NonlinearNullConeGravity.EternalContinuumScale",
+          "line": 212
+        },
+        {
+          "kind": "def",
+          "name": "planckWallDeviation",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation",
+          "line": 217
+        },
+        {
+          "kind": "theorem",
+          "name": "planckWallDeviation_agrees",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation_agrees",
+          "line": 220
+        },
+        {
+          "kind": "theorem",
+          "name": "planckWallDeviation_breaks_subplanck",
+          "qualified_name_hint": "NonlinearNullConeGravity.planckWallDeviation_breaks_subplanck",
+          "line": 228
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_scale_window_cannot_certify_continuum_gr",
+          "qualified_name_hint": "NonlinearNullConeGravity.finite_scale_window_cannot_certify_continuum_gr",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearNullConeEvaluativeWitness",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearNullConeEvaluativeWitness",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_nullcone_evaluative_non_entails",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_nullcone_evaluative_non_entails",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_nullcone_cannot_entail_target",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_nullcone_cannot_entail_target",
+          "line": 291
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 3,
+        "theorem": 8
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "47d777f5fd3748d07b1b5c05a269f6cb3381017bd5395984c9224dbd76a370c0": {
       "byte_size": 11435,
       "line_count": 271,
@@ -273427,6 +274991,186 @@
         "def": 10,
         "structure": 2,
         "theorem": 26
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "4ba346d1a1bdab7e077bfb35f38227c5e55654e8ed52237a63d9314ae14ef51b": {
+      "byte_size": 28455,
+      "line_count": 543,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "GravityAttractionBridge.WeakFieldPoissonNewton",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "abbrev",
+          "name": "MetricField4",
+          "qualified_name_hint": "NonlinearNullConeGravity.MetricField4",
+          "line": 47
+        },
+        {
+          "kind": "def",
+          "name": "coordDeriv4",
+          "qualified_name_hint": "NonlinearNullConeGravity.coordDeriv4",
+          "line": 50
+        },
+        {
+          "kind": "def",
+          "name": "metricPartial4",
+          "qualified_name_hint": "NonlinearNullConeGravity.metricPartial4",
+          "line": 54
+        },
+        {
+          "kind": "def",
+          "name": "christoffel4",
+          "qualified_name_hint": "NonlinearNullConeGravity.christoffel4",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "christoffel4_symm",
+          "qualified_name_hint": "NonlinearNullConeGravity.christoffel4_symm",
+          "line": 64
+        },
+        {
+          "kind": "def",
+          "name": "riemann4",
+          "qualified_name_hint": "NonlinearNullConeGravity.riemann4",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "riemann4_antisymm_last_two",
+          "qualified_name_hint": "NonlinearNullConeGravity.riemann4_antisymm_last_two",
+          "line": 86
+        },
+        {
+          "kind": "def",
+          "name": "ricci4",
+          "qualified_name_hint": "NonlinearNullConeGravity.ricci4",
+          "line": 102
+        },
+        {
+          "kind": "def",
+          "name": "ricciScalar4",
+          "qualified_name_hint": "NonlinearNullConeGravity.ricciScalar4",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "nonlinearEinstein4",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinearEinstein4",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "palatiniDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatiniDensity",
+          "line": 117
+        },
+        {
+          "kind": "def",
+          "name": "fierzPauliLinearDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.fierzPauliLinearDensity",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "deserSelfCouplingDensity",
+          "qualified_name_hint": "NonlinearNullConeGravity.deserSelfCouplingDensity",
+          "line": 126
+        },
+        {
+          "kind": "theorem",
+          "name": "palatini_cubic_split_exact",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatini_cubic_split_exact",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "palatiniMetricityResidual",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatiniMetricityResidual",
+          "line": 146
+        },
+        {
+          "kind": "theorem",
+          "name": "palatini_metricity_algebraic_uniqueness",
+          "qualified_name_hint": "NonlinearNullConeGravity.palatini_metricity_algebraic_uniqueness",
+          "line": 154
+        },
+        {
+          "kind": "theorem",
+          "name": "deser_palatini_bootstrap_eq_nonlinear_einstein",
+          "qualified_name_hint": "NonlinearNullConeGravity.deser_palatini_bootstrap_eq_nonlinear_einstein",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "algebraic_first_bianchi_torsion_free",
+          "qualified_name_hint": "NonlinearNullConeGravity.algebraic_first_bianchi_torsion_free",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "contracted_bianchi_normal_frame",
+          "qualified_name_hint": "NonlinearNullConeGravity.contracted_bianchi_normal_frame",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "weakFieldIsotropicMetric",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakFieldIsotropicMetric",
+          "line": 400
+        },
+        {
+          "kind": "theorem",
+          "name": "tail_update_succ",
+          "qualified_name_hint": "NonlinearNullConeGravity.tail_update_succ",
+          "line": 405
+        },
+        {
+          "kind": "theorem",
+          "name": "tail_update_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.tail_update_zero",
+          "line": 414
+        },
+        {
+          "kind": "theorem",
+          "name": "weakField_christoffel_i00",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakField_christoffel_i00",
+          "line": 422
+        },
+        {
+          "kind": "def",
+          "name": "weakFieldLinearizedRicci00",
+          "qualified_name_hint": "NonlinearNullConeGravity.weakFieldLinearizedRicci00",
+          "line": 490
+        },
+        {
+          "kind": "theorem",
+          "name": "weak_field_ricci00_eq_laplacian3D",
+          "qualified_name_hint": "NonlinearNullConeGravity.weak_field_ricci00_eq_laplacian3D",
+          "line": 499
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_weak_field_closes_cfp10b_poisson",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_weak_field_closes_cfp10b_poisson",
+          "line": 530
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 13,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -299509,6 +301253,23 @@
         "def": 3,
         "theorem": 14
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5228c6e9c89e9834bfde3f39752eb71fdd92e679a1668d8deb429e8e8832d189": {
+      "byte_size": 13554,
+      "line_count": 269,
+      "imports": [
+        "NonlinearNullConeGravity"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -342654,6 +344415,477 @@
       "declaration_counts": {
         "def": 6,
         "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5f329506efe2e625107eab177f3ad38b1558f6de097f3c40926d41ef6d50600e": {
+      "byte_size": 60435,
+      "line_count": 1191,
+      "imports": [
+        "Becoming.Viability",
+        "Becoming.ClosedCapture",
+        "Becoming.OplaxHistory",
+        "ProtoValenceGenesis.ValenceAlienationDuality",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "clampNat",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.clampNat",
+          "line": 68
+        },
+        {
+          "kind": "theorem",
+          "name": "clampNat_le",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.clampNat_le",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_step_le_pred",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.sub_step_le_pred",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "iter_drain_bound",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.iter_drain_bound",
+          "line": 93
+        },
+        {
+          "kind": "inductive",
+          "name": "GriefRegime",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GriefRegime",
+          "line": 109
+        },
+        {
+          "kind": "inductive",
+          "name": "GriefMode",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GriefMode",
+          "line": 116
+        },
+        {
+          "kind": "inductive",
+          "name": "GriefAct",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GriefAct",
+          "line": 121
+        },
+        {
+          "kind": "structure",
+          "name": "GriefState",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GriefState",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "griefViable",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefViable",
+          "line": 137
+        },
+        {
+          "kind": "def",
+          "name": "griefProxyObs",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefProxyObs",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "griefModeOfAct",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefModeOfAct",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "griefStep",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefStep",
+          "line": 153
+        },
+        {
+          "kind": "def",
+          "name": "griefProcess",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefProcess",
+          "line": 176
+        },
+        {
+          "kind": "def",
+          "name": "griefOpenTargets",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.griefOpenTargets",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "lostBondInit",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.lostBondInit",
+          "line": 188
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_freeze_drain_at",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_drain_at",
+          "line": 198
+        },
+        {
+          "kind": "structure",
+          "name": "GriefFreezeOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GriefFreezeOutcome",
+          "line": 227
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_freeze_depressive_shutdown_wall",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall",
+          "line": 238
+        },
+        {
+          "kind": "structure",
+          "name": "ManicDrainInvariant",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ManicDrainInvariant",
+          "line": 260
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_manic_drain_at",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_drain_at",
+          "line": 270
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_manic_reserve_eq",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_reserve_eq",
+          "line": 316
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_alive_proxy_kernel",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_alive_proxy_kernel",
+          "line": 322
+        },
+        {
+          "kind": "structure",
+          "name": "ManicProxyDenialOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ManicProxyDenialOutcome",
+          "line": 340
+        },
+        {
+          "kind": "theorem",
+          "name": "grief_manic_denial_proxy_hijack_wall",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "LiveGriefSafeRegion",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefSafeRegion",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "liveGriefSafeRegion_certificate",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.liveGriefSafeRegion_certificate",
+          "line": 384
+        },
+        {
+          "kind": "structure",
+          "name": "UnboundStepOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.UnboundStepOutcome",
+          "line": 424
+        },
+        {
+          "kind": "theorem",
+          "name": "liveGrief_one_step_reaches_unbound",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.liveGrief_one_step_reaches_unbound",
+          "line": 431
+        },
+        {
+          "kind": "structure",
+          "name": "LiveGriefUnbindingOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.LiveGriefUnbindingOutcome",
+          "line": 459
+        },
+        {
+          "kind": "theorem",
+          "name": "live_grief_unbinding_restores_viability_and_open_future",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future",
+          "line": 470
+        },
+        {
+          "kind": "structure",
+          "name": "AiGriefThreeRegimeOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.AiGriefThreeRegimeOutcome",
+          "line": 522
+        },
+        {
+          "kind": "theorem",
+          "name": "ai_grief_three_regime_separation",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation",
+          "line": 533
+        },
+        {
+          "kind": "structure",
+          "name": "ThoughtState",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ThoughtState",
+          "line": 542
+        },
+        {
+          "kind": "def",
+          "name": "thoughtViable",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable",
+          "line": 551
+        },
+        {
+          "kind": "def",
+          "name": "thoughtToCliff",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtToCliff",
+          "line": 555
+        },
+        {
+          "kind": "theorem",
+          "name": "thoughtViable_iff_cliffViable",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtViable_iff_cliffViable",
+          "line": 559
+        },
+        {
+          "kind": "def",
+          "name": "thoughtStep",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtStep",
+          "line": 570
+        },
+        {
+          "kind": "def",
+          "name": "thoughtProcess",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.thoughtProcess",
+          "line": 592
+        },
+        {
+          "kind": "theorem",
+          "name": "productive_forethought_rescues_delayed_hazard",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard",
+          "line": 598
+        },
+        {
+          "kind": "structure",
+          "name": "RuminationOrbitInvariant",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.RuminationOrbitInvariant",
+          "line": 631
+        },
+        {
+          "kind": "theorem",
+          "name": "rumination_orbit_eq",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.rumination_orbit_eq",
+          "line": 639
+        },
+        {
+          "kind": "theorem",
+          "name": "zero_info_rumination_drains_to_zero_wall",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall",
+          "line": 679
+        },
+        {
+          "kind": "def",
+          "name": "ruminationFastStep",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationFastStep",
+          "line": 701
+        },
+        {
+          "kind": "def",
+          "name": "ruminationRead",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationRead",
+          "line": 704
+        },
+        {
+          "kind": "def",
+          "name": "ruminationBeyondLoss",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.ruminationBeyondLoss",
+          "line": 707
+        },
+        {
+          "kind": "theorem",
+          "name": "rumination_closed_capture_unread_and_accrues",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.rumination_closed_capture_unread_and_accrues",
+          "line": 712
+        },
+        {
+          "kind": "structure",
+          "name": "YouSiDichotomyOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.YouSiDichotomyOutcome",
+          "line": 718
+        },
+        {
+          "kind": "theorem",
+          "name": "you_si_forethought_vs_rumination_dichotomy",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy",
+          "line": 736
+        },
+        {
+          "kind": "inductive",
+          "name": "DesireGate",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.DesireGate",
+          "line": 747
+        },
+        {
+          "kind": "def",
+          "name": "isExternalSensoryGate",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.isExternalSensoryGate",
+          "line": 757
+        },
+        {
+          "kind": "inductive",
+          "name": "GateMode",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GateMode",
+          "line": 767
+        },
+        {
+          "kind": "inductive",
+          "name": "DesireAct",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.DesireAct",
+          "line": 772
+        },
+        {
+          "kind": "structure",
+          "name": "DesireState",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.DesireState",
+          "line": 779
+        },
+        {
+          "kind": "def",
+          "name": "desireViable",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireViable",
+          "line": 789
+        },
+        {
+          "kind": "def",
+          "name": "yiSurfaceObs",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.yiSurfaceObs",
+          "line": 794
+        },
+        {
+          "kind": "def",
+          "name": "gateModeOfAct",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.gateModeOfAct",
+          "line": 798
+        },
+        {
+          "kind": "def",
+          "name": "sensoryNextCount",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.sensoryNextCount",
+          "line": 804
+        },
+        {
+          "kind": "def",
+          "name": "desireStep",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireStep",
+          "line": 816
+        },
+        {
+          "kind": "def",
+          "name": "desireProcess",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireProcess",
+          "line": 843
+        },
+        {
+          "kind": "def",
+          "name": "sixGateOpenTargets",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.sixGateOpenTargets",
+          "line": 848
+        },
+        {
+          "kind": "theorem",
+          "name": "external_sensory_ports_physically_bounded",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.external_sensory_ports_physically_bounded",
+          "line": 856
+        },
+        {
+          "kind": "def",
+          "name": "desireStepWithProxyRunaway",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway",
+          "line": 927
+        },
+        {
+          "kind": "def",
+          "name": "desireRunawayProcess",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireRunawayProcess",
+          "line": 946
+        },
+        {
+          "kind": "theorem",
+          "name": "desireStepWithProxyRunaway_pos",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.desireStepWithProxyRunaway_pos",
+          "line": 950
+        },
+        {
+          "kind": "theorem",
+          "name": "yi_mind_runaway_orbit",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_runaway_orbit",
+          "line": 960
+        },
+        {
+          "kind": "theorem",
+          "name": "yi_mind_grounded_in_kernel",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_grounded_in_kernel",
+          "line": 996
+        },
+        {
+          "kind": "structure",
+          "name": "YiProxySelfExcitationOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.YiProxySelfExcitationOutcome",
+          "line": 1020
+        },
+        {
+          "kind": "theorem",
+          "name": "yi_mind_unbounded_proxy_self_excitation_wall",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.yi_mind_unbounded_proxy_self_excitation_wall",
+          "line": 1041
+        },
+        {
+          "kind": "def",
+          "name": "GroundedSixGateRegion",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateRegion",
+          "line": 1081
+        },
+        {
+          "kind": "theorem",
+          "name": "grounded_step_preserves_and_sets_mode",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.grounded_step_preserves_and_sets_mode",
+          "line": 1086
+        },
+        {
+          "kind": "structure",
+          "name": "GroundedSixGateOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.GroundedSixGateOutcome",
+          "line": 1125
+        },
+        {
+          "kind": "theorem",
+          "name": "six_gates_grounded_regulation_preserves_kernel",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel",
+          "line": 1134
+        },
+        {
+          "kind": "structure",
+          "name": "SixDesiresSeparationOutcome",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.SixDesiresSeparationOutcome",
+          "line": 1164
+        },
+        {
+          "kind": "theorem",
+          "name": "six_desires_sensory_saturation_vs_yi_proxy_hijack",
+          "qualified_name_hint": "LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack",
+          "line": 1184
+        }
+      ],
+      "declaration_counts": {
+        "def": 27,
+        "inductive": 6,
+        "structure": 14,
+        "theorem": 27
       },
       "textual_markers": {
         "sorry": [],
@@ -416653,6 +418885,139 @@
         "unsafe": []
       },
       "print_axioms_commands": 13
+    },
+    "74d7adedaacebbf1d1fd6b178fd78d35cba7f99971ac5982cd7e5d065f0789ac": {
+      "byte_size": 13493,
+      "line_count": 256,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "CFP9AnalyticFrontiers.UnifiedMotherLaw",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "nullConeGaussianOverlap",
+          "qualified_name_hint": "NonlinearNullConeGravity.nullConeGaussianOverlap",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_GN_null_focusing_damps_uv",
+          "qualified_name_hint": "NonlinearNullConeGravity.finite_GN_null_focusing_damps_uv",
+          "line": 60
+        },
+        {
+          "kind": "theorem",
+          "name": "perturbative_GN_zero_limit_no_damping",
+          "qualified_name_hint": "NonlinearNullConeGravity.perturbative_GN_zero_limit_no_damping",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "clockLowerEdge",
+          "qualified_name_hint": "NonlinearNullConeGravity.clockLowerEdge",
+          "line": 92
+        },
+        {
+          "kind": "def",
+          "name": "AdmitsStatesBelowCap",
+          "qualified_name_hint": "NonlinearNullConeGravity.AdmitsStatesBelowCap",
+          "line": 96
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall1_clock_cap_spectral_divergence",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall1_clock_cap_spectral_divergence",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "coarseClockProj",
+          "qualified_name_hint": "NonlinearNullConeGravity.coarseClockProj",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall1_refinement_fiber_split",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall1_refinement_fiber_split",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "effectiveNullFocusing",
+          "qualified_name_hint": "NonlinearNullConeGravity.effectiveNullFocusing",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall2_shear_commutator_breaks_focusing",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall2_shear_commutator_breaks_focusing",
+          "line": 157
+        },
+        {
+          "kind": "def",
+          "name": "ClassicalBackgroundLaw",
+          "qualified_name_hint": "NonlinearNullConeGravity.ClassicalBackgroundLaw",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall2_classical_data_not_entails_zero_commutator",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall2_classical_data_not_entails_zero_commutator",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "identityGluingNormSq",
+          "qualified_name_hint": "NonlinearNullConeGravity.identityGluingNormSq",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_identity_gluing_circularity",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_identity_gluing_circularity",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_unbounded_ladder_diverges",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_unbounded_ladder_diverges",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "rankPrefixAgree",
+          "qualified_name_hint": "NonlinearNullConeGravity.rankPrefixAgree",
+          "line": 218
+        },
+        {
+          "kind": "def",
+          "name": "UniformlyFiniteDim",
+          "qualified_name_hint": "NonlinearNullConeGravity.UniformlyFiniteDim",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "mogni_wall3_finite_rank_prefix_wall",
+          "qualified_name_hint": "NonlinearNullConeGravity.mogni_wall3_finite_rank_prefix_wall",
+          "line": 229
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "74e580ac51197694020905fa43930cfe7f7a1042ab2bd8993de05ff340f0690f": {
       "byte_size": 435,
@@ -580348,6 +582713,201 @@
       },
       "print_axioms_commands": 0
     },
+    "a9d4e573f994773527fd160ce0a0dc50262c52197b9af58097fa83302becba4c": {
+      "byte_size": 23794,
+      "line_count": 468,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.CoreHelpers",
+        "Becoming.Viability",
+        "Becoming.OplaxHistory",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "LivingMindMap.PedagogyAndTransformation",
+        "LivingMindMap.EndogenousAttentionDynamics",
+        "LivingMindMap.SevenEmotionsAndSixDesires"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "LivingMindConfig",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindConfig",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "healthyLivingMindConfig",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.healthyLivingMindConfig",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "collapsedSwitchConfig",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.collapsedSwitchConfig",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "livingMindStepHealthy",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindStepHealthy",
+          "line": 88
+        },
+        {
+          "kind": "def",
+          "name": "trEternalHealthy",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.trEternalHealthy",
+          "line": 96
+        },
+        {
+          "kind": "def",
+          "name": "trDelayedCollapseSwitch",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.trDelayedCollapseSwitch",
+          "line": 99
+        },
+        {
+          "kind": "def",
+          "name": "EternallyHealthyLivingMind",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.EternallyHealthyLivingMind",
+          "line": 104
+        },
+        {
+          "kind": "theorem",
+          "name": "eternalHealthy_holds",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.eternalHealthy_holds",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "livingMindPrefix_agree",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindPrefix_agree",
+          "line": 110
+        },
+        {
+          "kind": "structure",
+          "name": "LivingMindFinitePrefixOutcome",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindFinitePrefixOutcome",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "living_mind_finite_prefix_never_certifies_eternal_health",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_finite_prefix_never_certifies_eternal_health",
+          "line": 147
+        },
+        {
+          "kind": "inductive",
+          "name": "LivingMindEntity",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindEntity",
+          "line": 213
+        },
+        {
+          "kind": "structure",
+          "name": "FullLivingMindConfig",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindConfig",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "canonicalLivingMindConfig",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig",
+          "line": 229
+        },
+        {
+          "kind": "def",
+          "name": "FullLivingMindLaw",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.FullLivingMindLaw",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalLivingMindConfig_satisfies_law",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.canonicalLivingMindConfig_satisfies_law",
+          "line": 247
+        },
+        {
+          "kind": "structure",
+          "name": "LivingMindNormativeIndependenceOutcome",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindNormativeIndependenceOutcome",
+          "line": 258
+        },
+        {
+          "kind": "theorem",
+          "name": "living_mind_dynamics_never_entails_unrestricted",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.living_mind_dynamics_never_entails_unrestricted",
+          "line": 274
+        },
+        {
+          "kind": "inductive",
+          "name": "MapFitTier",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.MapFitTier",
+          "line": 299
+        },
+        {
+          "kind": "structure",
+          "name": "CharacterSemanticsState",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.CharacterSemanticsState",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "formalOperatorProj",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.formalOperatorProj",
+          "line": 314
+        },
+        {
+          "kind": "def",
+          "name": "fullyExhaustedByModel",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.fullyExhaustedByModel",
+          "line": 318
+        },
+        {
+          "kind": "def",
+          "name": "openEdgeHonestyPreserved",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.openEdgeHonestyPreserved",
+          "line": 323
+        },
+        {
+          "kind": "structure",
+          "name": "OpenEdgeResidueOutcome",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.OpenEdgeResidueOutcome",
+          "line": 329
+        },
+        {
+          "kind": "theorem",
+          "name": "character_map_preserves_open_edge_residue",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.character_map_preserves_open_edge_residue",
+          "line": 353
+        },
+        {
+          "kind": "structure",
+          "name": "LivingMindMapSynthesis",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.LivingMindMapSynthesis",
+          "line": 382
+        },
+        {
+          "kind": "theorem",
+          "name": "livingMindMapSynthesisWitness",
+          "qualified_name_hint": "LivingMindMap.FullMapBoundariesAndSynthesis.livingMindMapSynthesisWitness",
+          "line": 439
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "inductive": 2,
+        "structure": 7,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "aa0133fda41ca737402738bf00abe685fb26c966ea76943c74d29726ab95e85f": {
       "byte_size": 36645,
       "line_count": 711,
@@ -667951,6 +670511,155 @@
       "declaration_counts": {
         "def": 17,
         "theorem": 10
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "c17f47ab0617031ef7d97f43cf7069dba593d03e9a957ea5d1bcaf75bbf5ee91": {
+      "byte_size": 17831,
+      "line_count": 349,
+      "imports": [
+        "NonlinearNullConeGravity.PalatiniDeserBootstrap",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "schwarzschildF",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildF",
+          "line": 40
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschildF_derivs",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildF_derivs",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciTT",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciTT",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciRR",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciRR",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildRicciThetaTheta",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildRicciThetaTheta",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_tt_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_tt_zero",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_rr_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_rr_zero",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_ricci_thetatheta_zero",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_ricci_thetatheta_zero",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_vacuum_einstein_exact",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_vacuum_einstein_exact",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildKretschmann",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildKretschmann",
+          "line": 163
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_kretschmann_pos",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_kretschmann_pos",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "schwarzschildPhotonPotential",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschildPhotonPotential",
+          "line": 175
+        },
+        {
+          "kind": "theorem",
+          "name": "schwarzschild_photon_sphere_eq_three_GM",
+          "qualified_name_hint": "NonlinearNullConeGravity.schwarzschild_photon_sphere_eq_three_GM",
+          "line": 181
+        },
+        {
+          "kind": "def",
+          "name": "ppWaveRicciUU",
+          "qualified_name_hint": "NonlinearNullConeGravity.ppWaveRicciUU",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "pp_wave_vacuum_iff_transverse_harmonic",
+          "qualified_name_hint": "NonlinearNullConeGravity.pp_wave_vacuum_iff_transverse_harmonic",
+          "line": 217
+        },
+        {
+          "kind": "def",
+          "name": "ppWaveQuadrupole",
+          "qualified_name_hint": "NonlinearNullConeGravity.ppWaveQuadrupole",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "pp_wave_quadrupole_exact_vacuum",
+          "qualified_name_hint": "NonlinearNullConeGravity.pp_wave_quadrupole_exact_vacuum",
+          "line": 230
+        },
+        {
+          "kind": "theorem",
+          "name": "flrw_friedmann_energy_balance",
+          "qualified_name_hint": "NonlinearNullConeGravity.flrw_friedmann_energy_balance",
+          "line": 277
+        },
+        {
+          "kind": "def",
+          "name": "bondiMassLossRate",
+          "qualified_name_hint": "NonlinearNullConeGravity.bondiMassLossRate",
+          "line": 308
+        },
+        {
+          "kind": "theorem",
+          "name": "bondi_mass_loss_nonincreasing",
+          "qualified_name_hint": "NonlinearNullConeGravity.bondi_mass_loss_nonincreasing",
+          "line": 314
+        },
+        {
+          "kind": "theorem",
+          "name": "nonlinear_null_focusing_matches_cfp10b",
+          "qualified_name_hint": "NonlinearNullConeGravity.nonlinear_null_focusing_matches_cfp10b",
+          "line": 334
+        }
+      ],
+      "declaration_counts": {
+        "def": 9,
+        "theorem": 12
       },
       "textual_markers": {
         "sorry": [],
@@ -843383,6 +846092,267 @@
       "declaration_counts": {
         "def": 8,
         "theorem": 43
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "f6984129b87bb5344faaa59df345fadce65429973b6e0771f35ea33781487c05": {
+      "byte_size": 28632,
+      "line_count": 592,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.OplaxHistory",
+        "Becoming.CoreHelpers",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "AttentionPathwayMode",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.AttentionPathwayMode",
+          "line": 58
+        },
+        {
+          "kind": "structure",
+          "name": "AttnDisturbance",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.AttnDisturbance",
+          "line": 66
+        },
+        {
+          "kind": "structure",
+          "name": "DualAttnState",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.DualAttnState",
+          "line": 72
+        },
+        {
+          "kind": "def",
+          "name": "dualAttnViable",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.dualAttnViable",
+          "line": 77
+        },
+        {
+          "kind": "def",
+          "name": "bottomUpStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.bottomUpStep",
+          "line": 82
+        },
+        {
+          "kind": "def",
+          "name": "bottomUpProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.bottomUpProc",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "bottomUp_distractor_drain",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.bottomUp_distractor_drain",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_bottom_up_distraction_drains_wall",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.pure_bottom_up_distraction_drains_wall",
+          "line": 109
+        },
+        {
+          "kind": "def",
+          "name": "topDownRigidStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.topDownRigidStep",
+          "line": 127
+        },
+        {
+          "kind": "def",
+          "name": "topDownRigidProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.topDownRigidProc",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "topDownRigid_hazard_drain",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.topDownRigid_hazard_drain",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "pure_top_down_tunnel_blindness_wall",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.pure_top_down_tunnel_blindness_wall",
+          "line": 151
+        },
+        {
+          "kind": "def",
+          "name": "gatedDualStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.gatedDualStep",
+          "line": 172
+        },
+        {
+          "kind": "def",
+          "name": "gatedDualProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.gatedDualProc",
+          "line": 177
+        },
+        {
+          "kind": "def",
+          "name": "gatedDualTargets",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.gatedDualTargets",
+          "line": 180
+        },
+        {
+          "kind": "structure",
+          "name": "GatedDualPathwayOutcome",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.GatedDualPathwayOutcome",
+          "line": 184
+        },
+        {
+          "kind": "theorem",
+          "name": "gated_dual_pathway_preserves_viability_and_task",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.gated_dual_pathway_preserves_viability_and_task",
+          "line": 199
+        },
+        {
+          "kind": "structure",
+          "name": "FatigueState",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.FatigueState",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "budgetViable",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.budgetViable",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "unrestedLoadStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadStep",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "unrestedLoadProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoadProc",
+          "line": 250
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestedLoad_iter_budget",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.unrestedLoad_iter_budget",
+          "line": 253
+        },
+        {
+          "kind": "theorem",
+          "name": "unrested_continuous_load_collapses_effective_budget",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.unrested_continuous_load_collapses_effective_budget",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "periodicRestStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.periodicRestStep",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "periodicRestProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.periodicRestProc",
+          "line": 292
+        },
+        {
+          "kind": "def",
+          "name": "fatigueTargets",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.fatigueTargets",
+          "line": 295
+        },
+        {
+          "kind": "structure",
+          "name": "PeriodicRestOutcome",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.PeriodicRestOutcome",
+          "line": 299
+        },
+        {
+          "kind": "theorem",
+          "name": "periodic_restorative_pause_preserves_attention_kernel",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.periodic_restorative_pause_preserves_attention_kernel",
+          "line": 312
+        },
+        {
+          "kind": "structure",
+          "name": "MetaAttnState",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.MetaAttnState",
+          "line": 425
+        },
+        {
+          "kind": "def",
+          "name": "metaViable",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.metaViable",
+          "line": 430
+        },
+        {
+          "kind": "def",
+          "name": "continuousMetaStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.continuousMetaStep",
+          "line": 435
+        },
+        {
+          "kind": "def",
+          "name": "continuousMetaProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.continuousMetaProc",
+          "line": 438
+        },
+        {
+          "kind": "theorem",
+          "name": "continuousMeta_iter_reserve",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.continuousMeta_iter_reserve",
+          "line": 441
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_meta_monitoring_self_starves_wall",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.continuous_meta_monitoring_self_starves_wall",
+          "line": 456
+        },
+        {
+          "kind": "def",
+          "name": "cadencedMetaStep",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaStep",
+          "line": 474
+        },
+        {
+          "kind": "def",
+          "name": "cadencedMetaProc",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaProc",
+          "line": 481
+        },
+        {
+          "kind": "def",
+          "name": "cadencedMetaTargets",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.cadencedMetaTargets",
+          "line": 484
+        },
+        {
+          "kind": "structure",
+          "name": "CadencedMetaOutcome",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.CadencedMetaOutcome",
+          "line": 487
+        },
+        {
+          "kind": "theorem",
+          "name": "cadenced_meta_attention_breaks_lock_within_budget",
+          "qualified_name_hint": "LivingMindMap.EndogenousAttentionDynamics.cadenced_meta_attention_breaks_lock_within_budget",
+          "line": 503
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "inductive": 1,
+        "structure": 7,
+        "theorem": 11
       },
       "textual_markers": {
         "sorry": [],
