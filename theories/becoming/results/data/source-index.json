@@ -7965,6 +7965,7 @@
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
@@ -8081,6 +8082,7 @@
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
@@ -8749,6 +8751,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
@@ -8776,6 +8779,7 @@
         "theories/becoming/review/README.md",
         "theories/becoming/topics/FREE-ENERGY-PRINCIPLE.md",
         "theories/becoming/topics/OPENING.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/USES.md",
         "tools/research/completion.py"
@@ -14116,6 +14120,7 @@
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
@@ -14183,6 +14188,7 @@
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
         "theories/becoming/topics/QUANTUM-SHALLOW-ADVANTAGE.zh.md",
         "theories/becoming/topics/QUANTUM-UNIQUENESS.zh.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
@@ -14814,6 +14820,40 @@
         "experiments/narrow-gates-lab/gate_b2_noisy_bgkt_lab.py",
         "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",
         "experiments/quantum-shallow-advantage-lab/test_bgk_lab.py"
+      ]
+    },
+    "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md": {
+      "title": "Remaining Local Formal Closures (`08-METHOD.md` Items 2, 8, 9, 10, 11) (`I2891011`)",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item2GenerativeLiving.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item8SplitMergeIdentity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/remaining-formal-closures-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/test_remaining_formal_closures_tampers.py",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ]
+    },
+    "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md": {
+      "title": "其余局部形式化开放项闭合专题（`08-METHOD.md` Items 2, 8, 9, 10, 11）（`I2891011`）",
+      "local_links": [
+        "TESTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item2GenerativeLiving.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item8SplitMergeIdentity.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/remaining-formal-closures-verification.json",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/test_remaining_formal_closures_tampers.py",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md"
       ]
     },
     "theories/becoming/topics/SCALE-RENORMALIZATION.md": {

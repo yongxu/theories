@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3160,
-    "distinct_byte_contents": 2783,
+    "lean_paths": 3166,
+    "distinct_byte_contents": 2789,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1966
+      "working-source": 1972
     },
-    "working_named_theorem_lemma_occurrences": 56180,
-    "working_explicit_named_declaration_occurrences": 87528,
+    "working_named_theorem_lemma_occurrences": 56295,
+    "working_explicit_named_declaration_occurrences": 87764,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 597,
-      "becoming-periphery": 684,
+      "becoming-periphery": 690,
       "becoming-ring": 19,
       "concern": 15,
       "core": 187,
@@ -27508,6 +27508,79 @@
         "theories/becoming/history/THE-THEORY-OF-BECOMING.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures.lean",
+      "sha256": "1550280b4697e83535687c9567837d61cfb168198672fc0534ca333967f834c0",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item10MultiStepBeyondOptima.lean",
+      "sha256": "d8918f3fa392aedeb57dae872703663a37db0a2840c70e6f091e5f6710866f97",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item11ConditionedLifting.lean",
+      "sha256": "386aa4d3a35867e7bc730db69fff43aa62779f7b80e3c4c0818b072b5e743253",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item2GenerativeLiving.lean",
+      "sha256": "3362f5f54e56a7922b1009c7ca89c1ae2efbdd1dd4e83834ac94ac744616cd32",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item8SplitMergeIdentity.lean",
+      "sha256": "5060fdc859595cd9133fc7a138fce7a5d3502b0b1465628fab6e759086b2e839",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/remaining-formal-closures/RemainingFormalClosures/Item9DescendantCoupling.lean",
+      "sha256": "266f8dda6caba32b6309cd2c4bcbda5cc84834eb8644bc761c705f7154f943f3",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
+        "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -103388,6 +103461,52 @@
       },
       "print_axioms_commands": 0
     },
+    "1550280b4697e83535687c9567837d61cfb168198672fc0534ca333967f834c0": {
+      "byte_size": 10386,
+      "line_count": 170,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence",
+        "RemainingFormalClosures.Item2GenerativeLiving",
+        "RemainingFormalClosures.Item8SplitMergeIdentity",
+        "RemainingFormalClosures.Item9DescendantCoupling",
+        "RemainingFormalClosures.Item10MultiStepBeyondOptima",
+        "RemainingFormalClosures.Item11ConditionedLifting"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "RemainingFormalClosuresMasterWitness",
+          "qualified_name_hint": "RemainingFormalClosures.RemainingFormalClosuresMasterWitness",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "remaining_formal_closures_master_synthesis",
+          "qualified_name_hint": "RemainingFormalClosures.remaining_formal_closures_master_synthesis",
+          "line": 136
+        },
+        {
+          "kind": "theorem",
+          "name": "remaining_formal_closures_dual_boundaries",
+          "qualified_name_hint": "RemainingFormalClosures.remaining_formal_closures_dual_boundaries",
+          "line": 160
+        }
+      ],
+      "declaration_counts": {
+        "structure": 1,
+        "theorem": 2
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "155d4239aa948c70318349e5dbd9173fe3b9b86dce07b90c827a782b1008ed82": {
       "byte_size": 14768,
       "line_count": 329,
@@ -159862,6 +159981,214 @@
       },
       "print_axioms_commands": 0
     },
+    "266f8dda6caba32b6309cd2c4bcbda5cc84834eb8644bc761c705f7154f943f3": {
+      "byte_size": 18541,
+      "line_count": 402,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Transmission",
+        "Becoming.World",
+        "Becoming.WhatLasts",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MetabolicCoupling",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.MetabolicCoupling",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "ClosedCarrying",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.ClosedCarrying",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "descendant_depends_on_giver_drawn_of_coupling",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.descendant_depends_on_giver_drawn_of_coupling",
+          "line": 88
+        },
+        {
+          "kind": "theorem",
+          "name": "dependsOnDrawn_of_closed_carrying_pathway",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.dependsOnDrawn_of_closed_carrying_pathway",
+          "line": 98
+        },
+        {
+          "kind": "theorem",
+          "name": "inherits_of_closed_carrying",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.inherits_of_closed_carrying",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "world_transmitting_of_closed_carrying",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.world_transmitting_of_closed_carrying",
+          "line": 114
+        },
+        {
+          "kind": "theorem",
+          "name": "descendant_requires_giver_drawn_iff",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.descendant_requires_giver_drawn_iff",
+          "line": 128
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_gen_coupling_preserves_dependence",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.multi_gen_coupling_preserves_dependence",
+          "line": 140
+        },
+        {
+          "kind": "inductive",
+          "name": "Rel",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.Rel",
+          "line": 165
+        },
+        {
+          "kind": "def",
+          "name": "baseFlow",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.baseFlow",
+          "line": 167
+        },
+        {
+          "kind": "def",
+          "name": "bypassWeb",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.bypassWeb",
+          "line": 180
+        },
+        {
+          "kind": "def",
+          "name": "bypassCoupling",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.bypassCoupling",
+          "line": 195
+        },
+        {
+          "kind": "structure",
+          "name": "BypassWallWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.BypassWallWitness",
+          "line": 211
+        },
+        {
+          "kind": "theorem",
+          "name": "metabolic_bypass_decouples_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.metabolic_bypass_decouples_wall",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "exoWeb",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exoWeb",
+          "line": 223
+        },
+        {
+          "kind": "structure",
+          "name": "ExoNicheWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.ExoNicheWitness",
+          "line": 247
+        },
+        {
+          "kind": "theorem",
+          "name": "exogenous_niche_breaks_dependsOnDrawn_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.exogenous_niche_breaks_dependsOnDrawn_wall",
+          "line": 258
+        },
+        {
+          "kind": "def",
+          "name": "uncoupledFlow",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupledFlow",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "uncoupledCoupling",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupledCoupling",
+          "line": 276
+        },
+        {
+          "kind": "theorem",
+          "name": "uncoupled_transfer_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.uncoupled_transfer_wall",
+          "line": 287
+        },
+        {
+          "kind": "def",
+          "name": "anewWeb",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.anewWeb",
+          "line": 293
+        },
+        {
+          "kind": "def",
+          "name": "anewCoupling",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.anewCoupling",
+          "line": 316
+        },
+        {
+          "kind": "structure",
+          "name": "FormsAnewWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.FormsAnewWitness",
+          "line": 332
+        },
+        {
+          "kind": "theorem",
+          "name": "forms_anew_from_drawing_without_giver_dependence_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.DecouplingWalls.forms_anew_from_drawing_without_giver_dependence_wall",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "couplingPrefix",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix",
+          "line": 352
+        },
+        {
+          "kind": "def",
+          "name": "delayedBypassTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace",
+          "line": 356
+        },
+        {
+          "kind": "theorem",
+          "name": "couplingPrefix_delayed_eq",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.couplingPrefix_delayed_eq",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedBypassTrace_at_self",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.delayedBypassTrace_at_self",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "item9_finite_prefix_cannot_certify_no_bypass",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.item9_finite_prefix_cannot_certify_no_bypass",
+          "line": 379
+        },
+        {
+          "kind": "theorem",
+          "name": "item9_coupling_cannot_entail_normative",
+          "qualified_name_hint": "RemainingFormalClosures.Item9DescendantCoupling.item9_coupling_cannot_entail_normative",
+          "line": 393
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "2674164238f29b6df0a9aa82949add8b3453c2d78d9d9d1beb797da5dd06047b": {
       "byte_size": 51018,
       "line_count": 1037,
@@ -194879,6 +195206,315 @@
       },
       "print_axioms_commands": 0
     },
+    "3362f5f54e56a7922b1009c7ca89c1ae2efbdd1dd4e83834ac94ac744616cd32": {
+      "byte_size": 26569,
+      "line_count": 507,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Relevance",
+        "Becoming.Direction",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "PathsOneObjectFor",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.PathsOneObjectFor",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "gen_livingSignificance_iff_restricted_sig",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.gen_livingSignificance_iff_restricted_sig",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_implies_gen_livingSignificance",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.unrestricted_implies_gen_livingSignificance",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_of_all_living",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_of_all_living",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "paths_one_object_iff_all_living",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.paths_one_object_iff_all_living",
+          "line": 106
+        },
+        {
+          "kind": "def",
+          "name": "FurtherGen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.FurtherGen",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "GenLiving",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.GenLiving",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "WidensWithGen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.WidensWithGen",
+          "line": 133
+        },
+        {
+          "kind": "theorem",
+          "name": "gen_extension_of_widens_with_gen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.gen_extension_of_widens_with_gen",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_with_gen_of_extension",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.widens_with_gen_of_extension",
+          "line": 148
+        },
+        {
+          "kind": "theorem",
+          "name": "gen_narrowed_not_chosen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.gen_narrowed_not_chosen",
+          "line": 159
+        },
+        {
+          "kind": "structure",
+          "name": "GenGroundedWideningWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.GenGroundedWideningWitness",
+          "line": 174
+        },
+        {
+          "kind": "theorem",
+          "name": "gen_grounded_widening_selected",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.gen_grounded_widening_selected",
+          "line": 190
+        },
+        {
+          "kind": "def",
+          "name": "countGen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.countGen",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "GenerativeCountMore",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.GenerativeCountMore",
+          "line": 237
+        },
+        {
+          "kind": "def",
+          "name": "LexGenMore",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.LexGenMore",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "countGen_le_of_includes",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.countGen_le_of_includes",
+          "line": 249
+        },
+        {
+          "kind": "theorem",
+          "name": "countGen_lt_of_fresh",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.countGen_lt_of_fresh",
+          "line": 273
+        },
+        {
+          "kind": "theorem",
+          "name": "lexGenMore_iff_widens_of_all_gen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_iff_widens_of_all_gen",
+          "line": 309
+        },
+        {
+          "kind": "theorem",
+          "name": "lexGenMore_of_widensWithGen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.lexGenMore_of_widensWithGen",
+          "line": 318
+        },
+        {
+          "kind": "inductive",
+          "name": "Form",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.Form",
+          "line": 329
+        },
+        {
+          "kind": "inductive",
+          "name": "Cond",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.Cond",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.web",
+          "line": 332
+        },
+        {
+          "kind": "def",
+          "name": "furtherGen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.furtherGen",
+          "line": 344
+        },
+        {
+          "kind": "def",
+          "name": "furtherGenBool",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.furtherGenBool",
+          "line": 348
+        },
+        {
+          "kind": "def",
+          "name": "pathSeedOnly",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.pathSeedOnly",
+          "line": 353
+        },
+        {
+          "kind": "def",
+          "name": "pathBoth",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.pathBoth",
+          "line": 356
+        },
+        {
+          "kind": "def",
+          "name": "sigSeedOnly",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.sigSeedOnly",
+          "line": 359
+        },
+        {
+          "kind": "theorem",
+          "name": "seed_admitted_in_seedOnly",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.seed_admitted_in_seedOnly",
+          "line": 363
+        },
+        {
+          "kind": "theorem",
+          "name": "sterile_omitted_in_seedOnly",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.sterile_omitted_in_seedOnly",
+          "line": 366
+        },
+        {
+          "kind": "theorem",
+          "name": "seed_admitted_in_both",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.seed_admitted_in_both",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "sterile_admitted_in_both",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.sterile_admitted_in_both",
+          "line": 372
+        },
+        {
+          "kind": "theorem",
+          "name": "gen_living_breaks_unrestricted_converse",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.gen_living_breaks_unrestricted_converse",
+          "line": 378
+        },
+        {
+          "kind": "theorem",
+          "name": "widens_not_gen_extension_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.widens_not_gen_extension_wall",
+          "line": 389
+        },
+        {
+          "kind": "inductive",
+          "name": "Cond2",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.Cond2",
+          "line": 400
+        },
+        {
+          "kind": "def",
+          "name": "webTwoCond",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.webTwoCond",
+          "line": 402
+        },
+        {
+          "kind": "def",
+          "name": "pathOnlySterile",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.pathOnlySterile",
+          "line": 413
+        },
+        {
+          "kind": "def",
+          "name": "pathOnlySeed",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.pathOnlySeed",
+          "line": 417
+        },
+        {
+          "kind": "def",
+          "name": "admSterileBool",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.admSterileBool",
+          "line": 421
+        },
+        {
+          "kind": "def",
+          "name": "admSeedBool",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.admSeedBool",
+          "line": 426
+        },
+        {
+          "kind": "theorem",
+          "name": "other_more_separates_from_widens_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.SterileBystander.other_more_separates_from_widens_wall",
+          "line": 434
+        },
+        {
+          "kind": "def",
+          "name": "tracePrefix",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.tracePrefix",
+          "line": 455
+        },
+        {
+          "kind": "def",
+          "name": "delayedSterileTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.delayedSterileTrace",
+          "line": 460
+        },
+        {
+          "kind": "theorem",
+          "name": "tracePrefix_delayed_eq",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.tracePrefix_delayed_eq",
+          "line": 463
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedSterileTrace_at_self",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.delayedSterileTrace_at_self",
+          "line": 474
+        },
+        {
+          "kind": "theorem",
+          "name": "item2_finite_prefix_cannot_certify_further_gen",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.item2_finite_prefix_cannot_certify_further_gen",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "item2_gen_living_param_indep_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item2GenerativeLiving.item2_gen_living_param_indep_wall",
+          "line": 498
+        }
+      ],
+      "declaration_counts": {
+        "def": 19,
+        "inductive": 3,
+        "structure": 2,
+        "theorem": 23
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136": {
       "byte_size": 46567,
       "line_count": 938,
@@ -206076,6 +206712,239 @@
       "declaration_counts": {
         "def": 13,
         "theorem": 25
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "386aa4d3a35867e7bc730db69fff43aa62779f7b80e3c4c0818b072b5e743253": {
+      "byte_size": 19220,
+      "line_count": 372,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Lifting",
+        "Becoming.Relevance",
+        "Becoming.Direction",
+        "Becoming.Ranking",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "HoareLift",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.HoareLift",
+          "line": 66
+        },
+        {
+          "kind": "def",
+          "name": "SmythLift",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.SmythLift",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "CrossStandpointUnanimous",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.CrossStandpointUnanimous",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "all_lifts_agree_on_singletons",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.all_lifts_agree_on_singletons",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "unanimous_implies_hoare_and_smyth",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.unanimous_implies_hoare_and_smyth",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "cross_standpoint_unanimous_iff_liftExtension",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.cross_standpoint_unanimous_iff_liftExtension",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_widening_lift_iff",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_widening_lift_iff",
+          "line": 125
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_lifted_reason_all_standpoints",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lifted_reason_all_standpoints",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "unrestricted_lift_coherent_excludes_narrowed",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.unrestricted_lift_coherent_excludes_narrowed",
+          "line": 158
+        },
+        {
+          "kind": "structure",
+          "name": "MixedHighSeparationWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedHighSeparationWitness",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_high_three_way_separation",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.mixed_high_three_way_separation",
+          "line": 196
+        },
+        {
+          "kind": "inductive",
+          "name": "Form",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Form",
+          "line": 221
+        },
+        {
+          "kind": "inductive",
+          "name": "Cond",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.Cond",
+          "line": 223
+        },
+        {
+          "kind": "inductive",
+          "name": "RiskAct",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.RiskAct",
+          "line": 225
+        },
+        {
+          "kind": "def",
+          "name": "web",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.web",
+          "line": 227
+        },
+        {
+          "kind": "def",
+          "name": "stepRel",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.stepRel",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "riskFrame",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.riskFrame",
+          "line": 240
+        },
+        {
+          "kind": "def",
+          "name": "fullSig",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig",
+          "line": 243
+        },
+        {
+          "kind": "theorem",
+          "name": "fullSig_unrestricted",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.fullSig_unrestricted",
+          "line": 245
+        },
+        {
+          "kind": "def",
+          "name": "retainsAddsBetter",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.retainsAddsBetter",
+          "line": 247
+        },
+        {
+          "kind": "def",
+          "name": "l0",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l0",
+          "line": 250
+        },
+        {
+          "kind": "def",
+          "name": "l1",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "l2",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2",
+          "line": 252
+        },
+        {
+          "kind": "theorem",
+          "name": "l2_widens_l1",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l2_widens_l1",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "l1_widens_l0",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.l1_widens_l0",
+          "line": 261
+        },
+        {
+          "kind": "structure",
+          "name": "MixedUnrestrictedWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.MixedUnrestrictedWitness",
+          "line": 269
+        },
+        {
+          "kind": "theorem",
+          "name": "mixed_risk_incomparable_under_unrestricted",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.MixedRiskUnderUnrestricted.mixed_risk_incomparable_under_unrestricted",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "dead_response_vacuity_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.dead_response_vacuity_wall",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "outcomePrefix",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "delayedCatastropheTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace",
+          "line": 323
+        },
+        {
+          "kind": "theorem",
+          "name": "outcomePrefix_delayed_eq",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.outcomePrefix_delayed_eq",
+          "line": 326
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedCatastropheTrace_at_self",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.delayedCatastropheTrace_at_self",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "item11_finite_prefix_cannot_certify_unanimous_lift",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.item11_finite_prefix_cannot_certify_unanimous_lift",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "item11_lifting_choice_cannot_entail_risk_rule",
+          "qualified_name_hint": "RemainingFormalClosures.Item11ConditionedLifting.item11_lifting_choice_cannot_entail_risk_rule",
+          "line": 361
+        }
+      ],
+      "declaration_counts": {
+        "def": 13,
+        "inductive": 3,
+        "structure": 2,
+        "theorem": 16
       },
       "textual_markers": {
         "sorry": [],
@@ -288130,6 +288999,414 @@
         "def": 7,
         "structure": 3,
         "theorem": 39
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "5060fdc859595cd9133fc7a138fce7a5d3502b0b1465628fab6e759086b2e839": {
+      "byte_size": 37022,
+      "line_count": 784,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.RelationalIdentity",
+        "Becoming.World",
+        "Becoming.WhatLasts",
+        "Becoming.Testing",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "OrgTag",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTag",
+          "line": 70
+        },
+        {
+          "kind": "def",
+          "name": "worldOrgRel",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.worldOrgRel",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "world_org_continuations_coset",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_continuations_coset",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "world_org_fixed_iff_orbit",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.world_org_fixed_iff_orbit",
+          "line": 105
+        },
+        {
+          "kind": "theorem",
+          "name": "structural_drift_admits_no_reidentify",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.structural_drift_admits_no_reidentify",
+          "line": 118
+        },
+        {
+          "kind": "inductive",
+          "name": "Node",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.Node",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "equalStandingFlow",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.equalStandingFlow",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "equalStandingWeb",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.equalStandingWeb",
+          "line": 147
+        },
+        {
+          "kind": "def",
+          "name": "orgWorld",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.orgWorld",
+          "line": 158
+        },
+        {
+          "kind": "def",
+          "name": "orgObs",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.orgObs",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "orgWorld_balanced",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.orgWorld_balanced",
+          "line": 166
+        },
+        {
+          "kind": "theorem",
+          "name": "orgWorld_equal_standing",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.orgWorld_equal_standing",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "orgRel_held",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.orgRel_held",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "org_relation_fixes_equal_standing",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_relation_fixes_equal_standing",
+          "line": 185
+        },
+        {
+          "kind": "def",
+          "name": "twinFlow",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.twinFlow",
+          "line": 231
+        },
+        {
+          "kind": "def",
+          "name": "twinWeb",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.twinWeb",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "twinWorld",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.twinWorld",
+          "line": 243
+        },
+        {
+          "kind": "def",
+          "name": "twinObs",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.twinObs",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "org_twins_continue_as_other",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.OrgTieBreak.org_twins_continue_as_other",
+          "line": 250
+        },
+        {
+          "kind": "abbrev",
+          "name": "ContRel",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.ContRel",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "SplitAt",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitAt",
+          "line": 308
+        },
+        {
+          "kind": "def",
+          "name": "NoSplitAt",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.NoSplitAt",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "MergeAt",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeAt",
+          "line": 316
+        },
+        {
+          "kind": "def",
+          "name": "NoMergeAt",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.NoMergeAt",
+          "line": 320
+        },
+        {
+          "kind": "def",
+          "name": "ForwardTraj",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.ForwardTraj",
+          "line": 324
+        },
+        {
+          "kind": "inductive",
+          "name": "ReachAt",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.ReachAt",
+          "line": 328
+        },
+        {
+          "kind": "def",
+          "name": "BackwardAnc",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.BackwardAnc",
+          "line": 333
+        },
+        {
+          "kind": "inductive",
+          "name": "AncFrom",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.AncFrom",
+          "line": 337
+        },
+        {
+          "kind": "theorem",
+          "name": "extract_forward_traj",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.extract_forward_traj",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "extract_backward_anc",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.extract_backward_anc",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "ancFrom_of_backwardAnc",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.ancFrom_of_backwardAnc",
+          "line": 397
+        },
+        {
+          "kind": "theorem",
+          "name": "reachAt_of_forwardTraj",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.reachAt_of_forwardTraj",
+          "line": 420
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_forward_trajectory_of_no_split",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.unique_forward_trajectory_of_no_split",
+          "line": 429
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_forward_trajectory_iff_no_split",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.unique_forward_trajectory_iff_no_split",
+          "line": 450
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_backward_ancestry_of_no_merge",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.unique_backward_ancestry_of_no_merge",
+          "line": 483
+        },
+        {
+          "kind": "theorem",
+          "name": "unique_backward_ancestry_iff_no_merge",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.unique_backward_ancestry_iff_no_merge",
+          "line": 519
+        },
+        {
+          "kind": "def",
+          "name": "KeepsForwardInvariant",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.KeepsForwardInvariant",
+          "line": 558
+        },
+        {
+          "kind": "theorem",
+          "name": "split_daughters_inherit_closed_invariant",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.split_daughters_inherit_closed_invariant",
+          "line": 564
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_target_inherits_closed_invariant",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.merge_target_inherits_closed_invariant",
+          "line": 576
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_fiber_split_erases_ancestry",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.merge_fiber_split_erases_ancestry",
+          "line": 591
+        },
+        {
+          "kind": "inductive",
+          "name": "Cell",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.Cell",
+          "line": 610
+        },
+        {
+          "kind": "def",
+          "name": "splitLink",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.splitLink",
+          "line": 612
+        },
+        {
+          "kind": "def",
+          "name": "orgTag",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.orgTag",
+          "line": 624
+        },
+        {
+          "kind": "def",
+          "name": "orgInv",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.orgInv",
+          "line": 629
+        },
+        {
+          "kind": "def",
+          "name": "trajL",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.trajL",
+          "line": 631
+        },
+        {
+          "kind": "def",
+          "name": "trajR",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.trajR",
+          "line": 635
+        },
+        {
+          "kind": "structure",
+          "name": "SplitResult",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.SplitResult",
+          "line": 640
+        },
+        {
+          "kind": "theorem",
+          "name": "split_witness_holds",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_witness_holds",
+          "line": 648
+        },
+        {
+          "kind": "theorem",
+          "name": "split_breaks_single_bijective_continuation",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.SplitWitness.split_breaks_single_bijective_continuation",
+          "line": 664
+        },
+        {
+          "kind": "inductive",
+          "name": "Cell",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.Cell",
+          "line": 673
+        },
+        {
+          "kind": "def",
+          "name": "mergeLink",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.mergeLink",
+          "line": 675
+        },
+        {
+          "kind": "def",
+          "name": "postReadout",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.postReadout",
+          "line": 687
+        },
+        {
+          "kind": "def",
+          "name": "isAncA",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.isAncA",
+          "line": 692
+        },
+        {
+          "kind": "def",
+          "name": "ancPathA",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.ancPathA",
+          "line": 697
+        },
+        {
+          "kind": "def",
+          "name": "ancPathB",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.ancPathB",
+          "line": 701
+        },
+        {
+          "kind": "structure",
+          "name": "MergeResult",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.MergeResult",
+          "line": 706
+        },
+        {
+          "kind": "theorem",
+          "name": "merge_witness_holds",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.MergeWitness.merge_witness_holds",
+          "line": 715
+        },
+        {
+          "kind": "def",
+          "name": "uniqPrefix",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.uniqPrefix",
+          "line": 734
+        },
+        {
+          "kind": "def",
+          "name": "delayedSplitTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.delayedSplitTrace",
+          "line": 738
+        },
+        {
+          "kind": "theorem",
+          "name": "uniqPrefix_delayed_eq",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.uniqPrefix_delayed_eq",
+          "line": 741
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedSplitTrace_at_self",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.delayedSplitTrace_at_self",
+          "line": 752
+        },
+        {
+          "kind": "theorem",
+          "name": "item8_finite_prefix_cannot_certify_no_split_merge",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.item8_finite_prefix_cannot_certify_no_split_merge",
+          "line": 761
+        },
+        {
+          "kind": "theorem",
+          "name": "item8_identity_cannot_entail_normative",
+          "qualified_name_hint": "RemainingFormalClosures.Item8SplitMergeIdentity.item8_identity_cannot_entail_normative",
+          "line": 775
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 1,
+        "def": 28,
+        "inductive": 6,
+        "structure": 2,
+        "theorem": 26
       },
       "textual_markers": {
         "sorry": [],
@@ -732563,6 +733840,386 @@
       "declaration_counts": {
         "def": 4,
         "theorem": 16
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "d8918f3fa392aedeb57dae872703663a37db0a2840c70e6f091e5f6710866f97": {
+      "byte_size": 37149,
+      "line_count": 791,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Optimum",
+        "Becoming.DrawnBeyond",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "le_of_add_le_add_left_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.le_of_add_le_add_left_pure",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_add_cancel_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_add_cancel_pure",
+          "line": 67
+        },
+        {
+          "kind": "theorem",
+          "name": "le_sub_of_add_le_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.le_sub_of_add_le_pure",
+          "line": 74
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_sub_left_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_left_pure",
+          "line": 87
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_le_sub_right_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_le_sub_right_pure",
+          "line": 99
+        },
+        {
+          "kind": "theorem",
+          "name": "add_sub_add_left_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.add_sub_add_left_pure",
+          "line": 111
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_sub_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_pure",
+          "line": 117
+        },
+        {
+          "kind": "theorem",
+          "name": "sub_sub_self_pure",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sub_sub_self_pure",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "sumNat",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "noDrawLevel",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.noDrawLevel",
+          "line": 140
+        },
+        {
+          "kind": "def",
+          "name": "ValidCourse",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.ValidCourse",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "valuedWorth",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.valuedWorth",
+          "line": 149
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_le_const",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_le_const",
+          "line": 152
+        },
+        {
+          "kind": "theorem",
+          "name": "sumNat_const",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.sumNat_const",
+          "line": 160
+        },
+        {
+          "kind": "theorem",
+          "name": "multistep_balance_identity",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_balance_identity",
+          "line": 168
+        },
+        {
+          "kind": "theorem",
+          "name": "multistep_end_le_noDraw",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_end_le_noDraw",
+          "line": 190
+        },
+        {
+          "kind": "theorem",
+          "name": "multistep_valued_le_bound",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_valued_le_bound",
+          "line": 207
+        },
+        {
+          "kind": "theorem",
+          "name": "noDraw_validCourse",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.noDraw_validCourse",
+          "line": 242
+        },
+        {
+          "kind": "def",
+          "name": "growthR",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.growthR",
+          "line": 251
+        },
+        {
+          "kind": "def",
+          "name": "oneStepHoldX",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldX",
+          "line": 253
+        },
+        {
+          "kind": "def",
+          "name": "oneStepHoldDraw",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.oneStepHoldDraw",
+          "line": 258
+        },
+        {
+          "kind": "structure",
+          "name": "MultiStepGapWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.MultiStepGapWitness",
+          "line": 263
+        },
+        {
+          "kind": "theorem",
+          "name": "multistep_zero_draw_attains_and_beats_one_step",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.multistep_zero_draw_attains_and_beats_one_step",
+          "line": 275
+        },
+        {
+          "kind": "theorem",
+          "name": "v_eq_one_indifferent_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.v_eq_one_indifferent_wall",
+          "line": 292
+        },
+        {
+          "kind": "theorem",
+          "name": "constrained_peak_le_ceiling_bound",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.constrained_peak_le_ceiling_bound",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "ceilingHoldX",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldX",
+          "line": 343
+        },
+        {
+          "kind": "def",
+          "name": "ceilingHoldDraw",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHoldDraw",
+          "line": 346
+        },
+        {
+          "kind": "theorem",
+          "name": "ceilingHold_valid_and_attains",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.ceilingHold_valid_and_attains",
+          "line": 349
+        },
+        {
+          "kind": "def",
+          "name": "cappedPeakR",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.cappedPeakR",
+          "line": 396
+        },
+        {
+          "kind": "theorem",
+          "name": "unreachable_peak_gap_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.unreachable_peak_gap_wall",
+          "line": 403
+        },
+        {
+          "kind": "def",
+          "name": "gatedLevel",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.gatedLevel",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "outside_mbr_preserves_need_iff",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.outside_mbr_preserves_need_iff",
+          "line": 455
+        },
+        {
+          "kind": "def",
+          "name": "mbrLevel",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrLevel",
+          "line": 522
+        },
+        {
+          "kind": "def",
+          "name": "mbrDrawPlayer",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.mbrDrawPlayer",
+          "line": 527
+        },
+        {
+          "kind": "def",
+          "name": "isEvenNat",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat",
+          "line": 532
+        },
+        {
+          "kind": "theorem",
+          "name": "isEvenNat_double",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double",
+          "line": 536
+        },
+        {
+          "kind": "theorem",
+          "name": "isEvenNat_double_succ",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.isEvenNat_double_succ",
+          "line": 544
+        },
+        {
+          "kind": "def",
+          "name": "coordDrawP1",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP1",
+          "line": 549
+        },
+        {
+          "kind": "def",
+          "name": "coordDrawP2",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDrawP2",
+          "line": 550
+        },
+        {
+          "kind": "theorem",
+          "name": "mbr_cumul_bounded",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.mbr_cumul_bounded",
+          "line": 552
+        },
+        {
+          "kind": "theorem",
+          "name": "coordDraw_pair_sum",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_sum",
+          "line": 570
+        },
+        {
+          "kind": "theorem",
+          "name": "coordDraw_pair_lower_bound",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.coordDraw_pair_lower_bound",
+          "line": 574
+        },
+        {
+          "kind": "structure",
+          "name": "NonMbrDominanceWitness",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.NonMbrDominanceWitness",
+          "line": 599
+        },
+        {
+          "kind": "theorem",
+          "name": "non_mbr_long_horizon_strict_dominance",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.non_mbr_long_horizon_strict_dominance",
+          "line": 614
+        },
+        {
+          "kind": "theorem",
+          "name": "suboptimal_overdraw_still_breaks",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.suboptimal_overdraw_still_breaks",
+          "line": 628
+        },
+        {
+          "kind": "structure",
+          "name": "OpenWholeTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.OpenWholeTrace",
+          "line": 641
+        },
+        {
+          "kind": "theorem",
+          "name": "open_whole_multistep_balance",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.open_whole_multistep_balance",
+          "line": 651
+        },
+        {
+          "kind": "theorem",
+          "name": "external_replenishment_shields_beyond_iff",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_replenishment_shields_beyond_iff",
+          "line": 673
+        },
+        {
+          "kind": "def",
+          "name": "cutoffDs",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffDs",
+          "line": 694
+        },
+        {
+          "kind": "def",
+          "name": "cutoffExt",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffExt",
+          "line": 695
+        },
+        {
+          "kind": "def",
+          "name": "cutoffBeyond",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffBeyond",
+          "line": 696
+        },
+        {
+          "kind": "def",
+          "name": "cutoffTrace",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.cutoffTrace",
+          "line": 698
+        },
+        {
+          "kind": "theorem",
+          "name": "external_cutoff_collapse_wall",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.external_cutoff_collapse_wall",
+          "line": 725
+        },
+        {
+          "kind": "def",
+          "name": "subsidyPrefix",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix",
+          "line": 741
+        },
+        {
+          "kind": "def",
+          "name": "delayedCutoffBool",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "subsidyPrefix_delayed_eq",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.subsidyPrefix_delayed_eq",
+          "line": 748
+        },
+        {
+          "kind": "theorem",
+          "name": "delayedCutoffBool_at_self",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.delayedCutoffBool_at_self",
+          "line": 759
+        },
+        {
+          "kind": "theorem",
+          "name": "item10_finite_prefix_cannot_certify_self_sustaining",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_finite_prefix_cannot_certify_self_sustaining",
+          "line": 768
+        },
+        {
+          "kind": "theorem",
+          "name": "item10_optima_cannot_entail_normative",
+          "qualified_name_hint": "RemainingFormalClosures.Item10MultiStepBeyondOptima.item10_optima_cannot_entail_normative",
+          "line": 782
+        }
+      ],
+      "declaration_counts": {
+        "def": 22,
+        "structure": 3,
+        "theorem": 34
       },
       "textual_markers": {
         "sorry": [],
