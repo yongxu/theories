@@ -15,9 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-07",
-   "english": "d157ba5322ac3b3c32ccad4e3f69d9f04f79bd04c76098f58ec2aa5ec348f98d",
-   "chinese": "e815bd441e3a611b5c197ddce7ee8c6983cdfd29dce7a2b239fabc6f7e339c46",
-   "english_commit": "53c523acf0"
+   "english": "83a4e599b01de9fec3eece4485f41c1799e76de4e30702781573e6addc66e200",
+   "chinese": "3d6004654fc4a64a3efa622fd9e026ad4d4b2036b40961371e9b528ea62c9dc8",
+   "english_commit": "8e396ee731"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-07",
@@ -63,9 +63,9 @@
   },
   "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-07",
-   "english": "a456c6678b511ca64d7aba80ed59d9918b8e816cfd1d5f78cff897e71c10e97d",
-   "chinese": "53b301727982cea4d20b9501c5aad2fbe0b318a284a51c62aaccaab12feec01b",
-   "english_commit": "53c523acf0"
+   "english": "4d989286bc65f8b5537ef8e3046b0ac52caf37e5fe5dc577e927ab5fb9115d2d",
+   "chinese": "f35e3c0983d49264937dd3ecbcc66b0f21592c61d4cd884e46a5d6a609cd4375",
+   "english_commit": "8e396ee731"
   },
   "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",
