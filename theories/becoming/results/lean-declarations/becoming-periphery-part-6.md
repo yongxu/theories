@@ -1560,7 +1560,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>ComplementaryLearningReplay.lean — 39 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean`
 
@@ -1678,7 +1678,7 @@ Definitions and types:
 <details>
 <summary>ExecutiveGatingEVC.lean — 35 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean`
 
@@ -1779,7 +1779,7 @@ Definitions and types:
 <details>
 <summary>InteroceptiveAllostasis.lean — 42 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean`
 

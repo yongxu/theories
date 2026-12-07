@@ -25608,7 +25608,9 @@
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
       "direct_documentation_links_from": [
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
-        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md"
+        "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
       ],
       "proof_status": "not_assessed_by_catalogue"
     },
@@ -25618,7 +25620,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25641,7 +25646,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -25662,7 +25670,10 @@
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
-      "direct_documentation_links_from": [],
+      "direct_documentation_links_from": [
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md"
+      ],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
