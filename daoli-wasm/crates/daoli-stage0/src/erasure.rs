@@ -65,7 +65,13 @@ impl Ty {
         if bound.is_empty() { return Some(self.clone()); }
         match self {
             Self::Proof(name) => match bound.iter().rposition(|(_, rn)| rn == name) {
-                Some(idx) => Some(Self::Proof(bound[idx].0.into())),
+                Some(idx) => {
+                    let target = bound[idx].0;
+                    if bound[idx + 1..].iter().any(|(ln, _)| *ln == target) {
+                        return None;
+                    }
+                    Some(Self::Proof(target.into()))
+                }
                 None if bound.iter().any(|(ln, _)| ln == name) => None,
                 None => Some(Self::Proof(name.clone())),
             },

@@ -1,15 +1,23 @@
 //! Executable type checking. Proposition evidence has no computational elimination
 //! except the explicit singleton rules; this is separate from μCIC proof admission.
-use alloc::{ collections::BTreeMap,vec,vec::Vec };
+use alloc::{ collections::{ BTreeMap,BTreeSet },vec,vec::Vec };
 use crate::{ erasure::{ClosureSig, Ty},module_lang::{ Module,Kind,Id },Result };
 #[derive(Clone,Debug,PartialEq,Eq)]
 pub struct Info {
-    pub ty: Ty
+    pub ty: Ty,
+    opaque_call: bool,
 }
 impl Info {
     pub(crate) fn ty(ty:Ty)->Self {
         Self {
-            ty
+            ty,
+            opaque_call: false,
+        }
+    }
+    fn opaque_result()->Self {
+        Self {
+            ty: Ty::Auto,
+            opaque_call: true,
         }
     }
 }
@@ -38,10 +46,35 @@ fn require(a:&Ty,b:&Ty)->Result<()> {
 }
 fn join_branch(a: &Info, b: &Info) -> Result<Info> {
     match a.ty.join_in(&b.ty, &mut Vec::new()) {
-        Some(ty) => Ok(Info::ty(ty)),
+        Some(ty) => Ok(Info { ty, opaque_call: a.opaque_call && b.opaque_call }),
         None if matches!((&a.ty, &b.ty), (Ty::Closure(_), Ty::Closure(_))) => Err("E-TYPE:CLOSURE-SIGNATURE"),
         None => Err("E-TYPE:MISMATCH"),
     }
+}
+fn contains_auto_for_promote(ty: &Ty, m: &Module) -> bool {
+    if *ty == Ty::Auto {
+        return true;
+    }
+    let Ty::Adt(start) = ty else {
+        return false;
+    };
+    let mut seen = BTreeSet::new();
+    let mut stack = vec![start.as_str()];
+    while let Some(fam) = stack.pop() {
+        if !seen.insert(fam) {
+            continue;
+        }
+        for ctor in m.ctors.iter().filter(|c| c.family == fam) {
+            for field in &ctor.fields {
+                match &field.ty {
+                    Ty::Auto => return true,
+                    Ty::Adt(next) => stack.push(next.as_str()),
+                    _ => {}
+                }
+            }
+        }
+    }
+    false
 }
 enum Work {
     Enter(Id,Scope),Exit(Id),Let(Id,Scope),Lam(Id),Match(Id,Scope),Call(Id,Option<alloc::string::String>,Scope)
@@ -57,6 +90,7 @@ pub fn check(m:&Module)->Result<Checked> {
     let mut fuel=2_000_000usize;
     let mut projections=BTreeMap::new();
     let mut masks=BTreeMap::new();
+    let mut promote_args=BTreeSet::new();
     for _pass in 0..m.functions.len()+2 {
         let before=rets.clone();
         for(fi,f)in m.functions.iter().enumerate() {
@@ -104,6 +138,14 @@ pub fn check(m:&Module)->Result<Checked> {
                         }, Kind::Lam(ps,b)=> {
                             let mut inside=scope;
                             for p in ps {
+                                if p.ty==Ty::Sort(0) {
+                                    let mangled=alloc::format!("\0cap:{id}:{}",p.name);
+                                    for entry in inside.values_mut() {
+                                        entry.info.ty.instantiate_proof(&p.name,&mangled);
+                                    }
+                                }
+                            }
+                            for p in ps {
                                 inside.insert(p.name.clone(),bind_param(p.ty.clone()));
                             }
                             work.push(Work::Lam(id));
@@ -143,7 +185,8 @@ pub fn check(m:&Module)->Result<Checked> {
                         require(&infos[*v].ty,&b.ty)?;
                         let mut i=infos[*v].clone();
                         if !matches!(b.ty, Ty::Auto | Ty::Closure(None)) {
-                            i.ty=b.ty.clone()
+                            i.ty=b.ty.clone();
+                            i.opaque_call=false;
                         }
                         scope.insert(b.name.clone(),bind_let(i));
                         work.push(Work::Exit(id));
@@ -232,7 +275,7 @@ pub fn check(m:&Module)->Result<Checked> {
                                     }, "False.rec"|"False.elim"=> {
                                         require(&infos[args[0]].ty,&Ty::Proof("False".into()))?;
                                         Ty::Never
-                                    }, "Eq.rec"=>infos[args[0]].ty.clone(),"promote"=>infos[args[0]].ty.clone(), "field0"|"field1"|"Sigma.snd"|"Subtype.property"=> {
+                                    }, "Eq.rec"=>infos[args[0]].ty.clone(),"promote"=>{promote_args.insert(args[0]);infos[args[0]].ty.clone()}, "field0"|"field1"|"Sigma.snd"|"Subtype.property"=> {
                                         let slot=if cn=="field0" {
                                             0
                                         }
@@ -342,9 +385,17 @@ pub fn check(m:&Module)->Result<Checked> {
                                 }
                             }
                             else {
+                                let is_opaque = matches!(infos[*c].ty, Ty::Closure(None)) || infos[*c].opaque_call;
                                 require(&infos[*c].ty, &Ty::Closure(None))?;
+                                if !is_opaque {
+                                    for &a in args {
+                                        if !infos[a].ty.relevant() {
+                                            return Err("E-TYPE:MISMATCH");
+                                        }
+                                    }
+                                }
                                 masks.insert(id,args.iter().map(|&a|infos[a].ty.relevant()).collect());
-                                Info::ty(Ty::Auto)
+                                if is_opaque { Info::opaque_result() } else { Info::ty(Ty::Auto) }
                             }
                         };
                         infos[id]=result;
@@ -361,6 +412,11 @@ pub fn check(m:&Module)->Result<Checked> {
         }
         if rets==before {
             break
+        }
+    }
+    for arg in promote_args {
+        if contains_auto_for_promote(&infos[arg].ty, m) {
+            return Err("E-TYPE:MISMATCH");
         }
     }
     Ok(Checked {

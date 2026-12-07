@@ -347,6 +347,15 @@ fn child_block(m:&mut Module,t:Vec<Tok>,jobs:&mut Vec<(Id,Vec<Tok>,bool)>)->Id {
 }
 pub fn parse(source:&str)->Result<Module> {
     let mut m=if source.trim_start().starts_with('{'){from_json(&json::parse(source)?)?}else{parse_surface(source)?};
+    for f in &mut m.functions {
+        if f.name==m.entry&&f.params.len()==3 {
+            for p in &mut f.params {
+                if p.ty==Ty::Auto {
+                    p.ty=Ty::I64;
+                }
+            }
+        }
+    }
     coerce_nat_literals(&mut m)?;
     for name in m.functions.iter().map(|f|&f.name).chain(m.ctors.iter().map(|c|&c.name)){
         if crate::anf::is_reserved_prim(name){return Err("E-NAME:RESERVED")}
@@ -552,7 +561,7 @@ fn parse_surface(source:&str)->Result<Module> {
             Kind::Lam(ps,b)
         }
         else if ts.first().is_some_and(|t|matches!(w(t),"lam"|"λ"|"函"))&&ts.len()>=4&&matches!(ts[1],Tok::G('(',_))&&matches!(w(&ts[2]),"曰"|"=>") {
-            if matches!(w(&ts[3]),"let"|"令"|"return"|"返") {
+            if ts.len()>4&&matches!(w(&ts[3]),"let"|"令"|"return"|"返") {
                 return Err("E-PARSE:EXPR")
             }
             let ps=params(&gs[group(&ts[1],'(')?],&aliases,&props)?;
@@ -1281,6 +1290,84 @@ mod tests {
                 crate::WasmProfile::Mvp,
             ),
             Err("E-TYPE:MISMATCH")
+        );
+    }
+
+    #[test]
+    fn wen5_verifier_soundness_and_parity_regressions() {
+        // #20.1a: `rebind_from_right` must reject variable capture when inner binder shadows target left name.
+        for bad in [
+            "fn main() -> False { let f = if(0, lam(P: Prop, p: P, x) { return x; }, lam(Q: Prop, q: Q, x) { return lam(P: Prop, y: i64) { return q; }; }); let g = f(True, proof, 0); return g(False, 0); }",
+            "inductive T { A; B; } fn main() -> False { let f = match B { A => lam(P: Prop, p: P, x) { return x; }; B => lam(Q: Prop, q: Q, x) { return lam(P: Prop, y: i64) { return q; }; }; }; let g = f(True, proof, 0); return g(False, 0); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:CLOSURE-SIGNATURE"), "{bad}");
+        }
+
+        // #20.1b: `lam(P: Prop, ...)` must NOT capture outer `Proof("P")` (directly or inside captured closure).
+        for bad in [
+            "fn forge(P: Prop, h: P) -> False { let k = lam(P: Prop, x: i64) { return h; }; return k(False, 0); } fn main() -> False { return forge(True, proof); }",
+            "fn forge(P: Prop, h: P) { let k = lam(P: Prop, x: i64) { return h; }; return k(False, 0); } fn main() -> False { return forge(True, proof); }",
+            "fn forge(P: Prop, h: P) -> False { let g = lam(z: i64) { return h; }; let k = lam(P: Prop, x: i64) { return g(x); }; return k(False, 0); } fn main() -> False { return forge(True, proof); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+        // Non-shadowing inner Prop param still permits returning outer `h: P`.
+        crate::compile(
+            "fn ok(P: Prop, h: P) { let k = lam(Q: Prop, q: Q) { return h; }; return k(True, proof); } fn main() -> True { return ok(True, proof); }",
+            crate::WasmProfile::Mvp,
+        ).unwrap();
+
+        // #20.2: Untyped HOF (`Ty::Auto`) callee must reject erased args (`Proof`/`Sort`),
+        // including curried results and `if(k(40), f)` joins; explicit `Closure` (K-ATK-14 & Acc.rec) stays valid.
+        for bad in [
+            "入口 主。函 施(函甲) 曰 返 函甲(固然)。函 取(甲) 曰 返 加(甲、一)。函 主 曰 返 加(施(取)、零)。",
+            "入口 主。函 施(函甲) 曰 返 函甲(固然、41)。函 差(甲、乙) 曰 返 减(乙、甲)。函 主 曰 返 加(施(差)、零)。",
+            "入口 主。函 施(函甲) 曰 令 乙 曰 函甲(一)、返 乙(固然)。函 差(甲、乙) 曰 返 加(甲、乙)。函 主 曰 返 施(差)。",
+            "fn sneaky(k: Closure, f) { let g = if(0, k(40), f); return g(proof); } fn take(x) { return add(x, 1); } fn main() { return sneaky(take, take); }",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+        for ok in [
+            "fn f(x:i64,h:True){return add(x,2);} fn apply(k:Closure){let waiting=k(40); return waiting(proof);} fn main(){return apply(f);}",
+            "fn main(){return Acc.rec(lam(n:i64,go:Closure){return if(eq(n,0),0,add(1,go(sub(n,1))));},42);}",
+        ] {
+            crate::compile(ok, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        }
+
+        // #20.5: Untyped 3-arg `entry` defaults params to `I64` -> `返 操` infers `I64`, `bytes.len(操)` rejects.
+        let abi_id = crate::lower_source("入口 主。函 主(操、址、长) 曰 返 操。").unwrap();
+        assert_eq!(abi_id.functions[abi_id.entry].result_type, Ty::I64);
+        assert_eq!(abi_id.functions[abi_id.entry].params.iter().map(|p| &p.ty).collect::<Vec<_>>(), alloc::vec![&Ty::I64, &Ty::I64, &Ty::I64]);
+        crate::compile("入口 主。函 主(操、址、长) 曰 返 操。", crate::WasmProfile::Mvp).unwrap();
+        crate::compile("入口 主。函 主(操、址、长) 曰 返 bytes.from_buffer(址、长)。", crate::WasmProfile::Mvp).unwrap();
+        assert_eq!(
+            crate::compile("入口 主。函 主(操、址、长) 曰 返 bytes.len(操)。", crate::WasmProfile::Mvp),
+            Err("E-TYPE:MISMATCH")
+        );
+
+        // #20.6: `promote` rejects untyped `Auto` values and direct/indirect untyped ADT fields,
+        // while allowing forward-inferred concrete helpers, `Vec`, recursive typed ADTs, and scalars.
+        for bad in [
+            "入口 主。型 偶 曰 与(甲、乙)。函 主 曰 返 promote(与(1、2))。",
+            "入口 主。函 升试(值) 曰 返 promote(值)。函 主 曰 返 升试(42)。",
+            "入口 主。型 内 曰 装(值)。型 外 曰 裹(内物 为 内)。函 主 曰 返 promote(裹(装(1)))。",
+            "fn id(x){return x;} fn main(){return promote(id(42));}",
+        ] {
+            assert_eq!(crate::compile(bad, crate::WasmProfile::Mvp), Err("E-TYPE:MISMATCH"), "{bad}");
+        }
+        for ok in [
+            "fn main(){return promote(make_box());} inductive Box{Wrap(b:Bytes);} fn make_box(){return Wrap(bytes.alloc(4));}",
+            "inductive Tree{Leaf;Pair(a:Tree,b:Tree);} fn grow(n:i64,t:Tree){return if(eq(n,0),promote(t),grow(sub(n,1),Pair(t,t)));} fn main(){return grow(2,Leaf);}",
+            "fn main(){let v=promote(vec.new(0)); let w=vec.push(v,42); return bytes.get(vec.bytes(w),0);}",
+        ] {
+            crate::compile(ok, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("{ok}: {e}"));
+        }
+
+        // #20.7: single-token variable named `返` inside `函(乙) 曰 返` succeeds, while `函(乙) 曰 返 1` still fails.
+        crate::compile("入口 主。函 主 曰 令 返 曰 42、令 施 曰 函(乙) 曰 返、返 施(0)。", crate::WasmProfile::Mvp).unwrap();
+        assert_eq!(
+            crate::compile("入口 主。函 主 曰 令 施 曰 函(乙) 曰 返 1、返 施(0)。", crate::WasmProfile::Mvp),
+            Err("E-PARSE:EXPR")
         );
     }
     #[test]
