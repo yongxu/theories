@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run static lexical/anti-drift controls (Phase 1 `--static-only`) and full Lean audit +
-semantic-wall tamper controls (Phase 2) on ApproxHSMIAndEffectiveQNEC (`CFP14`).
+semantic-wall tamper controls (Phase 2) on ApproxHSMIAndEffectiveQNEC (`CFP15`).
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ open ApproxHSMIAndEffectiveQNEC Becoming.Kernel.Modal Becoming.FinitePrefixFirew
 open OperationalSpace InevitableLaws LorentzianContinuumEmergence QuantumFrontierFoundations
 '''
 
-# Phase-2 semantic-wall probes anchored to the committed CFP14 theorem signatures.
+# Phase-2 semantic-wall probes anchored to the committed CFP15 theorem signatures.
 WALLS: dict[str, tuple[str, str, str, str]] = {
     'strong_curvature_qfc_wall': (
         '''∀ (A₀ G σSq ε_IR clockTerm cShift : ℝ),
@@ -214,7 +214,7 @@ def letter' : Char := 'a'
             if (check.HERE / name).is_file()
         }
         sample = {
-            'row': 'CFP14', 'package': check.PACKAGE, 'bridge_module': check.PACKAGE,
+            'row': 'CFP15', 'package': check.PACKAGE, 'bridge_module': check.PACKAGE,
             'scope': check.SCOPE,
             'status': 'passed', 'toolchain': 'leanprover/lean4:v4.30.0-rc2',
             'allowed_axioms': sorted(check.STANDARD), 'headline_contracts_verified': True,

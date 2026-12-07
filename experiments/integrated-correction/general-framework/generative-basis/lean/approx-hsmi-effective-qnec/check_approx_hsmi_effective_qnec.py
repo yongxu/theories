@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CFP14 (ApproxHSMIAndEffectiveQNEC): Phase-1 static/anti-drift/tamper checker (`--static-only`)
+"""CFP15 (ApproxHSMIAndEffectiveQNEC): Phase-1 static/anti-drift/tamper checker (`--static-only`)
 and Phase-2 fresh snapshot compiler, environment auditor, and semantic-wall runner.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ RECEIPT_FILE = HERE / 'approx-hsmi-effective-qnec-verification.json'
 PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
-    'Weakly Curved Approximate HSMI & Two-Sided Finite-Capacity Effective QNEC (CFP14, '
+    'Weakly Curved Approximate HSMI & Two-Sided Finite-Capacity Effective QNEC (CFP15, '
     'strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], zero UniversalKernel and '
     'zero CausalMetricEquivalence imports): '
     '(1) WeaklyCurvedApproxHSMI: ApproxHSMI on VonNeumannAlgebra H with operator-norm affine '
@@ -459,7 +459,7 @@ def static_only(skip_tampers: bool = False, pillar_dirs: list[Path] | None = Non
     """Phase-1 zero-Lean static verification (`EXACT_LEAN=0`)."""
     pdirs = [p.resolve() for p in (pillar_dirs or [])]
     report: dict = {
-        'row': 'CFP14',
+        'row': 'CFP15',
         'mode': 'static_only',
         'exact_lean': 0,
         'package': PACKAGE,
@@ -895,7 +895,7 @@ def main() -> int:
         )
 
     receipt = {
-        'row': 'CFP14',
+        'row': 'CFP15',
         'package': PACKAGE,
         'bridge_module': PACKAGE,
         'scope': SCOPE,
