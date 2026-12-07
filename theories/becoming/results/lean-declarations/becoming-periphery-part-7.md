@@ -11,6 +11,222 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 9
 
+<a id="module-80fd5132b6e9"></a>
+
+<details>
+<summary>AC0SwitchingWall.lean — 30 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean`
+
+Imports: `Mathlib.Algebra.BigOperators.Fin`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumAC0Advantage.mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L69) | 69 |
+| [QuantumAC0Advantage.self_mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L73) | 73 |
+| [QuantumAC0Advantage.flipAt_mem_subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L76) | 76 |
+| [QuantumAC0Advantage.card_true_flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L84) | 84 |
+| [QuantumAC0Advantage.xorParity_flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L110) | 110 |
+| [QuantumAC0Advantage.DTree.eval_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L159) | 159 |
+| [QuantumAC0Advantage.DTree.card_vars_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L171) | 171 |
+| [QuantumAC0Advantage.DTree.neg_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L187) | 187 |
+| [QuantumAC0Advantage.DTree.neg_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L194) | 194 |
+| [QuantumAC0Advantage.DTree.depth_ge_of_sensitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L208) | 208 |
+| [QuantumAC0Advantage.parity_dtree_depth_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L263) | 263 |
+| [QuantumAC0Advantage.parity_not_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L275) | 275 |
+| [QuantumAC0Advantage.DTree.toDNF_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L305) | 305 |
+| [QuantumAC0Advantage.DTree.toDNF_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L317) | 317 |
+| [QuantumAC0Advantage.DTree.toDNF_neg_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L336) | 336 |
+| [QuantumAC0Advantage.parity_dnf_term_covers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L353) | 353 |
+| [QuantumAC0Advantage.parity_dnf_width_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L374) | 374 |
+| [QuantumAC0Advantage.parity_dnf_wide_term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L389) | 389 |
+
+Definitions and types:
+
+- `def` [QuantumAC0Advantage.xorParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L58) (L58)
+- `def` [QuantumAC0Advantage.flipAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L62) (L62)
+- `def` [QuantumAC0Advantage.subcube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L66) (L66)
+- `inductive` [QuantumAC0Advantage.DTree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L129) (L129)
+- `def` [QuantumAC0Advantage.DTree.eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L138) (L138)
+- `def` [QuantumAC0Advantage.DTree.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L143) (L143)
+- `def` [QuantumAC0Advantage.DTree.vars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L148) (L148)
+- `def` [QuantumAC0Advantage.DTree.neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L153) (L153)
+- `def` [QuantumAC0Advantage.CollapsesTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L270) (L270)
+- `def` [QuantumAC0Advantage.termSat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L290) (L290)
+- `def` [QuantumAC0Advantage.dnfEval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L294) (L294)
+- `def` [QuantumAC0Advantage.DTree.toDNF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/AC0SwitchingWall.lean#L298) (L298)
+
+</details>
+
+<a id="module-7273bcd13b0d"></a>
+
+<details>
+<summary>QuantitativeLeakageBGK.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean`
+
+Imports: `QuantumShallowAdvantage.ClassicalLightCone`, `KRWComposition.FrontierBridge`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumAC0Advantage.uniformLaw_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L88) | 88 |
+| [QuantumAC0Advantage.postWin_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L97) | 97 |
+| [QuantumAC0Advantage.postWin_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L103) | 103 |
+| [QuantumAC0Advantage.winProb_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L113) | 113 |
+| [QuantumAC0Advantage.posterior_mass_dv_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L125) | 125 |
+| [QuantumAC0Advantage.leaky_dv_win_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L180) | 180 |
+| [QuantumAC0Advantage.post_supported_of_win_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L203) | 203 |
+| [QuantumAC0Advantage.leaky_perfect_win_requires_leakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L239) | 239 |
+| [QuantumAC0Advantage.leaky_win_lt_one_of_leakage_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L272) | 272 |
+| [QuantumAC0Advantage.leaky_zero_leakage_win_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L282) | 282 |
+| [QuantumAC0Advantage.ghz_card_eq_listFilter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L336) | 336 |
+| [QuantumAC0Advantage.ghz_local_won_density](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L358) | 358 |
+| [QuantumAC0Advantage.leaky_ghz_win_dv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L373) | 373 |
+| [QuantumAC0Advantage.leaky_ghz_explicit_curve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L379) | 379 |
+| [QuantumAC0Advantage.leaky_ghz_win_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L391) | 391 |
+| [QuantumAC0Advantage.leaky_ghz_isolated_three_quarters](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L399) | 399 |
+| [QuantumAC0Advantage.leaky_pauli_framed_win_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L433) | 433 |
+| [QuantumAC0Advantage.leaky_ghz_threshold_tight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L482) | 482 |
+
+Definitions and types:
+
+- `def` [QuantumAC0Advantage.uniformLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L54) (L54)
+- `structure` [QuantumAC0Advantage.LeakyStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L60) (L60)
+- `def` [QuantumAC0Advantage.leakage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L72) (L72)
+- `def` [QuantumAC0Advantage.wonSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L76) (L76)
+- `def` [QuantumAC0Advantage.postWin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L80) (L80)
+- `def` [QuantumAC0Advantage.winProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L84) (L84)
+- `def` [QuantumAC0Advantage.ghzTriple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L332) (L332)
+- `abbrev` [QuantumAC0Advantage.LocalGHZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L349) (L349)
+- `def` [QuantumAC0Advantage.ghzLocalWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L352) (L352)
+- `structure` [QuantumAC0Advantage.PauliFramedResponse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L406) (L406)
+- `def` [QuantumAC0Advantage.pauliFramedWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L421) (L421)
+- `def` [QuantumAC0Advantage.thresholdResp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L459) (L459)
+- `def` [QuantumAC0Advantage.thresholdStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/QuantitativeLeakageBGK.lean#L467) (L467)
+
+</details>
+
+<a id="module-ea3e6afcb80a"></a>
+
+<details>
+<summary>WKSTSeparation.lean — 67 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean`
+
+Imports: `Mathlib.Analysis.Complex.Basic`, `Mathlib.Analysis.SpecialFunctions.Sqrt`, `Mathlib.Data.ZMod.Basic`, `Mathlib.Algebra.BigOperators.Fin`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumAC0Advantage.hw_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L73) | 73 |
+| [QuantumAC0Advantage.hw_cast_zmod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L77) | 77 |
+| [QuantumAC0Advantage.zb_xor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L84) | 84 |
+| [QuantumAC0Advantage.zb_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L87) | 87 |
+| [QuantumAC0Advantage.zmod_two_add_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L90) | 90 |
+| [QuantumAC0Advantage.hw_and_add_and_compl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L93) | 93 |
+| [QuantumAC0Advantage.neg_one_pow_hw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L100) | 100 |
+| [QuantumAC0Advantage.I_pow_hw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L104) | 104 |
+| [QuantumAC0Advantage.pair_phase_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L112) | 112 |
+| [QuantumAC0Advantage.stateAmp_ne_zero_wins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L151) | 151 |
+| [QuantumAC0Advantage.catSet_complClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L181) | 181 |
+| [QuantumAC0Advantage.hw_and_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L193) | 193 |
+| [QuantumAC0Advantage.andVec_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L198) | 198 |
+| [QuantumAC0Advantage.php_cat_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L204) | 204 |
+| [QuantumAC0Advantage.php_cat_amp_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L217) | 217 |
+| [QuantumAC0Advantage.sum_neg_one_pow_hw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L228) | 228 |
+| [QuantumAC0Advantage.parity_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L241) | 241 |
+| [QuantumAC0Advantage.php_cat_born_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L275) | 275 |
+| [QuantumAC0Advantage.consistentSet_complClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L321) | 321 |
+| [QuantumAC0Advantage.rphp_quantum_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L334) | 334 |
+| [QuantumAC0Advantage.mem_slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L354) | 354 |
+| [QuantumAC0Advantage.card_slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L360) | 360 |
+| [QuantumAC0Advantage.slice_univ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L369) | 369 |
+| [QuantumAC0Advantage.prod_split_by_owner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L374) | 374 |
+| [QuantumAC0Advantage.norm_pm_add_I_pm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L399) | 399 |
+| [QuantumAC0Advantage.norm_neg_one_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L404) | 404 |
+| [QuantumAC0Advantage.norm_I_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L407) | 407 |
+| [QuantumAC0Advantage.subslice_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L412) | 412 |
+| [QuantumAC0Advantage.slice_signal_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L495) | 495 |
+| [QuantumAC0Advantage.php_signal_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L566) | 566 |
+| [QuantumAC0Advantage.slice_php_bias_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L593) | 593 |
+| [QuantumAC0Advantage.slice_even_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L611) | 611 |
+| [QuantumAC0Advantage.win_add_lose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L645) | 645 |
+| [QuantumAC0Advantage.slice_php_success_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L652) | 652 |
+| [QuantumAC0Advantage.greedy_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L691) | 691 |
+| [QuantumAC0Advantage.exists_separated_large](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L745) | 745 |
+| [QuantumAC0Advantage.php_local_success_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L824) | 824 |
+| [QuantumAC0Advantage.walk_telescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L843) | 843 |
+| [QuantumAC0Advantage.rphp_reduction_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L880) | 880 |
+| [QuantumAC0Advantage.reduction_readsOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L918) | 918 |
+| [QuantumAC0Advantage.reduction_locality](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L930) | 930 |
+| [QuantumAC0Advantage.card_reduction_outputs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L938) | 938 |
+| [QuantumAC0Advantage.rphp_local_success_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L952) | 952 |
+| [QuantumAC0Advantage.php_pair_gates_solve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L983) | 983 |
+
+Definitions and types:
+
+- `def` [QuantumAC0Advantage.hw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L54) (L54)
+- `def` [QuantumAC0Advantage.bv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L58) (L58)
+- `def` [QuantumAC0Advantage.zb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L61) (L61)
+- `def` [QuantumAC0Advantage.andVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L64) (L64)
+- `def` [QuantumAC0Advantage.complVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L67) (L67)
+- `abbrev` [QuantumAC0Advantage.PHPWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L70) (L70)
+- `def` [QuantumAC0Advantage.stateAmp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L141) (L141)
+- `def` [QuantumAC0Advantage.ComplClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L145) (L145)
+- `def` [QuantumAC0Advantage.catSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L178) (L178)
+- `def` [QuantumAC0Advantage.consistentSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L313) (L313)
+- `abbrev` [QuantumAC0Advantage.RPHPWins](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L317) (L317)
+- `def` [QuantumAC0Advantage.ReadsOnlyOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L342) (L342)
+- `def` [QuantumAC0Advantage.Separated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L347) (L347)
+- `def` [QuantumAC0Advantage.slice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L351) (L351)
+- `def` [QuantumAC0Advantage.winCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L557) (L557)
+- `def` [QuantumAC0Advantage.loseCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L561) (L561)
+- `inductive` [QuantumAC0Advantage.IsWalk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L835) (L835)
+- `structure` [QuantumAC0Advantage.Routing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L862) (L862)
+- `abbrev` [QuantumAC0Advantage.ExtraIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L868) (L868)
+- `def` [QuantumAC0Advantage.reductionOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L872) (L872)
+- `def` [QuantumAC0Advantage.reductionReads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L912) (L912)
+- `def` [QuantumAC0Advantage.rphpWinCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L944) (L944)
+- `def` [QuantumAC0Advantage.pairGates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ac0-advantage/QuantumAC0Advantage/WKSTSeparation.lean#L977) (L977)
+
+</details>
+
+<a id="module-b6c52b4789a5"></a>
+
+<details>
+<summary>QuantumDeepFoundations.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean) · [Theory](../../topics/QUANTUM-DEEP-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean`
+
+Imports: `QuantumDeepFoundations.MeasurePBR`, `QuantumDeepFoundations.HighDimQuantumReconstruction`, `QuantumDeepFoundations.SpatialCollapseAndMicrocausality`, `Becoming.Kernel.Modal`, `OperationalSpace.Base`, `CausalSpaceProjection`, `QuantumOnticFoundations.ObjectiveCollapseBounds`, `InfiniteDimOperational.InfiniteDimNoBroadcasting`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumDeepFoundations.quantumDeepLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L129) | 129 |
+| [QuantumDeepFoundations.quantumDeepLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L190) | 190 |
+| [QuantumDeepFoundations.quantum_deep_collapse_undetectability_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L200) | 200 |
+| [QuantumDeepFoundations.quantum_deep_empirical_correspondence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L226) | 226 |
+| [QuantumDeepFoundations.quantum_deep_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L262) | 262 |
+| [QuantumDeepFoundations.quantum_deep_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L271) | 271 |
+
+Definitions and types:
+
+- `structure` [QuantumDeepFoundations.QuantumDeepConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L73) (L73)
+- `structure` [QuantumDeepFoundations.QuantumDeepLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L96) (L96)
+- `def` [QuantumDeepFoundations.prodMaxMixedEffectMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L150) (L150)
+- `def` [QuantumDeepFoundations.spatialCSLWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L162) (L162)
+- `def` [QuantumDeepFoundations.quantumDeepConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L175) (L175)
+- `def` [QuantumDeepFoundations.quantumDeepEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations.lean#L248) (L248)
+
+</details>
+
 <a id="module-0e55ea03e15c"></a>
 
 <details>
@@ -4021,7 +4237,7 @@ Definitions and types:
 <a id="module-cac9de43b3e1"></a>
 
 <details>
-<summary>Representation.lean — 62 explicit declarations</summary>
+<summary>Representation.lean — 66 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean) · [Theory](../../chapters/08-METHOD.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
@@ -4067,17 +4283,21 @@ Imports: `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus`, `Mat
 | [Becoming.Representation.dampedWeb_vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L550) | 550 |
 | [Becoming.Representation.rate_pow_le_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L577) | 577 |
 | [Becoming.Representation.dampedWeb_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L586) | 586 |
-| [Becoming.Representation.rate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L618) | 618 |
-| [Becoming.Representation.rate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L622) | 622 |
-| [Becoming.Representation.subexponential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L632) | 632 |
-| [Becoming.Representation.rate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L644) | 644 |
-| [Becoming.Representation.shear_pow_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L653) | 653 |
-| [Becoming.Representation.shear_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L659) | 659 |
-| [Becoming.Representation.expected_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L685) | 685 |
-| [Becoming.Representation.RandomEnd.rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L699) | 699 |
-| [Becoming.Representation.RandomEnd.summable_weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L705) | 705 |
-| [Becoming.Representation.RandomEnd.expected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L715) | 715 |
-| [Becoming.Representation.RandomEnd.rest_not_in_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L727) | 727 |
+| [Becoming.Representation.norm_pow_le_const_mul_rate_add_eps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L621) | 621 |
+| [Becoming.Representation.dampedWeb_vanishes_of_rate_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L682) | 682 |
+| [Becoming.Representation.dampedWeb_vanishes_of_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L722) | 722 |
+| [Becoming.Representation.nonnormal_damped_transient_amplification_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L775) | 775 |
+| [Becoming.Representation.rate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L871) | 871 |
+| [Becoming.Representation.rate_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L875) | 875 |
+| [Becoming.Representation.subexponential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L885) | 885 |
+| [Becoming.Representation.rate_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L897) | 897 |
+| [Becoming.Representation.shear_pow_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L906) | 906 |
+| [Becoming.Representation.shear_rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L912) | 912 |
+| [Becoming.Representation.expected_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L938) | 938 |
+| [Becoming.Representation.RandomEnd.rests](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L952) | 952 |
+| [Becoming.Representation.RandomEnd.summable_weighted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L958) | 958 |
+| [Becoming.Representation.RandomEnd.expected](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L968) | 968 |
+| [Becoming.Representation.RandomEnd.rest_not_in_expectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L980) | 980 |
 
 Definitions and types:
 
@@ -4093,9 +4313,9 @@ Definitions and types:
 - `def` [Becoming.Representation.rate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L391) (L391)
 - `def` [Becoming.Representation.webCarried](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L455) (L455)
 - `def` [Becoming.Representation.dampedWeb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L524) (L524)
-- `def` [Becoming.Representation.shear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L651) (L651)
-- `def` [Becoming.Representation.RandomEnd.level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L696) (L696)
-- `def` [Becoming.Representation.RandomEnd.weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L703) (L703)
+- `def` [Becoming.Representation.shear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L904) (L904)
+- `def` [Becoming.Representation.RandomEnd.level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L949) (L949)
+- `def` [Becoming.Representation.RandomEnd.weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean#L956) (L956)
 
 </details>
 
@@ -4358,176 +4578,6 @@ Imports: `Representation.PerronGap`, `Mathlib.Algebra.Ring.GeomSum`
 Imports: `ResourceSpectrum.AsymptoticSpectrum`, `ResourceSpectrum.SharedObservationGeometry`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-799d7e039935"></a>
-
-<details>
-<summary>AsymptoticSpectrum.lean — 151 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean`
-
-Imports: `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.GroupTheory.MonoidLocalization.GrothendieckGroup`, `Mathlib.Order.Zorn`, `Mathlib.RingTheory.Localization.Defs`, `Mathlib.RingTheory.Localization.FractionRing`, `Mathlib.Topology.Compactness.Compact`, `Mathlib.Topology.Order.Compact`, `Mathlib.Tactic`, `Becoming.Kernel.DissipativeOpen`, `ProbabilityCore.DonskerVaradhan`, `OperationalSpace.WillemsDissipative`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.le_of_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L163) | 163 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.add_left_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L167) | 167 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.add_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L171) | 171 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.ofNat_eq_rec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L177) | 177 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L182) | 182 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L186) | 186 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_add_arg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L191) | 191 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L196) | 196 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.mul_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L201) | 201 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L206) | 206 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_eq_mul_ofNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L211) | 211 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_le_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L216) | 216 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_le_nsmul_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L222) | 222 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.le_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L230) | 230 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.collapsing_le_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L241) | 241 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nonCollapsing_ofNat_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L256) | 256 |
-| [ResourceSpectrum.AsymptoticSpectrum.toMulOrderedScale_interchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L282) | 282 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L299) | 299 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L306) | 306 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L311) | 311 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_ofNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L319) | 319 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_npow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L323) | 323 |
-| [ResourceSpectrum.AsymptoticSpectrum.asymptoticLe_implies_spectral_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L347) | 347 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_mem_spectralSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L396) | 396 |
-| [ResourceSpectrum.AsymptoticSpectrum.isCompact_spectralSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L411) | 411 |
-| [ResourceSpectrum.AsymptoticSpectrum.locDiffMul_mk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L489) | 489 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_mk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L640) | 640 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_zero_mk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L646) | 646 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L653) | 653 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L660) | 660 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_zero_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L673) | 673 |
-| [ResourceSpectrum.AsymptoticSpectrum.diffLe_mul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L680) | 680 |
-| [ResourceSpectrum.AsymptoticSpectrum.pnDen_val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L714) | 714 |
-| [ResourceSpectrum.AsymptoticSpectrum.pnDen_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L718) | 718 |
-| [ResourceSpectrum.AsymptoticSpectrum.pnDen_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L724) | 724 |
-| [ResourceSpectrum.AsymptoticSpectrum.mkFrac_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L734) | 734 |
-| [ResourceSpectrum.AsymptoticSpectrum.mkFrac_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L746) | 746 |
-| [ResourceSpectrum.AsymptoticSpectrum.mkFrac_one_eq_mkFrac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L753) | 753 |
-| [ResourceSpectrum.AsymptoticSpectrum.natCast_eq_mkFrac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L769) | 769 |
-| [ResourceSpectrum.AsymptoticSpectrum.mkFrac_sub_den_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L775) | 775 |
-| [ResourceSpectrum.AsymptoticSpectrum.ratHom_nonneg_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L801) | 801 |
-| [ResourceSpectrum.AsymptoticSpectrum.locAdd_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L869) | 869 |
-| [ResourceSpectrum.AsymptoticSpectrum.locAdd_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L873) | 873 |
-| [ResourceSpectrum.AsymptoticSpectrum.locZero_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L877) | 877 |
-| [ResourceSpectrum.AsymptoticSpectrum.locAdd_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L881) | 881 |
-| [ResourceSpectrum.AsymptoticSpectrum.locAdd_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L885) | 885 |
-| [ResourceSpectrum.AsymptoticSpectrum.locNeg_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L889) | 889 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSub_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L893) | 893 |
-| [ResourceSpectrum.AsymptoticSpectrum.locNeg_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L897) | 897 |
-| [ResourceSpectrum.AsymptoticSpectrum.locNeg_add_distrib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L901) | 901 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L905) | 905 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L912) | 912 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L920) | 920 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L928) | 928 |
-| [ResourceSpectrum.AsymptoticSpectrum.locMul_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L936) | 936 |
-| [ResourceSpectrum.AsymptoticSpectrum.locMul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L940) | 940 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOne_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L944) | 944 |
-| [ResourceSpectrum.AsymptoticSpectrum.locMul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L948) | 948 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L952) | 952 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_right_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L956) | 956 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L960) | 960 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L964) | 964 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L968) | 968 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L972) | 972 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L976) | 976 |
-| [ResourceSpectrum.AsymptoticSpectrum.locMul_smul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L980) | 980 |
-| [ResourceSpectrum.AsymptoticSpectrum.locSmul_ofNat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L985) | 985 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L992) | 992 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1000) | 1000 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1006) | 1006 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1016) | 1016 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1025) | 1025 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1035) | 1035 |
-| [ResourceSpectrum.AsymptoticSpectrum.locLe_iff_sub_mem_locCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1042) | 1042 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_mem_locCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1046) | 1046 |
-| [ResourceSpectrum.AsymptoticSpectrum.locOf_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1053) | 1053 |
-| [ResourceSpectrum.AsymptoticSpectrum.locCone_not_neg_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1066) | 1066 |
-| [ResourceSpectrum.AsymptoticSpectrum.locFrac_archimedean_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1091) | 1091 |
-| [ResourceSpectrum.AsymptoticSpectrum.locFrac_archimedean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1132) | 1132 |
-| [ResourceSpectrum.AsymptoticSpectrum.locLe_locOf_imp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1136) | 1136 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1178) | 1178 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1185) | 1185 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.neg_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1192) | 1192 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.sub_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1197) | 1197 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1202) | 1202 |
-| [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun.val_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1210) | 1210 |
-| [ResourceSpectrum.AsymptoticSpectrum.riesz_extension_rat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1394) | 1394 |
-| [ResourceSpectrum.AsymptoticSpectrum.dualConeSet_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1526) | 1526 |
-| [ResourceSpectrum.AsymptoticSpectrum.isCompact_dualConeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1540) | 1540 |
-| [ResourceSpectrum.AsymptoticSpectrum.exists_multiplicative_in_face](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1595) | 1595 |
-| [ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_one_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1901) | 1901 |
-| [ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_val_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1906) | 1906 |
-| [ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne_val_smul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1927) | 1927 |
-| [ResourceSpectrum.AsymptoticSpectrum.spectrum_nonempty_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1935) | 1935 |
-| [ResourceSpectrum.AsymptoticSpectrum.collapsing_spectrum_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1978) | 1978 |
-| [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul_npow_le_of_nsmul_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1988) | 1988 |
-| [ResourceSpectrum.AsymptoticSpectrum.strict_comparison_integer_multiple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2015) | 2015 |
-| [ResourceSpectrum.AsymptoticSpectrum.krivine_kadison_strict_comparison](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2201) | 2201 |
-| [ResourceSpectrum.AsymptoticSpectrum.strassen_fritz_strict_comparison](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2214) | 2214 |
-| [ResourceSpectrum.AsymptoticSpectrum.unifPrior_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2227) | 2227 |
-| [ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_eq_dv_add_log_card](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2237) | 2237 |
-| [ResourceSpectrum.AsymptoticSpectrum.spectral_sum_branch_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2259) | 2259 |
-| [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.eval_resourceSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2274) | 2274 |
-| [ResourceSpectrum.AsymptoticSpectrum.spectral_directSum_branch_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2291) | 2291 |
-| [ResourceSpectrum.AsymptoticSpectrum.scaled_logSumExp_variational_sSup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2322) | 2322 |
-| [ResourceSpectrum.AsymptoticSpectrum.spectralReduction_sublevel_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2365) | 2365 |
-| [ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder_nonCollapsing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2447) | 2447 |
-| [ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder_strict_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2457) | 2457 |
-
-Definitions and types:
-
-- `structure` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L87) (L87)
-- `abbrev` [ResourceSpectrum.AsymptoticSpectrum.ResourceOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L116) (L116)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.nsmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L119) (L119)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.ofNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L124) (L124)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.npow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L128) (L128)
-- `structure` [ResourceSpectrum.AsymptoticSpectrum.Carrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L132) (L132)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.NonCollapsing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L238) (L238)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.CancellativeResourceOrder.toMulOrderedScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L270) (L270)
-- `structure` [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L291) (L291)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.natLogRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L331) (L331)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.logRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L335) (L335)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.AsymptoticLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L341) (L341)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.spectralSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L388) (L388)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.SpectralPoint.ofMem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L401) (L401)
-- `abbrev` [ResourceSpectrum.AsymptoticSpectrum.LocDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L456) (L456)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locDiffMul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L459) (L459)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locDiffOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L588) (L588)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.diffLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L610) (L610)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.posNatSubmonoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L693) (L693)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.LocFrac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L702) (L702)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.pnDen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L710) (L710)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.mkFrac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L730) (L730)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.ratHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L786) (L786)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L826) (L826)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L830) (L830)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L834) (L834)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locAdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L838) (L838)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locNeg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L843) (L843)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L848) (L848)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locSmul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L852) (L852)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locMul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L857) (L857)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L862) (L862)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.locLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L866) (L866)
-- `structure` [ResourceSpectrum.AsymptoticSpectrum.PartialRatFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1168) (L1168)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.partialRatFun_extend_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1222) (L1222)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.dualConeSet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1520) (L1520)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.IsExtremeFace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1588) (L1588)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.partialRatFunOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L1833) (L1833)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.unifPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2223) (L2223)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.resourceSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2270) (L2270)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.spectralReductionToWillems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2338) (L2338)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.finNatResourceOrder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2394) (L2394)
-- `def` [ResourceSpectrum.AsymptoticSpectrum.finNatCoordSpectralPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum/AsymptoticSpectrum.lean#L2437) (L2437)
 
 </details>
 
