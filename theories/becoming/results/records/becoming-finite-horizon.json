@@ -11,7 +11,7 @@
   "reviewed_at_utc": "2026-10-16T18:25:05+00:00",
   "statement": {
     "zh": "在可更新条件的过程中，以及有反馈的支持门控定律中，没有有限前缀决定一段汲取是更新还是消耗。",
-    "en": "In the renewable process, and with feedback in the support-gated law, no finite prefix decides whether drawing renews or consumes."
+    "en": "In the renewable process, and with feedback in the support-gated law, every finite prefix leaves open whether drawing renews or consumes."
   },
   "laws": [
     {

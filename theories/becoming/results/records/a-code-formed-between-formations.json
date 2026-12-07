@@ -222,7 +222,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SharedCodes.lean",
       "detail": {
-        "en": "Agreement can cost distinctions (TwoFormations.homonym): two codes each telling two senses apart, one hearing the other at one sense, leave the hearer one form for both.",
+        "en": "Agreement can lose distinctions (TwoFormations.homonym): two codes each telling two senses apart, one hearing the other at one sense, leave the hearer one form for both.",
         "zh": "相合可以付出分别（TwoFormations.homonym）：两个各分别两义的编码，一方在一义上听另一方，使听者对两义只有一形。"
       }
     }
