@@ -59,6 +59,8 @@ Directly resolves the chapter-8 open-target seam: showing how far dynamical pers
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Uses Becoming.Unrestricted and ParamIndep in endogenous_persistence_paramIndep_firewall2.
 - **formal-reuse**: [interconnected-becoming-and-phase-transitions](interconnected-becoming-and-phase-transitions.md). Builds on three-way causal dependence and non-self boundary widening.
 
+**Used by:** [compression-spillover-four-phase-scope-genesis](compression-spillover-four-phase-scope-genesis.md) · [item12-scope-phase-boundary-coupling-stochastic-olg](item12-scope-phase-boundary-coupling-stochastic-olg.md) · [proto-valence-genesis-autopoietic-ladder-and-pullback](proto-valence-genesis-autopoietic-ladder-and-pullback.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

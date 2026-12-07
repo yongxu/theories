@@ -1044,6 +1044,29 @@ function renderOpenLocusInteractivePanel(wrap, container, result, context = {}) 
   }
 
   panel.append(actions);
+  const formatClassicalElab = (list) => list.map((e) => (
+    e.stratum === 'S3'
+      ? `愿 ${e.glyph} 曰 「${e.glyph}者，愿也。」。`
+      : e.stratum === 'U'
+        ? `读 ${e.glyph} 曰 「${e.glyph}者，读也。」。`
+        : `域 ${e.glyph}。`
+  )).join(' ');
+  const currentEntries = () => (activeOverlay.length
+    ? activeOverlay
+    : rowControls.map((r) => ({
+        glyph: r.glyph,
+        category: r.catSelect.value || r.defaultCat,
+        stratum: r.stratumSelect.value || r.defaultStratum,
+      })));
+  const previewCode = el('code', { 'data-role': 'wen3-preview' }, formatClassicalElab(currentEntries()));
+  const syncPreview = () => { previewCode.textContent = formatClassicalElab(currentEntries()); };
+  for (const r of rowControls) {
+    r.catSelect.addEventListener('change', syncPreview);
+    r.stratumSelect.addEventListener('change', syncPreview);
+  }
+  const previewRow = el('div', { class: 'badges' });
+  previewRow.append(el('span', { class: 'badge' }, '严文 WEN3 预览'), previewCode);
+  panel.append(previewRow);
   panel.append(el('p', { class: 'viz-note' }, 'Default stratum is S2 (finite empirical). S3 Normative Offers and U Readings never accept lean_anchors (Firewall 2). Materialize to Wen writes canonical prelude lines into the editor for self-contained replay.'));
   wrap.append(panel);
 }
