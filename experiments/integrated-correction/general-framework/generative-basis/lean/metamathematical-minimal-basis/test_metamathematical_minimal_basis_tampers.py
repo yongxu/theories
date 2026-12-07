@@ -311,6 +311,38 @@ class TestMetamathematicalMinimalBasisTampers(unittest.TestCase):
                     allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[dense_spec["mod"]],
                 )
 
+    def test_17_mmb3_infinite_revision_registered_and_guarded(self) -> None:
+        mod = f"{checker.PACKAGE}.InfiniteSentenceRevision"
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn(mod, mods)
+        self.assertIn(f"{mod}.omega_limit_is_least_fixed", mods[mod]["expected"])
+        self.assertIn(f"{mod}.infinite_revision_decided_dichotomy_iff_lpo", mods[mod]["expected"])
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "BadInfRevImp.lean"
+            p.write_text("import Mathlib.Data.Real.Basic\ntheorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'Mathlib\.Data\.Real\.Basic'"):
+                checker.scan_source(
+                    p,
+                    checker.ALL_FORBIDDEN_IMPORTS,
+                    allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[mod],
+                )
+
+    def test_18_mmb3_expressive_minimality_registered_and_guarded(self) -> None:
+        mod = f"{checker.PACKAGE}.ExpressiveMinimalityAndFragment"
+        mods = {spec["mod"]: spec for spec in checker.MODULE_SPECS}
+        self.assertIn(mod, mods)
+        self.assertIn(f"{mod}.mutual_interpretation_corpus_fragment_and_typed_init", mods[mod]["expected"])
+        self.assertIn(f"{mod}.fixed_seven_pillar_benchmark_minimality", mods[mod]["expected"])
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "BadExpMinImp.lean"
+            p.write_text("import Becoming.Gluing\ntheorem ok : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Forbidden import 'Becoming\.Gluing'"):
+                checker.scan_source(
+                    p,
+                    checker.ALL_FORBIDDEN_IMPORTS,
+                    allowed_imports=checker.ALLOWED_DIRECT_IMPORTS[mod],
+                )
+
 
 if __name__ == "__main__":
     import argparse

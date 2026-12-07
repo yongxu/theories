@@ -2,13 +2,13 @@
   "schema_version": 3,
   "package": "MetamathematicalMinimalBasis",
   "bridge_module": "MetamathematicalMinimalBasis",
-  "row": "MMB1+MMB2",
+  "row": "MMB1+MMB2+I67+MMB3",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T063816.970484Z",
+  "utc": "20261207T204933.842056Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2 & I67` (`MetamathematicalMinimalBasis`) across six strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`) and arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, and finite anchored vs. symmetric relational fragment characterization, united in `MetamathematicalBasisMasterWitness` and `LogicalCalibrationClosureWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, independence is relative to `KernelPillarModel` rather than absolute minimality, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification for `Rows MMB1, MMB2, I67 & MMB3` (`MetamathematicalMinimalBasis`) across eight strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, `ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`, `ConstructiveSeparationModels`, `UnboundedSettlingAndFilters`, `InfiniteSentenceRevision`, `ExpressiveMinimalityAndFragment`) plus root barrel (`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). Establishes strict pairwise logical independence of the seven mother-basis pillars inside `KernelPillarModel`, fixed-benchmark expressive minimality and benchmark-relativity meta-boundary, exact constructive `LPO`/`WLPO`/`LLPO`/`MP` reverse-mathematics calibrations for unbounded viability and finite-horizon decidability, constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), fixed-domain `Nat` Kripke (`K2Nat`) and topological sheaf (`NInf`/`WedgeNInf`) separations plus continuous-modulus and diagonal obstructions, list-free bounded/unbounded settling (`LPO`/`LPO2`/`MP2`), arbitrary-`C` `FreeTailRule`/ultrafilter tail laws, infinite-sentence Kleene revision (`omega_limit_is_least_fixed`, `infChain_never_settles_finitely`, `exact_k_undecided_fixed_point`, `infLiarChain_every_fixed_leaves_infinitely_many_undecided`, `LPO`/`WLPO` calibration), automorphism-invariance blindness, Lawvere/Tarski diagonal undefinability, mutual interpretation between `CorpusRelFrag` and `TypedFinVal` across all finite scales with the Cantor no-internal-unbounded-power obstruction, united in `MetamathematicalFormalClosureWitness` and `MetamathematicalBasisMasterWitness` with explicit `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`ParamIndep`) walls. Limitations and failure walls: theorems hold inside explicit finite, topological, and computable `Init` models and never establish empirical correspondence (Rule 2); finite passing logs never certify eternal viability or global infinite-sentence stabilization (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`), unbounded dichotomies require unprovable `LPO`/`LPO2`/`WLPO`/`MP2` oracles or non-principal ultrafilters, minimality is relative to a declared resource benchmark rather than benchmark-free, full higher-order Lean dependent type theory / internal powerset lies outside first-order relational carriers, full `HA^ω` Lifschitz-realizability metatheory remains external, and pure dynamical laws never entail normative selections (`独 ⊭`).",
   "source_paths": {
     "MetamathematicalMinimalBasis.KernelMinimalIndependence": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/KernelMinimalIndependence.lean",
     "MetamathematicalMinimalBasis.ConstructiveOracleCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveOracleCalibration.lean",
@@ -16,6 +16,8 @@
     "MetamathematicalMinimalBasis.DenseRestCalibration": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
     "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ConstructiveSeparationModels.lean",
     "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/UnboundedSettlingAndFilters.lean",
+    "MetamathematicalMinimalBasis.InfiniteSentenceRevision": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean",
+    "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ExpressiveMinimalityAndFragment.lean",
     "MetamathematicalMinimalBasis": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean"
   },
   "source_sha256": {
@@ -25,7 +27,9 @@
     "MetamathematicalMinimalBasis.DenseRestCalibration": "58427ab0d0d3f49033c8c4406e27f205e4401822a1d6b1e4b4df18a2b89fd961",
     "MetamathematicalMinimalBasis.ConstructiveSeparationModels": "88c4c671d1715680941644f39f30e307aa3eb843b64db98d445d3bdf59da0dbb",
     "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters": "337d7382b148e08f77688349651e2b1ea274fd13da67f729d77f7332417a1136",
-    "MetamathematicalMinimalBasis": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6"
+    "MetamathematicalMinimalBasis.InfiniteSentenceRevision": "eac731f4f0050137db985284bbeb54bfc381cf7fa7b5003c88acbdea85ac4ee7",
+    "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment": "b8490a3b9651b3afd4523794207f1e6ebb5bfe5abbe4a45ace12de2cd96132b8",
+    "MetamathematicalMinimalBasis": "216f11c9c0416b520602c455594e3a1d76dcf7e1074a51bdd4d0224264777c91"
   },
   "modules": [
     {
@@ -5817,9 +5821,2295 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "MetamathematicalMinimalBasis.InfiniteSentenceRevision",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean",
+      "sha256": "eac731f4f0050137db985284bbeb54bfc381cf7fa7b5003c88acbdea85ac4ee7",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.ConstructiveOracleCalibration"
+      ],
+      "transitive_import_count": 594,
+      "total_env_constants": 318,
+      "authored_theorem_count": 77,
+      "authored_def_and_type_count": 106,
+      "compiler_helper_count": 135,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.exact_undecided_region": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.is_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.strictly_above_least": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.even_forced_undecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.infinitely_many_undecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.no_two_valued_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.odd_forced_true": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.prefix_closed_classifier_refuted": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.split_systems": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.decided_dichotomy_iff_lpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.exact_k_undecided_realized": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.global_limit_implies_lpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.inf_liar_chain_undecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.infinite_chain_never_settles_finitely": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.infinite_chain_reaches_omega": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.omega_least_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.prefix_wall": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.undecided_dichotomy_iff_wlpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.antisymm": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.refl": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.trans": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.u_le": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.f_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.t_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.u_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn.eq": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_f_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_left": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_right": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_t_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_f_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_left": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_right": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_t_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_mono": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_omega_continuous": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.every_system_has_omega_limit_valuation_implies_lpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided_u_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exact_k_undecided_fixed_point": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_limitFixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_never_settles_finitely": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_omega_limit_least_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_decided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_undecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain_every_fixed_leaves_infinitely_many_undecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_every_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_least_limit": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_decided_dichotomy_iff_lpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_finite_prefix_wall": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_undecided_dichotomy_iff_wlpo": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_sentence_revision_synthesis": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_one_add_two_mul": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_two_mul": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_decided_eq": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_f_eq": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_t_eq": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_left": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_right": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.limitFixed_stage_le": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_eq": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_refl": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_f_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_fixed_eq_u": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_mono": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_t_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_least_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_never_false": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_stage_t_iff": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3_ne_u": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_below_fixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_consistent": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_decided_persists": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_le": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_step": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.EventuallyTrueAtZero": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevDecidedDichotomy": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevUndecidedDichotomy": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.IsFixed3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.SentenceSys": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.below": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn.go": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.conj.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.conj.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.const.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.const.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ctorElim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ctorElimType": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.disj.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.disj.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.neg.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.neg.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ref.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ref.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.casesOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.ctorElim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.ctorElimType": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.f.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.noConfusion": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.recOn": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.t.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.u.elim": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.blank3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._sunfold": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_mono._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_omega_continuous._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_decided._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_undecided._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._sunfold": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_one_add_two_mul._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_two_mul._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3Bool": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._sunfold": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_eq._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_refl._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natMax2": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_never_false._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_stage_t_iff._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._sunfold": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3_ne_u._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.revise3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._sunfold": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_below_fixed._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_le._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_step._f": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.sysPrefixAgree": [],
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision.val3DecidedBool": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.exact_undecided_region",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.is_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.strictly_above_least",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.even_forced_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.infinitely_many_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.no_two_valued_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.odd_forced_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.prefix_closed_classifier_refuted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.split_systems",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.decided_dichotomy_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.exact_k_undecided_realized",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.global_limit_implies_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.inf_liar_chain_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.infinite_chain_never_settles_finitely",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.infinite_chain_reaches_omega",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.omega_least_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.prefix_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.undecided_dichotomy_iff_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.antisymm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.u_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.f_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.t_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.u_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_f_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_t_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_f_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_t_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_omega_continuous",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.every_system_has_omega_limit_valuation_implies_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided_u_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exact_k_undecided_fixed_point",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_limitFixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_never_settles_finitely",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_omega_limit_least_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_decided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain_every_fixed_leaves_infinitely_many_undecided",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_every_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_least_limit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_decided_dichotomy_iff_lpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_finite_prefix_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_undecided_dichotomy_iff_wlpo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_sentence_revision_synthesis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_one_add_two_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_two_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_decided_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_f_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_t_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.limitFixed_stage_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_f_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_fixed_eq_u",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_t_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_least_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_never_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_stage_t_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3_ne_u",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_below_fixed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_consistent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_decided_persists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.EventuallyTrueAtZero",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevDecidedDichotomy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevUndecidedDichotomy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.IsFixed3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.SentenceSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.conj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.conj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.const.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.const.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.disj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.disj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.neg.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.neg.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ref.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3.ref.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.f.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.t.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3.u.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.blank3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_mono._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_omega_continuous._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_decided._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_undecided._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_one_add_two_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_two_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3Bool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_refl._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.natMax2",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_never_false._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_stage_t_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3_ne_u._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.revise3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_below_fixed._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_le._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_step._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.sysPrefixAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.InfiniteSentenceRevision.val3DecidedBool",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment",
+      "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/ExpressiveMinimalityAndFragment.lean",
+      "sha256": "b8490a3b9651b3afd4523794207f1e6ebb5bfe5abbe4a45ace12de2cd96132b8",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Init",
+        "MetamathematicalMinimalBasis.KernelMinimalIndependence",
+        "MetamathematicalMinimalBasis.RelationalExpressibilityLimits"
+      ],
+      "transitive_import_count": 596,
+      "total_env_constants": 313,
+      "authored_theorem_count": 46,
+      "authored_def_and_type_count": 142,
+      "compiler_helper_count": 125,
+      "authored_theorems": {
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn.eq": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.benchmark_minimality": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.mutual_interpretation": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.pairing_power_dichotomy": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.benchmark_relativity": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.full_benchmark_iff_all": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.strict_subsignature_fails_full": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.backward_semantics": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.forward_semantics": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.syntax_roundtrip_bwd": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.syntax_roundtrip_fwd": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.val_roundtrip": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.finite_anchored_power_all_scales": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.mutual_interpretation": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.no_unbounded_internal_power": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn.eq": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_anchor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_comp": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_pair": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_self_loop_iff": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fBase_iff": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fCompMem_iff_exists": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fPairFst_iff_exists": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fPairSnd_iff_exists": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.benchmark_exact_signature_characterization": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf_keeps_other": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf_violates_self": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.encodeEnv_comp_pairSlotMap": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.expressive_minimality_and_fragment_synthesis": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.extendEnv_liftVarMap": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fixed_seven_pillar_benchmark_minimality": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fromAnchor_toAnchor_eq_some": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.model_all_holds_pillar": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.mutual_interpretation_corpus_fragment_and_typed_init": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.no_benchmark_free_absolute_minimality": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.no_internal_unbounded_power": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pairing_and_power_dichotomy": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb_eq": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb_refl": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_ext": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_substVars": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toAnchor_injective": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toCorpusRelFrag_toTypedQuery": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toTypedQuery_toCorpusRelFrag": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateFromRel_exact": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateToRel_exact": []
+      },
+      "authored_defs": {
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.baseRel.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.baseRel.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.below": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.bot.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn.go": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.conj.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.conj.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.ctorElim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.ctorElimType": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.disj.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.disj.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.eqRel.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.eqRel.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.imp.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.imp.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.memRel.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.memRel.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairFstRel.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairFstRel.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairSndRel.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairSndRel.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._sunfold": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._sunfold": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressesBenchmark": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.HasInternalFullPower": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.ctorElim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.ctorElimType": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p1.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p2.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p3.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p4.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p5.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p6.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p7.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.SatisfiesSig": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.ctorElim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.ctorElimType": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.elem.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.elem.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.pair.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.pair.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.sub.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.sub.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery._sizeOf_1": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery._sizeOf_inst": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.below": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.bot.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn.go": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.casesOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.conj.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.conj.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.ctorElim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.ctorElimType": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.disj.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.disj.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eqVal.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eqVal.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._sunfold": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.imp.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.imp.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.inSub.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.inSub.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isElem.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isElem.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isFst.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isFst.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isSnd.elim": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isSnd.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.noConfusion": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.recOn": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._sunfold": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.congrArg₂": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.dropPillar": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.encodeEnv": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fBaseRel": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fromAnchor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.holdsPillar": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.isBaseBool": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.liftVarMap": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pairSlotMap": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarIdx": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_ext._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_substVars._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._sunfold": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._unsafe_rec": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toAnchor": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toCorpusRelFrag_toTypedQuery._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toTypedQuery_toCorpusRelFrag._f": [],
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateToRel_exact._f": []
+      },
+      "declarations": [
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.benchmark_minimality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.mutual_interpretation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.pairing_power_dichotomy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.benchmark_relativity",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.full_benchmark_iff_all",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.strict_subsignature_fails_full",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.backward_semantics",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.forward_semantics",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.syntax_roundtrip_bwd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.syntax_roundtrip_fwd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.val_roundtrip",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.finite_anchored_power_all_scales",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.mutual_interpretation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.no_unbounded_internal_power",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_anchor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_comp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_no_in_pair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorEdge_self_loop_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fBase_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fCompMem_iff_exists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fPairFst_iff_exists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.anchorGraph_fPairSnd_iff_exists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.benchmark_exact_signature_characterization",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf_keeps_other",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf_violates_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.encodeEnv_comp_pairSlotMap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.expressive_minimality_and_fragment_synthesis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.extendEnv_liftVarMap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fixed_seven_pillar_benchmark_minimality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fromAnchor_toAnchor_eq_some",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.model_all_holds_pillar",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.mutual_interpretation_corpus_fragment_and_typed_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.no_benchmark_free_absolute_minimality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.no_internal_unbounded_power",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pairing_and_power_dichotomy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_ext",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_substVars",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toAnchor_injective",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toCorpusRelFrag_toTypedQuery",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toTypedQuery_toCorpusRelFrag",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateFromRel_exact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateToRel_exact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.baseRel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.baseRel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.bot.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.conj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.conj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.disj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.disj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.eqRel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.eqRel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.imp.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.imp.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.memRel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.memRel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairFstRel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairFstRel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairSndRel.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.pairSndRel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toRelFormula._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.CorpusRelFrag.toTypedQuery._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressesBenchmark",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.ExpressiveMinimalityAndFragmentWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.FixedBenchmarkMinimalityWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.HasInternalFullPower",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.MutualInterpretationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PairingAndPowerDichotomyWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p2.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p3.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p4.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p5.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p6.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.p7.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.PillarId.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.SatisfiesSig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.elem.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.elem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.pair.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.pair.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.sub.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedFinVal.sub.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.bot.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.conj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.conj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.disj.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.disj.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eqVal.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eqVal.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.eval._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.imp.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.imp.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.inSub.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.inSub.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isElem.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isElem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isFst.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isFst.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isSnd.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.isSnd.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.TypedQuery.toCorpusRelFrag._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.congrArg₂",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.counterModelOf",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.dropPillar",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.encodeEnv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fBaseRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.fromAnchor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.holdsPillar",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.isBaseBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.liftVarMap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pairSlotMap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarEqb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.pillarIdx",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_ext._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.relFormula_eval_substVars._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.substVars._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toAnchor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toCorpusRelFrag_toTypedQuery._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.toTypedQuery_toCorpusRelFrag._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment.translateToRel_exact._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "MetamathematicalMinimalBasis",
       "file": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
-      "sha256": "66549c3c0b88e0bfef980cbcd2558ee37ebbd37be4e65d6cb120501922299cf6",
+      "sha256": "216f11c9c0416b520602c455594e3a1d76dcf7e1074a51bdd4d0224264777c91",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-all (Init-only; zero propext; zero transitive Mathlib/KD1)",
@@ -5833,15 +8123,17 @@
         "MetamathematicalMinimalBasis.ConstructiveOracleCalibration",
         "MetamathematicalMinimalBasis.ConstructiveSeparationModels",
         "MetamathematicalMinimalBasis.DenseRestCalibration",
+        "MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment",
+        "MetamathematicalMinimalBasis.InfiniteSentenceRevision",
         "MetamathematicalMinimalBasis.KernelMinimalIndependence",
         "MetamathematicalMinimalBasis.RelationalExpressibilityLimits",
         "MetamathematicalMinimalBasis.UnboundedSettlingAndFilters"
       ],
-      "transitive_import_count": 600,
-      "total_env_constants": 58,
-      "authored_theorem_count": 26,
-      "authored_def_and_type_count": 21,
-      "compiler_helper_count": 11,
+      "transitive_import_count": 602,
+      "total_env_constants": 69,
+      "authored_theorem_count": 31,
+      "authored_def_and_type_count": 25,
+      "compiler_helper_count": 13,
       "authored_theorems": {
         "MetamathematicalMinimalBasis.CrossLayerBridgeWitness.bounded_spec": [],
         "MetamathematicalMinimalBasis.CrossLayerBridgeWitness.lawvere_obstruction": [],
@@ -5861,6 +8153,10 @@
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.symmetric_pair_obstruction": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.syntax_open_unfolding": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.uncoupled_quantity_unreadable": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.expressive_minimality": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.infinite_revision": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.logical_calibration": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.master_basis": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.model_all_holds_monitor_refuted": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.monotone_prefix_split": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.prefix_closed_classifier_refuted": [],
@@ -5868,7 +8164,8 @@
         "MetamathematicalMinimalBasis.metamathematical_basis_cross_layer_bridge": [],
         "MetamathematicalMinimalBasis.metamathematical_basis_evaluative_boundary": [],
         "MetamathematicalMinimalBasis.metamathematical_basis_master_synthesis": [],
-        "MetamathematicalMinimalBasis.metamathematical_basis_model_world_boundary": []
+        "MetamathematicalMinimalBasis.metamathematical_basis_model_world_boundary": [],
+        "MetamathematicalMinimalBasis.metamathematical_formal_closure_synthesis": []
       },
       "authored_defs": {
         "MetamathematicalMinimalBasis.CrossLayerBridgeWitness": [],
@@ -5887,6 +8184,10 @@
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.casesOn": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.mk._flat_ctor": [],
         "MetamathematicalMinimalBasis.MetamathematicalBasisMasterWitness.recOn": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.casesOn": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.mk._flat_ctor": [],
+        "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.recOn": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.casesOn": [],
         "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.mk._flat_ctor": [],
@@ -5985,6 +8286,26 @@
           "axioms": []
         },
         {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.expressive_minimality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.infinite_revision",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.logical_calibration",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.master_basis",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
           "name": "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness.model_all_holds_monitor_refuted",
           "kind": "theorem",
           "axioms": []
@@ -6021,6 +8342,11 @@
         },
         {
           "name": "MetamathematicalMinimalBasis.metamathematical_basis_model_world_boundary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.metamathematical_formal_closure_synthesis",
           "kind": "theorem",
           "axioms": []
         },
@@ -6105,6 +8431,26 @@
           "axioms": []
         },
         {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "MetamathematicalMinimalBasis.MetamathematicalFormalClosureWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
           "name": "MetamathematicalMinimalBasis.ModelWorldBoundaryWitness",
           "kind": "definition",
           "axioms": []
@@ -6134,7 +8480,7 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 406,
-  "total_authored_declarations": 984,
-  "total_env_constants": 1464
+  "total_authored_theorems": 534,
+  "total_authored_declarations": 1364,
+  "total_env_constants": 2106
 }
