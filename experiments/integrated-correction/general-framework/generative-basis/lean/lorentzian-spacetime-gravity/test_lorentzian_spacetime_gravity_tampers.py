@@ -148,16 +148,16 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
           (∀ f, EternalContinuumScale f → cert f) →
           (∀ f, cert f → EternalContinuumScale f)''',
         '''intro h
-  exact ((lorentzian_spacetime_finite_window_wall (fun _ _ => ()) 0 (fun _ => True)
-    (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
+  exact ((lorentzian_spacetime_finite_window_wall (Tr := Unit) (Q := Unit) (fun _ _ => ()) 0
+    (fun _ => True) (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
     one_pos one_ne_zero).scaleWindowImpossible (ell_min := 1) (ell_max := 2)
     one_pos (by norm_num) (fun _ => True) (fun _ _ _ _ => trivial)).2.2
     ⟨fun _ _ => trivial,
      h 1 2 (fun _ => True) one_pos (by norm_num)
        (fun _ _ _ _ => trivial) (fun _ _ => trivial)⟩''',
         '''intro _ _ cert hmin hle hC _ _ _
-  exact ((lorentzian_spacetime_finite_window_wall (fun _ _ => ()) 0 (fun _ => True)
-    (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
+  exact ((lorentzian_spacetime_finite_window_wall (Tr := Unit) (Q := Unit) (fun _ _ => ()) 0
+    (fun _ => True) (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
     one_pos one_ne_zero).scaleWindowImpossible hmin hle cert hC).1''',
         r'type mismatch',
     ),
@@ -167,15 +167,15 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
           (∀ f, globalNonnegRicci f → cert f) →
           (∀ f, cert f → globalNonnegRicci f)''',
         '''intro h
-  exact ((lorentzian_spacetime_finite_window_wall (fun _ _ => ()) 0 (fun _ => True)
-    (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
+  exact ((lorentzian_spacetime_finite_window_wall (Tr := Unit) (Q := Unit) (fun _ _ => ()) 0
+    (fun _ => True) (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
     one_pos one_ne_zero).ricciWindowImpossible (T := 1) zero_le_one
     (fun _ => True) (fun _ _ _ _ => trivial)).2.2
     ⟨fun _ _ => trivial,
      h 1 (fun _ => True) zero_le_one (fun _ _ _ _ => trivial) (fun _ _ => trivial)⟩''',
         '''intro T cert hT hC _ f _
-  exact ((lorentzian_spacetime_finite_window_wall (fun _ _ => ()) 0 (fun _ => True)
-    (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
+  exact ((lorentzian_spacetime_finite_window_wall (Tr := Unit) (Q := Unit) (fun _ _ => ()) 0
+    (fun _ => True) (fun _ => false) (fun _ _ => rfl) (fun _ => True) (fun _ _ _ _ => trivial)
     one_pos one_ne_zero).ricciWindowImpossible hT cert hC).1''',
         r'type mismatch',
     ),
