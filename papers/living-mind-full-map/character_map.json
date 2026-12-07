@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "row": "LMM1",
-  "title": "Living Mind Full-Map Character Inventory (56 Unique Glyphs Across 4 Clusters)",
+  "title": "Living Mind Full-Map Character Inventory (57 Unique Glyphs Across 4 Clusters)",
   "honesty_policy": "Strict anti-fabrication policy ('不要瞎造，如果不完全对得上，也不要太刻意'): exact_operator is reserved strictly for characters with direct Lean formal operator/theorem correspondence; structural_locus marks multi-pillar or phase-transition loci; partial_open_edge marks characters where lived qualia, Rule 2 empirical physiology/linguistics, or Firewall-2 living volition (独 ⊭) explicitly overflow the formal model. Preserve daoli-glyph-dag.json unmapped_yet='如' untouched.",
   "fit_tiers": [
     "exact_operator",
