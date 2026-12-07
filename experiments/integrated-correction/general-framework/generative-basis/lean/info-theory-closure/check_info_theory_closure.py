@@ -467,6 +467,7 @@ def main() -> None:
         check_only()
         return
 
+    with_tampers = "--with-tampers" in sys.argv[1:]
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     out_receipt, out_runs = core.output_paths(RECEIPT, RETAINED)
     retained = out_runs / stamp
@@ -515,6 +516,7 @@ def main() -> None:
         "architecture_layer": "L1/L2-info-theory-closure",
         "package": "InfoTheoryClosure",
         "python_optimize": not __debug__,
+        "tampers_checked": False,
         "retained_run": shown(retained),
         "target_module": TARGET,
         "bridge_module": TARGET,
@@ -571,7 +573,7 @@ def main() -> None:
 
         with tempfile.TemporaryDirectory(prefix="info-theory-closure-") as scratch:
             work = Path(scratch)
-            olean_root = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+            olean_root = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
             env = {
                 **os.environ,
                 "LEAN_NUM_THREADS": os.environ.get("LEAN_NUM_THREADS", "1"),
@@ -713,6 +715,26 @@ def main() -> None:
             finally:
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
+
+            if with_tampers:
+                tamper_env = {
+                    **os.environ,
+                    "BECOMING_OLEAN_ROOT": str(work),
+                    "BECOMING_SKIP_RECEIPT_TEST": "1",
+                }
+                tamper_proc = subprocess.run(
+                    [sys.executable, "-B", "-O", str(HERE / "test_info_theory_closure_tampers.py")],
+                    env=tamper_env,
+                    capture_output=True,
+                    text=True,
+                    timeout=max(TIMEOUT, 600),
+                )
+                require(
+                    tamper_proc.returncode == 0,
+                    ("test_info_theory_closure_tampers.py failed", tamper_proc.stdout, tamper_proc.stderr),
+                )
+                receipt["tampers_checked"] = True
+                receipt["tamper_count"] = 6
 
         module_records = []
         env_summaries: dict[str, dict] = {}

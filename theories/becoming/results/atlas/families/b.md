@@ -49,7 +49,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Scale irreducibility, contextual anti-ranking (k >= 2), and constructive recursive scale-lift hierarchy across L1-L3](#scale-irreducibility-hierarchy) | [scale-irreducibility-hierarchy](../../records/scale-irreducibility-hierarchy.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Open-stage contravariant handoffs, diagonal escape beyond fixed carriers, and endogenous scale condensation across L1–L3](#open-ontology-and-scale-condensation) | [open-ontology-and-scale-condensation](../../records/open-ontology-and-scale-condensation.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Endogenous concern-order emergence, harm-aware scale condensation, continuous phase thresholds, and native L3 operator concern](#concern-emergence-open-ontology-phases) | [open-concern](../../records/open-concern.md) | any type | recorded-checked (theorem) | 0 | 1 |
-| [Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)](#joy-sufficiency-vs-craving-ratchet) | — | periphery | argued, no record | 1 | 1 |
+| [Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)](#joy-sufficiency-vs-craving-ratchet) | [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) | periphery | recorded-checked (theorem) | 1 | 1 |
 
 <a id="own-count-misses-joint-excess"></a>
 ### Own count misses joint excess
@@ -1684,15 +1684,15 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 
 - **Mechanism.** Fixed consumption below renewal builds reserve and keeps headroom reachable; spending exactly the renewal can preserve the floor without opening headroom. Repeatedly raising the consumption reference eventually defeats any finite constant renewal. C1.4 separates these three modes from the same initial state; C6.3 gives the real-valued reserve dichotomy. C1.5 separately shows how rereading only the favoured share sustains a lock while loss accrues.
 - **Base.** periphery
-- **How far seen.** argued, with no record
+- **How far seen.** [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem)
 - **Declarations.** `CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`
 - **Hypotheses, quoted from the records.** None.
 - **Premises, by law.** None.
 - **Forbids.** In these models, survival at a floor does not imply reachable headroom, and finite early reserve growth does not imply that a positive reference ratchet can be sustained.
 - **Exits.**
-  - To a state, in words: “a rule that no longer favours the locked craving option”: sufficient, by `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`. Its edge: C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability.. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
+  - To a state, in words: “a rule that no longer favours the locked craving option”: sufficient, by `CognitiveAttractors.desire_loop_locks_when_reading_craving_share`. Its edge: C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability.. Records: [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem). ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
 - **Transitions.**
-  - juncture: C1.4: 0 < floor <= r0 < floor + margin, rBase < renew and 0 < stepUp separate fixed-reference joy, neutral spending and craving. C6.3: ref0 <= renew and floor <= r0 preserve the fixed-consumption kernel; strict surplus gives unbounded headroom, while delta > 0 eventually drives the ratchet below the floor. (`CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`).
+  - juncture: C1.4: 0 < floor <= r0 < floor + margin, rBase < renew and 0 < stepUp separate fixed-reference joy, neutral spending and craving. C6.3: ref0 <= renew and floor <= r0 preserve the fixed-consumption kernel; strict surplus gives unbounded headroom, while delta > 0 eventually drives the ratchet below the floor. (`CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation`, `CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy`). Records: [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem).
 - **Tests.**
   - [experiments/cognitive-attractors-lab/RESULTS.md](../../../../../experiments/cognitive-attractors-lab/RESULTS.md): None, run
 - **Open.**

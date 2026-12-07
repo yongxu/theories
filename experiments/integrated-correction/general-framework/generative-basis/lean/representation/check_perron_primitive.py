@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on a primitive web: settling of the whole sequence and the one line of generalized eigenvectors, through the positive power.
+"""Check the periphery module on a primitive web: settling of the whole sequence and the one line of generalized eigenvectors, through the positive power (supports --with-tampers).
 
 `Representation.PerronPrimitive` imports `Representation.PerronGap` (and through it `Representation.Perron` and `ObservationalFidelity`) and Mathlib's geometric sums, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'perron_primitive_tampers.json',
     )
 
 

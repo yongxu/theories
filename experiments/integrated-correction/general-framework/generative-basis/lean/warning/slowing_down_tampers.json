@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_slowing_down",
+      "kind": "source_mutation",
+      "module": "SlowingDown",
+      "source_rel": "SlowingDown.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_stationary_variance_at_unit_multiplier",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import SlowingDown\n#check @Becoming.SlowingDown.stationary_variance\n",
+      "body": "import SlowingDown\nopen MeasureTheory in\nexample {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {Y E : Ω → ℝ}\n    (hY : MemLp Y 2 μ) (hE : MemLp E 2 μ)\n    (h : ProbabilityTheory.IndepFun Y E μ)\n    (hs : Var[Becoming.SlowingDown.step 1 Y E; μ] = Var[Y; μ]) :\n    Var[Y; μ] = Becoming.SlowingDown.stationaryVariance 1 Var[E; μ] :=\n  Becoming.SlowingDown.stationary_variance 1 hY hE h (by norm_num) hs\n"
+    }
+  ]
+}

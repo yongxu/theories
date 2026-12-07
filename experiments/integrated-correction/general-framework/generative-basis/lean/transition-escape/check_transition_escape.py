@@ -96,7 +96,7 @@ FORBIDDEN_L2_L3_PREFIXES = (
 )
 
 OLEAN_DIR = HERE / ".olean"
-LAKE_OLEAN_DIR = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+LAKE_OLEAN_DIR = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
 RECEIPT = HERE / "transition-escape-verification.json"
 TOOLCHAIN = mc.TOOLCHAIN
 DEFAULT_LEAN = mc.DEFAULT_LEAN
@@ -289,6 +289,7 @@ def audit_axioms_and_checks(
 
 def main(argv: list[str]) -> int:
     check_only = "--check-only" in argv
+    with_tampers = "--with-tampers" in argv
     idx = module_index()
     imports_map = check_isolation(idx)
     decls_by_mod: dict[str, list[dict[str, str]]] = {}
@@ -301,6 +302,21 @@ def main(argv: list[str]) -> int:
             require(len(decls) > 0, f"Expected non-empty declarations in {mod}")
         decls_by_mod[mod] = decls
 
+    if with_tampers and not check_only:
+        tamper_env = {**os.environ, "BECOMING_SKIP_RECEIPT_TEST": "1"}
+        tamper_proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(HERE / "test_transition_escape_tampers.py")],
+            env=tamper_env,
+            capture_output=True,
+            text=True,
+            timeout=int(os.environ.get("LEAN_TIMEOUT", "600")),
+        )
+        require(
+            tamper_proc.returncode == 0,
+            f"test_transition_escape_tampers.py failed:\n{tamper_proc.stdout}\n{tamper_proc.stderr}",
+        )
+        receipt["tampers_checked"] = True
+        receipt["tamper_count"] = 5
     if not check_only:
         compile_modules(idx)
 
@@ -334,6 +350,7 @@ def main(argv: list[str]) -> int:
         "toolchain": TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "python_optimize": not __debug__,
+        "tampers_checked": False,
         "declaration_count": total_decls,
         "theorem_count": total_thms,
         "source_paths": source_paths,
@@ -351,6 +368,21 @@ def main(argv: list[str]) -> int:
         },
         "axiom_audit": axiom_audit,
     }
+    if with_tampers and not check_only:
+        tamper_env = {**os.environ, "BECOMING_SKIP_RECEIPT_TEST": "1"}
+        tamper_proc = subprocess.run(
+            [sys.executable, "-B", "-O", str(HERE / "test_transition_escape_tampers.py")],
+            env=tamper_env,
+            capture_output=True,
+            text=True,
+            timeout=int(os.environ.get("LEAN_TIMEOUT", "600")),
+        )
+        require(
+            tamper_proc.returncode == 0,
+            f"test_transition_escape_tampers.py failed:\n{tamper_proc.stdout}\n{tamper_proc.stderr}",
+        )
+        receipt["tampers_checked"] = True
+        receipt["tamper_count"] = 5
     if not check_only:
         RECEIPT.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     else:

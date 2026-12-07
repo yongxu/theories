@@ -4,6 +4,8 @@ import Becoming.GroupEnding
 import Becoming.RootForms.Occurrences
 import Becoming.RootForms.Processes
 import Becoming.RootForms.Persistence
+import Becoming.RootForms.Connected
+import Becoming.RootForms.BoundariesAndCensus
 
 /-!
 # Root forms: rows stated on the grammar under named hypotheses

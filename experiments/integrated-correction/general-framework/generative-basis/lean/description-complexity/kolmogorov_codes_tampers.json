@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_kolmogorov_codes",
+      "kind": "source_mutation",
+      "module": "KolmogorovCodes",
+      "source_rel": "KolmogorovCodes.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_unequal_words_equal",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import KolmogorovCodes\n#check @KolmogorovCodes.word_inj_of_le\n",
+      "body": "import KolmogorovCodes\nexample : (0 : ℕ) = 1 ∧ (1 : ℕ) = 0 :=\n  KolmogorovCodes.word_inj_of_le (e := 0) (w := 1) (e' := 1) (w' := 0) (by decide) (by decide)\n"
+    }
+  ]
+}

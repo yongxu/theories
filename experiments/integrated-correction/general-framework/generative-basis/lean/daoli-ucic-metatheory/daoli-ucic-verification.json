@@ -1,6 +1,6 @@
 {
   "bridge_module": "DaoliUCIC",
-  "build_output": "Build completed successfully (17 jobs).\n",
+  "build_output": "Standalone Init-only build completed successfully (15 modules).\n",
   "carneiro_exported_theorems": [
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.cumulative",
     "DaoliUCIC.CarneiroSoundness.CarneiroUniverses.pi_formation",
@@ -3070,8 +3070,10 @@
     "DaoliUCIC.Typing": "773b38b069abee5fe667f49cdbf2dff402716c1f13a508f130dfd3bd6a5385b2"
   },
   "status": "passed",
+  "tamper_count": 4,
+  "tampers_checked": true,
   "theorems": 1868,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "unsafe_declarations": 0,
-  "utc": "20261205T125123.719929Z"
+  "utc": "20261207T115437.703860Z"
 }

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -12,9 +14,11 @@ import unittest
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
-for _p in (HERE, LEAN_ROOT):
+BECOMING_DIR = LEAN_ROOT / "becoming"
+for _p in (HERE, LEAN_ROOT, BECOMING_DIR):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
+import check_becoming as core  # noqa: E402
 import check_daoli_grammar as cdg  # noqa: E402
 import module_checker as mc  # noqa: E402
 
@@ -48,7 +52,44 @@ class DaoliGrammarTamperTests(unittest.TestCase):
                 "Expected 0-axiom violation for propext",
             )
 
+    def test_lean_negative_substrate_tamper(self) -> None:
+        olean_root = (
+            Path(os.environ["BECOMING_OLEAN_ROOT"])
+            if os.environ.get("BECOMING_OLEAN_ROOT")
+            else (LEAN_ROOT / ".lake" / "build" / "lib" / "lean")
+        )
+        if not olean_root.is_dir():
+            return
+        command, _, _ = core.resolve_lean(HERE, cdg.TOOLCHAIN, cdg.DEFAULT_LEAN)
+        env = {**os.environ, "LEAN_PATH": str(olean_root)}
+        with tempfile.TemporaryDirectory(prefix="dg-lean-tamper-") as td:
+            tdir = Path(td)
+            pos = tdir / "Pos.lean"
+            pos.write_text(
+                "import DaoliGrammar.Substrate\n"
+                "example : ¬ CognitiveSubstrate.Idempotent CognitiveSubstrate.gf2Field.toValueBase :=\n"
+                "  CognitiveSubstrate.idempotent_base_cannot_be_field CognitiveSubstrate.gf2Field\n",
+                encoding="utf-8",
+            )
+            p_pos = subprocess.run([*command, str(pos)], cwd=str(tdir), env=env, text=True, capture_output=True, timeout=120)
+            self.assertEqual(p_pos.returncode, 0, p_pos.stdout + p_pos.stderr)
+
+            neg = tdir / "Neg.lean"
+            neg.write_text(
+                "import DaoliGrammar.Substrate\n"
+                "example : CognitiveSubstrate.Idempotent CognitiveSubstrate.gf2Field.toValueBase :=\n"
+                "  CognitiveSubstrate.idempotent_base_cannot_be_field CognitiveSubstrate.gf2Field\n",
+                encoding="utf-8",
+            )
+            p_neg = subprocess.run([*command, str(neg)], cwd=str(tdir), env=env, text=True, capture_output=True, timeout=120)
+            self.assertNotEqual(p_neg.returncode, 0)
+            low = (p_neg.stdout + p_neg.stderr).lower()
+            self.assertNotIn("unknown identifier", low)
+            self.assertNotIn("unknown constant", low)
+
     def test_receipt_sha256_integrity_and_zero_axioms(self) -> None:
+        if os.environ.get("BECOMING_SKIP_RECEIPT_TEST") == "1":
+            return
         receipt_path = HERE / "daoli-grammar-verification.json"
         if not receipt_path.is_file():
             self.fail(f"Missing DaoliGrammar receipt: {receipt_path}")

@@ -22,6 +22,7 @@ Enforces without modifying shared `module_checker.py` or `lakefile.toml`:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 from pathlib import Path
@@ -235,10 +236,13 @@ def verify_existing_receipt(receipt_path: Path) -> None:
     }))
 
 
-def main() -> None:
-    check_only = "--check-only" in sys.argv[1:]
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Verify CatClosure Lean 4 package.")
+    parser.add_argument("--check-only", action="store_true", help="Re-verify receipt without recompiling.")
+    parser.add_argument("--with-tampers", action="store_true", help="Also run sibling tampers.json suite.")
+    args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     receipt_path = HERE / "cat-closure-verification.json"
-    if check_only:
+    if args.check_only:
         verify_existing_receipt(receipt_path)
         return
 
@@ -269,6 +273,8 @@ def main() -> None:
         ),
         strict_env_audit=True,
         allow_unreceipted_deps=True,
+        tampers_file=HERE / "tampers.json",
+        with_tampers=args.with_tampers,
     )
 
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))

@@ -19,7 +19,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -119,6 +122,8 @@ class EndogenousDiscoveryTamperTests(unittest.TestCase):
             )
 
     def test_receipt_standard_fields_axioms_and_hashes(self) -> None:
+        if os.environ.get("BECOMING_SKIP_RECEIPT_TEST") == "1":
+            return
         receipt_path = HERE / "endogenous-discovery-verification.json"
         self.assertTrue(receipt_path.is_file(), f"Missing receipt: {receipt_path}")
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -162,6 +167,8 @@ class EndogenousDiscoveryTamperTests(unittest.TestCase):
             self.assertIn(req, all_decls, f"Missing required declaration in receipt: {req}")
 
     def test_check_only_rejects_tampered_receipt_hash(self) -> None:
+        if os.environ.get("BECOMING_SKIP_RECEIPT_TEST") == "1":
+            return
         receipt_path = HERE / "endogenous-discovery-verification.json"
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
         registries = {
@@ -179,6 +186,45 @@ class EndogenousDiscoveryTamperTests(unittest.TestCase):
             bad_path.write_text(json.dumps(bad_receipt), encoding="utf-8")
             with self.assertRaises(ValueError):
                 checker.verify_existing_receipt(bad_path, registries)
+
+    def test_live_lean_semantic_grounding_tamper_rejected(self) -> None:
+        olean_root = os.environ.get("BECOMING_OLEAN_ROOT")
+        if not olean_root:
+            lake_olean = (
+                checker.LEAN_ROOT / ".lake" / "build" / "lib" / "lean" / "EndogenousDiscovery" / "SemanticGrounding.olean"
+            )
+            if not lake_olean.is_file():
+                self.skipTest("No compiled EndogenousDiscovery.SemanticGrounding.olean available without BECOMING_OLEAN_ROOT")
+            work_dir = checker.LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+        else:
+            work_dir = Path(olean_root)
+        lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean"))
+        mc.require(bool(lean_bin), "Lean binary not found")
+        env = checker._lake_lean_env(work_dir)
+        snippet = (
+            "import EndogenousDiscovery.SemanticGrounding\n"
+            "open EndogenousDiscovery.SemanticGrounding\n"
+            "#check @active_probe_refutes_ungrounded\n"
+            "example : InterventionallyGrounded passiveMimicWorld := by\n"
+            "  intro _ _\n"
+            "  rfl\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="ed-live-tamper-") as tmp:
+            p = Path(tmp) / "NegMimic.lean"
+            p.write_text(snippet, encoding="utf-8")
+            proc = subprocess.run(
+                [str(lean_bin), "-DwarningAsError=true", str(p)],
+                cwd=work_dir,
+                env=env,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+        combined = proc.stdout + "\n" + proc.stderr
+        self.assertNotEqual(proc.returncode, 0, "passiveMimicWorld unexpectedly satisfied InterventionallyGrounded!")
+        self.assertIn("active_probe_refutes_ungrounded", combined)
+        for bad_err in ("unknown identifier", "unknown constant", "bad import", "object file"):
+            self.assertNotIn(bad_err, combined)
 
 
 if __name__ == "__main__":
