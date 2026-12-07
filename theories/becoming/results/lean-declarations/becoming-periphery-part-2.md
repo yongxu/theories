@@ -1988,7 +1988,7 @@ Definitions and types:
 <a id="module-7bd10e101a7d"></a>
 
 <details>
-<summary>PrefixAndCapacityObstruction.lean — 15 explicit declarations</summary>
+<summary>PrefixAndCapacityObstruction.lean — 14 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md)
 
@@ -2012,7 +2012,6 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.Fi
 
 Definitions and types:
 
-- `def` [CompressionSpillover.PrefixAndCapacityObstruction.FiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L50) (L50)
 - `def` [CompressionSpillover.PrefixAndCapacityObstruction.HasExtractionWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L208) (L208)
 - `def` [CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L257) (L257)
 - `def` [CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L274) (L274)

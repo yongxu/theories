@@ -554,6 +554,8 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Withholding.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WitnessRefinement.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WorldRepresentation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/cat-closure/CatClosure.lean",
         "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/CausalFlowPhysics.lean",

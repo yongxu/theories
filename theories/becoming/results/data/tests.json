@@ -1970,6 +1970,30 @@
       "quote": "> **Rule 2 Verbatim Scoreboard (`2 PASS`, `1 DEFEATED`, `1 REFUSED_VACUOUS_TARGET`):**",
       "quote_path": "experiments/horizon-and-system/RESULTS-v2.md",
       "gloss": "Pre-registered single-shot blind evaluation of EV17 spatial protection, I2891011 Item 10 iron decoupling, SR3 mean-safe vs tail-collapse splitting, and out-of-regime transfer on Figueiredo et al. (2021) P. aeruginosa (2,873 clones, 700 supernatant assays, 144 populations; freeze commit f4841d6b1f, Op 14 WASM DCERT ACCEPTED, NEVER_CERTIFIED_BY_FINITE_LOGS). H3 PASS (T7=1.2540 vs T1=0.4730, DiD=+1.5256, p=1/4001) and H4 PASS (2 mean-safe splitting regimes T2 4/16 & T4 3/16 collapses); H2 DEFEATED out-of-regime by equal-budget additive R2 (RMSE 1.2123 vs 1.0710, 32-32 pop sign test, p=0.5497 due to T3 High-Iron Low-Visc hyperproduction 2.0695); H1 REFUSED_VACUOUS_TARGET (mean_change_OD >= 0.5 yielded 0/700 negatives). EV18 disjoint-donor plural loop not tested."
+    },
+    {
+      "id": "bipolar-open-tower-trial",
+      "name": "BOT1 Boundary Trial: Discrete Bipolar Open-System Tower & Four-Wall Headroom Cone",
+      "thesis": "",
+      "folder": "experiments/bipolar-open-tower-trial/README.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "passed",
+      "quote": "> **Firewall 1 (`验 ⊭`, Rule 2):** Finite-horizon runs (`40` steps) NEVER certify eternal safety or group closure (`never_certified_by_finite_logs: true`, `\"eternal_certification\": \"NEVER_CERTIFIED_BY_FINITE_LOGS\"`).",
+      "quote_path": "experiments/bipolar-open-tower-trial/README.md",
+      "gloss": "Pre-registered deterministic 7-regime Boundary Trial (T = 40, C1-C7 7/7 passed, NEVER_CERTIFIED_BY_FINITE_LOGS) testing unified four-wall headroom survival vs. surgical single-wall breaches, V4 group-slice losslessness vs. 1-unit dissipation collapse, and absorbing vs. supercritical V_sim seat tubes."
+    },
+    {
+      "id": "bipolar-open-tower-continuous-trial",
+      "name": "BOT2 Boundary Trial: Continuous Four-Wall Gronwall Cone & Lossless Channel Isometry Lift",
+      "thesis": "",
+      "folder": "experiments/bipolar-open-tower-continuous-trial/README.md",
+      "frozen": "2026-12-06",
+      "run": "2026-12-06",
+      "outcome": "passed",
+      "quote": "> **Boundary 1 (`验 ⊭`, Rule 2):** Finite-horizon trajectories (`T = 60`, `dt = 0.25`, or `[0, 4]` ODE grids) NEVER certify eternal safety or continuous-time invariance for unverified physical systems (`never_certified_by_finite_logs: true`, `\"eternal_certification\": \"NEVER_CERTIFIED_BY_FINITE_LOGS\"`).",
+      "quote_path": "experiments/bipolar-open-tower-continuous-trial/README.md",
+      "gloss": "Pre-registered deterministic 8-regime Boundary Trial (T = 60, dt = 0.25, H1-H8 8/8 passed, NEVER_CERTIFIED_BY_FINITE_LOGS) testing continuous R-valued four-wall cones, Willems small-gain dichotomy, continuous Gronwall saturation vs. RK4 sub-bound ODE, positive-unital channel isometry vs. mixing contraction, and operational seat-tube absorption."
     }
   ]
 }

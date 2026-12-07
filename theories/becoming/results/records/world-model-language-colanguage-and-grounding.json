@@ -466,7 +466,7 @@
         "WorldModelLanguage.MetaPolarity.weierstrass_list",
         "WorldModelLanguage.MetaPolarity.weierstrass_pair"
       ],
-      "sha256": "670087e0fffd24cc4e88935afde92fc43661c02c3348666855dd6d2c8ea53aa3"
+      "sha256": "6255e70a3b5f3c324188958c1c534232dd282550395eb49812feb578d1ab169e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -531,7 +531,7 @@
         "WorldModelLanguage.NeuralToLanguage.sumIdx_split_at",
         "WorldModelLanguage.NeuralToLanguage.symbol_condense_exact_iff_fiberClosed"
       ],
-      "sha256": "5ef2b963f6b12a0138effa575d99d9ea4279b24f75a6b16b4da60980a8750298"
+      "sha256": "318e67415f6338fb12276eb010b268722a1d0b4417bfc9ac641c75bc0485da43"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
@@ -565,7 +565,7 @@
         "WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains",
         "WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates"
       ],
-      "sha256": "51dcbf96469e31524b3648d1175285f676525ae98fdb329a18176c63693df498"
+      "sha256": "5daa14e950a55b0086aed1ff20854badce5c7cd9ef5c512009a49164363bafdb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
@@ -612,7 +612,7 @@
         "WorldModelLanguage.CoLanguage.solo_H_refutes_sound_cert",
         "WorldModelLanguage.CoLanguage.solo_weak_signal_below_margin"
       ],
-      "sha256": "e9b767484f3664855ace854488fc851d4abfa86c78bf91a4ad20d8e9a0e1edc8"
+      "sha256": "7b9abbdde8535b9e54de90c104eedbe6a42fa7d3d15e672ca8422e44616b75e3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean",
@@ -862,7 +862,7 @@
         "WorldModelLanguage.AttentionRoutingICL.tokenSpread_nonneg",
         "WorldModelLanguage.AttentionRoutingICL.uniformTwo_pure_step_collapses"
       ],
-      "sha256": "695ac343bbe80e9873245cd9527b1924b4143817cadd01fa222d83b31b99af22"
+      "sha256": "4357b9e9562af5fdbef074d49191b47241d2cdce009e67968572eb2a342af688"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
@@ -1053,7 +1053,7 @@
         "WorldModelLanguage.GrokkingScaling.zero_wd_never_crosses",
         "WorldModelLanguage.GrokkingScaling.zero_wd_stall_witness"
       ],
-      "sha256": "94b99bfebb9f7a38317796d79330445afc793b1f425542226554e7572ff946d0"
+      "sha256": "d29f6ff80a4d004190fa458f5e59f994d3398f1a9501200bb5603ab54f142ef5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
@@ -1207,7 +1207,7 @@
         "WorldModelLanguage.ParityOrderReduction.walsh_sq",
         "WorldModelLanguage.ParityOrderReduction.walsh_zeroMask"
       ],
-      "sha256": "70d7e58cec54f8b9d3c67ff7dfe32c88372622454c1413ad3d44b2221c966f9d"
+      "sha256": "35940cef9636a4559cbc26de2b9326747b524488cab98c17d77eecb5995b2a49"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
@@ -1219,7 +1219,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/world-model-language-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "f76105b77ec6d9c30fea142e47ffa336bce0e871057780f2055ff4aebdb09360"
+      "sha256": "b179d913e0a1f0f5e01a3570483335a3026210b8627a6fc0fd323da4581d4561"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/check_world_model_language.py",

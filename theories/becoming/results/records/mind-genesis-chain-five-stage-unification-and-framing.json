@@ -234,7 +234,7 @@
         "MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit",
         "MindGenesisChain.PersuasiveFramingWall.worldFactIds_distinct"
       ],
-      "sha256": "826f9ce96fa782e10c6436092df6acb282cc1608e296915db7edeb90c08ed6fe"
+      "sha256": "dc245f4470315927fecf86bbee42b7ad9c57ab20ec4fc7cee7528c48d0aa6ece"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
@@ -259,7 +259,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "7752ebf8a999b62863e0948e5954801c5219b83343df48b3610742a246ebe1d1"
+      "sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/check_mind_genesis_chain.py",
