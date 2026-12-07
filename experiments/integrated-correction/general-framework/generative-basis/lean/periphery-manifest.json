@@ -1808,7 +1808,7 @@
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "zero-axiom-open-analogy-ru-diachronic-drift-and-co-lexicalization-living-language-dynamics",
+      "role": "zero-axiom-living-language-open-analogy-discovery-phase-and-perspective-operators",
       "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
@@ -1823,7 +1823,7 @@
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "zero-axiom-dual-trace-extinction-renewal-neuromodulator-routing-and-functional-consciousness-architecture-bounds",
+      "role": "zero-axiom-dual-trace-extinction-renewal-neuromodulator-routing-functional-architecture-cls-pbwm-evc-and-interoceptive-allostasis",
       "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
@@ -1861,34 +1861,6 @@
       "tamper_test": "unification-frontiers/test_unification_frontiers_tampers.py"
     },
     {
-      "module": "NeuroExecutiveAllostasis",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-executive-gating-evc-complementary-learning-replay-and-interoceptive-allostasis",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-      "receipt": "neuro-executive-allostasis/neuro-executive-allostasis-verification.json",
-      "checker": "neuro-executive-allostasis/check_neuro_executive_allostasis.py",
-      "tamper_test": "neuro-executive-allostasis/test_neuro_executive_allostasis_tampers.py"
-    },
-    {
-      "module": "DiscoveryAndPhaseOperators",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-discovery-loop-phase-arrow-and-coupled-engine-operators",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-      "receipt": "discovery-and-phase-operators/discovery-and-phase-operators-verification.json",
-      "checker": "discovery-and-phase-operators/check_discovery_and_phase_operators.py",
-      "tamper_test": "discovery-and-phase-operators/test_discovery_and_phase_operators_tampers.py"
-    },
-    {
       "module": "OpenCarrierIdentity",
       "region": "knowing",
       "layer": "L1-L3-constructive",
@@ -1902,20 +1874,6 @@
       "checker": "open-carrier-identity/check_open_carrier_identity.py",
       "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py",
       "record": "open-carrier-identity-split-merge-and-mixed-tradeoff"
-    },
-    {
-      "module": "OpenOperatorsFullPicture",
-      "region": "knowing",
-      "layer": "L1-L3-constructive",
-      "package": "BecomingConstructive",
-      "role": "zero-axiom-open-operators-full-picture-four-insights-perspective-shift-and-wisdom-candidates",
-      "axiom_policy": "zero-axiom-init-only",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": false,
-      "source": "open-operators-full-picture/OpenOperatorsFullPicture.lean",
-      "receipt": "open-operators-full-picture/open-operators-full-picture-verification.json",
-      "checker": "open-operators-full-picture/check_open_operators_full_picture.py",
-      "tamper_test": "open-operators-full-picture/test_open_operators_full_picture_tampers.py"
     },
     {
       "module": "MindGenesisChain",
@@ -2102,6 +2060,62 @@
       "receipt": "typeiii-qnec/typeiii-qnec-verification.json",
       "checker": "typeiii-qnec/check_typeiii_qnec.py",
       "tamper_test": "typeiii-qnec/test_typeiii_qnec_tampers.py"
+    },
+    {
+      "module": "DiscreteLorentzianSplitting",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-discrete-busemann-co-ray-gluing-radar-metric-minkowski-splitting-and-curved-cone-separation",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "discrete-lorentzian-splitting/DiscreteLorentzianSplitting.lean",
+      "receipt": "discrete-lorentzian-splitting/discrete-lorentzian-splitting-verification.json",
+      "checker": "discrete-lorentzian-splitting/check_discrete_lorentzian_splitting.py",
+      "tamper_test": "discrete-lorentzian-splitting/test_discrete_lorentzian_splitting_tampers.py"
+    },
+    {
+      "module": "LivingMindMap",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-pedagogy-transformation-endogenous-attention-and-seven-emotions-six-desires-full-map",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "living-mind-map/LivingMindMap.lean",
+      "receipt": "living-mind-map/living-mind-map-verification.json",
+      "checker": "living-mind-map/check_living_mind_map.py",
+      "tamper_test": "living-mind-map/test_living_mind_map_tampers.py"
+    },
+    {
+      "module": "NonlinearNullConeGravity",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "mathlib-palatini-deser-nonlinear-gr-strong-field-solutions-and-nullcone-mogni-walls",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean",
+      "receipt": "nonlinear-nullcone-gravity/nonlinear-nullcone-gravity-verification.json",
+      "checker": "nonlinear-nullcone-gravity/check_nonlinear_nullcone_gravity.py",
+      "tamper_test": "nonlinear-nullcone-gravity/test_nonlinear_nullcone_gravity_tampers.py"
+    },
+    {
+      "module": "Wall2QuantumGravityNoGo",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "wall2-quantum-gravity-triple-no-go-shear-dressing-uncertainty",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "receipt": "wall2-qg-nogo/wall2-qg-nogo-verification.json",
+      "checker": "wall2-qg-nogo/check_wall2_nogo.py",
+      "tamper_test": "wall2-qg-nogo/test_wall2_nogo_tampers.py"
     }
   ]
 }

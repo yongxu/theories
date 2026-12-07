@@ -701,24 +701,9 @@ srcDir = "unification-frontiers"
 roots = ["UnificationFrontiers"]
 
 [[lean_lib]]
-name = "NeuroExecutiveAllostasis"
-srcDir = "neuro-executive-allostasis"
-roots = ["NeuroExecutiveAllostasis"]
-
-[[lean_lib]]
-name = "DiscoveryAndPhaseOperators"
-srcDir = "discovery-and-phase-operators"
-roots = ["DiscoveryAndPhaseOperators"]
-
-[[lean_lib]]
 name = "OpenCarrierIdentity"
 srcDir = "open-carrier-identity"
 roots = ["OpenCarrierIdentity"]
-
-[[lean_lib]]
-name = "OpenOperatorsFullPicture"
-srcDir = "open-operators-full-picture"
-roots = ["OpenOperatorsFullPicture"]
 
 [[lean_lib]]
 name = "MindGenesisChain"
@@ -784,3 +769,23 @@ roots = ["AttentionCommonsFraming"]
 name = "TypeIIIQNEC"
 srcDir = "typeiii-qnec"
 roots = ["TypeIIIQNEC"]
+
+[[lean_lib]]
+name = "DiscreteLorentzianSplitting"
+srcDir = "discrete-lorentzian-splitting"
+roots = ["DiscreteLorentzianSplitting"]
+
+[[lean_lib]]
+name = "LivingMindMap"
+srcDir = "living-mind-map"
+roots = ["LivingMindMap"]
+
+[[lean_lib]]
+name = "NonlinearNullConeGravity"
+srcDir = "nonlinear-nullcone-gravity"
+roots = ["NonlinearNullConeGravity"]
+
+[[lean_lib]]
+name = "Wall2QuantumGravityNoGo"
+srcDir = "wall2-qg-nogo"
+roots = ["Wall2QuantumGravityNoGo"]

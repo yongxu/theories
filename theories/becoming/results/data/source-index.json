@@ -7040,6 +7040,16 @@
         "theories/becoming/history/NONINSTRUMENTAL-CONCERN.md"
       ]
     },
+    "experiments/living-mind-map-lab/README.md": {
+      "title": "Living Mind Full-Map Boundary Lab (`LMM1`)",
+      "local_links": [
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean",
+        "experiments/living-mind-map-lab/FREEZE-SPEC.json",
+        "experiments/living-mind-map-lab/results/summary.json",
+        "experiments/living-mind-map-lab/run_lab.py",
+        "experiments/living-mind-map-lab/test_lab.py"
+      ]
+    },
     "experiments/market-generativity/formal/README.md": {
       "title": "Checked rational market interface",
       "local_links": [
@@ -7943,6 +7953,7 @@
         "papers/attention-commons-and-concurrent-framing/README.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/README.md",
+        "papers/living-mind-full-map/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/ONE-PAGE.md",
@@ -7961,7 +7972,6 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
-        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
@@ -7974,8 +7984,6 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
-        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -7987,6 +7995,7 @@
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
         "tools/daoli.py"
       ]
     },
@@ -8062,6 +8071,7 @@
         "papers/attention-commons-and-concurrent-framing/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
+        "papers/living-mind-full-map/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
@@ -8082,7 +8092,6 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
-        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
@@ -8095,8 +8104,6 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
-        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -8108,6 +8115,7 @@
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md",
         "tools/daoli.py"
       ]
     },
@@ -13647,10 +13655,10 @@
       "local_links": [
         "README.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
@@ -13664,10 +13672,10 @@
       "local_links": [
         "README.zh.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/CoupledEngine.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/DiscoveryLoop.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/discovery-and-phase-operators/DiscoveryAndPhaseOperators/PhaseArrow.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld2-discovery-and-phase-operators.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
@@ -14224,6 +14232,7 @@
         "papers/attention-commons-and-concurrent-framing/README.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/README.md",
+        "papers/living-mind-full-map/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -14239,7 +14248,6 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.md",
-        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
@@ -14252,8 +14260,6 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
-        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.md",
@@ -14264,6 +14270,7 @@
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
@@ -14295,6 +14302,7 @@
         "papers/attention-commons-and-concurrent-framing/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
+        "papers/living-mind-full-map/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
@@ -14311,7 +14319,6 @@
         "theories/becoming/topics/CAUSAL-SPACES-AND-PROJECTIONS.zh.md",
         "theories/becoming/topics/CONTINUUM-SPACETIME-EMERGENCE.zh.md",
         "theories/becoming/topics/CORPUS-COEVOLUTION-AND-RENEWAL.zh.md",
-        "theories/becoming/topics/DISCOVERY-AND-PHASE-OPERATORS.zh.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md",
         "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
@@ -14324,8 +14331,6 @@
         "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-NOGO.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
-        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
-        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md",
         "theories/becoming/topics/OVERLAP-GAP-GLUING.zh.md",
         "theories/becoming/topics/PNP-FRONTIER-BRIDGE.zh.md",
         "theories/becoming/topics/POLYTIME-OVERSIGHT.zh.md",
@@ -14336,6 +14341,7 @@
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
         "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
     },
@@ -14597,6 +14603,50 @@
         "theories/becoming/topics/LIVING-LANGUAGE-DYNAMICS.md"
       ]
     },
+    "theories/becoming/topics/LIVING-MIND-FULL-MAP.md": {
+      "title": "Living Mind Full-Map Coordinate Atlas: Growth, Endogenous Attention & Seven Emotions / Six Desires (`Pillars I/IX × DAOLI-WEN-FULL-MAP` · `Row LMM1`)",
+      "local_links": [
+        "README.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean",
+        "experiments/living-mind-map-lab/README.md",
+        "papers/living-mind-full-map/character_map.json",
+        "papers/living-mind-full-map/paper-en.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.md"
+      ]
+    },
+    "theories/becoming/topics/LIVING-MIND-FULL-MAP.zh.md": {
+      "title": "活心全图坐标系：成长蜕变、内生注意与七情六欲（`支柱一/九 × 文之全图` · `Row LMM1`）",
+      "local_links": [
+        "README.zh.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/EndogenousAttentionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/FullMapBoundariesAndSynthesis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/PedagogyAndTransformation.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-mind-map/LivingMindMap/SevenEmotionsAndSixDesires.lean",
+        "experiments/living-mind-map-lab/README.md",
+        "papers/living-mind-full-map/character_map.json",
+        "papers/living-mind-full-map/paper-zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
+        "theories/becoming/daoli/DAOLI-WISDOM-LEXICON.zh.md",
+        "theories/becoming/topics/AFFECTIVE-ATTRACTORS.zh.md",
+        "theories/becoming/topics/LIVING-MIND-FULL-MAP.md",
+        "theories/becoming/topics/NEURO-EXECUTIVE-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/OPEN-OPERATORS-FULL-PICTURE.zh.md"
+      ]
+    },
     "theories/becoming/topics/MULTI-AGENT-ENGINEERING-PROJECTION.md": {
       "title": "Multi-Agent Batch Coordination and Engineering Collaboration (`Row BO9`)",
       "local_links": [
@@ -14701,10 +14751,10 @@
       "title": "Neuro-Executive Control, Memory Consolidation & Predictive Allostasis (`NS-06 -> NS-05 -> NS-07`): `10/10` Neuroscience Crosswalk Closure",
       "local_links": [
         "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean",
         "experiments/neuro-executive-allostasis-lab/RESULTS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.md",
@@ -14715,10 +14765,10 @@
       "title": "神经执行控制、互补记忆重放与预测性稳态（`NS-06 -> NS-05 -> NS-07`）：神经科学对照表 `10/10` 闭环",
       "local_links": [
         "drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean",
         "experiments/neuro-executive-allostasis-lab/RESULTS.md",
         "theories/becoming/topics/DL-NEUROSCIENCE-BRIDGE.zh.md",
         "theories/becoming/topics/NEURO-BOUNDARY-BRIDGES.zh.md",
@@ -14730,10 +14780,10 @@
       "local_links": [
         "README.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.md",
@@ -14749,10 +14799,10 @@
       "local_links": [
         "README.zh.md",
         "THEWAY.md",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/FourInsightsGeneral.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/PerspectiveShift.lean",
-        "experiments/integrated-correction/general-framework/generative-basis/lean/open-operators-full-picture/OpenOperatorsFullPicture/WisdomCandidates.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean",
         "sources/15-codex-theory-conversations/2026-12-07-ld3-open-operators-full-picture.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md",
@@ -15291,6 +15341,48 @@
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
+      ]
+    },
+    "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md": {
+      "title": "Wall 2 Quantum Gravity Triple No-Go (`CFP14` · `Wall2QuantumGravityNoGo`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp14-wall2-nogo-lab/test_wall2_nogo_lab.py",
+        "experiments/cfp14-wall2-nogo-lab/wall2_triple_nogo_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
+      ]
+    },
+    "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md": {
+      "title": "跨不过去的墙与替代通路：Wall 2 三重不可能定理（`CFP14` · `Wall2QuantumGravityNoGo`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp14-wall2-nogo-lab/test_wall2_nogo_lab.py",
+        "experiments/cfp14-wall2-nogo-lab/wall2_triple_nogo_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/Wall2QuantumGravityNoGo/ShearHSMINoGo.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-ON-THE-MAP.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
       ]
     },
     "theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md": {

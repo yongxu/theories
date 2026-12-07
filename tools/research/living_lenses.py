@@ -320,6 +320,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "EndogenousOrderEscape",
             "ScaleIrreducibility",
             "RemainingFormalClosures",
+            "LivingMindMap",
         ],
         "razor": {
             "native_predicament_en": "How do discrete boundaries (`物`) turn into self-maintaining life (`生`), proto-valence, compressed concern, and genuine shift from merely seeing losses to counting them—without stealing normative authority?",
@@ -346,11 +347,9 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "LivingLanguageDynamics",
             "NeuralCognitiveDynamics",
             "NeuroBoundaryBridges",
-            "NeuroExecutiveAllostasis",
             "CognitiveAttractors",
             "AffectiveAttractors",
             "EndogenousDiscovery",
-            "DiscoveryAndPhaseOperators",
             "ContinuousConceptEmergence",
             "FiniteSampleNonlinearDiscovery",
             "CharacterPolymorphism",
@@ -382,7 +381,6 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "Representation.PerronGap",
             "Representation.PerronPrimitive",
             "Representation.PerronIrreducible",
-            "OpenOperatorsFullPicture",
         ],
         "razor": {
             "native_predicament_en": "How do neural superpositions condense into symbols, train across corpus generations without semantic echo drift, route drives like shame vs guilt, and widen concern via shared language?",
@@ -429,6 +427,9 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "CausalContinuumPreGeometry",
             "LorentzianContinuumEmergence",
             "TypeIIIQNEC",
+            "DiscreteLorentzianSplitting",
+            "NonlinearNullConeGravity",
+            "Wall2QuantumGravityNoGo",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",

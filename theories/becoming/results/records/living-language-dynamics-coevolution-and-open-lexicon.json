@@ -160,7 +160,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "0f0771d924286c5a12a2552b456e81e89c6975fdb3b9fa601d89f04576fac739"
+      "sha256": "33a158a0ac8a8d50c93917d5899416ef8ccbb1c6efe7ee6168a18096693095ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean",
@@ -230,12 +230,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/living-language-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "877271a9edbce19dbe1e828b2895ee964e7cfb439b8904d8df0985107336ab44"
+      "sha256": "c42f9aa541875d98a0bbe445f78f9c3d6727d9743dc292ffe0c22a22a808e4b5"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/check_living_language_dynamics.py",
       "role": "integration",
-      "sha256": "093fb7c957c3c4d0bf01ab9b4a46a0c94bb2fdf2500c79c0fbdf3d0cb1be060e"
+      "sha256": "32c0de64eef0480751e39ddafb9129f0ac49bd93d77cce4c13d5fa71ed48067a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/living-language-dynamics/test_living_language_dynamics_tampers.py",

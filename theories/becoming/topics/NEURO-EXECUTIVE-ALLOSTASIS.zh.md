@@ -2,7 +2,7 @@
 
 - **认领条目 / Row：** `NCD3`（`NeuroExecutiveAllostasis`）
 - **英文原文：** [`NEURO-EXECUTIVE-ALLOSTASIS.md`](NEURO-EXECUTIVE-ALLOSTASIS.md)
-- **零公理 Lean 4 形式包（`Init` + `Becoming.*`，`57` 定理 / `209` 声明）：** [`NeuroExecutiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean)
+- **零公理 Lean 4 形式包（`Init` + `Becoming.*`，`57` 条 `NCD3` 定理 / `209` 声明，已在 `W3S2` 并入 `NeuroBoundaryBridges`）：** [`NeuroBoundaryBridges.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean)
 - **预注册黑盒对照实验（`N8–N10`，`n=50` 留出种子 `60001..60050`，`15` 组）：** [`experiments/neuro-executive-allostasis-lab/RESULTS.md`](../../../experiments/neuro-executive-allostasis-lab/RESULTS.md)
 - **前置神经科学桥：** [`DL-NEUROSCIENCE-BRIDGE.zh.md`](DL-NEUROSCIENCE-BRIDGE.zh.md)（`NS-01..04`）· [`NEURO-BOUNDARY-BRIDGES.zh.md`](NEURO-BOUNDARY-BRIDGES.zh.md)（`NS-08..10`，Row `NCD2`）
 - **交叉对照表：** [`crosswalk-neuroscience.md`](../../../drafts/2026-12-05-dl-neuroscience-roadmap/crosswalk-neuroscience.md)
@@ -23,10 +23,10 @@
 
 | 子模块 | 对应议题 | 自主定理 / 声明数 | 核心形式化内容 |
 |---|---|---|---|
-| [`ComplementaryLearningReplay.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ComplementaryLearningReplay.lean) | `NS-06` | `19` / `71` | 顺序覆盖遗忘、锚定 CLS 双图式存续、陈旧自重放耗竭与外部重锚定修复、单网外部交错反证、SHY 下调擦除脆弱记忆、`FiberSplit`、`验 ⊭`、`独 ⊭`。 |
-| [`ExecutiveGatingEVC.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/ExecutiveGatingEVC.lean) | `NS-05` | `17` / `64` | 常开误写、常锁固执、选择性 PBWM 门控存续核、极限努力耗竭 vs EVC 适度控制、`FiberSplit`、`验 ⊭`、`独 ⊭`。 |
-| [`InteroceptiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis/InteroceptiveAllostasis.lean) | `NS-07` | `21` / `74` | 滞后纠偏破线 vs 预测前配存续、McEwen 慢性磨损棘轮 vs 休止周期回落、过敏假警报耗竭、`FiberSplit`、`验 ⊭`、`独 ⊭`（`qualia`）。 |
-| [`NeuroExecutiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-executive-allostasis/NeuroExecutiveAllostasis.lean) | 根导出壳 | `0` / `0` | 纯导入壳（`Init` + 三子模块）。 |
+| [`ComplementaryLearningReplay.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean) | `NS-06` | `19` / `71` | 顺序覆盖遗忘、锚定 CLS 双图式存续、陈旧自重放耗竭与外部重锚定修复、单网外部交错反证、SHY 下调擦除脆弱记忆、`FiberSplit`、`验 ⊭`、`独 ⊭`。 |
+| [`ExecutiveGatingEVC.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean) | `NS-05` | `17` / `64` | 常开误写、常锁固执、选择性 PBWM 门控存续核、极限努力耗竭 vs EVC 适度控制、`FiberSplit`、`验 ⊭`、`独 ⊭`。 |
+| [`InteroceptiveAllostasis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean) | `NS-07` | `21` / `74` | 滞后纠偏破线 vs 预测前配存续、McEwen 慢性磨损棘轮 vs 休止周期回落、过敏假警报耗竭、`FiberSplit`、`验 ⊭`、`独 ⊭`（`qualia`）。 |
+| [`NeuroBoundaryBridges.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean) | 统一根壳（`W3S2`） | `108` / `424` | 合并 `NCD2+NCD3` 的统一导入根（`Init` + 子模块）。 |
 
 验真回执（`neuro-executive-allostasis-verification.json`，SHA-256 `18f0cdad607c03340b188096fb4f49a5dcc29e85f226d1d26f4bd1477d219c34`）：共 `57` 条自主定理、`209` 条自主声明，严格 `[]` 公理，`-B -O` 下 `12/12` 篡改负测全部通过。
 

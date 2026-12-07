@@ -152,7 +152,9 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -199,7 +201,9 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "LorentzianContinuumEmergence",
-        "TypeIIIQNEC"
+        "TypeIIIQNEC",
+        "NonlinearNullConeGravity",
+        "Wall2QuantumGravityNoGo"
       ]
     },
     "L1-L3-constructive": {
@@ -279,10 +283,7 @@
         "NeuroBoundaryBridges",
         "CorpusCoevolution",
         "UnificationFrontiers",
-        "NeuroExecutiveAllostasis",
-        "DiscoveryAndPhaseOperators",
         "OpenCarrierIdentity",
-        "OpenOperatorsFullPicture",
         "MindGenesisChain",
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
@@ -293,7 +294,9 @@
         "CausalContinuumPreGeometry",
         "FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -371,10 +374,7 @@
         "NeuroBoundaryBridges",
         "CorpusCoevolution",
         "UnificationFrontiers",
-        "NeuroExecutiveAllostasis",
-        "DiscoveryAndPhaseOperators",
         "OpenCarrierIdentity",
-        "OpenOperatorsFullPicture",
         "MindGenesisChain",
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
@@ -385,7 +385,9 @@
         "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
         "RenewalBridge",
-        "AttentionCommonsFraming"
+        "AttentionCommonsFraming",
+        "DiscreteLorentzianSplitting",
+        "LivingMindMap"
       ],
       "compat_alias_modules": []
     }
