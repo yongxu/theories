@@ -2067,165 +2067,6 @@ Definitions and types:
 
 </details>
 
-<a id="module-6da3f855d24b"></a>
-
-<details>
-<summary>NonlinearNullConeGravity.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean`
-
-Imports: `NonlinearNullConeGravity.StrongFieldExactSolutions`, `NonlinearNullConeGravity.NullConeFocusingAndMogniWalls`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NonlinearNullConeGravity.nonlinearNullConeGravityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L137) | 137 |
-| [NonlinearNullConeGravity.nonlinearNullConeGravityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L152) | 152 |
-| [NonlinearNullConeGravity.cfp12_scale_window_mother_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L192) | 192 |
-| [NonlinearNullConeGravity.planckWallDeviation_agrees](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L220) | 220 |
-| [NonlinearNullConeGravity.planckWallDeviation_breaks_subplanck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L228) | 228 |
-| [NonlinearNullConeGravity.finite_scale_window_cannot_certify_continuum_gr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L251) | 251 |
-| [NonlinearNullConeGravity.nonlinear_nullcone_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L282) | 282 |
-| [NonlinearNullConeGravity.nonlinear_nullcone_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L291) | 291 |
-
-Definitions and types:
-
-- `structure` [NonlinearNullConeGravity.NonlinearNullConeConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L74) (L74)
-- `def` [NonlinearNullConeGravity.nonlinearNullConeConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L87) (L87)
-- `structure` [NonlinearNullConeGravity.NonlinearNullConeGravityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L102) (L102)
-- `structure` [NonlinearNullConeGravity.CFP12ScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L159) (L159)
-- `def` [NonlinearNullConeGravity.canonicalCFP12ScaleWindowConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L165) (L165)
-- `def` [NonlinearNullConeGravity.cfp12ScaleWindowMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L174) (L174)
-- `def` [NonlinearNullConeGravity.scaleWindowAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L208) (L208)
-- `def` [NonlinearNullConeGravity.EternalContinuumScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L212) (L212)
-- `def` [NonlinearNullConeGravity.planckWallDeviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L217) (L217)
-- `def` [NonlinearNullConeGravity.nonlinearNullConeEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity.lean#L269) (L269)
-
-</details>
-
-<a id="module-5ebbe0cf0cbd"></a>
-
-<details>
-<summary>NullConeFocusingAndMogniWalls.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `CFP9AnalyticFrontiers.UnifiedMotherLaw`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NonlinearNullConeGravity.finite_GN_null_focusing_damps_uv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L60) | 60 |
-| [NonlinearNullConeGravity.perturbative_GN_zero_limit_no_damping](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L79) | 79 |
-| [NonlinearNullConeGravity.mogni_wall1_clock_cap_spectral_divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L103) | 103 |
-| [NonlinearNullConeGravity.mogni_wall1_refinement_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L122) | 122 |
-| [NonlinearNullConeGravity.mogni_wall2_shear_commutator_breaks_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L157) | 157 |
-| [NonlinearNullConeGravity.mogni_wall2_classical_data_not_entails_zero_commutator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L172) | 172 |
-| [NonlinearNullConeGravity.mogni_wall3_identity_gluing_circularity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L200) | 200 |
-| [NonlinearNullConeGravity.mogni_wall3_unbounded_ladder_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L207) | 207 |
-| [NonlinearNullConeGravity.mogni_wall3_finite_rank_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L229) | 229 |
-
-Definitions and types:
-
-- `def` [NonlinearNullConeGravity.nullConeGaussianOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L54) (L54)
-- `def` [NonlinearNullConeGravity.clockLowerEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L92) (L92)
-- `def` [NonlinearNullConeGravity.AdmitsStatesBelowCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L96) (L96)
-- `def` [NonlinearNullConeGravity.coarseClockProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L115) (L115)
-- `def` [NonlinearNullConeGravity.effectiveNullFocusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L149) (L149)
-- `def` [NonlinearNullConeGravity.ClassicalBackgroundLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L165) (L165)
-- `def` [NonlinearNullConeGravity.identityGluingNormSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L194) (L194)
-- `def` [NonlinearNullConeGravity.rankPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L218) (L218)
-- `def` [NonlinearNullConeGravity.UniformlyFiniteDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/NullConeFocusingAndMogniWalls.lean#L222) (L222)
-
-</details>
-
-<a id="module-40e29ad6de54"></a>
-
-<details>
-<summary>PalatiniDeserBootstrap.lean — 26 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean`
-
-Imports: `Becoming.Kernel.Modal`, `GravityAttractionBridge.WeakFieldPoissonNewton`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NonlinearNullConeGravity.christoffel4_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L64) | 64 |
-| [NonlinearNullConeGravity.riemann4_antisymm_last_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L86) | 86 |
-| [NonlinearNullConeGravity.palatini_cubic_split_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L133) | 133 |
-| [NonlinearNullConeGravity.palatini_metricity_algebraic_uniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L154) | 154 |
-| [NonlinearNullConeGravity.deser_palatini_bootstrap_eq_nonlinear_einstein](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L225) | 225 |
-| [NonlinearNullConeGravity.algebraic_first_bianchi_torsion_free](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L273) | 273 |
-| [NonlinearNullConeGravity.contracted_bianchi_normal_frame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L305) | 305 |
-| [NonlinearNullConeGravity.tail_update_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L405) | 405 |
-| [NonlinearNullConeGravity.tail_update_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L414) | 414 |
-| [NonlinearNullConeGravity.weakField_christoffel_i00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L422) | 422 |
-| [NonlinearNullConeGravity.weak_field_ricci00_eq_laplacian3D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L499) | 499 |
-| [NonlinearNullConeGravity.nonlinear_weak_field_closes_cfp10b_poisson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L530) | 530 |
-
-Definitions and types:
-
-- `abbrev` [NonlinearNullConeGravity.MetricField4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L47) (L47)
-- `def` [NonlinearNullConeGravity.coordDeriv4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L50) (L50)
-- `def` [NonlinearNullConeGravity.metricPartial4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L54) (L54)
-- `def` [NonlinearNullConeGravity.christoffel4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L58) (L58)
-- `def` [NonlinearNullConeGravity.riemann4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L78) (L78)
-- `def` [NonlinearNullConeGravity.ricci4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L102) (L102)
-- `def` [NonlinearNullConeGravity.ricciScalar4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L106) (L106)
-- `def` [NonlinearNullConeGravity.nonlinearEinstein4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L110) (L110)
-- `def` [NonlinearNullConeGravity.palatiniDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L117) (L117)
-- `def` [NonlinearNullConeGravity.fierzPauliLinearDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L121) (L121)
-- `def` [NonlinearNullConeGravity.deserSelfCouplingDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L126) (L126)
-- `def` [NonlinearNullConeGravity.palatiniMetricityResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L146) (L146)
-- `def` [NonlinearNullConeGravity.weakFieldIsotropicMetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L400) (L400)
-- `def` [NonlinearNullConeGravity.weakFieldLinearizedRicci00](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/PalatiniDeserBootstrap.lean#L490) (L490)
-
-</details>
-
-<a id="module-b20d4fcd7211"></a>
-
-<details>
-<summary>StrongFieldExactSolutions.lean — 21 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean`
-
-Imports: `NonlinearNullConeGravity.PalatiniDeserBootstrap`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NonlinearNullConeGravity.schwarzschildF_derivs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L44) | 44 |
-| [NonlinearNullConeGravity.schwarzschild_ricci_tt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L90) | 90 |
-| [NonlinearNullConeGravity.schwarzschild_ricci_rr_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L101) | 101 |
-| [NonlinearNullConeGravity.schwarzschild_ricci_thetatheta_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L114) | 114 |
-| [NonlinearNullConeGravity.schwarzschild_vacuum_einstein_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L127) | 127 |
-| [NonlinearNullConeGravity.schwarzschild_kretschmann_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L169) | 169 |
-| [NonlinearNullConeGravity.schwarzschild_photon_sphere_eq_three_GM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L181) | 181 |
-| [NonlinearNullConeGravity.pp_wave_vacuum_iff_transverse_harmonic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L217) | 217 |
-| [NonlinearNullConeGravity.pp_wave_quadrupole_exact_vacuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L230) | 230 |
-| [NonlinearNullConeGravity.flrw_friedmann_energy_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L277) | 277 |
-| [NonlinearNullConeGravity.bondi_mass_loss_nonincreasing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L314) | 314 |
-| [NonlinearNullConeGravity.nonlinear_null_focusing_matches_cfp10b](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L334) | 334 |
-
-Definitions and types:
-
-- `def` [NonlinearNullConeGravity.schwarzschildF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L40) (L40)
-- `def` [NonlinearNullConeGravity.schwarzschildRicciTT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L78) (L78)
-- `def` [NonlinearNullConeGravity.schwarzschildRicciRR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L82) (L82)
-- `def` [NonlinearNullConeGravity.schwarzschildRicciThetaTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L86) (L86)
-- `def` [NonlinearNullConeGravity.schwarzschildKretschmann](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L163) (L163)
-- `def` [NonlinearNullConeGravity.schwarzschildPhotonPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L175) (L175)
-- `def` [NonlinearNullConeGravity.ppWaveRicciUU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L211) (L211)
-- `def` [NonlinearNullConeGravity.ppWaveQuadrupole](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L224) (L224)
-- `def` [NonlinearNullConeGravity.bondiMassLossRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/NonlinearNullConeGravity/StrongFieldExactSolutions.lean#L308) (L308)
-
-</details>
-
 <a id="module-a5706d3a9e77"></a>
 
 <details>
@@ -4750,6 +4591,59 @@ Definitions and types:
 - `def` [OperationalSpace.Cones.FinitelyGenerated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L37) (L37)
 - `def` [OperationalSpace.Cones.StrictUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L42) (L42)
 - `def` [OperationalSpace.Cones.quadrantBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/FinitelyGeneratedCones.lean#L172) (L172)
+
+</details>
+
+<a id="module-0dcf618eff47"></a>
+
+<details>
+<summary>GeneratedCones.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean`
+
+Imports: `OperationalSpace.Cones.PairwiseTables`, `OperationalSpace.SimplexBase`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OperationalSpace.Cones.uniqueDecomposition_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L55) | 55 |
+| [OperationalSpace.Cones.GeneratedBy.pos_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L81) | 81 |
+| [OperationalSpace.Cones.GeneratedBy.nonneg_on_pos_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L95) | 95 |
+| [OperationalSpace.Cones.GeneratedBy.state_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L108) | 108 |
+| [OperationalSpace.Cones.GeneratedBy.state_existsUnique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L124) | 124 |
+| [OperationalSpace.Cones.effectAt_of_effect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L133) | 133 |
+| [OperationalSpace.Cones.effect_of_effectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L148) | 148 |
+| [OperationalSpace.Cones.jointEffectCompatible_iff_tableAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L154) | 154 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_allPairsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L190) | 190 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L205) | 205 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_uniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L216) | 216 |
+| [OperationalSpace.Cones.generatedBaseNormSpace_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L253) | 253 |
+| [OperationalSpace.Cones.classical_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L261) | 261 |
+| [OperationalSpace.Cones.classical_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L273) | 273 |
+| [OperationalSpace.Cones.classical_all_pairs_of_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L281) | 281 |
+| [OperationalSpace.Cones.exists_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L293) | 293 |
+| [OperationalSpace.Cones.all_pairs_joint_of_classical_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L334) | 334 |
+| [OperationalSpace.Cones.all_pairs_joint_iff_classical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L362) | 362 |
+| [OperationalSpace.Cones.squareForm_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L387) | 387 |
+| [OperationalSpace.Cones.square_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L392) | 392 |
+| [OperationalSpace.Cones.square_generatedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L407) | 407 |
+| [OperationalSpace.Cones.square_exposedAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L414) | 414 |
+| [OperationalSpace.Cones.square_not_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L436) | 436 |
+| [OperationalSpace.Cones.square_coordinates_incompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L454) | 454 |
+| [OperationalSpace.Cones.square_has_incompatible_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L473) | 473 |
+
+Definitions and types:
+
+- `def` [OperationalSpace.Cones.UniqueDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L48) (L48)
+- `structure` [OperationalSpace.Cones.GeneratedBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L76) (L76)
+- `def` [OperationalSpace.Cones.effectOfEffectAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L138) (L138)
+- `def` [OperationalSpace.Cones.generatedBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L226) (L226)
+- `def` [OperationalSpace.Cones.squarePoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L379) (L379)
+- `def` [OperationalSpace.Cones.squareForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L383) (L383)
+- `def` [OperationalSpace.Cones.squareBaseNormSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L402) (L402)
+- `def` [OperationalSpace.Cones.squareFirst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L443) (L443)
+- `def` [OperationalSpace.Cones.squareSecond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/Cones/GeneratedCones.lean#L448) (L448)
 
 </details>
 
