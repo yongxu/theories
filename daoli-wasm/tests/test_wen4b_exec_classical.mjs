@@ -539,3 +539,141 @@ for (const [input, code] of [
   assert.equal(json(stage2Mod, 1, input).error?.code, code, `Stage2 bound ${code}`);
 }
 console.log('PASS WEN5-10: All 45 removed-name/reserved/syntax negative parity controls & Stage 2 classical depth bounds');
+
+// 11. Verifier #20 adversarial soundness & Stage 0 <-> Stage 2 parity regressions (#20.1-#20.7)
+// #20.1: rebind_from_right & lam(P:Prop) outer-capture anti-forgery (MUST reject in BOTH Stage 0 & Stage 2)
+for (const [label, invalid] of [
+  [
+    '#20.1a if-branch rebind_from_right variable capture False forgery',
+    'fn main() -> False { let f = if(0, lam(P: Prop, p: P, x) { return x; }, lam(Q: Prop, q: Q, x) { return lam(P: Prop, y: i64) { return q; }; }); let g = f(True, proof, 0); return g(False, 0); }',
+  ],
+  [
+    '#20.1b match-branch rebind_from_right variable capture False forgery',
+    'inductive Bit { Zero; One; } fn main() -> False { let f = match Zero { Zero => lam(P: Prop, p: P, x) { return x; }; One => lam(Q: Prop, q: Q, x) { return lam(P: Prop, y: i64) { return q; }; }; }; let g = f(True, proof, 0); return g(False, 0); }',
+  ],
+  [
+    '#20.1c inner lam(P:Prop) shadowing captured outer h:P False forgery',
+    'fn forge(P: Prop, h: P) -> False { let k = lam(P: Prop, x: i64) { return h; }; return k(False, 0); } fn main() -> False { return forge(True, proof); }',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.ok(res.error?.code, `${tag} must reject ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #20.2: Untyped HOF Auto/"" callee erasure soundness (MUST reject E-TYPE:MISMATCH in BOTH Stage 0 & Stage 2)
+for (const [label, invalid] of [
+  [
+    '#20.2a untyped HOF callee passing erased 固然',
+    '入口 主。函 施(函甲) 曰 返 函甲(固然)。函 取(甲) 曰 返 加(甲、一)。函 主 曰 返 加(施(取)、零)。',
+  ],
+  [
+    '#20.2b untyped HOF callee passing erased 固然 before computational arg (no arg shifting)',
+    '入口 主。函 施(函甲) 曰 返 函甲(固然、41)。函 差(甲、乙) 曰 返 减(乙、甲)。函 主 曰 返 加(施(差)、零)。',
+  ],
+  [
+    '#20.2c untyped HOF callee passing erased Prop 固',
+    '入口 主。函 施(函甲) 曰 返 函甲(固)。函 取(甲) 曰 返 加(甲、一)。函 主 曰 返 加(施(取)、零)。',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject with E-TYPE:MISMATCH: ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #20.3a: Dependent Prop alpha-equivalent closure branch join (MUST accept in BOTH Stage 0 & Stage 2)
+{
+  const alphaCanon = '入口 主。函 主 曰 令 施 曰 若(一、函(命甲 为 命、证 为 命甲、值) 曰 值、函(命乙 为 命、据 为 命乙、乙) 曰 加(10、乙))、返 施(固、固然、32)。';
+  const { a, b } = parity('#20.3a classical dependent Prop alpha-equiv branch join (true arm)', alphaCanon, integer(32));
+  assert.equal(run(a.mod), 32n);
+  assert.equal(run(b.mod), 32n);
+}
+parity(
+  '#20.3a classical dependent Prop alpha-equiv branch join (false arm)',
+  '入口 主。函 主 曰 令 施 曰 若(零、函(命甲 为 命、证 为 命甲、值) 曰 值、函(命乙 为 命、据 为 命乙、乙) 曰 加(10、乙))、返 施(固、固然、32)。',
+  integer(42),
+);
+parity(
+  '#20.3a ASCII dependent Prop alpha-equiv branch join',
+  'fn main() { let f = if(1, lam(P: Prop, h: P) { return h; }, lam(Q: Prop, k: Q) { return k; }); return 0; }',
+  integer(0),
+);
+
+// #20.3b: Nested mismatched closure branch joins (MUST reject in BOTH Stage 0 & Stage 2)
+for (const [label, invalid] of [
+  [
+    '#20.3b classical nested closure param relevance mismatch (乙 vs 乙 为 固)',
+    '入口 主。函 主 曰 令 施 曰 若(一、函(甲) 曰 函(乙) 曰 加(甲、乙)、函(甲) 曰 函(乙 为 固) 曰 甲)、返 加(施(一)(固然)、零)。',
+  ],
+  [
+    '#20.3b ASCII nested closure param type mismatch (i64 vs Bytes)',
+    'fn main() { let f = if(1, lam() { return lam(x: i64) { return 1; }; }, lam() { return lam(y: Bytes) { return 1; }; }); return 0; }',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.ok(res.error?.code, `${tag} must reject ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #20.4: Omitted dependent proof return instantiation (MUST accept in BOTH Stage 0 & Stage 2, reject wrong proof target)
+parity(
+  '#20.4a classical omitted dependent proof return instantiation',
+  '入口 主。函 恒证(命甲 为 命、证 为 命甲) 曰 返 证。函 主 为 固 曰 返 恒证(固、固然)。',
+  integer(0),
+);
+parity(
+  '#20.4b ASCII omitted dependent proof return instantiation',
+  'fn id_p(P: Prop, h: P) { return h; } fn main() -> True { return id_p(True, proof); }',
+  integer(0),
+);
+parity(
+  '#20.4c omitted dependent proof return consumed by dependent proof boundary',
+  '入口 主。函 恒证(命甲 为 命、证 为 命甲) 曰 返 证。函 留(命甲 为 命、值、证 为 命甲) 曰 返 值。函 主 曰 返 加(留(固、42、恒证(固、固然))、零)。',
+  integer(42),
+);
+for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+  const res = json(mod, 1, '入口 主。函 恒证(命甲 为 命、证 为 命甲) 曰 返 证。函 主 为 悖 曰 返 恒证(固、固然)。');
+  assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject mismatched instantiated proof return True vs False`);
+}
+
+// #20.5: Untyped 3-arg buffer-ABI entry defaults to scalar i64 (accepts 返 操, rejects bytes.len(操))
+parity(
+  '#20.5a untyped 3-arg entry returning op directly',
+  '入口 主。函 主(操、址、长) 曰 返 操。',
+  [
+    [7, '', scalar(7)],
+    [42, 'abc', scalar(42)],
+  ],
+);
+for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+  const res = json(mod, 1, '入口 主。函 主(操、址、长) 曰 返 bytes.len(操)。');
+  assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject bytes.len(操) on untyped 3-arg entry (got ${JSON.stringify(res)})`);
+}
+
+// #20.6: promote typed WASM substrate parity (MUST reject untyped ADT fields & untyped params in BOTH stages)
+for (const [label, invalid] of [
+  [
+    '#20.6a promote on ADT with untyped fields 与(1、2)',
+    '入口 主。型 偶 曰 与(甲、乙)。函 主 曰 令 项 曰 promote(与(1、2))、返 配 项 曰 与(甲、乙) 则 加(甲、乙) 止。',
+  ],
+  [
+    '#20.6b promote on untyped parameter 值',
+    '入口 主。函 升试(值) 曰 返 promote(值)。函 主 曰 返 加(升试(42)、零)。',
+  ],
+]) {
+  for (const [mod, tag] of [[rustMod, 'Stage0'], [stage2Mod, 'Stage2']]) {
+    const res = json(mod, 1, invalid);
+    assert.equal(res.error?.code, 'E-TYPE:MISMATCH', `${tag} must reject with E-TYPE:MISMATCH: ${label} (got ${JSON.stringify(res)})`);
+  }
+}
+
+// #20.7: Unsigned i64.lt_u WASM parity on 大(-1, 1) == 1n
+{
+  const { a, b } = parity('#20.7 unsigned 大(-1, 1) == 1n WASM parity', '入口 主。函 主 曰 返 大(-1、一)。', integer(1));
+  assert.equal(run(a.mod), 1n, 'Stage0 大(-1, 1) === 1n');
+  assert.equal(run(b.mod), 1n, 'Stage2 大(-1, 1) === 1n');
+}
+console.log('PASS WEN5-11: All Verifier #20 regressions (#20.1-#20.7: anti-forgery, HOF erasure, Prop alpha-equiv, nested closures, omitted proof ret, untyped 3-arg entry, promote typing, unsigned 大)');
