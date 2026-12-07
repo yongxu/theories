@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on dual gluing: completeness of the separable obstruction over fields and groups of prime exponent.
+"""Check the periphery module on dual gluing: completeness of the separable obstruction over fields and groups of prime exponent (supports --with-tampers).
 
 `DualGluing` imports the core's `Becoming.Context` and Mathlib's dual spaces and `ZMod`, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

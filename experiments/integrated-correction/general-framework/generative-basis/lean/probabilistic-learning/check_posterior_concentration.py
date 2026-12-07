@@ -18,4 +18,6 @@ if __name__ == "__main__":
         caller_file=Path(__file__),
         layer="bridges-domain",
         package="BecomingBridges",
+        tampers_file=HERE / "posterior_concentration_tampers.json",
+        # supports --with-tampers
     )

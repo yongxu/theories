@@ -7,6 +7,7 @@ unrelated error can never falsely pass a tamper check.
 from __future__ import annotations
 
 from pathlib import Path
+import os
 from subprocess import CompletedProcess
 import sys
 import tempfile
@@ -150,6 +151,33 @@ class TestProbabilityClosureTampers(unittest.TestCase):
                 is_root=False,
                 expected=frozenset({"ProbabilityClosure.CausalSCM.t1"}),
             )
+
+    def test_9_rejects_live_lean_confounded_rel_scm(self) -> None:
+        olean_root = os.environ.get("BECOMING_OLEAN_ROOT")
+        extra_path = Path(olean_root) if olean_root else None
+        if extra_path is None:
+            lake_olean = (
+                checker.LEAN_ROOT / ".lake" / "build" / "lib" / "lean" / "ProbabilityClosure" / "CausalCore.olean"
+            )
+            if not lake_olean.is_file():
+                self.skipTest("No compiled ProbabilityClosure.CausalCore.olean available without BECOMING_OLEAN_ROOT")
+        snippet = (
+            "import ProbabilityClosure.CausalCore\n"
+            "open ProbabilityClosure.CausalCore\n"
+            "#check @rel_confounding_refutes_obs_closed_cert\n"
+            "example : DoHelpsEverywhere relConfoundedModel := by\n"
+            "  intro _\n"
+            "  exact ⟨rfl, rfl⟩\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="_fpc2_live_tamper_") as td:
+            p = Path(td) / "NegRelSCM.lean"
+            p.write_text(snippet, encoding="utf-8")
+            proc = checker.run_lean_cmd([str(p)], extra_lean_path=extra_path)
+        combined = proc.stdout + "\n" + proc.stderr
+        self.assertNotEqual(proc.returncode, 0, "Confounded RelSCM unexpectedly satisfied DoHelpsEverywhere!")
+        self.assertIn("rel_confounding_refutes_obs_closed_cert", combined)
+        for bad_err in ("unknown identifier", "unknown constant", "bad import", "object file"):
+            self.assertNotIn(bad_err, combined)
 
 
 if __name__ == "__main__":

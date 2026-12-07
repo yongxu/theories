@@ -38,6 +38,9 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 LEAN_ROOT = HERE.parent
+if str(LEAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(LEAN_ROOT))
+import module_checker as mc  # noqa: E402
 TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 RECEIPT_PATH = HERE / "probability-closure-verification.json"
 
@@ -326,21 +329,16 @@ def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subpro
     env = os.environ.copy()
     threads = env.setdefault("LEAN_NUM_THREADS", "1")
     jobs = threads if threads.isdigit() and int(threads) >= 1 else "1"
-    if extra_lean_path is not None:
-        cmd = [
-            "lake",
-            f"+{TOOLCHAIN}",
-            "env",
-            "sh",
-            "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean -j{jobs} "$@"',
-            "sh",
-            *args,
-        ]
-    else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", f"-j{jobs}", *args]
+    lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else "lean")
+    common_olean = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
+    mpaths = mc.mathlib_path(mc.DEFAULT_MATHLIB_REVISION, TOOLCHAIN)
+    lp_parts = ([str(extra_lean_path)] if extra_lean_path is not None else []) + [
+        str(common_olean),
+        *(str(p) for p in mpaths),
+    ]
+    env["LEAN_PATH"] = ":".join(lp_parts)
     return subprocess.run(
-        cmd,
+        [lean_bin, f"-j{jobs}", *args],
         cwd=str(LEAN_ROOT),
         capture_output=True,
         text=True,
@@ -609,20 +607,22 @@ def verify_all(*, check_only: bool = False, skip_tampers: bool = False) -> dict:
                 expected_theorems=EXPECTED_THEOREMS[mod],
             )
 
-    if not skip_tampers:
-        tamper_script = HERE / "test_probability_closure_tampers.py"
-        require(tamper_script.is_file(), f"Missing tamper suite: {tamper_script}")
-        tp = subprocess.run(
-            [sys.executable, "-B", "-O", "-m", "unittest", str(tamper_script), "-v"],
-            cwd=str(HERE),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        require(
-            tp.returncode == 0,
-            f"Tamper suite failed:\nSTDOUT:\n{tp.stdout}\nSTDERR:\n{tp.stderr}",
-        )
+        if not skip_tampers:
+            tamper_script = HERE / "test_probability_closure_tampers.py"
+            require(tamper_script.is_file(), f"Missing tamper suite: {tamper_script}")
+            tamper_env = {**os.environ, "BECOMING_OLEAN_ROOT": str(build_dir)}
+            tp = subprocess.run(
+                [sys.executable, "-B", "-O", "-m", "unittest", str(tamper_script), "-v"],
+                cwd=str(HERE),
+                env=tamper_env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            require(
+                tp.returncode == 0,
+                f"Tamper suite failed:\nSTDOUT:\n{tp.stdout}\nSTDERR:\n{tp.stderr}",
+            )
 
     total_theorems = sum(m["authored_theorem_count"] for m in modules_report.values())
     total_defs = sum(m["authored_def_count"] for m in modules_report.values())
@@ -641,6 +641,8 @@ def verify_all(*, check_only: bool = False, skip_tampers: bool = False) -> dict:
         ),
         "toolchain": TOOLCHAIN,
         "python_optimize": not __debug__,
+        "tampers_checked": not skip_tampers,
+        "tamper_count": 9 if not skip_tampers else 0,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "source_paths": source_paths,
         "source_sha256": source_sha256,
@@ -671,10 +673,12 @@ def verify_all(*, check_only: bool = False, skip_tampers: bool = False) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify FPC2 ProbabilityClosure Lean 4 package.")
     parser.add_argument("--check-only", action="store_true", help="Validate live sources against committed receipt.")
+    parser.add_argument("--with-tampers", action="store_true", help="Run tamper suite (default unless --skip-tampers).")
     parser.add_argument("--skip-tampers", action="store_true", help="Skip running the tamper test suite.")
     args = parser.parse_args()
+    skip_tampers = bool(args.skip_tampers and not args.with_tampers)
 
-    receipt = verify_all(check_only=args.check_only, skip_tampers=args.skip_tampers)
+    receipt = verify_all(check_only=args.check_only, skip_tampers=skip_tampers)
     s = receipt["summary"]
     print(
         f"ProbabilityClosure CHECK PASSED: {s['module_count']} modules, "

@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_entropy_production",
+      "kind": "source_mutation",
+      "module": "EntropyProduction",
+      "source_rel": "EntropyProduction.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_negative_entropy_production_second_law",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import EntropyProduction\n#check @Becoming.EntropyProduction.passing_balance\n",
+      "body": "import EntropyProduction\nexample : Becoming.EntropyProduction.SecondLaw Becoming.Passing.flow (fun _ _ => (-1 : ℝ)) :=\n  fun _ _ _ => by norm_num\n"
+    }
+  ]
+}

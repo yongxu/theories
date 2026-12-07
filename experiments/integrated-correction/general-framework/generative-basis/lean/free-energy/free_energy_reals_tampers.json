@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_free_energy_reals",
+      "kind": "source_mutation",
+      "module": "FreeEnergyReals",
+      "source_rel": "FreeEnergyReals.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_reversed_term_le",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import FreeEnergyReals\n#check @Becoming.FreeEnergy.term_le\n",
+      "body": "import FreeEnergyReals\nexample {qi pi P : ℝ} (hq : 0 ≤ qi) (hp : 0 ≤ pi) (hs : pi = 0 → qi = 0) (hP : 0 < P) :\n    pi / P - qi < qi * (Real.log pi - Real.log qi - Real.log P) := by\n  linarith [Becoming.FreeEnergy.term_le hq hp hs hP]\n"
+    }
+  ]
+}

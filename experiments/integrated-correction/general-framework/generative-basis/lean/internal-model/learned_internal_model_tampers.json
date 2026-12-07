@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_learned_internal_model",
+      "kind": "source_mutation",
+      "module": "LearnedInternalModel",
+      "source_rel": "LearnedInternalModel.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_zero_of_zero_start_without_prefix",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import LearnedInternalModel\n#check @Becoming.LearnedInternalModel.zero_of_zero_start\n",
+      "body": "import LearnedInternalModel\nexample (r : ℕ → ℝ)\n    (hr : Polynomial.aeval (Becoming.LearnedInternalModel.signalShift ℝ ℝ) (Polynomial.X : Polynomial ℝ) r = 0) :\n    r = 0 :=\n  Becoming.LearnedInternalModel.zero_of_zero_start Polynomial.monic_X hr (fun _ _ => by simp)\n"
+    }
+  ]
+}

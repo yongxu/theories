@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_survival_distinguishability",
+      "kind": "source_mutation",
+      "module": "SurvivalDistinguishability",
+      "source_rel": "SurvivalDistinguishability.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_zero_finrank_krylov_zero",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import SurvivalDistinguishability\n#check @SurvivalDistinguishability.one_le_finrank_krylov_zero\n",
+      "body": "import SurvivalDistinguishability\nexample {S Mode : Type*} [Fintype S] [Nonempty S] (K : Mode → S → S → ℝ) :\n    Module.finrank ℝ (SurvivalDistinguishability.krylovSub K 0) = 0 := by\n  have h := SurvivalDistinguishability.one_le_finrank_krylov_zero K\n  omega\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "target": "RenewalBridge",
+  "cases": [
+    {
+      "name": "reject_axiom_injection",
+      "kind": "source_mutation",
+      "module": "RenewalBridge",
+      "source_rel": "RenewalBridge.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\naxiom _tamper_ax : False\n"
+      },
+      "expect_error": "Disallowed token.*axiom"
+    },
+    {
+      "name": "renewability_not_generated_requires_nonrenewable_start",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RenewalBridge\nopen Generative Generative.Conditional.Renewal\nexample {Kind : Type} {law : ChannelLaw Kind} (H : History law)\n    (start : ¬ Renewable law (H.states 0)) (n : Nat) :\n    ¬ Renewable law (H.states n) :=\n  Becoming.Viability.RenewalBridge.renewability_not_generated H start n\n",
+      "body": "import RenewalBridge\nopen Generative Generative.Conditional.Renewal\nexample {Kind : Type} {law : ChannelLaw Kind} (H : History law)\n    (_start : True) (n : Nat) :\n    ¬ Renewable law (H.states n) :=\n  Becoming.Viability.RenewalBridge.renewability_not_generated H _start n\n"
+    },
+    {
+      "name": "renewable_iff_keepable_requires_keepable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import RenewalBridge\nopen Generative Generative.Conditional.Renewal Becoming.Viability\nexample {Kind : Type} {law : ChannelLaw Kind} {c : Config Kind}\n    (h : Keepable (channelProcess law) Live c) : Renewable law c :=\n  Becoming.Viability.RenewalBridge.renewable_iff_keepable.mpr h\n",
+      "body": "import RenewalBridge\nopen Generative Generative.Conditional.Renewal Becoming.Viability\nexample {Kind : Type} {law : ChannelLaw Kind} {c : Config Kind}\n    (_h : True) : Renewable law c :=\n  Becoming.Viability.RenewalBridge.renewable_iff_keepable.mpr _h\n"
+    }
+  ]
+}
