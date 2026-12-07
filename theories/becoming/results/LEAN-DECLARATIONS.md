@@ -12,7 +12,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 597 | 27,570 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,857 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
 | [Becoming active periphery](lean-declarations/becoming-periphery.md) | 716 | 15,775 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
@@ -160,6 +160,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [BosonSamplingPermanent.lean](lean-declarations/becoming-periphery-part-1.md#module-5e21643bcfcb) | Becoming active periphery |
 | [Boundaries.lean](lean-declarations/becoming-core-part-1.md#module-c3cdcfc6af74) | Becoming pure core |
 | [Boundaries.lean](lean-declarations/becoming-periphery-part-3.md#module-09d4f831dba0) | Becoming active periphery |
+| [BoundariesAndCensus.lean](lean-declarations/becoming-core-part-8.md#module-5401bdf98a4c) | Becoming pure core |
 | [BoundaryAndPerspectiveTraps.lean](lean-declarations/becoming-periphery-part-1.md#module-376611ddfee4) | Becoming active periphery |
 | [BoundaryCalculusCore.lean](lean-declarations/becoming-periphery-part-1.md#module-620c86315b04) | Becoming active periphery |
 | [BoundaryModels.lean](lean-declarations/core-part-1.md#module-5ffb89fcbb01) | Generative core and relational structure |
@@ -268,7 +269,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [CompletionRole.lean](lean-declarations/abstraction.md#module-cd95616611d7) | Abstraction, applicability and constitution |
 | [ComplexNecessity.lean](lean-declarations/becoming-periphery-part-1.md#module-0333a8824a7c) | Becoming active periphery |
 | [ComplexityBarriers.lean](lean-declarations/becoming-periphery-part-2.md#module-6cf8e32de567) | Becoming active periphery |
-| [Composition.lean](lean-declarations/becoming-core-part-2.md#module-46edffc53f68) | Becoming pure core |
+| [Composition.lean](lean-declarations/becoming-core-part-1.md#module-46edffc53f68) | Becoming pure core |
 | [CompositionAsRenormalization.lean](lean-declarations/becoming-periphery-part-3.md#module-5b255ce0d881) | Becoming active periphery |
 | [CompositionalAcquisition.lean](lean-declarations/inquiry.md#module-d84368196389) | Attainable inquiry, contact and process laws |
 | [CompositionalBottleneck.lean](lean-declarations/becoming-periphery-part-5.md#module-10d72a5fde80) | Becoming active periphery |
@@ -292,6 +293,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ConleyListed.lean](lean-declarations/becoming-core-part-2.md#module-079fdb779d3b) | Becoming pure core |
 | [ConleyResolution.lean](lean-declarations/becoming-core-part-2.md#module-d612a9903836) | Becoming pure core |
 | [ConleySplit.lean](lean-declarations/becoming-core-part-2.md#module-91b2e4c812d6) | Becoming pure core |
+| [Connected.lean](lean-declarations/becoming-core-part-8.md#module-ae1ea45b2557) | Becoming pure core |
 | [ConnectedGenerativeModel.lean](lean-declarations/core-part-1.md#module-5fa095440b41) | Generative core and relational structure |
 | [ConnectedModel.lean](lean-declarations/core-part-1.md#module-5c73c09dd045) | Generative core and relational structure |
 | [ConnectionistRecovery.lean](lean-declarations/ethics-part-1.md#module-4b3906aa71e1) | The ethics and the generative direction |
@@ -687,7 +689,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [FiniteAdmission.lean](lean-declarations/abstraction.md#module-910666c286d1) | Abstraction, applicability and constitution |
 | [FiniteBranching.lean](lean-declarations/abstraction.md#module-5f36470a468d) | Abstraction, applicability and constitution |
 | [FiniteBranchingCorrespondence.lean](lean-declarations/abstraction.md#module-48f866de95b4) | Abstraction, applicability and constitution |
-| [FiniteCounting.lean](lean-declarations/becoming-core-part-5.md#module-b77ababf0f59) | Becoming pure core |
+| [FiniteCounting.lean](lean-declarations/becoming-core-part-4.md#module-b77ababf0f59) | Becoming pure core |
 | [FiniteCycles.lean](lean-declarations/becoming-core-part-3.md#module-a7c52e2cf9ca) | Becoming pure core |
 | [FiniteExposureKernel.lean](lean-declarations/learning.md#module-be5433d0f096) | Learning, prediction and dynamics |
 | [FiniteInquiryClassification.lean](lean-declarations/inquiry.md#module-13aee3c0e811) | Attainable inquiry, contact and process laws |
@@ -811,8 +813,8 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [GrammarCourse.lean](lean-declarations/becoming-core-part-3.md#module-cc6fc7f03b4e) | Becoming pure core |
 | [GrammarCrossing.lean](lean-declarations/becoming-core-part-3.md#module-e861b9c79f9d) | Becoming pure core |
 | [GrammarLaws.lean](lean-declarations/becoming-core-part-3.md#module-9ff25be30275) | Becoming pure core |
-| [GrammarMap.lean](lean-declarations/becoming-core-part-4.md#module-3c1996315d3a) | Becoming pure core |
-| [GrammarMapWitnesses.lean](lean-declarations/becoming-core-part-4.md#module-2ff982bc1592) | Becoming pure core |
+| [GrammarMap.lean](lean-declarations/becoming-core-part-3.md#module-3c1996315d3a) | Becoming pure core |
+| [GrammarMapWitnesses.lean](lean-declarations/becoming-core-part-3.md#module-2ff982bc1592) | Becoming pure core |
 | [GrammarPath.lean](lean-declarations/becoming-core-part-4.md#module-f9c8cd7b5a1a) | Becoming pure core |
 | [GrammarReadings.lean](lean-declarations/becoming-core-part-4.md#module-ae9784542ef0) | Becoming pure core |
 | [GrammarRegularity.lean](lean-declarations/becoming-core-part-4.md#module-e198dd2b176a) | Becoming pure core |
@@ -1122,7 +1124,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [MetaCaptureAndBoundaries.lean](lean-declarations/becoming-periphery-part-7.md#module-0dfc5a185e4d) | Becoming active periphery |
 | [MetaComplexityKt.lean](lean-declarations/becoming-periphery-part-7.md#module-d9adb9ee6f65) | Becoming active periphery |
 | [MetaPolarity.lean](lean-declarations/becoming-periphery-part-9.md#module-4799e784eb67) | Becoming active periphery |
-| [Metaethics.lean](lean-declarations/becoming-core-part-6.md#module-f7356ff23b30) | Becoming pure core |
+| [Metaethics.lean](lean-declarations/becoming-core-part-5.md#module-f7356ff23b30) | Becoming pure core |
 | [MetamathematicalMinimalBasis.lean](lean-declarations/becoming-periphery-part-5.md#module-934752986862) | Becoming active periphery |
 | [Metatheory.lean](lean-declarations/becoming-periphery-part-3.md#module-913fe189e917) | Becoming active periphery |
 | [MindAndContext.lean](lean-declarations/becoming-periphery-part-9.md#module-cf1c77411257) | Becoming active periphery |
@@ -1130,13 +1132,13 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [MinimalGenerators.lean](lean-declarations/becoming-periphery-part-9.md#module-5e7dfed0b40f) | Becoming active periphery |
 | [MirrorSteeringCapture.lean](lean-declarations/becoming-periphery-part-8.md#module-efc8b72f4f57) | Becoming active periphery |
 | [MixedTradeoffScale.lean](lean-declarations/becoming-periphery-part-6.md#module-6a85f9a5dbdc) | Becoming active periphery |
-| [Modal.lean](lean-declarations/becoming-core-part-5.md#module-bf75b660ff87) | Becoming pure core |
-| [ModalAgents.lean](lean-declarations/becoming-core-part-6.md#module-0d43c4c00e4f) | Becoming pure core |
+| [Modal.lean](lean-declarations/becoming-core-part-4.md#module-bf75b660ff87) | Becoming pure core |
+| [ModalAgents.lean](lean-declarations/becoming-core-part-5.md#module-0d43c4c00e4f) | Becoming pure core |
 | [ModelRevision.lean](lean-declarations/inquiry.md#module-a4bb88f1170d) | Attainable inquiry, contact and process laws |
 | [ModelRevisionCases.lean](lean-declarations/inquiry.md#module-f1251e5ef2f2) | Attainable inquiry, contact and process laws |
 | [ModelSoundness.lean](lean-declarations/becoming-periphery-part-3.md#module-1f725ae45f91) | Becoming active periphery |
-| [ModelStatements.lean](lean-declarations/becoming-core-part-6.md#module-3a2867fad40b) | Becoming pure core |
-| [MoveFormation.lean](lean-declarations/becoming-core-part-6.md#module-28e8b4c3f5e5) | Becoming pure core |
+| [ModelStatements.lean](lean-declarations/becoming-core-part-5.md#module-3a2867fad40b) | Becoming pure core |
+| [MoveFormation.lean](lean-declarations/becoming-core-part-5.md#module-28e8b4c3f5e5) | Becoming pure core |
 | [MoveOutcomeProcesses.lean](lean-declarations/becoming-core-part-6.md#module-bf4b488e61c2) | Becoming pure core |
 | [MovingFeatureCone.lean](lean-declarations/becoming-periphery-part-6.md#module-f2e1e24a1b6a) | Becoming active periphery |
 | [MovingWholes.lean](lean-declarations/becoming-core-part-6.md#module-5a1678869197) | Becoming pure core |
@@ -1311,20 +1313,20 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [PartialObsSynthesisCoupling.lean](lean-declarations/becoming-periphery-part-2.md#module-53dee664f3fb) | Becoming active periphery |
 | [PartialObsSynthesisTheory.lean](lean-declarations/becoming-periphery-part-2.md#module-2913e0f0e85e) | Becoming active periphery |
 | [PartialObsSynthesisWitnesses.lean](lean-declarations/becoming-periphery-part-2.md#module-eb46bcde8563) | Becoming active periphery |
-| [PartialReadout.lean](lean-declarations/becoming-core-part-7.md#module-177cad249c62) | Becoming pure core |
+| [PartialReadout.lean](lean-declarations/becoming-core-part-6.md#module-177cad249c62) | Becoming pure core |
 | [PartialRegimeTransition.lean](lean-declarations/other.md#module-5a3139fb2b49) | Other formal studies |
 | [PartialTrace.lean](lean-declarations/becoming-periphery-part-8.md#module-13bfc6e2bb20) | Becoming active periphery |
-| [Parting.lean](lean-declarations/becoming-core-part-7.md#module-cfce0a952f3b) | Becoming pure core |
+| [Parting.lean](lean-declarations/becoming-core-part-6.md#module-cfce0a952f3b) | Becoming pure core |
 | [PassThroughBoundary.lean](lean-declarations/becoming-periphery-part-3.md#module-c043dec6eb70) | Becoming active periphery |
-| [PassThroughDiscovery.lean](lean-declarations/becoming-core-part-7.md#module-0c036a167591) | Becoming pure core |
+| [PassThroughDiscovery.lean](lean-declarations/becoming-core-part-6.md#module-0c036a167591) | Becoming pure core |
 | [PassThroughLens.lean](lean-declarations/becoming-periphery-part-1.md#module-fdcdab6ee5ff) | Becoming active periphery |
 | [PassThroughWaldBridge.lean](lean-declarations/becoming-periphery-part-2.md#module-6bc3eda26799) | Becoming active periphery |
-| [PassingOn.lean](lean-declarations/becoming-core-part-7.md#module-548e67c88852) | Becoming pure core |
+| [PassingOn.lean](lean-declarations/becoming-core-part-6.md#module-548e67c88852) | Becoming pure core |
 | [PatientConcern.lean](lean-declarations/concern.md#module-5ad0b8e8fd94) | Concern and shared activity |
-| [PatternPassing.lean](lean-declarations/becoming-core-part-7.md#module-d0eea37890b9) | Becoming pure core |
+| [PatternPassing.lean](lean-declarations/becoming-core-part-6.md#module-d0eea37890b9) | Becoming pure core |
 | [PauliCompatibility.lean](lean-declarations/becoming-periphery-part-8.md#module-f5833dea40ab) | Becoming active periphery |
 | [PendingTaskApplicability.lean](lean-declarations/other.md#module-2d39360c8f48) | Other formal studies |
-| [PerfectInTurn.lean](lean-declarations/becoming-core-part-7.md#module-6935f67cc48c) | Becoming pure core |
+| [PerfectInTurn.lean](lean-declarations/becoming-core-part-6.md#module-6935f67cc48c) | Becoming pure core |
 | [PerfectStopping.lean](lean-declarations/becoming-core-part-7.md#module-85bbc8b56508) | Becoming pure core |
 | [PerformativeCoadaptation.lean](lean-declarations/becoming-periphery-part-9.md#module-4d91f0e98632) | Becoming active periphery |
 | [PerformativeRecognition.lean](lean-declarations/becoming-core-part-7.md#module-887200e5b94a) | Becoming pure core |
@@ -1403,7 +1405,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Pragmatics.lean](lean-declarations/becoming-periphery-part-3.md#module-96a731ce20a7) | Becoming active periphery |
 | [PreAsymmetryLockAndC1.lean](lean-declarations/becoming-periphery-part-5.md#module-bcf513df14e0) | Becoming active periphery |
 | [PrecisionAndEoS.lean](lean-declarations/becoming-periphery-part-6.md#module-64f9fd87262a) | Becoming active periphery |
-| [PredicateIteration.lean](lean-declarations/becoming-core-part-5.md#module-eb1fe5f17281) | Becoming pure core |
+| [PredicateIteration.lean](lean-declarations/becoming-core-part-4.md#module-eb1fe5f17281) | Becoming pure core |
 | [PredictionAction.lean](lean-declarations/shared.md#module-ed1c7c0f33b2) | Organizational formation through revisable evaluation |
 | [PredictionContract.lean](lean-declarations/becoming-periphery-part-5.md#module-3ac800e4be4e) | Becoming active periphery |
 | [PredictionOverlap.lean](lean-declarations/learning.md#module-3c954998b7e7) | Learning, prediction and dynamics |
@@ -1539,10 +1541,10 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [RecursiveSelection.lean](lean-declarations/other.md#module-10f5394663dc) | Other formal studies |
 | [RecursiveSelectionInheritance.lean](lean-declarations/ethics-part-1.md#module-177504233211) | The ethics and the generative direction |
 | [RecursiveSelectionInheritanceAudit.lean](lean-declarations/ethics-part-1.md#module-0f28a5ad9488) | The ethics and the generative direction |
-| [ReferencePlan.lean](lean-declarations/becoming-core-part-8.md#module-ecc38510a9c9) | Becoming pure core |
-| [ReferencePlanTraces.lean](lean-declarations/becoming-core-part-8.md#module-79a1789abc49) | Becoming pure core |
+| [ReferencePlan.lean](lean-declarations/becoming-core-part-7.md#module-ecc38510a9c9) | Becoming pure core |
+| [ReferencePlanTraces.lean](lean-declarations/becoming-core-part-7.md#module-79a1789abc49) | Becoming pure core |
 | [RefinedReadingPartitions.lean](lean-declarations/becoming-periphery-part-5.md#module-94953d25a843) | Becoming active periphery |
-| [Refinement.lean](lean-declarations/becoming-core-part-8.md#module-764115c55a45) | Becoming pure core |
+| [Refinement.lean](lean-declarations/becoming-core-part-7.md#module-764115c55a45) | Becoming pure core |
 | [ReflectiveCaptureAndOpenFuture.lean](lean-declarations/becoming-periphery-part-2.md#module-c981480dd63e) | Becoming active periphery |
 | [ReflectiveCaptureAndOpenFutureClocks.lean](lean-declarations/becoming-periphery-part-2.md#module-1fdd8c9c9cf7) | Becoming active periphery |
 | [ReflectiveCaptureAndOpenFutureOpenFuture.lean](lean-declarations/becoming-periphery-part-3.md#module-11bfbfc22cc8) | Becoming active periphery |
@@ -1550,7 +1552,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ReflectiveCaptureAndOpenFutureWitnesses.lean](lean-declarations/becoming-periphery-part-3.md#module-640d39b0030d) | Becoming active periphery |
 | [ReflectiveIdentity.lean](lean-declarations/core-part-2.md#module-32c02c3969d5) | Generative core and relational structure |
 | [ReflexiveEpistemicGame.lean](lean-declarations/becoming-periphery-part-8.md#module-ad3ada0985f2) | Becoming active periphery |
-| [ReflexivePrediction.lean](lean-declarations/becoming-core-part-8.md#module-423338402f58) | Becoming pure core |
+| [ReflexivePrediction.lean](lean-declarations/becoming-core-part-7.md#module-423338402f58) | Becoming pure core |
 | [ReformEvidence.lean](lean-declarations/ethics-part-2.md#module-9070992536ea) | The ethics and the generative direction |
 | [ReformInquiry.lean](lean-declarations/ethics-part-2.md#module-9c685755d896) | The ethics and the generative direction |
 | [RegeneratingPersistence.lean](lean-declarations/core-part-2.md#module-d8a479331a75) | Generative core and relational structure |
@@ -1696,7 +1698,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [SampledFixation.lean](lean-declarations/becoming-core-part-8.md#module-e4ac11d64d76) | Becoming pure core |
 | [SampledGenerations.lean](lean-declarations/becoming-core-part-8.md#module-62146c8a7fc4) | Becoming pure core |
 | [SampledSelection.lean](lean-declarations/becoming-core-part-8.md#module-6de84bf27726) | Becoming pure core |
-| [Sampling.lean](lean-declarations/becoming-core-part-8.md#module-ec60746f9d0b) | Becoming pure core |
+| [Sampling.lean](lean-declarations/becoming-core-part-9.md#module-ec60746f9d0b) | Becoming pure core |
 | [ScaleCondensation.lean](lean-declarations/becoming-periphery-part-6.md#module-3a557563df07) | Becoming active periphery |
 | [ScaleCondensationTheory.lean](lean-declarations/becoming-periphery-part-6.md#module-c8e9eb461820) | Becoming active periphery |
 | [ScaleCondensationWalls.lean](lean-declarations/becoming-periphery-part-6.md#module-9e5e6cf6186d) | Becoming active periphery |

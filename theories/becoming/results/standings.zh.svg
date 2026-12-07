@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 964" width="960" height="964" role="img" aria-labelledby="standings-title standings-desc" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
 <title id="standings-title">117 项核心声明与文法之律</title>
-<desc id="standings-desc">每个方块是一项核心声明，即覆盖文件的某一行列为核心的一个 Lean 陈述（其 17 行，即阶段、分化、领域，共列 126 个核心行，其中九项声明列了两次，故为 117 项不同的声明），按其相对于根之边（单一之根所达到之处）的位置排列（08 §7）。16 项被读作文法之律的情形，12 项被读作一个根形式的一步，在一个所述的假设之下；其余或为计数，位于文法以下，或处于一个指明的距离，各有其理由。</desc>
+<desc id="standings-desc">每个方块是一项核心声明，即覆盖文件的某一行列为核心的一个 Lean 陈述（其 17 行，即阶段、分化、领域，共列 126 个核心行，其中九项声明列了两次，故为 117 项不同的声明），按其相对于根之边（单一之根所达到之处）的位置排列（08 §7）。16 项被读作文法之律的情形，19 项被读作一个根形式的一步，在一个所述的假设之下；其余或为计数，位于文法以下，或处于一个指明的距离，各有其理由。</desc>
 <rect x="0.5" y="0.5" width="959" height="963" rx="10" fill="#fcfcfb" stroke="#d6d3d1"/>
 <text x="24" y="40" font-size="22" font-weight="bold" text-anchor="start" fill="#1c1917">117 项核心声明与文法之律</text>
 <text x="24" y="64" font-size="14" text-anchor="start" fill="#57534e">每个方块是一项核心声明，即覆盖文件的某一行列为核心的一个 Lean 陈述（其 17 行，即阶段、分化、领域，</text>
 <text x="24" y="82" font-size="14" text-anchor="start" fill="#57534e">共列 126 个核心行，其中九项声明列了两次，故为 117 项不同的声明），按其相对于根之边（单一之根所达</text>
-<text x="24" y="100" font-size="14" text-anchor="start" fill="#57534e">到之处）的位置排列（08 §7）。16 项被读作文法之律的情形，12 项被读作一个根形式的一步，在一个所述</text>
+<text x="24" y="100" font-size="14" text-anchor="start" fill="#57534e">到之处）的位置排列（08 §7）。16 项被读作文法之律的情形，19 项被读作一个根形式的一步，在一个所述</text>
 <text x="24" y="118" font-size="14" text-anchor="start" fill="#57534e">的假设之下；其余或为计数，位于文法以下，或处于一个指明的距离，各有其理由。</text>
 <rect x="24" y="154" width="12" height="12" rx="1.5" fill="#1c1917" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="154" width="12" height="12" rx="1.5" fill="#1c1917" stroke="#57534e" stroke-width="0.6"/>
@@ -40,7 +40,14 @@
 <rect x="159" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
 <rect x="174" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
 <rect x="189" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="271" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">12 项在一个所述的假设之下</text>
+<rect x="204" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="219" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="234" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="249" y="260" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="24" y="275" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="39" y="275" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<rect x="54" y="275" width="12" height="12" rx="1.5" fill="#57534e" stroke="#57534e" stroke-width="0.6"/>
+<text x="286" y="271" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">19 项在一个所述的假设之下</text>
 <text x="286" y="289" font-size="14" text-anchor="start" fill="#57534e">在各自一步上的根形式（每个假设在有限见证上非冗余且唯由定义满足）</text>
 <text x="286" y="307" font-size="14" text-anchor="start" fill="#1c1917">例如 GroupEnding.Flow.all_end：一代的每个成员都不活跃时，例如每个组都依存于同</text>
 <text x="286" y="325" font-size="14" text-anchor="start" fill="#1c1917">一个遭遇共同过度的条件，下一代为空</text>
@@ -55,7 +62,7 @@
 <text x="286" y="395" font-size="14" text-anchor="start" fill="#1c1917">例如 RelativePosition.rise_needs_fall，其记录中律的话：没有一个变化使每个部分</text>
 <text x="286" y="413" font-size="14" text-anchor="start" fill="#1c1917">的位置都升；一个部分升需要另一部分降</text>
 <line x1="24" y1="430" x2="936" y2="430" stroke="#e7e5e4"/>
-<text x="24" y="450" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">83 项处于一个指明的距离，各有其理由</text>
+<text x="24" y="450" font-size="16" font-weight="bold" text-anchor="start" fill="#1c1917">76 项处于一个指明的距离，各有其理由</text>
 <rect x="24" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="54" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
@@ -72,9 +79,7 @@
 <rect x="219" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="234" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="249" y="466" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="24" y="481" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="39" y="481" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="477" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">18 项相连</text>
+<text x="286" y="477" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">16 项相连</text>
 <text x="286" y="495" font-size="14" text-anchor="start" fill="#57534e">达到文法之律，却未被宣告为其中某一条的情形</text>
 <rect x="24" y="514" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="514" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
@@ -136,24 +141,19 @@
 <rect x="84" y="604" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="99" y="604" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="114" y="604" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="129" y="604" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="615" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">8 项在一个被表示的模型上</text>
+<text x="286" y="615" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">7 项在一个被表示的模型上</text>
 <text x="286" y="633" font-size="14" text-anchor="start" fill="#57534e">是表示，不是推导</text>
 <rect x="24" y="652" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="39" y="652" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <rect x="54" y="652" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
 <text x="286" y="663" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">3 项在其自身的载体上</text>
-<rect x="24" y="682" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="693" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">1 项为其模型之律</text>
-<rect x="24" y="712" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="39" y="712" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<rect x="54" y="712" width="12" height="12" rx="1.5" fill="#e7e5e4" stroke="#57534e" stroke-width="0.6"/>
-<text x="286" y="723" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">3 项保持意义为自由</text>
+<text x="286" y="693" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">0 项为其模型之律</text>
+<text x="286" y="723" font-size="15" font-weight="bold" text-anchor="start" fill="#1c1917">0 项保持意义为自由</text>
 <text x="286" y="741" font-size="14" text-anchor="start" fill="#57534e">如第七章所意图</text>
 <text x="24" y="768" font-size="13" text-anchor="start" fill="#57534e">指明的距离说的是一项声明为何不被读作文法之律的情形；根之边的记录并不表明有距离就是缺口或失败。排序结果</text>
 <text x="24" y="785" font-size="13" text-anchor="start" fill="#57534e">所取的假设，即延续条件与各自所取的对次序的要求（许多取 C，方向所取的是 J1 与 J2，另一些取自我关切），</text>
 <text x="24" y="802" font-size="13" text-anchor="start" fill="#57534e">不在其中：它们都不在根之边上。</text>
-<text x="24" y="823" font-size="13" text-anchor="start" fill="#57534e">每项声明的位置见根之边的记录（one-root-to-its-edge）：61 项有文字的依据，在其数据中，其余 56 项是规则</text>
+<text x="24" y="823" font-size="13" text-anchor="start" fill="#57534e">每项声明的位置见根之边的记录（one-root-to-its-edge）：78 项有文字的依据，在其数据中，其余 39 项是规则</text>
 <text x="24" y="840" font-size="13" text-anchor="start" fill="#57534e">所给的标签；凡其律中列有某项声明的记录，其页面印出该声明的位置及其所依。08 §7 的表对“陈述中有平衡”（附</text>
 <text x="24" y="857" font-size="13" text-anchor="start" fill="#57534e">一例）、“依于数量”“为其模型之律”三类未列理由，并依 F5 已核验的项定出在一个被表示的模型上的 15 项与在其</text>
 <text x="24" y="874" font-size="13" text-anchor="start" fill="#57534e">自身的载体上的 6 项：这些项是各由一条律所带、在一个被表示的模型上或在该行自身的载体上陈述该律之记录中</text>
