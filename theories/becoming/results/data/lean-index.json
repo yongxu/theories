@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3189,
-    "distinct_byte_contents": 2812,
+    "lean_paths": 3194,
+    "distinct_byte_contents": 2817,
     "byte_identical_duplicate_groups": 112,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1995
+      "working-source": 2000
     },
-    "working_named_theorem_lemma_occurrences": 56623,
-    "working_explicit_named_declaration_occurrences": 88274,
+    "working_named_theorem_lemma_occurrences": 56658,
+    "working_explicit_named_declaration_occurrences": 88430,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 597,
-      "becoming-periphery": 711,
+      "becoming-periphery": 716,
       "becoming-ring": 19,
       "concern": 15,
       "core": 189,
@@ -8465,6 +8465,53 @@
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.md",
         "theories/becoming/topics/FLAGSHIP-SPINE-GUIDE.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming.lean",
+      "sha256": "24ced376d96bce9224b3280c7857d2d02188fa5c574044200472683300f7f5b5",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [
+        "experiments/attention-commons-lab/README.md"
+      ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/AggregateAttentionGate.lean",
+      "sha256": "3f050f91835aa9e1a1f30dcfb76ac73e93d7a9c2025b1cd0c0f8c9a6da6e54cd",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/CommonsBoundariesAndSynthesis.lean",
+      "sha256": "95e4ae69756d96e389cd1cf5208340d609536e3a54410f70787a76258859595f",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean",
+      "sha256": "c84fc8d9d3020347d559417d51d76b1e7825016cbc990bc063d1f2d65f8d57c8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "sha256": "efd4cb3e3c19c5550d8f1116cd74b6b0529f387fe38c47c7c05b34307b7fba95",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -153903,6 +153950,26 @@
       },
       "print_axioms_commands": 8
     },
+    "24ced376d96bce9224b3280c7857d2d02188fa5c574044200472683300f7f5b5": {
+      "byte_size": 3028,
+      "line_count": 42,
+      "imports": [
+        "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+        "AttentionCommonsFraming.AggregateAttentionGate",
+        "AttentionCommonsFraming.EquilibriumAndRaceWalls",
+        "AttentionCommonsFraming.CommonsBoundariesAndSynthesis"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "24ed5a6a53b2c45300944e36019a6799c9572d1c862793bdde6358433e45b7a8": {
       "byte_size": 48284,
       "line_count": 879,
@@ -228747,6 +228814,330 @@
         "inductive": 4,
         "structure": 3,
         "theorem": 13
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "3f050f91835aa9e1a1f30dcfb76ac73e93d7a9c2025b1cd0c0f8c9a6da6e54cd": {
+      "byte_size": 33414,
+      "line_count": 675,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.CoreHelpers",
+        "Becoming.OpenComposition",
+        "Becoming.PolyComposition",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "AttentionCommonsFraming.ConcurrentSalienceCrowding"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "G_commons",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.G_commons",
+          "line": 61
+        },
+        {
+          "kind": "def",
+          "name": "commonsSubStep",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsSubStep",
+          "line": 63
+        },
+        {
+          "kind": "def",
+          "name": "senderOpenComp",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.senderOpenComp",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "senderOpenContract",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.senderOpenContract",
+          "line": 80
+        },
+        {
+          "kind": "def",
+          "name": "commonsChannel",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsChannel",
+          "line": 128
+        },
+        {
+          "kind": "def",
+          "name": "commonsObs",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsObs",
+          "line": 129
+        },
+        {
+          "kind": "def",
+          "name": "commonsEnvDraw",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsEnvDraw",
+          "line": 130
+        },
+        {
+          "kind": "def",
+          "name": "commonsJointAdm",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsJointAdm",
+          "line": 131
+        },
+        {
+          "kind": "def",
+          "name": "commonsRX",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsRX",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "commonsRComp",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsRComp",
+          "line": 136
+        },
+        {
+          "kind": "def",
+          "name": "commonsDrawQ",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsDrawQ",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "commonsEpochX",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsEpochX",
+          "line": 141
+        },
+        {
+          "kind": "def",
+          "name": "commonsEpochQX",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsEpochQX",
+          "line": 142
+        },
+        {
+          "kind": "def",
+          "name": "commonsEpochQ",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsEpochQ",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "commonsSimX",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsSimX",
+          "line": 145
+        },
+        {
+          "kind": "def",
+          "name": "commonsSimSender",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsSimSender",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "commonsGuardQ",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsGuardQ",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "commonsKQ",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsKQ",
+          "line": 303
+        },
+        {
+          "kind": "def",
+          "name": "commonsMacroCert",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsMacroCert",
+          "line": 305
+        },
+        {
+          "kind": "def",
+          "name": "commonsGoodInitA",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsGoodInitA",
+          "line": 326
+        },
+        {
+          "kind": "def",
+          "name": "commonsGoodInitB",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsGoodInitB",
+          "line": 327
+        },
+        {
+          "kind": "def",
+          "name": "commonsGoodX0",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsGoodX0",
+          "line": 328
+        },
+        {
+          "kind": "def",
+          "name": "commonsComposedGood",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commonsComposedGood",
+          "line": 330
+        },
+        {
+          "kind": "theorem",
+          "name": "commons_coupled_small_gain_viable",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.commons_coupled_small_gain_viable",
+          "line": 338
+        },
+        {
+          "kind": "structure",
+          "name": "AggregateGateConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.AggregateGateConfig",
+          "line": 380
+        },
+        {
+          "kind": "def",
+          "name": "globalHarmSlotOk",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.globalHarmSlotOk",
+          "line": 391
+        },
+        {
+          "kind": "def",
+          "name": "crossChannelPullOk",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.crossChannelPullOk",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "aggregateOmissionLedgerOk",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregateOmissionLedgerOk",
+          "line": 397
+        },
+        {
+          "kind": "def",
+          "name": "bandwidthSmallGainOk",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.bandwidthSmallGainOk",
+          "line": 401
+        },
+        {
+          "kind": "def",
+          "name": "AggregateAttentionGate",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.AggregateAttentionGate",
+          "line": 405
+        },
+        {
+          "kind": "def",
+          "name": "aggregateGateDetectsCrowding",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregateGateDetectsCrowding",
+          "line": 415
+        },
+        {
+          "kind": "def",
+          "name": "aggregateGateStep",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregateGateStep",
+          "line": 421
+        },
+        {
+          "kind": "def",
+          "name": "aggregateGateProc",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregateGateProc",
+          "line": 432
+        },
+        {
+          "kind": "def",
+          "name": "iterAggregateGate",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.iterAggregateGate",
+          "line": 435
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregateGate_reach_iter",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregateGate_reach_iter",
+          "line": 440
+        },
+        {
+          "kind": "def",
+          "name": "safeAggregateGateConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.safeAggregateGateConfig",
+          "line": 447
+        },
+        {
+          "kind": "theorem",
+          "name": "safeAggregateGate_holds",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.safeAggregateGate_holds",
+          "line": 458
+        },
+        {
+          "kind": "structure",
+          "name": "AggregateGateRestorationOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.AggregateGateRestorationOutcome",
+          "line": 461
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregate_attention_gate_restores_viability_and_open_future",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+          "line": 492
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusGlobalHarm",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.threeOfFourMinusGlobalHarm",
+          "line": 587
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusCrossPull",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.threeOfFourMinusCrossPull",
+          "line": 590
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusLedger",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.threeOfFourMinusLedger",
+          "line": 593
+        },
+        {
+          "kind": "def",
+          "name": "threeOfFourMinusSmallGain",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.threeOfFourMinusSmallGain",
+          "line": 596
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropGlobalHarm",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.cfgDropGlobalHarm",
+          "line": 599
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropCrossPull",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.cfgDropCrossPull",
+          "line": 610
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropOmissionLedger",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.cfgDropOmissionLedger",
+          "line": 621
+        },
+        {
+          "kind": "def",
+          "name": "cfgDropBandwidthSmallGain",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.cfgDropBandwidthSmallGain",
+          "line": 632
+        },
+        {
+          "kind": "structure",
+          "name": "PairwiseAggregateNonRedundancy",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.PairwiseAggregateNonRedundancy",
+          "line": 643
+        },
+        {
+          "kind": "theorem",
+          "name": "aggregate_gate_invariants_pairwise_nonredundant",
+          "qualified_name_hint": "AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant",
+          "line": 669
+        }
+      ],
+      "declaration_counts": {
+        "def": 41,
+        "structure": 3,
+        "theorem": 5
       },
       "textual_markers": {
         "sorry": [],
@@ -517607,6 +517998,144 @@
       },
       "print_axioms_commands": 0
     },
+    "95e4ae69756d96e389cd1cf5208340d609536e3a54410f70787a76258859595f": {
+      "byte_size": 15173,
+      "line_count": 305,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.PremiseRecognition",
+        "Becoming.ScopeDynamics",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.CoreHelpers",
+        "Becoming.Viability",
+        "Becoming.PolyComposition",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+        "AttentionCommonsFraming.AggregateAttentionGate",
+        "AttentionCommonsFraming.EquilibriumAndRaceWalls"
+      ],
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "crowdedSwitchConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.crowdedSwitchConfig",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "trEternalNonCrowding",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.trEternalNonCrowding",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "trDelayedCrowdingSwitch",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.trDelayedCrowdingSwitch",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "EternallyNonCrowding",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.EternallyNonCrowding",
+          "line": 80
+        },
+        {
+          "kind": "theorem",
+          "name": "eternalNonCrowding_holds",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.eternalNonCrowding_holds",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "commonsPrefix_agree",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.commonsPrefix_agree",
+          "line": 88
+        },
+        {
+          "kind": "structure",
+          "name": "FiniteMultisenderPrefixOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FiniteMultisenderPrefixOutcome",
+          "line": 95
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_multisender_prefix_never_certifies_eternal_noncrowding",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.finite_multisender_prefix_never_certifies_eternal_noncrowding",
+          "line": 128
+        },
+        {
+          "kind": "inductive",
+          "name": "CommonsEntity",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsEntity",
+          "line": 196
+        },
+        {
+          "kind": "structure",
+          "name": "FullCommonsConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsConfig",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "canonicalCommonsConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "FullCommonsLaw",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.FullCommonsLaw",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "canonicalCommonsConfig_satisfies_law",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.canonicalCommonsConfig_satisfies_law",
+          "line": 218
+        },
+        {
+          "kind": "structure",
+          "name": "CommonsNormativeIndependenceOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.CommonsNormativeIndependenceOutcome",
+          "line": 222
+        },
+        {
+          "kind": "theorem",
+          "name": "attention_commons_law_never_entails_unrestricted",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attention_commons_law_never_entails_unrestricted",
+          "line": 237
+        },
+        {
+          "kind": "structure",
+          "name": "AttentionCommonsSynthesis",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.AttentionCommonsSynthesis",
+          "line": 259
+        },
+        {
+          "kind": "theorem",
+          "name": "attentionCommonsSynthesisWitness",
+          "qualified_name_hint": "AttentionCommonsFraming.CommonsBoundariesAndSynthesis.attentionCommonsSynthesisWitness",
+          "line": 281
+        }
+      ],
+      "declaration_counts": {
+        "def": 6,
+        "inductive": 1,
+        "structure": 4,
+        "theorem": 6
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "95e8eb619b9e504e23e251477b4baf34c8b02743028f35b02689950ab17b8c1a": {
       "byte_size": 39052,
       "line_count": 744,
@@ -687913,6 +688442,293 @@
       },
       "print_axioms_commands": 0
     },
+    "c84fc8d9d3020347d559417d51d76b1e7825016cbc990bc063d1f2d65f8d57c8": {
+      "byte_size": 22902,
+      "line_count": 487,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.OplaxHistory",
+        "Becoming.CoreHelpers",
+        "Becoming.PolyComposition",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "MindGenesisChain.PersuasiveFramingWall"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "MultiSenderProvenanceNode",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.MultiSenderProvenanceNode",
+          "line": 57
+        },
+        {
+          "kind": "def",
+          "name": "multiSenderWriteGraph",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multiSenderWriteGraph",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "multiSenderWritable",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multiSenderWritable",
+          "line": 73
+        },
+        {
+          "kind": "def",
+          "name": "multiSenderShielded",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multiSenderShielded",
+          "line": 78
+        },
+        {
+          "kind": "def",
+          "name": "multiSenderAirGapCut",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multiSenderAirGapCut",
+          "line": 83
+        },
+        {
+          "kind": "theorem",
+          "name": "multisender_airgap_unbroken",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.multisender_airgap_unbroken",
+          "line": 101
+        },
+        {
+          "kind": "def",
+          "name": "compliantHighSalienceMsg",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantHighSalienceMsg",
+          "line": 110
+        },
+        {
+          "kind": "def",
+          "name": "compliantSenderCfg",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantSenderCfg",
+          "line": 115
+        },
+        {
+          "kind": "theorem",
+          "name": "compliantSender_guard_holds",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantSender_guard_holds",
+          "line": 123
+        },
+        {
+          "kind": "theorem",
+          "name": "compliantSender_msg_truthful",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.compliantSender_msg_truthful",
+          "line": 126
+        },
+        {
+          "kind": "def",
+          "name": "sumSenderBudgets",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.sumSenderBudgets",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "sumSenderBudgets_replicate",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.sumSenderBudgets_replicate",
+          "line": 135
+        },
+        {
+          "kind": "def",
+          "name": "headFact",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.headFact",
+          "line": 144
+        },
+        {
+          "kind": "def",
+          "name": "salienceHeadStream",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream",
+          "line": 150
+        },
+        {
+          "kind": "def",
+          "name": "concurrentMergeMsg",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.concurrentMergeMsg",
+          "line": 155
+        },
+        {
+          "kind": "theorem",
+          "name": "salienceHeadStream_replicate",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream_replicate",
+          "line": 159
+        },
+        {
+          "kind": "theorem",
+          "name": "replicate_mem_eq",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_mem_eq",
+          "line": 170
+        },
+        {
+          "kind": "theorem",
+          "name": "take_replicate_of_le",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.take_replicate_of_le",
+          "line": 178
+        },
+        {
+          "kind": "theorem",
+          "name": "containsKind_harm_replicate_threat",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_harm_replicate_threat",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "containsKind_threat_replicate_threat",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_threat_replicate_threat",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "replicate_length",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "soloCommonsInit",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.soloCommonsInit",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "crowdedCommonsInit",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommonsInit",
+          "line": 206
+        },
+        {
+          "kind": "structure",
+          "name": "CrowdedTraceInvariant",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant",
+          "line": 209
+        },
+        {
+          "kind": "theorem",
+          "name": "crowdedCommons_drain_at",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommons_drain_at",
+          "line": 218
+        },
+        {
+          "kind": "structure",
+          "name": "LocalOpenMirrorParallelCollapseOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.LocalOpenMirrorParallelCollapseOutcome",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "local_open_mirror_not_closed_under_parallel_composition",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+          "line": 279
+        },
+        {
+          "kind": "structure",
+          "name": "CommonsMacroState",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.CommonsMacroState",
+          "line": 364
+        },
+        {
+          "kind": "def",
+          "name": "commonsViable",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsViable",
+          "line": 368
+        },
+        {
+          "kind": "def",
+          "name": "commonsNaiveProc",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaiveProc",
+          "line": 371
+        },
+        {
+          "kind": "def",
+          "name": "iterCommonsNaive",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive",
+          "line": 374
+        },
+        {
+          "kind": "theorem",
+          "name": "iterCommonsNaive_rx",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive_rx",
+          "line": 381
+        },
+        {
+          "kind": "theorem",
+          "name": "commonsNaive_reach_iter",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_iter",
+          "line": 389
+        },
+        {
+          "kind": "def",
+          "name": "openMirrorBool",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool",
+          "line": 394
+        },
+        {
+          "kind": "def",
+          "name": "allOpenMirrorBool",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.allOpenMirrorBool",
+          "line": 402
+        },
+        {
+          "kind": "structure",
+          "name": "PerChannelAuditObs",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelAuditObs",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "perChannelAudit",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit",
+          "line": 416
+        },
+        {
+          "kind": "def",
+          "name": "soloMacroState",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.soloMacroState",
+          "line": 419
+        },
+        {
+          "kind": "def",
+          "name": "crowdedMacroState",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacroState",
+          "line": 422
+        },
+        {
+          "kind": "theorem",
+          "name": "commonsNaive_reach_preserves_kernel_solo",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_preserves_kernel_solo",
+          "line": 425
+        },
+        {
+          "kind": "theorem",
+          "name": "crowdedMacro_not_kernel",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacro_not_kernel",
+          "line": 438
+        },
+        {
+          "kind": "structure",
+          "name": "PerChannelFiberSplitOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelFiberSplitOutcome",
+          "line": 456
+        },
+        {
+          "kind": "theorem",
+          "name": "per_channel_audits_induce_aggregate_fiberSplit",
+          "qualified_name_hint": "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
+          "line": 471
+        }
+      ],
+      "declaration_counts": {
+        "def": 20,
+        "inductive": 1,
+        "structure": 5,
+        "theorem": 17
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "c86591927c4c66a450d1fc3a5bd8ba95b885347a3a03c0d7d367b7975eab12e2": {
       "byte_size": 38453,
       "line_count": 618,
@@ -821201,6 +822017,320 @@
         "unsafe": []
       },
       "print_axioms_commands": 26
+    },
+    "efd4cb3e3c19c5550d8f1116cd74b6b0529f387fe38c47c7c05b34307b7fba95": {
+      "byte_size": 26387,
+      "line_count": 521,
+      "imports": [
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.CoreHelpers",
+        "Becoming.Reconfiguration",
+        "Becoming.PolyComposition",
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "MindGenesisChain.PersuasiveFramingWall",
+        "AttentionCommonsFraming.ConcurrentSalienceCrowding",
+        "AttentionCommonsFraming.AggregateAttentionGate"
+      ],
+      "declarations": [
+        {
+          "kind": "inductive",
+          "name": "SenderStrategy",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.SenderStrategy",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "senderShare",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.senderShare",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "pairMessage",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.pairMessage",
+          "line": 79
+        },
+        {
+          "kind": "def",
+          "name": "pairInit",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.pairInit",
+          "line": 90
+        },
+        {
+          "kind": "structure",
+          "name": "AttentionRacePrisonersDilemmaOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.AttentionRacePrisonersDilemmaOutcome",
+          "line": 93
+        },
+        {
+          "kind": "theorem",
+          "name": "attention_race_prisoners_dilemma_wall",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall",
+          "line": 121
+        },
+        {
+          "kind": "def",
+          "name": "refusalAggregateGateConfig",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.refusalAggregateGateConfig",
+          "line": 162
+        },
+        {
+          "kind": "theorem",
+          "name": "refusal_aggregate_drain_at",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.refusal_aggregate_drain_at",
+          "line": 165
+        },
+        {
+          "kind": "structure",
+          "name": "ReceiverLowBudgetOrRefusalOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.ReceiverLowBudgetOrRefusalOutcome",
+          "line": 183
+        },
+        {
+          "kind": "theorem",
+          "name": "receiver_low_budget_or_refusal_wall",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.receiver_low_budget_or_refusal_wall",
+          "line": 199
+        },
+        {
+          "kind": "inductive",
+          "name": "QuotaMode",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.QuotaMode",
+          "line": 226
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotaS",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaS",
+          "line": 230
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotaObs",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaObs",
+          "line": 231
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotaDist",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaDist",
+          "line": 232
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotaInt",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaInt",
+          "line": 233
+        },
+        {
+          "kind": "abbrev",
+          "name": "quotaExt",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaExt",
+          "line": 234
+        },
+        {
+          "kind": "def",
+          "name": "quotaRoute",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaRoute",
+          "line": 236
+        },
+        {
+          "kind": "def",
+          "name": "quotaComp",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaComp",
+          "line": 241
+        },
+        {
+          "kind": "def",
+          "name": "quotaContract",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaContract",
+          "line": 252
+        },
+        {
+          "kind": "def",
+          "name": "gQuotaSub",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.gQuotaSub",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "gQuotaSub_rises",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.gQuotaSub_rises",
+          "line": 296
+        },
+        {
+          "kind": "def",
+          "name": "quotaXCrit",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaXCrit",
+          "line": 309
+        },
+        {
+          "kind": "def",
+          "name": "quotaX0",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaX0",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "quotaHAvail",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaHAvail",
+          "line": 311
+        },
+        {
+          "kind": "def",
+          "name": "quotaPreCapA",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaPreCapA",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "quotaPreCapB",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaPreCapB",
+          "line": 313
+        },
+        {
+          "kind": "def",
+          "name": "quotaWarnLevel",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaWarnLevel",
+          "line": 314
+        },
+        {
+          "kind": "def",
+          "name": "quotaManaged0",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaManaged0",
+          "line": 316
+        },
+        {
+          "kind": "def",
+          "name": "quotaCandidate",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaCandidate",
+          "line": 320
+        },
+        {
+          "kind": "def",
+          "name": "quotaReqA",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaReqA",
+          "line": 322
+        },
+        {
+          "kind": "def",
+          "name": "quotaReqB",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaReqB",
+          "line": 325
+        },
+        {
+          "kind": "def",
+          "name": "quotaManaged1",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaManaged1",
+          "line": 328
+        },
+        {
+          "kind": "theorem",
+          "name": "quotaManaged0_reconfig_eq",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaManaged0_reconfig_eq",
+          "line": 331
+        },
+        {
+          "kind": "def",
+          "name": "quotaReqB'",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaReqB'",
+          "line": 342
+        },
+        {
+          "kind": "def",
+          "name": "quotaSt0",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaSt0",
+          "line": 348
+        },
+        {
+          "kind": "def",
+          "name": "quotaStA",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaStA",
+          "line": 351
+        },
+        {
+          "kind": "def",
+          "name": "quotaStB",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaStB",
+          "line": 354
+        },
+        {
+          "kind": "def",
+          "name": "quotaObsFn",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaObsFn",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "quotaChannelFn",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaChannelFn",
+          "line": 361
+        },
+        {
+          "kind": "def",
+          "name": "quotaProc",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaProc",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "quotaGuard",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaGuard",
+          "line": 369
+        },
+        {
+          "kind": "theorem",
+          "name": "quotaKernel_of_inv",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.quotaKernel_of_inv",
+          "line": 373
+        },
+        {
+          "kind": "def",
+          "name": "slowHarmVisible",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.slowHarmVisible",
+          "line": 405
+        },
+        {
+          "kind": "def",
+          "name": "unserializedBurstProc",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.unserializedBurstProc",
+          "line": 409
+        },
+        {
+          "kind": "def",
+          "name": "unserializedBurstOrbit",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.unserializedBurstOrbit",
+          "line": 418
+        },
+        {
+          "kind": "structure",
+          "name": "SerializedQuotaOutcome",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.SerializedQuotaOutcome",
+          "line": 428
+        },
+        {
+          "kind": "theorem",
+          "name": "serialized_attention_quota_stabilizes_slow_harm",
+          "qualified_name_hint": "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm",
+          "line": 459
+        }
+      ],
+      "declaration_counts": {
+        "abbrev": 5,
+        "def": 30,
+        "inductive": 2,
+        "structure": 3,
+        "theorem": 7
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
     },
     "efd4fd7b52df1fff29f8c723d29a7b559722c42483c470e03a11b819c11311b8": {
       "byte_size": 69168,
