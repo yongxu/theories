@@ -4085,7 +4085,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P4"
