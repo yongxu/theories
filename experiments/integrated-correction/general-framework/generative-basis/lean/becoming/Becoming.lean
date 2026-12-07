@@ -85,6 +85,9 @@ import Becoming.Reproduction
 import Becoming.SelectionLevels
 import Becoming.GroupEnding
 import Becoming.RootForms
+import Becoming.RootForms.Occurrences
+import Becoming.RootForms.Processes
+import Becoming.RootForms.Persistence
 import Becoming.Founding
 import Becoming.Drift
 import Becoming.Space

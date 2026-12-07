@@ -260,17 +260,11 @@ theorem Coupled.of_reach {x y : C} :
 
 /-- **A coupling with chains into and out of a condition closes a loop through it.** Where `d` is
 coupled into `c`, a chain leads from `c` to `e` and another from `e` to `d`, `e` lies on a loop:
-`d` reaches `e`, its coupling into `c` followed by what lies within `c`'s closure
-(`«及当且仅当一步而所闭»`), and `e` is `d` or reaches it (`«所闭当且仅当同一或及»`), so `e`
-reaches itself (`«及之传递»`), and a reach of couplings is a chain (`Coupled.of_reach`). -/
+pure relational loop closing (`«闭成环»`) along `Couples`, with `Upstream.within` and `Coupled.of_reach`. -/
 theorem onLoop_of_closing {d c e : C} (couples : Couples cs part k present d c)
     (into : Upstream cs part k present c e) (outOf : Upstream cs part k present e d) :
     OnLoop cs part k present e :=
-  have reaches : «及» (Couples cs part k present) d e :=
-    «及当且仅当一步而所闭».mpr ⟨c, couples, Upstream.within into⟩
-  Coupled.of_reach (match «所闭当且仅当同一或及».mp (Upstream.within outOf) with
-    | .inl same => Eq.subst (motive := fun x => «及» (Couples cs part k present) x e) same.symm reaches
-    | .inr before => «及之传递» before reaches)
+  Coupled.of_reach («闭成环» couples (Upstream.within into) (Upstream.within outOf))
 
 /-- A condition lies upstream of itself. -/
 theorem Upstream.refl (c : C) : Upstream cs part k present c c :=

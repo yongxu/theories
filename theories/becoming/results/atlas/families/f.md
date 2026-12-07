@@ -530,6 +530,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-returning-where-the-course-branches](../../../chapters/02-MAP.md#r-returning-where-the-course-branches)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Junctures`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.Branching.Returns.reachable`: in `Becoming.Law.returns_iff_keeps`, listed under [Recurrence under every law of change](#recurrence-without-premise).
@@ -865,6 +866,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [02-MAP.md#r-how-loops-form](../../../chapters/02-MAP.md#r-how-loops-form), [02-MAP.md#r-loops-within-what-a-law-reads](../../../chapters/02-MAP.md#r-loops-within-what-a-law-reads), [02-MAP.md#r-how-a-carried-difference-grows](../../../chapters/02-MAP.md#r-how-a-carried-difference-grows)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Closing`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.* None found. A use Lean's printer did not follow would not show here.
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here.
     - `Becoming.break_carried_nowhere`: in `Becoming.ActiveInquiryLoop.network_threshold_blindness`, listed under [Active inquiry margin sandwich, cascade alarm capture, delay obstructions, and blanket screening](d.md#active-inquiry-deadline-cascade-and-blankets).

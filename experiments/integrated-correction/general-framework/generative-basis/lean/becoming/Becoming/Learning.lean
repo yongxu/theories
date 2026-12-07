@@ -958,16 +958,33 @@ theorem loss_through {D : I → Prop} {L : Type w} (loss : (I → V) → L)
     have same : choose (loss g) = choose (loss g') := congrArg choose (on_data g g' agree)
     ⟨Eq.mp same, Eq.mpr same⟩
 
+/-- **Through an agreement relation is bidirectional closure under it.** -/
+theorem through_iff_closed_converse {R : «际» X} {select : X → Prop} :
+    Through R select ↔ «闭» R select ∧ «闭» («逆» R) select :=
+  ⟨fun h => ⟨fun x y hx r => (h x y r).mp hx, fun x y hx r => (h y x r).mpr hx⟩,
+   fun ⟨fwd, bwd⟩ x y r => ⟨fun hx => fwd x y hx r, fun hy => bwd y x hy r⟩⟩
+
+/-- **Freedom at `x` beyond `D` in the relational grammar.** -/
+theorem free_iff_rel {C : (I → V) → Prop} {D : I → Prop} {x : I} :
+    Free C D x ↔
+      «则» («合» (fun g _ => C g) fun _ g' => C g')
+        («而» («合» («逆» (AgreeOn D)) fun _ h => C h) (fun h g' => h x = g' x)) :=
+  ⟨fun free g g' ⟨member, member'⟩ => match free g g' member member' with
+     | ⟨h, member_h, agree, at_x⟩ => ⟨h, ⟨agree, member_h⟩, at_x⟩,
+   fun inside g g' member member' => match inside g g' ⟨member, member'⟩ with
+     | ⟨h, ⟨agree, member_h⟩, at_x⟩ => ⟨h, member_h, agree, at_x⟩⟩
+
 /-- **Training through the data leaves the untried value as free as the class leaves it.**
 Every selection through the data, within a class free at `x` beyond the data: for every
 selected member and every value a member takes at `x`, a selected member agreeing with it on
-the data takes that value. -/
+the data takes that value (`«逆闭则随选»`). -/
 theorem unselected_beyond_data {C : (I → V) → Prop} {D : I → Prop} {x : I}
     {select : (I → V) → Prop} (through : Through (AgreeOn D) select) (free : Free C D x)
     {g g' : I → V} (member : C g) (member' : C g') (chosen : select g) :
     ∃ h, C h ∧ select h ∧ AgreeOn D h g ∧ h x = g' x :=
-  FinitePrefixFirewall.unselected_beyond_agree (Tail := fun h => h x = g' x)
-    through (free g g' member member') chosen
+  match «逆闭则随选» (through_iff_closed_converse.mp through).2 chosen
+      (free_iff_rel.mp free g g' ⟨member, member'⟩) with
+  | ⟨h, ⟨agree, member_h, chosen_h⟩, at_x⟩ => ⟨h, member_h, chosen_h, agree, at_x⟩
 
 /-- **A fit is right beyond the data exactly where the class determines it.** Every member of
 `C` agreeing on the data with a world in `C` takes the world's value at `x`, for every such

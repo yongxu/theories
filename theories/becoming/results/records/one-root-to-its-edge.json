@@ -8,7 +8,7 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-11-10T14:30:00+00:00",
+  "reviewed_at_utc": "2026-12-07T05:53:49+00:00",
   "statement": {
     "en": "Each central declaration is placed once against the edge of one root: on it, derived from grammar laws or under a stated hypothesis; counting, below the grammar; or a named distance with its reason. None is a premise: the condition and C, hypotheses where used, are listed apart.",
     "zh": "于一根之边各居一位：在边上，或推出为文法之律之例，或在所述假设之下为一根形之例而其每一假设皆必要；或为计数之律，居文法之下；或在有名之距，各有其理。无一为前提：条件与 C，用到之处为假设，另列。"
@@ -66,6 +66,258 @@
         "Becoming.RootForms.descent_forms_no_dependence.undepended_needed",
         "Becoming.RootForms.no_new_dependence_at_model",
         "Becoming.RootForms.no_new_dependence_certified"
+      ]
+    },
+    {
+      "en": "Occurrence, web, and role root forms (RootForms.Occurrences): closed-step preservation under living restriction (closed_step_reaches) for Web.living_on_reaches and Flow.descent_reaches, and role image-covering characterizations (supported_on_image_iff, dependent_on_images_iff, alive_on_images_iff) for Web.roles_supported, Web.roles_dependent, and Web.roles_alive; each hypothesis is needed over a finite witness and met by definitions alone.",
+      "zh": "出现、网与角色根形式（RootForms.Occurrences）：活目标限制下闭步保真（closed_step_reaches）用于 Web.living_on_reaches 与 Flow.descent_reaches，及角色像覆盖刻画（supported_on_image_iff、dependent_on_images_iff、alive_on_images_iff）用于 Web.roles_supported、Web.roles_dependent 与 Web.roles_alive；各假设于有限见证上非冗余且唯由定义满足。",
+      "declarations": [
+        "Becoming.RootForms.Occurrences.constFalse",
+        "Becoming.RootForms.Occurrences.everywhereBool",
+        "Becoming.RootForms.Occurrences.nowhereBool",
+        "Becoming.RootForms.Occurrences.onlyFalse",
+        "Becoming.RootForms.Occurrences.allRelatedBool",
+        "Becoming.RootForms.Occurrences.noneRelatedBool",
+        "Becoming.RootForms.Occurrences.targetFalseRel",
+        "Becoming.RootForms.Occurrences.sourceTrueRel",
+        "Becoming.RootForms.Occurrences.targetTrueRel",
+        "Becoming.RootForms.Occurrences.falseToTrueRel",
+        "Becoming.RootForms.Occurrences.allIndexedBool",
+        "Becoming.RootForms.Occurrences.targetFalseIndexed",
+        "Becoming.RootForms.Occurrences.sourceFalseIndexed",
+        "Becoming.RootForms.Occurrences.everywhereIndexed",
+        "Becoming.RootForms.Occurrences.onlyFalseIndexed",
+        "Becoming.RootForms.Occurrences.ClosedWithin",
+        "Becoming.RootForms.Occurrences.Linked",
+        "Becoming.RootForms.Occurrences.HeldAt",
+        "Becoming.RootForms.Occurrences.AliveAt",
+        "Becoming.RootForms.Occurrences.closed_step_reaches",
+        "Becoming.RootForms.Occurrences.closed_vacuous_rel",
+        "Becoming.RootForms.Occurrences.closed_vacuous_P",
+        "Becoming.RootForms.Occurrences.closed_vacuous_living",
+        "Becoming.RootForms.Occurrences.linked_all",
+        "Becoming.RootForms.Occurrences.held_false",
+        "Becoming.RootForms.Occurrences.alive_true",
+        "Becoming.RootForms.Occurrences.not_onlyFalse_true",
+        "Becoming.RootForms.Occurrences.not_nowhere_true",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_closed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.closed_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_linked",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.linked_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_held",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.held_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_alive",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.alive_needed",
+        "Becoming.RootForms.Occurrences.living_on_reaches_at_model",
+        "Becoming.RootForms.Occurrences.living_on_reaches_certified",
+        "Becoming.RootForms.Occurrences.descent_reaches_at_model",
+        "Becoming.RootForms.Occurrences.descent_reaches_certified",
+        "Becoming.RootForms.Occurrences.CoversTarget",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff",
+        "Becoming.RootForms.Occurrences.supported_image_fails_whole",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff.needs_covers",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff.covers_needed",
+        "Becoming.RootForms.Occurrences.roles_supported_at_model",
+        "Becoming.RootForms.Occurrences.roles_supported_certified",
+        "Becoming.RootForms.Occurrences.ActiveOnImage",
+        "Becoming.RootForms.Occurrences.ReqFromImageToImage",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff",
+        "Becoming.RootForms.Occurrences.dependent_act_covers_false",
+        "Becoming.RootForms.Occurrences.dependent_req_covers_false",
+        "Becoming.RootForms.Occurrences.dependent_fails_act",
+        "Becoming.RootForms.Occurrences.dependent_fails_req",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_actCovers",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.actCovers_needed",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_reqCovers",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.reqCovers_needed",
+        "Becoming.RootForms.Occurrences.roles_dependent_at_model",
+        "Becoming.RootForms.Occurrences.roles_dependent_certified",
+        "Becoming.RootForms.Occurrences.DrawsToImage",
+        "Becoming.RootForms.Occurrences.ReqToImageFromImage",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff",
+        "Becoming.RootForms.Occurrences.alive_draws_covers_false",
+        "Becoming.RootForms.Occurrences.alive_req_covers_vacuous",
+        "Becoming.RootForms.Occurrences.alive_fails_draws",
+        "Becoming.RootForms.Occurrences.alive_fails_req",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_drawsCovers",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.drawsCovers_needed",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_reqCovers",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.reqCovers_needed",
+        "Becoming.RootForms.Occurrences.roles_alive_at_model",
+        "Becoming.RootForms.Occurrences.roles_alive_certified"
+      ]
+    },
+    {
+      "en": "Process, valuation, overdetermination, and widening root forms (RootForms.Processes): held-relation significance (significant_iff_held_form) for Valuation.significant_iff_held, untaken-step non-fixing (not_fixes_of_untaken_form) for Run.not_fixes_of_untaken, overdetermined joint difference-making (only_together_form, with Init-only bridge nat_lt_iff_not_le) for Dependence.Overdetermined.only_together, and coordinate-realized widening (extension_iff_widens_form) for Web.paths_extension_iff_widens and Direction.extension_iff_widens.",
+      "zh": "过程、评价、过决与扩大根形式（RootForms.Processes）：持关系显著性（significant_iff_held_form）用于 Valuation.significant_iff_held，未取步不定性（not_fixes_of_untaken_form）用于 Run.not_fixes_of_untaken，过决联合差效（only_together_form，经 Init 桥接 nat_lt_iff_not_le）用于 Dependence.Overdetermined.only_together，及坐标实现扩大（extension_iff_widens_form）用于 Web.paths_extension_iff_widens 与 Direction.extension_iff_widens。",
+      "declarations": [
+        "Becoming.RootForms.Processes.everywhere",
+        "Becoming.RootForms.Processes.nowhere",
+        "Becoming.RootForms.Processes.allRel",
+        "Becoming.RootForms.Processes.noneRel",
+        "Becoming.RootForms.Processes.allSteps",
+        "Becoming.RootForms.Processes.noSteps",
+        "Becoming.RootForms.Processes.liftOnlyFalseSteps",
+        "Becoming.RootForms.Processes.liftConstFalse",
+        "Becoming.RootForms.Processes.liftConstTrue",
+        "Becoming.RootForms.Processes.punitConst",
+        "Becoming.RootForms.Processes.sharesAlways",
+        "Becoming.RootForms.Processes.sharesNever",
+        "Becoming.RootForms.Processes.liftBool",
+        "Becoming.RootForms.Processes.HeldRel",
+        "Becoming.RootForms.Processes.SharesRule",
+        "Becoming.RootForms.Processes.significant_iff_held_form",
+        "Becoming.RootForms.Processes.sharesRule_always_none",
+        "Becoming.RootForms.Processes.heldRel_everywhere_all",
+        "Becoming.RootForms.Processes.sig_none_not_iff_sharesAlways",
+        "Becoming.RootForms.Processes.sig_all_not_iff_sharesNever",
+        "Becoming.RootForms.Processes.significant_iff_held_form.needs_held",
+        "Becoming.RootForms.Processes.significant_iff_held_form.held_needed",
+        "Becoming.RootForms.Processes.significant_iff_held_form.needs_sharesSpec",
+        "Becoming.RootForms.Processes.significant_iff_held_form.sharesSpec_needed",
+        "Becoming.RootForms.Processes.significant_iff_held_at_model",
+        "Becoming.RootForms.Processes.significant_iff_held_certified",
+        "Becoming.RootForms.Processes.StepDetermined",
+        "Becoming.RootForms.Processes.StepsIn",
+        "Becoming.RootForms.Processes.Untaken",
+        "Becoming.RootForms.Processes.Apart",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form",
+        "Becoming.RootForms.Processes.lift_false_ne_true",
+        "Becoming.RootForms.Processes.stepDetermined_noSteps",
+        "Becoming.RootForms.Processes.stepDetermined_onlyFalse",
+        "Becoming.RootForms.Processes.stepDetermined_punit",
+        "Becoming.RootForms.Processes.stepsIn_allSteps_split",
+        "Becoming.RootForms.Processes.stepsIn_onlyFalse",
+        "Becoming.RootForms.Processes.stepsIn_vacuous_punit",
+        "Becoming.RootForms.Processes.untaken_false_at_true",
+        "Becoming.RootForms.Processes.untaken_vacuous_punit",
+        "Becoming.RootForms.Processes.apart_lift_false_true",
+        "Becoming.RootForms.Processes.split_steps_fix_vacuously",
+        "Becoming.RootForms.Processes.onlyFalse_steps_fix_false",
+        "Becoming.RootForms.Processes.punit_fixes_unit",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_determined",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.determined_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_steps",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.steps_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_untaken",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.untaken_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_two",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.two_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_at_model",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_certified",
+        "Becoming.RootForms.Processes.OverdeterminedRel",
+        "Becoming.RootForms.Processes.TogetherRel",
+        "Becoming.RootForms.Processes.ExclusiveRel",
+        "Becoming.RootForms.Processes.only_together_form",
+        "Becoming.RootForms.Processes.nat_lt_iff_not_le",
+        "Becoming.RootForms.Processes.keptTrueAtTrue",
+        "Becoming.RootForms.Processes.fellAtFalse",
+        "Becoming.RootForms.Processes.overdetermined_on_unit_fell",
+        "Becoming.RootForms.Processes.together_on_false_to_true",
+        "Becoming.RootForms.Processes.together_on_unit_kept",
+        "Becoming.RootForms.Processes.exclusive_keptTrue_fellFalse",
+        "Becoming.RootForms.Processes.exclusive_vacuous_noneRel",
+        "Becoming.RootForms.Processes.only_together_fails_on_true",
+        "Becoming.RootForms.Processes.only_together_fails_noneRel_kept",
+        "Becoming.RootForms.Processes.only_together_fails_all_kept_fell",
+        "Becoming.RootForms.Processes.only_together_form.needs_over",
+        "Becoming.RootForms.Processes.only_together_form.over_needed",
+        "Becoming.RootForms.Processes.only_together_form.needs_together",
+        "Becoming.RootForms.Processes.only_together_form.together_needed",
+        "Becoming.RootForms.Processes.only_together_form.needs_exclusive",
+        "Becoming.RootForms.Processes.only_together_form.exclusive_needed",
+        "Becoming.RootForms.Processes.only_together_at_model",
+        "Becoming.RootForms.Processes.only_together_certified",
+        "Becoming.RootForms.Processes.RealizesAs",
+        "Becoming.RootForms.Processes.AllLiving",
+        "Becoming.RootForms.Processes.extension_iff_widens_form",
+        "Becoming.RootForms.Processes.admitsBool",
+        "Becoming.RootForms.Processes.realizedTrue",
+        "Becoming.RootForms.Processes.realizedFalse",
+        "Becoming.RootForms.Processes.realizesAs_bool",
+        "Becoming.RootForms.Processes.allLiving_everywhere",
+        "Becoming.RootForms.Processes.ext_false_not_iff_widens_true",
+        "Becoming.RootForms.Processes.ext_nowhere_not_iff_widens_true",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.needs_realizes",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.realizes_needed",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.needs_all",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.all_needed",
+        "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model",
+        "Becoming.RootForms.Processes.paths_extension_iff_widens_certified",
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model",
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified"
+      ]
+    },
+    {
+      "en": "Closed-region persistence and connected valuation root forms (RootForms.Persistence): connected-claim living significance (valuation_significant_iff, with bridge reach_relations_iff_withinClosure) for Valuation.significant_iff under a stated hypothesis; and parameterized «闭含所闭» persistence forms (closed_holds_reached, closed_holds_along) giving the relational parts of RegimeMargin.Coupled.Indexed.ends_downstream, ClosedCapture.lock_outlives_loss, RuleCapture.uniform_locks, and RuleCapture.favouring_locks (Tests 1–8 pass; Test 9 obstructed by Nat arithmetic).",
+      "zh": "闭域持存与连通评价根形式（RootForms.Persistence）：连通主张之活显著性（valuation_significant_iff，经桥接 reach_relations_iff_withinClosure）使 Valuation.significant_iff 居于所述假设之下；参数化「闭含所闭」持存根形（closed_holds_reached、closed_holds_along）给出 RegimeMargin.Coupled.Indexed.ends_downstream、ClosedCapture.lock_outlives_loss、RuleCapture.uniform_locks 与 RuleCapture.favouring_locks 之关系之部（第 1–8 试通过，第 9 试阻于 Nat 算术）。",
+      "declarations": [
+        "Becoming.RootForms.Persistence.everywhere",
+        "Becoming.RootForms.Persistence.nowhere",
+        "Becoming.RootForms.Persistence.allRelated",
+        "Becoming.RootForms.Persistence.noneRelated",
+        "Becoming.RootForms.Persistence.onlyTrue",
+        "Becoming.RootForms.Persistence.ClosedRegion",
+        "Becoming.RootForms.Persistence.HoldsAt",
+        "Becoming.RootForms.Persistence.Reaches",
+        "Becoming.RootForms.Persistence.closed_holds_reached",
+        "Becoming.RootForms.Persistence.holds_true",
+        "Becoming.RootForms.Persistence.reaches_all_true_false",
+        "Becoming.RootForms.Persistence.reaches_refl_unit",
+        "Becoming.RootForms.Persistence.closed_vacuous_nowhere",
+        "Becoming.RootForms.Persistence.closed_vacuous_onlyTrue",
+        "Becoming.RootForms.Persistence.not_onlyTrue_false",
+        "Becoming.RootForms.Persistence.not_nowhere_unit",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_closed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.closed_needed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_holds",
+        "Becoming.RootForms.Persistence.closed_holds_reached.holds_needed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_reaches",
+        "Becoming.RootForms.Persistence.closed_holds_reached.reaches_needed",
+        "Becoming.RootForms.Persistence.ends_downstream_at_model",
+        "Becoming.RootForms.Persistence.ends_downstream_certified",
+        "Becoming.RootForms.Persistence.lock_outlives_loss_at_model",
+        "Becoming.RootForms.Persistence.lock_outlives_loss_certified",
+        "Becoming.RootForms.Persistence.uniform_locks_at_model",
+        "Becoming.RootForms.Persistence.uniform_locks_certified",
+        "Becoming.RootForms.Persistence.ReachesAll",
+        "Becoming.RootForms.Persistence.StepConseq",
+        "Becoming.RootForms.Persistence.CondConseq",
+        "Becoming.RootForms.Persistence.closed_holds_along",
+        "Becoming.RootForms.Persistence.reachesAll_refl",
+        "Becoming.RootForms.Persistence.reachesAll_all",
+        "Becoming.RootForms.Persistence.stepConseq_everywhere",
+        "Becoming.RootForms.Persistence.stepConseq_vacuous",
+        "Becoming.RootForms.Persistence.condConseq_everywhere",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false2",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false_bool",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_closed",
+        "Becoming.RootForms.Persistence.closed_holds_along.closed_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_holds",
+        "Becoming.RootForms.Persistence.closed_holds_along.holds_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_reaches",
+        "Becoming.RootForms.Persistence.closed_holds_along.reaches_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_step",
+        "Becoming.RootForms.Persistence.closed_holds_along.step_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_cond",
+        "Becoming.RootForms.Persistence.closed_holds_along.cond_needed",
+        "Becoming.RootForms.Persistence.favouring_locks_at_model",
+        "Becoming.RootForms.Persistence.favouring_locks_certified",
+        "Becoming.RootForms.Persistence.ConnectedOn",
+        "Becoming.RootForms.Persistence.LivingClaim",
+        "Becoming.RootForms.Persistence.valuation_significant_iff",
+        "Becoming.RootForms.Persistence.sigTrueOnly",
+        "Becoming.RootForms.Persistence.connected_empty_nowhere",
+        "Becoming.RootForms.Persistence.not_sig_onlyTrue",
+        "Becoming.RootForms.Persistence.not_sig_nowhere",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.needs_connected",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.connected_needed",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.needs_alive₀",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed",
+        "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure",
+        "Becoming.RootForms.Persistence.significant_iff_at_model",
+        "Becoming.RootForms.Persistence.significant_iff_certified"
       ]
     }
   ],
@@ -215,7 +467,7 @@
         "Becoming.RootForms.all_end_at_model",
         "Becoming.RootForms.all_end_certified"
       ],
-      "sha256": "e4215ff34010425f312366e0dde622b91f2786ba2fde316cd852413d3606d3f8"
+      "sha256": "c25dab4a5651b33a0a04a39621aca0a968232a5f283e4c829e683bc9b7bed1cd"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md",
@@ -262,7 +514,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "733e959f93cb3cc86c6297d9d6d5798174c1bf36ddf1d6813fc8d0e18bebf622",
+      "sha256": "aef37c19502c84905b1ec4ab57295931bc7d2504dea2f8e59c31fcd450ff9fd1",
       "declarations": []
     },
     {
@@ -322,7 +574,268 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
+      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
+      "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Occurrences.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.RootForms.Occurrences.constFalse",
+        "Becoming.RootForms.Occurrences.everywhereBool",
+        "Becoming.RootForms.Occurrences.nowhereBool",
+        "Becoming.RootForms.Occurrences.onlyFalse",
+        "Becoming.RootForms.Occurrences.allRelatedBool",
+        "Becoming.RootForms.Occurrences.noneRelatedBool",
+        "Becoming.RootForms.Occurrences.targetFalseRel",
+        "Becoming.RootForms.Occurrences.sourceTrueRel",
+        "Becoming.RootForms.Occurrences.targetTrueRel",
+        "Becoming.RootForms.Occurrences.falseToTrueRel",
+        "Becoming.RootForms.Occurrences.allIndexedBool",
+        "Becoming.RootForms.Occurrences.targetFalseIndexed",
+        "Becoming.RootForms.Occurrences.sourceFalseIndexed",
+        "Becoming.RootForms.Occurrences.everywhereIndexed",
+        "Becoming.RootForms.Occurrences.onlyFalseIndexed",
+        "Becoming.RootForms.Occurrences.ClosedWithin",
+        "Becoming.RootForms.Occurrences.Linked",
+        "Becoming.RootForms.Occurrences.HeldAt",
+        "Becoming.RootForms.Occurrences.AliveAt",
+        "Becoming.RootForms.Occurrences.closed_step_reaches",
+        "Becoming.RootForms.Occurrences.closed_vacuous_rel",
+        "Becoming.RootForms.Occurrences.closed_vacuous_P",
+        "Becoming.RootForms.Occurrences.closed_vacuous_living",
+        "Becoming.RootForms.Occurrences.linked_all",
+        "Becoming.RootForms.Occurrences.held_false",
+        "Becoming.RootForms.Occurrences.alive_true",
+        "Becoming.RootForms.Occurrences.not_onlyFalse_true",
+        "Becoming.RootForms.Occurrences.not_nowhere_true",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_closed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.closed_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_linked",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.linked_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_held",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.held_needed",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.needs_alive",
+        "Becoming.RootForms.Occurrences.closed_step_reaches.alive_needed",
+        "Becoming.RootForms.Occurrences.living_on_reaches_at_model",
+        "Becoming.RootForms.Occurrences.living_on_reaches_certified",
+        "Becoming.RootForms.Occurrences.descent_reaches_at_model",
+        "Becoming.RootForms.Occurrences.descent_reaches_certified",
+        "Becoming.RootForms.Occurrences.CoversTarget",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff",
+        "Becoming.RootForms.Occurrences.supported_image_fails_whole",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff.needs_covers",
+        "Becoming.RootForms.Occurrences.supported_on_image_iff.covers_needed",
+        "Becoming.RootForms.Occurrences.roles_supported_at_model",
+        "Becoming.RootForms.Occurrences.roles_supported_certified",
+        "Becoming.RootForms.Occurrences.ActiveOnImage",
+        "Becoming.RootForms.Occurrences.ReqFromImageToImage",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff",
+        "Becoming.RootForms.Occurrences.dependent_act_covers_false",
+        "Becoming.RootForms.Occurrences.dependent_req_covers_false",
+        "Becoming.RootForms.Occurrences.dependent_fails_act",
+        "Becoming.RootForms.Occurrences.dependent_fails_req",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_actCovers",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.actCovers_needed",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_reqCovers",
+        "Becoming.RootForms.Occurrences.dependent_on_images_iff.reqCovers_needed",
+        "Becoming.RootForms.Occurrences.roles_dependent_at_model",
+        "Becoming.RootForms.Occurrences.roles_dependent_certified",
+        "Becoming.RootForms.Occurrences.DrawsToImage",
+        "Becoming.RootForms.Occurrences.ReqToImageFromImage",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff",
+        "Becoming.RootForms.Occurrences.alive_draws_covers_false",
+        "Becoming.RootForms.Occurrences.alive_req_covers_vacuous",
+        "Becoming.RootForms.Occurrences.alive_fails_draws",
+        "Becoming.RootForms.Occurrences.alive_fails_req",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_drawsCovers",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.drawsCovers_needed",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_reqCovers",
+        "Becoming.RootForms.Occurrences.alive_on_images_iff.reqCovers_needed",
+        "Becoming.RootForms.Occurrences.roles_alive_at_model",
+        "Becoming.RootForms.Occurrences.roles_alive_certified"
+      ],
+      "sha256": "913296a0e62b89ab91c62551cc7a5cbf7124945a2190f090ae332401790673c9"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Processes.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.RootForms.Processes.everywhere",
+        "Becoming.RootForms.Processes.nowhere",
+        "Becoming.RootForms.Processes.allRel",
+        "Becoming.RootForms.Processes.noneRel",
+        "Becoming.RootForms.Processes.allSteps",
+        "Becoming.RootForms.Processes.noSteps",
+        "Becoming.RootForms.Processes.liftOnlyFalseSteps",
+        "Becoming.RootForms.Processes.liftConstFalse",
+        "Becoming.RootForms.Processes.liftConstTrue",
+        "Becoming.RootForms.Processes.punitConst",
+        "Becoming.RootForms.Processes.sharesAlways",
+        "Becoming.RootForms.Processes.sharesNever",
+        "Becoming.RootForms.Processes.liftBool",
+        "Becoming.RootForms.Processes.HeldRel",
+        "Becoming.RootForms.Processes.SharesRule",
+        "Becoming.RootForms.Processes.significant_iff_held_form",
+        "Becoming.RootForms.Processes.sharesRule_always_none",
+        "Becoming.RootForms.Processes.heldRel_everywhere_all",
+        "Becoming.RootForms.Processes.sig_none_not_iff_sharesAlways",
+        "Becoming.RootForms.Processes.sig_all_not_iff_sharesNever",
+        "Becoming.RootForms.Processes.significant_iff_held_form.needs_held",
+        "Becoming.RootForms.Processes.significant_iff_held_form.held_needed",
+        "Becoming.RootForms.Processes.significant_iff_held_form.needs_sharesSpec",
+        "Becoming.RootForms.Processes.significant_iff_held_form.sharesSpec_needed",
+        "Becoming.RootForms.Processes.significant_iff_held_at_model",
+        "Becoming.RootForms.Processes.significant_iff_held_certified",
+        "Becoming.RootForms.Processes.StepDetermined",
+        "Becoming.RootForms.Processes.StepsIn",
+        "Becoming.RootForms.Processes.Untaken",
+        "Becoming.RootForms.Processes.Apart",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form",
+        "Becoming.RootForms.Processes.lift_false_ne_true",
+        "Becoming.RootForms.Processes.stepDetermined_noSteps",
+        "Becoming.RootForms.Processes.stepDetermined_onlyFalse",
+        "Becoming.RootForms.Processes.stepDetermined_punit",
+        "Becoming.RootForms.Processes.stepsIn_allSteps_split",
+        "Becoming.RootForms.Processes.stepsIn_onlyFalse",
+        "Becoming.RootForms.Processes.stepsIn_vacuous_punit",
+        "Becoming.RootForms.Processes.untaken_false_at_true",
+        "Becoming.RootForms.Processes.untaken_vacuous_punit",
+        "Becoming.RootForms.Processes.apart_lift_false_true",
+        "Becoming.RootForms.Processes.split_steps_fix_vacuously",
+        "Becoming.RootForms.Processes.onlyFalse_steps_fix_false",
+        "Becoming.RootForms.Processes.punit_fixes_unit",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_determined",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.determined_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_steps",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.steps_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_untaken",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.untaken_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_two",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_form.two_needed",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_at_model",
+        "Becoming.RootForms.Processes.not_fixes_of_untaken_certified",
+        "Becoming.RootForms.Processes.OverdeterminedRel",
+        "Becoming.RootForms.Processes.TogetherRel",
+        "Becoming.RootForms.Processes.ExclusiveRel",
+        "Becoming.RootForms.Processes.only_together_form",
+        "Becoming.RootForms.Processes.nat_lt_iff_not_le",
+        "Becoming.RootForms.Processes.keptTrueAtTrue",
+        "Becoming.RootForms.Processes.fellAtFalse",
+        "Becoming.RootForms.Processes.overdetermined_on_unit_fell",
+        "Becoming.RootForms.Processes.together_on_false_to_true",
+        "Becoming.RootForms.Processes.together_on_unit_kept",
+        "Becoming.RootForms.Processes.exclusive_keptTrue_fellFalse",
+        "Becoming.RootForms.Processes.exclusive_vacuous_noneRel",
+        "Becoming.RootForms.Processes.only_together_fails_on_true",
+        "Becoming.RootForms.Processes.only_together_fails_noneRel_kept",
+        "Becoming.RootForms.Processes.only_together_fails_all_kept_fell",
+        "Becoming.RootForms.Processes.only_together_form.needs_over",
+        "Becoming.RootForms.Processes.only_together_form.over_needed",
+        "Becoming.RootForms.Processes.only_together_form.needs_together",
+        "Becoming.RootForms.Processes.only_together_form.together_needed",
+        "Becoming.RootForms.Processes.only_together_form.needs_exclusive",
+        "Becoming.RootForms.Processes.only_together_form.exclusive_needed",
+        "Becoming.RootForms.Processes.only_together_at_model",
+        "Becoming.RootForms.Processes.only_together_certified",
+        "Becoming.RootForms.Processes.RealizesAs",
+        "Becoming.RootForms.Processes.AllLiving",
+        "Becoming.RootForms.Processes.extension_iff_widens_form",
+        "Becoming.RootForms.Processes.admitsBool",
+        "Becoming.RootForms.Processes.realizedTrue",
+        "Becoming.RootForms.Processes.realizedFalse",
+        "Becoming.RootForms.Processes.realizesAs_bool",
+        "Becoming.RootForms.Processes.allLiving_everywhere",
+        "Becoming.RootForms.Processes.ext_false_not_iff_widens_true",
+        "Becoming.RootForms.Processes.ext_nowhere_not_iff_widens_true",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.needs_realizes",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.realizes_needed",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.needs_all",
+        "Becoming.RootForms.Processes.extension_iff_widens_form.all_needed",
+        "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model",
+        "Becoming.RootForms.Processes.paths_extension_iff_widens_certified",
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model",
+        "Becoming.RootForms.Processes.direction_extension_iff_widens_certified"
+      ],
+      "sha256": "5fbed8c15c0cda5fdd1e77bc930dd3baa982b964220615ab22cf3c3b65565392"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Persistence.lean",
+      "role": "proof",
+      "declarations": [
+        "Becoming.RootForms.Persistence.everywhere",
+        "Becoming.RootForms.Persistence.nowhere",
+        "Becoming.RootForms.Persistence.allRelated",
+        "Becoming.RootForms.Persistence.noneRelated",
+        "Becoming.RootForms.Persistence.onlyTrue",
+        "Becoming.RootForms.Persistence.ClosedRegion",
+        "Becoming.RootForms.Persistence.HoldsAt",
+        "Becoming.RootForms.Persistence.Reaches",
+        "Becoming.RootForms.Persistence.closed_holds_reached",
+        "Becoming.RootForms.Persistence.holds_true",
+        "Becoming.RootForms.Persistence.reaches_all_true_false",
+        "Becoming.RootForms.Persistence.reaches_refl_unit",
+        "Becoming.RootForms.Persistence.closed_vacuous_nowhere",
+        "Becoming.RootForms.Persistence.closed_vacuous_onlyTrue",
+        "Becoming.RootForms.Persistence.not_onlyTrue_false",
+        "Becoming.RootForms.Persistence.not_nowhere_unit",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_closed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.closed_needed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_holds",
+        "Becoming.RootForms.Persistence.closed_holds_reached.holds_needed",
+        "Becoming.RootForms.Persistence.closed_holds_reached.needs_reaches",
+        "Becoming.RootForms.Persistence.closed_holds_reached.reaches_needed",
+        "Becoming.RootForms.Persistence.ends_downstream_at_model",
+        "Becoming.RootForms.Persistence.ends_downstream_certified",
+        "Becoming.RootForms.Persistence.lock_outlives_loss_at_model",
+        "Becoming.RootForms.Persistence.lock_outlives_loss_certified",
+        "Becoming.RootForms.Persistence.uniform_locks_at_model",
+        "Becoming.RootForms.Persistence.uniform_locks_certified",
+        "Becoming.RootForms.Persistence.ReachesAll",
+        "Becoming.RootForms.Persistence.StepConseq",
+        "Becoming.RootForms.Persistence.CondConseq",
+        "Becoming.RootForms.Persistence.closed_holds_along",
+        "Becoming.RootForms.Persistence.reachesAll_refl",
+        "Becoming.RootForms.Persistence.reachesAll_all",
+        "Becoming.RootForms.Persistence.stepConseq_everywhere",
+        "Becoming.RootForms.Persistence.stepConseq_vacuous",
+        "Becoming.RootForms.Persistence.condConseq_everywhere",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false2",
+        "Becoming.RootForms.Persistence.not_step_and_cond_false_bool",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_closed",
+        "Becoming.RootForms.Persistence.closed_holds_along.closed_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_holds",
+        "Becoming.RootForms.Persistence.closed_holds_along.holds_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_reaches",
+        "Becoming.RootForms.Persistence.closed_holds_along.reaches_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_step",
+        "Becoming.RootForms.Persistence.closed_holds_along.step_needed",
+        "Becoming.RootForms.Persistence.closed_holds_along.needs_cond",
+        "Becoming.RootForms.Persistence.closed_holds_along.cond_needed",
+        "Becoming.RootForms.Persistence.favouring_locks_at_model",
+        "Becoming.RootForms.Persistence.favouring_locks_certified",
+        "Becoming.RootForms.Persistence.ConnectedOn",
+        "Becoming.RootForms.Persistence.LivingClaim",
+        "Becoming.RootForms.Persistence.valuation_significant_iff",
+        "Becoming.RootForms.Persistence.sigTrueOnly",
+        "Becoming.RootForms.Persistence.connected_empty_nowhere",
+        "Becoming.RootForms.Persistence.not_sig_onlyTrue",
+        "Becoming.RootForms.Persistence.not_sig_nowhere",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.needs_connected",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.connected_needed",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.needs_alive₀",
+        "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed",
+        "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure",
+        "Becoming.RootForms.Persistence.significant_iff_at_model",
+        "Becoming.RootForms.Persistence.significant_iff_certified"
+      ],
+      "sha256": "27c36923d2e57e0bc71672de39f2ef8cc745a99dbb373e136dfc6b1d1dea9c42"
+    },
+    {
+      "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+      "role": "review",
+      "sha256": "d3adff3454294562cc9985f8253bed0d9bfe411ce7e1a1370c1032dae1021d6f",
       "declarations": []
     }
   ],
@@ -331,6 +844,27 @@
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms.lean",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "sha256_pointer": "/source_sha256/Becoming.RootForms",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Occurrences.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RootForms.Occurrences",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Processes.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RootForms.Processes",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RootForms/Persistence.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256_pointer": "/source_sha256/Becoming.RootForms.Persistence",
       "success_pointer": "/status",
       "success_value": "passed"
     }
@@ -407,6 +941,10 @@
     {
       "en": "10 November 2026, board item ED6 (the batched pass): the Chinese statement's 在文法之下 read as \"under the grammar\", parallel to the clause before it; the English says \"counting, below the grammar\", and it now reads 或为计数之律，居文法之下, with the fronts' 计数之律, parallel to the other alternatives. The English statement is unchanged.",
       "zh": "2026年11月10日，ED6（批量校正）：中文陈述之“在文法之下”读如“在文法之假设下”，与前一句平行；英文为 counting, below the grammar，今作“或为计数之律，居文法之下”，合诸前页之“计数之律”，与其余二者平行。英文陈述不变。"
+    },
+    {
+      "en": "7 December 2026, board item U4B (Item 1 Model-to-Grammar Lifting Closure): 5 purely relational rows (Viability.kernel_and_iff, onLoop_of_closing, presupposition_scopes, Branching.loss_passes_juncture, Learning.Training.unselected_beyond_data) promoted to derived via new 0-axiom laws in Becoming.GrammarLaws; 11 central rows (5 in RootForms.Occurrences, 5 in RootForms.Processes including Direction.extension_iff_widens previously at its model, and Valuation.significant_iff in RootForms.Persistence) lifted to under a stated hypothesis passing all 9 tests of boundary_check.lean; and 4 connected rows (RegimeMargin.Coupled.Indexed.ends_downstream, ClosedCapture.lock_outlives_loss, RuleCapture.uniform_locks, RuleCapture.favouring_locks) gain strict relational_part root forms in RootForms.Persistence passing Tests 1–8. Counts move from 11/1/6/99 to 16/12/6/83 across the 117 central declarations (REVIEW-U4B-LIFTING-2026-12-07.md).",
+      "zh": "2026年12月7日，工作板条目 U4B（第 1 项模型到文法提升收束）：5 项纯关系行（Viability.kernel_and_iff、onLoop_of_closing、presupposition_scopes、Branching.loss_passes_juncture、Learning.Training.unselected_beyond_data）经 Becoming.GrammarLaws 新零公理之律升为「推导而得」；11 项中心行（RootForms.Occurrences 5 项、RootForms.Processes 5 项含原在「为其模型之律」的 Direction.extension_iff_widens、RootForms.Persistence 中 Valuation.significant_iff 1 项）升为「在一个所述的假设之下」，全过 boundary_check.lean 九试；4 项相连行（RegimeMargin.Coupled.Indexed.ends_downstream、ClosedCapture.lock_outlives_loss、RuleCapture.uniform_locks、RuleCapture.favouring_locks）于 RootForms.Persistence 补入关系之部，过第 1–8 试。117 项核心声明之计数由 11/1/6/99 变为 16/12/6/83（REVIEW-U4B-LIFTING-2026-12-07.md）。"
     }
   ],
   "boundary": {
@@ -679,6 +1217,96 @@
         ]
       },
       {
+        "declaration": "Becoming.Viability.kernel_and_iff",
+        "standing": "derived",
+        "basis": {
+          "en": "A case of «所闭承之合» (and gfp_guardBoxOp_iff_within_closure) at the process step relation: kernel_iff_gfp reads the viability kernel as invariance over «所闭», and «所闭承之合» splits the conjunction under closure."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "law": [
+          "Becoming.«所闭承之合»",
+          "Becoming.Kernel.Modal.gfp_guardBoxOp_iff_within_closure"
+        ],
+        "bridges": [
+          "Becoming.Viability.kernel_iff_gfp"
+        ]
+      },
+      {
+        "declaration": "Becoming.onLoop_of_closing",
+        "standing": "derived",
+        "basis": {
+          "en": "A case of «闭成环» at the coupling relation: Upstream.within reads upstream as «所闭», «闭成环» yields «及» e e, and Coupled.of_reach reads that reach back as OnLoop."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "law": [
+          "Becoming.«闭成环»"
+        ],
+        "support": [
+          "Becoming.Coupled.of_reach",
+          "Becoming.Upstream.within",
+          "Becoming.Coupled.one",
+          "Becoming.Coupled.append",
+          "Becoming.Closing.join_below",
+          "Becoming.Closing.join_from"
+        ]
+      },
+      {
+        "declaration": "Becoming.presupposition_scopes",
+        "standing": "derived",
+        "basis": {
+          "en": "A case of «所闭即最狭闭域» at the boundary relation: superTrue_member_iff and superTrue_significantWithin_iff read boundary super-truth and wide-scope significance across «所闭» and the least closed region."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "law": [
+          "Becoming.«所闭即最狭闭域»"
+        ],
+        "bridges": [
+          "Becoming.superTrue_member_iff",
+          "Becoming.superTrue_significantWithin_iff",
+          "Becoming.superTrue_significantWithin_iff_union"
+        ],
+        "support": [
+          "Becoming.Boundary.holds",
+          "Becoming.Boundary.whole"
+        ]
+      },
+      {
+        "declaration": "Becoming.Branching.loss_passes_juncture",
+        "standing": "derived",
+        "basis": {
+          "en": "A case of «失必经机» at the process step relation: returns_iff_reaches and reach_iff_withinClosure read returns and reach as «及» and «所闭», and «失必经机» yields the double-negated juncture witness."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "law": [
+          "Becoming.«失必经机»"
+        ],
+        "bridges": [
+          "Becoming.Branching.returns_iff_reaches",
+          "Becoming.reach_iff_withinClosure"
+        ],
+        "support": [
+          "Becoming.withinClosure_of_trace",
+          "Becoming.Reach.refl",
+          "Becoming.Reach.of_step",
+          "Becoming.Reach.trans"
+        ]
+      },
+      {
+        "declaration": "Becoming.Learning.Training.unselected_beyond_data",
+        "standing": "derived",
+        "basis": {
+          "en": "A case of «逆闭则随选» at agreement on data: through_iff_closed_converse and free_iff_rel read Through and Free via «闭» («逆» (AgreeOn D)) and «所闭», and «逆闭则随选» transfers selection."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "law": [
+          "Becoming.«逆闭则随选»"
+        ],
+        "bridges": [
+          "Becoming.Learning.Training.through_iff_closed_converse",
+          "Becoming.Learning.Training.free_iff_rel"
+        ]
+      },
+      {
         "declaration": "Becoming.RelativePosition.rise_needs_fall",
         "standing": "counting",
         "basis": {
@@ -855,14 +1483,6 @@
         "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md"
       },
       {
-        "declaration": "Becoming.Direction.extension_iff_widens",
-        "standing": "at its model",
-        "basis": {
-          "en": "C's extension on the moves' frame, proved as Web.paths_extension_iff_widens (another central row, on its own carrier) read at that frame; a law of that model."
-        },
-        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md"
-      },
-      {
         "declaration": "Becoming.PartForms.goAlike",
         "standing": "at its model",
         "basis": {
@@ -893,6 +1513,331 @@
           "en": "The continuation condition read as living significance, significance free; its root form, SignificanceStatements.noOutside_iff_paths_livingSignificance, holds at the own-closure reading on a web's level paths only, so it states less than the row, which is on any frame (U3). The condition itself is listed apart, a hypothesis wherever a result takes it."
         },
         "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md"
+      },
+      {
+        "declaration": "Becoming.Web.living_on_reaches",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Occurrences.closed_step_reaches at one living step of the web, with each of its four hypotheses needed over Bool and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Occurrences.closed_step_reaches",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.ClosedWithin",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_closed",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.closed_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.Linked",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_linked",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.linked_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.HeldAt",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_held",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.held_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.AliveAt",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_alive",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.alive_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Occurrences.living_on_reaches_at_model",
+        "certificate": "Becoming.RootForms.Occurrences.living_on_reaches_certified"
+      },
+      {
+        "declaration": "Becoming.Flow.descent_reaches",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Occurrences.closed_step_reaches at one step of lineage descent, with each of its four hypotheses needed over Bool and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Occurrences.closed_step_reaches",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.ClosedWithin",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_closed",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.closed_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.Linked",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_linked",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.linked_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.HeldAt",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_held",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.held_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.AliveAt",
+            "countermodel": "Becoming.RootForms.Occurrences.closed_step_reaches.needs_alive",
+            "fit": "Becoming.RootForms.Occurrences.closed_step_reaches.alive_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Occurrences.descent_reaches_at_model",
+        "certificate": "Becoming.RootForms.Occurrences.descent_reaches_certified"
+      },
+      {
+        "declaration": "Becoming.Web.roles_supported",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Occurrences.supported_on_image_iff on Sum.inr, with CoversTarget needed over Unit -> Bool and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Occurrences.supported_on_image_iff",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.CoversTarget",
+            "countermodel": "Becoming.RootForms.Occurrences.supported_on_image_iff.needs_covers",
+            "fit": "Becoming.RootForms.Occurrences.supported_on_image_iff.covers_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Occurrences.roles_supported_at_model",
+        "certificate": "Becoming.RootForms.Occurrences.roles_supported_certified"
+      },
+      {
+        "declaration": "Becoming.Web.roles_dependent",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Occurrences.dependent_on_images_iff on Sum.inl and Sum.inr, with both covering hypotheses needed over Unit -> Bool and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Occurrences.dependent_on_images_iff",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.ActiveOnImage",
+            "countermodel": "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_actCovers",
+            "fit": "Becoming.RootForms.Occurrences.dependent_on_images_iff.actCovers_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.ReqFromImageToImage",
+            "countermodel": "Becoming.RootForms.Occurrences.dependent_on_images_iff.needs_reqCovers",
+            "fit": "Becoming.RootForms.Occurrences.dependent_on_images_iff.reqCovers_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Occurrences.roles_dependent_at_model",
+        "certificate": "Becoming.RootForms.Occurrences.roles_dependent_certified"
+      },
+      {
+        "declaration": "Becoming.Web.roles_alive",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Occurrences.alive_on_images_iff on Sum.inr and Sum.inl, with both covering hypotheses needed over Unit -> Bool and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Occurrences.alive_on_images_iff",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.DrawsToImage",
+            "countermodel": "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_drawsCovers",
+            "fit": "Becoming.RootForms.Occurrences.alive_on_images_iff.drawsCovers_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Occurrences.ReqToImageFromImage",
+            "countermodel": "Becoming.RootForms.Occurrences.alive_on_images_iff.needs_reqCovers",
+            "fit": "Becoming.RootForms.Occurrences.alive_on_images_iff.reqCovers_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Occurrences.roles_alive_at_model",
+        "certificate": "Becoming.RootForms.Occurrences.roles_alive_certified"
+      },
+      {
+        "declaration": "Becoming.Valuation.significant_iff_held",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.significant_iff_held_form, with HeldRel and SharesRule each needed over a finite witness and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.significant_iff_held_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.HeldRel",
+            "countermodel": "Becoming.RootForms.Processes.significant_iff_held_form.needs_held",
+            "fit": "Becoming.RootForms.Processes.significant_iff_held_form.held_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.SharesRule",
+            "countermodel": "Becoming.RootForms.Processes.significant_iff_held_form.needs_sharesSpec",
+            "fit": "Becoming.RootForms.Processes.significant_iff_held_form.sharesSpec_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.significant_iff_held_at_model",
+        "certificate": "Becoming.RootForms.Processes.significant_iff_held_certified"
+      },
+      {
+        "declaration": "Becoming.Run.not_fixes_of_untaken",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.not_fixes_of_untaken_form over a general index, with StepDetermined, StepsIn, Untaken, and Apart each needed over a finite witness and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.not_fixes_of_untaken_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.StepDetermined",
+            "countermodel": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_determined",
+            "fit": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.determined_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.StepsIn",
+            "countermodel": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_steps",
+            "fit": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.steps_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.Untaken",
+            "countermodel": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_untaken",
+            "fit": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.untaken_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.Apart",
+            "countermodel": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.needs_two",
+            "fit": "Becoming.RootForms.Processes.not_fixes_of_untaken_form.two_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.not_fixes_of_untaken_at_model",
+        "certificate": "Becoming.RootForms.Processes.not_fixes_of_untaken_certified"
+      },
+      {
+        "declaration": "Becoming.Dependence.Overdetermined.only_together",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.only_together_form through the Init-only equivalence bridge nat_lt_iff_not_le, with OverdeterminedRel, TogetherRel, and ExclusiveRel each needed over a finite witness and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.only_together_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.OverdeterminedRel",
+            "countermodel": "Becoming.RootForms.Processes.only_together_form.needs_over",
+            "fit": "Becoming.RootForms.Processes.only_together_form.over_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.TogetherRel",
+            "countermodel": "Becoming.RootForms.Processes.only_together_form.needs_together",
+            "fit": "Becoming.RootForms.Processes.only_together_form.together_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.ExclusiveRel",
+            "countermodel": "Becoming.RootForms.Processes.only_together_form.needs_exclusive",
+            "fit": "Becoming.RootForms.Processes.only_together_form.exclusive_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.only_together_at_model",
+        "certificate": "Becoming.RootForms.Processes.only_together_certified",
+        "bridges": [
+          "Becoming.RootForms.Processes.nat_lt_iff_not_le"
+        ]
+      },
+      {
+        "declaration": "Becoming.Web.paths_extension_iff_widens",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.extension_iff_widens_form on level paths, with RealizesAs and AllLiving each needed over a finite witness and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.extension_iff_widens_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.RealizesAs",
+            "countermodel": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_realizes",
+            "fit": "Becoming.RootForms.Processes.extension_iff_widens_form.realizes_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.AllLiving",
+            "countermodel": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_all",
+            "fit": "Becoming.RootForms.Processes.extension_iff_widens_form.all_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.paths_extension_iff_widens_at_model",
+        "certificate": "Becoming.RootForms.Processes.paths_extension_iff_widens_certified"
+      },
+      {
+        "declaration": "Becoming.Direction.extension_iff_widens",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "The row is RootForms.Processes.extension_iff_widens_form on the moves frame (previously placed at its model), with RealizesAs and AllLiving each needed over a finite witness and met by definitions alone, certified by rfl."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Processes.extension_iff_widens_form",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Processes.RealizesAs",
+            "countermodel": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_realizes",
+            "fit": "Becoming.RootForms.Processes.extension_iff_widens_form.realizes_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Processes.AllLiving",
+            "countermodel": "Becoming.RootForms.Processes.extension_iff_widens_form.needs_all",
+            "fit": "Becoming.RootForms.Processes.extension_iff_widens_form.all_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Processes.direction_extension_iff_widens_at_model",
+        "certificate": "Becoming.RootForms.Processes.direction_extension_iff_widens_certified"
+      },
+      {
+        "declaration": "Becoming.Valuation.significant_iff",
+        "standing": "under a stated hypothesis",
+        "basis": {
+          "en": "On a connected whole with a living claim, living significance for every standpoint holds iff a seed and both neutralities hold (RootForms.Persistence.valuation_significant_iff), via «闭含所闭» along formed relations among living claims; the equivalence bridge reach_relations_iff_withinClosure reads Reach V.relations as «所闭», and LivingClaim holds by definition."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "form": "Becoming.RootForms.Persistence.valuation_significant_iff",
+        "hypotheses": [
+          {
+            "hypothesis": "Becoming.RootForms.Persistence.ConnectedOn",
+            "countermodel": "Becoming.RootForms.Persistence.valuation_significant_iff.needs_connected",
+            "fit": "Becoming.RootForms.Persistence.valuation_significant_iff.connected_needed"
+          },
+          {
+            "hypothesis": "Becoming.RootForms.Persistence.LivingClaim",
+            "countermodel": "Becoming.RootForms.Persistence.valuation_significant_iff.needs_alive₀",
+            "fit": "Becoming.RootForms.Persistence.valuation_significant_iff.alive₀_needed"
+          }
+        ],
+        "recovery": "Becoming.RootForms.Persistence.significant_iff_at_model",
+        "certificate": "Becoming.RootForms.Persistence.significant_iff_certified",
+        "bridges": [
+          "Becoming.RootForms.Persistence.reach_relations_iff_withinClosure"
+        ]
+      },
+      {
+        "declaration": "Becoming.RegimeMargin.Coupled.Indexed.ends_downstream",
+        "standing": "connected",
+        "basis": {
+          "en": "It reaches grammar laws through its step closure, while its relational part is RootForms.Persistence.closed_holds_reached (passing Tests 1–8; Test 9 fails because recovery uses ends_of_partner Nat drain arithmetic)."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "relational_part": "Becoming.RootForms.Persistence.closed_holds_reached"
+      },
+      {
+        "declaration": "Becoming.ClosedCapture.lock_outlives_loss",
+        "standing": "connected",
+        "basis": {
+          "en": "It reaches grammar laws through closed-region persistence, while its relational part is RootForms.Persistence.closed_holds_reached (passing Tests 1–8; Test 9 fails because recovery uses Nat step arithmetic)."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "relational_part": "Becoming.RootForms.Persistence.closed_holds_reached"
+      },
+      {
+        "declaration": "Becoming.RuleCapture.uniform_locks",
+        "standing": "connected",
+        "basis": {
+          "en": "It reaches grammar laws through closed-region persistence, while its relational part is RootForms.Persistence.closed_holds_reached (passing Tests 1–8; Test 9 fails because recovery uses Nat step arithmetic)."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "relational_part": "Becoming.RootForms.Persistence.closed_holds_reached"
+      },
+      {
+        "declaration": "Becoming.RuleCapture.favouring_locks",
+        "standing": "connected",
+        "basis": {
+          "en": "It reaches grammar laws through closed-region persistence, while its relational part is RootForms.Persistence.closed_holds_along (passing Tests 1–8; Test 9 fails because recovery uses Nat step induction)."
+        },
+        "review": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md",
+        "relational_part": "Becoming.RootForms.Persistence.closed_holds_along"
       }
     ],
     "premises_of_the_ethics": [

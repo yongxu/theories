@@ -303,7 +303,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Boundaries.lean",
       "role": "proof",
-      "sha256": "6f80291124914c32ad379e25853eea9bb56cf46138b870b7ef06988579ec1c72",
+      "sha256": "6d9602efab3405f33d47536899866f5f5c560e66733140450c105bfd73fbede3",
       "declarations": [
         "Becoming.Web.selfValuation",
         "Becoming.Web.selfValuation_own_least",
@@ -406,7 +406,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
+      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
     }
   ],

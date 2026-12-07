@@ -288,19 +288,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
       "role": "receipt",
-      "sha256": "73a712f7a1823aba9cae3cc2bab739810f45d3d6675f77132b8c2f80c50e2f40",
+      "sha256": "48770646f0448fbcee7b2f6bdcef0459af6b4850264cf067aff65ccca503aff6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "aff09ffdbd8e07481b3a276952ad6439a632c355053a61226a12e5b30a6a0955",
+      "sha256": "3354738e0f7b27871d2205c39f75f86a2e0d21b9358e66a7be6139e4208115d6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "fb27bdaa4c0a3d277e5771f9bc24a82d532b15ff1f0d136c761da2b57a14302a",
+      "sha256": "2b911fedf005f6c5104f43077dde65dd0f5c93df986bc53e5ee7a51a1ebc9a2f",
       "declarations": []
     },
     {
@@ -326,13 +326,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d759bbae4014a48bd79d1f04da4bebce71e0689f3648ab339314160c331d85cd"
+      "sha256": "79a46e0e8a3e06915bec95c9f5b28a7ac51d18b3ed1aa914fa40cf2410c26175"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e684c944b7adbfbcab90f79db5d41ac3b9980162e6e21e6ef37a3c36a98cbb76"
+      "sha256": "e3a27af1fe71d45bc2699f70f698d9f9dedcfdc1b203d4fd8f72ca8d0b51eef8"
     }
   ],
   "proof_bindings": [

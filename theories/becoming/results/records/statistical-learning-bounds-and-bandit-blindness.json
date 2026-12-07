@@ -209,7 +209,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c1a439df5536bf8ec6af094726dbde1cd876f5d4333d26cc8aeba194954d7917"
+      "sha256": "b4abff77051423ec0226f64f128da8316299ca96702b2ec7a564992401219f9b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/check_statistical_learning_bounds.py",

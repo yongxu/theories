@@ -11,86 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming pure core, part 3 of 10
 
-<a id="module-6416cf63dc6b"></a>
-
-<details>
-<summary>EndogenousHeadroomDP.lean — 61 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean`
-
-Imports: `Becoming.CoreHelpers`, `Becoming.EndogenousDetectionRace`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Becoming.EndogenousHeadroomDP.extLe_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L62) | 62 |
-| [Becoming.EndogenousHeadroomDP.extLe_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L66) | 66 |
-| [Becoming.EndogenousHeadroomDP.extLe_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L78) | 78 |
-| [Becoming.EndogenousHeadroomDP.extLe_fin_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L87) | 87 |
-| [Becoming.EndogenousHeadroomDP.le_extMax_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L90) | 90 |
-| [Becoming.EndogenousHeadroomDP.le_extMax_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L96) | 96 |
-| [Becoming.EndogenousHeadroomDP.extMax_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L105) | 105 |
-| [Becoming.EndogenousHeadroomDP.extMin_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L111) | 111 |
-| [Becoming.EndogenousHeadroomDP.extMin_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L120) | 120 |
-| [Becoming.EndogenousHeadroomDP.extMin_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L126) | 126 |
-| [Becoming.EndogenousHeadroomDP.foldExtMax_le_of_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L143) | 143 |
-| [Becoming.EndogenousHeadroomDP.le_foldExtMax_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L149) | 149 |
-| [Becoming.EndogenousHeadroomDP.fin_zero_le_foldExtMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L155) | 155 |
-| [Becoming.EndogenousHeadroomDP.foldExtMin_le_of_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L164) | 164 |
-| [Becoming.EndogenousHeadroomDP.pickMin_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L177) | 177 |
-| [Becoming.EndogenousHeadroomDP.pickMin_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L192) | 192 |
-| [Becoming.EndogenousHeadroomDP.V_le_V0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L302) | 302 |
-| [Becoming.EndogenousHeadroomDP.V_le_stratDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L313) | 313 |
-| [Becoming.EndogenousHeadroomDP.synthStrategy_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L360) | 360 |
-| [Becoming.EndogenousHeadroomDP.synthStrategy_draw_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L380) | 380 |
-| [Becoming.EndogenousHeadroomDP.minHeadroom_le_iff_exists_strategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L447) | 447 |
-| [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.correlated_headroom_2_vs_naive_sum_4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L518) | 518 |
-| [Becoming.EndogenousHeadroomDP.silent_positive_debit_cycle_no_finite_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L556) | 556 |
-| [Becoming.EndogenousHeadroomDP.captured_action_breaks_winning_strategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L574) | 574 |
-
-Definitions and types:
-
-- `inductive` [Becoming.EndogenousHeadroomDP.ExtNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L38) (L38)
-- `def` [Becoming.EndogenousHeadroomDP.extLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L42) (L42)
-- `abbrev` [Becoming.EndogenousHeadroomDP.ExtLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L48) (L48)
-- `def` [Becoming.EndogenousHeadroomDP.extAdd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L50) (L50)
-- `def` [Becoming.EndogenousHeadroomDP.extMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L56) (L56)
-- `def` [Becoming.EndogenousHeadroomDP.extMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L59) (L59)
-- `def` [Becoming.EndogenousHeadroomDP.foldExtMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L136) (L136)
-- `def` [Becoming.EndogenousHeadroomDP.foldExtMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L140) (L140)
-- `def` [Becoming.EndogenousHeadroomDP.pickMin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L172) (L172)
-- `def` [Becoming.EndogenousHeadroomDP.optNatMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L217) (L217)
-- `abbrev` [Becoming.EndogenousHeadroomDP.TransEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L224) (L224)
-- `def` [Becoming.EndogenousHeadroomDP.stepBelief](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L228) (L228)
-- `def` [Becoming.EndogenousHeadroomDP.stateRemDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L240) (L240)
-- `def` [Becoming.EndogenousHeadroomDP.remedyDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L247) (L247)
-- `def` [Becoming.EndogenousHeadroomDP.V0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L252) (L252)
-- `def` [Becoming.EndogenousHeadroomDP.V](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L258) (L258)
-- `def` [Becoming.EndogenousHeadroomDP.VStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L270) (L270)
-- `inductive` [Becoming.EndogenousHeadroomDP.Strategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L280) (L280)
-- `def` [Becoming.EndogenousHeadroomDP.StrategyValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L286) (L286)
-- `def` [Becoming.EndogenousHeadroomDP.stratDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L292) (L292)
-- `def` [Becoming.EndogenousHeadroomDP.synthStrategy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L340) (L340)
-- `inductive` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.W2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L470) (L470)
-- `inductive` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Act2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L471) (L471)
-- `inductive` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Obs2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L472) (L472)
-- `inductive` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.Rem2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L473) (L473)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqW2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L475) (L475)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqAct2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L481) (L481)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.eqObs2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L484) (L484)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.qList2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L490) (L490)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.actList2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L491) (L491)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.obsList2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L492) (L492)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.remList2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L493) (L493)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.dInit2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L496) (L496)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.trans2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L501) (L501)
-- `def` [Becoming.EndogenousHeadroomDP.CorrelatedTwoWorldWitness.bRem2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L506) (L506)
-- `def` [Becoming.EndogenousHeadroomDP.quietLoopDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L554) (L554)
-- `def` [Becoming.EndogenousHeadroomDP.bRemCaptured](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EndogenousHeadroomDP.lean#L568) (L568)
-
-</details>
-
 <a id="module-d290c151958d"></a>
 
 <details>
@@ -4783,7 +4703,7 @@ Imports: `Becoming.GrammarLaws`
 <a id="module-9ff25be30275"></a>
 
 <details>
-<summary>GrammarLaws.lean — 288 explicit declarations</summary>
+<summary>GrammarLaws.lean — 295 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3f-activity-laws/lineage/review/REVIEW-LINEAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -5046,6 +4966,13 @@ Imports: `Becoming.Grammar`, `Becoming.GrammarMap`, `Becoming.Prelude`, `Becomin
 | [Becoming.unfoldExt_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3199) | 3199 |
 | [Becoming.unfoldExt_yan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3206) | 3206 |
 | [Becoming.unfoldExt_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3212) | 3212 |
+| [Becoming.«承之合»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3235) | 3235 |
+| [Becoming.«所闭承之合»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3242) | 3242 |
+| [Becoming.«闭成环»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3249) | 3249 |
+| [Becoming.«所闭即最狭闭域»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3258) | 3258 |
+| [Becoming.GrammarLaws.loss_passes_juncture_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3264) | 3264 |
+| [Becoming.«失必经机»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3288) | 3288 |
+| [Becoming.«逆闭则随选»](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean#L3299) | 3299 |
 
 Definitions and types:
 

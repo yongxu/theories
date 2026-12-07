@@ -240,7 +240,7 @@
         "Becoming.Viability.kernel_allOf_iff",
         "Becoming.Viability.kernel_and_iff"
       ],
-      "sha256": "73d92912747d5a4de648aecfb818e619ae95af48f5303b0516f689c9dd49450b"
+      "sha256": "43e123805cb59a78613b2c033c00cd8bc52d4ad2f8011cbe1d3390f3c1612c13"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean",
@@ -323,7 +323,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
+      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
     }
   ],
