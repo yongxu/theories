@@ -734,3 +734,8 @@ roots = ["EndogenousOrderEscape"]
 name = "MetamathematicalMinimalBasis"
 srcDir = "metamathematical-minimal-basis"
 roots = ["MetamathematicalMinimalBasis"]
+
+[[lean_lib]]
+name = "CFP9AnalyticFrontiers"
+srcDir = "cfp9-analytic-quantum-frontiers"
+roots = ["CFP9AnalyticFrontiers"]

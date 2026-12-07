@@ -2,10 +2,10 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 138,
+  "manifest_total_modules": 139,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 122,
+    "living-lens": 123,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
@@ -20,7 +20,7 @@
     "observed": {
       "FiberSplit": 5,
       "ParamIndep": 3,
-      "FinitePrefix": 1
+      "FinitePrefix": 2
     },
     "locations": {
       "FiberSplit": [
@@ -36,6 +36,7 @@
         "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
       ],
       "FinitePrefix": [
+        "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean (1)",
         "world-model-language/WorldModelLanguage/LanguageToLearning.lean (1)"
       ]
     }
@@ -220,7 +221,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 51,
+      "fan_in": 52,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -230,7 +231,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 36,
+      "fan_in": 37,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -474,17 +475,18 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 20,
+      "module_count": 21,
       "zero_axiom_count": 1,
-      "mathlib_count": 19,
+      "mathlib_count": 20,
       "verified_pillar_coverage": {
-        "P1": 17,
-        "P2": 17,
-        "P3": 15,
-        "P4": 11
+        "P1": 18,
+        "P2": 18,
+        "P3": 16,
+        "P4": 12
       },
       "modules": [
         "AlgebraicCancellation",
+        "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalFlowPhysics",
         "CausalSpaceProjection",
@@ -860,7 +862,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 5,
+      "fan_in": 6,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -890,7 +892,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1485,7 +1487,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 51,
+      "fan_in": 52,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1620,7 +1622,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 36,
+      "fan_in": 37,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1837,7 +1839,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -2823,7 +2825,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -2999,7 +3001,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3253,7 +3255,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3488,7 +3490,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4091,6 +4093,39 @@
         "P4"
       ],
       "periphery_deps": []
+    },
+    {
+      "module": "CFP9AnalyticFrontiers",
+      "source": "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalSpaceProjection",
+        "ConstructiveSynthesis",
+        "InevitableLaws",
+        "OperationalSpace",
+        "OverlapGapGluing",
+        "QuantumDeepFoundations",
+        "QuantumFrontierFoundations",
+        "ScaleRenormalization",
+        "UmegakiDPI"
+      ]
     }
   ]
 }

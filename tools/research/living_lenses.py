@@ -403,6 +403,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "QuantumFrontierFoundations",
             "QuantumMultiBody",
             "CFP9DiscreteGaugeGravity",
+            "CFP9AnalyticFrontiers",
             "UmegakiDPI",
             "InfiniteDimOperational",
             "ScaleRenormalization",
