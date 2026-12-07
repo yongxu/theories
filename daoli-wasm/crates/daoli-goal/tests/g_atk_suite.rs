@@ -522,3 +522,66 @@ fn wen3_classical_syntax_prelude_aliases_domains_qi_and_attacks() {
     .unwrap_err();
     assert_eq!(fw2_err.code, "E-FW2-TAINT-DROP");
 }
+
+#[test]
+fn wen6_m1_daoli_goal_parity_and_g_atk() {
+    // 1. Multi-binder implicit `域`, scoped `域 ... 曰 { ... }`, `出域`, `[理×本]`, `≠`, and macros all decode in `daoli-goal`!
+    let src = r#"
+序。
+域 {α 为 型} (β 为 型) (r 为 α → α → 命) 曰 {
+  律 闭律 [理×本] 曰 凡 (p : α → 命) (x : α), 闭证 r p → 必 r p x → 观盲 r p p → 极核 r p x → 不蕴 p p 证 自反。
+}
+域 γ 为 型 曰
+  律 域止 曰 凡 (n : γ), n ≠ n 证 自反。
+止
+域 δ 为 型。
+出域。
+律 终律 曰 凡 (P : 命), 商裂 (fun (x : 然否) => x) (fun (_ : 然否) => P) → P 证 自反。
+"#;
+    let bytes = encode_goal_bundle(src).expect("daoli-goal M1 syntax");
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= 40);
+
+    // 2. G-ATK: macro semantic tampering (`Closed -> Closed` swapped with `NotEntails -> NotEntails`) rejected by kernel goal match!
+    let g_box = r#"
+序。
+域 {α 为 型} (r 为 α → α → 命)。
+律 宏靶 曰 凡 (p : α → 命), 闭证 r p → 闭证 r p 证 入 p h、确 h。
+"#;
+    let g_not_ent = r#"
+序。
+域 {α 为 型} (r 为 α → α → 命)。
+律 宏靶 曰 凡 (p : α → 命), 不蕴 p p → 不蕴 p p 证 入 p h、确 h。
+"#;
+    let b1 = encode_goal_bundle(g_box).unwrap();
+    let (mut b2, _) = decode_dcert(&encode_goal_bundle(g_not_ent).unwrap(), &mut KernelBudget::default()).unwrap();
+    replace_root_decl(&mut b2, |d| {
+        if let DeclInput::Thm { ty, proof, .. } = d {
+            // `g_not_ent` has binders `({α : Type}, r, p, h : 不蕴 p p)` -> unwrap 3 binders, keep `Var(0)` for `h`!
+            fn wrap_n_id(t: &Term, n: usize) -> Term {
+                if n == 0 {
+                    return Term::Var(0);
+                }
+                match t {
+                    Term::Pi { role, dom_eff, dom, cod, .. } => Term::Lam {
+                        role: *role,
+                        dom_eff: dom_eff.clone(),
+                        capture_eff: daoli_kernel::TaintEffect::clean_s1(),
+                        dom: dom.clone(),
+                        body: Box::new(wrap_n_id(cod, n - 1)),
+                    },
+                    _ => Term::Var(0),
+                }
+            }
+            // Wait: `g_not_ent` has `{α : Type}`, `(p : α → 命)`, `(_ : 不蕴 p p)` (3 binders)!
+            *proof = wrap_n_id(ty, 3);
+        }
+    });
+    let tampered = encode_dcert(&b2, &mut KernelBudget::default()).unwrap();
+    let err = verify_dcert_against_goal_bundle(&tampered, &b1, &mut KernelBudget::default()).unwrap_err();
+    assert_eq!(err, KernelError::CertRootGoalMismatch);
+
+    // 3. Domain binder leakage out of scoped `域 ... 曰 { ... }` rejected by `daoli-goal`!
+    let leak_err = encode_goal_bundle("序。\n域 γ 为 型 曰 { 律 内 曰 凡 (x : γ), x = x 证 自反。 }\n律 外 曰 凡 (x : γ), x = x 证 自反。").unwrap_err();
+    assert_eq!(leak_err.code, "E-ELAB-UNKNOWN-IDENT");
+}

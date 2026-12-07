@@ -39,7 +39,7 @@ structure SurfaceExtensionSpec where
   deriving BEq, Inhabited
 
 def surfaceKeywordsSha256 : String :=
-  "b79c07ae466071570e598ff3485f40e7a0d0a2401c0f31ab3478d2b076d6ba1a"
+  "3ad25e803879bf5ed0fb90135b0c93c14bc63058ad43023f9ec0f37f661e5e83"
 
 def unifiedWen18Heads : List String :=
   ["形", "关", "称", "构", "类", "型", "函", "系", "尺", "监", "锚", "令", "配", "施", "前", "链", "理", "公"]
@@ -54,6 +54,7 @@ def unifiedWenKeywords : List WenKeywordSpec := [
   { conceptId := "decl.prelude", fiber := .DeclHead, stratum := .Meta, wen := "序", zh := "引入序", ascii := "prelude", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "decl.entry", fiber := .DeclHead, stratum := .Exec, wen := "入口", zh := "程序入口", ascii := "entry", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "decl.domain", fiber := .DeclHead, stratum := .S1, wen := "域", zh := "论域", ascii := "domain", compatAliases := [], forbidLeanAnchors := false },
+  { conceptId := "decl.end_domain", fiber := .DeclHead, stratum := .S1, wen := "出域", zh := "出域", ascii := "end_domain", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "decl.sys", fiber := .DeclHead, stratum := .S1, wen := "系", zh := "系统", ascii := "sys", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "decl.scale", fiber := .DeclHead, stratum := .S1, wen := "尺", zh := "尺度", ascii := "scale", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "decl.pair", fiber := .DeclHead, stratum := .S1, wen := "耦", zh := "耦合", ascii := "couple", compatAliases := [], forbidLeanAnchors := false },
@@ -92,6 +93,10 @@ def unifiedWenKeywords : List WenKeywordSpec := [
   { conceptId := "tac.decide", fiber := .TacticHead, stratum := .S1, wen := "决", zh := "判定", ascii := "decide", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "tac.rewrite", fiber := .TacticHead, stratum := .S1, wen := "改写", zh := "重写", ascii := "rw", compatAliases := ["rewrite"], forbidLeanAnchors := false },
   { conceptId := "tac.unify", fiber := .TacticHead, stratum := .S1, wen := "合一", zh := "统一", ascii := "unify", compatAliases := [], forbidLeanAnchors := false },
+  { conceptId := "tac.rcases", fiber := .TacticHead, stratum := .S1, wen := "拆", zh := "深拆", ascii := "rcases", compatAliases := ["destruct"], forbidLeanAnchors := false },
+  { conceptId := "tac.constructor", fiber := .TacticHead, stratum := .S1, wen := "立", zh := "构造", ascii := "constructor", compatAliases := ["refine"], forbidLeanAnchors := false },
+  { conceptId := "tac.forward", fiber := .TacticHead, stratum := .S1, wen := "推", zh := "前推", ascii := "forward", compatAliases := [], forbidLeanAnchors := false },
+  { conceptId := "tac.contradict", fiber := .TacticHead, stratum := .S1, wen := "反", zh := "反证", ascii := "contradiction", compatAliases := ["exfalso"], forbidLeanAnchors := false },
   { conceptId := "reg.theory", fiber := .RegisterTag, stratum := .S1, wen := "理", zh := "形式理", ascii := "Register.Theory", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "reg.contact", fiber := .RegisterTag, stratum := .S2, wen := "用", zh := "经验用", ascii := "Register.Contact", compatAliases := [], forbidLeanAnchors := false },
   { conceptId := "reg.way", fiber := .RegisterTag, stratum := .S3, wen := "向", zh := "生生向", ascii := "Register.Way", compatAliases := [], forbidLeanAnchors := true },

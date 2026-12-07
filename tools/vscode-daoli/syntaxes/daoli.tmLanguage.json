@@ -113,11 +113,11 @@
         },
         {
           "name": "storage.type.declaration.wen.daoli",
-          "match": "序|构|类|例|型|函|律|愿|读|锚|曰|命|界|限|语"
+          "match": "序|构|类|例|型|函|律|愿|读|锚|曰|命|界|限|语|域|出域"
         },
         {
           "name": "storage.type.declaration.ascii.daoli",
-          "match": "\\b(?:prelude|import|struct|structure|class|instance|inductive|def|fn|theorem|offer|reading|lean_anchor|where|partial|transparent|opaque|Prop|Type|Sort|boundary|restrict)\\b"
+          "match": "\\b(?:prelude|import|struct|structure|class|instance|inductive|def|fn|theorem|offer|reading|lean_anchor|where|partial|transparent|opaque|Prop|Type|Sort|boundary|restrict|end_domain)\\b"
         }
       ]
     },
@@ -125,15 +125,15 @@
       "patterns": [
         {
           "name": "keyword.control.tactic.zh.daoli",
-          "match": "以证|引入|施用|确证|分析|归纳证|自反|同反|判定|改写|重写|合一|统一|机算|化简|既得|等链|待证"
+          "match": "以证|引入|施用|确证|分析|归纳证|自反|同反|判定|改写|重写|合一|统一|机算|化简|既得|等链|待证|深拆|构造|前推|反证"
         },
         {
           "name": "keyword.control.tactic.wen.daoli",
-          "match": "证|引|施|确|分|归|决|算|化|得|链|令|配|返|前"
+          "match": "证|引|施|确|分|归|决|算|化|得|链|令|配|返|前|拆|立|推|反"
         },
         {
           "name": "keyword.control.tactic.ascii.daoli",
-          "match": "\\b(?:by|intro|apply|exact|cases|induction|rfl|decide|rw|rewrite|unify|unify_check|smt|simp|have|calc|let|in|fun|lam|forall|exists|match|return|if|then|else|pre|with|max|imax|succ)\\b"
+          "match": "\\b(?:by|intro|apply|exact|cases|induction|rfl|decide|rw|rewrite|unify|unify_check|smt|simp|have|calc|rcases|destruct|constructor|refine|forward|contradiction|exfalso|let|in|fun|lam|forall|exists|match|return|if|then|else|pre|with|max|imax|succ)\\b"
         }
       ]
     },
@@ -161,7 +161,7 @@
       "patterns": [
         {
           "name": "keyword.operator.logical.daoli",
-          "match": "→|->|↔|<->|⊩|\\|-|∀|∃|λ|¬|∧|∨|=>|:=|⊢|⊭|⇄|▷"
+          "match": "→|->|↔|<->|≠|!=|⊩|\\|-|∀|∃|λ|¬|∧|∨|=>|:=|⊢|⊭|⇄|▷"
         }
       ]
     },

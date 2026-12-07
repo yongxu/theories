@@ -337,10 +337,24 @@ pub struct MathOpSpec {
     pub combinator_hint: &'static str,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct CompressionMacroSpec {
+    pub kind: CompressionMacroKind,
+    pub pillar: &'static str,
+    pub wen: &'static str,
+    pub ascii: &'static str,
+    pub aliases: &'static [&'static str],
+    pub min_arity: usize,
+    pub arity: usize,
+    pub stratum: Stratum,
+    pub forbid_lean_anchors: bool,
+}
+
 include!("keywords_gen.rs");
 include!("const_ids_gen.rs");
 include!("lexicon_gen.rs");
 include!("wen_atoms_gen.rs");
+include!("macros_gen.rs");
 include!("stamps_gen.rs");
 
 impl CombinatorId {

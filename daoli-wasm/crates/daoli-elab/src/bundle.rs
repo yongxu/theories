@@ -138,7 +138,13 @@ fn tactics_use_m53(tacs: &[STactic]) -> bool {
             t,
             STactic::Smt | STactic::Simp(_) | STactic::Have { .. } | STactic::Calc(_)
         ) || match t {
-            STactic::Apply(e) | STactic::Exact(e) => expr_uses_m53(e),
+            STactic::Apply(e)
+            | STactic::Exact(e)
+            | STactic::Rcases { scrut: e, .. }
+            | STactic::Contradict(Some(e)) => expr_uses_m53(e),
+            STactic::Constructor(es) | STactic::Forward { lemmas: es, .. } => {
+                es.iter().any(expr_uses_m53)
+            }
             _ => false,
         }
     })

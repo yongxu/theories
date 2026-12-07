@@ -31,6 +31,10 @@
     "假": [
       { "fiber": "ExprHead", "concept_id": "expr.suppose", "stratum": "S1" },
       { "fiber": "LogicalValue_Legacy", "concept_id": "der.jia", "stratum": "S1" }
+    ],
+    "反": [
+      { "fiber": "TacticHead", "concept_id": "tac.contradict", "stratum": "S1" },
+      { "fiber": "TierB0_ProcessOp", "concept_id": "prelude.bnot", "stratum": "S1" }
     ]
   },
   "unified_wen_keywords": [
@@ -41,6 +45,7 @@
     { "concept_id": "decl.prelude", "fiber": "DeclHead", "stratum": "META", "wen": "序", "zh": "引入序", "ascii": "prelude", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Load the core `daoli-elab` prelude (`DBool`, `DNat`, `DEq`, `DFalse`, `DTrue`, `DAnd`, `DOr`, `dnot`)." },
     { "concept_id": "decl.entry", "fiber": "DeclHead", "stratum": "EXEC", "wen": "入口", "zh": "程序入口", "ascii": "entry", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Executable `wasm32` entry function marker (`daoli-stage0`)." },
     { "concept_id": "decl.domain", "fiber": "DeclHead", "stratum": "S1", "wen": "域", "zh": "论域", "ascii": "domain", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Domain carrier declaration (`论域`)." },
+    { "concept_id": "decl.end_domain", "fiber": "DeclHead", "stratum": "S1", "wen": "出域", "zh": "出域", "ascii": "end_domain", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Close an open `域` contextual domain scope (`出域` / `end_domain`)." },
     { "concept_id": "decl.sys", "fiber": "DeclHead", "stratum": "S1", "wen": "系", "zh": "系统", "ascii": "sys", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "System declaration (`PRC1` `sys`, carrier & relations)." },
     { "concept_id": "decl.scale", "fiber": "DeclHead", "stratum": "S1", "wen": "尺", "zh": "尺度", "ascii": "scale", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Scale sort / horizon parameter (`尺度`)." },
     { "concept_id": "decl.pair", "fiber": "DeclHead", "stratum": "S1", "wen": "耦", "zh": "耦合", "ascii": "couple", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Compositional coupled pair declaration (`coupledPairScale`)." },
@@ -81,6 +86,10 @@
     { "concept_id": "tac.decide", "fiber": "TacticHead", "stratum": "S1", "wen": "决", "zh": "判定", "ascii": "decide", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Decide finite equality/disequality (`决` / `判定` / `decide`)." },
     { "concept_id": "tac.rewrite", "fiber": "TacticHead", "stratum": "S1", "wen": "改写", "zh": "重写", "ascii": "rw", "compat_aliases": ["rewrite"], "forbid_lean_anchors": false, "hover_doc": "Rewrite goal using equality proof (`改写` / `重写` / `rw` / `rewrite`)." },
     { "concept_id": "tac.unify", "fiber": "TacticHead", "stratum": "S1", "wen": "合一", "zh": "统一", "ascii": "unify", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Pattern unification check tactic (`合一` / `统一` / `unify`)." },
+    { "concept_id": "tac.rcases", "fiber": "TacticHead", "stratum": "S1", "wen": "拆", "zh": "深拆", "ascii": "rcases", "compat_aliases": ["destruct"], "forbid_lean_anchors": false, "hover_doc": "Zero-TCB recursive destruct of conjunction/exists/struct/sum hypotheses (`拆` / `rcases` / `destruct`)." },
+    { "concept_id": "tac.constructor", "fiber": "TacticHead", "stratum": "S1", "wen": "立", "zh": "构造", "ascii": "constructor", "compat_aliases": ["refine"], "forbid_lean_anchors": false, "hover_doc": "Zero-TCB constructor / witness tactic (`立` / `constructor` / `refine`)." },
+    { "concept_id": "tac.forward", "fiber": "TacticHead", "stratum": "S1", "wen": "推", "zh": "前推", "ascii": "forward", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Bounded 2-4 step zero-TCB forward chaining / modus ponens (`推` / `forward`)." },
+    { "concept_id": "tac.contradict", "fiber": "TacticHead", "stratum": "S1", "wen": "反", "zh": "反证", "ascii": "contradiction", "compat_aliases": ["exfalso"], "forbid_lean_anchors": false, "hover_doc": "Zero-TCB contradiction / `False.elim` tactic (`反` / `contradiction` / `exfalso`), fiber-disjoint from `bnot`." },
 
     { "concept_id": "reg.theory", "fiber": "RegisterTag", "stratum": "S1", "wen": "理", "zh": "形式理", "ascii": "Register.Theory", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Register 1: Formal Theory (`理 ⊢`, `S1`)." },
     { "concept_id": "reg.contact", "fiber": "RegisterTag", "stratum": "S2", "wen": "用", "zh": "经验用", "ascii": "Register.Contact", "compat_aliases": [], "forbid_lean_anchors": false, "hover_doc": "Register 2: Empirical Contact & Alignment Guard (`用 ▷`, `S2`)." },
@@ -132,6 +141,11 @@
     { "kw": "Simp", "concept_id": "tac.simp", "stratum": "S1", "wen": "化", "zh": "化简", "ascii": "simp", "spellings": ["simp", "化", "化简"], "m7a4_skeleton": false, "m53": true, "forbid_lean_anchors": false },
     { "kw": "Have", "concept_id": "tac.have", "stratum": "S1", "wen": "得", "zh": "既得", "ascii": "have", "spellings": ["have", "得", "既得"], "m7a4_skeleton": true, "m53": true, "forbid_lean_anchors": false },
     { "kw": "Calc", "concept_id": "tac.calc", "stratum": "S1", "wen": "链", "zh": "等链", "ascii": "calc", "spellings": ["calc", "链", "等链"], "m7a4_skeleton": true, "m53": true, "forbid_lean_anchors": false },
+    { "kw": "EndDomain", "concept_id": "decl.end_domain", "stratum": "S1", "wen": "出域", "zh": "出域", "ascii": "end_domain", "spellings": ["end_domain", "出域"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false },
+    { "kw": "Rcases", "concept_id": "tac.rcases", "stratum": "S1", "wen": "拆", "zh": "深拆", "ascii": "rcases", "spellings": ["rcases", "destruct", "拆", "深拆"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false },
+    { "kw": "Constructor", "concept_id": "tac.constructor", "stratum": "S1", "wen": "立", "zh": "构造", "ascii": "constructor", "spellings": ["constructor", "refine", "立", "构造"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false },
+    { "kw": "Forward", "concept_id": "tac.forward", "stratum": "S1", "wen": "推", "zh": "前推", "ascii": "forward", "spellings": ["forward", "推", "前推"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false },
+    { "kw": "Contradict", "concept_id": "tac.contradict", "stratum": "S1", "wen": "反", "zh": "反证", "ascii": "contradiction", "spellings": ["contradiction", "exfalso", "反", "反证"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false },
     { "kw": "Hole", "concept_id": "expr.hole", "stratum": "S1", "wen": "？", "zh": "待证", "ascii": "?hole", "spellings": ["待证"], "m7a4_skeleton": false, "m53": false, "forbid_lean_anchors": false, "hover_doc": "Explicit proof/term metavariable hole (`?hole` / `待证`)." }
   ],
   "elab_strata": [
@@ -188,13 +202,13 @@
     "strata_regex": "\\[(?:S1|S2|S3|U|理|用|向|读)(?:@[0-9]+)?\\]",
     "orientation_regex": "〔[^〕]*〕",
     "declarations_zh": ["引入序", "类型类", "型类", "结构", "实例", "导入", "归纳(?!证)", "定义", "定理", "愿景", "解读", "形式锚", "归图", "边界", "界限", "语义"],
-    "declarations_wen": ["序", "构", "类", "例", "型", "函", "律", "愿", "读", "锚", "曰", "命", "界", "限", "语"],
-    "declarations_ascii": ["prelude", "import", "struct", "structure", "class", "instance", "inductive", "def", "fn", "theorem", "offer", "reading", "lean_anchor", "where", "partial", "transparent", "opaque", "Prop", "Type", "Sort", "boundary", "restrict"],
-    "tactics_zh": ["以证", "引入", "施用", "确证", "分析", "归纳证", "自反", "同反", "判定", "改写", "重写", "合一", "统一", "机算", "化简", "既得", "等链", "待证"],
-    "tactics_wen": ["证", "引", "施", "确", "分", "归", "决", "算", "化", "得", "链", "令", "配", "返", "前"],
-    "tactics_ascii": ["by", "intro", "apply", "exact", "cases", "induction", "rfl", "decide", "rw", "rewrite", "unify", "unify_check", "smt", "simp", "have", "calc", "let", "in", "fun", "lam", "forall", "exists", "match", "return", "if", "then", "else", "pre", "with", "max", "imax", "succ"],
+    "declarations_wen": ["序", "构", "类", "例", "型", "函", "律", "愿", "读", "锚", "曰", "命", "界", "限", "语", "域", "出域"],
+    "declarations_ascii": ["prelude", "import", "struct", "structure", "class", "instance", "inductive", "def", "fn", "theorem", "offer", "reading", "lean_anchor", "where", "partial", "transparent", "opaque", "Prop", "Type", "Sort", "boundary", "restrict", "end_domain"],
+    "tactics_zh": ["以证", "引入", "施用", "确证", "分析", "归纳证", "自反", "同反", "判定", "改写", "重写", "合一", "统一", "机算", "化简", "既得", "等链", "待证", "深拆", "构造", "前推", "反证"],
+    "tactics_wen": ["证", "引", "施", "确", "分", "归", "决", "算", "化", "得", "链", "令", "配", "返", "前", "拆", "立", "推", "反"],
+    "tactics_ascii": ["by", "intro", "apply", "exact", "cases", "induction", "rfl", "decide", "rw", "rewrite", "unify", "unify_check", "smt", "simp", "have", "calc", "rcases", "destruct", "constructor", "refine", "forward", "contradiction", "exfalso", "let", "in", "fun", "lam", "forall", "exists", "match", "return", "if", "then", "else", "pre", "with", "max", "imax", "succ"],
     "holes_regex": "待证|\\?[A-Za-z_][A-Za-z0-9_]*",
     "particles_classical": ["若", "则", "故", "必", "诚", "未", "已", "虽", "然", "而", "以", "为", "者", "也", "彼", "己", "不", "非", "如"],
-    "operators": ["→", "->", "↔", "<->", "⊩", "\\|-", "∀", "∃", "λ", "¬", "∧", "∨", "=>", ":=", "⊢", "⊭", "⇄", "▷"]
+    "operators": ["→", "->", "↔", "<->", "≠", "!=", "⊩", "\\|-", "∀", "∃", "λ", "¬", "∧", "∨", "=>", ":=", "⊢", "⊭", "⇄", "▷"]
   }
 }

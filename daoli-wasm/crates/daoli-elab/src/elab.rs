@@ -13,6 +13,8 @@ use daoli_kernel::{
     RoleSlot, Stratum, TaintEffect, Term, Totality,
 };
 
+use daoli_spec::{compression_macro_of, CompressionMacroKind};
+
 use crate::ast::{
     BinderKind, DeclElabMeta, ETerm, SBinder, SCtor, SDecl, SEff, SExpr, SLevel, SModule, STactic,
 };
@@ -508,7 +510,7 @@ impl<'a> ElabContext<'a> {
         None
     }
 
-    fn find_binary_prop_ind(&self, ctors_expected: usize, field_counts: &[u32]) -> Option<ConstId> {
+    pub(crate) fn find_binary_prop_ind(&self, ctors_expected: usize, field_counts: &[u32]) -> Option<ConstId> {
         for &id in self.state.env.decl_order() {
             if let Some(d) = self.state.env.get(id) {
                 if let DeclKind::Inductive(info) = &d.kind {
@@ -543,7 +545,7 @@ impl<'a> ElabContext<'a> {
         None
     }
 
-    fn find_false_ind(&self) -> Option<ConstId> {
+    pub(crate) fn find_false_ind(&self) -> Option<ConstId> {
         for &id in self.state.env.decl_order() {
             if let Some(d) = self.state.env.get(id) {
                 if let DeclKind::Inductive(info) = &d.kind {
@@ -577,6 +579,714 @@ impl<'a> ElabContext<'a> {
             }
         }
         None
+    }
+
+    fn unfold_sexpr_apps<'s>(mut expr: &'s SExpr) -> (&'s SExpr, Vec<&'s SExpr>) {
+        let mut rev_args = Vec::new();
+        while let SExpr::App(f, a) = expr {
+            rev_args.push(a.as_ref());
+            expr = f.as_ref();
+        }
+        rev_args.reverse();
+        (expr, rev_args)
+    }
+
+    fn is_macro_shadowed(&self, ctx: &[LocalBinder], name: &str) -> bool {
+        self.state.readings.contains_key(name)
+            || self.state.offers.contains_key(name)
+            || ctx.iter().any(|b| b.name == name)
+            || self.resolve_global_id(name).is_some()
+    }
+
+    fn macro_arrow(dom: ETerm, cod: ETerm) -> ETerm {
+        ETerm::pi_clean(RoleSlot::Value, dom, eterm_shift(&cod, 1, 0))
+    }
+
+    fn macro_not(false_id: ConstId, pred: ETerm) -> ETerm {
+        ETerm::pi_clean(
+            RoleSlot::Premise,
+            pred,
+            ETerm::Const(false_id, Box::new([]), Box::new([])),
+        )
+    }
+
+    fn macro_and(and_id: ConstId, lhs: ETerm, rhs: ETerm) -> ETerm {
+        mk_eterm_apps(
+            ETerm::Const(and_id, Box::new([]), Box::new([])),
+            vec![lhs, rhs],
+        )
+    }
+
+    fn classify_rel_or_proj(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        rq_ty: &ETerm,
+        depth: u32,
+    ) -> Result<(ETerm, bool, Option<ETerm>), ElabError> {
+        let norm = eterm_whnf(self.state, ctx, rq_ty, depth + 1)?;
+        let ETerm::Pi { dom, cod, .. } = norm else {
+            return Err(ElabError::TypeMismatch(String::from(
+                "macro expects relation or projection `α → ...` as first argument",
+            )));
+        };
+        let alpha = *dom;
+        ctx.push(LocalBinder {
+            name: String::from("_m_x"),
+            role: RoleSlot::Value,
+            ty: alpha.clone(),
+            eff: TaintEffect::clean_s1(),
+            val: None,
+        });
+        let cod1_whnf = eterm_whnf(self.state, ctx, &cod, depth + 1);
+        let is_rel = match cod1_whnf {
+            Ok(ETerm::Pi {
+                dom: dom2,
+                cod: cod2,
+                ..
+            }) => {
+                ctx.push(LocalBinder {
+                    name: String::from("_m_y"),
+                    role: RoleSlot::Value,
+                    ty: *dom2,
+                    eff: TaintEffect::clean_s1(),
+                    val: None,
+                });
+                let cod2_whnf = eterm_whnf(self.state, ctx, &cod2, depth + 1);
+                ctx.pop();
+                matches!(cod2_whnf, Ok(ETerm::Sort(Level::Zero)))
+            }
+            _ => false,
+        };
+        ctx.pop();
+        let proj_cod = if is_rel { None } else { Some(*cod) };
+        Ok((alpha, is_rel, proj_cod))
+    }
+
+    fn macro_rel_app(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        rq_t: &ETerm,
+        proj_cod: Option<&ETerm>,
+        u1: &ETerm,
+        u2: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        let Some(cod1) = proj_cod else {
+            return Ok(ETerm::app(ETerm::app(rq_t.clone(), u1.clone()), u2.clone()));
+        };
+        let eq_id = self
+            .find_eq_inductive()
+            .ok_or_else(|| ElabError::UnknownIdent(String::from("DEq not in scope for macro")))?
+            .0;
+        let beta = eterm_subst_top(cod1, u1);
+        let (beta_sort, _) = self.infer_eterm_type(ctx, &beta, depth + 1)?;
+        let ETerm::Sort(u) = eterm_whnf(self.state, ctx, &beta_sort, depth + 1)? else {
+            return Err(ElabError::TypeMismatch(String::from(
+                "projection codomain carrier is not a Sort",
+            )));
+        };
+        Ok(mk_eterm_apps(
+            ETerm::Const(eq_id, vec![u].into_boxed_slice(), Box::new([])),
+            vec![
+                beta,
+                ETerm::app(rq_t.clone(), u1.clone()),
+                ETerm::app(rq_t.clone(), u2.clone()),
+            ],
+        ))
+    }
+
+    fn build_macro_box_body(r: &ETerm, p: &ETerm, alpha: &ETerm, x: &ETerm) -> ETerm {
+        let r1 = eterm_shift(r, 1, 0);
+        let p1 = eterm_shift(p, 1, 0);
+        let x1 = eterm_shift(x, 1, 0);
+        let rel = ETerm::app(ETerm::app(r1, x1), ETerm::Var(0));
+        let imp = Self::macro_arrow(rel, ETerm::app(p1, ETerm::Var(0)));
+        ETerm::pi_clean(RoleSlot::Value, alpha.clone(), imp)
+    }
+
+    fn build_macro_closed(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        rq: &ETerm,
+        proj_cod: Option<&ETerm>,
+        c: &ETerm,
+        alpha: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        let alpha1 = eterm_shift(alpha, 1, 0);
+        ctx.push(LocalBinder {
+            name: String::from("_x"),
+            role: RoleSlot::Value,
+            ty: alpha.clone(),
+            eff: TaintEffect::clean_s1(),
+            val: None,
+        });
+        ctx.push(LocalBinder {
+            name: String::from("_y"),
+            role: RoleSlot::Value,
+            ty: alpha1.clone(),
+            eff: TaintEffect::clean_s1(),
+            val: None,
+        });
+        let rq2 = eterm_shift(rq, 2, 0);
+        let proj2 = proj_cod.map(|pc| eterm_shift(pc, 2, 1));
+        let rel = self.macro_rel_app(
+            ctx,
+            &rq2,
+            proj2.as_ref(),
+            &ETerm::Var(1),
+            &ETerm::Var(0),
+            depth + 1,
+        );
+        ctx.pop();
+        ctx.pop();
+        let rel = rel?;
+        let c2 = eterm_shift(c, 2, 0);
+        let cx = ETerm::app(c2.clone(), ETerm::Var(1));
+        let cy = ETerm::app(c2, ETerm::Var(0));
+        let body = Self::macro_arrow(cx, Self::macro_arrow(rel, cy));
+        Ok(ETerm::pi_clean(
+            RoleSlot::Value,
+            alpha.clone(),
+            ETerm::pi_clean(RoleSlot::Value, alpha1, body),
+        ))
+    }
+
+    fn build_macro_split4(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        and_id: ConstId,
+        false_id: ConstId,
+        rq: &ETerm,
+        proj_cod: Option<&ETerm>,
+        p: &ETerm,
+        u1: &ETerm,
+        u2: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        let rel = self.macro_rel_app(ctx, rq, proj_cod, u1, u2, depth + 1)?;
+        let pu1 = ETerm::app(p.clone(), u1.clone());
+        let not_pu2 = Self::macro_not(false_id, ETerm::app(p.clone(), u2.clone()));
+        Ok(Self::macro_and(
+            and_id,
+            rel,
+            Self::macro_and(and_id, pu1, not_pu2),
+        ))
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn build_macro_obs5(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        and_id: ConstId,
+        false_id: ConstId,
+        rq: &ETerm,
+        proj_cod: Option<&ETerm>,
+        alpha: &ETerm,
+        p: &ETerm,
+        c: &ETerm,
+        u1: &ETerm,
+        u2: &ETerm,
+        depth: u32,
+    ) -> Result<ETerm, ElabError> {
+        let rel = self.macro_rel_app(ctx, rq, proj_cod, u1, u2, depth + 1)?;
+        let pu1 = ETerm::app(p.clone(), u1.clone());
+        let not_pu2 = Self::macro_not(false_id, ETerm::app(p.clone(), u2.clone()));
+        let closed_c = self.build_macro_closed(ctx, rq, proj_cod, c, alpha, depth + 1)?;
+        let agree_fwd = ETerm::pi_clean(
+            RoleSlot::Value,
+            alpha.clone(),
+            Self::macro_arrow(
+                ETerm::app(eterm_shift(p, 1, 0), ETerm::Var(0)),
+                ETerm::app(eterm_shift(c, 1, 0), ETerm::Var(0)),
+            ),
+        );
+        let agree_bwd = ETerm::pi_clean(
+            RoleSlot::Value,
+            alpha.clone(),
+            Self::macro_arrow(
+                ETerm::app(eterm_shift(c, 1, 0), ETerm::Var(0)),
+                ETerm::app(eterm_shift(p, 1, 0), ETerm::Var(0)),
+            ),
+        );
+        let not_agree = Self::macro_not(false_id, Self::macro_and(and_id, agree_fwd, agree_bwd));
+        let mut res = Self::macro_arrow(closed_c, not_agree);
+        res = Self::macro_arrow(not_pu2, res);
+        res = Self::macro_arrow(pu1, res);
+        res = Self::macro_arrow(rel, res);
+        Ok(res)
+    }
+
+    fn build_macro_gfp2(f: &ETerm, alpha: &ETerm, x: &ETerm) -> ETerm {
+        let alpha1 = eterm_shift(alpha, 1, 0);
+        let pred1 = ETerm::pi_clean(RoleSlot::Value, alpha1, ETerm::prop());
+        let alpha2 = eterm_shift(alpha, 2, 0);
+        let post_fixed = ETerm::pi_clean(
+            RoleSlot::Value,
+            alpha2,
+            Self::macro_arrow(
+                ETerm::app(ETerm::Var(1), ETerm::Var(0)),
+                ETerm::app(ETerm::app(eterm_shift(f, 3, 0), ETerm::Var(1)), ETerm::Var(0)),
+            ),
+        );
+        let kx = ETerm::app(ETerm::Var(0), eterm_shift(x, 2, 0));
+        let inner = Self::macro_arrow(post_fixed, Self::macro_arrow(kx, ETerm::Var(1)));
+        let branch = ETerm::pi_clean(RoleSlot::Value, pred1, inner);
+        ETerm::pi_clean(RoleSlot::Value, ETerm::prop(), Self::macro_arrow(branch, ETerm::Var(0)))
+    }
+
+    fn try_infer_compression_macro(
+        &mut self,
+        ctx: &mut Vec<LocalBinder>,
+        expr: &SExpr,
+        depth: u32,
+    ) -> Result<Option<(ETerm, ETerm, TaintEffect)>, ElabError> {
+        let (head, args) = Self::unfold_sexpr_apps(expr);
+        let SExpr::Ident {
+            name,
+            explicit: false,
+            levels: None,
+            effs: None,
+        } = head
+        else {
+            return Ok(None);
+        };
+        if self.is_macro_shadowed(ctx, name) {
+            return Ok(None);
+        }
+        let Some(kind) = compression_macro_of(name) else {
+            return Ok(None);
+        };
+        let eff_limit = TaintEffect::s3(BTreeSet::new());
+
+        match kind {
+            CompressionMacroKind::Box => {
+                if args.len() != 2 && args.len() != 3 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 2 or 3 arguments (`r p` or `r p x`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                let (r_t, r_ty, r_eff) = self.infer(ctx, args[0], depth + 1)?;
+                let (alpha, is_rel, _) = self.classify_rel_or_proj(ctx, &r_ty, depth + 1)?;
+                if !is_rel {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects binary relation `α → α → Prop`",
+                        name
+                    )));
+                }
+                let pred_ty = ETerm::pi_clean(RoleSlot::Value, alpha.clone(), ETerm::prop());
+                let (p_t, p_eff) = self.check(ctx, args[1], &pred_ty, &eff_limit, depth + 1)?;
+                let mut total_eff = r_eff.join(&p_eff)?;
+                if args.len() == 3 {
+                    let (x_t, x_eff) = self.check(ctx, args[2], &alpha, &eff_limit, depth + 1)?;
+                    total_eff = total_eff.join(&x_eff)?;
+                    Ok(Some((
+                        Self::build_macro_box_body(&r_t, &p_t, &alpha, &x_t),
+                        ETerm::prop(),
+                        total_eff,
+                    )))
+                } else {
+                    let body = Self::build_macro_box_body(
+                        &eterm_shift(&r_t, 1, 0),
+                        &eterm_shift(&p_t, 1, 0),
+                        &eterm_shift(&alpha, 1, 0),
+                        &ETerm::Var(0),
+                    );
+                    let lam = ETerm::Lam {
+                        role: RoleSlot::Value,
+                        dom_eff: TaintEffect::clean_s1(),
+                        capture_eff: total_eff.clone(),
+                        dom: Box::new(alpha.clone()),
+                        body: Box::new(body),
+                    };
+                    Ok(Some((lam, pred_ty, total_eff)))
+                }
+            }
+            CompressionMacroKind::Closed => {
+                if args.len() != 2 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 2 arguments (`r p`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                let (r_t, r_ty, r_eff) = self.infer(ctx, args[0], depth + 1)?;
+                let (alpha, is_rel, proj_cod) = self.classify_rel_or_proj(ctx, &r_ty, depth + 1)?;
+                let _ = is_rel;
+                let pred_ty = ETerm::pi_clean(RoleSlot::Value, alpha.clone(), ETerm::prop());
+                let (p_t, p_eff) = self.check(ctx, args[1], &pred_ty, &eff_limit, depth + 1)?;
+                let total_eff = r_eff.join(&p_eff)?;
+                let res = self.build_macro_closed(
+                    ctx,
+                    &r_t,
+                    proj_cod.as_ref(),
+                    &p_t,
+                    &alpha,
+                    depth + 1,
+                )?;
+                Ok(Some((res, ETerm::prop(), total_eff)))
+            }
+            CompressionMacroKind::FiberSplit => {
+                if args.len() != 2 && args.len() != 4 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 2 or 4 arguments (`q p` or `q p u1 u2`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                let and_id = self
+                    .find_binary_prop_ind(1, &[2])
+                    .ok_or_else(|| ElabError::UnknownIdent(String::from("DAnd not in scope")))?;
+                let false_id = self
+                    .find_false_ind()
+                    .ok_or_else(|| ElabError::UnknownIdent(String::from("DFalse not in scope")))?;
+                let (rq_t, rq_ty, rq_eff) = self.infer(ctx, args[0], depth + 1)?;
+                let (alpha, _, proj_cod) = self.classify_rel_or_proj(ctx, &rq_ty, depth + 1)?;
+                let pred_ty = ETerm::pi_clean(RoleSlot::Value, alpha.clone(), ETerm::prop());
+                let (p_t, p_eff) = self.check(ctx, args[1], &pred_ty, &eff_limit, depth + 1)?;
+                let mut total_eff = rq_eff.join(&p_eff)?;
+                if args.len() == 4 {
+                    let (u1_t, u1_eff) = self.check(ctx, args[2], &alpha, &eff_limit, depth + 1)?;
+                    let (u2_t, u2_eff) = self.check(ctx, args[3], &alpha, &eff_limit, depth + 1)?;
+                    total_eff = total_eff.join(&u1_eff)?.join(&u2_eff)?;
+                    let res = self.build_macro_split4(
+                        ctx,
+                        and_id,
+                        false_id,
+                        &rq_t,
+                        proj_cod.as_ref(),
+                        &p_t,
+                        &u1_t,
+                        &u2_t,
+                        depth + 1,
+                    )?;
+                    Ok(Some((res, ETerm::prop(), total_eff)))
+                } else {
+                    ctx.push(LocalBinder {
+                        name: String::from("_Z"),
+                        role: RoleSlot::Value,
+                        ty: ETerm::prop(),
+                        eff: TaintEffect::clean_s1(),
+                        val: None,
+                    });
+                    let alpha1 = eterm_shift(&alpha, 1, 0);
+                    ctx.push(LocalBinder {
+                        name: String::from("_u1"),
+                        role: RoleSlot::Value,
+                        ty: alpha1.clone(),
+                        eff: TaintEffect::clean_s1(),
+                        val: None,
+                    });
+                    let alpha2 = eterm_shift(&alpha, 2, 0);
+                    ctx.push(LocalBinder {
+                        name: String::from("_u2"),
+                        role: RoleSlot::Value,
+                        ty: alpha2.clone(),
+                        eff: TaintEffect::clean_s1(),
+                        val: None,
+                    });
+                    let rq3 = eterm_shift(&rq_t, 3, 0);
+                    let proj3 = proj_cod.as_ref().map(|pc| eterm_shift(pc, 3, 1));
+                    let p3 = eterm_shift(&p_t, 3, 0);
+                    let body4 = self.build_macro_split4(
+                        ctx,
+                        and_id,
+                        false_id,
+                        &rq3,
+                        proj3.as_ref(),
+                        &p3,
+                        &ETerm::Var(1),
+                        &ETerm::Var(0),
+                        depth + 1,
+                    );
+                    ctx.pop();
+                    ctx.pop();
+                    ctx.pop();
+                    let body4 = body4?;
+                    let inner_imp = Self::macro_arrow(body4, ETerm::Var(2));
+                    let branch = ETerm::pi_clean(
+                        RoleSlot::Value,
+                        alpha1,
+                        ETerm::pi_clean(RoleSlot::Value, alpha2, inner_imp),
+                    );
+                    let res = ETerm::pi_clean(
+                        RoleSlot::Value,
+                        ETerm::prop(),
+                        Self::macro_arrow(branch, ETerm::Var(0)),
+                    );
+                    Ok(Some((res, ETerm::prop(), total_eff)))
+                }
+            }
+            CompressionMacroKind::ObsBlind => {
+                if args.len() != 3 && args.len() != 5 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 3 or 5 arguments (`r p c` or `r p c u1 u2`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                let and_id = self
+                    .find_binary_prop_ind(1, &[2])
+                    .ok_or_else(|| ElabError::UnknownIdent(String::from("DAnd not in scope")))?;
+                let false_id = self
+                    .find_false_ind()
+                    .ok_or_else(|| ElabError::UnknownIdent(String::from("DFalse not in scope")))?;
+                let (rq_t, rq_ty, rq_eff) = self.infer(ctx, args[0], depth + 1)?;
+                let (alpha, _, proj_cod) = self.classify_rel_or_proj(ctx, &rq_ty, depth + 1)?;
+                let pred_ty = ETerm::pi_clean(RoleSlot::Value, alpha.clone(), ETerm::prop());
+                let (p_t, p_eff) = self.check(ctx, args[1], &pred_ty, &eff_limit, depth + 1)?;
+                let (c_t, c_eff) = self.check(ctx, args[2], &pred_ty, &eff_limit, depth + 1)?;
+                let mut total_eff = rq_eff.join(&p_eff)?.join(&c_eff)?;
+                if args.len() == 5 {
+                    let (u1_t, u1_eff) = self.check(ctx, args[3], &alpha, &eff_limit, depth + 1)?;
+                    let (u2_t, u2_eff) = self.check(ctx, args[4], &alpha, &eff_limit, depth + 1)?;
+                    total_eff = total_eff.join(&u1_eff)?.join(&u2_eff)?;
+                    let res = self.build_macro_obs5(
+                        ctx,
+                        and_id,
+                        false_id,
+                        &rq_t,
+                        proj_cod.as_ref(),
+                        &alpha,
+                        &p_t,
+                        &c_t,
+                        &u1_t,
+                        &u2_t,
+                        depth + 1,
+                    )?;
+                    Ok(Some((res, ETerm::prop(), total_eff)))
+                } else {
+                    let alpha1 = eterm_shift(&alpha, 1, 0);
+                    ctx.push(LocalBinder {
+                        name: String::from("_u1"),
+                        role: RoleSlot::Value,
+                        ty: alpha.clone(),
+                        eff: TaintEffect::clean_s1(),
+                        val: None,
+                    });
+                    ctx.push(LocalBinder {
+                        name: String::from("_u2"),
+                        role: RoleSlot::Value,
+                        ty: alpha1.clone(),
+                        eff: TaintEffect::clean_s1(),
+                        val: None,
+                    });
+                    let rq2 = eterm_shift(&rq_t, 2, 0);
+                    let proj2 = proj_cod.as_ref().map(|pc| eterm_shift(pc, 2, 1));
+                    let alpha2 = eterm_shift(&alpha, 2, 0);
+                    let p2 = eterm_shift(&p_t, 2, 0);
+                    let c2 = eterm_shift(&c_t, 2, 0);
+                    let body5 = self.build_macro_obs5(
+                        ctx,
+                        and_id,
+                        false_id,
+                        &rq2,
+                        proj2.as_ref(),
+                        &alpha2,
+                        &p2,
+                        &c2,
+                        &ETerm::Var(1),
+                        &ETerm::Var(0),
+                        depth + 1,
+                    );
+                    ctx.pop();
+                    ctx.pop();
+                    let body5 = body5?;
+                    Ok(Some((
+                        ETerm::pi_clean(
+                            RoleSlot::Value,
+                            alpha,
+                            ETerm::pi_clean(RoleSlot::Value, alpha1, body5),
+                        ),
+                        ETerm::prop(),
+                        total_eff,
+                    )))
+                }
+            }
+            CompressionMacroKind::Gfp => {
+                if args.len() != 2 && args.len() != 3 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 2 or 3 arguments (`F x` or `R G x`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                if args.len() == 2 {
+                    let (f_t, f_ty, f_eff) = self.infer(ctx, args[0], depth + 1)?;
+                    let norm_f = eterm_whnf(self.state, ctx, &f_ty, depth + 1)?;
+                    let ETerm::Pi { dom: pred_ty, .. } = norm_f else {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "macro '{}' expects operator `(α → Prop) → α → Prop`",
+                            name
+                        )));
+                    };
+                    let norm_pred = eterm_whnf(self.state, ctx, &pred_ty, depth + 1)?;
+                    let ETerm::Pi { dom: alpha, .. } = norm_pred else {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "macro '{}' expects predicate domain `α → Prop`",
+                            name
+                        )));
+                    };
+                    let (x_t, x_eff) = self.check(ctx, args[1], &alpha, &eff_limit, depth + 1)?;
+                    let total_eff = f_eff.join(&x_eff)?;
+                    Ok(Some((
+                        Self::build_macro_gfp2(&f_t, &alpha, &x_t),
+                        ETerm::prop(),
+                        total_eff,
+                    )))
+                } else {
+                    let and_id = self.find_binary_prop_ind(1, &[2]).ok_or_else(|| {
+                        ElabError::UnknownIdent(String::from("DAnd not in scope"))
+                    })?;
+                    let (r_t, r_ty, r_eff) = self.infer(ctx, args[0], depth + 1)?;
+                    let (alpha, is_rel, _) = self.classify_rel_or_proj(ctx, &r_ty, depth + 1)?;
+                    if !is_rel {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "3-arg macro '{}' expects relation `α → α → Prop` as first argument",
+                            name
+                        )));
+                    }
+                    let pred_ty = ETerm::pi_clean(RoleSlot::Value, alpha.clone(), ETerm::prop());
+                    let (g_t, g_eff) =
+                        self.check(ctx, args[1], &pred_ty, &eff_limit, depth + 1)?;
+                    let (x_t, x_eff) = self.check(ctx, args[2], &alpha, &eff_limit, depth + 1)?;
+                    let rg_eff = r_eff.join(&g_eff)?;
+                    let total_eff = rg_eff.join(&x_eff)?;
+                    let alpha1 = eterm_shift(&alpha, 1, 0);
+                    let gu = ETerm::app(eterm_shift(&g_t, 2, 0), ETerm::Var(0));
+                    let box_r_k_u = Self::build_macro_box_body(
+                        &eterm_shift(&r_t, 2, 0),
+                        &ETerm::Var(1),
+                        &eterm_shift(&alpha, 2, 0),
+                        &ETerm::Var(0),
+                    );
+                    let body = Self::macro_and(and_id, gu, box_r_k_u);
+                    let inner_lam = ETerm::Lam {
+                        role: RoleSlot::Value,
+                        dom_eff: TaintEffect::clean_s1(),
+                        capture_eff: TaintEffect::clean_s1(),
+                        dom: Box::new(alpha1),
+                        body: Box::new(body),
+                    };
+                    let f_guard = ETerm::Lam {
+                        role: RoleSlot::Value,
+                        dom_eff: TaintEffect::clean_s1(),
+                        capture_eff: rg_eff,
+                        dom: Box::new(pred_ty),
+                        body: Box::new(inner_lam),
+                    };
+                    Ok(Some((
+                        Self::build_macro_gfp2(&f_guard, &alpha, &x_t),
+                        ETerm::prop(),
+                        total_eff,
+                    )))
+                }
+            }
+            CompressionMacroKind::NotEntails => {
+                if args.len() != 2 {
+                    return Err(ElabError::TypeMismatch(format!(
+                        "macro '{}' expects 2 arguments (`P Q`), got {}",
+                        name,
+                        args.len()
+                    )));
+                }
+                let false_id = self
+                    .find_false_ind()
+                    .ok_or_else(|| ElabError::UnknownIdent(String::from("DFalse not in scope")))?;
+                let (p_t, p_ty, p_eff) = self.infer(ctx, args[0], depth + 1)?;
+                let (q_t, q_eff) = self.check(ctx, args[1], &p_ty, &eff_limit, depth + 1)?;
+                let total_eff = p_eff.join(&q_eff)?;
+                let norm_pty = eterm_whnf(self.state, ctx, &p_ty, depth + 1)?;
+                let entails = match norm_pty {
+                    ETerm::Sort(Level::Zero) => Self::macro_arrow(p_t, q_t),
+                    ETerm::Pi {
+                        dom: alpha,
+                        cod: cod1,
+                        ..
+                    } => {
+                        ctx.push(LocalBinder {
+                            name: String::from("_x"),
+                            role: RoleSlot::Value,
+                            ty: (*alpha).clone(),
+                            eff: TaintEffect::clean_s1(),
+                            val: None,
+                        });
+                        let norm_cod1 = eterm_whnf(self.state, ctx, &cod1, depth + 1);
+                        let ent = match norm_cod1? {
+                            ETerm::Sort(Level::Zero) => ETerm::pi_clean(
+                                RoleSlot::Value,
+                                *alpha,
+                                Self::macro_arrow(
+                                    ETerm::app(eterm_shift(&p_t, 1, 0), ETerm::Var(0)),
+                                    ETerm::app(eterm_shift(&q_t, 1, 0), ETerm::Var(0)),
+                                ),
+                            ),
+                            ETerm::Pi {
+                                dom: beta,
+                                cod: cod2,
+                                ..
+                            } => {
+                                ctx.push(LocalBinder {
+                                    name: String::from("_y"),
+                                    role: RoleSlot::Value,
+                                    ty: (*beta).clone(),
+                                    eff: TaintEffect::clean_s1(),
+                                    val: None,
+                                });
+                                let norm_cod2 = eterm_whnf(self.state, ctx, &cod2, depth + 1);
+                                ctx.pop();
+                                if !matches!(norm_cod2?, ETerm::Sort(Level::Zero)) {
+                                    ctx.pop();
+                                    return Err(ElabError::TypeMismatch(format!(
+                                        "macro '{}' supports 0/1/2-ary predicates",
+                                        name
+                                    )));
+                                }
+                                let pxy = ETerm::app(
+                                    ETerm::app(eterm_shift(&p_t, 2, 0), ETerm::Var(1)),
+                                    ETerm::Var(0),
+                                );
+                                let qxy = ETerm::app(
+                                    ETerm::app(eterm_shift(&q_t, 2, 0), ETerm::Var(1)),
+                                    ETerm::Var(0),
+                                );
+                                ETerm::pi_clean(
+                                    RoleSlot::Value,
+                                    *alpha,
+                                    ETerm::pi_clean(
+                                        RoleSlot::Value,
+                                        *beta,
+                                        Self::macro_arrow(pxy, qxy),
+                                    ),
+                                )
+                            }
+                            _ => {
+                                ctx.pop();
+                                return Err(ElabError::TypeMismatch(format!(
+                                    "macro '{}' expects Prop-valued codomain",
+                                    name
+                                )));
+                            }
+                        };
+                        ctx.pop();
+                        ent
+                    }
+                    _ => {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "macro '{}' expects Prop or predicate arguments",
+                            name
+                        )));
+                    }
+                };
+                Ok(Some((
+                    Self::macro_not(false_id, entails),
+                    ETerm::prop(),
+                    total_eff,
+                )))
+            }
+        }
     }
 
     /// Infer `(elaborated_term, type, taint_effect)` in `ctx`.
@@ -656,6 +1366,12 @@ impl<'a> ElabContext<'a> {
                 }
                 // Global constant lookup (exact first, then classical `X之Y` -> `X.Y` fallback)
                 let Some(cid) = self.resolve_global_id(name) else {
+                    if compression_macro_of(name).is_some() {
+                        return Err(ElabError::TypeMismatch(format!(
+                            "compression macro '{}' requires arguments",
+                            name
+                        )));
+                    }
                     return Err(ElabError::UnknownIdent(name.clone()));
                 };
                 let decl = self
@@ -891,6 +1607,9 @@ impl<'a> ElabContext<'a> {
                 ))
             }
             SExpr::App(f, a) => {
+                if let Some(res) = self.try_infer_compression_macro(ctx, expr, depth)? {
+                    return Ok(res);
+                }
                 let (f_t, mut f_ty, f_eff) = self.infer(ctx, f, depth + 1)?;
                 f_ty = eterm_whnf(self.state, ctx, &f_ty, depth + 1)?;
                 let ETerm::Pi {
@@ -1585,7 +2304,7 @@ pub fn elaborate_module_ext(
 
     for decl in &expanded {
         match decl {
-            SDecl::Domain { .. } => {}
+            SDecl::Domain { .. } | SDecl::EndDomain => {}
             SDecl::Import { module: mname, .. } => {
                 if imports.is_none() {
                     return Err(ElabError::UnknownModule(format!(
@@ -2090,11 +2809,20 @@ fn expand_m53_decls(
     initial_shadowed: &BTreeSet<String>,
 ) -> Result<Vec<SDecl>, ElabError> {
     let mut out = Vec::with_capacity(decls.len());
-    let mut active_domains: Vec<(String, SExpr)> = Vec::new();
+    let mut active_domains: Vec<SBinder> = Vec::new();
     let mut shadowed: BTreeSet<String> = initial_shadowed.clone();
+    expand_m53_into(decls, &mut active_domains, &mut shadowed, &mut out)?;
+    Ok(out)
+}
 
-    let shadow_name = |active: &mut Vec<(String, SExpr)>, shad: &mut BTreeSet<String>, n: &str| {
-        active.retain(|(dn, _)| dn != n);
+fn expand_m53_into(
+    decls: &[SDecl],
+    active_domains: &mut Vec<SBinder>,
+    shadowed: &mut BTreeSet<String>,
+    out: &mut Vec<SDecl>,
+) -> Result<(), ElabError> {
+    let shadow_name = |active: &mut Vec<SBinder>, shad: &mut BTreeSet<String>, n: &str| {
+        active.retain(|b| b.name != n);
         shad.insert(String::from(n));
     };
 
@@ -2114,24 +2842,38 @@ fn expand_m53_decls(
                     "固.证", "固.归", "并", "并证", "并.证", "并.归", "择", "左择",
                     "择.左", "右择", "择.右", "择.归", "否命",
                 ] {
-                    shadow_name(&mut active_domains, &mut shadowed, alias);
+                    shadow_name(active_domains, shadowed, alias);
                 }
                 out.push(d.clone());
             }
-            SDecl::Domain { names, ty } => {
-                for n in names {
-                    if shadowed.contains(n) {
+            SDecl::Domain { binders, body } => {
+                let saved_domains = if body.is_some() {
+                    Some(active_domains.clone())
+                } else {
+                    None
+                };
+                for b in binders {
+                    if shadowed.contains(&b.name) {
                         continue;
                     }
-                    if let Some(entry) = active_domains.iter_mut().find(|(dn, _)| dn == n) {
-                        entry.1 = ty.clone();
+                    if let Some(entry) = active_domains.iter_mut().find(|db| db.name == b.name) {
+                        *entry = b.clone();
                     } else {
-                        active_domains.push((n.clone(), ty.clone()));
+                        active_domains.push(b.clone());
                     }
                 }
+                if let Some(inner) = body {
+                    expand_m53_into(inner, active_domains, shadowed, out)?;
+                    let mut restored = saved_domains.unwrap();
+                    restored.retain(|b| !shadowed.contains(&b.name));
+                    *active_domains = restored;
+                }
+            }
+            SDecl::EndDomain => {
+                active_domains.clear();
             }
             SDecl::Offer { name, .. } | SDecl::Reading { name, .. } => {
-                shadow_name(&mut active_domains, &mut shadowed, name);
+                shadow_name(active_domains, shadowed, name);
                 out.push(d.clone());
             }
             SDecl::Inductive {
@@ -2144,8 +2886,8 @@ fn expand_m53_decls(
                 ctors,
             } => {
                 let dom_prefix = collect_decl_domain_prefix(
-                    &active_domains,
-                    &shadowed,
+                    active_domains,
+                    shadowed,
                     Some(name.as_str()),
                     params,
                     &[ty],
@@ -2163,14 +2905,14 @@ fn expand_m53_decls(
                     ty: ty.clone(),
                     ctors: ctors.clone(),
                 });
-                shadow_name(&mut active_domains, &mut shadowed, name);
+                shadow_name(active_domains, shadowed, name);
                 for c in ctors {
                     if !c.name.contains('.') {
-                        shadow_name(&mut active_domains, &mut shadowed, &c.name);
+                        shadow_name(active_domains, shadowed, &c.name);
                         let full = format!("{}.{}", name, c.name);
-                        shadow_name(&mut active_domains, &mut shadowed, &full);
+                        shadow_name(active_domains, shadowed, &full);
                     } else {
-                        shadow_name(&mut active_domains, &mut shadowed, &c.name);
+                        shadow_name(active_domains, shadowed, &c.name);
                     }
                 }
             }
@@ -2205,7 +2947,7 @@ fn expand_m53_decls(
                 let explicit_names: BTreeSet<String> =
                     params.iter().map(|b| b.name.clone()).collect();
                 let qi_shadowed = explicit_names.contains("其")
-                    || active_domains.iter().any(|(n, _)| n == "其")
+                    || active_domains.iter().any(|b| b.name == "其")
                     || shadowed.contains("其")
                     || name == "其";
                 let mut qi_bound = explicit_names;
@@ -2218,8 +2960,8 @@ fn expand_m53_decls(
 
                 let extra: Vec<&SExpr> = ty.iter().collect();
                 let dom_prefix = collect_decl_domain_prefix(
-                    &active_domains,
-                    &shadowed,
+                    active_domains,
+                    shadowed,
                     Some(name.as_str()),
                     params,
                     &extra,
@@ -2262,13 +3004,13 @@ fn expand_m53_decls(
                     fields: fields.clone(),
                     is_class: *is_class,
                 });
-                shadow_name(&mut active_domains, &mut shadowed, name);
-                shadow_name(&mut active_domains, &mut shadowed, "mk");
+                shadow_name(active_domains, shadowed, name);
+                shadow_name(active_domains, shadowed, "mk");
                 let mk_full = format!("{}.mk", name);
-                shadow_name(&mut active_domains, &mut shadowed, &mk_full);
+                shadow_name(active_domains, shadowed, &mk_full);
                 for f in fields {
                     let pfull = format!("{}.{}", name, f.name);
-                    shadow_name(&mut active_domains, &mut shadowed, &pfull);
+                    shadow_name(active_domains, shadowed, &pfull);
                 }
             }
             SDecl::Def {
@@ -2284,8 +3026,8 @@ fn expand_m53_decls(
                 is_thm,
             } => {
                 let dom_prefix = collect_decl_domain_prefix(
-                    &active_domains,
-                    &shadowed,
+                    active_domains,
+                    shadowed,
                     None,
                     params,
                     &[ty, val],
@@ -2306,7 +3048,7 @@ fn expand_m53_decls(
                     val: val.clone(),
                     is_thm: *is_thm,
                 });
-                shadow_name(&mut active_domains, &mut shadowed, name);
+                shadow_name(active_domains, shadowed, name);
             }
             SDecl::Instance {
                 name,
@@ -2318,8 +3060,8 @@ fn expand_m53_decls(
                 val,
             } => {
                 let dom_prefix = collect_decl_domain_prefix(
-                    &active_domains,
-                    &shadowed,
+                    active_domains,
+                    shadowed,
                     None,
                     params,
                     &[ty, val],
@@ -2352,16 +3094,16 @@ fn expand_m53_decls(
                     ty: ty.clone(),
                     val: val.clone(),
                 });
-                shadow_name(&mut active_domains, &mut shadowed, name);
+                shadow_name(active_domains, shadowed, name);
             }
             _ => out.push(d.clone()),
         }
     }
-    Ok(out)
+    Ok(())
 }
 
 fn collect_decl_domain_prefix(
-    active_domains: &[(String, SExpr)],
+    active_domains: &[SBinder],
     shadowed: &BTreeSet<String>,
     self_name: Option<&str>,
     params: &[SBinder],
@@ -2376,7 +3118,8 @@ fn collect_decl_domain_prefix(
     let n = active_domains.len();
     let mut needed = vec![false; n];
 
-    for (i, (dname, _)) in active_domains.iter().enumerate() {
+    for (i, db) in active_domains.iter().enumerate() {
+        let dname = &db.name;
         if shadowed.contains(dname)
             || explicit_names.contains(dname)
             || self_name == Some(dname.as_str())
@@ -2459,29 +3202,27 @@ fn collect_decl_domain_prefix(
             if needed[j] {
                 continue;
             }
-            let (ref dname_j, _) = active_domains[j];
+            let dname_j = &active_domains[j].name;
             if shadowed.contains(dname_j)
                 || explicit_names.contains(dname_j)
                 || self_name == Some(dname_j.as_str())
             {
                 continue;
             }
-            if sexpr_mentions_free(&active_domains[i].1, dname_j, &empty) {
+            if active_domains[i]
+                .ty
+                .as_ref()
+                .is_some_and(|t| sexpr_mentions_free(t, dname_j, &empty))
+            {
                 needed[j] = true;
             }
         }
     }
 
     let mut prefix = Vec::new();
-    for (i, (dname, dty)) in active_domains.iter().enumerate() {
+    for (i, db) in active_domains.iter().enumerate() {
         if needed[i] {
-            prefix.push(SBinder {
-                name: dname.clone(),
-                kind: BinderKind::Explicit,
-                role: RoleSlot::Value,
-                dom_eff: None,
-                ty: Some(dty.clone()),
-            });
+            prefix.push(db.clone());
         }
     }
     prefix
@@ -2591,10 +3332,46 @@ fn tactics_mentions_free(tacs: &[STactic], target: &str, bound: &BTreeSet<String
                     return true;
                 }
             }
-            STactic::Rfl | STactic::Decide | STactic::Smt => {}
+            STactic::Rcases { scrut, pat } => {
+                if sexpr_mentions_free(scrut, target, &local_bound) {
+                    return true;
+                }
+                if let Some(p) = pat {
+                    collect_rcases_pat_names(p, &mut local_bound);
+                }
+            }
+            STactic::Constructor(es) | STactic::Forward { lemmas: es, .. } => {
+                if es
+                    .iter()
+                    .any(|e| sexpr_mentions_free(e, target, &local_bound))
+                {
+                    return true;
+                }
+            }
+            STactic::Contradict(Some(e)) => {
+                if sexpr_mentions_free(e, target, &local_bound) {
+                    return true;
+                }
+            }
+            STactic::Rfl | STactic::Decide | STactic::Smt | STactic::Contradict(None) => {}
         }
     }
     false
+}
+
+fn collect_rcases_pat_names(pat: &crate::ast::RcasesPat, out: &mut BTreeSet<String>) {
+    match pat {
+        crate::ast::RcasesPat::Name(n) => {
+            if n != "_" {
+                out.insert(n.clone());
+            }
+        }
+        crate::ast::RcasesPat::Tuple(items) | crate::ast::RcasesPat::Alts(items) => {
+            for item in items {
+                collect_rcases_pat_names(item, out);
+            }
+        }
+    }
 }
 
 fn sexpr_mentions(e: &SExpr, name: &str) -> bool {

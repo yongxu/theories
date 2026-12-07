@@ -12,12 +12,12 @@ use alloc::vec::Vec;
 
 use daoli_kernel::{level_is_always_zero, ConstId, DeclKind, Level, RoleSlot, TaintEffect};
 
-use crate::ast::{BinderKind, ETerm, STactic};
+use crate::ast::{BinderKind, ETerm, RcasesPat, STactic};
 use crate::elab::ElabContext;
 use crate::error::ElabError;
 use crate::unify::{
-    eterm_shift, eterm_subst_top, eterm_whnf, eterm_zonk, mk_eterm_apps, term_to_eterm,
-    unfold_eterm_apps, LocalBinder,
+    eterm_shift, eterm_subst_top, eterm_whnf, eterm_zonk, has_unsolved_meta, mk_eterm_apps,
+    term_to_eterm, unfold_eterm_apps, LocalBinder,
 };
 
 #[derive(Clone, Debug)]
@@ -283,6 +283,10 @@ fn step_tactic(
             ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
             Ok(vec![])
         }
+        STactic::Rcases { scrut, pat } => rcases_tactic(ectx, goal, scrut, pat.as_ref()),
+        STactic::Constructor(args) => constructor_tactic(ectx, goal, args),
+        STactic::Forward { steps, lemmas } => forward_tactic(ectx, goal, *steps, lemmas),
+        STactic::Contradict(arg) => contradict_tactic(ectx, goal, arg.as_ref()),
     }
 }
 
@@ -674,11 +678,29 @@ pub(crate) fn eterm_nf(
 
 fn elim_tactic(
     ectx: &mut ElabContext<'_>,
-    mut goal: Goal,
+    goal: Goal,
     scrut_expr: &crate::ast::SExpr,
     keep_ih: bool,
 ) -> Result<Vec<Goal>, ElabError> {
-    let (scrut_t, scrut_ty, scrut_eff) = ectx.infer(&mut goal.ctx, scrut_expr, 0)?;
+    let (scrut_t, scrut_ty, scrut_eff) = ectx.infer(&mut goal.ctx.clone(), scrut_expr, 0)?;
+    let scrut_name = match scrut_expr {
+        crate::ast::SExpr::Ident { name, .. } => name.clone(),
+        _ => String::from("x"),
+    };
+    let (goals, _) = elim_eterm_inner(ectx, goal, scrut_t, scrut_ty, scrut_eff, &scrut_name, keep_ih, None)?;
+    Ok(goals)
+}
+
+fn elim_eterm_inner(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    scrut_t: ETerm,
+    scrut_ty: ETerm,
+    scrut_eff: TaintEffect,
+    scrut_name: &str,
+    keep_ih: bool,
+    custom_field_names: Option<&[Vec<String>]>,
+) -> Result<(Vec<Goal>, Vec<(usize, usize)>), ElabError> {
     if !scrut_eff.le_taint(&goal.eff) {
         return Err(ElabError::TaintDrop(String::from(
             "scrutinee taint exceeds goal effect",
@@ -826,12 +848,10 @@ fn elim_tactic(
     // Peel each minor premise and build subgoal
     let mut minor_terms = Vec::with_capacity(ind_info.ctor_ids.len());
     let mut subgoals = Vec::with_capacity(ind_info.ctor_ids.len());
-    let scrut_name = match scrut_expr {
-        crate::ast::SExpr::Ident { name, .. } => name.clone(),
-        _ => String::from("x"),
-    };
+    let mut branch_spans = Vec::with_capacity(ind_info.ctor_ids.len());
+    let base_ctx_len = goal.ctx.len();
 
-    for &cid in &ind_info.ctor_ids {
+    for (ctor_pos, &cid) in ind_info.ctor_ids.iter().enumerate() {
         let ctor_decl = ectx.state.env.get(cid).unwrap().clone();
         let DeclKind::Ctor(cinfo) = &ctor_decl.kind else {
             unreachable!();
@@ -868,8 +888,10 @@ fn elim_tactic(
                 )));
             };
             let bname = if b_idx < nf {
-                if b_idx == 0 && total_binders > 1 && cinfo.rec_fields.len() == 1 {
-                    scrut_name.clone()
+                if let Some(custom) = custom_field_names.and_then(|branches| branches.get(ctor_pos)).and_then(|ns| ns.get(b_idx)) {
+                    custom.clone()
+                } else if b_idx == 0 && total_binders > 1 && cinfo.rec_fields.len() == 1 {
+                    String::from(scrut_name)
                 } else if nf == 1 {
                     String::from("h")
                 } else {
@@ -924,6 +946,7 @@ fn elim_tactic(
         }
         rec_ty = eterm_subst_top(&next_rec_cod, &minor_term);
         minor_terms.push(minor_term);
+        branch_spans.push((base_ctx_len, nf));
     }
 
     let mut rec_args = Vec::with_capacity(np + 1 + minor_terms.len() + ni + 1);
@@ -942,7 +965,7 @@ fn elim_tactic(
         rec_args,
     );
     ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
-    Ok(subgoals)
+    Ok((subgoals, branch_spans))
 }
 
 fn rewrite_tactic(
@@ -1632,7 +1655,8 @@ fn try_refute_ctor_neq(
         return Ok(None);
     }
     let ind_id = cil.ind_id;
-    let DeclKind::Inductive(ind_info) = &ectx.state.env.get(ind_id).unwrap().kind else {
+    let target_ctor_idx = cil.ctor_idx;
+    let DeclKind::Inductive(ind_info) = ectx.state.env.get(ind_id).unwrap().kind.clone() else {
         return Ok(None);
     };
     if ind_info.num_params != 0 || ind_info.num_indices != 0 {
@@ -1643,26 +1667,73 @@ fn try_refute_ctor_neq(
     // Build discriminator `disc : I -> Prop` returning `DTrue` for `cil.ctor_idx` and `DFalse` otherwise.
     let ind_ty = ETerm::Const(ind_id, Box::new([]), Box::new([]));
     let disc_motive = ETerm::lam_clean(RoleSlot::Value, ind_ty.clone(), ETerm::prop());
-    let mut disc_minors = Vec::with_capacity(ind_info.ctor_ids.len());
-    for (idx, &cid) in ind_info.ctor_ids.iter().enumerate() {
-        let DeclKind::Ctor(ci) = &ectx.state.env.get(cid).unwrap().kind else {
-            unreachable!();
-        };
-        let mut branch = if idx as u32 == cil.ctor_idx {
-            ETerm::Const(true_id, Box::new([]), Box::new([]))
-        } else {
-            ETerm::Const(false_id, Box::new([]), Box::new([]))
-        };
-        let total = (ci.num_fields as usize) + ci.rec_fields.len();
-        for _ in 0..total {
-            branch = ETerm::lam_clean(RoleSlot::Value, ind_ty.clone(), branch);
-        }
-        disc_minors.push(branch);
-    }
     // `I.rec.{1}` (since motive returns Prop : Sort 1 = Type 0!)
     let mut ind_rec_lvls = Vec::new();
     if ind_info.allows_large_elim {
         ind_rec_lvls.push(Level::one());
+    }
+    let rec_decl = ectx.state.env.get(ind_info.rec_id).unwrap().clone();
+    let rec_inst = rec_decl
+        .ty
+        .inst_levels_and_effs(&ind_rec_lvls, &[], &mut ectx.state.budget)?;
+    let mut cur_rec_ty = eterm_whnf(ectx.state, ctx, &term_to_eterm(&rec_inst), 0)?;
+    let ETerm::Pi { cod: rec_after_motive, .. } = cur_rec_ty else {
+        return Ok(None);
+    };
+    cur_rec_ty = eterm_subst_top(&rec_after_motive, &disc_motive);
+
+    let mut disc_minors = Vec::with_capacity(ind_info.ctor_ids.len());
+    for (idx, &_cid) in ind_info.ctor_ids.iter().enumerate() {
+        cur_rec_ty = eterm_whnf(ectx.state, ctx, &cur_rec_ty, 0)?;
+        let ETerm::Pi {
+            dom: minor_ty,
+            cod: next_rec,
+            ..
+        } = cur_rec_ty
+        else {
+            return Ok(None);
+        };
+        let mut minor_ctx = ctx.to_vec();
+        let mut cur_minor = *minor_ty;
+        let mut minor_binders = Vec::new();
+        loop {
+            let wm = eterm_whnf(ectx.state, &minor_ctx, &cur_minor, 0)?;
+            let ETerm::Pi {
+                role,
+                dom_eff,
+                dom,
+                cod,
+                ..
+            } = wm
+            else {
+                break;
+            };
+            minor_ctx.push(LocalBinder {
+                name: String::from("_d"),
+                role,
+                ty: (*dom).clone(),
+                eff: dom_eff.clone(),
+                val: None,
+            });
+            minor_binders.push((role, dom_eff, *dom));
+            cur_minor = *cod;
+        }
+        let mut branch = if idx as u32 == target_ctor_idx {
+            ETerm::Const(true_id, Box::new([]), Box::new([]))
+        } else {
+            ETerm::Const(false_id, Box::new([]), Box::new([]))
+        };
+        for (role, dom_eff, dom) in minor_binders.into_iter().rev() {
+            branch = ETerm::Lam {
+                role,
+                dom_eff,
+                capture_eff: TaintEffect::clean_s1(),
+                dom: Box::new(dom),
+                body: Box::new(branch),
+            };
+        }
+        cur_rec_ty = eterm_subst_top(&next_rec, &branch);
+        disc_minors.push(branch);
     }
     let mut disc_args = vec![disc_motive];
     disc_args.extend(disc_minors);
@@ -1716,4 +1787,1956 @@ fn try_refute_ctor_neq(
         ],
     );
     Ok(Some(ETerm::lam_clean(RoleSlot::Premise, eq_dom, proof_body)))
+}
+
+// ============================================================================
+// M1 High-Leverage Zero-TCB LCF Tactics: 拆 / 立 / 推 / 反
+// ============================================================================
+
+const MAX_RCASES_DEPTH: u32 = 8;
+
+fn is_single_ctor_destructible(ectx: &mut ElabContext<'_>, ctx: &[LocalBinder], ty: &ETerm) -> bool {
+    let Ok(norm) = eterm_whnf(ectx.state, ctx, ty, 0) else {
+        return false;
+    };
+    let (head, _) = unfold_eterm_apps(&norm);
+    let ETerm::Const(ind_id, _, _) = head else {
+        return false;
+    };
+    let Some(DeclKind::Inductive(info)) = ectx.state.env.get(*ind_id).map(|d| &d.kind) else {
+        return false;
+    };
+    if info.ctor_ids.len() != 1 || info.num_indices != 0 {
+        return false;
+    }
+    let Some(DeclKind::Ctor(ci)) = ectx.state.env.get(info.ctor_ids[0]).map(|d| &d.kind) else {
+        return false;
+    };
+    ci.num_fields >= 1
+}
+
+fn fresh_unique_name(ctx: &[LocalBinder], prefix: &str) -> String {
+    let mut candidate = String::from(prefix);
+    while ctx.iter().any(|b| b.name == candidate) {
+        candidate.push('\'');
+    }
+    candidate
+}
+
+fn rcases_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    scrut_expr: &crate::ast::SExpr,
+    pat: Option<&RcasesPat>,
+) -> Result<Vec<Goal>, ElabError> {
+    let (scrut_t, scrut_ty, scrut_eff) = ectx.infer(&mut goal.ctx, scrut_expr, 0)?;
+    let scrut_name = match scrut_expr {
+        crate::ast::SExpr::Ident { name, .. } => name.clone(),
+        _ => String::from("h"),
+    };
+    rcases_eterm(ectx, goal, scrut_t, scrut_ty, scrut_eff, &scrut_name, pat, 0)
+}
+
+fn eterm_subst_var(t: &ETerm, var_idx: u32, repl: &ETerm) -> ETerm {
+    match t {
+        ETerm::Sort(_) | ETerm::Const(..) => t.clone(),
+        ETerm::Var(i) => {
+            if *i == var_idx {
+                eterm_shift(repl, var_idx, 0)
+            } else if *i > var_idx {
+                ETerm::Var(*i - 1)
+            } else {
+                ETerm::Var(*i)
+            }
+        }
+        ETerm::Pi {
+            role,
+            dom_eff,
+            latent_eff,
+            dom,
+            cod,
+        } => ETerm::Pi {
+            role: *role,
+            dom_eff: dom_eff.clone(),
+            latent_eff: latent_eff.clone(),
+            dom: Box::new(eterm_subst_var(dom, var_idx, repl)),
+            cod: Box::new(eterm_subst_var(cod, var_idx + 1, repl)),
+        },
+        ETerm::Lam {
+            role,
+            dom_eff,
+            capture_eff,
+            dom,
+            body,
+        } => ETerm::Lam {
+            role: *role,
+            dom_eff: dom_eff.clone(),
+            capture_eff: capture_eff.clone(),
+            dom: Box::new(eterm_subst_var(dom, var_idx, repl)),
+            body: Box::new(eterm_subst_var(body, var_idx + 1, repl)),
+        },
+        ETerm::App(f, a) => ETerm::App(
+            Box::new(eterm_subst_var(f, var_idx, repl)),
+            Box::new(eterm_subst_var(a, var_idx, repl)),
+        ),
+        ETerm::Let { dom, val, body } => ETerm::Let {
+            dom: Box::new(eterm_subst_var(dom, var_idx, repl)),
+            val: Box::new(eterm_subst_var(val, var_idx, repl)),
+            body: Box::new(eterm_subst_var(body, var_idx + 1, repl)),
+        },
+        ETerm::Meta(id, args) => ETerm::Meta(
+            *id,
+            args.iter()
+                .map(|a| eterm_subst_var(a, var_idx, repl))
+                .collect(),
+        ),
+    }
+}
+
+fn try_rcases_church_exists(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    scrut_t: &ETerm,
+    norm_ty: &ETerm,
+    scrut_eff: &TaintEffect,
+    scrut_name: &str,
+    pat: Option<&RcasesPat>,
+    depth: u32,
+) -> Result<Option<Vec<Goal>>, ElabError> {
+    let ETerm::Pi {
+        role: z_role,
+        dom_eff: z_eff,
+        dom: z_dom,
+        cod: outer_cod,
+        ..
+    } = norm_ty
+    else {
+        return Ok(None);
+    };
+    if !matches!(**z_dom, ETerm::Sort(Level::Zero)) || !scrut_eff.le_taint(&goal.eff) {
+        return Ok(None);
+    }
+    let Ok((t_sort, t_eff)) = ectx.infer_eterm_type(&mut goal.ctx, &goal.target, 0) else {
+        return Ok(None);
+    };
+    let Ok(ETerm::Sort(t_lvl)) = eterm_whnf(ectx.state, &goal.ctx, &t_sort, 0) else {
+        return Ok(None);
+    };
+    if !level_is_always_zero(&t_lvl, &mut ectx.state.budget).unwrap_or(false)
+        || !t_eff.le_taint(&goal.eff)
+    {
+        return Ok(None);
+    }
+
+    let mut tmp_ctx = goal.ctx.clone();
+    tmp_ctx.push(LocalBinder {
+        name: String::from("_Z"),
+        role: *z_role,
+        ty: ETerm::prop(),
+        eff: z_eff.clone(),
+        val: None,
+    });
+    let Ok(ETerm::Pi {
+        dom: branch_dom,
+        cod: outer_res,
+        ..
+    }) = eterm_whnf(ectx.state, &tmp_ctx, outer_cod, 0)
+    else {
+        return Ok(None);
+    };
+    if *outer_res != ETerm::Var(1) {
+        return Ok(None);
+    }
+
+    let mut cur = *branch_dom;
+    let mut binders: Vec<(RoleSlot, TaintEffect, ETerm)> = Vec::new();
+    loop {
+        let w = eterm_whnf(ectx.state, &tmp_ctx, &cur, 0)?;
+        if w == ETerm::Var(binders.len() as u32) {
+            break;
+        }
+        let ETerm::Pi {
+            role,
+            dom_eff,
+            dom,
+            cod,
+            ..
+        } = w
+        else {
+            return Ok(None);
+        };
+        if !dom_eff.le_taint(&goal.eff) {
+            return Err(ElabError::TaintDrop(String::from(
+                "拆 / rcases Church existential binder taint exceeds goal effect",
+            )));
+        }
+        let z_idx = binders.len() as u32;
+        let dom_clean = eterm_subst_var(&dom, z_idx, &goal.target);
+        tmp_ctx.push(LocalBinder {
+            name: String::from("_b"),
+            role,
+            ty: (*dom).clone(),
+            eff: dom_eff.clone(),
+            val: None,
+        });
+        binders.push((role, dom_eff, dom_clean));
+        cur = *cod;
+    }
+    if binders.is_empty() {
+        return Ok(None);
+    }
+    let nf = binders.len();
+    let unwrapped = match pat {
+        Some(RcasesPat::Alts(alts)) if alts.len() == 1 => Some(&alts[0]),
+        other => other,
+    };
+    let mut field_names = Vec::with_capacity(nf);
+    let mut nested: Vec<(usize, RcasesPat)> = Vec::new();
+    match unwrapped {
+        None => {
+            for i in 0..nf {
+                let base = if nf == 1 {
+                    format!("{}_", scrut_name)
+                } else {
+                    format!("{}_{}", scrut_name, i)
+                };
+                field_names.push(fresh_unique_name(&goal.ctx, &base));
+            }
+        }
+        Some(RcasesPat::Name(n)) => {
+            if nf == 1 {
+                field_names.push(n.clone());
+            } else if n == "_" {
+                for _ in 0..nf {
+                    field_names.push(String::from("_"));
+                }
+            } else {
+                return Err(ElabError::TacticFailed(format!(
+                    "拆 / rcases: expected tuple pattern for {}-binder existential, got '{}'",
+                    nf, n
+                )));
+            }
+        }
+        Some(RcasesPat::Tuple(items)) => {
+            if items.len() < nf {
+                return Err(ElabError::TacticFailed(format!(
+                    "拆 / rcases: pattern has {} items but existential has {} binders",
+                    items.len(),
+                    nf
+                )));
+            }
+            if items.len() == nf {
+                for (i, item) in items.iter().enumerate() {
+                    match item {
+                        RcasesPat::Name(n) => field_names.push(n.clone()),
+                        other => {
+                            let auto = fresh_unique_name(&goal.ctx, &format!("_rc_{}", i));
+                            field_names.push(auto);
+                            nested.push((i, other.clone()));
+                        }
+                    }
+                }
+            } else {
+                for i in 0..(nf - 1) {
+                    match &items[i] {
+                        RcasesPat::Name(n) => field_names.push(n.clone()),
+                        other => {
+                            let auto = fresh_unique_name(&goal.ctx, &format!("_rc_{}", i));
+                            field_names.push(auto);
+                            nested.push((i, other.clone()));
+                        }
+                    }
+                }
+                let auto_last = fresh_unique_name(&goal.ctx, &format!("_rc_{}", nf - 1));
+                field_names.push(auto_last);
+                nested.push((nf - 1, RcasesPat::Tuple(items[(nf - 1)..].to_vec())));
+            }
+        }
+        Some(RcasesPat::Alts(_)) => {
+            return Err(ElabError::TacticFailed(String::from(
+                "拆 / rcases: alternative pattern '|' invalid for single existential",
+            )));
+        }
+    }
+
+    let mut sub_ctx = goal.ctx.clone();
+    for (i, (role, eff, ty)) in binders.iter().enumerate() {
+        sub_ctx.push(LocalBinder {
+            name: field_names[i].clone(),
+            role: *role,
+            ty: ty.clone(),
+            eff: eff.clone(),
+            val: None,
+        });
+    }
+    let sub_target = eterm_shift(&goal.target, nf as u32, 0);
+    let sub_meta = ectx.state.fresh_meta(&sub_ctx, sub_target.clone(), goal.eff.clone());
+    let ETerm::Meta(sub_id, _) = sub_meta else {
+        unreachable!();
+    };
+    let base_len = goal.ctx.len();
+    let mut branch_lam = sub_meta;
+    for (i, (role, eff, ty)) in binders.into_iter().enumerate().rev() {
+        let cap = ectx.compute_outer_capture(&sub_ctx[..base_len + i], &branch_lam)?;
+        let cap = cap.join(&eff)?;
+        branch_lam = ETerm::Lam {
+            role,
+            dom_eff: eff,
+            capture_eff: cap,
+            dom: Box::new(ty),
+            body: Box::new(branch_lam),
+        };
+    }
+    let sol = ETerm::app(ETerm::app(scrut_t.clone(), goal.target.clone()), branch_lam);
+    ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+
+    let sub_goal = Goal {
+        meta_id: sub_id,
+        ctx: sub_ctx,
+        target: sub_target,
+        eff: goal.eff,
+    };
+    if nested.is_empty() {
+        return Ok(Some(vec![sub_goal]));
+    }
+    let mut out_goals = vec![sub_goal];
+    for (i, sub_pat) in nested {
+        let mut next_goals = Vec::new();
+        for g in out_goals {
+            let pos = base_len + i;
+            let idx = (g.ctx.len() - 1 - pos) as u32;
+            let fty = eterm_shift(&g.ctx[pos].ty, idx + 1, 0);
+            let feff = g.ctx[pos].eff.clone();
+            let fname = g.ctx[pos].name.clone();
+            let more = rcases_eterm(
+                ectx,
+                g,
+                ETerm::Var(idx),
+                fty,
+                feff,
+                &fname,
+                Some(&sub_pat),
+                depth + 1,
+            )?;
+            next_goals.extend(more);
+        }
+        out_goals = next_goals;
+    }
+    Ok(Some(out_goals))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn rcases_eterm(
+    ectx: &mut ElabContext<'_>,
+    goal: Goal,
+    scrut_t: ETerm,
+    scrut_ty: ETerm,
+    scrut_eff: TaintEffect,
+    scrut_name: &str,
+    pat: Option<&RcasesPat>,
+    depth: u32,
+) -> Result<Vec<Goal>, ElabError> {
+    if depth > MAX_RCASES_DEPTH {
+        return Ok(vec![goal]);
+    }
+    let norm_ty = eterm_whnf(ectx.state, &goal.ctx, &scrut_ty, 0)?;
+    if let Some(goals) = try_rcases_church_exists(
+        ectx,
+        goal.clone(),
+        &scrut_t,
+        &norm_ty,
+        &scrut_eff,
+        scrut_name,
+        pat,
+        depth,
+    )? {
+        return Ok(goals);
+    }
+    let (head, _) = unfold_eterm_apps(&norm_ty);
+    let ETerm::Const(ind_id, _, _) = head else {
+        return Err(ElabError::TacticFailed(String::from(
+            "拆 / rcases scrutinee does not have inductive type",
+        )));
+    };
+    let DeclKind::Inductive(ind_info) = ectx
+        .state
+        .env
+        .get(*ind_id)
+        .ok_or_else(|| ElabError::TacticFailed(String::from("unknown inductive")))?
+        .kind
+        .clone()
+    else {
+        return Err(ElabError::TacticFailed(String::from(
+            "拆 / rcases scrutinee head is not an inductive",
+        )));
+    };
+
+    if ind_info.ctor_ids.is_empty() {
+        let (goals, _) = elim_eterm_inner(
+            ectx,
+            goal,
+            scrut_t,
+            scrut_ty,
+            scrut_eff,
+            scrut_name,
+            false,
+            None,
+        )?;
+        return Ok(goals);
+    }
+
+    if ind_info.ctor_ids.len() == 1 {
+        let c0 = ind_info.ctor_ids[0];
+        let DeclKind::Ctor(ci) = &ectx.state.env.get(c0).unwrap().kind else {
+            unreachable!();
+        };
+        let nf = ci.num_fields as usize;
+        let unwrapped = match pat {
+            Some(RcasesPat::Alts(alts)) if alts.len() == 1 => Some(&alts[0]),
+            other => other,
+        };
+
+        let mut field_names = Vec::with_capacity(nf);
+        let mut nested: Vec<(usize, RcasesPat)> = Vec::new();
+        match unwrapped {
+            None => {
+                for i in 0..nf {
+                    let base = if nf == 1 {
+                        format!("{}_", scrut_name)
+                    } else {
+                        format!("{}_{}", scrut_name, i)
+                    };
+                    field_names.push(fresh_unique_name(&goal.ctx, &base));
+                }
+            }
+            Some(RcasesPat::Name(n)) => {
+                if nf == 0 {
+                    // Drop 0-field prop (e.g. DTrue)
+                } else if nf == 1 {
+                    field_names.push(n.clone());
+                } else if n == "_" {
+                    for _ in 0..nf {
+                        field_names.push(String::from("_"));
+                    }
+                } else {
+                    return Err(ElabError::TacticFailed(format!(
+                        "拆 / rcases: expected tuple pattern for {}-field constructor, got '{}'",
+                        nf, n
+                    )));
+                }
+            }
+            Some(RcasesPat::Tuple(items)) => {
+                if items.len() < nf {
+                    return Err(ElabError::TacticFailed(format!(
+                        "拆 / rcases: pattern has {} items but constructor has {} fields",
+                        items.len(),
+                        nf
+                    )));
+                }
+                if items.len() == nf {
+                    for (i, item) in items.iter().enumerate() {
+                        match item {
+                            RcasesPat::Name(n) => field_names.push(n.clone()),
+                            sub => {
+                                let tmp = fresh_unique_name(
+                                    &goal.ctx,
+                                    &format!("_rc_{}_{}", depth, i),
+                                );
+                                field_names.push(tmp);
+                                nested.push((i, sub.clone()));
+                            }
+                        }
+                    }
+                } else {
+                    // Right-nested tuple flattening: e.g. ⟨a, b, c⟩ on `DAnd A (DAnd B C)`
+                    if nf == 0 {
+                        return Err(ElabError::TacticFailed(String::from(
+                            "拆 / rcases: non-empty tuple for 0-field constructor",
+                        )));
+                    }
+                    for (i, item) in items[..nf - 1].iter().enumerate() {
+                        match item {
+                            RcasesPat::Name(n) => field_names.push(n.clone()),
+                            sub => {
+                                let tmp = fresh_unique_name(
+                                    &goal.ctx,
+                                    &format!("_rc_{}_{}", depth, i),
+                                );
+                                field_names.push(tmp);
+                                nested.push((i, sub.clone()));
+                            }
+                        }
+                    }
+                    let tail_tmp =
+                        fresh_unique_name(&goal.ctx, &format!("_rc_{}_tail", depth));
+                    field_names.push(tail_tmp);
+                    nested.push((nf - 1, RcasesPat::Tuple(items[nf - 1..].to_vec())));
+                }
+            }
+            Some(RcasesPat::Alts(alts)) => {
+                if nf == 1 {
+                    let tmp = fresh_unique_name(&goal.ctx, &format!("_rc_{}_alt", depth));
+                    field_names.push(tmp);
+                    nested.push((0, RcasesPat::Alts(alts.clone())));
+                } else {
+                    return Err(ElabError::TacticFailed(String::from(
+                        "拆 / rcases: '|' alternatives pattern does not match multi-field single constructor",
+                    )));
+                }
+            }
+        }
+
+        let custom = [field_names.clone()];
+        let (mut goals, spans) = elim_eterm_inner(
+            ectx,
+            goal,
+            scrut_t,
+            scrut_ty,
+            scrut_eff,
+            scrut_name,
+            false,
+            Some(&custom),
+        )?;
+        let base_idx = spans[0].0;
+        if unwrapped.is_none() {
+            // Auto-destruct any newly introduced destructible fields
+            let mut cur_goals = goals;
+            for i in 0..nf {
+                let mut next_goals = Vec::new();
+                for g in cur_goals {
+                    let pos = base_idx + i;
+                    let should = g
+                        .ctx
+                        .get(pos)
+                        .is_some_and(|b| is_single_ctor_destructible(ectx, &g.ctx, &b.ty));
+                    if should {
+                        let sub_idx = (g.ctx.len() - 1 - pos) as u32;
+                        let b = g.ctx[pos].clone();
+                        let sub_t = ETerm::Var(sub_idx);
+                        let sub_ty = eterm_shift(&b.ty, sub_idx + 1, 0);
+                        let sub_eff = b.eff.clone();
+                        let sub_name = b.name.clone();
+                        let res = rcases_eterm(
+                            ectx,
+                            g,
+                            sub_t,
+                            sub_ty,
+                            sub_eff,
+                            &sub_name,
+                            None,
+                            depth + 1,
+                        )?;
+                        next_goals.extend(res);
+                    } else {
+                        next_goals.push(g);
+                    }
+                }
+                cur_goals = next_goals;
+            }
+            return Ok(cur_goals);
+        } else if !nested.is_empty() {
+            let mut cur_goals = goals;
+            for (field_i, sub_pat) in nested {
+                let mut next_goals = Vec::new();
+                for g in cur_goals {
+                    let pos = base_idx + field_i;
+                    let sub_idx = (g.ctx.len() - 1 - pos) as u32;
+                    let b = g.ctx[pos].clone();
+                    let sub_t = ETerm::Var(sub_idx);
+                    let sub_ty = eterm_shift(&b.ty, sub_idx + 1, 0);
+                    let sub_eff = b.eff.clone();
+                    let sub_name = b.name.clone();
+                    let res = rcases_eterm(
+                        ectx,
+                        g,
+                        sub_t,
+                        sub_ty,
+                        sub_eff,
+                        &sub_name,
+                        Some(&sub_pat),
+                        depth + 1,
+                    )?;
+                    next_goals.extend(res);
+                }
+                cur_goals = next_goals;
+            }
+            return Ok(cur_goals);
+        }
+        return Ok(goals.drain(..).collect());
+    }
+
+    // Multi-constructor inductive (`DOr`, `Bool`, `Nat`, etc.)
+    let n_ctors = ind_info.ctor_ids.len();
+    let multi_pat = match pat {
+        Some(RcasesPat::Tuple(items)) if items.len() == 1 => Some(&items[0]),
+        other => other,
+    };
+    let branch_pats: Option<Vec<&RcasesPat>> = match multi_pat {
+        None => None,
+        Some(RcasesPat::Alts(alts)) => {
+            if alts.len() != n_ctors {
+                return Err(ElabError::TacticFailed(format!(
+                    "拆 / rcases: expected {} '|' branches, got {}",
+                    n_ctors,
+                    alts.len()
+                )));
+            }
+            Some(alts.iter().collect())
+        }
+        Some(other) => {
+            return Err(ElabError::TacticFailed(format!(
+                "拆 / rcases: expected '|' branches for {}-constructor inductive, got {:?}",
+                n_ctors, other
+            )));
+        }
+    };
+
+    let mut per_branch_names: Vec<Vec<String>> = Vec::with_capacity(n_ctors);
+    let mut branch_todo: Vec<(usize, Vec<(usize, RcasesPat)>)> = Vec::with_capacity(n_ctors);
+
+    for (bi, &cid) in ind_info.ctor_ids.iter().enumerate() {
+        let DeclKind::Ctor(ci) = &ectx.state.env.get(cid).unwrap().kind else {
+            unreachable!();
+        };
+        let nf = ci.num_fields as usize;
+        let mut names = Vec::with_capacity(nf);
+        let mut todo = Vec::new();
+        match branch_pats.as_ref().map(|v| v[bi]) {
+            None => {
+                for i in 0..nf {
+                    let base = if nf == 1 {
+                        format!("{}_{}", scrut_name, bi)
+                    } else {
+                        format!("{}_{}_{}", scrut_name, bi, i)
+                    };
+                    names.push(fresh_unique_name(&goal.ctx, &base));
+                }
+            }
+            Some(RcasesPat::Name(n)) => {
+                if nf == 0 {
+                    // 0-field constructor (e.g. zero, bfalse)
+                } else if nf == 1 {
+                    names.push(n.clone());
+                } else if n == "_" {
+                    for _ in 0..nf {
+                        names.push(String::from("_"));
+                    }
+                } else {
+                    return Err(ElabError::TacticFailed(format!(
+                        "拆 / rcases: branch {} has {} fields; use tuple pattern",
+                        bi, nf
+                    )));
+                }
+            }
+            Some(RcasesPat::Tuple(items)) => {
+                if items.len() < nf {
+                    return Err(ElabError::TacticFailed(format!(
+                        "拆 / rcases: branch {} pattern has {} items for {} fields",
+                        bi,
+                        items.len(),
+                        nf
+                    )));
+                }
+                if items.len() == nf {
+                    for (i, item) in items.iter().enumerate() {
+                        match item {
+                            RcasesPat::Name(n) => names.push(n.clone()),
+                            sub => {
+                                let tmp = fresh_unique_name(
+                                    &goal.ctx,
+                                    &format!("_rcb_{}_{}_{}", depth, bi, i),
+                                );
+                                names.push(tmp);
+                                todo.push((i, sub.clone()));
+                            }
+                        }
+                    }
+                } else if nf >= 1 {
+                    for (i, item) in items[..nf - 1].iter().enumerate() {
+                        match item {
+                            RcasesPat::Name(n) => names.push(n.clone()),
+                            sub => {
+                                let tmp = fresh_unique_name(
+                                    &goal.ctx,
+                                    &format!("_rcb_{}_{}_{}", depth, bi, i),
+                                );
+                                names.push(tmp);
+                                todo.push((i, sub.clone()));
+                            }
+                        }
+                    }
+                    let tail_tmp = fresh_unique_name(
+                        &goal.ctx,
+                        &format!("_rcb_{}_{}_tail", depth, bi),
+                    );
+                    names.push(tail_tmp);
+                    todo.push((nf - 1, RcasesPat::Tuple(items[nf - 1..].to_vec())));
+                }
+            }
+            Some(RcasesPat::Alts(alts)) => {
+                if nf == 1 {
+                    let tmp = fresh_unique_name(&goal.ctx, &format!("_rcb_{}_{}_alt", depth, bi));
+                    names.push(tmp);
+                    todo.push((0, RcasesPat::Alts(alts.clone())));
+                } else {
+                    return Err(ElabError::TacticFailed(String::from(
+                        "拆 / rcases: nested '|' only supported on 1-field branch",
+                    )));
+                }
+            }
+        }
+        per_branch_names.push(names);
+        branch_todo.push((nf, todo));
+    }
+
+    let (goals, spans) = elim_eterm_inner(
+        ectx,
+        goal,
+        scrut_t,
+        scrut_ty,
+        scrut_eff,
+        scrut_name,
+        false,
+        Some(&per_branch_names),
+    )?;
+
+    let mut out = Vec::new();
+    for (bi, g) in goals.into_iter().enumerate() {
+        let base_idx = spans[bi].0;
+        let (nf, ref todo) = branch_todo[bi];
+        if pat.is_none() {
+            let mut cur_goals = vec![g];
+            for i in 0..nf {
+                let mut next_goals = Vec::new();
+                for cg in cur_goals {
+                    let pos = base_idx + i;
+                    let should = cg
+                        .ctx
+                        .get(pos)
+                        .is_some_and(|b| is_single_ctor_destructible(ectx, &cg.ctx, &b.ty));
+                    if should {
+                        let sub_idx = (cg.ctx.len() - 1 - pos) as u32;
+                        let b = cg.ctx[pos].clone();
+                        let res = rcases_eterm(
+                            ectx,
+                            cg,
+                            ETerm::Var(sub_idx),
+                            eterm_shift(&b.ty, sub_idx + 1, 0),
+                            b.eff.clone(),
+                            &b.name,
+                            None,
+                            depth + 1,
+                        )?;
+                        next_goals.extend(res);
+                    } else {
+                        next_goals.push(cg);
+                    }
+                }
+                cur_goals = next_goals;
+            }
+            out.extend(cur_goals);
+        } else if !todo.is_empty() {
+            let mut cur_goals = vec![g];
+            for (field_i, sub_pat) in todo {
+                let mut next_goals = Vec::new();
+                for cg in cur_goals {
+                    let pos = base_idx + *field_i;
+                    let sub_idx = (cg.ctx.len() - 1 - pos) as u32;
+                    let b = cg.ctx[pos].clone();
+                    let res = rcases_eterm(
+                        ectx,
+                        cg,
+                        ETerm::Var(sub_idx),
+                        eterm_shift(&b.ty, sub_idx + 1, 0),
+                        b.eff.clone(),
+                        &b.name,
+                        Some(sub_pat),
+                        depth + 1,
+                    )?;
+                    next_goals.extend(res);
+                }
+                cur_goals = next_goals;
+            }
+            out.extend(cur_goals);
+        } else {
+            out.push(g);
+        }
+    }
+    Ok(out)
+}
+
+fn constructor_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    args: &[crate::ast::SExpr],
+) -> Result<Vec<Goal>, ElabError> {
+    let norm_target = eterm_whnf(ectx.state, &goal.ctx, &goal.target, 0)?;
+
+    // Support Church-encoded existential `∀ (Q : Prop), (∀ (x : T) ..., ... -> Q) -> Q` (e.g. `极核` / 2-arg `商裂`)
+    if let ETerm::Pi {
+        role: q_role,
+        dom_eff: q_eff,
+        latent_eff: _,
+        dom: q_dom,
+        cod: q_cod,
+    } = &norm_target
+    {
+        if matches!(**q_dom, ETerm::Sort(Level::Zero)) {
+            let mut tmp_ctx = goal.ctx.clone();
+            tmp_ctx.push(LocalBinder {
+                name: String::from("_Q"),
+                role: *q_role,
+                ty: (**q_dom).clone(),
+                eff: q_eff.clone(),
+                val: None,
+            });
+            if let Ok(ETerm::Pi {
+                role: h_role,
+                dom_eff: h_eff,
+                latent_eff: _,
+                dom: h_dom,
+                cod: h_cod,
+            }) = eterm_whnf(ectx.state, &tmp_ctx, q_cod, 0)
+            {
+                if *h_cod == ETerm::Var(1) && !args.is_empty() {
+                    let meta_start = ectx.state.metas.len();
+                    let mut h_ctx = tmp_ctx;
+                    h_ctx.push(LocalBinder {
+                        name: String::from("_hQ"),
+                        role: h_role,
+                        ty: (*h_dom).clone(),
+                        eff: h_eff.clone(),
+                        val: None,
+                    });
+                    let mut cur_ty = eterm_shift(&h_dom, 1, 0);
+                    let mut cur_term = ETerm::Var(0);
+                    let mut arg_idx = 0usize;
+                    let mut sub_metas: Vec<(u32, ETerm, TaintEffect)> = Vec::new();
+                    loop {
+                        let wty = eterm_whnf(ectx.state, &h_ctx, &cur_ty, 0)?;
+                        if wty == ETerm::Var(1) {
+                            break;
+                        }
+                        let ETerm::Pi {
+                            role: _br,
+                            dom_eff,
+                            dom,
+                            cod,
+                            ..
+                        } = wty
+                        else {
+                            return Err(ElabError::TacticFailed(String::from(
+                                "立 / constructor failed on Church existential",
+                            )));
+                        };
+                        if !dom_eff.le_taint(&goal.eff) {
+                            return Err(ElabError::TaintDrop(String::from(
+                                "constructor witness taint exceeds goal effect",
+                            )));
+                        }
+                        if arg_idx < args.len() {
+                            // Unshift dom by 2 since user arg lives in `goal.ctx` (not under Q, hQ)
+                            let base_dom = unshift_if_closed_above(&dom, 2).ok_or_else(|| {
+                                ElabError::TacticFailed(String::from(
+                                    "constructor witness type cannot depend on internal Q",
+                                ))
+                            })?;
+                            let (at, aeff) =
+                                ectx.check(&mut goal.ctx, &args[arg_idx], &base_dom, &goal.eff, 0)?;
+                            if !aeff.le_taint(&goal.eff) {
+                                return Err(ElabError::TaintDrop(String::from(
+                                    "constructor argument taint exceeds goal effect",
+                                )));
+                            }
+                            arg_idx += 1;
+                            let at_shifted = eterm_shift(&at, 2, 0);
+                            cur_term = ETerm::app(cur_term, at_shifted.clone());
+                            cur_ty = eterm_subst_top(&cod, &at_shifted);
+                        } else {
+                            let base_dom = unshift_if_closed_above(&dom, 2).ok_or_else(|| {
+                                ElabError::TacticFailed(String::from(
+                                    "constructor subgoal type cannot depend on internal Q",
+                                ))
+                            })?;
+                            let m = ectx
+                                .state
+                                .fresh_meta(&goal.ctx, base_dom.clone(), dom_eff.clone());
+                            let ETerm::Meta(mid, _) = m else {
+                                unreachable!();
+                            };
+                            sub_metas.push((mid, base_dom, dom_eff));
+                            let m_shifted = eterm_shift(&m, 2, 0);
+                            cur_term = ETerm::app(cur_term, m_shifted.clone());
+                            cur_ty = eterm_subst_top(&cod, &m_shifted);
+                        }
+                    }
+                    if arg_idx < args.len() {
+                        return Err(ElabError::TacticFailed(String::from(
+                            "立 / constructor received too many witness arguments",
+                        )));
+                    }
+                    let inner_lam = ETerm::Lam {
+                        role: h_role,
+                        dom_eff: h_eff,
+                        capture_eff: goal.eff.clone(),
+                        dom: h_dom,
+                        body: Box::new(cur_term),
+                    };
+                    let outer_lam = ETerm::Lam {
+                        role: *q_role,
+                        dom_eff: q_eff.clone(),
+                        capture_eff: goal.eff.clone(),
+                        dom: q_dom.clone(),
+                        body: Box::new(inner_lam),
+                    };
+                    ectx.state.metas[goal.meta_id as usize].solution = Some(outer_lam);
+                    ectx.resolve_pending_instances()?;
+                    return Ok(collect_new_meta_goals(ectx, &goal, meta_start, &sub_metas));
+                }
+            }
+        }
+    }
+
+    let (head, _) = unfold_eterm_apps(&norm_target);
+    let ETerm::Const(ind_id, _, ind_effs) = head.clone() else {
+        return Err(ElabError::TacticFailed(format!(
+            "立 / constructor failed: goal {:?} is not an inductive type",
+            norm_target
+        )));
+    };
+    let DeclKind::Inductive(ind_info) = ectx
+        .state
+        .env
+        .get(ind_id)
+        .ok_or_else(|| ElabError::TacticFailed(String::from("unknown inductive")))?
+        .kind
+        .clone()
+    else {
+        return Err(ElabError::TacticFailed(String::from(
+            "立 / constructor failed: goal head is not an inductive",
+        )));
+    };
+    if ind_info.ctor_ids.is_empty() {
+        return Err(ElabError::TacticFailed(String::from(
+            "立 / constructor failed: inductive has 0 constructors",
+        )));
+    }
+
+    let try_ctor = |ectx: &mut ElabContext<'_>,
+                    goal: &mut Goal,
+                    cid: ConstId|
+     -> Result<Vec<Goal>, ElabError> {
+        let meta_start = ectx.state.metas.len();
+        let cdecl = ectx.state.env.get(cid).unwrap().clone();
+        let DeclKind::Ctor(cinfo) = &cdecl.kind else {
+            unreachable!();
+        };
+        let total_binders = (ind_info.num_params + cinfo.num_fields) as usize;
+        let lvls: Vec<Level> = (0..cdecl.level_params)
+            .map(|_| ectx.fresh_level_meta())
+            .collect();
+        let effs: Vec<TaintEffect> = if cdecl.eff_params as usize == ind_effs.len() {
+            ind_effs.to_vec()
+        } else {
+            vec![TaintEffect::clean_s1(); cdecl.eff_params as usize]
+        };
+        let inst_ty = cdecl
+            .ty
+            .inst_levels_and_effs(&lvls, &effs, &mut ectx.state.budget)?;
+        let mut cur_ty = term_to_eterm(&inst_ty);
+        let mut cur_term = ETerm::Const(
+            cid,
+            lvls.into_boxed_slice(),
+            effs.into_boxed_slice(),
+        );
+        let mut created: Vec<(u32, ETerm, TaintEffect)> = Vec::new();
+        let np = ind_info.num_params as usize;
+        let mut field_metas: Vec<(u32, ETerm, TaintEffect, RoleSlot)> = Vec::new();
+
+        for b_idx in 0..total_binders {
+            let ETerm::Pi {
+                role,
+                dom_eff,
+                dom,
+                cod,
+                ..
+            } = eterm_whnf(ectx.state, &goal.ctx, &cur_ty, 0)?
+            else {
+                return Err(ElabError::TacticFailed(String::from(
+                    "constructor telescope mismatch",
+                )));
+            };
+            if !dom_eff.le_taint(&goal.eff) {
+                return Err(ElabError::TaintDrop(String::from(
+                    "constructor field effect exceeds goal effect",
+                )));
+            }
+            let m = ectx
+                .state
+                .fresh_meta(&goal.ctx, (*dom).clone(), dom_eff.clone());
+            let ETerm::Meta(mid, _) = m else {
+                unreachable!();
+            };
+            created.push((mid, (*dom).clone(), dom_eff.clone()));
+            if b_idx >= np {
+                field_metas.push((mid, *dom, dom_eff, role));
+            }
+            cur_term = ETerm::app(cur_term, m.clone());
+            cur_ty = eterm_subst_top(&cod, &m);
+        }
+
+        let target_z = eterm_zonk(&ectx.state.metas, &goal.target);
+        let ty_z = eterm_zonk(&ectx.state.metas, &cur_ty);
+        ectx.unify_with_levels(&mut goal.ctx, &ty_z, &target_z, 0)?;
+
+        // Supply explicit user witness/refine arguments to remaining unsolved fields
+        let mut arg_pos = 0usize;
+        for (mid, mty, meff, _role) in &field_metas {
+            if arg_pos >= args.len() {
+                break;
+            }
+            if ectx.state.metas[*mid as usize].solution.is_some() {
+                continue;
+            }
+            let fty_z = eterm_zonk(&ectx.state.metas, mty);
+            let (at, aeff) = ectx.check(&mut goal.ctx, &args[arg_pos], &fty_z, meff, 0)?;
+            if !aeff.le_taint(&goal.eff) {
+                return Err(ElabError::TaintDrop(String::from(
+                    "constructor witness taint exceeds goal effect",
+                )));
+            }
+            let m_term = ETerm::Meta(
+                *mid,
+                (0..goal.ctx.len())
+                    .map(|i| ETerm::Var((goal.ctx.len() - 1 - i) as u32))
+                    .collect(),
+            );
+            ectx.unify_with_levels(&mut goal.ctx, &m_term, &at, 0)?;
+            arg_pos += 1;
+        }
+        if arg_pos < args.len() {
+            return Err(ElabError::TacticFailed(String::from(
+                "立 / constructor received too many arguments",
+            )));
+        }
+
+        ectx.resolve_pending_instances()?;
+        ectx.state.metas[goal.meta_id as usize].solution = Some(cur_term);
+        Ok(collect_new_meta_goals(ectx, goal, meta_start, &created))
+    };
+
+    if ind_info.ctor_ids.len() == 1 {
+        let cid = ind_info.ctor_ids[0];
+        return try_ctor(ectx, &mut goal, cid);
+    }
+
+    let mut successes = Vec::new();
+    for &cid in &ind_info.ctor_ids {
+        let snap = ectx.state.snapshot();
+        let meta_len = ectx.state.metas.len();
+        let lvl_len = ectx.state.level_metas.len();
+        let mut g_try = goal.clone();
+        if try_ctor(ectx, &mut g_try, cid).is_ok() {
+            successes.push(cid);
+        }
+        ectx.state.restore(snap);
+        ectx.state.metas.truncate(meta_len);
+        ectx.state.level_metas.truncate(lvl_len);
+    }
+    if successes.len() == 1 || (!successes.is_empty() && !args.is_empty()) {
+        return try_ctor(ectx, &mut goal, successes[0]);
+    }
+    if successes.is_empty() {
+        Err(ElabError::TacticFailed(String::from(
+            "立 / constructor failed: no constructor unifies with goal",
+        )))
+    } else {
+        Err(ElabError::TacticFailed(format!(
+            "立 / constructor failed: {} constructors match goal; use 施 with constructor name",
+            successes.len()
+        )))
+    }
+}
+
+fn unshift_if_closed_above(t: &ETerm, k: u32) -> Option<ETerm> {
+    fn go(t: &ETerm, cutoff: u32, k: u32) -> Option<ETerm> {
+        match t {
+            ETerm::Sort(l) => Some(ETerm::Sort(l.clone())),
+            ETerm::Const(id, ls, es) => Some(ETerm::Const(*id, ls.clone(), es.clone())),
+            ETerm::Var(v) => {
+                if *v < cutoff {
+                    Some(ETerm::Var(*v))
+                } else if *v >= cutoff + k {
+                    Some(ETerm::Var(*v - k))
+                } else {
+                    None
+                }
+            }
+            ETerm::Pi {
+                role,
+                dom_eff,
+                latent_eff,
+                dom,
+                cod,
+            } => Some(ETerm::Pi {
+                role: *role,
+                dom_eff: dom_eff.clone(),
+                latent_eff: latent_eff.clone(),
+                dom: Box::new(go(dom, cutoff, k)?),
+                cod: Box::new(go(cod, cutoff + 1, k)?),
+            }),
+            ETerm::Lam {
+                role,
+                dom_eff,
+                capture_eff,
+                dom,
+                body,
+            } => Some(ETerm::Lam {
+                role: *role,
+                dom_eff: dom_eff.clone(),
+                capture_eff: capture_eff.clone(),
+                dom: Box::new(go(dom, cutoff, k)?),
+                body: Box::new(go(body, cutoff + 1, k)?),
+            }),
+            ETerm::App(f, a) => Some(ETerm::App(
+                Box::new(go(f, cutoff, k)?),
+                Box::new(go(a, cutoff, k)?),
+            )),
+            ETerm::Let { dom, val, body } => Some(ETerm::Let {
+                dom: Box::new(go(dom, cutoff, k)?),
+                val: Box::new(go(val, cutoff, k)?),
+                body: Box::new(go(body, cutoff + 1, k)?),
+            }),
+            ETerm::Meta(id, args) => {
+                let mut out = Vec::with_capacity(args.len());
+                for a in args {
+                    out.push(go(a, cutoff, k)?);
+                }
+                Some(ETerm::Meta(*id, out))
+            }
+        }
+    }
+    go(t, 0, k)
+}
+
+fn collect_new_meta_goals(
+    ectx: &ElabContext<'_>,
+    goal: &Goal,
+    meta_start: usize,
+    preferred: &[(u32, ETerm, TaintEffect)],
+) -> Vec<Goal> {
+    let mut subgoals = Vec::new();
+    let mut seen = alloc::collections::BTreeSet::new();
+    for (mid, mty, meff) in preferred {
+        if (*mid as usize) >= meta_start
+            && ectx.state.metas[*mid as usize].solution.is_none()
+            && seen.insert(*mid)
+        {
+            subgoals.push(Goal {
+                meta_id: *mid,
+                ctx: goal.ctx.clone(),
+                target: eterm_zonk(&ectx.state.metas, mty),
+                eff: meff.clone(),
+            });
+        }
+    }
+    for mid in meta_start..ectx.state.metas.len() {
+        let mid_u = mid as u32;
+        if mid_u != goal.meta_id
+            && ectx.state.metas[mid].solution.is_none()
+            && seen.insert(mid_u)
+        {
+            let entry = &ectx.state.metas[mid];
+            subgoals.push(Goal {
+                meta_id: mid_u,
+                ctx: entry.ctx.clone(),
+                target: eterm_zonk(&ectx.state.metas, &entry.ty),
+                eff: entry.eff.clone(),
+            });
+        }
+    }
+    subgoals
+}
+
+#[derive(Clone)]
+struct FwdFact {
+    term: ETerm,
+    ty: ETerm,
+    eff: TaintEffect,
+    is_prop: bool,
+}
+
+fn is_prop_ty(ectx: &mut ElabContext<'_>, ctx: &mut Vec<LocalBinder>, ty: &ETerm) -> bool {
+    if let Ok((s, _)) = ectx.infer_eterm_type(ctx, ty, 0) {
+        if let Ok(ETerm::Sort(l)) = eterm_whnf(ectx.state, ctx, &s, 0) {
+            return level_is_always_zero(&l, &mut ectx.state.budget).unwrap_or(false);
+        }
+    }
+    false
+}
+
+fn build_false_elim(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    target: &ETerm,
+    goal_eff: &TaintEffect,
+    false_id: ConstId,
+    false_proof: ETerm,
+) -> Result<ETerm, ElabError> {
+    let DeclKind::Inductive(false_info) = ectx.state.env.get(false_id).unwrap().kind.clone() else {
+        unreachable!();
+    };
+    let (target_sort, _) = ectx.infer_eterm_type(ctx, target, 0)?;
+    let ETerm::Sort(motive_lvl) = eterm_whnf(ectx.state, ctx, &target_sort, 0)? else {
+        return Err(ElabError::TacticFailed(String::from(
+            "goal is not a well-sorted type",
+        )));
+    };
+    let mut rec_lvls = Vec::new();
+    if false_info.allows_large_elim {
+        rec_lvls.push(motive_lvl);
+    }
+    let false_ty = ETerm::Const(false_id, Box::new([]), Box::new([]));
+    let mut m_ctx = ctx.to_vec();
+    m_ctx.push(LocalBinder {
+        name: String::from("_f"),
+        role: RoleSlot::Proof,
+        ty: false_ty.clone(),
+        eff: TaintEffect::clean_s1(),
+        val: None,
+    });
+    let shifted_target = eterm_shift(target, 1, 0);
+    let (_, teff) = ectx.infer_eterm_type(&mut m_ctx, &shifted_target, 0)?;
+    let cap = ectx
+        .compute_outer_capture(ctx, &shifted_target)?
+        .join(&teff)?
+        .join(goal_eff)?;
+    let motive = ETerm::Lam {
+        role: RoleSlot::Proof,
+        dom_eff: TaintEffect::clean_s1(),
+        capture_eff: cap,
+        dom: Box::new(false_ty),
+        body: Box::new(shifted_target),
+    };
+    Ok(mk_eterm_apps(
+        ETerm::Const(false_info.rec_id, rec_lvls.into_boxed_slice(), Box::new([])),
+        vec![motive, false_proof],
+    ))
+}
+
+fn forward_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    steps_opt: Option<u32>,
+    lemmas: &[crate::ast::SExpr],
+) -> Result<Vec<Goal>, ElabError> {
+    let max_steps = steps_opt.unwrap_or(4).clamp(1, 6);
+    let mut facts: Vec<FwdFact> = Vec::new();
+    let push_fact = |facts: &mut Vec<FwdFact>, term: ETerm, ty: ETerm, eff: TaintEffect, is_prop: bool| {
+        if facts.len() < 64 && !facts.iter().any(|f| f.ty == ty) {
+            facts.push(FwdFact {
+                term,
+                ty,
+                eff,
+                is_prop,
+            });
+        }
+    };
+
+    for pos in 0..goal.ctx.len() {
+        let eff = goal.ctx[pos].eff.clone();
+        if !eff.le_taint(&goal.eff) {
+            continue;
+        }
+        let idx = (goal.ctx.len() - 1 - pos) as u32;
+        let ty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
+        let ip = is_prop_ty(ectx, &mut goal.ctx, &ty);
+        push_fact(&mut facts, ETerm::Var(idx), ty, eff, ip);
+    }
+    for lem in lemmas {
+        let (t, ty, eff) = ectx.infer(&mut goal.ctx, lem, 0)?;
+        if !eff.le_taint(&goal.eff) {
+            return Err(ElabError::TaintDrop(String::from(
+                "forward lemma taint exceeds goal effect",
+            )));
+        }
+        let ip = is_prop_ty(ectx, &mut goal.ctx, &ty);
+        push_fact(&mut facts, t, ty, eff, ip);
+    }
+    let initial_len = facts.len();
+
+    // Unpack 1-level `DAnd` conjunctions
+    let and_id = ectx.find_binary_prop_ind(1, &[2]);
+    let unpack_conj = |ectx: &mut ElabContext<'_>,
+                       ctx: &[LocalBinder],
+                       start: usize,
+                       facts: &mut Vec<FwdFact>| {
+        let Some(aid) = and_id else {
+            return;
+        };
+        let Some(DeclKind::Inductive(and_info)) = ectx.state.env.get(aid).map(|d| d.kind.clone()) else {
+            return;
+        };
+        let rec_lvls: Box<[Level]> = match ectx.state.env.get(and_info.rec_id).map(|d| d.level_params) {
+            Some(lp) if lp > 0 => vec![Level::Zero; lp as usize].into_boxed_slice(),
+            _ => Box::new([]),
+        };
+        let end = facts.len();
+        for fi in start..end {
+            let f = facts[fi].clone();
+            if let Ok(wn) = eterm_whnf(ectx.state, ctx, &f.ty, 0) {
+                let (h, args) = unfold_eterm_apps(&wn);
+                if matches!(h, ETerm::Const(cid, _, _) if *cid == aid) && args.len() == 2 {
+                    let p_ty = args[0].clone();
+                    let q_ty = args[1].clone();
+                    let and_ty = wn.clone();
+                    let fst_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty.clone(), eterm_shift(&p_ty, 1, 0));
+                    let fst_minor = ETerm::lam_clean(
+                        RoleSlot::Proof,
+                        p_ty.clone(),
+                        ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(1)),
+                    );
+                    let fst_pf = mk_eterm_apps(
+                        ETerm::Const(and_info.rec_id, rec_lvls.clone(), Box::new([])),
+                        vec![p_ty.clone(), q_ty.clone(), fst_motive, fst_minor, f.term.clone()],
+                    );
+                    push_fact(facts, fst_pf, p_ty.clone(), f.eff.clone(), true);
+
+                    let snd_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty, eterm_shift(&q_ty, 1, 0));
+                    let snd_minor = ETerm::lam_clean(
+                        RoleSlot::Proof,
+                        p_ty.clone(),
+                        ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(0)),
+                    );
+                    let snd_pf = mk_eterm_apps(
+                        ETerm::Const(and_info.rec_id, rec_lvls.clone(), Box::new([])),
+                        vec![p_ty, q_ty.clone(), snd_motive, snd_minor, f.term],
+                    );
+                    push_fact(facts, snd_pf, q_ty, f.eff, true);
+                }
+            }
+        }
+    };
+    unpack_conj(ectx, &goal.ctx, 0, &mut facts);
+
+    let try_close = |ectx: &mut ElabContext<'_>,
+                     goal: &mut Goal,
+                     facts: &[FwdFact]|
+     -> Result<bool, ElabError> {
+        for f in facts {
+            if has_unsolved_meta(&ectx.state.metas, &f.term) {
+                continue;
+            }
+            let snap = ectx.state.snapshot();
+            if ectx.unify_with_levels(&mut goal.ctx, &f.ty, &goal.target, 0).is_ok() {
+                let sol = eterm_zonk(&ectx.state.metas, &f.term);
+                if !has_unsolved_meta(&ectx.state.metas, &sol) {
+                    ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+                    return Ok(true);
+                }
+            }
+            ectx.state.restore(snap);
+        }
+        if let Some(false_id) = ectx.find_false_ind() {
+            for f in facts {
+                if let Ok(wn) = eterm_whnf(ectx.state, &goal.ctx, &f.ty, 0) {
+                    if matches!(wn, ETerm::Const(cid, _, _) if cid == false_id) {
+                        let elim = build_false_elim(
+                            ectx,
+                            &mut goal.ctx,
+                            &goal.target,
+                            &goal.eff,
+                            false_id,
+                            f.term.clone(),
+                        )?;
+                        ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                        return Ok(true);
+                    }
+                }
+            }
+        }
+        Ok(false)
+    };
+
+    if try_close(ectx, &mut goal, &facts)? {
+        return Ok(vec![]);
+    }
+
+    let mut work_budget = 256usize;
+    for _step in 0..max_steps {
+        let mut new_facts: Vec<FwdFact> = Vec::new();
+        for fi in 0..facts.len() {
+            if work_budget == 0 || facts.len() + new_facts.len() >= 64 {
+                break;
+            }
+            let f = facts[fi].clone();
+            let Ok(wn) = eterm_whnf(ectx.state, &goal.ctx, &f.ty, 0) else {
+                continue;
+            };
+            if !matches!(wn, ETerm::Pi { .. }) {
+                continue;
+            }
+            if let Some(closed_goal) = forward_expand_pi(
+                ectx,
+                &mut goal,
+                &f,
+                &facts,
+                &mut new_facts,
+                &mut work_budget,
+            )? {
+                let _ = closed_goal;
+                return Ok(vec![]);
+            }
+        }
+        let prev_len = facts.len();
+        for nf in new_facts {
+            push_fact(&mut facts, nf.term, nf.ty, nf.eff, nf.is_prop);
+        }
+        unpack_conj(ectx, &goal.ctx, prev_len, &mut facts);
+        if try_close(ectx, &mut goal, &facts)? {
+            return Ok(vec![]);
+        }
+        if facts.len() == prev_len {
+            break;
+        }
+    }
+
+    if facts.len() > initial_len {
+        let count = (facts.len() - initial_len).min(8);
+        let derived = &facts[initial_len..initial_len + count];
+        let mut cur_ctx = goal.ctx.clone();
+        let mut cur_target = goal.target.clone();
+        let mut wraps: Vec<(ETerm, TaintEffect, ETerm)> = Vec::with_capacity(count);
+        for (i, df) in derived.iter().enumerate() {
+            let shifted_pf = eterm_shift(&df.term, i as u32, 0);
+            let shifted_ty = eterm_shift(&df.ty, i as u32, 0);
+            wraps.push((shifted_ty.clone(), df.eff.clone(), shifted_pf));
+            cur_ctx.push(LocalBinder {
+                name: format!("_fwd{}", i),
+                role: RoleSlot::Proof,
+                ty: shifted_ty,
+                eff: df.eff.clone(),
+                val: None,
+            });
+            cur_target = eterm_shift(&cur_target, 1, 0);
+        }
+        let sub_m = ectx.state.fresh_meta(&cur_ctx, cur_target.clone(), goal.eff.clone());
+        let ETerm::Meta(sub_id, _) = sub_m else {
+            unreachable!();
+        };
+        let mut proof = sub_m;
+        for (dty, deff, dpf) in wraps.into_iter().rev() {
+            let lam = ETerm::Lam {
+                role: RoleSlot::Proof,
+                dom_eff: deff,
+                capture_eff: goal.eff.clone(),
+                dom: Box::new(dty),
+                body: Box::new(proof),
+            };
+            proof = ETerm::app(lam, dpf);
+        }
+        ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
+        return Ok(vec![Goal {
+            meta_id: sub_id,
+            ctx: cur_ctx,
+            target: cur_target,
+            eff: goal.eff,
+        }]);
+    }
+
+    Err(ElabError::TacticFailed(String::from(
+        "推 / forward made no progress and could not close goal",
+    )))
+}
+
+fn forward_expand_pi(
+    ectx: &mut ElabContext<'_>,
+    goal: &mut Goal,
+    head_fact: &FwdFact,
+    facts: &[FwdFact],
+    new_facts: &mut Vec<FwdFact>,
+    work_budget: &mut usize,
+) -> Result<Option<()>, ElabError> {
+    #[allow(clippy::too_many_arguments)]
+    fn dfs(
+        ectx: &mut ElabContext<'_>,
+        goal: &mut Goal,
+        cur_term: ETerm,
+        cur_ty: ETerm,
+        cur_eff: TaintEffect,
+        open_non_prop: Vec<(u32, ETerm)>,
+        depth: u32,
+        facts: &[FwdFact],
+        new_facts: &mut Vec<FwdFact>,
+        work_budget: &mut usize,
+    ) -> Result<Option<()>, ElabError> {
+        if *work_budget == 0 || new_facts.len() >= 16 {
+            return Ok(None);
+        }
+        let wn = eterm_whnf(ectx.state, &goal.ctx, &cur_ty, 0)?;
+
+        // If we applied >= 1 premise or are at a non-Pi conclusion, try matching goal or emitting fact
+        if depth > 0 {
+            let unsolved: Vec<(u32, ETerm)> = open_non_prop
+                .iter()
+                .filter(|(mid, _)| ectx.state.metas[*mid as usize].solution.is_none())
+                .cloned()
+                .collect();
+            if unsolved.is_empty() {
+                let term_z = eterm_zonk(&ectx.state.metas, &cur_term);
+                let ty_z = eterm_zonk(&ectx.state.metas, &wn);
+                if !has_unsolved_meta(&ectx.state.metas, &term_z)
+                    && !has_unsolved_meta(&ectx.state.metas, &ty_z)
+                    && cur_eff.le_taint(&goal.eff)
+                {
+                    let snap = ectx.state.snapshot();
+                    if ectx.unify_with_levels(&mut goal.ctx, &ty_z, &goal.target, 0).is_ok() {
+                        let sol = eterm_zonk(&ectx.state.metas, &term_z);
+                        if !has_unsolved_meta(&ectx.state.metas, &sol) {
+                            ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+                            return Ok(Some(()));
+                        }
+                    }
+                    ectx.state.restore(snap);
+                    if !matches!(wn, ETerm::Pi { .. }) && !facts.iter().any(|x| x.ty == ty_z) && !new_facts.iter().any(|x| x.ty == ty_z) {
+                        let ip = is_prop_ty(ectx, &mut goal.ctx, &ty_z);
+                        new_facts.push(FwdFact {
+                            term: term_z,
+                            ty: ty_z,
+                            eff: cur_eff.clone(),
+                            is_prop: ip,
+                        });
+                    }
+                }
+            } else if !matches!(wn, ETerm::Pi { .. }) && unsolved.len() <= 2 {
+                // First try unifying directly against `goal.target` to solve trailing value metas
+                let snap = ectx.state.snapshot();
+                if ectx.unify_with_levels(&mut goal.ctx, &wn, &goal.target, 0).is_ok() {
+                    let sol = eterm_zonk(&ectx.state.metas, &cur_term);
+                    if !has_unsolved_meta(&ectx.state.metas, &sol) && cur_eff.le_taint(&goal.eff) {
+                        ectx.state.metas[goal.meta_id as usize].solution = Some(sol);
+                        return Ok(Some(()));
+                    }
+                }
+                ectx.state.restore(snap);
+
+                // Otherwise instantiate up to 2 trailing non-Prop metas from non-Prop local facts
+                let (mid0, mty0) = &unsolved[0];
+                let mty0_z = eterm_zonk(&ectx.state.metas, mty0);
+                let mut tried0 = 0usize;
+                for af in facts {
+                    if af.is_prop || !af.eff.le_taint(&goal.eff) || tried0 >= 4 {
+                        continue;
+                    }
+                    let snap0 = ectx.state.snapshot();
+                    let meta_len0 = ectx.state.metas.len();
+                    let lvl_len0 = ectx.state.level_metas.len();
+                    if ectx.unify_with_levels(&mut goal.ctx, &af.ty, &mty0_z, 0).is_ok() {
+                        tried0 += 1;
+                        ectx.state.metas[*mid0 as usize].solution = Some(af.term.clone());
+                        if unsolved.len() == 1 {
+                            let tz = eterm_zonk(&ectx.state.metas, &cur_term);
+                            let yz = eterm_zonk(&ectx.state.metas, &wn);
+                            if !has_unsolved_meta(&ectx.state.metas, &tz)
+                                && !has_unsolved_meta(&ectx.state.metas, &yz)
+                                && !facts.iter().any(|x| x.ty == yz)
+                                && !new_facts.iter().any(|x| x.ty == yz)
+                            {
+                                let ip = is_prop_ty(ectx, &mut goal.ctx, &yz);
+                                new_facts.push(FwdFact {
+                                    term: tz,
+                                    ty: yz,
+                                    eff: cur_eff.join(&af.eff)?,
+                                    is_prop: ip,
+                                });
+                            }
+                        } else {
+                            let (mid1, mty1) = &unsolved[1];
+                            let mty1_z = eterm_zonk(&ectx.state.metas, mty1);
+                            let mut tried1 = 0usize;
+                            for bf in facts {
+                                if bf.is_prop || !bf.eff.le_taint(&goal.eff) || tried1 >= 4 {
+                                    continue;
+                                }
+                                let snap1 = ectx.state.snapshot();
+                                let meta_len1 = ectx.state.metas.len();
+                                let lvl_len1 = ectx.state.level_metas.len();
+                                if ectx.unify_with_levels(&mut goal.ctx, &bf.ty, &mty1_z, 0).is_ok() {
+                                    tried1 += 1;
+                                    ectx.state.metas[*mid1 as usize].solution = Some(bf.term.clone());
+                                    let tz = eterm_zonk(&ectx.state.metas, &cur_term);
+                                    let yz = eterm_zonk(&ectx.state.metas, &wn);
+                                    if !has_unsolved_meta(&ectx.state.metas, &tz)
+                                        && !has_unsolved_meta(&ectx.state.metas, &yz)
+                                        && !facts.iter().any(|x| x.ty == yz)
+                                        && !new_facts.iter().any(|x| x.ty == yz)
+                                    {
+                                        let ip = is_prop_ty(ectx, &mut goal.ctx, &yz);
+                                        new_facts.push(FwdFact {
+                                            term: tz,
+                                            ty: yz,
+                                            eff: cur_eff.join(&af.eff)?.join(&bf.eff)?,
+                                            is_prop: ip,
+                                        });
+                                    }
+                                }
+                                ectx.state.restore(snap1);
+                                ectx.state.metas.truncate(meta_len1);
+                                ectx.state.level_metas.truncate(lvl_len1);
+                            }
+                        }
+                    }
+                    ectx.state.restore(snap0);
+                    ectx.state.metas.truncate(meta_len0);
+                    ectx.state.level_metas.truncate(lvl_len0);
+                }
+            }
+        }
+
+        if depth >= 6 {
+            return Ok(None);
+        }
+        let ETerm::Pi {
+            role,
+            dom_eff,
+            latent_eff,
+            dom,
+            cod,
+        } = wn
+        else {
+            return Ok(None);
+        };
+        if !dom_eff.le_taint(&goal.eff) {
+            return Ok(None);
+        }
+        let dom_is_prop = matches!(role, RoleSlot::Premise | RoleSlot::Proof)
+            || is_prop_ty(ectx, &mut goal.ctx, &dom);
+
+        if dom_is_prop {
+            let mut matches = 0usize;
+            for arg_f in facts {
+                if *work_budget == 0 || matches >= 8 {
+                    break;
+                }
+                if !arg_f.eff.le_taint(goal.eff.clone().join(&dom_eff).as_ref().unwrap_or(&goal.eff)) {
+                    continue;
+                }
+                *work_budget -= 1;
+                let snap = ectx.state.snapshot();
+                let meta_len = ectx.state.metas.len();
+                let lvl_len = ectx.state.level_metas.len();
+                let dom_z = eterm_zonk(&ectx.state.metas, &dom);
+                if ectx.unify_with_levels(&mut goal.ctx, &arg_f.ty, &dom_z, 0).is_ok() {
+                    matches += 1;
+                    let next_term = ETerm::app(cur_term.clone(), arg_f.term.clone());
+                    let next_ty = eterm_subst_top(&cod, &arg_f.term);
+                    let next_eff = cur_eff.join(&arg_f.eff)?.join(&latent_eff)?;
+                    if let Some(()) = dfs(
+                        ectx,
+                        goal,
+                        next_term,
+                        next_ty,
+                        next_eff,
+                        open_non_prop.clone(),
+                        depth + 1,
+                        facts,
+                        new_facts,
+                        work_budget,
+                    )? {
+                        return Ok(Some(()));
+                    }
+                }
+                ectx.state.restore(snap);
+                ectx.state.metas.truncate(meta_len);
+                ectx.state.level_metas.truncate(lvl_len);
+            }
+            Ok(None)
+        } else {
+            let snap = ectx.state.snapshot();
+            let meta_len = ectx.state.metas.len();
+            let lvl_len = ectx.state.level_metas.len();
+            let m = ectx.state.fresh_meta(&goal.ctx, (*dom).clone(), dom_eff.clone());
+            let ETerm::Meta(mid, _) = m else {
+                unreachable!();
+            };
+            let mut next_open = open_non_prop;
+            next_open.push((mid, *dom));
+            let next_term = ETerm::app(cur_term, m.clone());
+            let next_ty = eterm_subst_top(&cod, &m);
+            let next_eff = cur_eff.join(&latent_eff)?;
+            let res = dfs(
+                ectx,
+                goal,
+                next_term,
+                next_ty,
+                next_eff,
+                next_open,
+                depth + 1,
+                facts,
+                new_facts,
+                work_budget,
+            )?;
+            if res.is_some() {
+                return Ok(Some(()));
+            }
+            ectx.state.restore(snap);
+            ectx.state.metas.truncate(meta_len);
+            ectx.state.level_metas.truncate(lvl_len);
+            Ok(None)
+        }
+    }
+
+    let snap = ectx.state.snapshot();
+    let meta_len = ectx.state.metas.len();
+    let lvl_len = ectx.state.level_metas.len();
+    let res = dfs(
+        ectx,
+        goal,
+        head_fact.term.clone(),
+        head_fact.ty.clone(),
+        head_fact.eff.clone(),
+        Vec::new(),
+        0,
+        facts,
+        new_facts,
+        work_budget,
+    )?;
+    if res.is_some() {
+        return Ok(Some(()));
+    }
+    ectx.state.restore(snap);
+    ectx.state.metas.truncate(meta_len);
+    ectx.state.level_metas.truncate(lvl_len);
+    Ok(None)
+}
+
+fn contradict_tactic(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    arg_expr: Option<&crate::ast::SExpr>,
+) -> Result<Vec<Goal>, ElabError> {
+    let Some(false_id) = ectx.find_false_ind() else {
+        return Err(ElabError::TacticFailed(String::from(
+            "反 / contradiction failed: DFalse / 悖 not in scope",
+        )));
+    };
+    let eq_ind_opt = ectx.find_eq_inductive();
+
+    let try_refute_eq = |ectx: &mut ElabContext<'_>,
+                         ctx: &mut Vec<LocalBinder>,
+                         eq_term: ETerm,
+                         eq_ty: &ETerm|
+     -> Result<Option<ETerm>, ElabError> {
+        let Some((eq_id, _)) = eq_ind_opt else {
+            return Ok(None);
+        };
+        let norm = eterm_whnf(ectx.state, ctx, eq_ty, 0)?;
+        let (h, args) = unfold_eterm_apps(&norm);
+        if let ETerm::Const(cid, eq_lvls, eq_effs) = h {
+            if *cid == eq_id && args.len() == 3 {
+                if let Some(refute_fn) = try_refute_ctor_neq(
+                    ectx,
+                    ctx,
+                    eq_id,
+                    eq_lvls,
+                    eq_effs,
+                    args[0],
+                    args[1],
+                    args[2],
+                    false_id,
+                )? {
+                    return Ok(Some(ETerm::app(refute_fn, eq_term)));
+                }
+            }
+        }
+        Ok(None)
+    };
+
+    if let Some(expr) = arg_expr {
+        let (et, ety, eeff) = ectx.infer(&mut goal.ctx, expr, 0)?;
+        if !eeff.le_taint(&goal.eff) {
+            return Err(ElabError::TaintDrop(String::from(
+                "contradiction term taint exceeds goal effect",
+            )));
+        }
+        let norm = eterm_whnf(ectx.state, &goal.ctx, &ety, 0)?;
+        if matches!(norm, ETerm::Const(cid, _, _) if cid == false_id) {
+            let elim = build_false_elim(ectx, &mut goal.ctx, &goal.target, &goal.eff, false_id, et)?;
+            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+            return Ok(vec![]);
+        }
+        if let Some(fp) = try_refute_eq(ectx, &mut goal.ctx, et.clone(), &norm)? {
+            let elim = build_false_elim(ectx, &mut goal.ctx, &goal.target, &goal.eff, false_id, fp)?;
+            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+            return Ok(vec![]);
+        }
+        if let ETerm::Pi { dom, cod, dom_eff, .. } = &norm {
+            if let Ok(ETerm::Const(cid, _, _)) = eterm_whnf(ectx.state, &goal.ctx, cod, 0) {
+                if cid == false_id {
+                    if !dom_eff.le_taint(&goal.eff) {
+                        return Err(ElabError::TaintDrop(String::from(
+                            "contradiction premise taint exceeds goal effect",
+                        )));
+                    }
+                    // Look for a matching `hp : dom` in context
+                    for pos in 0..goal.ctx.len() {
+                        if !goal.ctx[pos].eff.le_taint(&goal.eff) {
+                            continue;
+                        }
+                        let idx = (goal.ctx.len() - 1 - pos) as u32;
+                        let bty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
+                        let snap = ectx.state.snapshot();
+                        if ectx.unify_with_levels(&mut goal.ctx, &bty, dom, 0).is_ok() {
+                            let fp = ETerm::app(et, ETerm::Var(idx));
+                            let elim = build_false_elim(
+                                ectx,
+                                &mut goal.ctx,
+                                &goal.target,
+                                &goal.eff,
+                                false_id,
+                                fp,
+                            )?;
+                            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                            return Ok(vec![]);
+                        }
+                        ectx.state.restore(snap);
+                    }
+                    // Otherwise emit 1 subgoal for `dom` (exfalso-like negation elimination)
+                    let sub_m = ectx.state.fresh_meta(&goal.ctx, (**dom).clone(), goal.eff.clone());
+                    let ETerm::Meta(sub_id, _) = sub_m else {
+                        unreachable!();
+                    };
+                    let fp = ETerm::app(et, sub_m);
+                    let elim =
+                        build_false_elim(ectx, &mut goal.ctx, &goal.target, &goal.eff, false_id, fp)?;
+                    ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                    return Ok(vec![Goal {
+                        meta_id: sub_id,
+                        ctx: goal.ctx,
+                        target: (**dom).clone(),
+                        eff: goal.eff,
+                    }]);
+                }
+            }
+        }
+        // Check if context has `hn : ety -> DFalse`
+        for pos in 0..goal.ctx.len() {
+            if !goal.ctx[pos].eff.le_taint(&goal.eff) {
+                continue;
+            }
+            let idx = (goal.ctx.len() - 1 - pos) as u32;
+            let bty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
+            if let Ok(ETerm::Pi { dom, cod, .. }) = eterm_whnf(ectx.state, &goal.ctx, &bty, 0) {
+                if let Ok(ETerm::Const(cid, _, _)) = eterm_whnf(ectx.state, &goal.ctx, &cod, 0) {
+                    if cid == false_id {
+                        let snap = ectx.state.snapshot();
+                        if ectx.unify_with_levels(&mut goal.ctx, &ety, &dom, 0).is_ok() {
+                            let fp = ETerm::app(ETerm::Var(idx), et);
+                            let elim = build_false_elim(
+                                ectx,
+                                &mut goal.ctx,
+                                &goal.target,
+                                &goal.eff,
+                                false_id,
+                                fp,
+                            )?;
+                            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                            return Ok(vec![]);
+                        }
+                        ectx.state.restore(snap);
+                    }
+                }
+            }
+        }
+        return Err(ElabError::TacticFailed(String::from(
+            "反 / contradiction: argument is neither False nor ¬P nor conflicting equality",
+        )));
+    }
+
+    // No explicit argument: search context for `h : False`, `(hp : P, hn : ¬P)`, or `h : ctor1 = ctor2`
+    for pos in 0..goal.ctx.len() {
+        if !goal.ctx[pos].eff.le_taint(&goal.eff) {
+            continue;
+        }
+        let idx = (goal.ctx.len() - 1 - pos) as u32;
+        let bty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
+        if let Ok(ETerm::Const(cid, _, _)) = eterm_whnf(ectx.state, &goal.ctx, &bty, 0) {
+            if cid == false_id {
+                let elim = build_false_elim(
+                    ectx,
+                    &mut goal.ctx,
+                    &goal.target,
+                    &goal.eff,
+                    false_id,
+                    ETerm::Var(idx),
+                )?;
+                ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                return Ok(vec![]);
+            }
+        }
+    }
+
+    for pos_n in 0..goal.ctx.len() {
+        if !goal.ctx[pos_n].eff.le_taint(&goal.eff) {
+            continue;
+        }
+        let idx_n = (goal.ctx.len() - 1 - pos_n) as u32;
+        let nty = eterm_shift(&goal.ctx[pos_n].ty, idx_n + 1, 0);
+        if let Ok(ETerm::Pi { dom, cod, .. }) = eterm_whnf(ectx.state, &goal.ctx, &nty, 0) {
+            if let Ok(ETerm::Const(cid, _, _)) = eterm_whnf(ectx.state, &goal.ctx, &cod, 0) {
+                if cid == false_id {
+                    for pos_p in 0..goal.ctx.len() {
+                        if !goal.ctx[pos_p].eff.le_taint(&goal.eff) {
+                            continue;
+                        }
+                        let idx_p = (goal.ctx.len() - 1 - pos_p) as u32;
+                        let pty = eterm_shift(&goal.ctx[pos_p].ty, idx_p + 1, 0);
+                        let snap = ectx.state.snapshot();
+                        if ectx.unify_with_levels(&mut goal.ctx, &pty, &dom, 0).is_ok() {
+                            let fp = ETerm::app(ETerm::Var(idx_n), ETerm::Var(idx_p));
+                            let elim = build_false_elim(
+                                ectx,
+                                &mut goal.ctx,
+                                &goal.target,
+                                &goal.eff,
+                                false_id,
+                                fp,
+                            )?;
+                            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+                            return Ok(vec![]);
+                        }
+                        ectx.state.restore(snap);
+                    }
+                }
+            }
+        }
+    }
+
+    for pos in 0..goal.ctx.len() {
+        if !goal.ctx[pos].eff.le_taint(&goal.eff) {
+            continue;
+        }
+        let idx = (goal.ctx.len() - 1 - pos) as u32;
+        let bty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
+        if let Some(fp) = try_refute_eq(ectx, &mut goal.ctx, ETerm::Var(idx), &bty)? {
+            let elim = build_false_elim(ectx, &mut goal.ctx, &goal.target, &goal.eff, false_id, fp)?;
+            ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+            return Ok(vec![]);
+        }
+    }
+
+    // Exfalso fallback: replace goal with `DFalse`
+    let false_ty = ETerm::Const(false_id, Box::new([]), Box::new([]));
+    let sub_m = ectx.state.fresh_meta(&goal.ctx, false_ty.clone(), goal.eff.clone());
+    let ETerm::Meta(sub_id, _) = sub_m else {
+        unreachable!();
+    };
+    let elim = build_false_elim(ectx, &mut goal.ctx, &goal.target, &goal.eff, false_id, sub_m)?;
+    ectx.state.metas[goal.meta_id as usize].solution = Some(elim);
+    Ok(vec![Goal {
+        meta_id: sub_id,
+        ctx: goal.ctx,
+        target: false_ty,
+        eff: goal.eff,
+    }])
 }
