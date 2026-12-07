@@ -2940,6 +2940,193 @@ Definitions and types:
 
 </details>
 
+<a id="module-4f0689b9ec60"></a>
+
+<details>
+<summary>CausalMetricEquivalence.lean — 6 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean`
+
+Imports: `CausalMetricEquivalence.CausalOrderToConformalMetric`, `CausalMetricEquivalence.GeodesicAndEquivalencePrinciple`, `CausalMetricEquivalence.CausalDimensionAndNoSignaling`, `Becoming.Significance`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.causalMetricEquivalenceLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L83) | 83 |
+| [CausalMetricEquivalence.causal_prefix_never_certifies_eternal_flatness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L100) | 100 |
+| [CausalMetricEquivalence.causal_metric_law_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L121) | 121 |
+| [CausalMetricEquivalence.causal_metric_unrestricted_countermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L132) | 132 |
+| [CausalMetricEquivalence.causal_metric_law_not_entails_privileged_labeling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L149) | 149 |
+
+Definitions and types:
+
+- `structure` [CausalMetricEquivalence.CausalMetricEquivalenceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence.lean#L56) (L56)
+
+</details>
+
+<a id="module-87a2f279df6f"></a>
+
+<details>
+<summary>CausalDimensionAndNoSignaling.lean — 34 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `Becoming.Viability`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CausalMetricEquivalence.CausalOrderToConformalMetric`, `CausalMetricEquivalence.GeodesicAndEquivalencePrinciple`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.spacelike_no_causal_path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L54) | 54 |
+| [CausalMetricEquivalence.spacelike_future_past_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L60) | 60 |
+| [CausalMetricEquivalence.spacelike_cannot_influence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L95) | 95 |
+| [CausalMetricEquivalence.causalIso_preserves_comparablePairsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L182) | 182 |
+| [CausalMetricEquivalence.causalIso_preserves_comparablePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L198) | 198 |
+| [CausalMetricEquivalence.bool_and_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L265) | 265 |
+| [CausalMetricEquivalence.bool_and_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L270) | 270 |
+| [CausalMetricEquivalence.dimension_comparable_pair_counts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L368) | 368 |
+| [CausalMetricEquivalence.dimension_split_1d_2d_3d](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L381) | 381 |
+| [CausalMetricEquivalence.seqGrowthStep_pred_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L413) | 413 |
+| [CausalMetricEquivalence.seqGrowth_liftChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L432) | 432 |
+| [CausalMetricEquivalence.seqGrowth_restrictChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L450) | 450 |
+| [CausalMetricEquivalence.seqGrowthStep_preserves_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L458) | 458 |
+| [CausalMetricEquivalence.geodesic_persists_in_viability_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L485) | 485 |
+| [CausalMetricEquivalence.isolated_growth_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L514) | 514 |
+| [CausalMetricEquivalence.seqGrowth_open_future_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L528) | 528 |
+
+Definitions and types:
+
+- `def` [CausalMetricEquivalence.Spacelike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L45) (L45)
+- `def` [CausalMetricEquivalence.causalFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L49) (L49)
+- `def` [CausalMetricEquivalence.LocalCausalRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L81) (L81)
+- `def` [CausalMetricEquivalence.applyLocalUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L85) (L85)
+- `def` [CausalMetricEquivalence.comparablePairsFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L170) (L170)
+- `def` [CausalMetricEquivalence.comparablePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L174) (L174)
+- `def` [CausalMetricEquivalence.totalPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L178) (L178)
+- `def` [CausalMetricEquivalence.chain1DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L207) (L207)
+- `def` [CausalMetricEquivalence.chain1DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L211) (L211)
+- `def` [CausalMetricEquivalence.grid2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L260) (L260)
+- `def` [CausalMetricEquivalence.grid2DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L276) (L276)
+- `def` [CausalMetricEquivalence.cube3DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L312) (L312)
+- `def` [CausalMetricEquivalence.cube3DPoset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L319) (L319)
+- `def` [CausalMetricEquivalence.seqGrowth_liftChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L424) (L424)
+- `def` [CausalMetricEquivalence.seqGrowth_restrictChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L438) (L438)
+- `def` [CausalMetricEquivalence.GeodesicTimeAnchor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L478) (L478)
+- `def` [CausalMetricEquivalence.CausalOpenFuture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L506) (L506)
+- `def` [CausalMetricEquivalence.UnboundedGrowthTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean#L510) (L510)
+
+</details>
+
+<a id="module-166f06cd3145"></a>
+
+<details>
+<summary>CausalOrderToConformalMetric.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.CausalChain.len_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L60) | 60 |
+| [CausalMetricEquivalence.CausalChain.prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L69) | 69 |
+| [CausalMetricEquivalence.CausalChain.vertices_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L85) | 85 |
+| [CausalMetricEquivalence.CausalChain.vertices_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L93) | 93 |
+| [CausalMetricEquivalence.CausalChain.head_prec_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L110) | 110 |
+| [CausalMetricEquivalence.CausalChain.vertices_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L144) | 144 |
+| [CausalMetricEquivalence.CausalChain.len_lt_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L180) | 180 |
+| [CausalMetricEquivalence.mapCausalChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L202) | 202 |
+| [CausalMetricEquivalence.unmapCausalChain_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L220) | 220 |
+| [CausalMetricEquivalence.natMax_eq_left_or_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L244) | 244 |
+| [CausalMetricEquivalence.exists_mem_eq_foldNatMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L251) | 251 |
+| [CausalMetricEquivalence.exists_chain_of_longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L267) | 267 |
+| [CausalMetricEquivalence.causalChain_len_le_longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L325) | 325 |
+| [CausalMetricEquivalence.causalChain_len_le_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L377) | 377 |
+| [CausalMetricEquivalence.exists_max_causalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L383) | 383 |
+| [CausalMetricEquivalence.properTime_eq_zero_of_not_prec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L388) | 388 |
+| [CausalMetricEquivalence.properTime_reverse_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L402) | 402 |
+| [CausalMetricEquivalence.causalIso_preserves_properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L413) | 413 |
+| [CausalMetricEquivalence.isCausalLink_iff_card_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L442) | 442 |
+| [CausalMetricEquivalence.causalIso_preserves_links](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L480) | 480 |
+| [CausalMetricEquivalence.thinDiamond_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L602) | 602 |
+| [CausalMetricEquivalence.wideDiamond_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L608) | 608 |
+| [CausalMetricEquivalence.order_alone_misses_conformal_volume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L618) | 618 |
+| [CausalMetricEquivalence.order_plus_volume_separates_conformal_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L641) | 641 |
+
+Definitions and types:
+
+- `inductive` [CausalMetricEquivalence.CausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L44) (L44)
+- `def` [CausalMetricEquivalence.CausalChain.len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L49) (L49)
+- `def` [CausalMetricEquivalence.CausalChain.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L54) (L54)
+- `def` [CausalMetricEquivalence.CausalChain.vertices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L80) (L80)
+- `def` [CausalMetricEquivalence.mapCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L190) (L190)
+- `def` [CausalMetricEquivalence.unmapCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L208) (L208)
+- `def` [CausalMetricEquivalence.longestChainAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L226) (L226)
+- `def` [CausalMetricEquivalence.properTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L240) (L240)
+- `def` [CausalMetricEquivalence.IsCausalLink](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L438) (L438)
+- `def` [CausalMetricEquivalence.thinDiamondRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L503) (L503)
+- `def` [CausalMetricEquivalence.thinDiamondWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L511) (L511)
+- `def` [CausalMetricEquivalence.wideDiamondRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L542) (L542)
+- `def` [CausalMetricEquivalence.wideDiamondWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L552) (L552)
+- `def` [CausalMetricEquivalence.BoundaryOrderAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L590) (L590)
+- `def` [CausalMetricEquivalence.OrderAndVolumeAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L594) (L594)
+- `def` [CausalMetricEquivalence.UnitConformalVolume](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean#L598) (L598)
+
+</details>
+
+<a id="module-29c659851284"></a>
+
+<details>
+<summary>GeodesicAndEquivalencePrinciple.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean) · [Theory](../../topics/GRAVITY-EMERGENCE-ON-THE-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CausalMetricEquivalence.CausalOrderToConformalMetric`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [CausalMetricEquivalence.exists_inertial_geodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L48) | 48 |
+| [CausalMetricEquivalence.inertialGeodesic_maximizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L53) | 53 |
+| [CausalMetricEquivalence.causalIso_preserves_inertialGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L59) | 59 |
+| [CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L102) | 102 |
+| [CausalMetricEquivalence.neutral_inertial_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L158) | 158 |
+| [CausalMetricEquivalence.coupled_inertial_not_optimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L190) | 190 |
+| [CausalMetricEquivalence.species_coupled_force_breaks_wep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L231) | 231 |
+| [CausalMetricEquivalence.flat_vs_curved_curvature_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L335) | 335 |
+| [CausalMetricEquivalence.flat_curved_worldline_vs_tidal_values](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L364) | 364 |
+| [CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L383) | 383 |
+
+Definitions and types:
+
+- `def` [CausalMetricEquivalence.IsInertialGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L44) (L44)
+- `structure` [CausalMetricEquivalence.ParticleWorldline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L70) (L70)
+- `def` [CausalMetricEquivalence.freeProperTime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L75) (L75)
+- `def` [CausalMetricEquivalence.IsFreeGeodesic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L80) (L80)
+- `def` [CausalMetricEquivalence.SameCausalChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L85) (L85)
+- `def` [CausalMetricEquivalence.CarrierBlindObjective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L91) (L91)
+- `inductive` [CausalMetricEquivalence.ChargeSpecies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L123) (L123)
+- `def` [CausalMetricEquivalence.canonicalCharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L128) (L128)
+- `def` [CausalMetricEquivalence.thinInertialChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L133) (L133)
+- `def` [CausalMetricEquivalence.thinDirectChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L137) (L137)
+- `def` [CausalMetricEquivalence.thinFieldFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L142) (L142)
+- `def` [CausalMetricEquivalence.speciesCoupledAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L147) (L147)
+- `def` [CausalMetricEquivalence.IsCoupledOptimal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L152) (L152)
+- `def` [CausalMetricEquivalence.flatDiamond2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L248) (L248)
+- `def` [CausalMetricEquivalence.flatDiamond2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L256) (L256)
+- `def` [CausalMetricEquivalence.curvedDiamond2DRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L292) (L292)
+- `def` [CausalMetricEquivalence.curvedDiamond2D](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L300) (L300)
+- `def` [CausalMetricEquivalence.SingleWorldlineAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L341) (L341)
+- `def` [CausalMetricEquivalence.PairedTidalAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L350) (L350)
+- `def` [CausalMetricEquivalence.IsZeroCurvature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L356) (L356)
+- `def` [CausalMetricEquivalence.TidalUnlinkedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean#L360) (L360)
+
+</details>
+
 <a id="module-bcd1284f96da"></a>
 
 <details>
@@ -4242,119 +4429,6 @@ Definitions and types:
 - `def` [CFP9DiscreteGaugeGravity.tPage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L638) (L638)
 - `structure` [CFP9DiscreteGaugeGravity.PageSwitchingLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L685) (L685)
 - `def` [CFP9DiscreteGaugeGravity.samplePageModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/HolographicQEC.lean#L708) (L708)
-
-</details>
-
-<a id="module-ad0b1a4f67e4"></a>
-
-<details>
-<summary>CharacterPolymorphism.lean — 2 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean) · [Theory](../../topics/CHARACTER-POLYMORPHISM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean`
-
-Imports: `CharacterPolymorphism.Core`, `CharacterPolymorphism.InformationBounds`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CharacterPolymorphism.character_polymorphism_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean#L99) | 99 |
-
-Definitions and types:
-
-- `structure` [CharacterPolymorphism.MasterSynthesisWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism.lean#L65) (L65)
-
-</details>
-
-<a id="module-780e3ad8fc8f"></a>
-
-<details>
-<summary>Core.lean — 73 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean) · [Theory](../../topics/CHARACTER-POLYMORPHISM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `GenerativeViability.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CharacterPolymorphism.Core.exactSummary_sense_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L92) | 92 |
-| [CharacterPolymorphism.Core.exactSummary_implies_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L119) | 119 |
-| [CharacterPolymorphism.Core.contextualDecodeExact_implies_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L126) | 126 |
-| [CharacterPolymorphism.Core.decodeList_exact_iff_fiber_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L152) | 152 |
-| [CharacterPolymorphism.Core.confusability_coloring_iff_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L197) | 197 |
-| [CharacterPolymorphism.Core.distinctUnder_not_ne_of_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L207) | 207 |
-| [CharacterPolymorphism.Core.confusable_clique_inventory_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L219) | 219 |
-| [CharacterPolymorphism.Core.poly_compression_strict_saving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L256) | 256 |
-| [CharacterPolymorphism.Core.operator_transfer_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L295) | 295 |
-| [CharacterPolymorphism.Core.polysemy_pareto_sweet_spot_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L334) | 334 |
-| [CharacterPolymorphism.Core.polysemy_sweet_spot_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L420) | 420 |
-| [CharacterPolymorphism.Core.collision_refutes_deterministic_decoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L460) | 460 |
-| [CharacterPolymorphism.Core.collision_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L480) | 480 |
-| [CharacterPolymorphism.Core.context_underdetermination_breaks_decoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L501) | 501 |
-| [CharacterPolymorphism.Core.finite_context_prefix_cannot_certify_disambiguation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L534) | 534 |
-| [CharacterPolymorphism.Core.context_underdetermination_firewall1_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L552) | 552 |
-| [CharacterPolymorphism.Core.false_isomorphism_breaks_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L581) | 581 |
-| [CharacterPolymorphism.Core.accidental_homonym_decodable_yet_breaks_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L605) | 605 |
-| [CharacterPolymorphism.Core.lexical_law_not_entails_normative_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L640) | 640 |
-| [CharacterPolymorphism.Core.polysemyLexicalWitness_disjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L654) | 654 |
-| [CharacterPolymorphism.Core.polysemy_firewall2_not_entails_evaluative_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L669) | 669 |
-| [CharacterPolymorphism.Core.collision_loses_utility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L708) | 708 |
-| [CharacterPolymorphism.Core.controlled_superposition_vs_accidental_collision_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L734) | 734 |
-| [CharacterPolymorphism.Core.cp1GlyphEq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L776) | 776 |
-| [CharacterPolymorphism.Core.cp1_four_glyphs_fiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L863) | 863 |
-
-Definitions and types:
-
-- `def` [CharacterPolymorphism.Core.FiberContextDisjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L68) (L68)
-- `def` [CharacterPolymorphism.Core.ContextualDecodeExact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L73) (L73)
-- `def` [CharacterPolymorphism.Core.senseLive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L78) (L78)
-- `def` [CharacterPolymorphism.Core.charContextSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L82) (L82)
-- `def` [CharacterPolymorphism.Core.decodeList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L143) (L143)
-- `def` [CharacterPolymorphism.Core.PolysemyConf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L183) (L183)
-- `def` [CharacterPolymorphism.Core.ProperPolysemyColoring](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L187) (L187)
-- `def` [CharacterPolymorphism.Core.PairwiseConfusable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L192) (L192)
-- `abbrev` [CharacterPolymorphism.Core.OpDomSense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L241) (L241)
-- `structure` [CharacterPolymorphism.Core.HomonymTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L244) (L244)
-- `def` [CharacterPolymorphism.Core.polyDescLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L248) (L248)
-- `def` [CharacterPolymorphism.Core.homonymDescLen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L251) (L251)
-- `structure` [CharacterPolymorphism.Core.OperatorAction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L266) (L266)
-- `def` [CharacterPolymorphism.Core.FactorsThroughOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L270) (L270)
-- `def` [CharacterPolymorphism.Core.decodePoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L275) (L275)
-- `def` [CharacterPolymorphism.Core.CrossDomainTransfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L284) (L284)
-- `structure` [CharacterPolymorphism.Core.CharSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L319) (L319)
-- `def` [CharacterPolymorphism.Core.fourSenseList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L363) (L363)
-- `def` [CharacterPolymorphism.Core.fourSenseDebit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L367) (L367)
-- `def` [CharacterPolymorphism.Core.fourSenseInventoryDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L371) (L371)
-- `def` [CharacterPolymorphism.Core.fourSenseCharSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L375) (L375)
-- `def` [CharacterPolymorphism.Core.partCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L384) (L384)
-- `def` [CharacterPolymorphism.Core.partPolyStar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L388) (L388)
-- `def` [CharacterPolymorphism.Core.partFine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L392) (L392)
-- `structure` [CharacterPolymorphism.Core.SweetSpotWitnessSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L396) (L396)
-- `def` [CharacterPolymorphism.Core.StreamDisambiguated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L524) (L524)
-- `def` [CharacterPolymorphism.Core.RespectsTransfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L574) (L574)
-- `def` [CharacterPolymorphism.Core.accidentalHomonymTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L593) (L593)
-- `def` [CharacterPolymorphism.Core.accidentalHomonymValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L598) (L598)
-- `structure` [CharacterPolymorphism.Core.LexicalEncodingDynamics](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L627) (L627)
-- `def` [CharacterPolymorphism.Core.LexicalDisjointLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L632) (L632)
-- `def` [CharacterPolymorphism.Core.polysemyLexicalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L650) (L650)
-- `structure` [CharacterPolymorphism.Core.MultiSenseUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L685) (L685)
-- `def` [CharacterPolymorphism.Core.CollisionLosesUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L691) (L691)
-- `def` [CharacterPolymorphism.Core.ControlledSuperpositionGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L698) (L698)
-- `def` [CharacterPolymorphism.Core.classicalSuperpositionModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L722) (L722)
-- `inductive` [CharacterPolymorphism.Core.CP1Glyph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L759) (L759)
-- `def` [CharacterPolymorphism.Core.cp1GlyphCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L766) (L766)
-- `def` [CharacterPolymorphism.Core.cp1GlyphEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L773) (L773)
-- `inductive` [CharacterPolymorphism.Core.CP1Fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L783) (L783)
-- `def` [CharacterPolymorphism.Core.cp1FiberCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L795) (L795)
-- `def` [CharacterPolymorphism.Core.cp1FiberEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L807) (L807)
-- `inductive` [CharacterPolymorphism.Core.CP1Sense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L811) (L811)
-- `def` [CharacterPolymorphism.Core.cp1AllSenses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L823) (L823)
-- `def` [CharacterPolymorphism.Core.cp1GlyphOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L828) (L828)
-- `def` [CharacterPolymorphism.Core.cp1FiberOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L840) (L840)
-- `def` [CharacterPolymorphism.Core.cp1Valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L852) (L852)
-- `def` [CharacterPolymorphism.Core.cp1ValidBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/character-polymorphism/CharacterPolymorphism/Core.lean#L856) (L856)
 
 </details>
 
