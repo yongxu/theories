@@ -784,7 +784,7 @@ the back and leave from the front, each in turn: at step `t` the queue runs from
 def holds (k t : Nat) : Prop :=
   gone c t ≤ k ∧ k < gone c t + n t
 
-instance (k t : Nat) : Decidable (holds n c k t) := instDecidableAnd
+instance instDecidableHolds (k t : Nat) : Decidable (holds n c k t) := instDecidableAnd
 
 /-- The queue at step `t`, front first. -/
 def line (t : Nat) : List Nat :=

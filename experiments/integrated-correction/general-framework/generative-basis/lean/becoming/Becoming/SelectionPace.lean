@@ -58,7 +58,7 @@ needs it.
   inflow into the carriers, the rest and the carriers' offspring (`share_within_rest`). Read with
   the rest of a whole, the carriers' rise is within what the rest falls by and what flows into the
   whole: the law that a rise past the inflow is drawn from beyond
-  (`Flow.Balances.rise_le_inflow_beyond` and `Flow.Balances.rise_paid_from_beyond` in
+  (`Flow.Balances.rise_le_inflow_beyond` and `Flow.Balances.rise_drawn_from_beyond` in
   `Becoming.SelectionReach`, `Flow.Balances.rise_lowers_beyond` in `Becoming.DrawnBeyond`), read
   on offspring. With no rest, the total rises by at most the inflow into the carriers' joint
   lineage over `m` (`share_within_joint`).

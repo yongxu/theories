@@ -68,7 +68,7 @@ def Accepts (key : Bool) (ticket : Ticket) (checked : State) : Prop :=
   key = ticket.2 ∧ checked.signed = true ∧ checked.credential = checked.epoch ∧
     3 ≤ checked.reserve ∧ checked.time + 3 ≤ checked.deadline
 
-instance (key : Bool) (ticket : Ticket) (checked : State) : Decidable (Accepts key ticket checked) :=
+instance instDecidableAccepts (key : Bool) (ticket : Ticket) (checked : State) : Decidable (Accepts key ticket checked) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
 /-- Acting on the re-read: where the current tree holds a key at the ticket's address and the

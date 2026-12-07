@@ -212,7 +212,7 @@ form in its own way.
   do not rise within the stretch, the exact law of need holds with these capacities
   (`Flow.needs_giver_iff_store_short`, by `Flow.storeDrawn`, the shared flow in which each feeder
   also takes its store's fall). In `OwnStores` the second feeder's store runs out after one step,
-  from then on it gives nothing (`OwnStores.second_spent`), and the user needs the first feeder and
+  from then on it gives nothing (`OwnStores.second_emptied`), and the user needs the first feeder and
   not the second (`OwnStores.needs_first`, `OwnStores.not_needs_second`).
 * **Need up a hierarchy.** A hierarchy is a family with families above it, in order (`topTier`,
   `Web.stockTiers`). Over a stretch in which every family balances and is given only what is passed
@@ -5471,17 +5471,17 @@ theorem steady : ∀ t, 0 ≤ t → t < 0 + 3 → ∀ h, h ∈ [(1 : Nat), 2] �
     | .inr empty => nomatch empty
 
 /-- After step 0 the second store falls no more. -/
-theorem second_store_spent : ∀ t, 1 ≤ t → web.storeFall store t 2 = 0
+theorem second_store_emptied : ∀ t, 1 ≤ t → web.storeFall store t 2 = 0
   | 0, from_ => absurd from_ (by decide)
   | _ + 1, _ => rfl
 
 /-- **After its store runs out, the second feeder gives the user's condition nothing.** -/
-theorem second_spent {L : Flow Nat Nat} (fed : Flow.FedFromStores web store [0] [1, 2] 0 3 L)
+theorem second_emptied {L : Flow Nat Nat} (fed : Flow.FedFromStores web store [0] [1, 2] 0 3 L)
     {t : Nat} (from_ : 1 ≤ t) (to : t < 0 + 3) (present : 2 ∈ L.present t) :
     total [0] (L.give t 2) = 0 :=
   Nat.eq_zero_of_le_zero (Nat.le_trans
     (((Flow.fedFromStores_within fed).2 t (Nat.zero_le t) to).2 2 present)
-    (Nat.le_of_eq (second_store_spent t from_)))
+    (Nat.le_of_eq (second_store_emptied t from_)))
 
 /-- **The user needs the first feeder's giving**: at step 1 the second store is empty, so the
 second feeder can give nothing. -/

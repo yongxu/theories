@@ -1291,7 +1291,7 @@ theorem composeList_viable_indexed {α S Obs Dist Int Ext Env : Type}
     (fun load env adm hLoad =>
       channel_fires load env adm (OpenComposition.composeList_maxSilence_eq_sum contract tail head ▸ hLoad))
     G_rises post_viable
-    (fun k => OpenComposition.composeList_postBudgetExt_eq_sum contract k tail head ▸ post_allowance k)
+    (fun k => OpenComposition.composeList_postAllowanceExt_eq_sum contract k tail head ▸ post_allowance k)
     (fun k =>
       (OpenComposition.composeList_maxLag_eq_max contract tail head).symm ▸
         ((OpenComposition.composeList_preCapExt_eq_sum contract k tail head).symm ▸ warn_margin k))

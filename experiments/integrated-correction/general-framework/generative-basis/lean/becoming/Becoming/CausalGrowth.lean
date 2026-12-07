@@ -218,7 +218,7 @@ theorem nat_reach_links {i j : Nat} (lt : i < j) : «及» (links (fun a b : Nat
 /-- The path `0 → 1 → 2`, naturally labelled and not transitive. -/
 def path (i j : Nat) : Prop := (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 2)
 
-instance (i j : Nat) : Decidable (path i j) := instDecidableOr
+instance instDecidablePath (i j : Nat) : Decidable (path i j) := instDecidableOr
 
 /-- **Without transitivity only one inclusion holds**: the links of the path reach `(0, 2)`, which
 it does not relate. -/

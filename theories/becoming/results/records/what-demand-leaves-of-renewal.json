@@ -108,8 +108,8 @@
       "kind": "scope"
     },
     {
-      "en": "A join with Reversal.funded_turn: the module does not use Reversal.",
-      "zh": "与 Reversal.funded_turn 之联结：本模块不用 Reversal。",
+      "en": "A join with Reversal.capped_turn: the module does not use Reversal.",
+      "zh": "与 Reversal.capped_turn 之联结：本模块不用 Reversal。",
       "kind": "scope"
     },
     {

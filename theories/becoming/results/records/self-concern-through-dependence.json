@@ -290,8 +290,8 @@
         "Becoming.OwnStores.first_steady",
         "Becoming.OwnStores.second_steady",
         "Becoming.OwnStores.steady",
-        "Becoming.OwnStores.second_store_spent",
-        "Becoming.OwnStores.second_spent",
+        "Becoming.OwnStores.second_store_emptied",
+        "Becoming.OwnStores.second_emptied",
         "Becoming.OwnStores.needs_first",
         "Becoming.OwnStores.not_needs_second"
       ]
@@ -532,8 +532,8 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Weightings.lean",
       "detail": {
-        "en": "OwnStores: two feeders on their own stores, the first holding three and falling by one a step, the second holding one; the user draws one a step. Once its store is empty the second gives nothing (OwnStores.second_spent), so the user needs the first feeder and not the second (OwnStores.needs_first, OwnStores.not_needs_second).",
-        "zh": "OwnStores：两个各依自己库存的供给者，第一个持有三、每步降一，第二个持有一；使用者每步汲取一。库存耗尽后第二个什么也给不出（OwnStores.second_spent），所以使用者需要第一个而不需要第二个（OwnStores.needs_first、OwnStores.not_needs_second）。"
+        "en": "OwnStores: two feeders on their own stores, the first holding three and falling by one a step, the second holding one; the user draws one a step. Once its store is empty the second gives nothing (OwnStores.second_emptied), so the user needs the first feeder and not the second (OwnStores.needs_first, OwnStores.not_needs_second).",
+        "zh": "OwnStores：两个各依自己库存的供给者，第一个持有三、每步降一，第二个持有一；使用者每步汲取一。库存耗尽后第二个什么也给不出（OwnStores.second_emptied），所以使用者需要第一个而不需要第二个（OwnStores.needs_first、OwnStores.not_needs_second）。"
       }
     },
     {
@@ -863,9 +863,9 @@
         "Becoming.OwnStores.needs_first",
         "Becoming.OwnStores.not_needs_second",
         "Becoming.OwnStores.own",
-        "Becoming.OwnStores.second_spent",
+        "Becoming.OwnStores.second_emptied",
         "Becoming.OwnStores.second_steady",
-        "Becoming.OwnStores.second_store_spent",
+        "Becoming.OwnStores.second_store_emptied",
         "Becoming.OwnStores.separate",
         "Becoming.OwnStores.steady",
         "Becoming.OwnStores.store",

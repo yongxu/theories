@@ -306,9 +306,9 @@ section Determination
 
 variable {p : Nat → Prop} [∀ t, Decidable (p t)]
 
-instance (t : Nat) : Decidable (ComesToBe p t) := instDecidableAnd
+instance instDecidableComesToBe (t : Nat) : Decidable (ComesToBe p t) := instDecidableAnd
 
-instance (t : Nat) : Decidable (CeasesToBe p t) := instDecidableAnd
+instance instDecidableCeasesToBe (t : Nat) : Decidable (CeasesToBe p t) := instDecidableAnd
 
 /-- A determination counted as zero or one rises by one exactly where it comes to be. -/
 theorem rise_mark {t : Nat} : rise (fun s => mark (p s)) t = mark (ComesToBe p t) :=
@@ -534,9 +534,9 @@ section Activity
 
 variable [∀ t f, Decidable (W.active t f)]
 
-instance (t : Nat) (f : F) : Decidable (W.Arises t f) := instDecidableAnd
+instance instDecidableArises (t : Nat) (f : F) : Decidable (W.Arises t f) := instDecidableAnd
 
-instance (t : Nat) (f : F) : Decidable (W.Ceases t f) := instDecidableAnd
+instance instDecidableCeases (t : Nat) (f : F) : Decidable (W.Ceases t f) := instDecidableAnd
 
 /-- In a finite family of formations, arising recurs exactly when ceasing recurs. -/
 theorem arising_recurs_iff (fs : List F) :

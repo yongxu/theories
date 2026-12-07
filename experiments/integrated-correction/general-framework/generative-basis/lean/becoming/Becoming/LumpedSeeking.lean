@@ -208,7 +208,7 @@ inductive Bias where
   | fair
   | tails
 
-instance : DecidableEq Bias
+instance instDecidableEqBias : DecidableEq Bias
   | .heads, .heads => isTrue rfl
   | .fair, .fair => isTrue rfl
   | .tails, .tails => isTrue rfl

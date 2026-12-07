@@ -27,7 +27,7 @@
       "declarations": [
         "Becoming.exists_outside_of_total_lt",
         "Becoming.Flow.Balances.rise_draws_beyond",
-        "Becoming.Flow.Balances.rise_paid_from_beyond",
+        "Becoming.Flow.Balances.rise_drawn_from_beyond",
         "Becoming.Flow.Balances.rise_takes_beyond",
         "Becoming.Flow.Gainless.rise_takes_beyond"
       ]
@@ -200,7 +200,7 @@
         "Becoming.Diversion.taker_listed",
         "Becoming.Flow.Balances.gives_more_of_rise",
         "Becoming.Flow.Balances.rise_draws_beyond",
-        "Becoming.Flow.Balances.rise_paid_from_beyond",
+        "Becoming.Flow.Balances.rise_drawn_from_beyond",
         "Becoming.Flow.Balances.rise_takes_beyond",
         "Becoming.Flow.Gainless.rise_takes_beyond",
         "Becoming.Flow.favours_reaching_beyond",

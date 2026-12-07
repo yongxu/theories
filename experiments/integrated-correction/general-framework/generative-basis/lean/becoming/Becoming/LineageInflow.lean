@@ -546,7 +546,7 @@ theorem standing_within_stock {ds : List X} {m T : Nat}
 
 /-- At any start, if the standing required by the founders' powers exceeds opening stock
 plus actual inflow, some transmission before the last birth lowers offspring number. -/
-theorem lowering_of_founder_budget {ds : List X} {S T m : Nat}
+theorem lowering_of_founder_bound {ds : List X} {S T m : Nat}
     (number : Reproduction.Generations.ByNumber G)
     (balances : ∀ t, S ≤ t → t < S+T → L.BalancesOn W ds t)
     (distinct : Distinct (G.family (S+T)))
@@ -1068,7 +1068,7 @@ theorem growth_forces_lowering_within {ds : List X} {S m I : Nat}
     (∀ t, S ≤ t → t < S + H → L.inflow ds t ≤ I) →
     ∃ j, j + 1 < H ∧ 0 < G.loweredAt (S+j) := by
   intro H balances distinct stands fed
-  apply lowering_of_founder_budget number balances distinct stands
+  apply lowering_of_founder_bound number balances distinct stands
   calc W.stock ds S + total (steps S H) (L.inflow ds)
       ≤ W.stock ds S + H * I := Nat.add_le_add_left (Regulation.total_steps_le fed) _
     _ < 2 ^ H := past_linear _ _

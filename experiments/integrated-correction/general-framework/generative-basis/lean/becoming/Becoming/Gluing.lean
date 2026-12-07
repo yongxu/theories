@@ -278,7 +278,7 @@ def value (k : K) (v : C → Bool) : Bool := (S.constraint k).value S.claims v
 one. -/
 def support (k : K) (v : C → Bool) : Prop := S.value k v = S.odd k
 
-instance (k : K) (v : C → Bool) : Decidable (S.support k v) := instDecidableEqBool _ _
+instance instDecidableSupport (k : K) (v : C → Bool) : Decidable (S.support k v) := instDecidableEqBool _ _
 
 /-- Whether an assignment meets a context. -/
 def met (k : K) (v : C → Bool) : Bool := !(addParity (S.value k v) (S.odd k))

@@ -26,7 +26,7 @@ no example of a new requirement. No axiom.
 
 namespace Becoming.FoundedWholes
 
-local instance [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
+local instance instDecidableMemFoundedWholesLimits [DecidableEq α] (a : α) (xs : List α) : Decidable (a ∈ xs) := decideMem a xs
 
 variable {F C : Type}
 

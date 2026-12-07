@@ -1110,10 +1110,10 @@ end Spread
 namespace Skew
 
 /-- Single-peaked at two: three for each unit over, one for each unit under. -/
-def cost (o : Unit → Nat) : Nat := (o () - 2) + (o () - 2) + (o () - 2) + (2 - o ())
+def penalty (o : Unit → Nat) : Nat := (o () - 2) + (o () - 2) + (o () - 2) + (2 - o ())
 
-/-- The order by that cost, the lower ranking above. -/
-def order (o' o : Unit → Nat) : Prop := cost o' < cost o
+/-- The order by that penalty, the lower ranking above. -/
+def order (o' o : Unit → Nat) : Prop := penalty o' < penalty o
 
 /-- The set point: two. -/
 def two : Unit → Nat := fun _ => 2
@@ -1130,7 +1130,7 @@ theorem nearing : Nearing [()] two order :=
       have lt : o' () - 2 < o () - 2 :=
         Nat.lt_of_le_of_lt (Nat.le_of_eq (Regulation.gap_of_le yb.1).symm)
           (Nat.lt_of_lt_of_le st (Nat.le_of_eq (Regulation.gap_of_le over)))
-      show cost o' < cost o from
+      show penalty o' < penalty o from
         Nat.lt_of_le_of_lt (Nat.le_of_eq (congrArg (_ + ·) (sub_eq_zero_of_le yb.1)))
           (Nat.lt_of_lt_of_le (Nat.add_lt_add_right (Nat.add_lt_add (Nat.add_lt_add lt lt) lt) 0)
             (Nat.le_of_eq (congrArg (_ + ·) (sub_eq_zero_of_le over)).symm))
@@ -1139,7 +1139,7 @@ theorem nearing : Nearing [()] two order :=
       have lt : 2 - o' () < 2 - o () :=
         Nat.lt_of_le_of_lt (Nat.le_of_eq (Regulation.gap_of_ge yb.2).symm)
           (Nat.lt_of_lt_of_le st (Nat.le_of_eq (Regulation.gap_of_ge under)))
-      show cost o' < cost o from
+      show penalty o' < penalty o from
         Nat.lt_of_le_of_lt
           (Nat.le_of_eq (congrArg (fun a => a + a + a + (2 - o' ())) (sub_eq_zero_of_le yb.2)))
           (Nat.lt_of_lt_of_le (Nat.add_lt_add_left lt (0 + 0 + 0))
@@ -1267,7 +1267,7 @@ namespace HeldPair
 abbrev Member := Witnesses.Member
 
 /-- Equality of members is decided. -/
-instance : DecidableEq Member
+instance instDecidableEqMember : DecidableEq Member
   | .renewer, .renewer => isTrue rfl
   | .first, .first => isTrue rfl
   | .second, .second => isTrue rfl

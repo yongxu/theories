@@ -100,7 +100,7 @@ def mul (A B : Mat4) : Mat4 := fun i j =>
 /-- Two matrices are the same entry by entry. -/
 def Same (A B : Mat4) : Prop := ∀ i j, A i j = B i j
 
-instance (A B : Mat4) : Decidable (Same A B) :=
+instance instDecidableSame (A B : Mat4) : Decidable (Same A B) :=
   inferInstanceAs (Decidable (∀ i j : Fin 4, A i j = B i j))
 
 /-- The first qubit of a basis index. -/
@@ -246,7 +246,7 @@ sends it to itself with that sign: the cell's observable measured with value `b`
 def Shows (v : Fin 4 → Int) (c : Cell) (b : Bool) : Prop :=
   ∀ k, mulVec (obs c) v k = sign b * v k
 
-instance (v : Fin 4 → Int) (c : Cell) (b : Bool) : Decidable (Shows v c b) :=
+instance instDecidableShows (v : Fin 4 → Int) (c : Cell) (b : Bool) : Decidable (Shows v c b) :=
   inferInstanceAs (Decidable (∀ k : Fin 4, mulVec (obs c) v k = sign b * v k))
 
 theorem flip_flip (a b : Bool) (x : Int) : flip a (flip b x) = flip (a ^^ b) x := by

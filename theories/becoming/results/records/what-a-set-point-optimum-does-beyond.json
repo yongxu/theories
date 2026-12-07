@@ -239,7 +239,7 @@
       "en": "Witness that a nearing order need not weigh both sides alike: the order by a measure of deviation from two that counts each unit over three times and each unit under once, the smaller ranking above, is nearing, yet one unit over, nearer the set point than two under, ranks below.",
       "zh": "见证趋近之序不必两侧同等：以偏离二之量为序，超出每单位计三、不足每单位计一，较小者排得更高，此序是趋近的；而超出一单位比不足二单位更近设定点，却排得更低。",
       "declarations": [
-        "Becoming.Optimum.Skew.cost",
+        "Becoming.Optimum.Skew.penalty",
         "Becoming.Optimum.Skew.order",
         "Becoming.Optimum.Skew.two",
         "Becoming.Optimum.Skew.nearing",
@@ -533,7 +533,7 @@
         "Becoming.Optimum.Nearing.mono",
         "Becoming.Optimum.Nearing.not_rising",
         "Becoming.Optimum.Nearing.rises_below",
-        "Becoming.Optimum.Skew.cost",
+        "Becoming.Optimum.Skew.penalty",
         "Becoming.Optimum.Skew.nearing",
         "Becoming.Optimum.Skew.not_by_gaps",
         "Becoming.Optimum.Skew.order",

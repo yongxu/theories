@@ -619,19 +619,19 @@ def hidePreCapInt {S Obs Dist Int ExtKeep ExtHide : Type}
   | .inl j => c.preCapInt j
   | .inr k => c.preCapExt (Sum.inr k)
 
-/-- Post-adaptation budgets of `OpenComponent.hide C ..` on its private sites `Sum Int ExtHide`,
+/-- Post-adaptation allowances of `OpenComponent.hide C ..` on its private sites `Sum Int ExtHide`,
 read off the contract as `hidePreCapInt` reads the caps. -/
-def hidePostBudgetInt {S Obs Dist Int ExtKeep ExtHide : Type}
+def hidePostAllowanceInt {S Obs Dist Int ExtKeep ExtHide : Type}
     {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
     (c : InterfaceContract C init) : Sum Int ExtHide → Nat
   | .inl j => c.postBudgetInt j
   | .inr k => c.postBudgetExt (Sum.inr k)
 
 /-- **The caps of a contract lift through `hide`** (`hide_caps_within`): where a component `C`
-over `Sum ExtKeep ExtHide` meets its contract's caps, silence bound and post-adaptation budgets
+over `Sum ExtKeep ExtHide` meets its contract's caps, silence bound and post-adaptation allowances
 at `p.1`, the sealed component `OpenComponent.hide C G_hide wireObs` meets, at `p`, the caps
 `hidePreCapInt c` on its private sites, `c.preCapExt (Sum.inl k)` on its kept sites, the same
-silence bound, and the budgets `hidePostBudgetInt c` and `c.postBudgetExt (Sum.inl k)` while
+silence bound, and the allowances `hidePostAllowanceInt c` and `c.postBudgetExt (Sum.inl k)` while
 `c.eta p.1 = 0`. Nothing is assumed of `G_hide`, `wireObs` or the hidden levels `p.2`. -/
 theorem hide_caps_within {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
     {C : OpenComponent S Obs Dist Int (Sum ExtKeep ExtHide)} {init : S}
@@ -649,7 +649,7 @@ theorem hide_caps_within {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
       (∀ k, (OpenComponent.hide C G_hide wireObs).drawExt p k ≤ c.preCapExt (Sum.inl k)) ∧
       (OpenComponent.hide C G_hide wireObs).silenceLoad p ≤ c.maxSilence ∧
       (c.eta p.1 = 0 → ¬ (OpenComponent.hide C G_hide wireObs).favours p ∧
-        (∀ j, (OpenComponent.hide C G_hide wireObs).drawInt p j ≤ hidePostBudgetInt c j) ∧
+        (∀ j, (OpenComponent.hide C G_hide wireObs).drawInt p j ≤ hidePostAllowanceInt c j) ∧
         (∀ k, (OpenComponent.hide C G_hide wireObs).drawExt p k ≤ c.postBudgetExt (Sum.inl k))) :=
   ⟨fun j => match j with | .inl j₁ => w.1 j₁ | .inr k => w.2.1 (Sum.inr k),
    fun k => w.2.1 (Sum.inl k), w.2.2.1, fun h0 =>
@@ -711,7 +711,7 @@ def InterfaceContract.hideEnv {S Obs ObsOuter Dist Int ExtKeep ExtHide : Type}
   warnObs := warnOuter
   preCapInt := hidePreCapInt c
   preCapExt k := c.preCapExt (Sum.inl k)
-  postBudgetInt := hidePostBudgetInt c
+  postBudgetInt := hidePostAllowanceInt c
   postBudgetExt k := c.postBudgetExt (Sum.inl k)
   maxSilence := c.maxSilence
   maxLag := c.maxLag
@@ -1987,7 +1987,7 @@ theorem composeList_preCapExt_eq_sum {α S Obs Dist Int Ext : Type}
       (contract head).preCapExt k + listSum (fun i => (contract i).preCapExt k) next rest
     rw [composeList_preCapExt_eq_sum contract k rest next]
 
-theorem composeList_postBudgetExt_eq_sum {α S Obs Dist Int Ext : Type}
+theorem composeList_postAllowanceExt_eq_sum {α S Obs Dist Int Ext : Type}
     {comp : α → OpenComponent S Obs Dist Int Ext} {init : α → S}
     (contract : (i : α) → InterfaceContract (comp i) (init i))
     (k : Ext) :
@@ -1998,7 +1998,7 @@ theorem composeList_postBudgetExt_eq_sum {α S Obs Dist Int Ext : Type}
   | next :: rest, head => by
     show (contract head).postBudgetExt k + (composeListContract contract next rest).postBudgetExt k =
       (contract head).postBudgetExt k + listSum (fun i => (contract i).postBudgetExt k) next rest
-    rw [composeList_postBudgetExt_eq_sum contract k rest next]
+    rw [composeList_postAllowanceExt_eq_sum contract k rest next]
 
 theorem composeList_maxSilence_eq_sum {α S Obs Dist Int Ext : Type}
     {comp : α → OpenComponent S Obs Dist Int Ext} {init : α → S}
@@ -2086,7 +2086,7 @@ theorem composeList_viable {α S Obs Dist Int Ext Env : Type}
     (fun load env adm hLoad =>
       channel_fires load env adm (composeList_maxSilence_eq_sum contract tail head ▸ hLoad))
     G_rises post_viable
-    (fun k => composeList_postBudgetExt_eq_sum contract k tail head ▸ post_cap k)
+    (fun k => composeList_postAllowanceExt_eq_sum contract k tail head ▸ post_cap k)
     (fun k =>
       (composeList_maxLag_eq_max contract tail head).symm ▸
         ((composeList_preCapExt_eq_sum contract k tail head).symm ▸ warn_margin k))
@@ -2146,7 +2146,7 @@ theorem composeList_replace_head_viable {α S Obs Dist Int Ext Env : Type}
       G_rises post_viable
       (fun k => by
         change (composeListContract contract head (next :: rest)).postBudgetExt k + envCap k ≤ H_safe k
-        rw [composeList_postBudgetExt_eq_sum contract k (next :: rest) head]
+        rw [composeList_postAllowanceExt_eq_sum contract k (next :: rest) head]
         exact post_cap k)
       (fun k => by
         change x_crit k +

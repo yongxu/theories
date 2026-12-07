@@ -21,7 +21,7 @@ finishing". No premise enters beyond what each theorem names.
   (`Flow.Balances.rise_draws_beyond`); with equality of conditions decided, it takes from a
   condition of the containing family outside the risen one (`Flow.Balances.rise_takes_beyond`).
   The rise is paid from beyond in full: the stock after the step is at most the stock before plus
-  what is taken from the containing family beyond the risen one (`Flow.Balances.rise_paid_from_beyond`).
+  what is taken from the containing family beyond the risen one (`Flow.Balances.rise_drawn_from_beyond`).
   Under `Flow.Gainless` with the step enclosed around the family, this holds wherever the stock
   rises (`Flow.Gainless.rise_takes_beyond`).
 * **Selection favours reaching beyond.** Where a family lists every condition a group couples
@@ -181,7 +181,7 @@ family without repetition gains nothing across a step, the family's stock after 
 its stock before plus what the formations taking part take from the containing family beyond what
 they take from the family itself: the case of `Flow.Balances.rise_le_inflow_beyond` with no
 inflow. -/
-theorem Balances.rise_paid_from_beyond (balances : L.Balances W) (distinct : Distinct ds)
+theorem Balances.rise_drawn_from_beyond (balances : L.Balances W) (distinct : Distinct ds)
     (sub : ∀ c, c ∈ ds → c ∈ es) (gainless : L.GainlessOn es t) :
     W.stock ds (t + 1) ≤
       W.stock ds t + total (L.present t) fun f => total es (L.take t f) - total ds (L.take t f) :=
@@ -283,7 +283,7 @@ theorem Web.raises_selectsThrough {W : Web F C} {obs : F → C → Prop} {g : F}
 namespace Diversion
 
 /-- Equality of places is decided. -/
-instance : DecidableEq Place
+instance instDecidableEqPlace : DecidableEq Place
   | .source, .source => isTrue rfl
   | .store, .store => isTrue rfl
   | .source, .store => isFalse fun same => nomatch same
