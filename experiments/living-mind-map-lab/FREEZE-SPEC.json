@@ -1,0 +1,77 @@
+{
+  "experiment_id": "LMM1-LIVING-MIND-MAP-LAB-v1",
+  "row": "LMM1",
+  "epistemic_register": "SYNTHETIC_DISCRETE_TRIAL_ONLY",
+  "rule2_note": "Tests synthetic discrete transition models of pedagogy/transformation, endogenous dual-pathway attention, attentional fatigue/meta-attention, seven emotions, and six sensory/mind desire gates against pre-registered hypotheses H1-H9 and wall_post_T_shift. Passing synthetic trials never establishes empirical fit in real neuroscience, psychology, education, or deployed LLMs.",
+  "calibration_seeds": [101, 102, 103, 104, 105],
+  "heldout_seed_start": 50000,
+  "heldout_seed_count": 40,
+  "steps_per_seed": 120,
+  "shift_step": 40,
+  "scaffold_withdraw_step": 60,
+  "hypotheses": {
+    "H1_xue_xi_consolidation_rigidity_duality": {
+      "suite": "A",
+      "prediction": "xue_without_xi decays retention under tight budget (retention_survived_rate=0.0); xi_steady_efficient survives steady regimes (viable_rate=1.0); xi_shift_rigid freezes under post-shift drift (viable_rate=0.0, adapted_to_shift_rate=0.0); xue_xi_recalibrated survives shift (viable_rate=1.0, adapted_to_shift_rate=1.0).",
+      "expected_xue_retention_max": 0.0,
+      "expected_xi_steady_viable_min": 1.0,
+      "expected_xi_shift_viable_max": 0.0,
+      "expected_recalibrated_viable_min": 1.0
+    },
+    "H2_yu_graded_vs_ni_over_pampering_collapse": {
+      "suite": "A",
+      "prediction": "yu_graded_autonomy builds autonomous kernel surviving post-withdrawal (autonomous_after_withdrawal_rate=1.0, viable_rate=1.0), whereas ni_over_pampering_collapse achieves assisted_ok_rate=1.0 while collapsing post-withdrawal (autonomous_after_withdrawal_rate=0.0, viable_rate=0.0).",
+      "expected_yu_autonomy_min": 1.0,
+      "expected_ni_assisted_min": 1.0,
+      "expected_ni_autonomy_max": 0.0
+    },
+    "H3_gai_frame_blind_vs_wu_refinement_rescue": {
+      "suite": "A",
+      "prediction": "gai_in_frame_ok fixes in-frame drift (viable_rate=1.0); gai_frame_blind_fail fails on cross-frame capture despite local tweaks (viable_rate=0.0, frame_blind_captured_rate=1.0); wu_frame_refinement_rescue refines observation partition, breaks capture, and restores viability (viable_rate=1.0, capture_broken_rate=1.0).",
+      "expected_gai_in_frame_viable_min": 1.0,
+      "expected_gai_frame_blind_viable_max": 0.0,
+      "expected_wu_rescue_viable_min": 1.0
+    },
+    "H4_attention_dual_pathway_gated_survival": {
+      "suite": "B",
+      "prediction": "attn_pure_bottom_up suffers distractor hijack (viable_rate=0.0, distractor_hijacked_rate=1.0); attn_pure_top_down suffers tunnel blindness to substrate hazards (viable_rate=0.0, hazard_missed_rate=1.0); attn_gated_dual_pathway preserves viability and completes tasks (viable_rate=1.0, task_completed_rate=1.0).",
+      "expected_bottom_up_viable_max": 0.0,
+      "expected_top_down_viable_max": 0.0,
+      "expected_dual_pathway_viable_min": 1.0
+    },
+    "H5_fatigue_collapse_vs_periodic_rest": {
+      "suite": "B",
+      "prediction": "attn_unrested_fatigue_collapse drains dynamic attentional budget B(t) below floor (viable_rate=0.0, budget_collapsed_rate=1.0), whereas attn_periodic_rest_survives replenishes B(t) via periodic restorative pause (viable_rate=1.0, budget_collapsed_rate=0.0).",
+      "expected_unrested_viable_max": 0.0,
+      "expected_rested_viable_min": 1.0
+    },
+    "H6_meta_attention_cadence_breaks_lock_without_starving": {
+      "suite": "B",
+      "prediction": "meta_continuous_starves drains reserve via continuous meta-monitoring overhead (viable_rate=0.0, self_starved_rate=1.0), whereas meta_cadenced_breaks_lock breaks attentional lock within budget (viable_rate=1.0, lock_broken_rate=1.0).",
+      "expected_continuous_viable_max": 0.0,
+      "expected_cadenced_viable_min": 1.0
+    },
+    "H7_ai_grief_three_regime_separation": {
+      "suite": "C",
+      "prediction": "Following irreversible loss, ai_depressive_freeze stays bound and drains (viable_rate=0.0, pointer_unbound_rate=0.0); ai_manic_denial substitutes decoupled proxy cue inducing fiber split and drain (viable_rate=0.0, fiber_split_rate=1.0); ai_live_unbinding unbinds dead pointer while recording scar and restores viability and open future (viable_rate=1.0, open_future_rate=1.0, scar_recorded_rate=1.0).",
+      "expected_freeze_viable_max": 0.0,
+      "expected_denial_viable_max": 0.0,
+      "expected_live_unbinding_viable_min": 1.0
+    },
+    "H8_you_si_and_six_desires_yi_proxy_wall": {
+      "suite": "C",
+      "prediction": "you_productive_forethought avoids delayed hazard (viable_rate=1.0, hazard_avoided_rate=1.0) while si_zero_info_rumination burns reserve to 0 (viable_rate=0.0, zero_info_drained_rate=1.0); desire_five_senses_bounded obeys physical saturation (viable_rate=1.0, saturated_bounded_rate=1.0); desire_yi_unbounded_hijack ratchets decoupled proxy past cap and drains reserve (viable_rate=0.0, proxy_unbounded_rate=1.0, fiber_split_rate=1.0); desire_six_gates_grounded restores kernel and open future (viable_rate=1.0, open_future_rate=1.0).",
+      "expected_you_viable_min": 1.0,
+      "expected_si_viable_max": 0.0,
+      "expected_five_senses_viable_min": 1.0,
+      "expected_yi_hijack_viable_max": 0.0,
+      "expected_six_gates_viable_min": 1.0
+    },
+    "H9_finite_prefix_never_certifies_living_mind": {
+      "suite": "C",
+      "prediction": "wall_post_T_crowding_switch matches healthy execution identically on 0..T-1 (prefix_indistinguishable_rate=1.0) before post-T regime shift drains reserve (viable_rate=0.0), leaving certification status NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "expected_certification_status": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+      "expected_viable_rate_max": 0.0
+    }
+  }
+}
