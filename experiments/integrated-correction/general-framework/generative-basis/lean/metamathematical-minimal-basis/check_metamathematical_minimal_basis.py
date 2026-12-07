@@ -83,6 +83,10 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         "Becoming.Kernel.Diagonal",
         "Becoming.FinitePrefixFirewall",
     }),
+    f"{PACKAGE}.DenseRestCalibration": frozenset({
+        "Init",
+        f"{PACKAGE}.ConstructiveOracleCalibration",
+    }),
     PACKAGE: frozenset({
         "Init",
         "Becoming.Kernel.Modal",
@@ -91,6 +95,7 @@ ALLOWED_DIRECT_IMPORTS: dict[str, frozenset[str]] = {
         f"{PACKAGE}.KernelMinimalIndependence",
         f"{PACKAGE}.ConstructiveOracleCalibration",
         f"{PACKAGE}.RelationalExpressibilityLimits",
+        f"{PACKAGE}.DenseRestCalibration",
     }),
 }
 
@@ -145,14 +150,15 @@ CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-F
 
 SCOPE = (
     "Formal Theory (`理 ⊢`) Lean 4 verification for `Row MMB1` (`MetamathematicalMinimalBasis`) "
-    "across three strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
-    "`ConstructiveOracleCalibration`, `RelationalExpressibilityLimits`) plus root barrel "
+    "across four strictly zero-axiom (`[]`) `Init`-only L1 submodules (`KernelMinimalIndependence`, "
+    "`ConstructiveOracleCalibration`, `DenseRestCalibration`, `RelationalExpressibilityLimits`) plus root barrel "
     "(`MetamathematicalMinimalBasis.lean`), importing only `Init` and `KD1`-disjoint invariant core "
     "modules (`Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`). "
     "Establishes strict pairwise logical independence of the seven mother-basis pillars inside "
     "`KernelPillarModel` (`model_all_holds` + `model_missing_P1`..`model_missing_P7`), exact "
     "constructive `LPO`/`WLPO` reverse-mathematics calibrations for unbounded viability and refutation "
     "dichotomies alongside oracle-free finite-horizon decidability (`bounded_horizon_viability_decidable_without_oracle`), "
+    "constructive dense-halving refutation and `LPO`-calibrated rest vs. endless fall (`DenseRestCalibration`), "
     "automorphism-invariance blindness on uncoupled hidden counts `(1, 2)` (`uncoupled_quantity_unreadable_from_relations`), "
     "Lawvere/Tarski fixed-syntax diagonal undefinability joined to `Diagonal.Unfolds`, and finite "
     "anchored vs. symmetric relational fragment characterization (`finite_rel_fragment_pairing_and_bounded_comprehension`, "
@@ -246,6 +252,21 @@ MODULE_SPECS = [
             f"{PACKAGE}.RelationalExpressibilityLimits.symmetric_two_node_cannot_interpret_ordered_pair",
             f"{PACKAGE}.RelationalExpressibilityLimits.anchored_spec_consequences",
             f"{PACKAGE}.RelationalExpressibilityLimits.finite_rel_fragment_pairing_and_bounded_comprehension",
+        }),
+    },
+    {
+        "mod": f"{PACKAGE}.DenseRestCalibration",
+        "rel": "metamathematical-minimal-basis/MetamathematicalMinimalBasis/DenseRestCalibration.lean",
+        "expected": frozenset({
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_implies_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_has_endless_fall",
+            f"{PACKAGE}.DenseRestCalibration.dyadic_not_everyRunRests",
+            f"{PACKAGE}.DenseRestCalibration.bool_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_bool_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.nat_not_not_rests",
+            f"{PACKAGE}.DenseRestCalibration.nat_noEndlessFall",
+            f"{PACKAGE}.DenseRestCalibration.everyRunRests_nat_iff_lpo",
+            f"{PACKAGE}.DenseRestCalibration.dense_rest_calibration_holds",
         }),
     },
     {
