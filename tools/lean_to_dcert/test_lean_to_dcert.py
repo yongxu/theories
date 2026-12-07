@@ -980,6 +980,205 @@ class LeanToDcertPipelineTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "invalid grade"):
                     census.main(["--dump-json", str(dump_path), "--preserve-std3-from", str(bad_grade_prev)])
 
+    @unittest.skipUnless(_has_kernel_wasm(), "daoli_kernel_wasm.wasm not built yet")
+    def test_15_ty_only_goal_slicing_and_tamper(self) -> None:
+        base_tag = {
+            "name": "TestSlice.Tag",
+            "kind": "ind",
+            "module": "TestSlice",
+            "declared_stratum": "S1",
+            "level_params": 0,
+            "eff_params": 0,
+            "num_params": 0,
+            "mutual_count": 1,
+            "rec_name": "TestSlice.Tag.rec",
+            "deps": [],
+            "ty": ["sort", ["succ", ["zero"]]],
+            "ctors": [
+                {"name": "TestSlice.Tag.a", "ty": ["const", "TestSlice.Tag", []]},
+                {"name": "TestSlice.Tag.b", "ty": ["const", "TestSlice.Tag", []]},
+            ],
+        }
+        proof_helper = {
+            "name": "TestSlice.proofHelper",
+            "kind": "def",
+            "module": "TestSlice",
+            "declared_stratum": "S1",
+            "level_params": 0,
+            "eff_params": 0,
+            "transparent": True,
+            "totality": "Total",
+            "deps": ["TestSlice.Tag"],
+            "ty": ["pi", ["const", "TestSlice.Tag", []], ["const", "TestSlice.Tag", []]],
+            "val": ["lam", ["const", "TestSlice.Tag", []], ["var", 0]],
+        }
+        root_ok = {
+            "name": "TestSlice.root",
+            "kind": "thm",
+            "module": "TestSlice",
+            "declared_stratum": "S1",
+            "level_params": 0,
+            "eff_params": 0,
+            "totality": "Total",
+            "deps": ["TestSlice.Tag", "TestSlice.proofHelper"],
+            "ty": [
+                "pi",
+                ["const", "TestSlice.Tag", []],
+                ["pi", ["sort", ["zero"]], ["pi", ["var", 0], ["var", 1]]],
+            ],
+            "val": [
+                "lam",
+                ["const", "TestSlice.Tag", []],
+                [
+                    "lam",
+                    ["sort", ["zero"]],
+                    [
+                        "lam",
+                        ["var", 0],
+                        [
+                            "app",
+                            ["lam", ["const", "TestSlice.Tag", []], ["var", 1]],
+                            ["app", ["const", "TestSlice.proofHelper", []], ["var", 2]],
+                        ],
+                    ],
+                ],
+            ],
+        }
+        root_tamper = {
+            "name": "TestSlice.root",
+            "kind": "thm",
+            "module": "TestSlice",
+            "declared_stratum": "S1",
+            "level_params": 0,
+            "eff_params": 0,
+            "totality": "Total",
+            "deps": ["TestSlice.Tag"],
+            "ty": [
+                "pi",
+                ["const", "TestSlice.Tag", []],
+                [
+                    "pi",
+                    ["sort", ["zero"]],
+                    ["pi", ["var", 0], ["pi", ["var", 1], ["var", 2]]],
+                ],
+            ],
+            "val": [
+                "lam",
+                ["const", "TestSlice.Tag", []],
+                [
+                    "lam",
+                    ["sort", ["zero"]],
+                    ["lam", ["var", 0], ["lam", ["var", 1], ["var", 0]]],
+                ],
+            ],
+        }
+        ok_dump = {
+            "schema_version": "lean-to-dcert-v1",
+            "goal_source": "lean-exported",
+            "modules": ["TestSlice"],
+            "targets": ["TestSlice.root"],
+            "decls": [base_tag, proof_helper, root_ok],
+        }
+        tamper_dump = {
+            "schema_version": "lean-to-dcert-v1",
+            "goal_source": "lean-exported",
+            "modules": ["TestSlice"],
+            "targets": ["TestSlice.root"],
+            "decls": [base_tag, root_tamper],
+        }
+
+        node = census.resolve_node_bin()
+        wasm_repo_root = _resolve_kernel_wasm_repo_root()
+        with tempfile.TemporaryDirectory() as td:
+            td_path = Path(td)
+            ok_dump_path = td_path / "ok_dump.json"
+            tamper_dump_path = td_path / "tamper_dump.json"
+            cert_path = td_path / "ok.dcert"
+            goal_path = td_path / "ok.goal.dcert"
+            bad_cert_path = td_path / "bad.dcert"
+            bad_goal_path = td_path / "bad.goal.dcert"
+            ok_dump_path.write_text(json.dumps(ok_dump), encoding="utf-8")
+            tamper_dump_path.write_text(json.dumps(tamper_dump), encoding="utf-8")
+
+            proc_ok = subprocess.run(
+                [
+                    node,
+                    "--no-maglev",
+                    str(census.ENCODE_MJS),
+                    "--dump",
+                    str(ok_dump_path),
+                    "--target",
+                    "TestSlice.root",
+                    "--out-cert",
+                    str(cert_path),
+                    "--out-goal",
+                    str(goal_path),
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_ok.returncode, 0, msg=proc_ok.stderr + proc_ok.stdout)
+            enc_ok = json.loads(proc_ok.stdout)
+            self.assertTrue(enc_ok["ok"])
+            self.assertEqual(enc_ok["closure_size"], 3)
+            self.assertLess(enc_ok["goal_len"], enc_ok["cert_len"])
+
+            v_ok = verify_dcert_files(cert_path, goal_path, repo_root=wasm_repo_root)
+            self.assertTrue(v_ok["ok"], msg=str(v_ok))
+            self.assertEqual(v_ok["stratum"], "S1")
+
+            proc_bad = subprocess.run(
+                [
+                    node,
+                    "--no-maglev",
+                    str(census.ENCODE_MJS),
+                    "--dump",
+                    str(tamper_dump_path),
+                    "--target",
+                    "TestSlice.root",
+                    "--out-cert",
+                    str(bad_cert_path),
+                    "--out-goal",
+                    str(bad_goal_path),
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_bad.returncode, 0, msg=proc_bad.stderr + proc_bad.stdout)
+            v_tamper = verify_dcert_files(cert_path, bad_goal_path, repo_root=wasm_repo_root)
+            self.assertFalse(v_tamper["ok"])
+            self.assertIn(v_tamper.get("code"), ("E-CERT-ROOT-MISMATCH", "E-GOAL-MISMATCH"))
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    @unittest.skipUnless(_has_kernel_wasm(), "daoli_kernel_wasm.wasm not built yet")
+    def test_16_double_kernel_projection_chunking_and_opacity_closure(self) -> None:
+        dump = census.run_dump_lean(
+            ["Becoming.DoubleKernel"],
+            decls=[
+                "Becoming.DoubleKernel.Sig3Interp.ctorIdx",
+                "Becoming.DoubleKernel.Sig3Interp.cell3Src_eq",
+                "Becoming.DoubleKernel.finite_non_invertible_chiStep_witness",
+            ],
+        )
+        decl_names = {d["name"] for d in dump["decls"]}
+        for k in range(20):
+            self.assertNotIn(
+                f"Becoming.DoubleKernel.StrictDoubleCat._proj_{k}",
+                decl_names,
+                msg="Canonical .defnInfo projection should not duplicate as _proj_k",
+            )
+        receipt = census.run_census_on_dump(dump, export_lean=False)
+        self.assertEqual(receipt["totals"]["dual_checked"], 3, msg=str(receipt["items"]))
+        self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
+        self.assertEqual(receipt["totals"]["failure_buckets"]["budget"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
