@@ -1,0 +1,3817 @@
+{
+  "schema_version": 3,
+  "package": "DiscreteCausalSpacetime",
+  "bridge_module": "DiscreteCausalSpacetime",
+  "row": "PGS1a",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261207T224139.058077Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, absorbing `CFP10A` + `CFP11A` + `CFP13A`) across three zero-axiom Init-only L1 submodules (`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`) plus root synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. species-coupled countermodel, single-worldline flatness vs. paired-geodesic tidal deviation, spacelike no-signaling, Myrheim-Meyer 1D/2D/3D causal dimension separation, and `Viability.Kernel` / `OpenFuture` persistence (`CausalOrderAndProperTime`); constructive 3-layer Kleitman-Rothschild `krPoset` height-3 bottleneck and quadratic link breach (`kr_vs_manifold_action_gap`, `kr_excluded_from_area_law_viability_kernel`), `DiscreteLorentzianSpace` lifted directly from `CausalPoset` via `properTime`, Bellman-Ford Sormani-Vega `nullDist` metric laws, `CausalRGMorphism` reverse-triangle & `Gfp` preservation, size-only KR obstruction, and discrete Alexandrov volume sandwiches (`ContinuumPreGeometry`); unified `0`-axiom `Int` kernel, `SignedCausalSpace` bridged from both `CausalPoset` and `DiscreteLorentzianSpace`, Busemann monotonicity, sandwich, vanishing gap, `1`-steepness, and zero-gap co-ray gluing, causal radar metric axioms, 2D Minkowski isometric splitting, curved-cone countermodel, and `Viability.Kernel` / `SeqGrowth` persistence (`BusemannSplittingAndRadar`); plus unified root `DiscreteCausalSpacetimeLaw`, Boundary 1 (`验 ⊭`, `FinitePrefixFirewall`), and Boundary 2 (`独 ⊭`, `ParamIndep`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to physical Lorentzian spacetime, smooth 4D manifold or Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, Einstein field equations, timelike Ricci curvature bounds, or elliptic `p`-d'Alembertian PDE rigidity (`CFP13B`); finite causal-poset or line-only prefixes never certify eternal flatness or global splitting (`验 ⊭`); and discrete causal-spacetime dynamics never entails `Becoming.Unrestricted` or normative choice (`独 ⊭`).",
+  "source_paths": {
+    "DiscreteCausalSpacetime.CausalOrderAndProperTime": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+    "DiscreteCausalSpacetime.ContinuumPreGeometry": "discrete-causal-spacetime/DiscreteCausalSpacetime/ContinuumPreGeometry.lean",
+    "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "discrete-causal-spacetime/DiscreteCausalSpacetime/BusemannSplittingAndRadar.lean",
+    "DiscreteCausalSpacetime": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean"
+  },
+  "source_sha256": {
+    "DiscreteCausalSpacetime.CausalOrderAndProperTime": "471fd206e8dad8afa4d4445baac1429e833ffdc64162e9a241ec393a154e1011",
+    "DiscreteCausalSpacetime.ContinuumPreGeometry": "ff5a12177ec421ff44c4834b0f2c18b1031dacb52be9ff075413dced5d6cbf18",
+    "DiscreteCausalSpacetime.BusemannSplittingAndRadar": "75c39027a6ceeac4cef87e4dd8ab6ebd96c8d0b012ae10a8d07309cc672b351c",
+    "DiscreteCausalSpacetime": "f368d9f1863ebabe172e7202565b2da06829d7f47e6c785c8669cf0e9dad5af8"
+  },
+  "modules": [
+    {
+      "module": "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalOrderAndProperTime.lean",
+      "sha256": "471fd206e8dad8afa4d4445baac1429e833ffdc64162e9a241ec393a154e1011",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 607,
+      "total_env_constants": 303,
+      "authored_theorem_count": 50,
+      "authored_def_and_type_count": 125,
+      "compiler_helper_count": 128,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.CausalChain.brecOn.eq": [],
+        "DiscreteCausalSpacetime.CausalChain.head_prec_tail": [],
+        "DiscreteCausalSpacetime.CausalChain.len_append": [],
+        "DiscreteCausalSpacetime.CausalChain.len_lt_size": [],
+        "DiscreteCausalSpacetime.CausalChain.prec": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_distinct": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_length": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_lt": [],
+        "DiscreteCausalSpacetime.causalChain_len_le_longestChainAux": [],
+        "DiscreteCausalSpacetime.causalChain_len_le_properTime": [],
+        "DiscreteCausalSpacetime.causalIso_preserves_comparablePairs": [],
+        "DiscreteCausalSpacetime.causalIso_preserves_comparablePairsFrom": [],
+        "DiscreteCausalSpacetime.causalIso_preserves_inertialGeodesic": [],
+        "DiscreteCausalSpacetime.causalIso_preserves_links": [],
+        "DiscreteCausalSpacetime.causalIso_preserves_properTime": [],
+        "DiscreteCausalSpacetime.coupled_inertial_not_optimal": [],
+        "DiscreteCausalSpacetime.dimension_comparable_pair_counts": [],
+        "DiscreteCausalSpacetime.dimension_split_1d_2d_3d": [],
+        "DiscreteCausalSpacetime.exists_chain_of_longestChainAux": [],
+        "DiscreteCausalSpacetime.exists_inertial_geodesic": [],
+        "DiscreteCausalSpacetime.exists_max_causalChain": [],
+        "DiscreteCausalSpacetime.exists_mem_eq_foldNatMax": [],
+        "DiscreteCausalSpacetime.flat_curved_worldline_vs_tidal_values": [],
+        "DiscreteCausalSpacetime.flat_vs_curved_curvature_values": [],
+        "DiscreteCausalSpacetime.geodesic_persists_in_viability_kernel": [],
+        "DiscreteCausalSpacetime.inertialGeodesic_maximizes": [],
+        "DiscreteCausalSpacetime.isCausalLink_iff_card_zero": [],
+        "DiscreteCausalSpacetime.isolated_growth_reach": [],
+        "DiscreteCausalSpacetime.local_flatness_vs_global_tidal_deviation": [],
+        "DiscreteCausalSpacetime.mapCausalChain_len": [],
+        "DiscreteCausalSpacetime.natMax_eq_left_or_right": [],
+        "DiscreteCausalSpacetime.neutral_inertial_optimal": [],
+        "DiscreteCausalSpacetime.order_alone_misses_conformal_volume": [],
+        "DiscreteCausalSpacetime.order_plus_volume_separates_conformal_fibers": [],
+        "DiscreteCausalSpacetime.properTime_eq_zero_of_not_prec": [],
+        "DiscreteCausalSpacetime.properTime_reverse_triangle": [],
+        "DiscreteCausalSpacetime.seqGrowthStep_pred_lt": [],
+        "DiscreteCausalSpacetime.seqGrowthStep_preserves_properTime": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain_len": [],
+        "DiscreteCausalSpacetime.seqGrowth_open_future_unbounded": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain_len": [],
+        "DiscreteCausalSpacetime.spacelike_cannot_influence": [],
+        "DiscreteCausalSpacetime.spacelike_future_past_disjoint": [],
+        "DiscreteCausalSpacetime.spacelike_no_causal_path": [],
+        "DiscreteCausalSpacetime.species_coupled_force_breaks_wep": [],
+        "DiscreteCausalSpacetime.thinDiamond_values": [],
+        "DiscreteCausalSpacetime.unmapCausalChain_len": [],
+        "DiscreteCausalSpacetime.viability_gfp_of_invariant": [],
+        "DiscreteCausalSpacetime.weak_equivalence_principle_from_carrier_blindness": [],
+        "DiscreteCausalSpacetime.wideDiamond_values": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.BoundaryOrderAgree": [],
+        "DiscreteCausalSpacetime.CarrierBlindObjective": [],
+        "DiscreteCausalSpacetime.CausalChain": [],
+        "DiscreteCausalSpacetime.CausalChain._sizeOf_1": [],
+        "DiscreteCausalSpacetime.CausalChain._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.CausalChain.append": [],
+        "DiscreteCausalSpacetime.CausalChain.append._f": [],
+        "DiscreteCausalSpacetime.CausalChain.append._sunfold": [],
+        "DiscreteCausalSpacetime.CausalChain.append._unsafe_rec": [],
+        "DiscreteCausalSpacetime.CausalChain.below": [],
+        "DiscreteCausalSpacetime.CausalChain.brecOn": [],
+        "DiscreteCausalSpacetime.CausalChain.brecOn.go": [],
+        "DiscreteCausalSpacetime.CausalChain.casesOn": [],
+        "DiscreteCausalSpacetime.CausalChain.cons.elim": [],
+        "DiscreteCausalSpacetime.CausalChain.cons.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalChain.ctorElim": [],
+        "DiscreteCausalSpacetime.CausalChain.ctorElimType": [],
+        "DiscreteCausalSpacetime.CausalChain.head_prec_tail._f": [],
+        "DiscreteCausalSpacetime.CausalChain.len": [],
+        "DiscreteCausalSpacetime.CausalChain.len._f": [],
+        "DiscreteCausalSpacetime.CausalChain.len._sunfold": [],
+        "DiscreteCausalSpacetime.CausalChain.len._unsafe_rec": [],
+        "DiscreteCausalSpacetime.CausalChain.len_append._f": [],
+        "DiscreteCausalSpacetime.CausalChain.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalChain.prec._f": [],
+        "DiscreteCausalSpacetime.CausalChain.recOn": [],
+        "DiscreteCausalSpacetime.CausalChain.step.elim": [],
+        "DiscreteCausalSpacetime.CausalChain.step.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices._f": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices._sunfold": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices._unsafe_rec": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_distinct._f": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_length._f": [],
+        "DiscreteCausalSpacetime.CausalChain.vertices_lt._f": [],
+        "DiscreteCausalSpacetime.CausalOpenFuture": [],
+        "DiscreteCausalSpacetime.ChargeSpecies": [],
+        "DiscreteCausalSpacetime.ChargeSpecies._sizeOf_1": [],
+        "DiscreteCausalSpacetime.ChargeSpecies._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.casesOn": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.charged.elim": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.ctorElim": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.ctorElimType": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.neutral.elim": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.noConfusion": [],
+        "DiscreteCausalSpacetime.ChargeSpecies.recOn": [],
+        "DiscreteCausalSpacetime.GeodesicTimeAnchor": [],
+        "DiscreteCausalSpacetime.IsCausalLink": [],
+        "DiscreteCausalSpacetime.IsCoupledOptimal": [],
+        "DiscreteCausalSpacetime.IsFreeGeodesic": [],
+        "DiscreteCausalSpacetime.IsInertialGeodesic": [],
+        "DiscreteCausalSpacetime.IsZeroCurvature": [],
+        "DiscreteCausalSpacetime.LocalCausalRule": [],
+        "DiscreteCausalSpacetime.OrderAndVolumeAgree": [],
+        "DiscreteCausalSpacetime.PairedTidalAgree": [],
+        "DiscreteCausalSpacetime.ParticleWorldline": [],
+        "DiscreteCausalSpacetime.ParticleWorldline._sizeOf_1": [],
+        "DiscreteCausalSpacetime.ParticleWorldline._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.casesOn": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.chain": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.noConfusion": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.recOn": [],
+        "DiscreteCausalSpacetime.ParticleWorldline.species": [],
+        "DiscreteCausalSpacetime.SameCausalChain": [],
+        "DiscreteCausalSpacetime.SingleWorldlineAgree": [],
+        "DiscreteCausalSpacetime.Spacelike": [],
+        "DiscreteCausalSpacetime.TidalUnlinkedPair": [],
+        "DiscreteCausalSpacetime.UnboundedGrowthTarget": [],
+        "DiscreteCausalSpacetime.UnitConformalVolume": [],
+        "DiscreteCausalSpacetime.applyLocalUpdate": [],
+        "DiscreteCausalSpacetime.canonicalCharge": [],
+        "DiscreteCausalSpacetime.causalChain_len_le_longestChainAux._f": [],
+        "DiscreteCausalSpacetime.causalFuture": [],
+        "DiscreteCausalSpacetime.chain1DPoset": [],
+        "DiscreteCausalSpacetime.chain1DRel": [],
+        "DiscreteCausalSpacetime.comparablePairs": [],
+        "DiscreteCausalSpacetime.comparablePairsFrom": [],
+        "DiscreteCausalSpacetime.cube3DPoset": [],
+        "DiscreteCausalSpacetime.cube3DRel": [],
+        "DiscreteCausalSpacetime.curvedDiamond2D": [],
+        "DiscreteCausalSpacetime.curvedDiamond2DRel": [],
+        "DiscreteCausalSpacetime.exists_chain_of_longestChainAux._f": [],
+        "DiscreteCausalSpacetime.exists_mem_eq_foldNatMax._f": [],
+        "DiscreteCausalSpacetime.flatDiamond2D": [],
+        "DiscreteCausalSpacetime.flatDiamond2DRel": [],
+        "DiscreteCausalSpacetime.freeProperTime": [],
+        "DiscreteCausalSpacetime.grid2DPoset": [],
+        "DiscreteCausalSpacetime.grid2DRel": [],
+        "DiscreteCausalSpacetime.isolated_growth_reach._f": [],
+        "DiscreteCausalSpacetime.longestChainAux": [],
+        "DiscreteCausalSpacetime.longestChainAux._f": [],
+        "DiscreteCausalSpacetime.longestChainAux._sunfold": [],
+        "DiscreteCausalSpacetime.longestChainAux._unsafe_rec": [],
+        "DiscreteCausalSpacetime.mapCausalChain": [],
+        "DiscreteCausalSpacetime.mapCausalChain._f": [],
+        "DiscreteCausalSpacetime.mapCausalChain._sunfold": [],
+        "DiscreteCausalSpacetime.mapCausalChain._unsafe_rec": [],
+        "DiscreteCausalSpacetime.mapCausalChain_len._f": [],
+        "DiscreteCausalSpacetime.properTime": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain._f": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain._sunfold": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain._unsafe_rec": [],
+        "DiscreteCausalSpacetime.seqGrowth_liftChain_len._f": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain._f": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain._sunfold": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain._unsafe_rec": [],
+        "DiscreteCausalSpacetime.seqGrowth_restrictChain_len._f": [],
+        "DiscreteCausalSpacetime.speciesCoupledAction": [],
+        "DiscreteCausalSpacetime.thinDiamondRel": [],
+        "DiscreteCausalSpacetime.thinDiamondWitness": [],
+        "DiscreteCausalSpacetime.thinDirectChain": [],
+        "DiscreteCausalSpacetime.thinFieldFlux": [],
+        "DiscreteCausalSpacetime.thinInertialChain": [],
+        "DiscreteCausalSpacetime.totalPairs": [],
+        "DiscreteCausalSpacetime.unmapCausalChain": [],
+        "DiscreteCausalSpacetime.unmapCausalChain._f": [],
+        "DiscreteCausalSpacetime.unmapCausalChain._sunfold": [],
+        "DiscreteCausalSpacetime.unmapCausalChain._unsafe_rec": [],
+        "DiscreteCausalSpacetime.unmapCausalChain_len._f": [],
+        "DiscreteCausalSpacetime.wideDiamondRel": [],
+        "DiscreteCausalSpacetime.wideDiamondWitness": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.head_prec_tail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len_lt_size",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_length",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalChain_len_le_longestChainAux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalChain_len_le_properTime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalIso_preserves_comparablePairs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalIso_preserves_comparablePairsFrom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalIso_preserves_inertialGeodesic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalIso_preserves_links",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalIso_preserves_properTime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.coupled_inertial_not_optimal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dimension_comparable_pair_counts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.dimension_split_1d_2d_3d",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_chain_of_longestChainAux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_inertial_geodesic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_max_causalChain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_mem_eq_foldNatMax",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flat_curved_worldline_vs_tidal_values",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flat_vs_curved_curvature_values",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.geodesic_persists_in_viability_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.inertialGeodesic_maximizes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isCausalLink_iff_card_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isolated_growth_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.local_flatness_vs_global_tidal_deviation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain_len",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMax_eq_left_or_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.neutral_inertial_optimal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.order_alone_misses_conformal_volume",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.order_plus_volume_separates_conformal_fibers",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.properTime_eq_zero_of_not_prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.properTime_reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowthStep_pred_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowthStep_preserves_properTime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain_len",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_open_future_unbounded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain_len",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.spacelike_cannot_influence",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.spacelike_future_past_disjoint",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.spacelike_no_causal_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.species_coupled_force_breaks_wep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinDiamond_values",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain_len",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.viability_gfp_of_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.weak_equivalence_principle_from_carrier_blindness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.wideDiamond_values",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.BoundaryOrderAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CarrierBlindObjective",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.append",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.append._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.append._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.cons.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.cons.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.head_prec_tail._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.len_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.prec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.step.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.step.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_distinct._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_length._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalChain.vertices_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalOpenFuture",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.charged.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.neutral.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ChargeSpecies.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.GeodesicTimeAnchor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCausalLink",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCoupledOptimal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFreeGeodesic",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsInertialGeodesic",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsZeroCurvature",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.LocalCausalRule",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.OrderAndVolumeAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PairedTidalAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.chain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParticleWorldline.species",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SameCausalChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SingleWorldlineAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.Spacelike",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TidalUnlinkedPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.UnboundedGrowthTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.UnitConformalVolume",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.applyLocalUpdate",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.canonicalCharge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalChain_len_le_longestChainAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalFuture",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.chain1DPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.chain1DRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.comparablePairs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.comparablePairsFrom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cube3DPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cube3DRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.curvedDiamond2D",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.curvedDiamond2DRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_chain_of_longestChainAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.exists_mem_eq_foldNatMax._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flatDiamond2D",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flatDiamond2DRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.freeProperTime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid2DPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid2DRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isolated_growth_reach._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.longestChainAux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.longestChainAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.longestChainAux._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.longestChainAux._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mapCausalChain_len._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.properTime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_liftChain_len._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.seqGrowth_restrictChain_len._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.speciesCoupledAction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinDiamondRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinDiamondWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinDirectChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinFieldFlux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.thinInertialChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.totalPairs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.unmapCausalChain_len._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.wideDiamondRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.wideDiamondWitness",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "DiscreteCausalSpacetime.CausalChain.cons.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.ParticleWorldline.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "DiscreteCausalSpacetime.ContinuumPreGeometry",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/ContinuumPreGeometry.lean",
+      "sha256": "ff5a12177ec421ff44c4834b0f2c18b1031dacb52be9ff075413dced5d6cbf18",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 608,
+      "total_env_constants": 313,
+      "authored_theorem_count": 80,
+      "authored_def_and_type_count": 125,
+      "compiler_helper_count": 108,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.CausalMesh.complete": [],
+        "DiscreteCausalSpacetime.CausalMesh.eqBool_iff": [],
+        "DiscreteCausalSpacetime.CausalMesh.precBool_iff": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.backward_lift": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.forward_sound": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.tau_sub": [],
+        "DiscreteCausalSpacetime.CoarseChainLift.lift_triple": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec_irrefl": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec_trans": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.rev_triangle": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau_diag": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau_pos_of_prec": [],
+        "DiscreteCausalSpacetime.PosetEvent.lt": [],
+        "DiscreteCausalSpacetime.TimeFunc.strict_mono": [],
+        "DiscreteCausalSpacetime.alexandrov_doubling_volume_sandwich": [],
+        "DiscreteCausalSpacetime.areaLaw_regulated_kernel_contains_diamond": [],
+        "DiscreteCausalSpacetime.causal_rg_induced_reverse_triangle": [],
+        "DiscreteCausalSpacetime.causal_rg_preserves_gfp_viability": [],
+        "DiscreteCausalSpacetime.causal_rg_preserves_reverse_triangle": [],
+        "DiscreteCausalSpacetime.coarse_graining_kr_height_obstruction": [],
+        "DiscreteCausalSpacetime.diamondGrid2D_hasFourChain": [],
+        "DiscreteCausalSpacetime.diamondGrid2D_link_candidates": [],
+        "DiscreteCausalSpacetime.diamondGrid2D_link_count_le": [],
+        "DiscreteCausalSpacetime.findDupStep_spec": [],
+        "DiscreteCausalSpacetime.grid_coord_lt": [],
+        "DiscreteCausalSpacetime.grid_mod_mul_add": [],
+        "DiscreteCausalSpacetime.grid_pair_lt": [],
+        "DiscreteCausalSpacetime.grid_witness_between": [],
+        "DiscreteCausalSpacetime.isDistinctBool_true_iff": [],
+        "DiscreteCausalSpacetime.krLayer_le_two": [],
+        "DiscreteCausalSpacetime.krLayer_one_iff": [],
+        "DiscreteCausalSpacetime.krLayer_two_iff": [],
+        "DiscreteCausalSpacetime.krLayer_zero_iff": [],
+        "DiscreteCausalSpacetime.krPoset_alexandrov_pos_02": [],
+        "DiscreteCausalSpacetime.krPoset_alexandrov_zero_01": [],
+        "DiscreteCausalSpacetime.krPoset_alexandrov_zero_12": [],
+        "DiscreteCausalSpacetime.krPoset_height_le_three": [],
+        "DiscreteCausalSpacetime.krPoset_link_count_quadratic": [],
+        "DiscreteCausalSpacetime.krPoset_link_for_bottom": [],
+        "DiscreteCausalSpacetime.krPoset_link_for_mid": [],
+        "DiscreteCausalSpacetime.krPoset_link_for_top": [],
+        "DiscreteCausalSpacetime.krPoset_violates_area_law_cut_budget": [],
+        "DiscreteCausalSpacetime.kr_excluded_from_area_law_viability_kernel": [],
+        "DiscreteCausalSpacetime.kr_vs_manifold_action_gap": [],
+        "DiscreteCausalSpacetime.memBool_true_iff": [],
+        "DiscreteCausalSpacetime.mem_buildPosetEvents": [],
+        "DiscreteCausalSpacetime.natDist_eq_sub_of_lt": [],
+        "DiscreteCausalSpacetime.natDist_le_pathNullLen": [],
+        "DiscreteCausalSpacetime.natDist_self": [],
+        "DiscreteCausalSpacetime.natDist_symm": [],
+        "DiscreteCausalSpacetime.natDist_triangle": [],
+        "DiscreteCausalSpacetime.natMin_cases": [],
+        "DiscreteCausalSpacetime.natMin_foldr_attains_lt": [],
+        "DiscreteCausalSpacetime.natMin_foldr_le_init": [],
+        "DiscreteCausalSpacetime.natMin_foldr_le_of_mem": [],
+        "DiscreteCausalSpacetime.nullDistDP_le_path": [],
+        "DiscreteCausalSpacetime.nullDistDP_le_sentinel": [],
+        "DiscreteCausalSpacetime.nullDistDP_mono": [],
+        "DiscreteCausalSpacetime.nullDistDP_mono_succ": [],
+        "DiscreteCausalSpacetime.nullDistDP_sound": [],
+        "DiscreteCausalSpacetime.nullDist_causal_eq_time_diff": [],
+        "DiscreteCausalSpacetime.nullDist_le_of_path": [],
+        "DiscreteCausalSpacetime.nullDist_self": [],
+        "DiscreteCausalSpacetime.nullDist_symm": [],
+        "DiscreteCausalSpacetime.nullDist_triangle": [],
+        "DiscreteCausalSpacetime.one_le_sumUpTo_of_witness": [],
+        "DiscreteCausalSpacetime.posetEvent_ext": [],
+        "DiscreteCausalSpacetime.rg_alexandrov_volume_sandwich": [],
+        "DiscreteCausalSpacetime.splitAfterDup_spec": [],
+        "DiscreteCausalSpacetime.sumUpTo_const_true": [],
+        "DiscreteCausalSpacetime.sumUpTo_le_const_mul": [],
+        "DiscreteCausalSpacetime.sumUpTo_le_one_of_unique": [],
+        "DiscreteCausalSpacetime.sumUpTo_le_two_of_two_candidates": [],
+        "DiscreteCausalSpacetime.sumUpTo_mask_congr": [],
+        "DiscreteCausalSpacetime.sumUpTo_split": [],
+        "DiscreteCausalSpacetime.zigzag_append": [],
+        "DiscreteCausalSpacetime.zigzag_rev": [],
+        "DiscreteCausalSpacetime.zigzag_rev_aux": [],
+        "DiscreteCausalSpacetime.zigzag_shortcut": [],
+        "DiscreteCausalSpacetime.zigzag_shortcut_aux": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.AreaLawGuard": [],
+        "DiscreteCausalSpacetime.BackwardSim": [],
+        "DiscreteCausalSpacetime.CausalMesh": [],
+        "DiscreteCausalSpacetime.CausalMesh._sizeOf_1": [],
+        "DiscreteCausalSpacetime.CausalMesh._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.CausalMesh.casesOn": [],
+        "DiscreteCausalSpacetime.CausalMesh.eqBool": [],
+        "DiscreteCausalSpacetime.CausalMesh.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.CausalMesh.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalMesh.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalMesh.nodes": [],
+        "DiscreteCausalSpacetime.CausalMesh.precBool": [],
+        "DiscreteCausalSpacetime.CausalMesh.recOn": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism._sizeOf_1": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.casesOn": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.noConfusion": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.pi": [],
+        "DiscreteCausalSpacetime.CausalRGMorphism.recOn": [],
+        "DiscreteCausalSpacetime.CoarseChainLift": [],
+        "DiscreteCausalSpacetime.CoarseChainLift.casesOn": [],
+        "DiscreteCausalSpacetime.CoarseChainLift.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.CoarseChainLift.recOn": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.X": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace._sizeOf_1": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.casesOn": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.noConfusion": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.recOn": [],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau": [],
+        "DiscreteCausalSpacetime.ForwardSim": [],
+        "DiscreteCausalSpacetime.HasFourChain": [],
+        "DiscreteCausalSpacetime.PosetEvent": [],
+        "DiscreteCausalSpacetime.PosetEvent._sizeOf_1": [],
+        "DiscreteCausalSpacetime.PosetEvent._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.PosetEvent.casesOn": [],
+        "DiscreteCausalSpacetime.PosetEvent.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.PosetEvent.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.PosetEvent.noConfusion": [],
+        "DiscreteCausalSpacetime.PosetEvent.recOn": [],
+        "DiscreteCausalSpacetime.PosetEvent.val": [],
+        "DiscreteCausalSpacetime.SizeOnlyAgree": [],
+        "DiscreteCausalSpacetime.TimeFunc": [],
+        "DiscreteCausalSpacetime.TimeFunc._sizeOf_1": [],
+        "DiscreteCausalSpacetime.TimeFunc._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.TimeFunc.casesOn": [],
+        "DiscreteCausalSpacetime.TimeFunc.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.TimeFunc.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.TimeFunc.noConfusion": [],
+        "DiscreteCausalSpacetime.TimeFunc.recOn": [],
+        "DiscreteCausalSpacetime.TimeFunc.val": [],
+        "DiscreteCausalSpacetime.ZigzagPath": [],
+        "DiscreteCausalSpacetime.ZigzagPath._f": [],
+        "DiscreteCausalSpacetime.ZigzagPath._sunfold": [],
+        "DiscreteCausalSpacetime.ZigzagPath._unsafe_rec": [],
+        "DiscreteCausalSpacetime.alexandrov_doubling_volume_sandwich._f": [],
+        "DiscreteCausalSpacetime.areaLawRegulatedProcess": [],
+        "DiscreteCausalSpacetime.buildPosetEvents": [],
+        "DiscreteCausalSpacetime.buildPosetEvents._f": [],
+        "DiscreteCausalSpacetime.buildPosetEvents._sunfold": [],
+        "DiscreteCausalSpacetime.buildPosetEvents._unsafe_rec": [],
+        "DiscreteCausalSpacetime.causalPosetMesh": [],
+        "DiscreteCausalSpacetime.causalPosetToLorentzian": [],
+        "DiscreteCausalSpacetime.diamondGrid2D": [],
+        "DiscreteCausalSpacetime.findDupStep": [],
+        "DiscreteCausalSpacetime.findDupStep._f": [],
+        "DiscreteCausalSpacetime.findDupStep._sunfold": [],
+        "DiscreteCausalSpacetime.findDupStep._unsafe_rec": [],
+        "DiscreteCausalSpacetime.findDupStep_spec._f": [],
+        "DiscreteCausalSpacetime.gridRel": [],
+        "DiscreteCausalSpacetime.isDistinctBool": [],
+        "DiscreteCausalSpacetime.isDistinctBool._f": [],
+        "DiscreteCausalSpacetime.isDistinctBool._sunfold": [],
+        "DiscreteCausalSpacetime.isDistinctBool._unsafe_rec": [],
+        "DiscreteCausalSpacetime.isDistinctBool_true_iff._f": [],
+        "DiscreteCausalSpacetime.krLayer": [],
+        "DiscreteCausalSpacetime.krPoset": [],
+        "DiscreteCausalSpacetime.krRel": [],
+        "DiscreteCausalSpacetime.linkCount": [],
+        "DiscreteCausalSpacetime.longestChainTau": [],
+        "DiscreteCausalSpacetime.memBool": [],
+        "DiscreteCausalSpacetime.memBool._f": [],
+        "DiscreteCausalSpacetime.memBool._sunfold": [],
+        "DiscreteCausalSpacetime.memBool._unsafe_rec": [],
+        "DiscreteCausalSpacetime.memBool_true_iff._f": [],
+        "DiscreteCausalSpacetime.mem_buildPosetEvents._f": [],
+        "DiscreteCausalSpacetime.natDist": [],
+        "DiscreteCausalSpacetime.natDist_le_pathNullLen._f": [],
+        "DiscreteCausalSpacetime.natMin_foldr_attains_lt._f": [],
+        "DiscreteCausalSpacetime.natMin_foldr_le_init._f": [],
+        "DiscreteCausalSpacetime.natMin_foldr_le_of_mem._f": [],
+        "DiscreteCausalSpacetime.nullDist": [],
+        "DiscreteCausalSpacetime.nullDistDP": [],
+        "DiscreteCausalSpacetime.nullDistDP._f": [],
+        "DiscreteCausalSpacetime.nullDistDP._sunfold": [],
+        "DiscreteCausalSpacetime.nullDistDP._unsafe_rec": [],
+        "DiscreteCausalSpacetime.nullDistDP_le_path._f": [],
+        "DiscreteCausalSpacetime.nullDistDP_le_sentinel._f": [],
+        "DiscreteCausalSpacetime.nullDistDP_sound._f": [],
+        "DiscreteCausalSpacetime.nullSentinel": [],
+        "DiscreteCausalSpacetime.one_le_sumUpTo_of_witness._f": [],
+        "DiscreteCausalSpacetime.pathNullLen": [],
+        "DiscreteCausalSpacetime.pathNullLen._f": [],
+        "DiscreteCausalSpacetime.pathNullLen._sunfold": [],
+        "DiscreteCausalSpacetime.pathNullLen._unsafe_rec": [],
+        "DiscreteCausalSpacetime.rgFiberVolume": [],
+        "DiscreteCausalSpacetime.rg_alexandrov_volume_sandwich._f": [],
+        "DiscreteCausalSpacetime.splitAfterDup": [],
+        "DiscreteCausalSpacetime.splitAfterDup._f": [],
+        "DiscreteCausalSpacetime.splitAfterDup._sunfold": [],
+        "DiscreteCausalSpacetime.splitAfterDup._unsafe_rec": [],
+        "DiscreteCausalSpacetime.splitAfterDup_spec._f": [],
+        "DiscreteCausalSpacetime.sumUpTo_const_true._f": [],
+        "DiscreteCausalSpacetime.sumUpTo_le_const_mul._f": [],
+        "DiscreteCausalSpacetime.sumUpTo_le_one_of_unique._f": [],
+        "DiscreteCausalSpacetime.sumUpTo_split._f": [],
+        "DiscreteCausalSpacetime.zigzag_append._f": [],
+        "DiscreteCausalSpacetime.zigzag_shortcut_aux._f": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.eqBool_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.precBool_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.backward_lift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.forward_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.tau_sub",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CoarseChainLift.lift_triple",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec_irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.rev_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau_diag",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau_pos_of_prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.strict_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.alexandrov_doubling_volume_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.areaLaw_regulated_kernel_contains_diamond",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causal_rg_induced_reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causal_rg_preserves_gfp_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causal_rg_preserves_reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.coarse_graining_kr_height_obstruction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.diamondGrid2D_hasFourChain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.diamondGrid2D_link_candidates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.diamondGrid2D_link_count_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid_coord_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid_mod_mul_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid_pair_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.grid_witness_between",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krLayer_le_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krLayer_one_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krLayer_two_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krLayer_zero_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_alexandrov_pos_02",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_alexandrov_zero_01",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_alexandrov_zero_12",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_height_le_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_link_count_quadratic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_link_for_bottom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_link_for_mid",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_link_for_top",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset_violates_area_law_cut_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.kr_excluded_from_area_law_viability_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.kr_vs_manifold_action_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mem_buildPosetEvents",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_eq_sub_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_le_pathNullLen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_cases",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_attains_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_le_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_le_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_le_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_le_sentinel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_mono_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist_causal_eq_time_diff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist_le_of_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist_symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.one_le_sumUpTo_of_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.posetEvent_ext",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.rg_alexandrov_volume_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_const_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_le_const_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_le_one_of_unique",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_le_two_of_two_candidates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_mask_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_rev_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_shortcut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_shortcut_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.AreaLawGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.BackwardSim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.eqBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.nodes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.precBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalMesh.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.pi",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CausalRGMorphism.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CoarseChainLift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CoarseChainLift.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CoarseChainLift.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.CoarseChainLift.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.X",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.prec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteLorentzianSpace.tau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ForwardSim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.HasFourChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.PosetEvent.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SizeOnlyAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeFunc.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZigzagPath",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZigzagPath._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZigzagPath._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZigzagPath._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.alexandrov_doubling_volume_sandwich._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.areaLawRegulatedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.buildPosetEvents",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.buildPosetEvents._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.buildPosetEvents._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.buildPosetEvents._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalPosetMesh",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalPosetToLorentzian",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.diamondGrid2D",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.findDupStep_spec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.gridRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.isDistinctBool_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krLayer",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.krRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.linkCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.longestChainTau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.memBool_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.mem_buildPosetEvents._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natDist_le_pathNullLen._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_attains_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_le_init._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.natMin_foldr_le_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_le_path._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_le_sentinel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullDistDP_sound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nullSentinel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.one_le_sumUpTo_of_witness._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pathNullLen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pathNullLen._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pathNullLen._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.pathNullLen._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.rgFiberVolume",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.rg_alexandrov_volume_sandwich._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.splitAfterDup_spec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_const_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_le_const_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_le_one_of_unique._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.sumUpTo_split._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zigzag_shortcut_aux._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "DiscreteCausalSpacetime.CausalMesh.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.CausalRGMorphism.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.DiscreteLorentzianSpace.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.PosetEvent.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.TimeFunc.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "DiscreteCausalSpacetime.BusemannSplittingAndRadar",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime/BusemannSplittingAndRadar.lean",
+      "sha256": "75c39027a6ceeac4cef87e4dd8ab6ebd96c8d0b012ae10a8d07309cc672b351c",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+        "DiscreteCausalSpacetime.ContinuumPreGeometry",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 266,
+      "authored_theorem_count": 110,
+      "authored_def_and_type_count": 87,
+      "compiler_helper_count": 69,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine.causal": [],
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine.unit_tau": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay.causal": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay.unit_tau": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay.causal": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay.unit_tau": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.causal_cone": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.fiber_lines": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.tau_cone": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.bound_hits": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.le_iff": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.shift_invariant": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.le_refl": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.le_trans": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.reverse_triangle": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.tau_nonneg": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.tau_self": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.le_rev": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.worldline_rev": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.fut_origin": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.fut_ray": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.past_origin": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.past_ray": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.witnesses": [],
+        "DiscreteCausalSpacetime.bMinusApprox_le_bPlusApprox": [],
+        "DiscreteCausalSpacetime.bMinusApprox_monotone": [],
+        "DiscreteCausalSpacetime.bPlusApprox_antitone": [],
+        "DiscreteCausalSpacetime.boolSep_nonneg": [],
+        "DiscreteCausalSpacetime.boolSep_triangle": [],
+        "DiscreteCausalSpacetime.busemannGap_nonneg": [],
+        "DiscreteCausalSpacetime.busemann_gap_vanishes_on_line": [],
+        "DiscreteCausalSpacetime.busemann_steep_time_function": [],
+        "DiscreteCausalSpacetime.causalPoset_busemann_steep_from_properTime": [],
+        "DiscreteCausalSpacetime.causalPoset_rel_self_false": [],
+        "DiscreteCausalSpacetime.cross_ray_tau_eq": [],
+        "DiscreteCausalSpacetime.curved_cone_gap_strictly_positive": [],
+        "DiscreteCausalSpacetime.discreteLorentzian_busemann_steep": [],
+        "DiscreteCausalSpacetime.firstHitAux_eq_zero": [],
+        "DiscreteCausalSpacetime.firstHitAux_ge": [],
+        "DiscreteCausalSpacetime.firstHitAux_le_add": [],
+        "DiscreteCausalSpacetime.firstHitAux_le_of_true": [],
+        "DiscreteCausalSpacetime.firstHitAux_spec": [],
+        "DiscreteCausalSpacetime.flat_vs_curved_busemann_gaps": [],
+        "DiscreteCausalSpacetime.intBle_true_iff": [],
+        "DiscreteCausalSpacetime.int_add_assoc": [],
+        "DiscreteCausalSpacetime.int_add_comm": [],
+        "DiscreteCausalSpacetime.int_add_le_add_both": [],
+        "DiscreteCausalSpacetime.int_add_le_of_le_subNatNat": [],
+        "DiscreteCausalSpacetime.int_add_neg_cancel": [],
+        "DiscreteCausalSpacetime.int_add_subNatNat": [],
+        "DiscreteCausalSpacetime.int_add_sub_cancel_eq": [],
+        "DiscreteCausalSpacetime.int_add_zero_eq": [],
+        "DiscreteCausalSpacetime.int_eq_subNatNat": [],
+        "DiscreteCausalSpacetime.int_le_antisymm": [],
+        "DiscreteCausalSpacetime.int_le_of_ofNat_le": [],
+        "DiscreteCausalSpacetime.int_le_refl": [],
+        "DiscreteCausalSpacetime.int_le_subNatNat_of_add_le": [],
+        "DiscreteCausalSpacetime.int_le_trans": [],
+        "DiscreteCausalSpacetime.int_natAbs_add_le_zero": [],
+        "DiscreteCausalSpacetime.int_natAbs_eq_parts": [],
+        "DiscreteCausalSpacetime.int_natAbs_subNatNat_le": [],
+        "DiscreteCausalSpacetime.int_natAbs_sub_triangle": [],
+        "DiscreteCausalSpacetime.int_neg_add_eq": [],
+        "DiscreteCausalSpacetime.int_neg_le_neg_of_le": [],
+        "DiscreteCausalSpacetime.int_neg_ofNat_le_ofNat": [],
+        "DiscreteCausalSpacetime.int_neg_ofNat_sub_neg_ofNat": [],
+        "DiscreteCausalSpacetime.int_neg_subNatNat": [],
+        "DiscreteCausalSpacetime.int_not_ofNat_le_negSucc": [],
+        "DiscreteCausalSpacetime.int_ofNat_eq_subNatNat": [],
+        "DiscreteCausalSpacetime.int_ofNat_le_of_le": [],
+        "DiscreteCausalSpacetime.int_rearrange_bMinus": [],
+        "DiscreteCausalSpacetime.int_rearrange_bPlus": [],
+        "DiscreteCausalSpacetime.int_rearrange_sandwich": [],
+        "DiscreteCausalSpacetime.int_steep_bMinus": [],
+        "DiscreteCausalSpacetime.int_steep_bPlus": [],
+        "DiscreteCausalSpacetime.int_sub_add_cancel_eq": [],
+        "DiscreteCausalSpacetime.int_sub_add_sub_pair": [],
+        "DiscreteCausalSpacetime.int_sub_eq": [],
+        "DiscreteCausalSpacetime.int_sub_le_sub_left_zero": [],
+        "DiscreteCausalSpacetime.int_sub_le_sub_right_zero": [],
+        "DiscreteCausalSpacetime.int_sub_neg_add_eq": [],
+        "DiscreteCausalSpacetime.int_sub_neg_sub_eq": [],
+        "DiscreteCausalSpacetime.int_sub_self_sub_eq": [],
+        "DiscreteCausalSpacetime.int_sub_self_zero": [],
+        "DiscreteCausalSpacetime.int_sub_subNatNat": [],
+        "DiscreteCausalSpacetime.int_sub_telescope": [],
+        "DiscreteCausalSpacetime.int_sub_zero_eq": [],
+        "DiscreteCausalSpacetime.int_zero_add_eq": [],
+        "DiscreteCausalSpacetime.int_zero_eq_subNatNat": [],
+        "DiscreteCausalSpacetime.minkowskiGrid2D_splits_isometrically": [],
+        "DiscreteCausalSpacetime.minkowski_radarDist_eq": [],
+        "DiscreteCausalSpacetime.nat_add4_swap": [],
+        "DiscreteCausalSpacetime.nat_lt_add_succ": [],
+        "DiscreteCausalSpacetime.parallel_lines_persist_in_viability_kernel": [],
+        "DiscreteCausalSpacetime.parallel_lines_seqGrowth_gfp": [],
+        "DiscreteCausalSpacetime.parallel_zero_gap_fiber_gfp": [],
+        "DiscreteCausalSpacetime.radarDist_hits": [],
+        "DiscreteCausalSpacetime.radarDist_le_of_le": [],
+        "DiscreteCausalSpacetime.radarDist_self": [],
+        "DiscreteCausalSpacetime.radarDist_symm_of_time_reversal": [],
+        "DiscreteCausalSpacetime.radarDist_triangle": [],
+        "DiscreteCausalSpacetime.subNatNat_eq_of_add_eq": [],
+        "DiscreteCausalSpacetime.subNatNat_of_le": [],
+        "DiscreteCausalSpacetime.subNatNat_of_lt": [],
+        "DiscreteCausalSpacetime.twoLineBase_complete_curved": [],
+        "DiscreteCausalSpacetime.twoLineBase_complete_flat": [],
+        "DiscreteCausalSpacetime.two_ne_zero_int": [],
+        "DiscreteCausalSpacetime.zero_gap_glues_complete_line": [],
+        "DiscreteCausalSpacetime.zero_gap_segment_equality": [],
+        "DiscreteCausalSpacetime.zero_lt_two_int": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine": [],
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine.casesOn": [],
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.IsCompleteTimelikeLine.recOn": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay.casesOn": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.IsFutureTimelikeRay.recOn": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay.casesOn": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.IsPastTimelikeRay.recOn": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.casesOn": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.IsometricProductSplitting.recOn": [],
+        "DiscreteCausalSpacetime.LineAndGapAgree": [],
+        "DiscreteCausalSpacetime.LineOnlyAgree": [],
+        "DiscreteCausalSpacetime.OnCompleteParallelLine": [],
+        "DiscreteCausalSpacetime.ParallelGeodesicAnchor": [],
+        "DiscreteCausalSpacetime.ParallelZeroGapFiber": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice._sizeOf_1": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.bound": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.casesOn": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.leBool": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.noConfusion": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.recOn": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.space": [],
+        "DiscreteCausalSpacetime.RadarCausalSlice.worldline": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace._sizeOf_1": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.casesOn": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.le": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.noConfusion": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.recOn": [],
+        "DiscreteCausalSpacetime.SignedCausalSpace.tau": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution._sizeOf_1": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution._sizeOf_inst": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.casesOn": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.mk.noConfusion": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.noConfusion": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.recOn": [],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.rev": [],
+        "DiscreteCausalSpacetime.TwoLineCarrier": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.casesOn": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.ZeroGapCoRayPair.recOn": [],
+        "DiscreteCausalSpacetime.ZeroOffLineBusemannGap": [],
+        "DiscreteCausalSpacetime.bMinusApprox": [],
+        "DiscreteCausalSpacetime.bPlusApprox": [],
+        "DiscreteCausalSpacetime.boolSep": [],
+        "DiscreteCausalSpacetime.busemannGap": [],
+        "DiscreteCausalSpacetime.causalPosetToSignedCausalSpace": [],
+        "DiscreteCausalSpacetime.curvedConeSpace": [],
+        "DiscreteCausalSpacetime.discreteLorentzianToSignedCausalSpace": [],
+        "DiscreteCausalSpacetime.firstHitAux": [],
+        "DiscreteCausalSpacetime.firstHitAux._f": [],
+        "DiscreteCausalSpacetime.firstHitAux._sunfold": [],
+        "DiscreteCausalSpacetime.firstHitAux._unsafe_rec": [],
+        "DiscreteCausalSpacetime.firstHitAux_ge._f": [],
+        "DiscreteCausalSpacetime.firstHitAux_le_add._f": [],
+        "DiscreteCausalSpacetime.firstHitAux_le_of_true._f": [],
+        "DiscreteCausalSpacetime.firstHitAux_spec._f": [],
+        "DiscreteCausalSpacetime.flatParallelSpace": [],
+        "DiscreteCausalSpacetime.gluedLine": [],
+        "DiscreteCausalSpacetime.intBle": [],
+        "DiscreteCausalSpacetime.minkowskiLeBool": [],
+        "DiscreteCausalSpacetime.minkowskiSlice": [],
+        "DiscreteCausalSpacetime.minkowskiSpace": [],
+        "DiscreteCausalSpacetime.minkowskiTimeReversal": [],
+        "DiscreteCausalSpacetime.negPart": [],
+        "DiscreteCausalSpacetime.parallelShiftProcess": [],
+        "DiscreteCausalSpacetime.posPart": [],
+        "DiscreteCausalSpacetime.preorderToSignedCausalSpace": [],
+        "DiscreteCausalSpacetime.radarDist": [],
+        "DiscreteCausalSpacetime.twoLineBase": [],
+        "DiscreteCausalSpacetime.twoLineOff": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine.causal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine.unit_tau",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay.causal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay.unit_tau",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay.causal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay.unit_tau",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.causal_cone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.fiber_lines",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.tau_cone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.bound_hits",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.le_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.shift_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.le_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.le_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.tau_nonneg",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.tau_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.le_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.worldline_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.fut_origin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.fut_ray",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.past_origin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.past_ray",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.witnesses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.bMinusApprox_le_bPlusApprox",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.bMinusApprox_monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.bPlusApprox_antitone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.boolSep_nonneg",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.boolSep_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.busemannGap_nonneg",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.busemann_gap_vanishes_on_line",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.busemann_steep_time_function",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalPoset_busemann_steep_from_properTime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalPoset_rel_self_false",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.cross_ray_tau_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.curved_cone_gap_strictly_positive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discreteLorentzian_busemann_steep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_eq_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_le_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_le_of_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flat_vs_curved_busemann_gaps",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intBle_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_le_add_both",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_le_of_le_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_neg_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_sub_cancel_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_add_zero_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_eq_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_le_antisymm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_le_of_ofNat_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_le_refl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_le_subNatNat_of_add_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_le_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_natAbs_add_le_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_natAbs_eq_parts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_natAbs_subNatNat_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_natAbs_sub_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_neg_add_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_neg_le_neg_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_neg_ofNat_le_ofNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_neg_ofNat_sub_neg_ofNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_neg_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_not_ofNat_le_negSucc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_ofNat_eq_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_ofNat_le_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_rearrange_bMinus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_rearrange_bPlus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_rearrange_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_steep_bMinus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_steep_bPlus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_add_cancel_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_add_sub_pair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_le_sub_left_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_le_sub_right_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_neg_add_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_neg_sub_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_self_sub_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_self_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_telescope",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_sub_zero_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_zero_add_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.int_zero_eq_subNatNat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowskiGrid2D_splits_isometrically",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowski_radarDist_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_add4_swap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.nat_lt_add_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.parallel_lines_persist_in_viability_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.parallel_lines_seqGrowth_gfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.parallel_zero_gap_fiber_gfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist_hits",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist_le_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist_symm_of_time_reversal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.subNatNat_eq_of_add_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.subNatNat_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.subNatNat_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.twoLineBase_complete_curved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.twoLineBase_complete_flat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.two_ne_zero_int",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zero_gap_glues_complete_line",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zero_gap_segment_equality",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.zero_lt_two_int",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsCompleteTimelikeLine.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsFutureTimelikeRay.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsPastTimelikeRay.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.IsometricProductSplitting.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.LineAndGapAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.LineOnlyAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.OnCompleteParallelLine",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParallelGeodesicAnchor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ParallelZeroGapFiber",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.bound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.leBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.space",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.RadarCausalSlice.worldline",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.le",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.SignedCausalSpace.tau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TimeReversalInvolution.rev",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.TwoLineCarrier",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroGapCoRayPair.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.ZeroOffLineBusemannGap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.bMinusApprox",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.bPlusApprox",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.boolSep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.busemannGap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.causalPosetToSignedCausalSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.curvedConeSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discreteLorentzianToSignedCausalSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_ge._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_le_add._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_le_of_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.firstHitAux_spec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.flatParallelSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.gluedLine",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.intBle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowskiLeBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowskiSlice",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowskiSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.minkowskiTimeReversal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.negPart",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.parallelShiftProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.posPart",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.preorderToSignedCausalSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.radarDist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.twoLineBase",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.twoLineOff",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "DiscreteCausalSpacetime.RadarCausalSlice.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.SignedCausalSpace.mk.injEq": [
+          "propext"
+        ],
+        "DiscreteCausalSpacetime.TimeReversalInvolution.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "DiscreteCausalSpacetime",
+      "file": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
+      "sha256": "f368d9f1863ebabe172e7202565b2da06829d7f47e6c785c8669cf0e9dad5af8",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Significance",
+        "DiscreteCausalSpacetime.BusemannSplittingAndRadar",
+        "DiscreteCausalSpacetime.CausalOrderAndProperTime",
+        "DiscreteCausalSpacetime.ContinuumPreGeometry",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 636,
+      "total_env_constants": 31,
+      "authored_theorem_count": 25,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.alexandrov_sandwich": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_monotonicity_and_sandwich": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_vanishes_and_steep": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.conformal_volume_split": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.curved_cone_gap_split": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.dimension_1d_2d_3d": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.growth_viability_open_future": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.iso_proper_time": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_height_three": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_quadratic_and_gap": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_viability_excluded": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.poset_null_causal_time": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.poset_null_metric_laws": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.radar_metric_and_minkowski": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.reverse_triangle": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.rg_preserves_gfp": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.rg_preserves_rev_tri": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.spacelike_no_path": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.viability_and_proper_time_bridge": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.wep_carrier_blindness": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.zero_gap_co_ray_gluing": [],
+        "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds": [],
+        "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative": [],
+        "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies": [],
+        "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel": []
+      },
+      "authored_defs": {
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.casesOn": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.mk._flat_ctor": [],
+        "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.alexandrov_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_monotonicity_and_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.busemann_vanishes_and_steep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.conformal_volume_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.curved_cone_gap_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.dimension_1d_2d_3d",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.growth_viability_open_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.iso_proper_time",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_height_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_quadratic_and_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.kr_viability_excluded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.poset_null_causal_time",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.poset_null_metric_laws",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.radar_metric_and_minkowski",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.rg_preserves_gfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.rg_preserves_rev_tri",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.spacelike_no_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.viability_and_proper_time_bridge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.wep_carrier_blindness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.zero_gap_co_ray_gluing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "DiscreteCausalSpacetime.DiscreteCausalSpacetimeLaw.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 265,
+  "total_authored_declarations": 606
+}

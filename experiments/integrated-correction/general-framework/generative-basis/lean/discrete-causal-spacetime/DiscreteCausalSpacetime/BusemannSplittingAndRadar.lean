@@ -1442,7 +1442,7 @@ theorem parallel_lines_seqGrowth_gfp (x y u v len : Nat) :
     (∀ C, ParallelGeodesicAnchor x y u v len C →
       Viability.Kernel seqGrowthProcess (ParallelGeodesicAnchor x y u v len) C ∧
       Gfp (guardBoxOp (procStepRel seqGrowthProcess) (ParallelGeodesicAnchor x y u v len)) C) :=
-  viability_gfp_of_invariant fun C _ C' hStep ⟨hx, hy, hu, hv, hxy, huv⟩ =>
+  viability_gfp_of_invariant fun _ _ _ hStep ⟨hx, hy, hu, hv, hxy, huv⟩ =>
     ⟨hStep.size_eq.symm ▸ Nat.lt_succ_of_lt hx,
      hStep.size_eq.symm ▸ Nat.lt_succ_of_lt hy,
      hStep.size_eq.symm ▸ Nat.lt_succ_of_lt hu,

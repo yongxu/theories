@@ -1100,7 +1100,7 @@ theorem memBool_true_iff {α : Type} {eqBool : α → α → Bool}
      fun h =>
       match mem_cons_cases h with
       | .inl hu => ListTests.or_true_iff.mpr (.inl ((hEq u a).mpr hu))
-      | .inr hMem => ListTests.or_true_iff.mpr (.inr ((memBool_true_iff hEq u as).mp hMem))⟩
+      | .inr hMem => ListTests.or_true_iff.mpr (.inr ((memBool_true_iff hEq u as).mpr hMem))⟩
 
 def isDistinctBool {α : Type} (eqBool : α → α → Bool) : List α → Bool
   | [] => true

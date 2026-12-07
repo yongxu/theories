@@ -37,6 +37,7 @@ Absorbs `CFP10A` (`CausalMetricEquivalence`) in full:
 namespace DiscreteCausalSpacetime
 
 open Becoming
+open Generative
 open Becoming.Kernel.Modal
 open CFP9DiscreteGaugeGravity
 
@@ -1482,7 +1483,7 @@ theorem geodesic_persists_in_viability_kernel (x y len : Nat) :
     (∀ C, GeodesicTimeAnchor x y len C →
       Viability.Kernel seqGrowthProcess (GeodesicTimeAnchor x y len) C ∧
       Gfp (guardBoxOp (procStepRel seqGrowthProcess) (GeodesicTimeAnchor x y len)) C) :=
-  viability_gfp_of_invariant fun C _ C' hStep ⟨hx, hy, hEq⟩ =>
+  viability_gfp_of_invariant fun _ _ _ hStep ⟨hx, hy, hEq⟩ =>
     ⟨hStep.size_eq.symm ▸ Nat.lt_succ_of_lt hx,
      hStep.size_eq.symm ▸ Nat.lt_succ_of_lt hy,
      (seqGrowthStep_preserves_properTime hStep hx hy).trans hEq⟩
