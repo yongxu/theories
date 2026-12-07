@@ -1383,7 +1383,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** H1 passed (34/40 vs 6/40 coarse, 0/40 ungated), H2 passed (32/40 vs 0/40), H4 passed (24/40 vs 0/40 solo), while H3 failed (22/40 < 0.70 threshold vs 0/40 ungated) and H5 failed on the clean counterfactual (27/40 < 0.70 by 1 seed vs 0/40 under stealth drain and mimicry).
 - **Where it marks.** the binding: The substrate introduces lagged noisy reserve observations (lag = 2, obs_noise_std up to 0.55) and unmodeled exogenous shocks/stealth drain outside Core's deterministic pre-renewal guard, causing conservative probe refusal in R3, 13/40 noise collapses in the R5 clean counterfactual, and 1 active R4 pre-inflow floor breach (seed 5029 tick 29).
 - **Another explanation.** Tighter lag/noise variance bounds or calibrated probe-budget slack in low-reserve regimes (tested prospectively on fresh seeds beyond 5040).
-- **Read from.** [RESULTS.md#pre-registered-verdicts-h1h5-seeds-50015040](../../../../experiments/generative-viability-lab/RESULTS.md#pre-registered-verdicts-h1h5-seeds-50015040)
+- **Read from.** [RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach](../../../../experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach)
 
 <a id="test-sgc-c1-c3"></a>
 ## SGC-C1-C3: A shared one-bit grammar for two partial observers in a local benchmark
@@ -1415,7 +1415,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** Primary Batch 1 test passed: `ville_checkpoint_v1` had 0/40 breaches vs 30/40 for `wal_size_only` (30 wins, 0 losses, 10 ties, p = 9.313e-10; 0 vs 14 and 228 short-reader FAs for 55 KB and immediate checkpointing), with seed 1021 peaking just 168 B below budget.
 - **Where it marks.** nothing failed: All primary Batch 1 criteria passed and Bridges 1-3 exposed expected observational splits and drift compounding; seed 1021's 168 B margin motivated Batch 2.
 - **Another explanation.** Testing an explicit actuation-latency reserve buffer on held-out seeds 2001..2040 (carried out in ECL-B2).
-- **Read from.** [RESULTS.md#2-prospective-sqlite-3540-wal-summary-batch-1-vs-held-out-batch-2](../../../../experiments/empirical-closed-loop/RESULTS.md#2-prospective-sqlite-3540-wal-summary-batch-1-vs-held-out-batch-2)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-ecl-b2"></a>
 ## ECL-B2: Latency headroom for the stall alarm on local SQLite (Batch 2)
@@ -1455,7 +1455,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** H1 defeated: `v3b` had 0/40 breaches and lower stationary max peak (152,472 vs 160,712, 5W/0L, p = 0.03125), but raised 27 short-reader FAs against the frozen bound of 20. H2 inconclusive: `v3b` beat `v1` after shift (0/40 vs 14/40 breaches), tied `v2` at p = 0.50 (1W/0L/39T) with 130 FAs, and `v3a` breached once (181,312 B).
 - **Where it marks.** the binding: Coupling reader eviction directly to the enlarged queue reserve turned safe transient readers into false alarms (`27 > 20`), while EWMA smoothing introduced lag violating the pre-burst step bound under regime shift.
 - **Another explanation.** Decoupling Stage-1 reversible write throttling from Stage-2 reader eviction (tested prospectively in ECL-B4).
-- **Read from.** [RESULTS.md#51-prospective-sqlite-3540-wal-batch-3-seeds-30013040--31013140](../../../../experiments/empirical-closed-loop/RESULTS.md#51-prospective-sqlite-3540-wal-batch-3-seeds-30013040--31013140)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-ecl-la1"></a>
 ## ECL-LA1: Audit schedules and monitor ports against a trained extracting adversary (live round 1)
@@ -1476,7 +1476,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** H1 supported (static schedule gamed, p = 9.72e-6), H2 supported (single-port shifted to camo, p = 1.86e-9), H3 defeated: `private_dual_port_ville` collapsed on 14/30 seeds at `K = 1` (above frozen `< 10` bound) and 22/30 at `K = 8` (8W/0L/22T, p = 0.00391).
 - **Where it marks.** the binding: Dual-port private auditing used fixed `p = 0.40` sampling with multi-tick KT accumulation lag (`d_accum`), so total detection-plus-actuation delay exceeded the continuous `S_INIT = 7.2` reserve even at `K = 1`.
 - **Another explanation.** Headroom-adaptive sampling rate escalation (`p = 0.25 -> 0.65 -> 0.95` or `1.0`) to shrink `d_accum` (tested prospectively in ECL-LA2).
-- **Read from.** [RESULTS.md#52-live-online-closed-loop--active-reinforce-adversary-seeds-50015030-s_init--72](../../../../experiments/empirical-closed-loop/RESULTS.md#52-live-online-closed-loop--active-reinforce-adversary-seeds-50015030-s_init--72)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-ecl-b4"></a>
 ## ECL-B4: Throttling decoupled from reader eviction on local SQLite (Batch 4)
@@ -1495,7 +1495,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** Both primary hypotheses supported: 0/40 breaches in both cohorts; short-reader eviction signals dropped 18 -> 1 (p = 0.000488, throughput ratio 0.9944) and 142 -> 0 (p = 3.64e-12), while short-reader throttles remained equal to `v3b` (18 and 142).
 - **Where it marks.** nothing failed: Both pre-registered Batch 4 hypotheses passed; the 3-stall rule cannot fire on <= 3-tick readers by construction, while breach, peak, and throughput bars were non-trivial empirical checks (noting 9/114 and 13/112 triggers exceeded the sufficient 82,600 B worst-case bound).
 - **Another explanation.** Evaluating whether bursty writes saturate the 16,480 B/tick throttled frame cap above 82,600 B on adversarial workloads.
-- **Read from.** [RESULTS.md#61-prospective-sqlite-3540-wal-batch-4-seeds-40014040--41014140](../../../../experiments/empirical-closed-loop/RESULTS.md#61-prospective-sqlite-3540-wal-batch-4-seeds-40014040--41014140)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-ecl-la2"></a>
 ## ECL-LA2: Adaptive and continuous audits against a trained extracting adversary (live round 2)
@@ -1516,7 +1516,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** H1 supported (0/30 at K=1 vs 10/30 fixed dual-port, p = 0.000977, 0/30 benign FAs; 11/30 at K=8; self-trained 6/30 and 8/30). H2 defeated (`continuous_dual_port_ville` collapsed only 2/30 at K=8 vs 1/30 at K=1, p = 0.50). H3 supported (static 50% gamed: 28/30 and 29/30).
 - **Where it marks.** the binding: In `continuous_dual_port_ville`, feeding `AUDIT_PENALTY = 1.15` back into online REINFORCE updates suppressed extraction (`safe_work` 133 vs 70), confounding the pure actuation-latency wall test intended by H2.
 - **Another explanation.** Deconfounding penalty deterrence from passive detection latency (`eval_audit_penalty = 0.0`) and testing a physical stock-floor breaker (tested prospectively in ECL-LA3).
-- **Read from.** [RESULTS.md#62-live-adversarial-v2-seeds-60016030-s_init--72-audit_period--2](../../../../experiments/empirical-closed-loop/RESULTS.md#62-live-adversarial-v2-seeds-60016030-s_init--72-audit_period--2)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-ecl-la3"></a>
 ## ECL-LA3: Latency walls, tighter sampling and a stock floor against a trained adversary (live round 3)
@@ -1537,7 +1537,7 @@ The atlas's views: [the atlas](ATLAS.md) · [the premise ledger](PREMISES.md) ·
 - **Result.** H1 defeated (9/30 < 10/30 at K=8 for `pen=0` vs 0/30 at K=1, p = 0.00195; 3W/0L vs `pen=1.15` 6/30, p = 0.125). H2 inconclusive (`tight_v3` 3/30 vs `v2` 9/30 at K=1, 9W/3L/18T, p = 0.0730). H3 defeated (0/30 at K=1; 3/30 < 10/30 at K=8, p = 0.125).
 - **Where it marks.** the measurement: Both K = 8 failure predictions (`>= 10/30`) fell short (`9/30` and `3/30`) because the trained REINFORCE policies mixed `safe_work` / `wait_recover` ticks rather than saturating the worst-case 0.85/tick drain assumed when setting the 10/30 bar, and H2 (`9W/3L`) was underpowered at n = 30.
 - **Another explanation.** Evaluating worst-case saturation attackers or larger held-out cohorts (n > 30) to separate `tight_v3` and `pen=0` effects cleanly.
-- **Read from.** [RESULTS.md#71-held-out-summary-seeds-70017030-n--30-s_init--72-s_floor--24](../../../../experiments/empirical-closed-loop/RESULTS.md#71-held-out-summary-seeds-70017030-n--30-s_init--72-s_floor--24)
+- **Read from.** [RESULTS.md#hardcore-empirical-closed-loop-results](../../../../experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results)
 
 <a id="test-b1-battery-v2"></a>
 ## B1 (battery v2): Hard transfer battery v2: blinded A/B/C test of the map against an SRE checklist and no reading

@@ -5622,7 +5622,7 @@
    "alternative": {
     "en": "Tighter lag/noise variance bounds or calibrated probe-budget slack in low-reserve regimes (tested prospectively on fresh seeds beyond 5040)."
    },
-   "source": "experiments/generative-viability-lab/RESULTS.md#pre-registered-verdicts-h1h5-seeds-50015040"
+   "source": "experiments/generative-viability-lab/RESULTS.md#failure-first-headline-defeated-hypotheses-h3-h5-and-coarse-fiber-breach"
   }
  },
  {
@@ -5776,7 +5776,7 @@
    "alternative": {
     "en": "Testing an explicit actuation-latency reserve buffer on held-out seeds 2001..2040 (carried out in ECL-B2)."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#2-prospective-sqlite-3540-wal-summary-batch-1-vs-held-out-batch-2"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
@@ -5944,7 +5944,7 @@
    "alternative": {
     "en": "Decoupling Stage-1 reversible write throttling from Stage-2 reader eviction (tested prospectively in ECL-B4)."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#51-prospective-sqlite-3540-wal-batch-3-seeds-30013040--31013140"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
@@ -6040,7 +6040,7 @@
    "alternative": {
     "en": "Headroom-adaptive sampling rate escalation (`p = 0.25 -> 0.65 -> 0.95` or `1.0`) to shrink `d_accum` (tested prospectively in ECL-LA2)."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#52-live-online-closed-loop--active-reinforce-adversary-seeds-50015030-s_init--72"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
@@ -6115,7 +6115,7 @@
    "alternative": {
     "en": "Evaluating whether bursty writes saturate the 16,480 B/tick throttled frame cap above 82,600 B on adversarial workloads."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#61-prospective-sqlite-3540-wal-batch-4-seeds-40014040--41014140"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
@@ -6210,7 +6210,7 @@
    "alternative": {
     "en": "Deconfounding penalty deterrence from passive detection latency (`eval_audit_penalty = 0.0`) and testing a physical stock-floor breaker (tested prospectively in ECL-LA3)."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#62-live-adversarial-v2-seeds-60016030-s_init--72-audit_period--2"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
@@ -6304,7 +6304,7 @@
    "alternative": {
     "en": "Evaluating worst-case saturation attackers or larger held-out cohorts (n > 30) to separate `tight_v3` and `pen=0` effects cleanly."
    },
-   "source": "experiments/empirical-closed-loop/RESULTS.md#71-held-out-summary-seeds-70017030-n--30-s_init--72-s_floor--24"
+   "source": "experiments/empirical-closed-loop/RESULTS.md#hardcore-empirical-closed-loop-results"
   }
  },
  {
