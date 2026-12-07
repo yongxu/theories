@@ -1204,6 +1204,867 @@ theorem hatch_idle (t n : Nat) :
      | .inl no => (nomatch no)
      | .inr no => (nomatch no)⟩
 
+/-! ## Complete Moore (`2^8 = 256`) premise independence -/
+
+/-- Empty web on `Empty` relata, used as the all-satisfied neutral unit for `disjointUnion`. -/
+def emptyWeb : Web Empty Empty where
+  level _ x := Empty.elim x
+  active _ x := Empty.elim x
+  requires _ x _ := Empty.elim x
+  need _ x _ := Empty.elim x
+  draws _ x _ := Empty.elim x
+
+/-- Empty world: zero relata, no flow, meeting all eight premises vacuously. -/
+def empty : World :=
+  World.of Empty Flow.still emptyWeb
+
+theorem empty_enclosed (t : Nat) : empty.flow.Enclosed t :=
+  ⟨[], trivial, fun _ present => nomatch present⟩
+
+theorem empty_premised : empty.Premised :=
+  .of (fun _ x => Empty.elim x) (fun _ x => Empty.elim x)
+    (still_vacuous emptyWeb).1 (still_vacuous emptyWeb).2.1
+    (still_vacuous emptyWeb).2.2.1 (fun x _ => Empty.elim x)
+    ⟨fun _ => [], fun _ => ⟨trivial, fun x => Empty.elim x⟩⟩
+    (still_vacuous emptyWeb).2.2.2
+
+theorem empty_holds (p : Premise) : p.Holds empty :=
+  empty_premised.meets (fun _ => true) p rfl
+
+namespace ScatterAt1
+
+/-- Twin of `Scatter.flow` whose exchange occurs at step `1` so step `0` is enclosed. -/
+def flow : Flow Scatter.Relatum Scatter.Relatum where
+  present
+    | 1 => [.taker, .source]
+    | _ => []
+  take t x y := Scatter.flow.take t x y
+  give t x y := Scatter.flow.give t x y
+
+theorem present_step (t : Nat) :
+    (t = 1 ∧ flow.present t = [.taker, .source]) ∨ (t ≠ 1 ∧ flow.present t = []) :=
+  match t with
+  | 0 => .inr ⟨Nat.zero_ne_one, rfl⟩
+  | 1 => .inl ⟨rfl, rfl⟩
+  | _ + 2 => .inr ⟨fun eq => Nat.noConfusion (Nat.succ.inj eq), rfl⟩
+
+end ScatterAt1
+
+/-- Twin of `scatter` acting at step `1`: meets every premise except `Acting`, and is enclosed
+at step `0`. -/
+def scatterAt1 : World :=
+  World.of Scatter.Relatum ScatterAt1.flow Scatter.web
+
+theorem scatterAt1_enclosed_zero : scatterAt1.flow.Enclosed 0 :=
+  ⟨[], trivial, fun _ present => nomatch present⟩
+
+theorem scatterAt1_but : scatterAt1.MeetsAllBut Acting :=
+  .of (fun _ _ _ _ _ no => no.elim)
+    (fun _ t c => match t, c with
+      | 0, .taker => rfl
+      | 0, .source => rfl
+      | 0, .ground _ => rfl
+      | 1, .taker => rfl
+      | 1, .source => rfl
+      | 1, .ground _ => rfl
+      | _ + 2, .taker => rfl
+      | _ + 2, .source => rfl
+      | _ + 2, .ground _ => rfl)
+    (fun ne => absurd rfl ne)
+    (fun _ t f _ present takes => match t, f, present, takes with
+      | 1, .taker, _, _ => ⟨Nat.zero_lt_one, rfl⟩
+      | 1, .source, _, takes => absurd takes (Nat.lt_irrefl 0)
+      | 1, .ground _, .tail _ (.tail _ no), _ => (nomatch no)
+      | 0, _, no, _ => (nomatch no)
+      | _ + 2, _, no, _ => (nomatch no))
+    (fun _ cs t _ closed f present => match t, f, present with
+      | 1, _, _ =>
+        absurd (closed .taker (.head _) (.ground (beyond (cs.map Scatter.index)))
+          (Scatter.outside cs)).1.symm Nat.zero_ne_one
+      | 0, _, p => (nomatch p)
+      | _ + 2, _, p => (nomatch p))
+    (fun _ _ _ => Iff.rfl)
+    (fun _ => ⟨fun _ => [.taker], fun _ => ⟨⟨fun no => (nomatch no), trivial⟩, fun x =>
+      match x with
+      | .taker => ⟨fun _ => .head _, fun _ => Nat.zero_lt_one⟩
+      | .source => ⟨fun no => absurd no (Nat.lt_irrefl 0),
+          fun mem => match mem with | .tail _ no => (nomatch no)⟩
+      | .ground _ => ⟨fun no => absurd no (Nat.lt_irrefl 0),
+          fun mem => match mem with | .tail _ no => (nomatch no)⟩⟩⟩)
+    (fun _ => steady_transmitting fun _ _ => rfl)
+    fun acting => Nat.lt_irrefl 0 (acting 1 .source (.ground 0) (.tail _ (.head _))
+      Nat.zero_lt_one)
+
+section DisjointUnion
+
+private theorem mem_map_inl {α β : Type} {x : α} :
+    ∀ {l : List α}, (Sum.inl x : α ⊕ β) ∈ l.map Sum.inl ↔ x ∈ l
+  | [] => ⟨fun no => (nomatch no), fun no => (nomatch no)⟩
+  | _ :: as =>
+    ⟨fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ mem => .tail _ (mem_map_inl (l := as).mp mem),
+     fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ mem => .tail _ (mem_map_inl (l := as).mpr mem)⟩
+
+private theorem mem_map_inr {α β : Type} {y : β} :
+    ∀ {l : List β}, (Sum.inr y : α ⊕ β) ∈ l.map Sum.inr ↔ y ∈ l
+  | [] => ⟨fun no => (nomatch no), fun no => (nomatch no)⟩
+  | _ :: bs =>
+    ⟨fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ mem => .tail _ (mem_map_inr (l := bs).mp mem),
+     fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ mem => .tail _ (mem_map_inr (l := bs).mpr mem)⟩
+
+private theorem inl_not_mem_map_inr {α β : Type} {x : α} :
+    ∀ {l : List β}, ¬ (Sum.inl x : α ⊕ β) ∈ l.map Sum.inr
+  | _ :: bs, .tail _ mem => inl_not_mem_map_inr (l := bs) mem
+
+private theorem inr_not_mem_map_inl {α β : Type} {y : β} :
+    ∀ {l : List α}, ¬ (Sum.inr y : α ⊕ β) ∈ l.map Sum.inl
+  | _ :: as, .tail _ mem => inr_not_mem_map_inl (l := as) mem
+
+private theorem distinct_append_sum {α β : Type} :
+    ∀ (l₁ : List α) (l₂ : List β),
+      Distinct l₁ → Distinct l₂ → Distinct (l₁.map Sum.inl ++ l₂.map Sum.inr) := by
+  intro l₁
+  induction l₁ with
+  | nil =>
+    intro l₂ _h₁ d₂
+    induction l₂ with
+    | nil => exact trivial
+    | cons _b _bs ih =>
+      exact ⟨fun mem => d₂.1 (mem_map_inr.mp mem), ih d₂.2⟩
+  | cons _a _as ih =>
+    intro l₂ d₁ d₂
+    exact ⟨fun mem => match mem_append_cases mem with
+      | .inl m => d₁.1 (mem_map_inl.mp m)
+      | .inr m => inl_not_mem_map_inr m, ih l₂ d₁.2 d₂⟩
+
+private def sumLefts {α β : Type} : List (α ⊕ β) → List α
+  | [] => []
+  | .inl a :: cs => a :: sumLefts cs
+  | .inr _ :: cs => sumLefts cs
+
+private def sumRights {α β : Type} : List (α ⊕ β) → List β
+  | [] => []
+  | .inl _ :: cs => sumRights cs
+  | .inr b :: cs => b :: sumRights cs
+
+private theorem mem_sumLefts {α β : Type} {x : α} :
+    ∀ {cs : List (α ⊕ β)}, x ∈ sumLefts cs ↔ Sum.inl x ∈ cs
+  | [] => ⟨fun no => (nomatch no), fun no => (nomatch no)⟩
+  | .inl _ :: cs =>
+    ⟨fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ m => .tail _ (mem_sumLefts (cs := cs).mp m),
+     fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ m => .tail _ (mem_sumLefts (cs := cs).mpr m)⟩
+  | .inr _ :: cs =>
+    ⟨fun mem => .tail _ (mem_sumLefts (cs := cs).mp mem),
+     fun mem => match mem with
+      | .tail _ m => mem_sumLefts (cs := cs).mpr m⟩
+
+private theorem mem_sumRights {α β : Type} {y : β} :
+    ∀ {cs : List (α ⊕ β)}, y ∈ sumRights cs ↔ Sum.inr y ∈ cs
+  | [] => ⟨fun no => (nomatch no), fun no => (nomatch no)⟩
+  | .inl _ :: cs =>
+    ⟨fun mem => .tail _ (mem_sumRights (cs := cs).mp mem),
+     fun mem => match mem with
+      | .tail _ m => mem_sumRights (cs := cs).mpr m⟩
+  | .inr _ :: cs =>
+    ⟨fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ m => .tail _ (mem_sumRights (cs := cs).mp m),
+     fun mem => match mem with
+      | .head _ => .head _
+      | .tail _ m => .tail _ (mem_sumRights (cs := cs).mpr m)⟩
+
+private theorem distinct_sumLefts {α β : Type} :
+    ∀ (cs : List (α ⊕ β)), Distinct cs → Distinct (sumLefts cs)
+  | [], _ => trivial
+  | .inl _ :: cs, ⟨fresh, dl⟩ => ⟨fun mem => fresh (mem_sumLefts.mp mem), distinct_sumLefts cs dl⟩
+  | .inr _ :: cs, ⟨_, dl⟩ => distinct_sumLefts cs dl
+
+private theorem distinct_sumRights {α β : Type} :
+    ∀ (cs : List (α ⊕ β)), Distinct cs → Distinct (sumRights cs)
+  | [], _ => trivial
+  | .inl _ :: cs, ⟨_, dl⟩ => distinct_sumRights cs dl
+  | .inr _ :: cs, ⟨fresh, dl⟩ => ⟨fun mem => fresh (mem_sumRights.mp mem), distinct_sumRights cs dl⟩
+
+private theorem sumLefts_append_sum {α β : Type} :
+    ∀ (l₁ : List α) (l₂ : List β), sumLefts (l₁.map Sum.inl ++ l₂.map Sum.inr) = l₁ := by
+  intro l₁ l₂
+  induction l₁ with
+  | nil =>
+    induction l₂ with
+    | nil => rfl
+    | cons _b _bs ih => exact ih
+  | cons a _as ih => exact congrArg (a :: ·) ih
+
+private theorem total_sum_eq_left {α β : Type} (q : α ⊕ β → Nat) (q₁ : α → Nat)
+    (hl : ∀ a, q (.inl a) = q₁ a) (hr : ∀ b, q (.inr b) = 0) :
+    ∀ cs : List (α ⊕ β), total cs q = total (sumLefts cs) q₁
+  | [] => rfl
+  | .inl a :: cs =>
+    (congrArg (· + total cs q) (hl a)).trans (congrArg (q₁ a + ·) (total_sum_eq_left q q₁ hl hr cs))
+  | .inr b :: cs =>
+    (congrArg (· + total cs q) (hr b)).trans ((Nat.zero_add _).trans (total_sum_eq_left q q₁ hl hr cs))
+
+private theorem total_sum_eq_right {α β : Type} (q : α ⊕ β → Nat) (q₂ : β → Nat)
+    (hl : ∀ a, q (.inl a) = 0) (hr : ∀ b, q (.inr b) = q₂ b) :
+    ∀ cs : List (α ⊕ β), total cs q = total (sumRights cs) q₂
+  | [] => rfl
+  | .inl a :: cs =>
+    (congrArg (· + total cs q) (hl a)).trans ((Nat.zero_add _).trans (total_sum_eq_right q q₂ hl hr cs))
+  | .inr b :: cs =>
+    (congrArg (· + total cs q) (hr b)).trans (congrArg (q₂ b + ·) (total_sum_eq_right q q₂ hl hr cs))
+
+/-- Block-diagonal flow on the disjoint sum `w₁.Relatum ⊕ w₂.Relatum`. -/
+def unionFlow (w₁ w₂ : World) : Flow (w₁.Relatum ⊕ w₂.Relatum) (w₁.Relatum ⊕ w₂.Relatum) where
+  present t := (w₁.flow.present t).map Sum.inl ++ (w₂.flow.present t).map Sum.inr
+  take t f c := match f with
+    | .inl f₁ => match c with | .inl c₁ => w₁.flow.take t f₁ c₁ | .inr _ => 0
+    | .inr f₂ => match c with | .inl _ => 0 | .inr c₂ => w₂.flow.take t f₂ c₂
+  give t f c := match f with
+    | .inl f₁ => match c with | .inl c₁ => w₁.flow.give t f₁ c₁ | .inr _ => 0
+    | .inr f₂ => match c with | .inl _ => 0 | .inr c₂ => w₂.flow.give t f₂ c₂
+
+/-- Block-diagonal web on the disjoint sum `w₁.Relatum ⊕ w₂.Relatum`. -/
+def unionWeb (w₁ w₂ : World) : Web (w₁.Relatum ⊕ w₂.Relatum) (w₁.Relatum ⊕ w₂.Relatum) where
+  level t x := match x with
+    | .inl x₁ => w₁.web.level t x₁
+    | .inr x₂ => w₂.web.level t x₂
+  active t x := match x with
+    | .inl x₁ => w₁.web.active t x₁
+    | .inr x₂ => w₂.web.active t x₂
+  requires t f c := match f with
+    | .inl f₁ => match c with | .inl c₁ => w₁.web.requires t f₁ c₁ | .inr _ => False
+    | .inr f₂ => match c with | .inl _ => False | .inr c₂ => w₂.web.requires t f₂ c₂
+  need t f c := match f with
+    | .inl f₁ => match c with | .inl c₁ => w₁.web.need t f₁ c₁ | .inr _ => 0
+    | .inr f₂ => match c with | .inl _ => 0 | .inr c₂ => w₂.web.need t f₂ c₂
+  draws t f c := match f with
+    | .inl f₁ => match c with | .inl c₁ => w₁.web.draws t f₁ c₁ | .inr _ => False
+    | .inr f₂ => match c with | .inl _ => False | .inr c₂ => w₂.web.draws t f₂ c₂
+
+/-- Disjoint union of two worlds with zero cross-interaction. -/
+def disjointUnion (w₁ w₂ : World) : World :=
+  World.of (w₁.Relatum ⊕ w₂.Relatum) (unionFlow w₁ w₂) (unionWeb w₁ w₂)
+
+private theorem union_taken_inl (w₁ w₂ : World) (t : Nat) (c₁ : w₁.Relatum) :
+    (unionFlow w₁ w₂).taken t (.inl c₁) = w₁.flow.taken t c₁ := by
+  change total ((w₁.flow.present t).map Sum.inl ++ (w₂.flow.present t).map Sum.inr)
+    (fun f => (unionFlow w₁ w₂).take t f (.inl c₁)) = w₁.flow.taken t c₁
+  rw [total_append, total_map, total_map]
+  have z : total (w₂.flow.present t) (fun f₂ => (unionFlow w₁ w₂).take t (.inr f₂) (.inl c₁)) = 0 :=
+    total_eq_zero fun _ _ => rfl
+  exact (congrArg (_ + ·) z).trans (Nat.add_zero _)
+
+private theorem union_taken_inr (w₁ w₂ : World) (t : Nat) (c₂ : w₂.Relatum) :
+    (unionFlow w₁ w₂).taken t (.inr c₂) = w₂.flow.taken t c₂ := by
+  change total ((w₁.flow.present t).map Sum.inl ++ (w₂.flow.present t).map Sum.inr)
+    (fun f => (unionFlow w₁ w₂).take t f (.inr c₂)) = w₂.flow.taken t c₂
+  rw [total_append, total_map, total_map]
+  have z : total (w₁.flow.present t) (fun f₁ => (unionFlow w₁ w₂).take t (.inl f₁) (.inr c₂)) = 0 :=
+    total_eq_zero fun _ _ => rfl
+  exact (congrArg (· + _) z).trans (Nat.zero_add _)
+
+private theorem union_given_inl (w₁ w₂ : World) (t : Nat) (c₁ : w₁.Relatum) :
+    (unionFlow w₁ w₂).given t (.inl c₁) = w₁.flow.given t c₁ := by
+  change total ((w₁.flow.present t).map Sum.inl ++ (w₂.flow.present t).map Sum.inr)
+    (fun f => (unionFlow w₁ w₂).give t f (.inl c₁)) = w₁.flow.given t c₁
+  rw [total_append, total_map, total_map]
+  have z : total (w₂.flow.present t) (fun f₂ => (unionFlow w₁ w₂).give t (.inr f₂) (.inl c₁)) = 0 :=
+    total_eq_zero fun _ _ => rfl
+  exact (congrArg (_ + ·) z).trans (Nat.add_zero _)
+
+private theorem union_given_inr (w₁ w₂ : World) (t : Nat) (c₂ : w₂.Relatum) :
+    (unionFlow w₁ w₂).given t (.inr c₂) = w₂.flow.given t c₂ := by
+  change total ((w₁.flow.present t).map Sum.inl ++ (w₂.flow.present t).map Sum.inr)
+    (fun f => (unionFlow w₁ w₂).give t f (.inr c₂)) = w₂.flow.given t c₂
+  rw [total_append, total_map, total_map]
+  have z : total (w₁.flow.present t) (fun f₁ => (unionFlow w₁ w₂).give t (.inl f₁) (.inr c₂)) = 0 :=
+    total_eq_zero fun _ _ => rfl
+  exact (congrArg (· + _) z).trans (Nat.zero_add _)
+
+theorem disjointUnion_enclosed (w₁ w₂ : World) (t : Nat)
+    (e₁ : w₁.flow.Enclosed t) (e₂ : w₂.flow.Enclosed t) :
+    (w₁.disjointUnion w₂).flow.Enclosed t := by
+  obtain ⟨cs₁, d₁, cl₁⟩ := e₁
+  obtain ⟨cs₂, d₂, cl₂⟩ := e₂
+  refine ⟨cs₁.map Sum.inl ++ cs₂.map Sum.inr, distinct_append_sum cs₁ cs₂ d₁ d₂, ?_⟩
+  intro f present c outside
+  have ofLeft {f₁ : w₁.Relatum} (hf : f₁ ∈ w₁.flow.present t) :
+      (w₁.disjointUnion w₂).flow.take t (.inl f₁) c = 0 ∧
+        (w₁.disjointUnion w₂).flow.give t (.inl f₁) c = 0 :=
+    match c with
+    | .inl c₁ => cl₁ f₁ hf c₁ fun m => outside (mem_append_of_left _ (mem_map_inl.mpr m))
+    | .inr _ => ⟨rfl, rfl⟩
+  have ofRight {f₂ : w₂.Relatum} (hf : f₂ ∈ w₂.flow.present t) :
+      (w₁.disjointUnion w₂).flow.take t (.inr f₂) c = 0 ∧
+        (w₁.disjointUnion w₂).flow.give t (.inr f₂) c = 0 :=
+    match c with
+    | .inl _ => ⟨rfl, rfl⟩
+    | .inr c₂ => cl₂ f₂ hf c₂ fun m => outside (mem_append_of_right _ (mem_map_inr.mpr m))
+  match f, mem_append_cases present with
+  | .inl _, .inl hf => exact ofLeft (mem_map_inl.mp hf)
+  | .inl _, .inr hf => exact absurd hf inl_not_mem_map_inr
+  | .inr _, .inl hf => exact absurd hf inr_not_mem_map_inl
+  | .inr _, .inr hf => exact ofRight (mem_map_inr.mp hf)
+
+theorem disjointUnion_dependent_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Dependent ↔ w₁.Dependent ∧ w₂.Dependent := by
+  constructor
+  · intro dep
+    exact ⟨fun t f₁ act c₁ req => dep t (.inl f₁) act (.inl c₁) req,
+           fun t f₂ act c₂ req => dep t (.inr f₂) act (.inr c₂) req⟩
+  · intro ⟨h₁, h₂⟩ t f act c req
+    cases f <;> cases c
+    · exact h₁ t _ act _ req
+    · exact nomatch req
+    · exact nomatch req
+    · exact h₂ t _ act _ req
+
+theorem disjointUnion_balanced_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Balanced ↔ w₁.Balanced ∧ w₂.Balanced := by
+  constructor
+  · intro bal
+    refine ⟨fun t c₁ => ?_, fun t c₂ => ?_⟩
+    · have h := bal t (.inl c₁)
+      change (w₁.disjointUnion w₂).web.level (t + 1) (.inl c₁) +
+          (unionFlow w₁ w₂).taken t (.inl c₁) =
+          (w₁.disjointUnion w₂).web.level t (.inl c₁) +
+          (unionFlow w₁ w₂).given t (.inl c₁) at h
+      rw [union_taken_inl, union_given_inl] at h
+      exact h
+    · have h := bal t (.inr c₂)
+      change (w₁.disjointUnion w₂).web.level (t + 1) (.inr c₂) +
+          (unionFlow w₁ w₂).taken t (.inr c₂) =
+          (w₁.disjointUnion w₂).web.level t (.inr c₂) +
+          (unionFlow w₁ w₂).given t (.inr c₂) at h
+      rw [union_taken_inr, union_given_inr] at h
+      exact h
+  · intro ⟨h₁, h₂⟩ t c
+    cases c with
+    | inl c₁ =>
+      change w₁.web.level (t + 1) c₁ + (unionFlow w₁ w₂).taken t (.inl c₁) =
+        w₁.web.level t c₁ + (unionFlow w₁ w₂).given t (.inl c₁)
+      rw [union_taken_inl, union_given_inl]
+      exact h₁ t c₁
+    | inr c₂ =>
+      change w₂.web.level (t + 1) c₂ + (unionFlow w₁ w₂).taken t (.inr c₂) =
+        w₂.web.level t c₂ + (unionFlow w₁ w₂).given t (.inr c₂)
+      rw [union_taken_inr, union_given_inr]
+      exact h₂ t c₂
+
+theorem disjointUnion_acting_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Acting ↔ w₁.Acting ∧ w₂.Acting := by
+  constructor
+  · intro act
+    exact ⟨fun t f₁ c₁ pf pos => act t (.inl f₁) (.inl c₁) (mem_append_of_left _ (mem_map_inl.mpr pf)) pos,
+           fun t f₂ c₂ pf pos => act t (.inr f₂) (.inr c₂) (mem_append_of_right _ (mem_map_inr.mpr pf)) pos⟩
+  · intro ⟨h₁, h₂⟩ t f c present pos
+    match f, c, mem_append_cases present with
+    | .inl f₁, .inl c₁, .inl hf => exact h₁ t f₁ c₁ (mem_map_inl.mp hf) pos
+    | .inl _, .inl _, .inr hf => exact absurd hf inl_not_mem_map_inr
+    | .inl _, .inr _, _ => exact absurd pos (Nat.lt_irrefl 0)
+    | .inr _, .inl _, _ => exact absurd pos (Nat.lt_irrefl 0)
+    | .inr _, .inr _, .inl hf => exact absurd hf inr_not_mem_map_inl
+    | .inr f₂, .inr c₂, .inr hf => exact h₂ t f₂ c₂ (mem_map_inr.mp hf) pos
+
+theorem disjointUnion_taking_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Taking ↔ w₁.Taking ∧ w₂.Taking := by
+  constructor
+  · intro tak
+    exact ⟨fun t f₁ c₁ pf pos => tak t (.inl f₁) (.inl c₁) (mem_append_of_left _ (mem_map_inl.mpr pf)) pos,
+           fun t f₂ c₂ pf pos => tak t (.inr f₂) (.inr c₂) (mem_append_of_right _ (mem_map_inr.mpr pf)) pos⟩
+  · intro ⟨h₁, h₂⟩ t f c present pos
+    match f, c, mem_append_cases present with
+    | .inl f₁, .inl c₁, .inl hf => exact h₁ t f₁ c₁ (mem_map_inl.mp hf) pos
+    | .inl _, .inl _, .inr hf => exact absurd hf inl_not_mem_map_inr
+    | .inl _, .inr _, _ => exact absurd pos (Nat.lt_irrefl 0)
+    | .inr _, .inl _, _ => exact absurd pos (Nat.lt_irrefl 0)
+    | .inr _, .inr _, .inl hf => exact absurd hf inr_not_mem_map_inl
+    | .inr f₂, .inr c₂, .inr hf => exact h₂ t f₂ c₂ (mem_map_inr.mp hf) pos
+
+theorem disjointUnion_embodied_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Embodied ↔ w₁.Embodied ∧ w₂.Embodied := by
+  constructor
+  · intro emb
+    exact ⟨fun x₁ t => emb (.inl x₁) t, fun x₂ t => emb (.inr x₂) t⟩
+  · intro ⟨h₁, h₂⟩ x t
+    cases x with
+    | inl x₁ => exact h₁ x₁ t
+    | inr x₂ => exact h₂ x₂ t
+
+theorem disjointUnion_counted_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Counted ↔ w₁.Counted ∧ w₂.Counted := by
+  constructor
+  · intro ⟨alive, census⟩
+    refine ⟨⟨fun t => sumLefts (alive t), fun t => ⟨distinct_sumLefts (alive t) (census t).1, fun x₁ => ?_⟩⟩,
+            ⟨fun t => sumRights (alive t), fun t => ⟨distinct_sumRights (alive t) (census t).1, fun x₂ => ?_⟩⟩⟩
+    · exact ((census t).2 (.inl x₁)).trans mem_sumLefts.symm
+    · exact ((census t).2 (.inr x₂)).trans mem_sumRights.symm
+  · intro ⟨⟨a₁, h₁⟩, ⟨a₂, h₂⟩⟩
+    refine ⟨fun t => (a₁ t).map Sum.inl ++ (a₂ t).map Sum.inr, fun t =>
+      ⟨distinct_append_sum (a₁ t) (a₂ t) (h₁ t).1 (h₂ t).1, fun x => ?_⟩⟩
+    cases x with
+    | inl x₁ =>
+      exact ⟨fun act => mem_append_of_left _ (mem_map_inl.mpr (((h₁ t).2 x₁).mp act)),
+        fun mem => match mem_append_cases mem with
+          | .inl m => ((h₁ t).2 x₁).mpr (mem_map_inl.mp m)
+          | .inr m => absurd m inl_not_mem_map_inr⟩
+    | inr x₂ =>
+      exact ⟨fun act => mem_append_of_right _ (mem_map_inr.mpr (((h₂ t).2 x₂).mp act)),
+        fun mem => match mem_append_cases mem with
+          | .inl m => absurd m inr_not_mem_map_inl
+          | .inr m => ((h₂ t).2 x₂).mpr (mem_map_inr.mp m)⟩
+
+theorem disjointUnion_transmitting_iff (w₁ w₂ : World) :
+    (w₁.disjointUnion w₂).Transmitting ↔ w₁.Transmitting ∧ w₂.Transmitting := by
+  constructor
+  · intro ⟨δ, ht⟩
+    refine ⟨⟨δ, fun c₁ t x₁ g₁ desc req => ?_⟩, ⟨δ, fun c₂ t x₂ g₂ desc req => ?_⟩⟩
+    · have h := ht (.inl c₁) t (.inl x₁) (.inl g₁)
+        ⟨mem_append_of_left _ (mem_map_inl.mpr desc.1), desc.2.1, desc.2.2⟩ req
+      exact h
+    · have h := ht (.inr c₂) t (.inr x₂) (.inr g₂)
+        ⟨mem_append_of_right _ (mem_map_inr.mpr desc.1), desc.2.1, desc.2.2⟩ req
+      exact h
+  · intro ⟨⟨δ₁, h₁⟩, ⟨δ₂, h₂⟩⟩
+    refine ⟨δ₁ + δ₂, fun c t x g desc req => ?_⟩
+    cases c with
+    | inl c₁ =>
+      cases x with
+      | inl x₁ =>
+        cases g with
+        | inl g₁ =>
+          have hg : g₁ ∈ w₁.flow.present t := match mem_append_cases desc.1 with
+            | .inl m => mem_map_inl.mp m
+            | .inr m => absurd m inl_not_mem_map_inr
+          have res := h₁ c₁ t x₁ g₁ ⟨hg, desc.2.1, desc.2.2⟩ req
+          exact ⟨res.1, Nat.le_trans res.2 (Nat.add_le_add_left (Nat.le_add_right δ₁ δ₂) _)⟩
+        | inr _ => exact absurd desc.2.1 (Nat.lt_irrefl 0)
+      | inr _ => exact nomatch req
+    | inr c₂ =>
+      cases x with
+      | inl _ => exact nomatch req
+      | inr x₂ =>
+        cases g with
+        | inl _ => exact absurd desc.2.1 (Nat.lt_irrefl 0)
+        | inr g₂ =>
+          have hg : g₂ ∈ w₂.flow.present t := match mem_append_cases desc.1 with
+            | .inl m => absurd m inr_not_mem_map_inl
+            | .inr m => mem_map_inr.mp m
+          have res := h₂ c₂ t x₂ g₂ ⟨hg, desc.2.1, desc.2.2⟩ req
+          exact ⟨res.1, Nat.le_trans res.2 (Nat.add_le_add_left (Nat.le_add_left δ₂ δ₁) _)⟩
+
+theorem disjointUnion_dissipative_of {w₁ w₂ : World}
+    (d₁ : w₁.Dissipative) (d₂ : w₂.Dissipative) : (w₁.disjointUnion w₂).Dissipative := by
+  intro cs t distinct closed f present
+  have cl₁ : w₁.flow.ClosedAt (sumLefts cs) t := fun f₁ hf₁ c₁ notIn =>
+    closed (.inl f₁) (mem_append_of_left _ (mem_map_inl.mpr hf₁)) (.inl c₁)
+      fun m => notIn (mem_sumLefts.mpr m)
+  have cl₂ : w₂.flow.ClosedAt (sumRights cs) t := fun f₂ hf₂ c₂ notIn =>
+    closed (.inr f₂) (mem_append_of_right _ (mem_map_inr.mpr hf₂)) (.inr c₂)
+      fun m => notIn (mem_sumRights.mpr m)
+  match f, mem_append_cases present with
+  | .inl f₁, .inl hf =>
+    have hf₁ : f₁ ∈ w₁.flow.present t := mem_map_inl.mp hf
+    have res := d₁ (sumLefts cs) t (distinct_sumLefts cs distinct) cl₁ f₁ hf₁
+    have tg : total cs ((w₁.disjointUnion w₂).flow.give t (.inl f₁)) =
+        total (sumLefts cs) (w₁.flow.give t f₁) :=
+      total_sum_eq_left _ _ (fun _ => rfl) (fun _ => rfl) cs
+    have tt : total cs ((w₁.disjointUnion w₂).flow.take t (.inl f₁)) =
+        total (sumLefts cs) (w₁.flow.take t f₁) :=
+      total_sum_eq_left _ _ (fun _ => rfl) (fun _ => rfl) cs
+    rw [tg, tt]
+    exact res
+  | .inl _, .inr hf => exact absurd hf inl_not_mem_map_inr
+  | .inr _, .inl hf => exact absurd hf inr_not_mem_map_inl
+  | .inr f₂, .inr hf =>
+    have hf₂ : f₂ ∈ w₂.flow.present t := mem_map_inr.mp hf
+    have res := d₂ (sumRights cs) t (distinct_sumRights cs distinct) cl₂ f₂ hf₂
+    have tg : total cs ((w₁.disjointUnion w₂).flow.give t (.inr f₂)) =
+        total (sumRights cs) (w₂.flow.give t f₂) :=
+      total_sum_eq_right _ _ (fun _ => rfl) (fun _ => rfl) cs
+    have tt : total cs ((w₁.disjointUnion w₂).flow.take t (.inr f₂)) =
+        total (sumRights cs) (w₂.flow.take t f₂) :=
+      total_sum_eq_right _ _ (fun _ => rfl) (fun _ => rfl) cs
+    rw [tg, tt]
+    exact res
+
+theorem disjointUnion_not_dissipative_left {w₁ w₂ : World} {t : Nat} {cs₁ : List w₁.Relatum}
+    (enc₂ : w₂.flow.Enclosed t) (dist₁ : Distinct cs₁) (closed₁ : w₁.flow.ClosedAt cs₁ t)
+    (notDiss₁ : ¬ w₁.flow.DissipatesOn cs₁ t) : ¬ (w₁.disjointUnion w₂).Dissipative := by
+  intro diss
+  obtain ⟨cs₂, dist₂, closed₂⟩ := enc₂
+  let cs := cs₁.map Sum.inl ++ cs₂.map Sum.inr
+  have dist : Distinct cs := distinct_append_sum cs₁ cs₂ dist₁ dist₂
+  have closed : (w₁.disjointUnion w₂).flow.ClosedAt cs t := by
+    intro f present c outside
+    have ofLeft {f₁ : w₁.Relatum} (hf : f₁ ∈ w₁.flow.present t) :
+        (w₁.disjointUnion w₂).flow.take t (.inl f₁) c = 0 ∧
+          (w₁.disjointUnion w₂).flow.give t (.inl f₁) c = 0 :=
+      match c with
+      | .inl c₁ => closed₁ f₁ hf c₁ fun m => outside (mem_append_of_left _ (mem_map_inl.mpr m))
+      | .inr _ => ⟨rfl, rfl⟩
+    have ofRight {f₂ : w₂.Relatum} (hf : f₂ ∈ w₂.flow.present t) :
+        (w₁.disjointUnion w₂).flow.take t (.inr f₂) c = 0 ∧
+          (w₁.disjointUnion w₂).flow.give t (.inr f₂) c = 0 :=
+      match c with
+      | .inl _ => ⟨rfl, rfl⟩
+      | .inr c₂ => closed₂ f₂ hf c₂ fun m => outside (mem_append_of_right _ (mem_map_inr.mpr m))
+    match f with
+    | .inl _ =>
+      match mem_append_cases present with
+      | .inl hf => exact ofLeft (mem_map_inl.mp hf)
+      | .inr hf => exact absurd hf inl_not_mem_map_inr
+    | .inr _ =>
+      match mem_append_cases present with
+      | .inl hf => exact absurd hf inr_not_mem_map_inl
+      | .inr hf => exact ofRight (mem_map_inr.mp hf)
+  apply notDiss₁
+  intro f₁ hf₁
+  have h := diss cs t dist closed (.inl f₁) (mem_append_of_left _ (mem_map_inl.mpr hf₁))
+  have tg : total cs ((w₁.disjointUnion w₂).flow.give t (.inl f₁)) =
+      total cs₁ (w₁.flow.give t f₁) :=
+    (total_sum_eq_left _ _ (fun _ => rfl) (fun _ => rfl) cs).trans
+      (congrArg (fun l => total l (w₁.flow.give t f₁)) (sumLefts_append_sum cs₁ cs₂))
+  have tt : total cs ((w₁.disjointUnion w₂).flow.take t (.inl f₁)) =
+      total cs₁ (w₁.flow.take t f₁) :=
+    (total_sum_eq_left _ _ (fun _ => rfl) (fun _ => rfl) cs).trans
+      (congrArg (fun l => total l (w₁.flow.take t f₁)) (sumLefts_append_sum cs₁ cs₂))
+  rw [← tg, ← tt]
+  exact h
+
+theorem lossless_disjointUnion_not_dissipative {w : World} (enc : w.flow.Enclosed 0) :
+    ¬ (lossless.disjointUnion w).Dissipative := by
+  refine disjointUnion_not_dissipative_left enc
+    (cs₁ := [Lossless.Relatum.store]) ⟨fun no => (nomatch no), trivial⟩ ?_ ?_
+  · intro f present c outside
+    match f, present, c, outside with
+    | .drawer, _, .drawer, _ => exact ⟨rfl, rfl⟩
+    | .drawer, _, .store, outside => exact absurd (.head _) outside
+    | .store, .tail _ no, _, _ => exact nomatch no
+  · intro diss
+    exact Nat.not_succ_le_self 1 (diss .drawer (.head _))
+
+end DisjointUnion
+
+private theorem strained_holds : ∀ p : Premise, p.Holds strained ↔ p ≠ .dependent
+  | .dependent =>
+    ⟨fun dep => False.elim (Nat.not_succ_le_self 1 (dep 0 () trivial () trivial)),
+     fun ne => absurd rfl ne⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).1⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.1⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.1⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => ⟨fun _ => Nat.zero_lt_one, fun _ => trivial⟩⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => strained_finite.counted⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.2⟩
+
+private theorem unbalanced_holds : ∀ p : Premise, p.Holds unbalanced ↔ p ≠ .balanced
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ => Shuttle.dependent⟩
+  | .balanced => ⟨fun bal => False.elim (unbalanced_world.2.2.2.2 bal), fun ne => absurd rfl ne⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).1⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.1⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.1⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ => unbalanced_world.2.2.2.1⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => unbalanced_world.1.counted⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.2⟩
+
+private theorem scatterAt1_holds : ∀ p : Premise, p.Holds scatterAt1 ↔ p ≠ .acting
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ no => no.elim⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ t c => match t, c with
+      | 0, .taker => rfl
+      | 0, .source => rfl
+      | 0, .ground _ => rfl
+      | 1, .taker => rfl
+      | 1, .source => rfl
+      | 1, .ground _ => rfl
+      | _ + 2, .taker => rfl
+      | _ + 2, .source => rfl
+      | _ + 2, .ground _ => rfl⟩
+  | .acting => ⟨fun act => False.elim (scatterAt1_but.2 act), fun ne => absurd rfl ne⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ t f _ present takes => match t, f, present, takes with
+      | 1, .taker, _, _ => ⟨Nat.zero_lt_one, rfl⟩
+      | 1, .source, _, takes => absurd takes (Nat.lt_irrefl 0)
+      | 1, .ground _, .tail _ (.tail _ no), _ => (nomatch no)
+      | 0, _, no, _ => (nomatch no)
+      | _ + 2, _, no, _ => (nomatch no)⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ cs t _ closed f present => match t, f, present with
+      | 1, _, _ =>
+        absurd (closed .taker (.head _) (.ground (beyond (cs.map Scatter.index)))
+          (Scatter.outside cs)).1.symm Nat.zero_ne_one
+      | 0, _, p => (nomatch p)
+      | _ + 2, _, p => (nomatch p)⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => Iff.rfl⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => ⟨fun _ => [.taker], fun _ =>
+      ⟨⟨fun no => (nomatch no), trivial⟩, fun x => match x with
+        | .taker => ⟨fun _ => .head _, fun _ => Nat.zero_lt_one⟩
+        | .source => ⟨fun no => absurd no (Nat.lt_irrefl 0),
+            fun mem => match mem with | .tail _ no => (nomatch no)⟩
+        | .ground _ => ⟨fun no => absurd no (Nat.lt_irrefl 0),
+            fun mem => match mem with | .tail _ no => (nomatch no)⟩⟩⟩⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => steady_transmitting fun _ _ => rfl⟩
+
+private theorem morsel_holds : ∀ p : Premise, p.Holds morsel ↔ p ≠ .taking
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ no => no.elim⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ t c => match t, c with
+      | _, .eater => rfl
+      | 0, .morsel => rfl
+      | _ + 1, .morsel => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ gives => absurd gives (Nat.lt_irrefl 0)⟩
+  | .taking => ⟨fun tak => False.elim (morsel_but.2 tak), fun ne => absurd rfl ne⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ cs _ _ _ _ _ => gives_nothing (total_zero cs)⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => Iff.rfl⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => morsel_finite.counted⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => ⟨0, fun _ _ x _ descends _ =>
+      match x, descends.2.2 with
+      | .eater, comes => absurd Nat.zero_lt_one comes.1
+      | .morsel, comes => absurd comes.2 (Nat.lt_irrefl 0)⟩⟩
+
+private theorem lossless_holds : ∀ p : Premise, p.Holds lossless ↔ p ≠ .dissipative
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ _ => Nat.le_refl 1⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ _ => trivial⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ f c present takes =>
+      match f, present, c, takes with
+      | .drawer, _, .store, _ => ⟨trivial, rfl, rfl⟩
+      | .drawer, _, .drawer, takes => absurd takes (Nat.lt_irrefl 0)
+      | .store, .tail _ no, _, _ => (nomatch no)⟩
+  | .dissipative => ⟨fun diss => False.elim (lossless_but.2 diss), fun ne => absurd rfl ne⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => ⟨fun _ => Nat.zero_lt_one, fun _ => trivial⟩⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => lossless_finite.counted⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => steady_transmitting fun _ _ => rfl⟩
+
+private theorem latent_holds : ∀ p : Premise, p.Holds latent ↔ p ≠ .embodied
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ no => no.elim⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).1⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.1⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.1⟩
+  | .embodied => ⟨fun emb => False.elim (latent_but.2 emb), fun ne => absurd rfl ne⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => latent_finite.counted⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.2⟩
+
+private theorem multitude_holds : ∀ p : Premise, p.Holds multitude ↔ p ≠ .counted
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ _ _ no => no.elim⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).1⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.1⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.1⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => ⟨fun _ => Nat.zero_lt_one, fun _ => trivial⟩⟩
+  | .counted => ⟨fun cnt => False.elim (multitude_but.2 cnt), fun ne => absurd rfl ne⟩
+  | .transmitting => ⟨fun _ eq => Premise.noConfusion eq, fun _ => (still_vacuous _).2.2.2⟩
+
+private theorem novel_holds : ∀ p : Premise, p.Holds novel ↔ p ≠ .transmitting
+  | .dependent => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ f _ c requires => match f, c, requires with
+      | .child, .parent, _ => Nat.le_refl 1
+      | .child, .fuel, no => (nomatch no)
+      | .child, .child, no => (nomatch no)
+      | .parent, _, no => no.elim
+      | .fuel, _, no => no.elim⟩
+  | .balanced => ⟨fun _ eq => Premise.noConfusion eq, fun _ t c => match t, c with
+      | _, .parent => rfl
+      | 0, .fuel => rfl
+      | _ + 1, .fuel => rfl
+      | 0, .child => rfl
+      | _ + 1, .child => rfl⟩
+  | .acting => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ f _ present _ => match f, present with
+      | .parent, _ => Nat.zero_lt_one
+      | .fuel, .tail _ no => (nomatch no)
+      | .child, .tail _ no => (nomatch no)⟩
+  | .taking => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ f c present takes =>
+      match f, present, c, takes with
+      | .parent, _, .fuel, _ => ⟨Nat.zero_lt_one, rfl, rfl⟩
+      | .parent, _, .parent, takes => absurd takes (Nat.lt_irrefl 0)
+      | .parent, _, .child, takes => absurd takes (Nat.lt_irrefl 0)
+      | .fuel, .tail _ no, _, _ => (nomatch no)
+      | .child, .tail _ no, _, _ => (nomatch no)⟩
+  | .dissipative => ⟨fun _ eq => Premise.noConfusion eq, fun _ => novel_dissipative⟩
+  | .embodied => ⟨fun _ eq => Premise.noConfusion eq, fun _ _ _ => Iff.rfl⟩
+  | .counted => ⟨fun _ eq => Premise.noConfusion eq, fun _ => novel_finite.counted⟩
+  | .transmitting => ⟨fun tr => False.elim (novel_but.2 tr), fun ne => absurd rfl ne⟩
+
+private theorem if_empty_holds_of_holds_iff {p q : Premise} {w : World}
+    (hw : ∀ r : Premise, r.Holds w ↔ r ≠ q) (b : Bool) :
+    p.Holds (if b then empty else w) ↔ (p = q → b = true) := by
+  cases b with
+  | false =>
+    change p.Holds w ↔ (p = q → false = true)
+    refine (hw p).trans ⟨fun ne eq => absurd eq ne, fun f eq => Bool.noConfusion (f eq)⟩
+  | true =>
+    change p.Holds empty ↔ (p = q → true = true)
+    exact ⟨fun _ _ => rfl, fun _ => empty_holds p⟩
+
+private theorem disjointUnion_holds_of_ne_dissipative (w₁ w₂ : World) :
+    ∀ {p : Premise}, p ≠ .dissipative → (p.Holds (w₁.disjointUnion w₂) ↔ p.Holds w₁ ∧ p.Holds w₂)
+  | .dependent, _ => disjointUnion_dependent_iff w₁ w₂
+  | .balanced, _ => disjointUnion_balanced_iff w₁ w₂
+  | .acting, _ => disjointUnion_acting_iff w₁ w₂
+  | .taking, _ => disjointUnion_taking_iff w₁ w₂
+  | .dissipative, ne => absurd rfl ne
+  | .embodied, _ => disjointUnion_embodied_iff w₁ w₂
+  | .counted, _ => disjointUnion_counted_iff w₁ w₂
+  | .transmitting, _ => disjointUnion_transmitting_iff w₁ w₂
+
+private theorem strained_enclosed_zero : strained.flow.Enclosed 0 :=
+  ⟨[], trivial, fun _ present => (nomatch present)⟩
+
+private theorem unbalanced_enclosed_zero : unbalanced.flow.Enclosed 0 :=
+  ⟨[], trivial, fun _ present => (nomatch present)⟩
+
+private theorem latent_enclosed_zero : latent.flow.Enclosed 0 :=
+  ⟨[], trivial, fun _ present => (nomatch present)⟩
+
+private theorem multitude_enclosed_zero : multitude.flow.Enclosed 0 :=
+  ⟨[], trivial, fun _ present => (nomatch present)⟩
+
+private theorem enclosed_if_empty {w : World} (h : w.flow.Enclosed 0) :
+    ∀ b : Bool, (if b then empty else w).flow.Enclosed 0
+  | false => h
+  | true => empty_enclosed 0
+
+private theorem iff_and_congr {A B C D : Prop} (h1 : A ↔ C) (h2 : B ↔ D) : (A ∧ B) ↔ (C ∧ D) :=
+  ⟨fun h => ⟨h1.mp h.1, h2.mp h.2⟩, fun h => ⟨h1.mpr h.1, h2.mpr h.2⟩⟩
+
+/-- **Complete Moore (`2^8 = 256`) independence of the eight premises (`Premise`):**
+For every Boolean selection `sel : Premise → Bool`, there exists a constructively built `World`
+holding each premise `p` if and only if `sel p = true`. Uses zero axioms (`[]`). -/
+theorem moore_complete_independence (sel : Premise → Bool) :
+    ∃ w : World, ∀ p : Premise, p.Holds w ↔ sel p = true := by
+  let w₀ : World := if sel .dissipative then empty else lossless
+  let w₁ : World := if sel .dependent then empty else strained
+  let w₂ : World := if sel .balanced then empty else unbalanced
+  let w₃ : World := if sel .acting then empty else scatterAt1
+  let w₄ : World := if sel .taking then empty else morsel
+  let w₅ : World := if sel .embodied then empty else latent
+  let w₆ : World := if sel .counted then empty else multitude
+  let w₇ : World := if sel .transmitting then empty else novel
+  let wRest := w₁.disjointUnion (w₂.disjointUnion (w₃.disjointUnion
+    (w₄.disjointUnion (w₅.disjointUnion (w₆.disjointUnion w₇)))))
+  let w := w₀.disjointUnion wRest
+  have encRest : wRest.flow.Enclosed 0 :=
+    disjointUnion_enclosed _ _ 0 (enclosed_if_empty strained_enclosed_zero (sel .dependent))
+      (disjointUnion_enclosed _ _ 0 (enclosed_if_empty unbalanced_enclosed_zero (sel .balanced))
+        (disjointUnion_enclosed _ _ 0 (enclosed_if_empty scatterAt1_enclosed_zero (sel .acting))
+          (disjointUnion_enclosed _ _ 0 (enclosed_if_empty (morsel_finite.enclosed 0) (sel .taking))
+            (disjointUnion_enclosed _ _ 0 (enclosed_if_empty latent_enclosed_zero (sel .embodied))
+              (disjointUnion_enclosed _ _ 0 (enclosed_if_empty multitude_enclosed_zero (sel .counted))
+                (enclosed_if_empty (novel_finite.enclosed 0) (sel .transmitting)))))))
+  refine ⟨w, fun p => ?_⟩
+  have splitNe {q : Premise} (hne : q ≠ .dissipative) :
+      q.Holds w ↔
+        (q.Holds w₀ ∧ q.Holds w₁ ∧ q.Holds w₂ ∧ q.Holds w₃ ∧
+          q.Holds w₄ ∧ q.Holds w₅ ∧ q.Holds w₆ ∧ q.Holds w₇) :=
+    (disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+      (iff_and_congr Iff.rfl
+        ((disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+          (iff_and_congr Iff.rfl
+            ((disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+              (iff_and_congr Iff.rfl
+                ((disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+                  (iff_and_congr Iff.rfl
+                    ((disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+                      (iff_and_congr Iff.rfl
+                        ((disjointUnion_holds_of_ne_dissipative _ _ hne).trans
+                          (iff_and_congr Iff.rfl
+                            (disjointUnion_holds_of_ne_dissipative _ _ hne))))))))))))
+  have impNe {q : Premise} (hne : q ≠ .dissipative) :
+      q.Holds w ↔
+        ((q = .dissipative → sel .dissipative = true) ∧
+          (q = .dependent → sel .dependent = true) ∧
+          (q = .balanced → sel .balanced = true) ∧
+          (q = .acting → sel .acting = true) ∧
+          (q = .taking → sel .taking = true) ∧
+          (q = .embodied → sel .embodied = true) ∧
+          (q = .counted → sel .counted = true) ∧
+          (q = .transmitting → sel .transmitting = true)) :=
+    (splitNe hne).trans
+      (iff_and_congr (if_empty_holds_of_holds_iff lossless_holds (sel .dissipative))
+        (iff_and_congr (if_empty_holds_of_holds_iff strained_holds (sel .dependent))
+          (iff_and_congr (if_empty_holds_of_holds_iff unbalanced_holds (sel .balanced))
+            (iff_and_congr (if_empty_holds_of_holds_iff scatterAt1_holds (sel .acting))
+              (iff_and_congr (if_empty_holds_of_holds_iff morsel_holds (sel .taking))
+                (iff_and_congr (if_empty_holds_of_holds_iff latent_holds (sel .embodied))
+                  (iff_and_congr (if_empty_holds_of_holds_iff multitude_holds (sel .counted))
+                    (if_empty_holds_of_holds_iff novel_holds (sel .transmitting)))))))))
+  cases p with
+  | dissipative =>
+    cases hd : sel .dissipative with
+    | false =>
+      have hnot := lossless_disjointUnion_not_dissipative encRest
+      have hw0 : w₀ = lossless := by
+        change (if sel .dissipative = true then empty else lossless) = lossless
+        rw [hd]
+        exact if_neg Bool.false_ne_true
+      exact ⟨fun hw => by
+          change w.Dissipative at hw
+          dsimp only [w] at hw
+          rw [hw0] at hw
+          exact absurd hw hnot,
+        fun h => Bool.noConfusion h⟩
+    | true =>
+      have d₀ : w₀.Dissipative := by
+        change (if sel .dissipative = true then empty else lossless).Dissipative
+        rw [if_pos hd]
+        exact empty_holds .dissipative
+      have d₁ : w₁.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) strained_holds (sel .dependent)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₂ : w₂.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) unbalanced_holds (sel .balanced)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₃ : w₃.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) scatterAt1_holds (sel .acting)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₄ : w₄.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) morsel_holds (sel .taking)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₅ : w₅.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) latent_holds (sel .embodied)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₆ : w₆.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) multitude_holds (sel .counted)).mpr
+          fun eq => Premise.noConfusion eq
+      have d₇ : w₇.Dissipative :=
+        (if_empty_holds_of_holds_iff (p := .dissipative) novel_holds (sel .transmitting)).mpr
+          fun eq => Premise.noConfusion eq
+      have dall : w.Dissipative :=
+        disjointUnion_dissipative_of d₀
+          (disjointUnion_dissipative_of d₁
+            (disjointUnion_dissipative_of d₂
+              (disjointUnion_dissipative_of d₃
+                (disjointUnion_dissipative_of d₄
+                  (disjointUnion_dissipative_of d₅
+                    (disjointUnion_dissipative_of d₆ d₇))))))
+      exact ⟨fun _ => rfl, fun _ => dall⟩
+  | dependent | balanced | acting | taking | embodied | counted | transmitting =>
+    refine (impNe (fun eq => Premise.noConfusion eq)).trans ⟨fun h => ?_, fun hb => ?_⟩
+    · first
+      | exact h.2.1 rfl
+      | exact h.2.2.1 rfl
+      | exact h.2.2.2.1 rfl
+      | exact h.2.2.2.2.1 rfl
+      | exact h.2.2.2.2.2.1 rfl
+      | exact h.2.2.2.2.2.2.1 rfl
+      | exact h.2.2.2.2.2.2.2 rfl
+    · exact ⟨fun eq => Premise.noConfusion eq,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h,
+        fun h => by first | (cases h; exact hb) | exact Premise.noConfusion h⟩
+
 end World
 
 end Becoming

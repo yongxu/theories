@@ -124,11 +124,102 @@ theorem Glues.agree {X : Contextual S K C V} {s : S} (glues : X.Glues s) : X.Agr
   match glues with
   | ⟨_, hv⟩ => fun k k' c w w' => (hv k c w).trans (hv k' c w').symm
 
-/-- **What the contexts show glues exactly where contexts agree where they meet.** -/
+/-! ### Multi-report colouring & gluing (WT Fold #1) -/
+
+/-- Two contexts conflict at configuration `s` when they both include some claim and show
+different values for it. -/
+def Conflict (s : S) (k k' : K) : Prop :=
+  ∃ c, X.within k c ∧ X.within k' c ∧ X.shows s k c ≠ X.shows s k' c
+
+theorem conflict_irrefl (s : S) (k : K) : ¬ X.Conflict s k k :=
+  fun ⟨_, _, _, diff⟩ => diff rfl
+
+theorem conflict_symm {s : S} {k k' : K} : X.Conflict s k k' → X.Conflict s k' k :=
+  fun ⟨c, wk, wk', diff⟩ => ⟨c, wk', wk, Ne.symm diff⟩
+
+/-- A palette colouring of contexts is proper at `s` when conflicting contexts receive
+distinct palette colours. -/
+def Proper {P : Type u''} (s : S) (colour : K → P) : Prop :=
+  ∀ k k', X.Conflict s k k' → colour k ≠ colour k'
+
+/-- A palette colouring of contexts is consistent at `s` when any two contexts given the
+same colour show the same value on every claim they share. Equivalent to `Proper` whenever
+value equality `DecidableEq V` is available, and constructive without it. -/
+def Consistent {P : Type u''} (s : S) (colour : K → P) : Prop :=
+  ∀ k k' c, X.within k c → X.within k' c → colour k = colour k' → X.shows s k c = X.shows s k' c
+
+theorem Consistent.proper {P : Type u''} {s : S} {colour : K → P}
+    (h : X.Consistent s colour) : X.Proper s colour :=
+  fun k k' ⟨c, wk, wk', diff⟩ same => diff (h k k' c wk wk' same)
+
+theorem Proper.consistent [DecidableEq V] {P : Type u''} {s : S} {colour : K → P}
+    (h : X.Proper s colour) : X.Consistent s colour :=
+  fun k k' c wk wk' same =>
+    match decEq (X.shows s k c) (X.shows s k' c) with
+    | isTrue eq => eq
+    | isFalse neq => absurd same (h k k' ⟨c, wk, wk', neq⟩)
+
+/-- A family of `P`-indexed reports realizes what contexts show at `s` when each context
+can read every claim within it off its assigned report. -/
+def Reports (P : Type u'') (s : S) : Prop :=
+  ∃ (colour : K → P) (report : P → C → V),
+    ∀ k c, X.within k c → report (colour k) c = X.shows s k c
+
+theorem Reports.consistent {P : Type u''} {s : S} (r : X.Reports P s) :
+    ∃ colour : K → P, X.Consistent s colour :=
+  match r with
+  | ⟨colour, report, fits⟩ =>
+    ⟨colour, fun k k' c wk wk' same =>
+      (fits k c wk).symm.trans ((congrArg (fun p => report p c) same).trans (fits k' c wk'))⟩
+
+theorem Reports.proper {P : Type u''} {s : S} (r : X.Reports P s) :
+    ∃ colour : K → P, X.Proper s colour :=
+  match r.consistent with
+  | ⟨colour, cons⟩ => ⟨colour, cons.proper⟩
+
+/-- Given a consistent palette colouring and a constructive representative picker choosing a
+context of the same colour covering each pair `(p, c)` in use, `P`-indexed reports realize
+everything the contexts show at `s`. -/
+theorem reports_of_consistent_with_picker {P : Type u''} {s : S} {colour : K → P}
+    (cons : X.Consistent s colour) (pick : P → C → K)
+    (covers : ∀ k c, X.within k c → X.within (pick (colour k) c) c ∧ colour (pick (colour k) c) = colour k) :
+    X.Reports P s :=
+  ⟨colour, fun p c => X.shows s (pick p c) c, fun k c wk =>
+    match covers k c wk with
+    | ⟨wpick, same⟩ => cons (pick (colour k) c) k c wpick wk same⟩
+
+/-- Given a proper palette colouring with decidable values and a representative picker,
+`P`-indexed reports realize everything the contexts show at `s`. -/
+theorem reports_of_proper_with_picker [DecidableEq V] {P : Type u''} {s : S} {colour : K → P}
+    (proper : X.Proper s colour) (pick : P → C → K)
+    (covers : ∀ k c, X.within k c → X.within (pick (colour k) c) c ∧ colour (pick (colour k) c) = colour k) :
+    X.Reports P s :=
+  X.reports_of_consistent_with_picker proper.consistent pick covers
+
+/-- One report (`P = Unit`) realizes all contexts iff what they show glues. -/
+theorem one_reports_iff_glues (s : S) : X.Reports Unit s ↔ X.Glues s :=
+  ⟨fun ⟨colour, report, fits⟩ =>
+    ⟨report (), fun k c wk =>
+      match colour k, fits k c wk with
+      | (), h => h.symm⟩,
+   fun ⟨v, hv⟩ => ⟨fun _ => (), fun _ => v, fun k c wk => (hv k c wk).symm⟩⟩
+
+theorem consistent_unit_iff_agree (s : S) : X.Consistent s (fun _ => ()) ↔ X.Agree s :=
+  ⟨fun h k k' c wk wk' => h k k' c wk wk' rfl, fun agree k k' c wk wk' _ => agree k k' c wk wk'⟩
+
+theorem proper_unit_iff_agree [DecidableEq V] (s : S) : X.Proper s (fun _ => ()) ↔ X.Agree s :=
+  ⟨fun h => (X.consistent_unit_iff_agree s).mp h.consistent,
+   fun agree => ((X.consistent_unit_iff_agree s).mpr agree).proper⟩
+
+/-- **What the contexts show glues exactly where contexts agree where they meet.**
+Derived from `one_reports_iff_glues`, `reports_of_consistent_with_picker` (`P = Unit`), and
+`consistent_unit_iff_agree`. -/
 theorem glues_iff_agree (home : C → K) (covers : ∀ c, X.within (home c) c) (s : S) :
     X.Glues s ↔ X.Agree s :=
   ⟨Glues.agree, fun agree =>
-    ⟨fun c => X.shows s (home c) c, fun k c w => agree k (home c) c w (covers c)⟩⟩
+    (X.one_reports_iff_glues s).mp
+      (X.reports_of_consistent_with_picker ((X.consistent_unit_iff_agree s).mpr agree)
+        (fun _ c => home c) fun _ c _ => ⟨covers c, rfl⟩)⟩
 
 /-! ## Frames -/
 
