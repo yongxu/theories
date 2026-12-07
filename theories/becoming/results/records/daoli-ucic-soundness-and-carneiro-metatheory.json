@@ -353,12 +353,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/daoli-ucic-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "42456982e17e783a23d701a142afc06a5dab463875aed5b138104dc529ccaf83"
+      "sha256": "52aee307ae00b6c20c71dfedb7846627b22aa19a946465076067e490fc38a3b7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/verify_daoli_ucic.py",
       "role": "integration",
-      "sha256": "51de819bf804275c68f9efaa55dcc58de0de792b5090c8eff3ad5e87aa4d7743"
+      "sha256": "8e0fd98921e7d66ef10e43e3427361f1ba4db5af142cbb8dbec4917aa2dcb94a"
     },
     {
       "path": "experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md",

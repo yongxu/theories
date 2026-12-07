@@ -201,7 +201,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/check_interface_bits.py",
       "role": "integration",
-      "sha256": "4f494582e8054f8807aaf56cdd4143cd4e8159c1adbf30bdad64378502878d41"
+      "sha256": "7d2dd1596e64757de933a5f7cb726af889931559b11e3b114fea01b8f333c86a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/interface-bits/interface-bits-verification.json",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the gap below the Perron root: one spread contraction gives settling, dominance and simplicity for positive matrices, and dominance for primitive ones.
+"""Check the periphery module on the gap below the Perron root: one spread contraction gives settling, dominance and simplicity for positive matrices, and dominance for primitive ones (supports --with-tampers).
 
 `Representation.PerronGap` imports `Representation.Perron` (and through it `Representation`, the core's `Becoming.Frequency`
 and `OperationalSpace.WillemsDissipative`), `ObservationalFidelity` and Mathlib's matrices over the reals and complex numbers, so it is compiled
@@ -47,6 +47,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'perron_gap_tampers.json',
     )
 
 

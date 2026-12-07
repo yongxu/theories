@@ -317,7 +317,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/physics/check_entropy_production.py",
       "role": "integration",
-      "sha256": "130f3969d945665948e9954fde797ca5da023e660e99cc37838141ce5581a6c9"
+      "sha256": "763a94a2c6f5c03978b8142ffa773e66af35d6b27bfc4ce96daa37566e768b10"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Flow.lean",

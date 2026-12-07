@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the linear internal model: a controller that generates the needed input carries the exosystem's observed modes.
+"""Check the periphery module on the linear internal model: a controller that generates the needed input carries the exosystem's observed modes (supports --with-tampers).
 
 `LinearInternalModel` imports only Mathlib (linear maps over a field, polynomials, minimal polynomials and eigenvalues), so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'linear_internal_model_tampers.json',
     )
 
 

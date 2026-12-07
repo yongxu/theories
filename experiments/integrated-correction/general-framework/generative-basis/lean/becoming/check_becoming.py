@@ -118,7 +118,7 @@ CORE = ["Becoming.Grammar", "Becoming.GrammarWitnesses", "Becoming.GrammarReadin
         "Becoming.Arising", "Becoming.Flow", "Becoming.LevelsRelated", "Becoming.Stock", "Becoming.Change", "Becoming.Population",
         "Becoming.Identity", "Becoming.Persistence", "Becoming.ContinuedClasses", "Becoming.RelationalIdentity", "Becoming.WorldRepresentation", "Becoming.ProcessRepresentation", "Becoming.Wholes", "Becoming.Dissipation", "Becoming.Locality",
         "Becoming.Seeking", "Becoming.Roles", "Becoming.LabelledRoles",
-        "Becoming.Reserve", "Becoming.Evolution", "Becoming.Capture", "Becoming.SelectionTerm", "Becoming.Reproduction", "Becoming.SelectionLevels", "Becoming.GroupEnding", "Becoming.RootForms", "Becoming.RootForms.Occurrences", "Becoming.RootForms.Processes", "Becoming.RootForms.Persistence", "Becoming.Founding", "Becoming.Drift", "Becoming.Space",
+        "Becoming.Reserve", "Becoming.Evolution", "Becoming.Capture", "Becoming.SelectionTerm", "Becoming.Reproduction", "Becoming.SelectionLevels", "Becoming.GroupEnding", "Becoming.RootForms", "Becoming.RootForms.Occurrences", "Becoming.RootForms.Processes", "Becoming.RootForms.Persistence", "Becoming.RootForms.Connected", "Becoming.RootForms.BoundariesAndCensus", "Becoming.Founding", "Becoming.Drift", "Becoming.Space",
         "Becoming.Premises", "Becoming.Sampling", "Becoming.Tower",
         "Becoming.Openness", "Becoming.Decidedness", "Becoming.Refinement", "Becoming.ControlKernel", "Becoming.ObservedControl", "Becoming.RisingIteration", "Becoming.CensusTable", "Becoming.Counting", "Becoming.Standing", "Becoming.Resolution", "Becoming.Amounts", "Becoming.LeastLoss", "Becoming.WholeAmounts", "Becoming.InAmounts", "Becoming.Entropy", "Becoming.SelectionPace", "Becoming.Units", "Becoming.Imbalance", "Becoming.Continuity", "Becoming.GaleNetwork",
         "Becoming.Continuation", "Becoming.RenewalFlow", "Becoming.Admission", "Becoming.Exclusion", "Becoming.Exhaustion",
@@ -4465,12 +4465,6 @@ def discover_spine_graph(index, lean_root=None):
         raise VerificationError(
             f"lean-architecture.json missing layers['L1-discrete'].lake_libs in {lean_root}"
         )
-    foundation = [lib for lib in l1_libs if lib not in {"Becoming", "BecomingKernel", "BecomingSpine"}]
-    if not foundation:
-        raise VerificationError(
-            f"lean-architecture.json layers['L1-discrete'].lake_libs yielded no foundation modules in {lean_root}"
-        )
-
     kernel_entry = libs.get("BecomingKernel")
     kernel_roots = kernel_entry.get("roots") if isinstance(kernel_entry, dict) else None
     if not isinstance(kernel_roots, list) or not kernel_roots:
@@ -4489,6 +4483,16 @@ def discover_spine_graph(index, lean_root=None):
         raise VerificationError(f"Becoming roots missing from module index: {missing_becoming}")
     full_closure = closure(index, becoming_roots)
     becoming_imports = imports_of(index[becoming_roots[0]][0].read_bytes())
+
+    full_closure_set = set(full_closure)
+    foundation = [
+        lib for lib in l1_libs
+        if lib not in {"Becoming", "BecomingKernel", "BecomingSpine"} and lib in full_closure_set
+    ]
+    if not foundation:
+        raise VerificationError(
+            f"lean-architecture.json layers['L1-discrete'].lake_libs yielded no foundation modules in {lean_root}"
+        )
 
     foundation_set = set(foundation)
     instances = [m for m in INSTANCES if m in full_closure]

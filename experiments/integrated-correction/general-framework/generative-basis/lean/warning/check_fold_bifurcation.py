@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the fold step's two rests, where they meet, and the passage past them.
+"""Check the periphery module on the fold step's two rests, where they meet, and the passage past them (supports --with-tampers).
 
 `FoldBifurcation` imports `SlowingDown` and, through it, the core's `Becoming.RegimeMargin` and Mathlib's
 reals, derivatives and limits, so it is compiled with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'fold_bifurcation_tampers.json',
     )
 
 

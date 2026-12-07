@@ -425,14 +425,14 @@
   {
    "home": "theories/becoming/chapters/08-METHOD.md",
    "anchor": "r-one-root-to-its-edge",
-   "text": "Twelve are under a stated hypothesis",
-   "zh": "十二项在一个所述的假设之下"
+   "text": "Nineteen are under a stated hypothesis",
+   "zh": "十九项在一个所述的假设之下"
   },
   {
    "home": "theories/becoming/chapters/08-METHOD.md",
    "anchor": "r-one-root-to-its-edge",
-   "text": "Six are counting, below the grammar. The other 83 stand at a named distance, each with its reason: 18 connected, reaching grammar theorems without being declared a case of one",
-   "zh": "六项为计数，位于文法以下。其余 83 项处于一个指明的距离，各有其理由：18 项相连，达到文法之律，却未被宣告为其中某一条的情形"
+   "text": "Six are counting, below the grammar. The other 76 stand at a named distance, each with its reason: 16 connected, reaching grammar theorems without being declared a case of one",
+   "zh": "六项为计数，位于文法以下。其余 76 项处于一个指明的距离，各有其理由：16 项相连，达到文法之律，却未被宣告为其中某一条的情形"
   },
   {
    "home": "theories/becoming/chapters/08-METHOD.md",
@@ -460,8 +460,8 @@
   }
  ],
  "standing": {
-  "en": "Places of the 117 central declarations against the edge of one root (08 §7): 16 derived, each a case of grammar theorems · 12 under a stated hypothesis · 6 counting, below the grammar · 83 at a named distance, each with its reason",
-  "zh": "117 项核心声明相对于根之边的位置（08 §7）：16 项推导而得，各为文法之律的一个情形 · 12 项在一个所述的假设之下 · 6 项为计数，位于文法以下 · 83 项处于一个指明的距离，各有其理由",
+  "en": "Places of the 117 central declarations against the edge of one root (08 §7): 16 derived, each a case of grammar theorems · 19 under a stated hypothesis · 6 counting, below the grammar · 76 at a named distance, each with its reason",
+  "zh": "117 项核心声明相对于根之边的位置（08 §7）：16 项推导而得，各为文法之律的一个情形 · 19 项在一个所述的假设之下 · 6 项为计数，位于文法以下 · 76 项处于一个指明的距离，各有其理由",
   "counts": [
    [
     "117",
@@ -474,9 +474,9 @@
     "Sixteen are derived, each a case of grammar theorems, through bridges checked in Lean as equivalences and support the review reads where a row has them"
    ],
    [
-    "12",
+    "19",
     "theories/becoming/chapters/08-METHOD.md",
-    "Twelve are under a stated hypothesis"
+    "Nineteen are under a stated hypothesis"
    ],
    [
     "6",
@@ -484,17 +484,17 @@
     "Six are counting, below the grammar"
    ],
    [
-    "83",
+    "76",
     "theories/becoming/chapters/08-METHOD.md",
-    "The other 83 stand at a named distance"
+    "The other 76 stand at a named distance"
    ]
   ],
   "counts_zh": {
    "117": "117 项不同的核心声明，各有一个相对于根之边的位置",
    "16": "十六项推导而得，各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）",
-   "12": "十二项在一个所述的假设之下",
+   "19": "十九项在一个所述的假设之下",
    "6": "六项为计数，位于文法以下",
-   "83": "其余 83 项处于一个指明的距离"
+   "76": "其余 76 项处于一个指明的距离"
   }
  },
  "laws_zh": {

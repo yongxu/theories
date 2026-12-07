@@ -242,25 +242,24 @@ def audit_source_hygiene(mod: str, src_path: Path) -> list[dict[str, str]]:
 
 
 def _lake_lean_env(work: Path) -> dict[str, str]:
-    """Obtain LEAN_PATH from `lake env` in LEAN_ROOT and prepend `work` (Slot 11 only)."""
-    lake_bin = str(mc.DEFAULT_LEAN.parent / "lake") if mc.DEFAULT_LEAN.is_file() else shutil.which("lake")
-    mc.require(bool(lake_bin), "lake binary not found")
-    proc = subprocess.run(
-        [str(lake_bin), "env", "printenv", "LEAN_PATH"],
-        cwd=LEAN_ROOT,
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    mc.require(proc.returncode == 0, f"lake env printenv LEAN_PATH failed: {proc.stderr}")
-    base_path = proc.stdout.strip()
+    """Build LEAN_PATH directly from prebuilt common `.lake` and `module_checker.mathlib_path` (no `lake env`)."""
+    common_olean = mc.resolve_common_lean_root() / ".lake" / "build" / "lib" / "lean"
+    mpaths = mc.mathlib_path(mc.DEFAULT_MATHLIB_REVISION, mc.TOOLCHAIN)
+    parts = [str(work)]
+    if common_olean.is_dir() and str(common_olean) not in parts:
+        parts.append(str(common_olean))
+    parts.extend(str(p) for p in mpaths)
     env = dict(os.environ)
-    env["LEAN_PATH"] = f"{work}:{base_path}" if base_path else str(work)
+    env["LEAN_PATH"] = ":".join(parts)
     env["LEAN_NUM_THREADS"] = os.environ.get("LEAN_NUM_THREADS", "1")
     return env
 
 
-def _compile_and_audit(registries: dict[str, list[dict[str, str]]]) -> tuple[dict[str, dict], list[dict]]:
+def _compile_and_audit(
+    registries: dict[str, list[dict[str, str]]],
+    *,
+    with_tampers: bool = False,
+) -> tuple[dict[str, dict], list[dict], int]:
     lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean"))
     mc.require(bool(lean_bin), "Lean binary not found")
 
@@ -383,7 +382,28 @@ def _compile_and_audit(registries: dict[str, list[dict[str, str]]]) -> tuple[dic
         for req in REQUIRED_DECLARATIONS:
             mc.require(req in all_audited_decls, f"Missing required declaration: {req}")
 
-    return per_module, modules_list
+        tamper_count = 0
+        if with_tampers:
+            tamper_env = {
+                **os.environ,
+                "BECOMING_OLEAN_ROOT": str(work),
+                "BECOMING_SKIP_RECEIPT_TEST": "1",
+            }
+            tp = subprocess.run(
+                [sys.executable, "-B", "-O", str(HERE / "test_continuous_concept_emergence_tampers.py")],
+                cwd=str(HERE),
+                env=tamper_env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            mc.require(
+                tp.returncode == 0,
+                f"test_continuous_concept_emergence_tampers.py failed:\n{tp.stdout}\n{tp.stderr}",
+            )
+            tamper_count = 9
+
+    return per_module, modules_list, tamper_count
 
 
 def verify_existing_receipt(receipt_path: Path, registries: dict[str, list[dict[str, str]]]) -> dict:
@@ -441,6 +461,11 @@ def main() -> None:
         action="store_true",
         help="Validate source hygiene, import allowlists, Firewall signatures, required declarations, and path safety without recompiling (EXACT_LEAN=0).",
     )
+    parser.add_argument(
+        "--with-tampers",
+        action="store_true",
+        help="Run negative tamper suite including live Lean semantic rejection against compiled workspace.",
+    )
     args = parser.parse_args()
 
     audit_no_bare_asserts(Path(__file__).resolve())
@@ -497,7 +522,7 @@ def main() -> None:
         }))
         return
 
-    per_module, modules_list = _compile_and_audit(registries)
+    per_module, modules_list, tamper_count = _compile_and_audit(registries, with_tampers=args.with_tampers)
 
     source_paths = {
         mod: str(SOURCE_MAP[mod].relative_to(LEAN_ROOT))
@@ -527,6 +552,8 @@ def main() -> None:
         "toolchain": mc.TOOLCHAIN,
         "utc": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ"),
         "python_optimize": not __debug__,
+        "tampers_checked": args.with_tampers,
+        "tamper_count": tamper_count,
         "scope": (
             "Row CCE1 (Wave B1, ContinuousConceptEmergence): L1 0-axiom Init-only "
             "StageBoundaryCore (abstract HistorySplitBridge & ContinuousSignalMonitor interfaces, "

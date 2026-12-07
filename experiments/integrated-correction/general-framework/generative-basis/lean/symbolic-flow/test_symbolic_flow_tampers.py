@@ -44,7 +44,7 @@ import check_becoming as core  # noqa: E402
 import check_symbolic_flow as csf  # noqa: E402
 import module_checker as mc  # noqa: E402
 
-OLEAN_ROOT = LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+OLEAN_ROOT = Path(os.environ.get("BECOMING_OLEAN_ROOT") or (LEAN_ROOT / ".lake" / "build" / "lib" / "lean"))
 TIMEOUT = int(os.environ.get("LEAN_TIMEOUT", "240"))
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Mathlib periphery module `SurvivalDistinguishability`.
+"""Check the Mathlib periphery module `SurvivalDistinguishability` (supports --with-tampers).
 
 AI-written (24 November 2026).
 
@@ -42,6 +42,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='L2-continuous',
         package='BecomingMath',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

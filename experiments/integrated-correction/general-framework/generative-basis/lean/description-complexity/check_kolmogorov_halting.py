@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on diagonal halting for Mathlib's partial recursive codes and the halting of a code universal under the length-first pairing.
+"""Check the periphery module on diagonal halting for Mathlib's partial recursive codes and the halting of a code universal under the length-first pairing (supports --with-tampers).
 
 `KolmogorovHalting` imports `Mathlib.Computability.RE`, `KolmogorovPairing` and the core's `Becoming.HaltingGap`, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'kolmogorov_halting_tampers.json',
     )
 
 

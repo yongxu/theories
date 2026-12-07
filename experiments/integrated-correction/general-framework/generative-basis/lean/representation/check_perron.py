@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on Perron certificates: the rate of a nonnegative web read off a positive profile.
+"""Check the periphery module on Perron certificates: the rate of a nonnegative web read off a positive profile (supports --with-tampers).
 
 `Representation.Perron` imports `Representation` (and through it the core's `Becoming.Frequency`),
 `OperationalSpace.WillemsDissipative` and Mathlib's matrices, normed spaces and the standard simplex, so it is
@@ -47,6 +47,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'perron_tampers.json',
     )
 
 

@@ -1,0 +1,1701 @@
+{
+  "schema_version": 3,
+  "package": "CausalContinuumPreGeometry",
+  "bridge_module": "CausalContinuumPreGeometry",
+  "row": "CFP11A",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261207T112042.991131Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CausalContinuumPreGeometry` (`CFP11A`) across three zero-axiom Init-only L1 submodules (`KleitmanRothschildSuppression`, `DiscreteLorentzianLengthSpace`, `CoarseGrainingStability`) plus root synthesis module (`CausalContinuumPreGeometry.lean`). Formalizes the constructive 3-layer Kleitman-Rothschild poset `krPoset m` (size `4 * m`), height-3 upper bound (`krPoset_height_le_three`), quadratic link density `linkCount = 4 * m * m` (`krPoset_link_count_quadratic`) violating every linear area-law cut budget once `m > c` (`krPoset_violates_area_law_cut_budget`), 2D diamond grid `diamondGrid2D m` with `linkCount <= 2 * size`, matched-size `4 * n * n` action gap (`kr_vs_manifold_action_gap`), and exclusion of `krPoset` from `Becoming.Viability.Kernel` (`kr_excluded_from_area_law_viability_kernel`); abstract `DiscreteLorentzianSpace` and longest-chain proper-time instance `causalPosetToLorentzian` from any `CausalPoset`, strictly monotone `TimeFunc`, and constructive Bellman-Ford discrete Sormani-Vega `nullDist` satisfying `nullDist_self`, `nullDist_symm`, `nullDist_triangle`, and `nullDist_causal_eq_time_diff`; causal RG morphisms `CausalRGMorphism` preserving reverse triangle inequality and `Becoming.Viability.Kernel` / `Modal.Gfp`, `agree_refutes_closed_cert` KR height obstruction (`coarse_graining_kr_height_obstruction`), and two-sided discrete Alexandrov non-collapsing volume sandwiches under local doubling bounds; plus Boundary 1 (`FinitePrefixFirewall`) and Boundary 2 (`Becoming.Kernel.Modal.ParamIndep` / `Becoming.Significance`). Not proved & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only models and never establish continuum 4D Lorentzian manifold emergence, Gromov-Hausdorff / Sormani-Vega continuum convergence in `R`, or empirical correspondence to physical quantum gravity; finite causal-growth or size-only prefixes never certify eternal viability (`验 ⊭`); and discrete pregeometry dynamics never entails normative choice (`独 ⊭`).",
+  "source_paths": {
+    "CausalContinuumPreGeometry.KleitmanRothschildSuppression": "causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean",
+    "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace": "causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean",
+    "CausalContinuumPreGeometry.CoarseGrainingStability": "causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean",
+    "CausalContinuumPreGeometry": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean"
+  },
+  "source_sha256": {
+    "CausalContinuumPreGeometry.KleitmanRothschildSuppression": "ff4fbf9d08cfd1bad6506b889d2741c91e53dab374cf09beff27eef0fcdc77f7",
+    "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace": "1d1a56229a1ea809fca02358506fb61bac6c07b5ae9f3549723ec4b4907d99f7",
+    "CausalContinuumPreGeometry.CoarseGrainingStability": "b4a2b264605dcc5c82873ee853876aa1d27565c7341be3cb2ac93134ab4fbaae",
+    "CausalContinuumPreGeometry": "9dc854c332d0377df3d1e03b6065932f093f10a389f9af159f11e8668e433e15"
+  },
+  "modules": [
+    {
+      "module": "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/KleitmanRothschildSuppression.lean",
+      "sha256": "ff4fbf9d08cfd1bad6506b889d2741c91e53dab374cf09beff27eef0fcdc77f7",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 607,
+      "total_env_constants": 64,
+      "authored_theorem_count": 29,
+      "authored_def_and_type_count": 13,
+      "compiler_helper_count": 22,
+      "authored_theorems": {
+        "CausalContinuumPreGeometry.areaLaw_regulated_kernel_contains_diamond": [],
+        "CausalContinuumPreGeometry.diamondGrid2D_link_candidates": [],
+        "CausalContinuumPreGeometry.diamondGrid2D_link_count_le": [],
+        "CausalContinuumPreGeometry.grid_coord_lt": [],
+        "CausalContinuumPreGeometry.grid_mod_mul_add": [],
+        "CausalContinuumPreGeometry.grid_pair_lt": [],
+        "CausalContinuumPreGeometry.grid_witness_between": [],
+        "CausalContinuumPreGeometry.krLayer_le_two": [],
+        "CausalContinuumPreGeometry.krLayer_one_iff": [],
+        "CausalContinuumPreGeometry.krLayer_two_iff": [],
+        "CausalContinuumPreGeometry.krLayer_zero_iff": [],
+        "CausalContinuumPreGeometry.krPoset_alexandrov_pos_02": [],
+        "CausalContinuumPreGeometry.krPoset_alexandrov_zero_01": [],
+        "CausalContinuumPreGeometry.krPoset_alexandrov_zero_12": [],
+        "CausalContinuumPreGeometry.krPoset_height_le_three": [],
+        "CausalContinuumPreGeometry.krPoset_link_count_quadratic": [],
+        "CausalContinuumPreGeometry.krPoset_link_for_bottom": [],
+        "CausalContinuumPreGeometry.krPoset_link_for_mid": [],
+        "CausalContinuumPreGeometry.krPoset_link_for_top": [],
+        "CausalContinuumPreGeometry.krPoset_violates_area_law_cut_budget": [],
+        "CausalContinuumPreGeometry.kr_excluded_from_area_law_viability_kernel": [],
+        "CausalContinuumPreGeometry.kr_vs_manifold_action_gap": [],
+        "CausalContinuumPreGeometry.one_le_sumUpTo_of_witness": [],
+        "CausalContinuumPreGeometry.sumUpTo_const_true": [],
+        "CausalContinuumPreGeometry.sumUpTo_le_const_mul": [],
+        "CausalContinuumPreGeometry.sumUpTo_le_one_of_unique": [],
+        "CausalContinuumPreGeometry.sumUpTo_le_two_of_two_candidates": [],
+        "CausalContinuumPreGeometry.sumUpTo_mask_congr": [],
+        "CausalContinuumPreGeometry.sumUpTo_split": []
+      },
+      "authored_defs": {
+        "CausalContinuumPreGeometry.AreaLawGuard": [],
+        "CausalContinuumPreGeometry.areaLawRegulatedProcess": [],
+        "CausalContinuumPreGeometry.diamondGrid2D": [],
+        "CausalContinuumPreGeometry.gridRel": [],
+        "CausalContinuumPreGeometry.krLayer": [],
+        "CausalContinuumPreGeometry.krPoset": [],
+        "CausalContinuumPreGeometry.krRel": [],
+        "CausalContinuumPreGeometry.linkCount": [],
+        "CausalContinuumPreGeometry.one_le_sumUpTo_of_witness._f": [],
+        "CausalContinuumPreGeometry.sumUpTo_const_true._f": [],
+        "CausalContinuumPreGeometry.sumUpTo_le_const_mul._f": [],
+        "CausalContinuumPreGeometry.sumUpTo_le_one_of_unique._f": [],
+        "CausalContinuumPreGeometry.sumUpTo_split._f": []
+      },
+      "declarations": [
+        {
+          "name": "CausalContinuumPreGeometry.areaLaw_regulated_kernel_contains_diamond",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.diamondGrid2D_link_candidates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.diamondGrid2D_link_count_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.grid_coord_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.grid_mod_mul_add",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.grid_pair_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.grid_witness_between",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krLayer_le_two",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krLayer_one_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krLayer_two_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krLayer_zero_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_alexandrov_pos_02",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_alexandrov_zero_01",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_alexandrov_zero_12",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_height_le_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_link_count_quadratic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_link_for_bottom",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_link_for_mid",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_link_for_top",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset_violates_area_law_cut_budget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.kr_excluded_from_area_law_viability_kernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.kr_vs_manifold_action_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.one_le_sumUpTo_of_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_const_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_le_const_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_le_one_of_unique",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_le_two_of_two_candidates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_mask_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.AreaLawGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.areaLawRegulatedProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.diamondGrid2D",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.gridRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krLayer",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krPoset",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.krRel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.linkCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.one_le_sumUpTo_of_witness._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_const_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_le_const_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_le_one_of_unique._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.sumUpTo_split._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/DiscreteLorentzianLengthSpace.lean",
+      "sha256": "1d1a56229a1ea809fca02358506fb61bac6c07b5ae9f3549723ec4b4907d99f7",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 607,
+      "total_env_constants": 261,
+      "authored_theorem_count": 55,
+      "authored_def_and_type_count": 112,
+      "compiler_helper_count": 94,
+      "authored_theorems": {
+        "CausalContinuumPreGeometry.CausalMesh.complete": [],
+        "CausalContinuumPreGeometry.CausalMesh.eqBool_iff": [],
+        "CausalContinuumPreGeometry.CausalMesh.precBool_iff": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec_irrefl": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec_trans": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.rev_triangle": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau_diag": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau_pos_of_prec": [],
+        "CausalContinuumPreGeometry.PosetEvent.lt": [],
+        "CausalContinuumPreGeometry.TimeFunc.strict_mono": [],
+        "CausalContinuumPreGeometry.chainIter_complete": [],
+        "CausalContinuumPreGeometry.chainIter_mono": [],
+        "CausalContinuumPreGeometry.chainIter_mono_succ": [],
+        "CausalContinuumPreGeometry.chainIter_sound": [],
+        "CausalContinuumPreGeometry.findDupStep_spec": [],
+        "CausalContinuumPreGeometry.foldNatMax_attains_pos": [],
+        "CausalContinuumPreGeometry.foldNatMax_mono": [],
+        "CausalContinuumPreGeometry.isCausalChain_append": [],
+        "CausalContinuumPreGeometry.isCausalChain_distinct": [],
+        "CausalContinuumPreGeometry.isCausalChain_length_le": [],
+        "CausalContinuumPreGeometry.isCausalChain_mem_lt": [],
+        "CausalContinuumPreGeometry.isCausalChain_mem_prec": [],
+        "CausalContinuumPreGeometry.isCausalChain_prec": [],
+        "CausalContinuumPreGeometry.isDistinctBool_true_iff": [],
+        "CausalContinuumPreGeometry.listLengthAppend": [],
+        "CausalContinuumPreGeometry.longestChainTau_ge_chain": [],
+        "CausalContinuumPreGeometry.memBool_true_iff": [],
+        "CausalContinuumPreGeometry.mem_buildPosetEvents": [],
+        "CausalContinuumPreGeometry.natDist_eq_sub_of_lt": [],
+        "CausalContinuumPreGeometry.natDist_le_pathNullLen": [],
+        "CausalContinuumPreGeometry.natDist_self": [],
+        "CausalContinuumPreGeometry.natDist_symm": [],
+        "CausalContinuumPreGeometry.natDist_triangle": [],
+        "CausalContinuumPreGeometry.natMax_cases": [],
+        "CausalContinuumPreGeometry.natMin_cases": [],
+        "CausalContinuumPreGeometry.natMin_foldr_attains_lt": [],
+        "CausalContinuumPreGeometry.natMin_foldr_le_init": [],
+        "CausalContinuumPreGeometry.natMin_foldr_le_of_mem": [],
+        "CausalContinuumPreGeometry.nullDistDP_le_path": [],
+        "CausalContinuumPreGeometry.nullDistDP_le_sentinel": [],
+        "CausalContinuumPreGeometry.nullDistDP_mono": [],
+        "CausalContinuumPreGeometry.nullDistDP_mono_succ": [],
+        "CausalContinuumPreGeometry.nullDistDP_sound": [],
+        "CausalContinuumPreGeometry.nullDist_causal_eq_time_diff": [],
+        "CausalContinuumPreGeometry.nullDist_le_of_path": [],
+        "CausalContinuumPreGeometry.nullDist_self": [],
+        "CausalContinuumPreGeometry.nullDist_symm": [],
+        "CausalContinuumPreGeometry.nullDist_triangle": [],
+        "CausalContinuumPreGeometry.posetEvent_ext": [],
+        "CausalContinuumPreGeometry.splitAfterDup_spec": [],
+        "CausalContinuumPreGeometry.zigzag_append": [],
+        "CausalContinuumPreGeometry.zigzag_rev": [],
+        "CausalContinuumPreGeometry.zigzag_rev_aux": [],
+        "CausalContinuumPreGeometry.zigzag_shortcut": [],
+        "CausalContinuumPreGeometry.zigzag_shortcut_aux": []
+      },
+      "authored_defs": {
+        "CausalContinuumPreGeometry.CausalMesh": [],
+        "CausalContinuumPreGeometry.CausalMesh._sizeOf_1": [],
+        "CausalContinuumPreGeometry.CausalMesh._sizeOf_inst": [],
+        "CausalContinuumPreGeometry.CausalMesh.casesOn": [],
+        "CausalContinuumPreGeometry.CausalMesh.eqBool": [],
+        "CausalContinuumPreGeometry.CausalMesh.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.CausalMesh.mk.noConfusion": [],
+        "CausalContinuumPreGeometry.CausalMesh.noConfusion": [],
+        "CausalContinuumPreGeometry.CausalMesh.nodes": [],
+        "CausalContinuumPreGeometry.CausalMesh.precBool": [],
+        "CausalContinuumPreGeometry.CausalMesh.recOn": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.X": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace._sizeOf_1": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace._sizeOf_inst": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.casesOn": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.mk.noConfusion": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.noConfusion": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.recOn": [],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau": [],
+        "CausalContinuumPreGeometry.IsCausalChain": [],
+        "CausalContinuumPreGeometry.IsCausalChain._f": [],
+        "CausalContinuumPreGeometry.IsCausalChain._sunfold": [],
+        "CausalContinuumPreGeometry.IsCausalChain._unsafe_rec": [],
+        "CausalContinuumPreGeometry.PosetEvent": [],
+        "CausalContinuumPreGeometry.PosetEvent._sizeOf_1": [],
+        "CausalContinuumPreGeometry.PosetEvent._sizeOf_inst": [],
+        "CausalContinuumPreGeometry.PosetEvent.casesOn": [],
+        "CausalContinuumPreGeometry.PosetEvent.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.PosetEvent.mk.noConfusion": [],
+        "CausalContinuumPreGeometry.PosetEvent.noConfusion": [],
+        "CausalContinuumPreGeometry.PosetEvent.recOn": [],
+        "CausalContinuumPreGeometry.PosetEvent.val": [],
+        "CausalContinuumPreGeometry.TimeFunc": [],
+        "CausalContinuumPreGeometry.TimeFunc._sizeOf_1": [],
+        "CausalContinuumPreGeometry.TimeFunc._sizeOf_inst": [],
+        "CausalContinuumPreGeometry.TimeFunc.casesOn": [],
+        "CausalContinuumPreGeometry.TimeFunc.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.TimeFunc.mk.noConfusion": [],
+        "CausalContinuumPreGeometry.TimeFunc.noConfusion": [],
+        "CausalContinuumPreGeometry.TimeFunc.recOn": [],
+        "CausalContinuumPreGeometry.TimeFunc.val": [],
+        "CausalContinuumPreGeometry.ZigzagPath": [],
+        "CausalContinuumPreGeometry.ZigzagPath._f": [],
+        "CausalContinuumPreGeometry.ZigzagPath._sunfold": [],
+        "CausalContinuumPreGeometry.ZigzagPath._unsafe_rec": [],
+        "CausalContinuumPreGeometry.buildPosetEvents": [],
+        "CausalContinuumPreGeometry.buildPosetEvents._f": [],
+        "CausalContinuumPreGeometry.buildPosetEvents._sunfold": [],
+        "CausalContinuumPreGeometry.buildPosetEvents._unsafe_rec": [],
+        "CausalContinuumPreGeometry.causalPosetMesh": [],
+        "CausalContinuumPreGeometry.causalPosetToLorentzian": [],
+        "CausalContinuumPreGeometry.chainIter": [],
+        "CausalContinuumPreGeometry.chainIter._f": [],
+        "CausalContinuumPreGeometry.chainIter._sunfold": [],
+        "CausalContinuumPreGeometry.chainIter._unsafe_rec": [],
+        "CausalContinuumPreGeometry.chainIter_complete._f": [],
+        "CausalContinuumPreGeometry.chainIter_mono_succ._f": [],
+        "CausalContinuumPreGeometry.chainIter_sound._f": [],
+        "CausalContinuumPreGeometry.chainStep": [],
+        "CausalContinuumPreGeometry.findDupStep": [],
+        "CausalContinuumPreGeometry.findDupStep._f": [],
+        "CausalContinuumPreGeometry.findDupStep._sunfold": [],
+        "CausalContinuumPreGeometry.findDupStep._unsafe_rec": [],
+        "CausalContinuumPreGeometry.findDupStep_spec._f": [],
+        "CausalContinuumPreGeometry.foldNatMax_attains_pos._f": [],
+        "CausalContinuumPreGeometry.foldNatMax_mono._f": [],
+        "CausalContinuumPreGeometry.isCausalChain_append._f": [],
+        "CausalContinuumPreGeometry.isCausalChain_distinct._f": [],
+        "CausalContinuumPreGeometry.isCausalChain_mem_lt._f": [],
+        "CausalContinuumPreGeometry.isCausalChain_mem_prec._f": [],
+        "CausalContinuumPreGeometry.isCausalChain_prec._f": [],
+        "CausalContinuumPreGeometry.isDistinctBool": [],
+        "CausalContinuumPreGeometry.isDistinctBool._f": [],
+        "CausalContinuumPreGeometry.isDistinctBool._sunfold": [],
+        "CausalContinuumPreGeometry.isDistinctBool._unsafe_rec": [],
+        "CausalContinuumPreGeometry.isDistinctBool_true_iff._f": [],
+        "CausalContinuumPreGeometry.listLengthAppend._f": [],
+        "CausalContinuumPreGeometry.longestChainTau": [],
+        "CausalContinuumPreGeometry.memBool": [],
+        "CausalContinuumPreGeometry.memBool._f": [],
+        "CausalContinuumPreGeometry.memBool._sunfold": [],
+        "CausalContinuumPreGeometry.memBool._unsafe_rec": [],
+        "CausalContinuumPreGeometry.memBool_true_iff._f": [],
+        "CausalContinuumPreGeometry.mem_buildPosetEvents._f": [],
+        "CausalContinuumPreGeometry.natDist": [],
+        "CausalContinuumPreGeometry.natDist_le_pathNullLen._f": [],
+        "CausalContinuumPreGeometry.natMin_foldr_attains_lt._f": [],
+        "CausalContinuumPreGeometry.natMin_foldr_le_init._f": [],
+        "CausalContinuumPreGeometry.natMin_foldr_le_of_mem._f": [],
+        "CausalContinuumPreGeometry.nullDist": [],
+        "CausalContinuumPreGeometry.nullDistDP": [],
+        "CausalContinuumPreGeometry.nullDistDP._f": [],
+        "CausalContinuumPreGeometry.nullDistDP._sunfold": [],
+        "CausalContinuumPreGeometry.nullDistDP._unsafe_rec": [],
+        "CausalContinuumPreGeometry.nullDistDP_le_path._f": [],
+        "CausalContinuumPreGeometry.nullDistDP_le_sentinel._f": [],
+        "CausalContinuumPreGeometry.nullDistDP_sound._f": [],
+        "CausalContinuumPreGeometry.nullSentinel": [],
+        "CausalContinuumPreGeometry.pathNullLen": [],
+        "CausalContinuumPreGeometry.pathNullLen._f": [],
+        "CausalContinuumPreGeometry.pathNullLen._sunfold": [],
+        "CausalContinuumPreGeometry.pathNullLen._unsafe_rec": [],
+        "CausalContinuumPreGeometry.splitAfterDup": [],
+        "CausalContinuumPreGeometry.splitAfterDup._f": [],
+        "CausalContinuumPreGeometry.splitAfterDup._sunfold": [],
+        "CausalContinuumPreGeometry.splitAfterDup._unsafe_rec": [],
+        "CausalContinuumPreGeometry.splitAfterDup_spec._f": [],
+        "CausalContinuumPreGeometry.zigzag_append._f": [],
+        "CausalContinuumPreGeometry.zigzag_shortcut_aux._f": []
+      },
+      "declarations": [
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.eqBool_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.precBool_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec_irrefl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec_trans",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.rev_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau_diag",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau_pos_of_prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.strict_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_complete",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_mono_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.foldNatMax_attains_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.foldNatMax_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_distinct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_length_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_mem_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_mem_prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_prec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.listLengthAppend",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.longestChainTau_ge_chain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.mem_buildPosetEvents",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_eq_sub_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_le_pathNullLen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMax_cases",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_cases",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_attains_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_le_init",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_le_of_mem",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_le_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_le_sentinel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_mono_succ",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist_causal_eq_time_diff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist_le_of_path",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist_symm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.posetEvent_ext",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_append",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_rev_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_shortcut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_shortcut_aux",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.eqBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.nodes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.precBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalMesh.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.X",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.prec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.DiscreteLorentzianSpace.tau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.IsCausalChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.IsCausalChain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.IsCausalChain._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.IsCausalChain._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.PosetEvent.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.TimeFunc.val",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.ZigzagPath",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.ZigzagPath._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.ZigzagPath._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.ZigzagPath._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.buildPosetEvents",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.buildPosetEvents._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.buildPosetEvents._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.buildPosetEvents._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causalPosetMesh",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causalPosetToLorentzian",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_complete._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_mono_succ._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainIter_sound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.chainStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.findDupStep_spec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.foldNatMax_attains_pos._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.foldNatMax_mono._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_distinct._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_mem_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_mem_prec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isCausalChain_prec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.isDistinctBool_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.listLengthAppend._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.longestChainTau",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.memBool_true_iff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.mem_buildPosetEvents._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natDist_le_pathNullLen._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_attains_lt._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_le_init._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.natMin_foldr_le_of_mem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_le_path._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_le_sentinel._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullDistDP_sound._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.nullSentinel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.pathNullLen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.pathNullLen._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.pathNullLen._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.pathNullLen._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.splitAfterDup_spec._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_append._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.zigzag_shortcut_aux._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CausalContinuumPreGeometry.CausalMesh.mk.injEq": [
+          "propext"
+        ],
+        "CausalContinuumPreGeometry.DiscreteLorentzianSpace.mk.injEq": [
+          "propext"
+        ],
+        "CausalContinuumPreGeometry.PosetEvent.mk.injEq": [
+          "propext"
+        ],
+        "CausalContinuumPreGeometry.TimeFunc.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CausalContinuumPreGeometry.CoarseGrainingStability",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry/CoarseGrainingStability.lean",
+      "sha256": "b4a2b264605dcc5c82873ee853876aa1d27565c7341be3cb2ac93134ab4fbaae",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "CFP9DiscreteGaugeGravity.DynamicCausalSets",
+        "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+        "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 609,
+      "total_env_constants": 46,
+      "authored_theorem_count": 11,
+      "authored_def_and_type_count": 20,
+      "compiler_helper_count": 15,
+      "authored_theorems": {
+        "CausalContinuumPreGeometry.CausalRGMorphism.backward_lift": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.forward_sound": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.tau_sub": [],
+        "CausalContinuumPreGeometry.CoarseChainLift.lift_triple": [],
+        "CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich": [],
+        "CausalContinuumPreGeometry.causal_rg_induced_reverse_triangle": [],
+        "CausalContinuumPreGeometry.causal_rg_preserves_gfp_viability": [],
+        "CausalContinuumPreGeometry.causal_rg_preserves_reverse_triangle": [],
+        "CausalContinuumPreGeometry.coarse_graining_kr_height_obstruction": [],
+        "CausalContinuumPreGeometry.diamondGrid2D_hasFourChain": [],
+        "CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich": []
+      },
+      "authored_defs": {
+        "CausalContinuumPreGeometry.BackwardSim": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism._sizeOf_1": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism._sizeOf_inst": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.casesOn": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.mk.noConfusion": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.noConfusion": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.pi": [],
+        "CausalContinuumPreGeometry.CausalRGMorphism.recOn": [],
+        "CausalContinuumPreGeometry.CoarseChainLift": [],
+        "CausalContinuumPreGeometry.CoarseChainLift.casesOn": [],
+        "CausalContinuumPreGeometry.CoarseChainLift.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.CoarseChainLift.recOn": [],
+        "CausalContinuumPreGeometry.ForwardSim": [],
+        "CausalContinuumPreGeometry.HasFourChain": [],
+        "CausalContinuumPreGeometry.SizeOnlyAgree": [],
+        "CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich._f": [],
+        "CausalContinuumPreGeometry.rgFiberVolume": [],
+        "CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich._f": []
+      },
+      "declarations": [
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.backward_lift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.forward_sound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.tau_sub",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CoarseChainLift.lift_triple",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causal_rg_induced_reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causal_rg_preserves_gfp_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causal_rg_preserves_reverse_triangle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.coarse_graining_kr_height_obstruction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.diamondGrid2D_hasFourChain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.BackwardSim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.pi",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalRGMorphism.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CoarseChainLift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CoarseChainLift.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CoarseChainLift.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CoarseChainLift.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.ForwardSim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.HasFourChain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.SizeOnlyAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.alexandrov_doubling_volume_sandwich._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.rgFiberVolume",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.rg_alexandrov_volume_sandwich._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CausalContinuumPreGeometry.CausalRGMorphism.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CausalContinuumPreGeometry",
+      "file": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
+      "sha256": "9dc854c332d0377df3d1e03b6065932f093f10a389f9af159f11e8668e433e15",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Significance",
+        "Becoming.Viability",
+        "CausalContinuumPreGeometry.CoarseGrainingStability",
+        "CausalContinuumPreGeometry.DiscreteLorentzianLengthSpace",
+        "CausalContinuumPreGeometry.KleitmanRothschildSuppression",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 636,
+      "total_env_constants": 18,
+      "authored_theorem_count": 12,
+      "authored_def_and_type_count": 4,
+      "compiler_helper_count": 2,
+      "authored_theorems": {
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.alexandrov_sandwich": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_height_three": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_quadratic_and_gap": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_viability_excluded": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.poset_null_causal_time": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.poset_null_metric_laws": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.rg_preserves_gfp": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.rg_preserves_rev_tri": [],
+        "CausalContinuumPreGeometry.causalContinuumPreGeometryLaw_holds": [],
+        "CausalContinuumPreGeometry.cfp11a_dynamics_not_entails_normative": [],
+        "CausalContinuumPreGeometry.cfp11a_finite_prefix_never_certifies_eternal": [],
+        "CausalContinuumPreGeometry.cfp11a_pregeometry_leaves_significance_open": []
+      },
+      "authored_defs": {
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.casesOn": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.mk._flat_ctor": [],
+        "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.recOn": []
+      },
+      "declarations": [
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.alexandrov_sandwich",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_height_three",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_quadratic_and_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.kr_viability_excluded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.poset_null_causal_time",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.poset_null_metric_laws",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.rg_preserves_gfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.rg_preserves_rev_tri",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.causalContinuumPreGeometryLaw_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.cfp11a_dynamics_not_entails_normative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.cfp11a_finite_prefix_never_certifies_eternal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.cfp11a_pregeometry_leaves_significance_open",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CausalContinuumPreGeometry.CausalContinuumPreGeometryLaw.recOn",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 107,
+  "total_authored_declarations": 256
+}

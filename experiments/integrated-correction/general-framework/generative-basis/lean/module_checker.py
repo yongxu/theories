@@ -494,6 +494,22 @@ def closure(index: dict, target: str) -> list[str]:
     return order
 
 
+def resolve_common_lean_root() -> Path:
+    if (LEAN_ROOT / ".lake").is_dir():
+        return LEAN_ROOT
+    git_file = LEAN_ROOT.parents[3] / ".git"
+    if git_file.is_file():
+        txt = git_file.read_text(encoding="utf-8").strip()
+        if txt.startswith("gitdir:"):
+            gd = Path(txt.split(":", 1)[1].strip())
+            if not gd.is_absolute():
+                gd = (LEAN_ROOT.parents[3] / gd).resolve()
+            cand = gd.parent.parent.parent / "experiments/integrated-correction/general-framework/generative-basis/lean"
+            if (cand / ".lake").is_dir():
+                return cand
+    return LEAN_ROOT
+
+
 def resolve_mathlib_project() -> Path:
     env_proj = os.environ.get("SYSTEMS_MATHLIB_PROJECT")
     if env_proj:
@@ -501,6 +517,9 @@ def resolve_mathlib_project() -> Path:
     local_pkgs = LEAN_ROOT / ".lake" / "packages"
     if (LEAN_ROOT / "lake-manifest.json").is_file() and (local_pkgs / "mathlib").is_dir():
         return LEAN_ROOT
+    common_root = resolve_common_lean_root()
+    if (common_root / "lake-manifest.json").is_file() and (common_root / ".lake/packages/mathlib").is_dir():
+        return common_root
     return Path.home() / "repos/生生不息"
 
 
@@ -565,10 +584,20 @@ def run_module_check(
     strict_env_audit: bool = False,
     allow_unreceipted_deps: bool = False,
     allow_empty_target: bool = False,
+    tampers_file: Path | None = None,
+    with_tampers: bool | None = None,
     mathlib_revision: str = DEFAULT_MATHLIB_REVISION,
     toolchain: str = TOOLCHAIN,
+    argv: list[str] | None = None,
 ) -> None:
-    """Compile, axiom-audit, and write a verification receipt for one Lean module."""
+    """Compile, axiom-audit, run optional `tampers.json`, and write a verification receipt for one Lean module."""
+    if with_tampers is None:
+        parser = argparse.ArgumentParser(description=f"Verify {target} Lean 4 module (-O-safe).")
+        parser.add_argument("--with-tampers", action="store_true", help="Also run sibling tampers.json suite.")
+        parsed = parser.parse_args(argv if argv is not None else sys.argv[1:])
+        with_tampers = bool(parsed.with_tampers)
+    tamp_path = tampers_file if tampers_file is not None else (here / "tampers.json")
+
     out_receipt, out_runs = core.output_paths(receipt_path, retained_dir)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
     retained = out_runs / stamp
@@ -621,6 +650,8 @@ def run_module_check(
         "runner_sha256": runner_id,
         "source_commit": {"main": commit, "copied": sorted(copied)},
         "scope": scope,
+        "tampers_checked": False,
+        "tamper_count": 0,
     }
     steps = receipt["lean_steps"] = {
         "cache": str(core.CACHE),
@@ -830,6 +861,27 @@ def run_module_check(
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
 
+            if with_tampers:
+                require(tamp_path.is_file(), ("--with-tampers requested but tamper file missing", str(tamp_path)))
+                tamper_res = run_tamper_suite(
+                    tamp_path,
+                    here=here,
+                    package_modules=audited,
+                    zero_axiom_modules=(frozenset([target]) if set(allowed_axioms) == set(ZERO_AXIOMS) else frozenset()),
+                    isolation_rules={"allow_private": True},
+                    expect_empty_root_barrel=False,
+                    target=target,
+                    mathlib=mathlib,
+                    mathlib_revision=mathlib_revision,
+                    toolchain=toolchain,
+                    olean_root=work,
+                    lean_bin_override=lean_bin,
+                    mpaths_override=extra_paths,
+                )
+                receipt["tampers_checked"] = True
+                receipt["tamper_count"] = tamper_res["tamper_count"]
+                receipt["tamper_suite"] = tamper_res
+
         all_deps = {}
         for mod in audited:
             output = results_map[f"axiomaudit {mod}"]
@@ -901,6 +953,8 @@ def run_module_check(
         **({"environment_constants": env_summaries[target]["module_constants"]} if target in env_summaries else {}),
         "axioms": sorted({a for deps in all_deps[target].values() for a in deps}),
         "inherited_modules": len(order) - 1,
+        "tampers_checked": receipt["tampers_checked"],
+        "tamper_count": receipt["tamper_count"],
         **({"unreceipted_audited": unreceipted} if allow_unreceipted_deps else {}),
         "lean_steps_run": len(steps["ran"]),
         "lean_steps_reused": len(steps["reused"]),
@@ -1790,6 +1844,8 @@ def run_package_check(
         "runner_sha256": runner_id,
         "source_commit": {"main": commit, "copied": sorted(copied)},
         "scope": scope,
+        "tampers_checked": False,
+        "tamper_count": 0,
     }
     steps = receipt["lean_steps"] = {
         "cache": str(core.CACHE),
@@ -2011,6 +2067,27 @@ def run_package_check(
             finally:
                 core.in_serial_order(steps, sequence)
                 steps["wall_seconds"] = round(time.perf_counter() - started, 3)
+
+            if with_tampers:
+                require(tamp_path.is_file(), ("--with-tampers requested but tamper file missing", str(tamp_path)))
+                tamper_res = run_tamper_suite(
+                    tamp_path,
+                    here=here,
+                    package_modules=audited,
+                    zero_axiom_modules=(frozenset([target]) if set(allowed_axioms) == set(ZERO_AXIOMS) else frozenset()),
+                    isolation_rules={"allow_private": True},
+                    expect_empty_root_barrel=False,
+                    target=target,
+                    mathlib=mathlib,
+                    mathlib_revision=mathlib_revision,
+                    toolchain=toolchain,
+                    olean_root=work,
+                    lean_bin_override=lean_bin,
+                    mpaths_override=extra_paths,
+                )
+                receipt["tampers_checked"] = True
+                receipt["tamper_count"] = tamper_res["tamper_count"]
+                receipt["tamper_suite"] = tamper_res
 
             all_deps: dict[str, dict[str, list[str]]] = {}
             env_summaries: dict[str, dict[str, Any]] = {}

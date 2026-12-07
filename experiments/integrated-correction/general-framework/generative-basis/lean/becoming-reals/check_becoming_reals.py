@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the unified Mathlib periphery module `BecomingReals`.
+"""Check the unified Mathlib periphery module `BecomingReals` (supports --with-tampers).
 
 AI-written (Wave U5, November 2026).
 
@@ -50,6 +50,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'tampers.json',
     )
 
 

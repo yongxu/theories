@@ -764,3 +764,23 @@ roots = ["CausalMetricEquivalence"]
 name = "GravityAttractionBridge"
 srcDir = "gravity-attraction-bridge"
 roots = ["GravityAttractionBridge"]
+
+[[lean_lib]]
+name = "CausalContinuumPreGeometry"
+srcDir = "causal-continuum-pregeometry"
+roots = ["CausalContinuumPreGeometry"]
+
+[[lean_lib]]
+name = "LorentzianContinuumEmergence"
+srcDir = "lorentzian-continuum-emergence"
+roots = ["LorentzianContinuumEmergence"]
+
+[[lean_lib]]
+name = "AttentionCommonsFraming"
+srcDir = "attention-commons-framing"
+roots = ["AttentionCommonsFraming"]
+
+[[lean_lib]]
+name = "TypeIIIQNEC"
+srcDir = "typeiii-qnec"
+roots = ["TypeIIIQNEC"]
