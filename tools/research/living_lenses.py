@@ -49,8 +49,10 @@ DUP_PATTERNS: dict[str, re.Pattern[str]] = {
         r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+ParamIndep\b",
         re.MULTILINE,
     ),
+    # Exclude domain-specific `FinitePrefixAgree` relations passed directly into
+    # `Becoming.Kernel.Modal.agree_refutes_closed_cert` / `Becoming.FinitePrefixFirewall`.
     "FinitePrefix": re.compile(
-        r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+FinitePrefix\w*\b",
+        r"^\s*(?:public\s+|protected\s+)?(?:def|abbrev|structure)\s+FinitePrefix(?!Agree\b)\w*\b",
         re.MULTILINE,
     ),
 }
@@ -403,6 +405,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "QuantumFrontierFoundations",
             "QuantumMultiBody",
             "CFP9DiscreteGaugeGravity",
+            "CFP9AnalyticFrontiers",
             "UmegakiDPI",
             "InfiniteDimOperational",
             "ScaleRenormalization",
@@ -449,6 +452,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "DualGluing",
             "ProbabilityClosure",
             "CatClosure",
+            "MetamathematicalMinimalBasis",
         ],
         "razor": {
             "native_predicament_en": "Why do local step-bounded solvers fail across overlap gaps while global algebra leaps over them, why do shallow quantum circuits beat classical light cones, and how far do circuit-compression lower bounds actually reach?",

@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 137,
+  "manifest_total_modules": 139,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 121,
+    "living-lens": 123,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 54,
+  "zero_fan_in_total": 55,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -220,7 +220,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 51,
+      "fan_in": 52,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -230,7 +230,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 36,
+      "fan_in": 37,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -399,7 +399,7 @@
       "mathlib_count": 31,
       "verified_pillar_coverage": {
         "P1": 37,
-        "P2": 28,
+        "P2": 30,
         "P3": 15,
         "P4": 20
       },
@@ -474,17 +474,18 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 20,
+      "module_count": 21,
       "zero_axiom_count": 1,
-      "mathlib_count": 19,
+      "mathlib_count": 20,
       "verified_pillar_coverage": {
-        "P1": 17,
-        "P2": 17,
-        "P3": 15,
-        "P4": 11
+        "P1": 18,
+        "P2": 18,
+        "P3": 16,
+        "P4": 12
       },
       "modules": [
         "AlgebraicCancellation",
+        "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalFlowPhysics",
         "CausalSpaceProjection",
@@ -532,14 +533,14 @@
       "id": "L-computation-complexity",
       "en": "Computation, Circuits & Combinatorial Barriers",
       "zh": "计算、电路与组合复杂度壁垒",
-      "module_count": 17,
-      "zero_axiom_count": 1,
+      "module_count": 18,
+      "zero_axiom_count": 2,
       "mathlib_count": 16,
       "verified_pillar_coverage": {
-        "P1": 14,
+        "P1": 15,
         "P2": 14,
         "P3": 11,
-        "P4": 12
+        "P4": 13
       },
       "modules": [
         "CatClosure",
@@ -553,6 +554,7 @@
         "KolmogorovCodes",
         "KolmogorovHalting",
         "KolmogorovPairing",
+        "MetamathematicalMinimalBasis",
         "OverlapGapGluing",
         "PnPFrontierBridge",
         "ProbabilityClosure",
@@ -859,7 +861,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 5,
+      "fan_in": 6,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -889,7 +891,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1484,7 +1486,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 51,
+      "fan_in": 52,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1619,7 +1621,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 36,
+      "fan_in": 37,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1836,7 +1838,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 5,
       "file_count": 3,
       "direct_pillars": [
         "P3"
@@ -2822,7 +2824,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -2998,7 +3000,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-computation-complexity",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3252,7 +3254,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -3334,14 +3336,16 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 4,
-      "file_count": 8,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],
       "transitive_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],
@@ -3485,7 +3489,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3779,6 +3783,7 @@
       ],
       "transitive_pillars": [
         "P1",
+        "P2",
         "P3",
         "P4"
       ],
@@ -4067,6 +4072,59 @@
         "P2"
       ],
       "periphery_deps": []
+    },
+    {
+      "module": "MetamathematicalMinimalBasis",
+      "source": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-computation-complexity",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P4"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "CFP9AnalyticFrontiers",
+      "source": "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalSpaceProjection",
+        "ConstructiveSynthesis",
+        "InevitableLaws",
+        "OperationalSpace",
+        "OverlapGapGluing",
+        "QuantumDeepFoundations",
+        "QuantumFrontierFoundations",
+        "ScaleRenormalization",
+        "UmegakiDPI"
+      ]
     }
   ]
 }

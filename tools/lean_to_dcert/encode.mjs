@@ -296,14 +296,77 @@ export function topoClosure(byName, rootName) {
   return order;
 }
 
-export function buildDcertBundle(orderedDecls, rootName, goalMode = false) {
-  const idMap = new Map();
-  let nxt = 1;
-  for (const d of orderedDecls) {
-    idMap.set(d.name, nxt++);
+export function collectTermConsts(term, out = new Set()) {
+  const stack = [term];
+  while (stack.length > 0) {
+    const node = stack.pop();
+    if (!Array.isArray(node)) continue;
+    const tag = node[0];
+    if (tag === 'const') {
+      out.add(node[1]);
+    } else if (tag === 'pi' || tag === 'lam' || tag === 'app') {
+      stack.push(node[1], node[2]);
+    } else if (tag === 'let') {
+      stack.push(node[1], node[2], node[3]);
+    }
+  }
+  return out;
+}
+
+export function buildOwnerMap(byName) {
+  const ownerMap = new Map();
+  for (const d of byName.values()) {
+    ownerMap.set(d.name, d.name);
     if (d.kind === 'ind') {
-      for (const c of (d.ctors || [])) idMap.set(c.name, nxt++);
-      idMap.set(d.rec_name, nxt++);
+      for (const c of (d.ctors || [])) ownerMap.set(c.name, d.name);
+      if (d.rec_name) ownerMap.set(d.rec_name, d.name);
+    }
+  }
+  return ownerMap;
+}
+
+export function tyClosureSet(byName, ownerMap, rootName) {
+  const keep = new Set([rootName]);
+  const rootDecl = byName.get(rootName);
+  if (!rootDecl) return keep;
+  const refs = collectTermConsts(rootDecl.ty);
+  if (rootDecl.kind === 'ind') {
+    for (const c of (rootDecl.ctors || [])) collectTermConsts(c.ty, refs);
+  }
+  const queue = [];
+  for (const r of refs) {
+    const owner = ownerMap.get(r) || r;
+    if (byName.has(owner) && !keep.has(owner)) {
+      keep.add(owner);
+      queue.push(owner);
+    }
+  }
+  while (queue.length > 0) {
+    const cur = queue.pop();
+    const decl = byName.get(cur);
+    if (!decl) continue;
+    for (const dep of (decl.deps || [])) {
+      const owner = ownerMap.get(dep) || dep;
+      if (byName.has(owner) && !keep.has(owner)) {
+        keep.add(owner);
+        queue.push(owner);
+      }
+    }
+  }
+  return keep;
+}
+
+export function buildDcertBundle(orderedDecls, rootName, goalMode = false, externalIdMap = null) {
+  let idMap = externalIdMap;
+  if (!idMap) {
+    idMap = new Map();
+    let nxt = 1;
+    for (const d of orderedDecls) {
+      idMap.set(d.name, nxt++);
+      if (d.kind === 'ind') {
+        for (const c of (d.ctors || [])) idMap.set(c.name, nxt++);
+        idMap.set(d.rec_name, nxt++);
+      }
     }
   }
   const rootId = idMap.get(rootName);
@@ -319,26 +382,425 @@ export function buildDcertBundle(orderedDecls, rootName, goalMode = false) {
   return { bytes: w.finishWithSha256(), rootId, idMap };
 }
 
-export function buildDcertPairFromIndex(byName, rootName, goalSource = 'lean-exported') {
-  const closure = topoClosure(byName, rootName);
+export function buildDcertPairFromIndex(
+  byName,
+  rootName,
+  goalSource = 'lean-exported',
+  { opaqueNames = null, ownerMap = null } = {}
+) {
+  const rawClosure = topoClosure(byName, rootName);
+  const closure =
+    opaqueNames && opaqueNames.size > 0
+      ? rawClosure.map((d) =>
+          d.kind === 'def' && d.name !== rootName && opaqueNames.has(d.name)
+            ? { ...d, transparent: false }
+            : d
+        )
+      : rawClosure;
   const cert = buildDcertBundle(closure, rootName, false);
-  const goal = buildDcertBundle(closure, rootName, true);
+  const owners = ownerMap || buildOwnerMap(byName);
+  const keep = tyClosureSet(byName, owners, rootName);
+  const goalDecls = closure.filter((d) => keep.has(d.name));
+  const goal = buildDcertBundle(goalDecls, rootName, true, cert.idMap);
   const rootDecl = byName.get(rootName);
   return {
     certBytes: cert.bytes,
     goalBytes: goal.bytes,
     rootId: cert.rootId,
     closureSize: closure.length,
+    goalClosureSize: goalDecls.length,
     declaredStratum: rootDecl?.declared_stratum || 'S1',
     goalSource,
     twins: closure.filter((d) => d.twin_applied).map((d) => ({ name: d.name, twin: d.twin_applied })),
   };
 }
 
-export function buildDcertPair(dumpJson, rootName) {
+function termHasVar(t, target = 0) {
+  if (!Array.isArray(t)) return false;
+  const tag = t[0];
+  if (tag === 'var') return t[1] === target;
+  if (tag === 'pi' || tag === 'lam') return termHasVar(t[1], target) || termHasVar(t[2], target + 1);
+  if (tag === 'app') return termHasVar(t[1], target) || termHasVar(t[2], target);
+  if (tag === 'let') {
+    return termHasVar(t[1], target) || termHasVar(t[2], target) || termHasVar(t[3], target + 1);
+  }
+  return false;
+}
+
+function shiftTermVars(t, delta, cutoff = 0) {
+  if (!Array.isArray(t) || delta === 0) return t;
+  const tag = t[0];
+  if (tag === 'var') return t[1] >= cutoff ? ['var', t[1] + delta] : t;
+  if (tag === 'pi' || tag === 'lam') {
+    return [tag, shiftTermVars(t[1], delta, cutoff), shiftTermVars(t[2], delta, cutoff + 1), ...t.slice(3)];
+  }
+  if (tag === 'app') {
+    return ['app', shiftTermVars(t[1], delta, cutoff), shiftTermVars(t[2], delta, cutoff)];
+  }
+  if (tag === 'let') {
+    return [
+      'let',
+      shiftTermVars(t[1], delta, cutoff),
+      shiftTermVars(t[2], delta, cutoff),
+      shiftTermVars(t[3], delta, cutoff + 1),
+    ];
+  }
+  return t;
+}
+
+export function chunkLargeStructProjections(byName, chunkSz = 11) {
+  const ownerMap = buildOwnerMap(byName);
+  const candidates = [];
+  for (const d of byName.values()) {
+    if (
+      d.kind === 'ind' &&
+      (d.num_params || 0) === 0 &&
+      (d.level_params || 0) === 0 &&
+      (d.ctors || []).length === 1
+    ) {
+      candidates.push(d);
+    }
+  }
+  for (const ind of candidates) {
+    const structName = ind.name;
+    const fields = [];
+    let cur = ind.ctors[0].ty;
+    while (Array.isArray(cur) && cur[0] === 'pi') {
+      fields.push(cur[1]);
+      cur = cur[2];
+    }
+    const n = fields.length;
+    let lawStart = n;
+    for (let cand = 0; cand < n; cand++) {
+      let ok = true;
+      for (let j = cand; j < n; j++) {
+        for (let v = 0; v < j - cand; v++) {
+          if (termHasVar(fields[j], v)) {
+            ok = false;
+            break;
+          }
+        }
+        if (!ok) break;
+      }
+      if (ok) {
+        lawStart = cand;
+        break;
+      }
+    }
+    if (n - lawStart <= 12) continue;
+    if (byName.has(`${structName}._tail_0`)) continue;
+
+    const lawIndices = [];
+    for (let s = lawStart; s < n; s += chunkSz) {
+      lawIndices.push([s, Math.min(n, s + chunkSz)]);
+    }
+    const firstChunk = `${structName}._tail_0`;
+    const firstChunkAllDeps = new Set([structName]);
+    for (const dep of (ind.deps || [])) firstChunkAllDeps.add(dep);
+
+    for (let ci = lawIndices.length - 1; ci >= 0; ci--) {
+      const [start, end] = lawIndices[ci];
+      const chunkName = `${structName}._tail_${ci}`;
+      const nextChunkName = ci + 1 < lawIndices.length ? `${structName}._tail_${ci + 1}` : null;
+      const delta = lawStart - start + 1;
+
+      let tyBody = ['var', (n - start) + lawStart + 1];
+      for (let j = n - 1; j >= start; j--) {
+        tyBody = ['pi', shiftTermVars(fields[j], delta, 0), tyBody];
+      }
+      tyBody = ['pi', ['var', lawStart], tyBody];
+      for (let i = lawStart - 1; i >= 0; i--) {
+        tyBody = ['pi', fields[i], tyBody];
+      }
+      const fullTy = ['pi', ['sort', ['param', 0]], tyBody];
+
+      const localCount = end - start;
+      let valBody;
+      if (!nextChunkName) {
+        valBody = ['var', localCount];
+      } else {
+        valBody = ['const', nextChunkName, [['param', 0]]];
+        valBody = ['app', valBody, ['var', localCount + lawStart + 1]];
+        for (let i = 0; i < lawStart; i++) {
+          valBody = ['app', valBody, ['var', localCount + (lawStart - i)]];
+        }
+        valBody = ['app', valBody, ['var', localCount]];
+      }
+      for (let j = end - 1; j >= start; j--) {
+        valBody = ['lam', shiftTermVars(fields[j], delta, 0), valBody];
+      }
+      valBody = ['lam', ['var', lawStart], valBody];
+      for (let i = lawStart - 1; i >= 0; i--) {
+        valBody = ['lam', fields[i], valBody];
+      }
+      const fullVal = ['lam', ['sort', ['param', 0]], valBody];
+
+      const refSet = collectTermConsts(fullTy);
+      collectTermConsts(fullVal, refSet);
+      const depSet = new Set();
+      for (const r of refSet) {
+        const ow = ownerMap.get(r) || r;
+        if (ow !== chunkName) depSet.add(ow);
+      }
+      if (nextChunkName) depSet.add(nextChunkName);
+      for (const dep of depSet) firstChunkAllDeps.add(dep);
+
+      byName.set(chunkName, {
+        name: chunkName,
+        kind: 'def',
+        module: ind.module || 'Becoming',
+        is_target: false,
+        declared_stratum: 'S1',
+        provenance_grades: [],
+        axioms: [],
+        twin_applied: null,
+        ok: true,
+        reject_reason: null,
+        reject_bucket: null,
+        level_params: 1,
+        eff_params: 0,
+        transparent: true,
+        totality: 'Total',
+        deps: [...depSet],
+        ty: fullTy,
+        val: fullVal,
+      });
+      ownerMap.set(chunkName, chunkName);
+    }
+
+    const prefix = `${structName}.`;
+    const recName = ind.rec_name || `${structName}.rec`;
+    for (const [dname, d] of byName.entries()) {
+      if (d.kind !== 'def' || !dname.startsWith(prefix)) continue;
+      if (firstChunkAllDeps.has(dname) || /\._tail_\d+$/.test(dname)) continue;
+      if (!Array.isArray(d.val) || d.val[0] !== 'lam') continue;
+      const app3 = d.val[2];
+      if (!Array.isArray(app3) || app3[0] !== 'app') continue;
+      const app2 = app3[1];
+      if (!Array.isArray(app2) || app2[0] !== 'app') continue;
+      const app1 = app2[1];
+      if (!Array.isArray(app1) || app1[0] !== 'app') continue;
+      const recC = app1[1];
+      if (
+        !Array.isArray(recC) ||
+        recC[0] !== 'const' ||
+        recC[1] !== recName ||
+        !Array.isArray(recC[2]) ||
+        recC[2].length !== 1
+      ) {
+        continue;
+      }
+      const motive = app1[2];
+      if (!Array.isArray(motive) || motive[0] !== 'lam') continue;
+      let m = app2[2];
+      let cnt = 0;
+      while (Array.isArray(m) && m[0] === 'lam') {
+        m = m[2];
+        cnt += 1;
+      }
+      if (cnt !== n || !Array.isArray(m) || m[0] !== 'var') continue;
+      const idx = n - 1 - m[1];
+      if (idx < 0 || idx >= lawStart) continue;
+
+      const motiveLvl = recC[2][0];
+      const retAtLawStart = shiftTermVars(fields[idx], lawStart - idx, 0);
+      let newMinor = ['const', firstChunk, [motiveLvl]];
+      newMinor = ['app', newMinor, retAtLawStart];
+      for (let i = 0; i < lawStart; i++) {
+        newMinor = ['app', newMinor, ['var', lawStart - 1 - i]];
+      }
+      newMinor = ['app', newMinor, ['var', lawStart - 1 - idx]];
+      for (let i = lawStart - 1; i >= 0; i--) {
+        newMinor = ['lam', fields[i], newMinor];
+      }
+      const newVal = ['lam', d.val[1], ['app', ['app', ['app', recC, motive], newMinor], app3[2]]];
+      const refs = collectTermConsts(d.ty);
+      collectTermConsts(newVal, refs);
+      const newDeps = new Set();
+      for (const r of refs) {
+        const ow = ownerMap.get(r) || r;
+        if (ow !== dname) newDeps.add(ow);
+      }
+      newDeps.add(firstChunk);
+      byName.set(dname, { ...d, val: newVal, deps: [...newDeps] });
+    }
+  }
+}
+
+export function buildDcertPair(dumpJson, rootName, opts = {}) {
   const byName = new Map();
   for (const d of (dumpJson.decls || [])) byName.set(d.name, d);
-  return buildDcertPairFromIndex(byName, rootName, dumpJson.goal_source || 'lean-exported');
+  chunkLargeStructProjections(byName);
+  return buildDcertPairFromIndex(byName, rootName, dumpJson.goal_source || 'lean-exported', opts);
+}
+
+const PRIMITIVE_OPACITY_PREFIX_RE =
+  /^(Eq|HEq|Nat|Bool|Option|List|Prod|PProd|PLift|PULift|And|Or|Exists|Subtype|Fin|BitVec|Char|String|UInt|Int|Sum|Sigma|PSigma|Decidable|WellFounded|Acc|id|Function)\b/;
+const HELPER_OPACITY_TOKEN_RE =
+  /(^|\.)(brecOn|below|ibelow|casesOn|recOn|binductionOn|noConfusion|ctorIdx|ctorElim|_f|match_\d+)(\.|$)/;
+
+function collectOpacityCandidates(byName, closure, ownerMap, rootName) {
+  const owners = ownerMap || buildOwnerMap(byName);
+  const oneCtorInds = new Set();
+  const indCtorRefDefs = new Set();
+  for (const d of closure) {
+    if (d.kind === 'ind') {
+      if ((d.ctors || []).length === 1) oneCtorInds.add(d.name);
+      for (const c of (d.ctors || [])) {
+        for (const r of collectTermConsts(c.ty)) {
+          const ow = owners.get(r) || r;
+          indCtorRefDefs.add(ow);
+        }
+      }
+    }
+  }
+  const structFieldTypeDeps = new Set();
+  const structProjDefs = new Set();
+  for (const d of closure) {
+    if (d.kind !== 'def') continue;
+    const isSynthProj = /\._proj_\d+$/.test(d.name);
+    const dot = d.name.lastIndexOf('.');
+    const parent = dot >= 0 ? d.name.slice(0, dot) : '';
+    const isStructProj =
+      !isSynthProj &&
+      parent &&
+      oneCtorInds.has(parent) &&
+      (d.deps || []).includes(parent);
+    if (isStructProj) structProjDefs.add(d.name);
+    if (isSynthProj || isStructProj) {
+      const structPrefix = `${parent}.`;
+      for (const r of collectTermConsts(d.ty)) {
+        const ow = owners.get(r) || r;
+        if (parent && ow.startsWith(structPrefix)) structFieldTypeDeps.add(ow);
+      }
+    }
+  }
+  const allCands = [];
+  const indCands = [];
+  const nonProjIndCands = [];
+  for (const d of closure) {
+    if (d.kind !== 'def' || d.name === rootName || d.transparent === false) continue;
+    if (d.module === 'Init' || (d.module && d.module.startsWith('Init.'))) continue;
+    if (structFieldTypeDeps.has(d.name)) continue;
+    if (/\._proj_\d+$/.test(d.name) || /\._tail_\d+$/.test(d.name)) continue;
+    if (PRIMITIVE_OPACITY_PREFIX_RE.test(d.name)) continue;
+    if (HELPER_OPACITY_TOKEN_RE.test(d.name)) continue;
+    allCands.push(d.name);
+    if (indCtorRefDefs.has(d.name)) {
+      indCands.push(d.name);
+      if (!structProjDefs.has(d.name)) nonProjIndCands.push(d.name);
+    }
+  }
+  return { closure, allCands, indCands, nonProjIndCands };
+}
+
+export async function verifyTargetWithOpacityFallback(
+  verifier,
+  byName,
+  rootName,
+  {
+    goalSource = 'lean-exported',
+    declaredStratum = null,
+    budget = {},
+    exportLean = false,
+    ownerMap = null,
+    opaqueHints = null,
+  } = {}
+) {
+  const owners = ownerMap || buildOwnerMap(byName);
+  const rootDecl = byName.get(rootName);
+  const stratum = declaredStratum ?? (rootDecl?.declared_stratum || 'S1');
+
+  const tryOpaque = async (opaqueSet) => {
+    const pair = buildDcertPairFromIndex(byName, rootName, goalSource, {
+      opaqueNames: opaqueSet,
+      ownerMap: owners,
+    });
+    const res = await verifier.verifyDcert(pair.certBytes, pair.goalBytes, {
+      declaredStratum: stratum,
+      budget,
+      exportLean,
+    });
+    return { pair, res, opaqueSet };
+  };
+
+  const filterSafe = async (list, baseSafe, cap = 24) => {
+    let probes = 0;
+    const run = async (slice) => {
+      if (slice.length === 0 || probes >= cap) return null;
+      const cand = new Set(baseSafe);
+      for (const x of slice) cand.add(x);
+      probes += 1;
+      const att = await tryOpaque(cand);
+      if (att.res.ok) return att;
+      if (att.res.code !== 'E-KERNEL-TYPE-MISMATCH') {
+        for (const x of slice) baseSafe.add(x);
+        return null;
+      }
+      if (slice.length === 1) return null;
+      const mid = slice.length >> 1;
+      const leftWin = await run(slice.slice(0, mid));
+      if (leftWin) return leftWin;
+      return await run(slice.slice(mid));
+    };
+    return await run(list);
+  };
+
+  const recordWin = (att) => {
+    if (opaqueHints && att.opaqueSet) {
+      for (const n of att.opaqueSet) opaqueHints.add(n);
+    }
+    att.res.opaque_defs_count = att.opaqueSet ? att.opaqueSet.size : 0;
+    return { pair: att.pair, res: att.res };
+  };
+
+  if (opaqueHints && opaqueHints.size > 0) {
+    const rawClosure = topoClosure(byName, rootName);
+    const hintList = rawClosure
+      .filter((d) => d.kind === 'def' && d.name !== rootName && opaqueHints.has(d.name))
+      .map((d) => d.name);
+    if (hintList.length > 0) {
+      const hintAtt = await tryOpaque(new Set(hintList));
+      if (hintAtt.res.ok) return recordWin(hintAtt);
+    }
+  }
+
+  const fastPair = buildDcertPairFromIndex(byName, rootName, goalSource, { ownerMap: owners });
+  const fastRes = await verifier.verifyDcert(fastPair.certBytes, fastPair.goalBytes, {
+    declaredStratum: stratum,
+    budget,
+    exportLean,
+  });
+  if (fastRes.ok || fastRes.code !== 'E-LIMIT:MEMORY_BUDGET') {
+    return { pair: fastPair, res: fastRes };
+  }
+
+  const rawClosure = topoClosure(byName, rootName);
+  const { allCands, indCands, nonProjIndCands } = collectOpacityCandidates(
+    byName,
+    rawClosure,
+    owners,
+    rootName
+  );
+  if (allCands.length === 0) {
+    return { pair: fastPair, res: fastRes };
+  }
+
+  const nonProjSet = new Set(nonProjIndCands);
+  const indSet = new Set(indCands);
+  const stages = [
+    [nonProjIndCands, 16],
+    [indCands.filter((x) => !nonProjSet.has(x)), 24],
+    [allCands.filter((x) => !indSet.has(x)), 16],
+  ];
+  const safe = new Set();
+  for (const [list, cap] of stages) {
+    const todo = list.filter((x) => !safe.has(x));
+    if (todo.length === 0) continue;
+    const win = await filterSafe(todo, safe, cap);
+    if (win) return recordWin(win);
+  }
+  return { pair: fastPair, res: fastRes };
 }
 
 function resolveCommonDirKernelWasm() {
@@ -581,6 +1043,8 @@ async function runCli(argv) {
     let buf = Buffer.alloc(0);
     let q = Promise.resolve();
     let cachedByName = null;
+    let cachedOwnerMap = null;
+    let cachedOpaqueHints = new Set();
     let cachedGoalSource = 'lean-exported';
     const handleLine = (line) => {
       const s = line.toString('utf8').trim();
@@ -595,15 +1059,20 @@ async function runCli(argv) {
             const dump = req.dump || {};
             cachedByName = new Map();
             for (const d of (dump.decls || [])) cachedByName.set(d.name, d);
+            chunkLargeStructProjections(cachedByName);
+            cachedOwnerMap = buildOwnerMap(cachedByName);
+            cachedOpaqueHints = new Set();
             cachedGoalSource = dump.goal_source || 'lean-exported';
             out = { ok: true, count: cachedByName.size };
           } else if (req.action === 'verify_target') {
             if (!cachedByName) throw new Error('set_dump must precede verify_target');
-            const pair = buildDcertPairFromIndex(cachedByName, req.target, cachedGoalSource);
-            const res = await verifier.verifyDcert(pair.certBytes, pair.goalBytes, {
-              declaredStratum: req.declared_stratum ?? pair.declaredStratum,
+            const { pair, res } = await verifyTargetWithOpacityFallback(verifier, cachedByName, req.target, {
+              goalSource: cachedGoalSource,
+              declaredStratum: req.declared_stratum,
               budget: req.budget || {},
               exportLean: Boolean(req.export_lean),
+              ownerMap: cachedOwnerMap,
+              opaqueHints: cachedOpaqueHints,
             });
             out = {
               ...res,
@@ -623,10 +1092,13 @@ async function runCli(argv) {
               exportLean: Boolean(req.export_lean),
             });
           } else if (req.action === 'verify_dump_target') {
-            const dump = req.dump;
-            const pair = buildDcertPair(dump, req.target);
-            const res = await verifier.verifyDcert(pair.certBytes, pair.goalBytes, {
-              declaredStratum: req.declared_stratum ?? pair.declaredStratum,
+            const dump = req.dump || {};
+            const byName = new Map();
+            for (const d of (dump.decls || [])) byName.set(d.name, d);
+            chunkLargeStructProjections(byName);
+            const { pair, res } = await verifyTargetWithOpacityFallback(verifier, byName, req.target, {
+              goalSource: dump.goal_source || 'lean-exported',
+              declaredStratum: req.declared_stratum,
               budget: req.budget || {},
               exportLean: Boolean(req.export_lean),
             });
@@ -697,17 +1169,25 @@ async function runCli(argv) {
     : [opts.target || (dumpJson.targets && dumpJson.targets[0])];
   if (!targets.length || !targets[0]) throw new Error('No target specified or found in dump');
 
+  const byName = new Map();
+  for (const d of (dumpJson.decls || [])) byName.set(d.name, d);
+  chunkLargeStructProjections(byName);
+  const ownerMap = buildOwnerMap(byName);
+  const opaqueHints = new Set();
+  const goalSource = dumpJson.goal_source || 'lean-exported';
   const results = [];
   for (const t of targets) {
     try {
-      const pair = buildDcertPair(dumpJson, t);
-      if (opts.outCert && targets.length === 1) writeFileSync(opts.outCert, pair.certBytes);
-      if (opts.outGoal && targets.length === 1) writeFileSync(opts.outGoal, pair.goalBytes);
-      const res = await verifier.verifyDcert(pair.certBytes, pair.goalBytes, {
-        declaredStratum: opts.declaredStratum || pair.declaredStratum,
+      const { pair, res } = await verifyTargetWithOpacityFallback(verifier, byName, t, {
+        goalSource,
+        declaredStratum: opts.declaredStratum || null,
         budget: opts.budget,
         exportLean: opts.exportLean,
+        ownerMap,
+        opaqueHints,
       });
+      if (opts.outCert && targets.length === 1) writeFileSync(opts.outCert, pair.certBytes);
+      if (opts.outGoal && targets.length === 1) writeFileSync(opts.outGoal, pair.goalBytes);
       if (res.ok && opts.outLean && targets.length === 1 && res.lean4) {
         writeFileSync(opts.outLean, res.lean4, 'utf8');
       }

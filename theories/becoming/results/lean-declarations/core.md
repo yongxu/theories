@@ -12,11 +12,11 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 186 modules are listed on 2 parts of about equal size, the largest 405,197 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 187 modules are listed on 2 parts of about equal size, the largest 405,890 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 100, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 101, from AcquiredPerspective.lean to ExplanatoryHistoryInterfaces.lean | 1,090 |
 | [Part 2 of 2](../lean-declarations/core-part-2.md) | 86, from ExplanatoryInfiniteBranches.lean to HeadlineContracts.lean | 1,153 |
 
 | Module | Page | theorem/lemma |
@@ -65,6 +65,7 @@ This group's 186 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-63f487b09b00"></a>[Targets.lean](../lean-declarations/core-part-1.md#module-63f487b09b00) | part 1 | 0 |
 | <a id="module-dcca45f78005"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-dcca45f78005) | part 1 | 0 |
 | <a id="module-fdeabe990248"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-fdeabe990248) | part 1 | 0 |
+| <a id="module-c176cd88960d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-1.md#module-c176cd88960d) | part 1 | 0 |
 | <a id="module-22a062c95633"></a>[CognitiveAttractorsPhaseTransitions.lean](../lean-declarations/core-part-1.md#module-22a062c95633) | part 1 | 12 |
 | <a id="module-c5fd635222c6"></a>[DaoliDSL.lean](../lean-declarations/core-part-1.md#module-c5fd635222c6) | part 1 | 0 |
 | <a id="module-99ace14a3963"></a>[Glyphs.lean](../lean-declarations/core-part-1.md#module-99ace14a3963) | part 1 | 0 |

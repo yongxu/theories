@@ -695,3 +695,169 @@ fn m53_tri_surface_keywords_parse() {
     )
     .is_ok());
 }
+
+#[test]
+fn route_a_script_boundaries_quotes_alias_taint_stancecap_and_typo() {
+    use daoli_elab::surface::{tokenize, Kw, TokKind};
+
+    // 1. Script boundaries split cleanly: `reserve增1` -> `[Ident("reserve"), Ident("增"), Num(1)]`.
+    let toks = tokenize("reserve增1 增reserve ΔR π s₁ mussel_bed DNat.succ 型0 «quoted_id»").expect("tokenize");
+    let kinds: Vec<TokKind> = toks.into_iter().map(|t| t.kind).collect();
+    assert_eq!(kinds[0], TokKind::Ident(String::from("reserve")));
+    assert_eq!(kinds[1], TokKind::Ident(String::from("增")));
+    assert_eq!(kinds[2], TokKind::Num(1));
+    assert_eq!(kinds[3], TokKind::Ident(String::from("增")));
+    assert_eq!(kinds[4], TokKind::Ident(String::from("reserve")));
+    assert_eq!(kinds[5], TokKind::Ident(String::from("ΔR")));
+    assert_eq!(kinds[6], TokKind::Ident(String::from("π")));
+    assert_eq!(kinds[7], TokKind::Ident(String::from("s₁")));
+    assert_eq!(kinds[8], TokKind::Ident(String::from("mussel_bed")));
+    assert_eq!(kinds[9], TokKind::Ident(String::from("DNat.succ")));
+    assert_eq!(kinds[10], TokKind::Kw(Kw::Type));
+    assert_eq!(kinds[11], TokKind::Num(0));
+    assert_eq!(kinds[12], TokKind::Quoted(String::from("quoted_id")));
+
+    // 2. Balanced `「...」`/`『...』` quotes preserved without dropping brackets; depth > 4 & unbalanced rejected.
+    let q_ok = tokenize("「若(损耗 > 内储, 警(1), 续(0))」").expect("quote ok");
+    assert_eq!(q_ok[0].kind, TokKind::Str(String::from("「若(损耗 > 内储, 警(1), 续(0))」")));
+    assert!(matches!(tokenize("「「「「「深」」」」」"), Err(ElabError::Syntax { .. })));
+    assert!(matches!(tokenize("「未闭合"), Err(ElabError::Syntax { .. })));
+
+    // Quote summary on `愿` (offer) compiles cleanly with Wall 4 preserved.
+    let ok_offer = compile_and_verify(
+        "序;\n愿 W (id := 1) : 「生生」;\n律 T : DTrue := DTrue.intro;",
+        None,
+        false,
+    )
+    .expect("quote in offer");
+    assert!(ok_offer.dcert_bytes.starts_with(b"DCERT\x01"));
+
+    // 3. Single-letter alias taint inheritance + StanceCap non-forgeability:
+    //    `H` inherits [S2@1], `W` inherits [S3@2], `r` inherits [U]. None can be laundered or forged by S1/S2.
+    let h_launder = compile_and_verify(
+        "prelude;\noffer o1 (id := 1) : \"s2\";\ndef obs_s2 [S2@1] : DBool := btrue;\ndef H [S2@1] : DBool := obs_s2;\ntheorem launder [S1] : DEq DBool btrue btrue := by { exact (let _ := H in DEq.refl btrue); };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(h_launder.code(), "E-FW2-TAINT-DROP");
+
+    let w_stancecap_forge = compile_and_verify(
+        "prelude;\noffer o1 (id := 1) : \"s2\";\noffer o2 (id := 2) : \"s3\";\ndef W [S3@2] : DBool := btrue;\ndef s2_forge [S2@1] : DBool := let _ := W in btrue;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(w_stancecap_forge.code(), "E-FW2-TAINT-DROP");
+
+    let r_leak = compile_and_verify(
+        "prelude;\nreading r (id := 9) : \"untrusted\";\ndef leak [S1] : DBool := r;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(r_leak.code(), "E-READ-IMPORT");
+
+    // 4. Undeclared use-site typo rejected with E-ELAB-UNKNOWN-IDENT.
+    let typo = compile_and_verify(
+        "prelude;\ndef reserve : DNat := 1;\ndef main : DNat := resreve;",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(typo.code(), "E-ELAB-UNKNOWN-IDENT");
+}
+
+#[test]
+fn brace_free_semicolon_free_classical_wen_elaborates_verifies_and_guards() {
+    let classical_src = r#"
+序。
+愿 生生 : 「使未来常敞」。
+愿 不自锁。
+读 俗解 : 「只看分数」。
+
+型 态 曰
+  | 存
+  | 亡。
+
+构 观界 [理] (S : 型0) 曰
+  | 观 : S → DNat
+  | 稳 : S → DBool。
+
+名 恒存 : 态 := 态.存。
+
+律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证
+  入 甲 证甲
+  确 证甲。
+
+律 施用律 [理] : 凡 (甲 : 命) (乙 : 命) (渡 : 甲 → 乙) (证甲 : 甲)，乙 证
+  入 甲 乙 渡 证甲、
+  施 渡、
+  确 证甲。
+
+律 算理 [理] : dadd 2 3 同于 5 证
+  算。
+
+律 链理 [理] : 凡 (a b c : DNat)，a = b → b = c → a = c 证
+  入 a b c hab hbc、
+  链 a = b := hab、_ = c := hbc。
+
+律 愿用 [愿@1] : DTrue 证
+  确 DTrue.intro。
+"#;
+    assert!(!classical_src.contains('{') && !classical_src.contains('}') && !classical_src.contains(';'));
+
+    // First verify S1 pure part exports 0-axiom Lean 4 cleanly and passes kernel_replay
+    let s1_only = r#"
+序。
+型 态 曰
+  | 存
+  | 亡。
+构 观界 [理] (S : 型0) 曰
+  | 观 : S → DNat
+  | 稳 : S → DBool。
+名 恒存 : 态 := 态.存。
+律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证
+  入 甲 证甲
+  确 证甲。
+律 施用律 [理] : 凡 (甲 : 命) (乙 : 命) (渡 : 甲 → 乙) (证甲 : 甲)，乙 证
+  入 甲 乙 渡 证甲、
+  施 渡、
+  确 证甲。
+律 链理 [理] : 凡 (a b c : DNat)，a = b → b = c → a = c 证
+  入 a b c hab hbc、
+  链 a = b := hab、_ = c := hbc。
+"#;
+    let res_s1 = compile_and_verify(s1_only, None, true).expect("S1 brace-free classical");
+    kernel_replay(&res_s1);
+    assert!(res_s1.lean4.as_ref().unwrap().contains("#print axioms "));
+
+    // Full module including auto-numbered `愿`/`读` (root S3 skips Lean export, passes kernel)
+    let res_all = compile_and_verify(classical_src, None, true).expect("full brace-free module");
+    assert!(res_all.dcert_bytes.starts_with(b"DCERT\x01"));
+    assert!(res_all.lean4.is_none());
+
+    // `[读]` / [U] still strictly isolated even without `{}` / `;`
+    let u_err = compile_and_verify("序。\n名 漏读 [读] : 型0 := 命。", None, false).unwrap_err();
+    assert!(matches!(u_err, ElabError::Kernel(KernelError::ReadImport)));
+
+    // Independent daoli-goal referee on pure brace-free/semicolon-free classical theorem (without M5.3 构/算),
+    // including non-root brace-free `名 ... 证 确 ...。`, `、` between ctors, and period-free decl boundary.
+    let pure_goal = compile_and_verify(
+        "序。\n型 态 曰\n  | 存、\n  | 亡。\n名 恒存 : 态 := 态.存\n名 助证 : DTrue 证 确 DTrue.intro。\n律 恒等 [理] : 凡 (甲 : 命)，甲 → 甲 证\n  入 甲 证甲\n  确 证甲。",
+        None,
+        true,
+    )
+    .expect("pure brace-free classical should achieve daoli-goal parity");
+    assert_eq!(pure_goal.goal_origin, "daoli-goal");
+    kernel_replay(&pure_goal);
+
+    // FW2 taint laundering still rejected without `{}` / `;`
+    let fw2_err = compile_and_verify(
+        "序。\n愿 立场 : 「生生」。\n名 H [愿@1] : DBool := btrue。\n律 偷渡 [理] : DBool := 令 _ := H、btrue。",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(fw2_err.code(), "E-FW2-TAINT-DROP");
+}

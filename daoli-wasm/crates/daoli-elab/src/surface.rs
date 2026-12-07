@@ -93,6 +93,8 @@ pub enum Sym {
     Colon,
     ColonEq,
     Comma,
+    Dunhao,
+    Period,
     Semi,
     Arrow,
     FatArrow,
@@ -123,12 +125,16 @@ fn is_han(c: char) -> bool {
     matches!(c as u32, 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0x20000..=0x2A6DF)
 }
 
-fn is_ident_start(c: char) -> bool {
-    c.is_ascii_alphabetic() || c == '_' || is_han(c) || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+fn is_sym_ident_start(c: char) -> bool {
+    c.is_ascii_alphabetic() || c == '_' || matches!(c, 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
 }
 
-fn is_ident_cont(c: char) -> bool {
-    c.is_ascii_alphanumeric() || c == '_' || c == '\'' || is_han(c) || matches!(c, '₀'..='₉' | 'Α'..='Ρ' | 'Σ'..='Ω' | 'α'..='ω')
+fn is_ident_start(c: char) -> bool {
+    is_sym_ident_start(c) || is_han(c)
+}
+
+fn is_sym_ident_cont(c: char) -> bool {
+    is_sym_ident_start(c) || c.is_ascii_digit() || matches!(c, '\'' | '₀'..='₉')
 }
 
 fn kw_from_spec(k: daoli_spec::ElabKw) -> Kw {
@@ -191,7 +197,10 @@ fn stratum_from_spec(s: daoli_spec::Stratum) -> Stratum {
 }
 
 pub fn keyword_of(word: &str) -> Option<Kw> {
-    daoli_spec::keyword_of(word).map(kw_from_spec)
+    match word {
+        "名" => Some(Kw::Def),
+        _ => daoli_spec::keyword_of(word).map(kw_from_spec),
+    }
 }
 
 pub fn stratum_of(token: &str) -> Option<Stratum> {
@@ -269,6 +278,57 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             push_tok(&mut out, TokKind::Quoted(String::from(name)), pos)?;
             i = start + rel_end + '»'.len_utf8();
             continue;
+        }
+        // Quoted form «/「...」 or 『...』 (Wall 4 nesting depth <= 4; preserved intact)
+        if ch == '「' || ch == '『' {
+            let mut stack: Vec<char> = vec![ch];
+            i += ch.len_utf8();
+            while i < src.len() && !stack.is_empty() {
+                let c = src[i..].chars().next().unwrap();
+                i += c.len_utf8();
+                match c {
+                    '「' | '『' => {
+                        if stack.len() >= 4 {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("quote nesting exceeds Wall 4 bound (depth > 4)"),
+                            });
+                        }
+                        stack.push(c);
+                    }
+                    '」' => {
+                        if stack.pop() != Some('「') {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("unbalanced closing quote `」`"),
+                            });
+                        }
+                    }
+                    '』' => {
+                        if stack.pop() != Some('『') {
+                            return Err(ElabError::Syntax {
+                                pos,
+                                msg: String::from("unbalanced closing quote `』`"),
+                            });
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if !stack.is_empty() {
+                return Err(ElabError::Syntax {
+                    pos,
+                    msg: String::from("unterminated `「...」` or `『...』` quote span"),
+                });
+            }
+            push_tok(&mut out, TokKind::Str(String::from(&src[pos..i])), pos)?;
+            continue;
+        }
+        if ch == '」' || ch == '』' {
+            return Err(ElabError::Syntax {
+                pos,
+                msg: format!("unmatched closing quote '{}'", ch),
+            });
         }
         // String literal "..."
         if ch == '"' {
@@ -361,6 +421,8 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             ']' | '］' => Some(Sym::RBracket),
             ':' | '：' => Some(Sym::Colon),
             ',' | '，' => Some(Sym::Comma),
+            '、' => Some(Sym::Dunhao),
+            '。' => Some(Sym::Period),
             ';' | '；' => Some(Sym::Semi),
             '→' | '即' => Some(Sym::Arrow),
             '↔' => Some(Sym::Iff),
@@ -418,12 +480,34 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
             }
         }
         if is_ident_start(ch) {
+            if rest.starts_with("型0")
+                && !src[i + "型0".len()..]
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_ascii_alphanumeric() || is_han(c))
+            {
+                push_tok(&mut out, TokKind::Kw(Kw::Type), pos)?;
+                push_tok(&mut out, TokKind::Num(0), pos + "型".len())?;
+                i += "型0".len();
+                continue;
+            }
             let start = i;
             if is_han(ch) {
-                // Match longest keyword prefix or CJK identifier run.
+                // Consume maximal pure Han run (breaking before Latin, Greek, digits, or CJK operators,
+                // while allowing `.` before another Han char for qualified names like `态.存`).
                 while i < src.len() {
                     let c = src[i..].chars().next().unwrap();
-                    if !(is_han(c) || c.is_ascii_alphanumeric() || c == '_') {
+                    if c == '.'
+                        && i > start
+                        && src[i + 1..]
+                            .chars()
+                            .next()
+                            .is_some_and(|n| is_han(n) && !matches!(n, '即' | '且' | '或' | '非' | '则'))
+                    {
+                        i += 1;
+                        continue;
+                    }
+                    if !is_han(c) {
                         break;
                     }
                     // Stop before single-char CJK operators if we already accumulated chars.
@@ -436,10 +520,10 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                 i += ch.len_utf8();
                 while i < src.len() {
                     let c = src[i..].chars().next().unwrap();
-                    if is_ident_cont(c) {
+                    if is_sym_ident_cont(c) {
                         i += c.len_utf8();
                     } else if c == '.'
-                        && src[i + 1..].chars().next().is_some_and(is_ident_start)
+                        && src[i + 1..].chars().next().is_some_and(is_sym_ident_start)
                     {
                         i += 1;
                     } else {
@@ -478,6 +562,7 @@ pub struct Parser {
     toks: Vec<Token>,
     pos: usize,
     depth: usize,
+    next_auto_id: u32,
 }
 
 impl Parser {
@@ -486,7 +571,29 @@ impl Parser {
             toks,
             pos: 0,
             depth: 0,
+            next_auto_id: 1,
         }
+    }
+
+    fn is_tactic_start(tok: &TokKind) -> bool {
+        matches!(
+            tok,
+            TokKind::Kw(
+                Kw::Intro
+                    | Kw::Apply
+                    | Kw::Exact
+                    | Kw::Cases
+                    | Kw::Induction
+                    | Kw::Rfl
+                    | Kw::Decide
+                    | Kw::Rewrite
+                    | Kw::Unify
+                    | Kw::Smt
+                    | Kw::Simp
+                    | Kw::Have
+                    | Kw::Calc
+            )
+        )
     }
 
     fn enter(&mut self) -> Result<(), ElabError> {
@@ -566,12 +673,12 @@ impl Parser {
     pub fn parse_module(&mut self) -> Result<SModule, ElabError> {
         let mut decls = Vec::new();
         while *self.peek() != TokKind::Eof {
-            while self.eat_sym(Sym::Semi) {}
+            while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
             if *self.peek() == TokKind::Eof {
                 break;
             }
             decls.push(self.parse_decl()?);
-            while self.eat_sym(Sym::Semi) {}
+            while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Period) {}
         }
         Ok(SModule { decls })
     }
@@ -648,10 +755,11 @@ impl Parser {
         let params = self.parse_binders()?;
         self.expect_sym(Sym::Colon)?;
         let ty = self.parse_expr()?;
-        if !self.eat_sym(Sym::ColonEq) {
-            return self.err("expected ':=' in definition/theorem");
-        }
-        let val = self.parse_expr()?;
+        let val = if self.eat_sym(Sym::ColonEq) || *self.peek() == TokKind::Kw(Kw::By) {
+            self.parse_expr()?
+        } else {
+            return self.err("expected ':=' or '证'/'by' in definition/theorem");
+        };
 
         Ok(SDecl::Def {
             name,
@@ -711,6 +819,7 @@ impl Parser {
             }
         } else {
             loop {
+                while self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Dunhao) {}
                 if self.eat_sym(Sym::Pipe) {
                     let names = self.parse_field_names()?;
                     self.expect_sym(Sym::Colon)?;
@@ -822,7 +931,7 @@ impl Parser {
 
     fn parse_offer(&mut self) -> Result<SDecl, ElabError> {
         let name = self.expect_ident()?;
-        let mut id = 1u32;
+        let mut explicit_id: Option<u32> = None;
         let mut has_lean_anchors = false;
         if self.eat_sym(Sym::LParen) {
             if let TokKind::Ident(k) = self.peek().clone() {
@@ -830,7 +939,7 @@ impl Parser {
                     self.bump();
                     self.expect_sym(Sym::ColonEq)?;
                     if let TokKind::Num(n) = self.bump() {
-                        id = n;
+                        explicit_id = Some(n);
                     } else {
                         return self.err("expected numeric offer id");
                     }
@@ -838,6 +947,14 @@ impl Parser {
             }
             self.expect_sym(Sym::RParen)?;
         }
+        let id = if let Some(eid) = explicit_id {
+            self.next_auto_id = self.next_auto_id.max(eid.saturating_add(1));
+            eid
+        } else {
+            let aid = self.next_auto_id;
+            self.next_auto_id = self.next_auto_id.saturating_add(1);
+            aid
+        };
         if self.eat_sym(Sym::LBracket) {
             if self.eat_kw(Kw::LeanAnchor) {
                 has_lean_anchors = true;
@@ -864,14 +981,14 @@ impl Parser {
 
     fn parse_reading(&mut self) -> Result<SDecl, ElabError> {
         let name = self.expect_ident()?;
-        let mut id = 1u32;
+        let mut explicit_id: Option<u32> = None;
         if self.eat_sym(Sym::LParen) {
             if let TokKind::Ident(k) = self.peek().clone() {
                 if k == "id" {
                     self.bump();
                     self.expect_sym(Sym::ColonEq)?;
                     if let TokKind::Num(n) = self.bump() {
-                        id = n;
+                        explicit_id = Some(n);
                     } else {
                         return self.err("expected numeric reading id");
                     }
@@ -879,6 +996,14 @@ impl Parser {
             }
             self.expect_sym(Sym::RParen)?;
         }
+        let id = if let Some(eid) = explicit_id {
+            self.next_auto_id = self.next_auto_id.max(eid.saturating_add(1));
+            eid
+        } else {
+            let aid = self.next_auto_id;
+            self.next_auto_id = self.next_auto_id.saturating_add(1);
+            aid
+        };
         let summary = if self.eat_sym(Sym::Colon) {
             match self.bump() {
                 TokKind::Str(s) => s,
@@ -1025,6 +1150,8 @@ impl Parser {
             });
             if braced {
                 self.eat_sym(Sym::Semi);
+            } else {
+                self.eat_sym(Sym::Dunhao);
             }
         }
         if braced {
@@ -1250,8 +1377,8 @@ impl Parser {
             };
             self.expect_sym(Sym::ColonEq)?;
             let val = self.parse_expr()?;
-            if !self.eat_kw(Kw::In) && !self.eat_sym(Sym::Semi) {
-                return self.err("expected 'in' or ';' after let value");
+            if !self.eat_kw(Kw::In) && !self.eat_sym(Sym::Semi) && !self.eat_sym(Sym::Dunhao) {
+                return self.err("expected 'in', '、', or ';' after let value");
             }
             let body = self.parse_expr()?;
             return Ok(SExpr::Let {
@@ -1295,7 +1422,7 @@ impl Parser {
             if !self.eat_sym(Sym::RBracket) {
                 loop {
                     prems.push(self.parse_expr()?);
-                    if !self.eat_sym(Sym::Semi) {
+                    if !self.eat_sym(Sym::Semi) && !self.eat_sym(Sym::Dunhao) && !self.eat_sym(Sym::Comma) {
                         break;
                     }
                 }
@@ -1599,7 +1726,7 @@ impl Parser {
         let braced = self.eat_sym(Sym::LBrace);
         let mut tacs = Vec::new();
         loop {
-            while self.eat_sym(Sym::Semi) {}
+            while self.eat_sym(Sym::Semi) || (!braced && self.eat_sym(Sym::Dunhao)) {}
             if braced && self.eat_sym(Sym::RBrace) {
                 break;
             }
@@ -1607,11 +1734,19 @@ impl Parser {
                 break;
             }
             tacs.push(self.parse_tactic()?);
-            if !self.eat_sym(Sym::Semi) {
-                if braced {
+            if braced {
+                if !self.eat_sym(Sym::Semi) {
                     self.expect_sym(Sym::RBrace)?;
+                    break;
                 }
-                break;
+            } else {
+                let sep = self.eat_sym(Sym::Semi) || self.eat_sym(Sym::Dunhao);
+                if self.at_tactic_end() {
+                    break;
+                }
+                if !sep && !Self::is_tactic_start(self.peek()) {
+                    break;
+                }
             }
         }
         Ok(tacs)
@@ -1621,7 +1756,7 @@ impl Parser {
         matches!(
             self.peek(),
             TokKind::Eof
-                | TokKind::Sym(Sym::RBrace | Sym::RParen | Sym::Comma)
+                | TokKind::Sym(Sym::RBrace | Sym::RParen | Sym::Comma | Sym::Period)
                 | TokKind::Kw(
                     Kw::Prelude
                         | Kw::Inductive
@@ -1724,24 +1859,32 @@ impl Parser {
         }
         if self.eat_kw(Kw::Calc) {
             let close = if self.eat_sym(Sym::LBracket) {
-                Sym::RBracket
+                Some(Sym::RBracket)
             } else if self.eat_sym(Sym::LBrace) {
-                Sym::RBrace
+                Some(Sym::RBrace)
             } else {
-                return self.err("expected '[' or '{' after calc / 链");
+                None
             };
             let mut steps = Vec::new();
             loop {
-                while self.eat_sym(Sym::Semi) {}
-                if self.eat_sym(close) {
+                while self.eat_sym(Sym::Semi) || (close.is_none() && self.eat_sym(Sym::Dunhao)) {}
+                if let Some(c) = close {
+                    if self.eat_sym(c) {
+                        break;
+                    }
+                } else if self.at_tactic_end() || Self::is_tactic_start(self.peek()) {
                     break;
                 }
                 let rel = self.parse_expr()?;
                 self.expect_sym(Sym::ColonEq)?;
                 let pf = self.parse_expr()?;
                 steps.push((rel, pf));
-                if !self.eat_sym(Sym::Semi) {
-                    self.expect_sym(close)?;
+                if let Some(c) = close {
+                    if !self.eat_sym(Sym::Semi) {
+                        self.expect_sym(c)?;
+                        break;
+                    }
+                } else if !self.eat_sym(Sym::Semi) && !self.eat_sym(Sym::Dunhao) {
                     break;
                 }
             }

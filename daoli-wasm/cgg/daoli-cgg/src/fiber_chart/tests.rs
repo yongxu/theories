@@ -1208,3 +1208,110 @@ fn audit_130_fw2_overlay_downgrade_unmapped_yet_and_prelude_regressions() {
         );
     }
 }
+
+#[test]
+fn route_a_quotes_free_open_symbols_english_anchors_and_morphology() {
+    use super::lex::{compose_wen_morpheme, tokenize_clause_lattice, OverlayLexicon};
+    use crate::ir::CombinatorSymbol;
+
+    let ov = OverlayLexicon::default();
+
+    // 1. Quotes preserved atomically (including internal commas), depth <= 4 allowed, depth > 4 & unbalanced rejected.
+    let quoted_clause = "「若(损耗 > 内储, 警(1), 续(0))」";
+    let lat_q = tokenize_clause_lattice(quoted_clause, &ov).expect("balanced quote lattice");
+    assert_eq!(lat_q.edges.len(), 1, "quote must remain 1 atomic edge: {:?}", lat_q.edges);
+    assert_eq!(lat_q.edges[0].meta.glyph, quoted_clause);
+    assert_eq!(lat_q.edges[0].meta.combinator, CombinatorSymbol::K6cQuoteWall4);
+
+    let r_q = op15(&Value::object(&[("text", Value::from(quoted_clause))]));
+    assert_eq!(r_q.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_q:?}");
+    assert_eq!(r_q.get("parse_count").and_then(|v| v.as_u64()), Some(1));
+
+    let err_depth = tokenize_clause_lattice("「「「「「深」」」」」", &ov).unwrap_err();
+    assert_eq!(err_depth.code, "E-WALL4-QUOTE-DEPTH");
+    let err_unbal = tokenize_clause_lattice("「未闭合", &ov).unwrap_err();
+    assert_eq!(err_unbal.code, "E-CGG-QUOTE-UNBALANCED");
+
+    // 2. Atomic Latin / Greek / subscript / snake_case FreeOpen symbols never shatter (parse_count == 1).
+    for sym in ["mussel_bed", "ΔR", "π", "x_0", "s₁"] {
+        let lat_s = tokenize_clause_lattice(sym, &ov).expect("atomic free_open");
+        assert_eq!(lat_s.edges.len(), 1, "{sym} must stay 1 edge: {:?}", lat_s.edges);
+        assert!(lat_s.edges[0].meta.is_unmapped);
+        let r_s = op15(&Value::object(&[("text", Value::from(sym))]));
+        assert_eq!(r_s.str("fate"), Some("OPEN_LOCUS"), "{sym}: {r_s:?}");
+        assert_eq!(r_s.get("parse_count").and_then(|v| v.as_u64()), Some(1), "{sym}");
+        assert!(contains_unmapped(&r_s, sym), "{sym}: {r_s:?}");
+    }
+
+    // 3. Exact English kernel anchors + math operators + ASCII rationals `p/q`.
+    let lat_eng = tokenize_clause_lattice("FiberSplit ought observed reading 3/4 ⊭", &ov).expect("english + math");
+    let find_edge = |g: &str| lat_eng.edges.iter().find(|e| e.meta.glyph == g).expect(g);
+    assert_eq!(find_edge("FiberSplit").meta.stratum, Stratum::S1);
+    assert_eq!(find_edge("ought").meta.stratum, Stratum::S3);
+    assert!(find_edge("ought").meta.forbid_lean_anchors);
+    assert_eq!(find_edge("observed").meta.stratum, Stratum::S2);
+    assert_eq!(find_edge("reading").meta.stratum, Stratum::U);
+    assert_eq!(find_edge("3/4").meta.exact_rat, Some(ExactRat::new(Sign::Pos, 3, 4).unwrap()));
+    assert_eq!(find_edge("⊭").meta.sense_tag.as_deref(), Some("math_op:non_entails"));
+
+    // Mixing [U] `读` or `reading` with [S1] triggers E-READ-IMPORT.
+    let r_u = op15(&Value::object(&[("text", Value::from("甲读旧绩。"))]));
+    let r_u_raw = json::stringify(&r_u);
+    assert!(r_u_raw.contains("E-READ-IMPORT"), "读 must enforce [U] isolation: {r_u_raw}");
+
+    // 4. Bounded 6-rule single-char morphology (`M1`..`M5`) & Guard 1.
+    let m3_resp = op15(&Value::object(&[("text", Value::from("凡仅观旧绩者，必自盲于外源。"))]));
+    assert_eq!(m3_resp.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{m3_resp:?}");
+    let m1 = compose_wen_morpheme("新", "储", &ov).expect("M1");
+    assert_eq!(m1.sense_tag.as_deref(), Some("m1_modifier_head"));
+    let m2 = compose_wen_morpheme("相", "系", &ov).expect("M2");
+    assert_eq!(m2.sense_tag.as_deref(), Some("m2_reflexive_mutual"));
+    let m4 = compose_wen_morpheme("道", "者", &ov).expect("M4");
+    assert_eq!(m4.sense_tag.as_deref(), Some("m4_nominalization"));
+    let m5 = compose_wen_morpheme("复", "复", &ov).expect("M5");
+    assert_eq!(m5.combinator, CombinatorSymbol::K5Gfp);
+    assert!(compose_wen_morpheme("分", "数", &ov).is_none(), "Guard 1 neutral noun 分数 never PROJECTED");
+
+    // 5. `94a37b3a` dual-polarity `元` (`X元` vs `元X`) & `LD3` open operators (`兆/疑/贯/礼/忍/刚/庸/主/客` vs `如`).
+    let suffix_yuan = compose_wen_morpheme("词", "元", &ov).expect("词元 suffix");
+    assert_eq!(suffix_yuan.sense_tag.as_deref(), Some("meta_polarity_condense"));
+    assert_eq!(suffix_yuan.combinator, CombinatorSymbol::K4ExactSummary);
+    let unit_yuan = compose_wen_morpheme("单", "元", &ov).expect("单元 suffix");
+    assert_eq!(unit_yuan.sense_tag.as_deref(), Some("meta_polarity_condense"));
+    let prefix_yuan = compose_wen_morpheme("元", "选", &ov).expect("元选 prefix");
+    assert_eq!(prefix_yuan.sense_tag.as_deref(), Some("meta_polarity_lift"));
+    assert_eq!(prefix_yuan.combinator, CombinatorSymbol::K6cQuoteWall4);
+    let prefix_guan = compose_wen_morpheme("元", "贯", &ov).expect("元贯 prefix");
+    assert_eq!(prefix_guan.sense_tag.as_deref(), Some("meta_polarity_lift"));
+
+    let r_yuan = op15(&Value::object(&[("text", Value::from("词元合生，元选必贯。"))]));
+    assert_eq!(r_yuan.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_yuan:?}");
+    assert_eq!(r_yuan.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{r_yuan:?}");
+
+    // Regression guards for P1 fixes: `元` never swallows `如` (OPEN_LOCUS), `仅观` (M3 PROJECTED), `未`/`非`/`令`.
+    assert!(compose_wen_morpheme("如", "元", &ov).is_none(), "如元 must not erase Rule 2 如");
+    assert!(compose_wen_morpheme("元", "如", &ov).is_none(), "元如 must not erase Rule 2 如");
+    assert!(compose_wen_morpheme("元", "令", &ov).is_none(), "元令 must not swallow 令");
+    assert!(compose_wen_morpheme("未", "元", &ov).is_none(), "未元 must not absorb restrictor 未");
+    for open_probe in ["如元。", "元如。"] {
+        let r_open = op15(&Value::object(&[("text", Value::from(open_probe))]));
+        assert_eq!(r_open.get("fate").and_then(|v| v.as_str()), Some("OPEN_LOCUS"), "{open_probe}: {r_open:?}");
+        assert!(
+            r_open
+                .get("unmapped_glyphs")
+                .and_then(|v| v.as_array())
+                .is_some_and(|arr| arr.iter().any(|x| x.as_str() == Some("如"))),
+            "{open_probe} lost 如: {r_open:?}",
+        );
+    }
+    let r_m3_yuan = op15(&Value::object(&[("text", Value::from("元仅观旧绩。"))]));
+    assert_eq!(r_m3_yuan.get("projected_triggered").and_then(|v| v.as_bool()), Some(true), "{r_m3_yuan:?}");
+
+    let r_ld3 = op15(&Value::object(&[("text", Value::from("兆显而疑，守礼而忍，不刚而庸，主客相贯。"))]));
+    assert_eq!(r_ld3.get("ok").and_then(|v| v.as_bool()), Some(true), "{r_ld3:?}");
+    assert_eq!(r_ld3.get("has_open_locus").and_then(|v| v.as_bool()), Some(false), "{r_ld3:?}");
+
+    let r_ld3_open = op15(&Value::object(&[("text", Value::from("如未兆疑。"))]));
+    assert_eq!(r_ld3_open.str("fate"), Some("OPEN_LOCUS"), "{r_ld3_open:?}");
+    assert!(contains_unmapped(&r_ld3_open, "如"), "{r_ld3_open:?}");
+}

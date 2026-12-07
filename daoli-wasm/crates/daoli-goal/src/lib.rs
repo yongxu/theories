@@ -101,13 +101,13 @@ impl Dec {
         if self.eat_id(&["let", "令"]) {
             let n = self.exp_id()?; let ann = if self.eat_s(Sym::Col) { Some(self.expr(lps, eps, ctx, si)?) } else { None }; self.exp_s(Sym::ColEq)?; let vt = self.expr(lps, eps, ctx, si)?;
             let (vty, veff) = infer_type_with_ctx(&self.env, &mut Self::kctx(ctx), &vt, &mut self.budget)?; let dt = ann.unwrap_or(vty);
-            if !self.eat_id(&["in"]) && !self.eat_s(Sym::Semi) { return Err(syn(self.pos, "expected in/;")); }
+            if !self.eat_id(&["in"]) && !self.eat_s(Sym::Semi) && !self.eat_s(Sym::Dunhao) { return Err(syn(self.pos, "expected in/;/、")); }
             ctx.push((n, veff, dt.clone(), Some(vt.clone()))); let bt = self.expr(lps, eps, ctx, si); ctx.pop();
             return Ok(Term::Let { dom: Box::new(dt), val: Box::new(vt), body: Box::new(bt?) });
         }
         if self.eat_id(&["若", "前", "pre"]) {
             let is_pre = matches!(&self.toks[self.pos - 1], Tok::Id(w) if w != "若"); let saved = ctx.len(); let mut ps = Vec::new();
-            if is_pre { self.exp_s(Sym::LS)?; if !self.eat_s(Sym::RS) { loop { ps.push(self.expr(lps, eps, ctx, si)?); if !self.eat_s(Sym::Semi) { break; } } self.exp_s(Sym::RS)?; } self.exp_s(Sym::Turn)?; }
+            if is_pre { self.exp_s(Sym::LS)?; if !self.eat_s(Sym::RS) { loop { ps.push(self.expr(lps, eps, ctx, si)?); if !self.eat_s(Sym::Semi) && !self.eat_s(Sym::Dunhao) { break; } } self.exp_s(Sym::RS)?; } self.exp_s(Sym::Turn)?; }
             else { ps.push(self.expr(lps, eps, ctx, si)?); while self.eat_s(Sym::Com) || self.eat_s(Sym::And) { ps.push(self.expr(lps, eps, ctx, si)?); } if !self.eat_id(&["则"]) { return Err(syn(self.pos, "expected 则")); } }
             for p in &ps { ctx.push((String::new(), TaintEffect::clean_s1(), p.clone(), None)); } let mut cod = self.expr(lps, eps, ctx, si)?; ctx.truncate(saved);
             for p in ps.into_iter().rev() { cod = Term::pi_clean(RoleSlot::Premise, p, cod); } return Ok(cod);
@@ -134,7 +134,7 @@ impl Dec {
         let (sym, cid) = if prec == 0 { (Sym::Or, 31) } else { (Sym::And, 28) };
         let mut l = self.bin(prec + 1, lps, eps, ctx, si)?; while self.eat_s(sym) { l = Term::app(Term::app(Term::const_simple(cid), l), self.bin(prec + 1, lps, eps, ctx, si)?); } Ok(l)
     }
-    fn can_atom(&self) -> bool { matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰")) || matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und)) }
+    fn can_atom(&self) -> bool { matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类")) || matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und)) }
     fn atom(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>, with_args: bool) -> Result<Term, GoalError> {
         let non_id = if self.eat_id(&["Prop", "命"]) { Some(Term::Sort(Level::Zero)) }
             else if self.eat_id(&["Type"]) { let l = if matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP)) || matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证")) { self.lvl_atom(lps)? } else { Level::Zero }; Some(Term::Sort(Level::succ(l))) }
@@ -176,14 +176,14 @@ impl Dec {
         let mut p_ctx = Vec::new(); let p_terms = self.parse_binders(&lps, &eps, &mut p_ctx, None)?; Ok((name, lps, eps, eff, p_ctx, p_terms))
     }
     fn skip_body(&mut self) -> Result<(), GoalError> {
-        let unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
+        let _unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
         while *self.peek() != Tok::Eof {
-            if d == 0 && ((!unbraced && *self.peek() == Tok::S(Sym::Semi)) || (unbraced && matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类")))) { break; }
+            if d == 0 && (*self.peek() == Tok::S(Sym::Semi) || matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类"))) { break; }
             match self.bump() { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => d += 1, Tok::S(Sym::RP | Sym::RB | Sym::RS) => { if d == 0 { return Err(syn(self.pos, "unmatched )")); } d -= 1; } _ => {} }
         }
         if d != 0 { return Err(syn(self.pos, "unclosed bracket")); } Ok(())
     }
-    fn has_more_vals(&self) -> bool { let mut d = 0usize; self.toks[self.pos..].iter().any(|t| match t { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => { d += 1; false } Tok::S(Sym::RP | Sym::RB | Sym::RS) => { d = d.saturating_sub(1); false } Tok::Id(w) => d == 0 && matches!(w.as_str(), "def"|"fn"|"定义"|"定"|"术"|"函"|"theorem"|"定理"|"律"|"归图"), _ => false }) }
+    fn has_more_vals(&self) -> bool { let mut d = 0usize; self.toks[self.pos..].iter().any(|t| match t { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => { d += 1; false } Tok::S(Sym::RP | Sym::RB | Sym::RS) => { d = d.saturating_sub(1); false } Tok::Id(w) => d == 0 && matches!(w.as_str(), "def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"归图"), _ => false }) }
     fn compile(&mut self, guitu: &[GuituEntry]) -> Result<Vec<u8>, GoalError> {
         let mut st = Vec::new(); for (i, t) in self.toks.iter().enumerate() { match t { Tok::S(Sym::LP) => st.push(Sym::RP), Tok::S(Sym::LB | Sym::DotLB | Sym::AtLB) => st.push(Sym::RB), Tok::S(Sym::LS) => st.push(Sym::RS), Tok::S(s @ (Sym::RP | Sym::RB | Sym::RS)) => if st.pop() != Some(*s) { return Err(syn(i, "unmatched bracket")); }, _ => {} } } if !st.is_empty() { return Err(syn(self.toks.len(), "unclosed bracket")); }
         let mut root_id = None;
@@ -193,7 +193,7 @@ impl Dec {
                 prelude::install_prelude(&mut self.env, &mut self.names, &mut self.imps, &mut self.decls, &mut self.next_id, &mut self.budget)?;
                 for g in guitu { if g.kind == GuituKind::DomainStub && !self.names.contains_key(&g.symbol) && !self.toks.windows(2).any(|w| matches!(&w[0], Tok::Id(k) if k == "归图") && matches!(&w[1], Tok::Id(s) if s == &g.symbol)) { let id = self.alloc_id(); let d = DeclInput::Def { id, name: g.symbol.clone(), level_params: 0, eff_params: 0, declared_eff: stub_eff(g)?, totality: Totality::Total, ty: Term::type0(), val: Term::prop(), transparent: false, level_constraints: vec![] }; self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(g.symbol.clone(), id); } }
             } else if self.eat_id(&["offer", "愿", "reading", "读"]) {
-                let is_o = matches!(&self.toks[self.pos - 1], Tok::Id(w) if matches!(w.as_str(), "offer"|"愿")); let n = self.exp_id()?;
+                let is_o = matches!(&self.toks[self.pos - 1], Tok::Id(w) if matches!(w.as_str(), "offer"|"愿")); let n = if *self.peek() == Tok::S(Sym::Col) { format!("_auto_{}", self.pos) } else { self.exp_id()? };
                 if self.eat_s(Sym::LP) { let mut pd = 1usize; while pd > 0 { match self.bump() { Tok::S(Sym::LP) => pd += 1, Tok::S(Sym::RP) => pd -= 1, Tok::Eof => return Err(syn(self.pos, "unclosed (")), _ => {} } } }
                 if is_o && if self.eat_s(Sym::LS) { let a = self.eat_id(&["lean_anchor", "锚"]); self.exp_s(Sym::RS)?; a } else { self.eat_id(&["lean_anchor", "锚"]) } { return Err(GoalError::new("E-FW2-OFFER-LEAN-ANCHOR", n)); }
                 if self.eat_s(Sym::Col) { self.bump(); } if is_o { self.offers.insert(n); } else { self.readings.insert(n); }
@@ -211,7 +211,7 @@ impl Dec {
                 loop { if self.eat_id(&["partial", "偏"]) { tot = Totality::Partial; } else if self.eat_id(&["transparent", "透明"]) { trans = true; } else if self.eat_id(&["opaque", "不透明"]) { trans = false; } else { break; } }
                 let is_struct = self.eat_id(&["构", "类"]);
                 if is_struct || self.eat_id(&["inductive", "归纳", "型"]) { if tot == Totality::Partial { return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial ind")); } self.compile_ind(is_struct)?; }
-                else { let is_thm = if self.eat_id(&["theorem", "定理", "律"]) { true } else if self.eat_id(&["def", "fn", "定义", "定", "术", "函"]) { false } else { return Err(syn(self.pos, format!("expected decl, got {:?}", self.peek()))); }; if tot == Totality::Partial { return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial decl")); } if let Some(id) = self.compile_val(is_thm, trans)? { root_id = Some(id); } }
+                else { let is_thm = if self.eat_id(&["theorem", "定理", "律"]) { true } else if self.eat_id(&["def", "fn", "定义", "定", "名", "术", "函"]) { false } else { return Err(syn(self.pos, format!("expected decl, got {:?}", self.peek()))); }; if tot == Totality::Partial { return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial decl")); } if let Some(id) = self.compile_val(is_thm, trans)? { root_id = Some(id); } }
             }
             while self.eat_s(Sym::Semi) {}
         }
@@ -225,7 +225,7 @@ impl Dec {
         let braced = if is_struct && self.eat_s(Sym::ColEq) { false } else if self.eat_id(&["where", "曰"]) { false } else { self.exp_s(Sym::LB)?; true };
         let ind_id = self.alloc_id(); let si: SelfInd<'_> = (&name, ind_id, lps.len() as u32, eps.len() as u32); let mut raw = Vec::new();
         if is_struct && *self.peek() != Tok::S(Sym::Pipe) { let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; if braced { while self.eat_s(Sym::Semi) {} self.exp_s(Sym::RB)?; } raw.push((String::from("mk"), fs, None)); }
-        else { while self.eat_s(Sym::Pipe) { let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; let r = if self.eat_s(Sym::Col) { Some(self.expr(&lps, &eps, &mut cc, Some(si))?) } else { None }; raw.push((cn, fs, r)); if braced { self.eat_s(Sym::Semi); } } if braced { self.exp_s(Sym::RB)?; } }
+        else { while self.eat_s(Sym::Pipe) { let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; let r = if self.eat_s(Sym::Col) { Some(self.expr(&lps, &eps, &mut cc, Some(si))?) } else { None }; raw.push((cn, fs, r)); if braced { self.eat_s(Sym::Semi); } else { while self.eat_s(Sym::Dunhao) {} } } if braced { self.exp_s(Sym::RB)?; } }
         let cids: Vec<ConstId> = (0..raw.len()).map(|_| self.alloc_id()).collect(); let rec_id = self.alloc_id(); let (mut ctor_inputs, mut ctor_imps) = (Vec::new(), Vec::new());
         for (ci, (cn, fs, ret_opt)) in raw.iter().enumerate() {
             let mut cty = if let Some(rt) = ret_opt { rt.clone() } else { Term::mk_apps(Term::const_with(ind_id, (0..lps.len() as u32).map(Level::Param).collect(), (0..eps.len() as u32).map(|i| TaintEffect::eff_var(Stratum::S1, i)).collect()), (0..p_terms.len()).map(|p| Term::Var((fs.len() + p_terms.len() - 1 - p) as u32)).collect(), &mut self.budget)? };
@@ -255,10 +255,11 @@ impl Dec {
     }
     fn compile_val(&mut self, is_thm: bool, transparent: bool) -> Result<Option<ConstId>, GoalError> {
         let (name, lps, eps, decl_eff, mut p_ctx, p_terms) = self.sig()?; if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
-        let id = self.alloc_id(); self.exp_s(Sym::Col)?; let mut fty = self.expr(&lps, &eps, &mut p_ctx, None)?; self.exp_s(Sym::ColEq)?;
+        let id = self.alloc_id(); self.exp_s(Sym::Col)?; let mut fty = self.expr(&lps, &eps, &mut p_ctx, None)?;
+        if !self.eat_s(Sym::ColEq) && !matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "by" | "证" | "以证")) { return Err(syn(self.pos, "expected ':=' or '证'/'by'")); }
         let (is_root, fval) = if is_thm { self.skip_body()?; (!self.has_more_vals(), None) } else {
             let save = self.pos; self.skip_body()?;
-            if !self.has_more_vals() { (true, None) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { self.exp_s(Sym::LB)?; if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr(&lps, &eps, &mut p_ctx, None)?; self.eat_s(Sym::Semi); if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); e } else { self.expr(&lps, &eps, &mut p_ctx, None)? })) }
+            if !self.has_more_vals() { (true, None) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { let b = self.eat_s(Sym::LB); if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr(&lps, &eps, &mut p_ctx, None)?; self.eat_s(Sym::Semi); if b { if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); } e } else { self.expr(&lps, &eps, &mut p_ctx, None)? })) }
         };
         let mut fval_w = fval.clone().unwrap_or_else(Term::prop);
         for idx in (0..p_terms.len()).rev() {

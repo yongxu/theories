@@ -1890,6 +1890,34 @@
       "receipt": "endogenous-order-escape/endogenous-order-escape-verification.json",
       "checker": "endogenous-order-escape/check_endogenous_order_escape.py",
       "tamper_test": "endogenous-order-escape/test_endogenous_order_escape_tampers.py"
+    },
+    {
+      "module": "MetamathematicalMinimalBasis",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-seven-pillar-independence-lpo-wlpo-oracle-calibration-and-relational-expressibility-limits",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean",
+      "receipt": "metamathematical-minimal-basis/metamathematical-minimal-basis-verification.json",
+      "checker": "metamathematical-minimal-basis/check_metamathematical_minimal_basis.py",
+      "tamper_test": "metamathematical-minimal-basis/test_metamathematical_minimal_basis_tampers.py"
+    },
+    {
+      "module": "CFP9AnalyticFrontiers",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "powers-type-iii-factors-lattice-ym-area-law-2dym-nonperturbative-2d-jt-page-curve-and-unified-mother-law",
+      "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+      "receipt": "cfp9-analytic-quantum-frontiers/cfp9-analytic-frontiers-verification.json",
+      "checker": "cfp9-analytic-quantum-frontiers/check_cfp9_analytic_frontiers.py",
+      "tamper_test": "cfp9-analytic-quantum-frontiers/test_cfp9_analytic_frontiers_tampers.py"
     }
   ]
 }
