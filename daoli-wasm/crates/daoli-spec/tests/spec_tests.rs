@@ -170,4 +170,24 @@ fn wen_atoms_morphology_english_anchors_and_operators_hold() {
         assert_eq!(lookup_wen_atom(g).map(|a| a.stratum), Some(Stratum::S1), "LD3 atom {g}");
     }
     assert!(is_unmapped_glyph("如"));
+
+    // Native classical Wen prelude/logic/Nat atoms (zero collisions, S1, Lean anchors allowed)
+    let expected_classical = [
+        ("零", AtomRole::PronounNumeral, "Nat.0"),
+        ("否", AtomRole::PolarityRoot, "K1.False"),
+        ("其", AtomRole::PronounNumeral, "K1.Anaphor"),
+        ("继", AtomRole::UnfoldingRoot, "Nat.Succ"),
+        ("加", AtomRole::UnfoldingRoot, "Nat.Add"),
+        ("固", AtomRole::PolarityRoot, "K1.UnitProp"),
+        ("悖", AtomRole::PolarityRoot, "K1.Absurd"),
+        ("并", AtomRole::FunctionConnective, "K3.And"),
+        ("择", AtomRole::UnfoldingRoot, "K3.Or"),
+    ];
+    for (g, role, hint) in expected_classical {
+        let atom = lookup_wen_atom(g).unwrap_or_else(|| panic!("missing classical Wen atom {g}"));
+        assert_eq!(atom.role, role, "role mismatch for {g}");
+        assert_eq!(atom.stratum, Stratum::S1, "stratum mismatch for {g}");
+        assert!(!atom.forbid_lean_anchors, "forbid_lean_anchors mismatch for {g}");
+        assert_eq!(atom.combinator_hint, hint, "combinator_hint mismatch for {g}");
+    }
 }

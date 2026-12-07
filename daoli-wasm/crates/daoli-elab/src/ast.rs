@@ -184,6 +184,11 @@ pub enum SDecl {
         fields: Vec<SBinder>,
         is_class: bool,
     },
+    /// `域 主 客。` / `域 境 为 型。` — contextual domain parameters auto-prepended to subsequent decls.
+    Domain {
+        names: Vec<String>,
+        ty: SExpr,
+    },
     /// `例` / `instance`: a transparent definition registered for bounded `类` resolution.
     /// `inst_premises[i]` marks parameter `i` as an instance premise `[C A]`.
     Instance {

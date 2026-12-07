@@ -15,15 +15,46 @@ impl From<KernelError> for GoalError { fn from(e: KernelError) -> Self { let mut
 #[derive(Clone, Debug, Eq, PartialEq)] pub struct GuituEntry { pub symbol: String, pub kind: GuituKind, pub register: String, pub role: String, pub dep_tier: String, pub expr: String, pub host_lean_only: bool }
 type Ctx = Vec<(String, TaintEffect, Term, Option<Term>)>; type SelfInd<'a> = (&'a str, ConstId, u32, u32); type Binder = (String, bool, RoleSlot, TaintEffect, Term);
 
-struct Dec { toks: Vec<Tok>, pos: usize, depth: usize, env: Env, names: BTreeMap<String, ConstId>, imps: BTreeMap<ConstId, usize>, offers: BTreeSet<String>, readings: BTreeSet<String>, decls: Vec<DeclInput>, next_id: ConstId, budget: KernelBudget }
+struct Dec { toks: Vec<Tok>, pos: usize, depth: usize, env: Env, names: BTreeMap<String, ConstId>, imps: BTreeMap<ConstId, usize>, offers: BTreeSet<String>, readings: BTreeSet<String>, domains: Vec<(String, Term)>, decls: Vec<DeclInput>, next_id: ConstId, budget: KernelBudget }
 impl Dec {
     fn peek(&self) -> &Tok { &self.toks[self.pos] }
     fn bump(&mut self) -> Tok { let t = self.toks[self.pos].clone(); if self.pos + 1 < self.toks.len() { self.pos += 1; } t }
     fn eat_s(&mut self, s: Sym) -> bool { if *self.peek() == Tok::S(s) { self.bump(); true } else { false } }
     fn eat_id(&mut self, ks: &[&str]) -> bool { if matches!(self.peek(), Tok::Id(w) if ks.contains(&w.as_str())) { self.bump(); true } else { false } }
+    fn is_type_sep(t: &Tok) -> bool { matches!(t, Tok::S(Sym::Col)) || matches!(t, Tok::Id(w) if w == "为") }
+    fn is_name_tok(t: &Tok) -> bool { matches!(t, Tok::Id(w) if w != "为" && w != "至") || *t == Tok::S(Sym::Und) }
+    fn eat_type_sep(&mut self) -> bool { self.eat_s(Sym::Col) || self.eat_id(&["为"]) }
+    fn exp_type_sep(&mut self) -> Result<(), GoalError> { if self.eat_type_sep() { Ok(()) } else { Err(syn(self.pos, "expected ':' or '为'")) } }
     fn exp_s(&mut self, s: Sym) -> Result<(), GoalError> { if self.eat_s(s) { Ok(()) } else { Err(syn(self.pos, format!("expected {:?}", s))) } }
     fn exp_id(&mut self) -> Result<String, GoalError> { match self.bump() { Tok::Id(s) => Ok(s), Tok::S(Sym::Und) => Ok(String::from("_")), o => Err(syn(self.pos, format!("expected ident, got {:?}", o))) } }
     fn alloc_id(&mut self) -> ConstId { while self.env.get(self.next_id).is_some() { self.next_id += 1; } let id = self.next_id; self.next_id += 1; id }
+    fn resolve_name(&self, name: &str) -> Option<ConstId> {
+        if let Some(&cid) = self.names.get(name) { return Some(cid); }
+        if let Some((lhs, rhs)) = name.split_once('之') {
+            if !lhs.is_empty() && !rhs.is_empty() { return self.names.get(&format!("{}.{}", lhs, rhs)).copied(); }
+        }
+        None
+    }
+    fn shadow_domain(&mut self, name: &str) { self.domains.retain(|(dn, _)| dn != name); }
+    fn looks_domain_decl_at(&self, idx: usize) -> bool {
+        matches!(self.toks.get(idx), Some(Tok::Id(w)) if w == "域") && self.toks.get(idx + 1).is_some_and(Self::is_name_tok)
+    }
+    fn looks_ind_decl_at(&self, idx: usize) -> bool {
+        if !matches!(self.toks.get(idx), Some(Tok::Id(w)) if w == "型") || !matches!(self.toks.get(idx + 1), Some(Tok::Id(_))) { return false; }
+        match self.toks.get(idx + 2) {
+            Some(Tok::Id(w)) if matches!(w.as_str(), "where"|"曰"|"为") => true,
+            Some(Tok::S(Sym::LB | Sym::DotLB | Sym::AtLB | Sym::Col)) => true,
+            Some(Tok::S(Sym::LS)) => matches!(self.toks.get(idx + 3), Some(Tok::Id(s)) if matches!(s.as_str(), "S1"|"理"|"S2"|"用"|"S3"|"愿"|"应"|"U"|"读")),
+            Some(Tok::S(Sym::LP)) => self.looks_binder_at(idx + 2, false),
+            _ => false,
+        }
+    }
+    fn is_decl_head_at(&self, idx: usize) -> bool {
+        match self.toks.get(idx) {
+            Some(Tok::Id(w)) => matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类") || self.looks_ind_decl_at(idx) || self.looks_domain_decl_at(idx),
+            _ => false,
+        }
+    }
     fn kctx(ctx: &Ctx) -> Vec<LocalEntry> { ctx.iter().map(|(_, e, ty, val)| LocalEntry { ty: ty.clone(), eff: e.clone(), val: val.clone() }).collect() }
     fn list<T>(&mut self, open: Sym, mut f: impl FnMut(&mut Self) -> Result<T, GoalError>) -> Result<Option<Vec<T>>, GoalError> {
         if !self.eat_s(open) { return Ok(None); } let mut v = Vec::new();
@@ -46,9 +77,10 @@ impl Dec {
         if !self.eat_s(Sym::At) { return Ok((false, TaintEffect::clean_s1())); }
         Ok((true, if self.eat_s(Sym::LS) { let e = self.parse_eff(eps)?; self.exp_s(Sym::RS)?; e } else { self.parse_eff(eps)? }))
     }
-    fn looks_binder(&self, brace: bool) -> bool {
+    fn looks_binder(&self, brace: bool) -> bool { self.looks_binder_at(self.pos, brace) }
+    fn looks_binder_at(&self, start: usize, brace: bool) -> bool {
         let (close, mut i, mut seen) = (if brace { Sym::RB } else { Sym::RP }, 1, false);
-        while let Some(t) = self.toks.get(self.pos + i) { match t { Tok::Id(_) | Tok::S(Sym::Und) => { seen = true; i += 1; } Tok::S(Sym::Col) => return seen, Tok::S(s) if *s == close => return brace && seen, _ => return false } } false
+        while let Some(t) = self.toks.get(start + i) { if Self::is_name_tok(t) { seen = true; i += 1; } else if Self::is_type_sep(t) { return seen; } else if matches!(t, Tok::S(s) if *s == close) { return brace && seen; } else { return false; } } false
     }
     fn looks_pi(&self) -> bool {
         let brace = *self.peek() == Tok::S(Sym::LB); let (open, close) = if brace { (Sym::LB, Sym::RB) } else { (Sym::LP, Sym::RP) };
@@ -60,9 +92,9 @@ impl Dec {
         let mut out = Vec::new();
         while (*self.peek() == Tok::S(Sym::LP) && self.looks_binder(false)) || (*self.peek() == Tok::S(Sym::LB) && self.looks_binder(true)) {
             let imp = self.bump() == Tok::S(Sym::LB); let mut names = Vec::new();
-            while matches!(self.peek(), Tok::Id(_) | Tok::S(Sym::Und)) { names.push(self.exp_id()?); }
+            while Self::is_name_tok(self.peek()) { names.push(self.exp_id()?); }
             if names.is_empty() { return Err(syn(self.pos, "expected binder")); }
-            self.exp_s(Sym::Col)?; let dt = self.expr(lps, eps, ctx, si)?; let (_, de) = self.opt_at_eff(eps)?; de.forbid_reading_u()?; self.exp_s(if imp { Sym::RB } else { Sym::RP })?;
+            self.exp_type_sep()?; let dt = self.expr(lps, eps, ctx, si)?; let (_, de) = self.opt_at_eff(eps)?; de.forbid_reading_u()?; self.exp_s(if imp { Sym::RB } else { Sym::RP })?;
             let role = if imp { RoleSlot::Domain } else { RoleSlot::Value };
             for n in names { ctx.push((n.clone(), de.clone(), dt.clone(), None)); out.push((n, imp, role, de.clone(), dt.clone())); }
         }
@@ -81,28 +113,55 @@ impl Dec {
         while self.eat_s(Sym::Plus) { let Tok::Num(n) = self.bump() else { return Err(syn(self.pos, "expected int")); }; if n > 256 { return Err(GoalError::from(KernelError::LimitMemoryBudget)); } for _ in 0..n { l = Level::succ(l); } } Ok(l)
     }
     fn expr(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>) -> Result<Term, GoalError> {
-        self.depth += 1; if self.depth > 256 { return Err(GoalError::new("E-LIMIT:DEPTH", "parse depth")); }
-        let res = self.expr_inner(lps, eps, ctx, si); self.depth -= 1; res
+        self.expr_exp(lps, eps, ctx, si, None)
     }
-    fn expr_inner(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>) -> Result<Term, GoalError> {
+    fn expr_exp(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>, exp: Option<&Term>) -> Result<Term, GoalError> {
+        self.depth += 1; if self.depth > 256 { return Err(GoalError::new("E-LIMIT:DEPTH", "parse depth")); }
+        let res = self.expr_inner(lps, eps, ctx, si, exp); self.depth -= 1; res
+    }
+    fn expr_inner(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>, exp: Option<&Term>) -> Result<Term, GoalError> {
         if self.eat_id(&["forall", "凡"]) {
             let saved = ctx.len(); let mut bs = self.parse_binders(lps, eps, ctx, si)?;
-            if bs.is_empty() { let n = self.exp_id()?; self.exp_s(Sym::Col)?; let dt = self.expr(lps, eps, ctx, si)?; ctx.push((n.clone(), TaintEffect::clean_s1(), dt.clone(), None)); bs.push((n, false, RoleSlot::Value, TaintEffect::clean_s1(), dt)); }
+            if bs.is_empty() {
+                let mut names = Vec::new();
+                while Self::is_name_tok(self.peek()) { names.push(self.exp_id()?); }
+                if names.is_empty() { return Err(syn(self.pos, "expected binder")); }
+                self.exp_type_sep()?; let dt = self.expr(lps, eps, ctx, si)?;
+                for n in names { ctx.push((n.clone(), TaintEffect::clean_s1(), dt.clone(), None)); bs.push((n, false, RoleSlot::Value, TaintEffect::clean_s1(), dt.clone())); }
+            }
             self.exp_s(Sym::Com)?; let mut body = self.expr(lps, eps, ctx, si)?; ctx.truncate(saved);
             for (_, _, r, de, dt) in bs.into_iter().rev() { body = Term::Pi { role: r, dom_eff: de, latent_eff: TaintEffect::clean_s1(), dom: Box::new(dt), cod: Box::new(body) }; } return Ok(body);
         }
         if self.eat_id(&["fun", "lam", "函"]) {
-            let saved = ctx.len(); let bs = self.parse_binders(lps, eps, ctx, si)?; if bs.is_empty() { return Err(syn(self.pos, "expected typed fun")); }
+            let saved = ctx.len(); let mut bs = self.parse_binders(lps, eps, ctx, si)?;
+            let mut next_exp = exp.cloned();
+            if bs.is_empty() {
+                let mut names = Vec::new();
+                while Self::is_name_tok(self.peek()) { names.push(self.exp_id()?); }
+                if names.is_empty() { return Err(syn(self.pos, "expected typed fun")); }
+                for n in names {
+                    let Some(et) = next_exp.take() else { return Err(syn(self.pos, "expected typed fun")); };
+                    let Term::Pi { role, dom_eff, dom, cod, .. } = whnf_with_ctx(&self.env, &mut Self::kctx(ctx), &et, &mut self.budget)? else { return Err(syn(self.pos, "expected typed fun")); };
+                    let dt = *dom; ctx.push((n.clone(), dom_eff.clone(), dt.clone(), None));
+                    bs.push((n, role == RoleSlot::Domain, role, dom_eff, dt)); next_exp = Some(*cod);
+                }
+            } else {
+                for _ in &bs {
+                    if let Some(et) = next_exp.take() {
+                        if let Ok(Term::Pi { cod, .. }) = whnf_with_ctx(&self.env, &mut Self::kctx(ctx), &et, &mut self.budget) { next_exp = Some(*cod); }
+                    }
+                }
+            }
             let (has_cap, cap) = self.opt_at_eff(eps)?; cap.forbid_reading_u()?; self.exp_s(Sym::FatArr)?;
-            let mut body = self.expr(lps, eps, ctx, si)?;
+            let mut body = self.expr_exp(lps, eps, ctx, si, next_exp.as_ref())?;
             let ce = if !has_cap { self.cap(ctx, &body)? } else { cap }; ctx.truncate(saved);
             for (i, (_, _, r, de, dt)) in bs.into_iter().enumerate().rev() { body = Term::Lam { role: r, dom_eff: de, capture_eff: if i == 0 { ce.clone() } else { TaintEffect::clean_s1() }, dom: Box::new(dt), body: Box::new(body) }; } return Ok(body);
         }
         if self.eat_id(&["let", "令"]) {
-            let n = self.exp_id()?; let ann = if self.eat_s(Sym::Col) { Some(self.expr(lps, eps, ctx, si)?) } else { None }; self.exp_s(Sym::ColEq)?; let vt = self.expr(lps, eps, ctx, si)?;
+            let n = self.exp_id()?; let ann = if self.eat_type_sep() { Some(self.expr(lps, eps, ctx, si)?) } else { None }; self.exp_s(Sym::ColEq)?; let vt = self.expr_exp(lps, eps, ctx, si, ann.as_ref())?;
             let (vty, veff) = infer_type_with_ctx(&self.env, &mut Self::kctx(ctx), &vt, &mut self.budget)?; let dt = ann.unwrap_or(vty);
             if !self.eat_id(&["in"]) && !self.eat_s(Sym::Semi) && !self.eat_s(Sym::Dunhao) { return Err(syn(self.pos, "expected in/;/、")); }
-            ctx.push((n, veff, dt.clone(), Some(vt.clone()))); let bt = self.expr(lps, eps, ctx, si); ctx.pop();
+            ctx.push((n, veff, dt.clone(), Some(vt.clone()))); let bt = self.expr_exp(lps, eps, ctx, si, exp); ctx.pop();
             return Ok(Term::Let { dom: Box::new(dt), val: Box::new(vt), body: Box::new(bt?) });
         }
         if self.eat_id(&["若", "前", "pre"]) {
@@ -111,6 +170,11 @@ impl Dec {
             else { ps.push(self.expr(lps, eps, ctx, si)?); while self.eat_s(Sym::Com) || self.eat_s(Sym::And) { ps.push(self.expr(lps, eps, ctx, si)?); } if !self.eat_id(&["则"]) { return Err(syn(self.pos, "expected 则")); } }
             for p in &ps { ctx.push((String::new(), TaintEffect::clean_s1(), p.clone(), None)); } let mut cod = self.expr(lps, eps, ctx, si)?; ctx.truncate(saved);
             for p in ps.into_iter().rev() { cod = Term::pi_clean(RoleSlot::Premise, p, cod); } return Ok(cod);
+        }
+        if self.eat_id(&["由"]) {
+            let dom = self.expr(lps, eps, ctx, si)?; if !self.eat_id(&["至"]) { return Err(syn(self.pos, "expected 至")); }
+            ctx.push((String::new(), TaintEffect::clean_s1(), dom.clone(), None)); let cod = self.expr(lps, eps, ctx, si); ctx.pop();
+            return Ok(Term::pi_clean(RoleSlot::Value, dom, cod?));
         }
         if self.looks_pi() {
             let saved = ctx.len(); let bs = self.parse_binders(lps, eps, ctx, si)?; let (_, lat) = self.opt_at_eff(eps)?; lat.forbid_reading_u()?; self.exp_s(Sym::Arr)?;
@@ -134,12 +198,19 @@ impl Dec {
         let (sym, cid) = if prec == 0 { (Sym::Or, 31) } else { (Sym::And, 28) };
         let mut l = self.bin(prec + 1, lps, eps, ctx, si)?; while self.eat_s(sym) { l = Term::app(Term::app(Term::const_simple(cid), l), self.bin(prec + 1, lps, eps, ctx, si)?); } Ok(l)
     }
-    fn can_atom(&self) -> bool { matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类")) || matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und)) }
+    fn can_atom(&self) -> bool {
+        match self.peek() {
+            Tok::Id(w) => !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"为"|"至"|"prelude"|"序"|"引入序"|"inductive"|"归纳"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类") && !self.looks_ind_decl_at(self.pos) && !self.looks_domain_decl_at(self.pos),
+            Tok::Num(_) | Tok::S(Sym::LP | Sym::At | Sym::Und) => true,
+            _ => false,
+        }
+    }
     fn atom(&mut self, lps: &[String], eps: &[String], ctx: &mut Ctx, si: Option<SelfInd<'_>>, with_args: bool) -> Result<Term, GoalError> {
         let non_id = if self.eat_id(&["Prop", "命"]) { Some(Term::Sort(Level::Zero)) }
-            else if self.eat_id(&["Type"]) { let l = if matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP)) || matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证")) { self.lvl_atom(lps)? } else { Level::Zero }; Some(Term::Sort(Level::succ(l))) }
+            else if self.eat_id(&["Type"]) { let l = if matches!(self.peek(), Tok::Num(_) | Tok::S(Sym::LP)) || (matches!(self.peek(), Tok::Id(w) if !matches!(w.as_str(), "in"|"则"|"with"|"与"|"where"|"曰"|"by"|"证"|"以证"|"为"|"至")) && !self.is_decl_head_at(self.pos)) { self.lvl_atom(lps)? } else { Level::Zero }; Some(Term::Sort(Level::succ(l))) }
+            else if self.eat_id(&["型"]) { let l = if let Tok::Num(n) = self.peek().clone() { self.bump(); if n > 256 { return Err(GoalError::from(KernelError::LimitMemoryBudget)); } let mut lv = Level::Zero; for _ in 0..n { lv = Level::succ(lv); } lv } else { Level::Zero }; Some(Term::Sort(Level::succ(l))) }
             else if self.eat_id(&["Sort"]) { Some(Term::Sort(self.lvl_atom(lps)?)) }
-            else if self.eat_s(Sym::LP) { let e = self.expr(lps, eps, ctx, si)?; if self.eat_s(Sym::Col) { let _ = self.expr(lps, eps, ctx, si)?; } self.exp_s(Sym::RP)?; Some(e) }
+            else if self.eat_s(Sym::LP) { let e = self.expr(lps, eps, ctx, si)?; if self.eat_type_sep() { let _ = self.expr(lps, eps, ctx, si)?; } self.exp_s(Sym::RP)?; Some(e) }
             else if let Tok::Num(n) = self.peek().clone() { self.bump(); if self.env.get(11).is_none() { return Err(GoalError::new("E-ELAB-UNKNOWN-IDENT", "DNat")); } if n > 512 { return Err(GoalError::from(KernelError::LimitMemoryBudget)); } let mut t = Term::const_simple(11); for _ in 0..n { self.budget.charge_alloc(64)?; t = Term::app(Term::const_simple(12), t); } Some(t) } else { None };
         let mut arg_ts = Vec::new();
         if let Some(h) = non_id { if with_args { while self.can_atom() { arg_ts.push(self.atom(lps, eps, ctx, si, false)?); } } return Ok(Term::mk_apps(h, arg_ts, &mut self.budget)?); }
@@ -149,7 +220,7 @@ impl Dec {
         if with_args { while self.can_atom() { arg_ts.push(self.atom(lps, eps, ctx, si, false)?); } }
         if let Some(pos) = ctx.iter().rposition(|b| b.0 == name) { if ctx[pos].1.is_reading_u() { return Err(GoalError::new("E-READ-IMPORT", name)); } return Ok(Term::mk_apps(Term::Var((ctx.len() - 1 - pos) as u32), arg_ts, &mut self.budget)?); }
         if let Some((sn, sid, slp, sep)) = si { if name == sn { return Ok(Term::mk_apps(Term::const_with(sid, lvls.unwrap_or_else(|| (0..slp).map(Level::Param).collect()), effs.unwrap_or_else(|| (0..sep).map(|i| TaintEffect::eff_var(Stratum::S1, i)).collect())), arg_ts, &mut self.budget)?); } }
-        let cid = *self.names.get(&name).ok_or_else(|| GoalError::new("E-ELAB-UNKNOWN-IDENT", name.clone()))?;
+        let cid = self.resolve_name(&name).ok_or_else(|| GoalError::new("E-ELAB-UNKNOWN-IDENT", name.clone()))?;
         let decl = self.env.get(cid).ok_or_else(|| GoalError::new("E-ELAB-UNKNOWN-IDENT", name.clone()))?.clone();
         let es = match effs { Some(v) => { if v.len() != decl.eff_params as usize { return Err(GoalError::from(KernelError::EffArityMismatch { expected: decl.eff_params as usize, got: v.len() })); } for e in &v { e.forbid_reading_u()?; } v } None => vec![TaintEffect::clean_s1(); decl.eff_params as usize] };
         let mut lv_slots: Vec<Option<Level>> = match lvls { Some(v) => { if v.len() != decl.level_params as usize { return Err(GoalError::from(KernelError::LevelArityMismatch { expected: decl.level_params as usize, got: v.len() })); } v.into_iter().map(Some).collect() } None => vec![None; decl.level_params as usize] };
@@ -170,41 +241,95 @@ impl Dec {
         }
         Ok(Term::mk_apps(Term::const_with(cid, final_lvls, es), all_args, &mut self.budget)?)
     }
-    fn sig(&mut self) -> Result<(String, Vec<String>, Vec<String>, TaintEffect, Ctx, Vec<Binder>), GoalError> {
+    fn sig_head(&mut self) -> Result<(String, Vec<String>, Vec<String>, TaintEffect), GoalError> {
         let name = self.exp_id()?; let lps = self.list(Sym::DotLB, |s| s.exp_id())?.unwrap_or_default(); let eps = self.list(Sym::AtLB, |s| s.exp_id())?.unwrap_or_default();
         let eff = if self.eat_s(Sym::LS) { let e = self.parse_eff(&eps)?; self.exp_s(Sym::RS)?; e } else { TaintEffect::clean_s1() }; eff.forbid_reading_u()?;
-        let mut p_ctx = Vec::new(); let p_terms = self.parse_binders(&lps, &eps, &mut p_ctx, None)?; Ok((name, lps, eps, eff, p_ctx, p_terms))
+        Ok((name, lps, eps, eff))
     }
-    fn skip_body(&mut self) -> Result<(), GoalError> {
-        let _unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
+    fn peek_binder_names(&self) -> Vec<String> {
+        let (mut out, mut p) = (Vec::new(), self.pos);
+        while let Some(t) = self.toks.get(p) {
+            let brace = match t { Tok::S(Sym::LP) if self.looks_binder_at(p, false) => false, Tok::S(Sym::LB) if self.looks_binder_at(p, true) => true, _ => break };
+            let (open, close) = if brace { (Sym::LB, Sym::RB) } else { (Sym::LP, Sym::RP) }; p += 1;
+            while let Some(nt) = self.toks.get(p) { if Self::is_name_tok(nt) { if let Tok::Id(s) = nt { out.push(s.clone()); } p += 1; } else { break; } }
+            let mut d = 1usize;
+            while d > 0 { match self.toks.get(p) { Some(Tok::S(s)) if *s == open => d += 1, Some(Tok::S(s)) if *s == close => d -= 1, None => break, _ => {} } p += 1; }
+        }
+        out
+    }
+    fn build_cand(&self, decl_name: &str, allow_self: bool, is_struct: bool, exp_names: &[String]) -> Vec<(String, Term, bool)> {
+        let mut cand = Vec::new();
+        let can_qi = is_struct && !exp_names.iter().any(|n| n == "其") && !self.domains.iter().any(|(n, _)| n == "其") && !self.names.contains_key("其") && decl_name != "其";
+        if can_qi { cand.push((String::from("其"), Term::type0(), true)); }
+        for (dn, dt) in &self.domains {
+            if !exp_names.contains(dn) && (!allow_self || dn != decl_name) { cand.push((dn.clone(), dt.clone(), false)); }
+        }
+        cand
+    }
+    fn mark_cand_fvs(&mut self, t: &Term, cand_len: usize, extra_len: usize, used: &mut [bool]) -> Result<(), GoalError> {
+        for fv in t.collect_free_vars(&mut self.budget)? {
+            if let Some(pos) = (cand_len + extra_len).checked_sub(1 + fv as usize) { if pos < cand_len { used[pos] = true; } }
+        }
+        Ok(())
+    }
+    fn close_cand_deps(&mut self, cand: &[(String, Term, bool)], used: &mut [bool]) -> Result<(), GoalError> {
+        for i in (0..cand.len()).rev() {
+            if !used[i] || cand[i].2 { continue; }
+            let Some(dom_idx) = self.domains.iter().position(|(n, _)| n == &cand[i].0) else { continue; };
+            for fv in cand[i].1.collect_free_vars(&mut self.budget)? {
+                if let Some(src_idx) = dom_idx.checked_sub(1 + fv as usize) {
+                    if let Some((src_name, _)) = self.domains.get(src_idx) {
+                        if let Some(ci) = cand.iter().position(|(cn, _, is_q)| !*is_q && cn == src_name) { used[ci] = true; }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+    fn parse_name_list(&mut self) -> Result<Vec<String>, GoalError> {
+        let mut names = Vec::new();
+        while Self::is_name_tok(self.peek()) { names.push(self.exp_id()?); }
+        if names.is_empty() { return Err(syn(self.pos, "expected field name")); }
+        Ok(names)
+    }
+    fn skip_body(&mut self) -> Result<(usize, usize), GoalError> {
+        let start = self.pos; let _unbraced = self.eat_id(&["by", "证", "以证"]) && *self.peek() != Tok::S(Sym::LB); let mut d = 0usize;
         while *self.peek() != Tok::Eof {
-            if d == 0 && (*self.peek() == Tok::S(Sym::Semi) || matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "prelude"|"序"|"引入序"|"inductive"|"归纳"|"型"|"def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"partial"|"偏"|"transparent"|"透明"|"opaque"|"不透明"|"offer"|"愿"|"reading"|"读"|"归图"|"构"|"类"))) { break; }
+            if d == 0 && (*self.peek() == Tok::S(Sym::Semi) || *self.peek() == Tok::S(Sym::Period) || self.is_decl_head_at(self.pos)) { break; }
             match self.bump() { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => d += 1, Tok::S(Sym::RP | Sym::RB | Sym::RS) => { if d == 0 { return Err(syn(self.pos, "unmatched )")); } d -= 1; } _ => {} }
         }
-        if d != 0 { return Err(syn(self.pos, "unclosed bracket")); } Ok(())
+        if d != 0 { return Err(syn(self.pos, "unclosed bracket")); } Ok((start, self.pos))
     }
     fn has_more_vals(&self) -> bool { let mut d = 0usize; self.toks[self.pos..].iter().any(|t| match t { Tok::S(Sym::LP | Sym::LB | Sym::LS | Sym::DotLB | Sym::AtLB) => { d += 1; false } Tok::S(Sym::RP | Sym::RB | Sym::RS) => { d = d.saturating_sub(1); false } Tok::Id(w) => d == 0 && matches!(w.as_str(), "def"|"fn"|"定义"|"定"|"名"|"术"|"函"|"theorem"|"定理"|"律"|"归图"), _ => false }) }
     fn compile(&mut self, guitu: &[GuituEntry]) -> Result<Vec<u8>, GoalError> {
         let mut st = Vec::new(); for (i, t) in self.toks.iter().enumerate() { match t { Tok::S(Sym::LP) => st.push(Sym::RP), Tok::S(Sym::LB | Sym::DotLB | Sym::AtLB) => st.push(Sym::RB), Tok::S(Sym::LS) => st.push(Sym::RS), Tok::S(s @ (Sym::RP | Sym::RB | Sym::RS)) => if st.pop() != Some(*s) { return Err(syn(i, "unmatched bracket")); }, _ => {} } } if !st.is_empty() { return Err(syn(self.toks.len(), "unclosed bracket")); }
         let mut root_id = None;
         while *self.peek() != Tok::Eof {
-            while self.eat_s(Sym::Semi) {} if *self.peek() == Tok::Eof { break; }
+            while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {} if *self.peek() == Tok::Eof { break; }
             if self.eat_id(&["prelude", "序", "引入序"]) {
                 prelude::install_prelude(&mut self.env, &mut self.names, &mut self.imps, &mut self.decls, &mut self.next_id, &mut self.budget)?;
-                for g in guitu { if g.kind == GuituKind::DomainStub && !self.names.contains_key(&g.symbol) && !self.toks.windows(2).any(|w| matches!(&w[0], Tok::Id(k) if k == "归图") && matches!(&w[1], Tok::Id(s) if s == &g.symbol)) { let id = self.alloc_id(); let d = DeclInput::Def { id, name: g.symbol.clone(), level_params: 0, eff_params: 0, declared_eff: stub_eff(g)?, totality: Totality::Total, ty: Term::type0(), val: Term::prop(), transparent: false, level_constraints: vec![] }; self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(g.symbol.clone(), id); } }
+                let pnames: Vec<String> = self.names.keys().cloned().collect(); for pn in pnames { self.shadow_domain(&pn); }
+                for g in guitu { if g.kind == GuituKind::DomainStub && !self.names.contains_key(&g.symbol) && !self.toks.windows(2).any(|w| matches!(&w[0], Tok::Id(k) if k == "归图") && matches!(&w[1], Tok::Id(s) if s == &g.symbol)) { let id = self.alloc_id(); let d = DeclInput::Def { id, name: g.symbol.clone(), level_params: 0, eff_params: 0, declared_eff: stub_eff(g)?, totality: Totality::Total, ty: Term::type0(), val: Term::prop(), transparent: false, level_constraints: vec![] }; self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(g.symbol.clone(), id); self.shadow_domain(&g.symbol); } }
+            } else if self.eat_id(&["域"]) {
+                let mut dnames = Vec::new();
+                while !self.is_decl_head_at(self.pos) && Self::is_name_tok(self.peek()) { dnames.push(self.exp_id()?); }
+                if dnames.is_empty() { return Err(syn(self.pos, "expected domain name after '域'")); }
+                let dty = if self.eat_type_sep() { let mut dctx: Ctx = self.domains.iter().map(|(n, t)| (n.clone(), TaintEffect::clean_s1(), t.clone(), None)).collect(); self.expr(&[], &[], &mut dctx, None)? } else { Term::type0() };
+                for dn in dnames { if self.names.contains_key(&dn) { continue; } if let Some(e) = self.domains.iter_mut().find(|(n, _)| n == &dn) { e.1 = dty.clone(); } else { self.domains.push((dn, dty.clone())); } }
             } else if self.eat_id(&["offer", "愿", "reading", "读"]) {
-                let is_o = matches!(&self.toks[self.pos - 1], Tok::Id(w) if matches!(w.as_str(), "offer"|"愿")); let n = if *self.peek() == Tok::S(Sym::Col) { format!("_auto_{}", self.pos) } else { self.exp_id()? };
+                let is_o = matches!(&self.toks[self.pos - 1], Tok::Id(w) if matches!(w.as_str(), "offer"|"愿")); let n = if *self.peek() == Tok::S(Sym::Col) || matches!(self.peek(), Tok::Id(w) if w == "曰") { format!("_auto_{}", self.pos) } else { self.exp_id()? };
                 if self.eat_s(Sym::LP) { let mut pd = 1usize; while pd > 0 { match self.bump() { Tok::S(Sym::LP) => pd += 1, Tok::S(Sym::RP) => pd -= 1, Tok::Eof => return Err(syn(self.pos, "unclosed (")), _ => {} } } }
                 if is_o && if self.eat_s(Sym::LS) { let a = self.eat_id(&["lean_anchor", "锚"]); self.exp_s(Sym::RS)?; a } else { self.eat_id(&["lean_anchor", "锚"]) } { return Err(GoalError::new("E-FW2-OFFER-LEAN-ANCHOR", n)); }
-                if self.eat_s(Sym::Col) { self.bump(); } if is_o { self.offers.insert(n); } else { self.readings.insert(n); }
+                if self.eat_type_sep() || self.eat_id(&["where", "曰"]) { self.bump(); } self.shadow_domain(&n); if is_o { self.offers.insert(n); } else { self.readings.insert(n); }
             } else if self.eat_id(&["归图"]) {
-                let (name, lps, eps, decl_eff, mut p_ctx, p_terms) = self.sig()?; if !is_guitu_sym(&name) { return Err(GoalError::new("E-GUITU-MISSING", name)); } if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
+                let (name, lps, eps, decl_eff) = self.sig_head()?; if !is_guitu_sym(&name) { return Err(GoalError::new("E-GUITU-MISSING", name)); } if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
                 if let Some(g) = guitu.iter().find(|g| g.symbol == name) { if !stub_eff(g)?.le_taint(&decl_eff) { return Err(GoalError::new("E-FW2-TAINT-DROP", name)); } }
-                let fty0 = if self.eat_s(Sym::Col) { self.expr(&lps, &eps, &mut p_ctx, None)? } else { Term::type0() }; self.exp_s(Sym::ColEq)?;
+                let mut p_ctx = Vec::new(); let p_terms = self.parse_binders(&lps, &eps, &mut p_ctx, None)?;
+                let fty0 = if self.eat_type_sep() { self.expr(&lps, &eps, &mut p_ctx, None)? } else { Term::type0() }; if !self.eat_s(Sym::ColEq) && !self.eat_id(&["where", "曰"]) { return Err(syn(self.pos, "expected ':=' or '曰'")); }
                 let (is_stub, fval0) = if self.eat_id(&["域桩"]) { self.exp_s(Sym::LP)?; let Tok::Str(s) = self.bump() else { return Err(GoalError::new("E-GUITU-UNANCHORED", "stub")); }; self.exp_s(Sym::RP)?; if s.is_empty() { return Err(GoalError::new("E-GUITU-UNANCHORED", name)); } (true, if let Term::Sort(Level::Succ(u)) = &fty0 { Term::Sort((**u).clone()) } else { Term::prop() }) } else { (false, self.expr(&lps, &eps, &mut p_ctx, None)?) };
                 let (fty, fval) = wrap_clean(&p_terms, fty0, fval0); let id = self.alloc_id();
                 let d = DeclInput::Def { id, name: name.clone(), level_params: lps.len() as u32, eff_params: eps.len() as u32, declared_eff: decl_eff, totality: Totality::Total, ty: fty, val: fval, transparent: !is_stub, level_constraints: vec![] };
-                self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(name, id);
+                self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(name.clone(), id); self.shadow_domain(&name);
                 if !self.has_more_vals() { root_id = Some(id); }
             } else {
                 let (mut tot, mut trans) = (Totality::Total, true);
@@ -213,54 +338,190 @@ impl Dec {
                 if is_struct || self.eat_id(&["inductive", "归纳", "型"]) { if tot == Totality::Partial { return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial ind")); } self.compile_ind(is_struct)?; }
                 else { let is_thm = if self.eat_id(&["theorem", "定理", "律"]) { true } else if self.eat_id(&["def", "fn", "定义", "定", "名", "术", "函"]) { false } else { return Err(syn(self.pos, format!("expected decl, got {:?}", self.peek()))); }; if tot == Totality::Partial { return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial decl")); } if let Some(id) = self.compile_val(is_thm, trans)? { root_id = Some(id); } }
             }
-            while self.eat_s(Sym::Semi) {}
+            while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {}
         }
         let root_id = root_id.ok_or_else(|| GoalError::new("E-CERT-ROOT-MISMATCH", "missing root declaration"))?;
         Ok(encode_dcert(&CertBundle { root_id, decls: core::mem::take(&mut self.decls) }, &mut self.budget)?)
     }
-    fn compile_ind(&mut self, is_struct: bool) -> Result<(), GoalError> {
-        let (name, lps, eps, decl_eff, mut p_ctx, p_terms) = self.sig()?; if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
-        let mut ind_ty = if self.eat_s(Sym::Col) { self.expr(&lps, &eps, &mut p_ctx, None)? } else { Term::type0() };
+    fn parse_ind_body(&mut self, name: &str, lps: &[String], eps: &[String], is_struct: bool, cand: &[(String, Term, bool)]) -> Result<(ConstId, Ctx, Vec<Binder>, Term, Vec<(String, Vec<Binder>, Option<Term>)>), GoalError> {
+        let mut p_ctx: Ctx = cand.iter().map(|(n, t, _)| (n.clone(), TaintEffect::clean_s1(), t.clone(), None)).collect();
+        let exp_terms = self.parse_binders(lps, eps, &mut p_ctx, None)?;
+        let mut p_terms: Vec<Binder> = cand.iter().map(|(n, t, _)| (n.clone(), false, RoleSlot::Value, TaintEffect::clean_s1(), t.clone())).collect();
+        p_terms.extend(exp_terms);
+        let mut ind_ty = if self.eat_type_sep() { self.expr(lps, eps, &mut p_ctx, None)? } else { Term::type0() };
         for b in p_terms.iter().rev() { ind_ty = Term::Pi { role: RoleSlot::Value, dom_eff: b.3.clone(), latent_eff: TaintEffect::clean_s1(), dom: Box::new(b.4.clone()), cod: Box::new(ind_ty) }; }
-        let braced = if is_struct && self.eat_s(Sym::ColEq) { false } else if self.eat_id(&["where", "曰"]) { false } else { self.exp_s(Sym::LB)?; true };
-        let ind_id = self.alloc_id(); let si: SelfInd<'_> = (&name, ind_id, lps.len() as u32, eps.len() as u32); let mut raw = Vec::new();
-        if is_struct && *self.peek() != Tok::S(Sym::Pipe) { let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; if braced { while self.eat_s(Sym::Semi) {} self.exp_s(Sym::RB)?; } raw.push((String::from("mk"), fs, None)); }
-        else { while self.eat_s(Sym::Pipe) { let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(&lps, &eps, &mut cc, Some(si))?; let r = if self.eat_s(Sym::Col) { Some(self.expr(&lps, &eps, &mut cc, Some(si))?) } else { None }; raw.push((cn, fs, r)); if braced { self.eat_s(Sym::Semi); } else { while self.eat_s(Sym::Dunhao) {} } } if braced { self.exp_s(Sym::RB)?; } }
+        let braced = if is_struct && self.eat_s(Sym::ColEq) { false } else if self.eat_id(&["where", "曰"]) { self.eat_s(Sym::LB) } else { self.exp_s(Sym::LB)?; true };
+        let ind_id = self.alloc_id(); let si: SelfInd<'_> = (name, ind_id, lps.len() as u32, eps.len() as u32); let mut raw = Vec::new();
+        if is_struct && *self.peek() != Tok::S(Sym::Pipe) {
+            let mut fs = Vec::new();
+            if braced {
+                let mut cc = p_ctx.clone();
+                fs.extend(self.parse_binders(lps, eps, &mut cc, Some(si))?);
+                while self.eat_s(Sym::Semi) {} self.exp_s(Sym::RB)?;
+            } else {
+                loop {
+                    while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+                    if *self.peek() == Tok::S(Sym::Period) || *self.peek() == Tok::Eof || self.is_decl_head_at(self.pos) { break; }
+                    if (*self.peek() == Tok::S(Sym::LP) && self.looks_binder(false)) || (*self.peek() == Tok::S(Sym::LB) && self.looks_binder(true)) {
+                        let mut cc = p_ctx.clone();
+                        fs.extend(self.parse_binders(lps, eps, &mut cc, Some(si))?);
+                        continue;
+                    }
+                    if Self::is_name_tok(self.peek()) {
+                        let fns = self.parse_name_list()?; self.exp_type_sep()?;
+                        let mut cc = p_ctx.clone();
+                        let ft = self.expr(lps, eps, &mut cc, Some(si))?;
+                        for fnm in fns { fs.push((fnm, false, RoleSlot::Value, TaintEffect::clean_s1(), ft.clone())); }
+                        if !self.eat_s(Sym::Semi) && !self.eat_s(Sym::Dunhao) && !((*self.peek() == Tok::S(Sym::LP) && self.looks_binder(false)) || (*self.peek() == Tok::S(Sym::LB) && self.looks_binder(true))) { break; }
+                        continue;
+                    }
+                    break;
+                }
+            }
+            if fs.is_empty() && !braced { return Err(syn(self.pos, "structure declares no fields")); }
+            raw.push((String::from("mk"), fs, None));
+        } else if is_struct && braced {
+            let mut fs = Vec::new();
+            loop {
+                while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+                if self.eat_s(Sym::RB) { break; }
+                self.exp_s(Sym::Pipe)?;
+                let fns = self.parse_name_list()?; self.exp_type_sep()?;
+                let mut cc = p_ctx.clone();
+                let ft = self.expr(lps, eps, &mut cc, Some(si))?;
+                for fnm in fns { fs.push((fnm, false, RoleSlot::Value, TaintEffect::clean_s1(), ft.clone())); }
+                while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+            }
+            raw.push((String::from("mk"), fs, None));
+        } else if braced {
+            loop {
+                while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+                if self.eat_s(Sym::RB) { break; }
+                let _ = self.eat_s(Sym::Pipe);
+                let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(lps, eps, &mut cc, Some(si))?;
+                let r = if self.eat_type_sep() { Some(self.expr(lps, eps, &mut cc, Some(si))?) } else { None };
+                raw.push((cn, fs, r));
+                while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+            }
+        } else {
+            loop {
+                while self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao) {}
+                if *self.peek() == Tok::S(Sym::Period) || *self.peek() == Tok::Eof || self.is_decl_head_at(self.pos) { break; }
+                let has_pipe = self.eat_s(Sym::Pipe);
+                if !has_pipe && !matches!(self.peek(), Tok::Id(_)) { break; }
+                let cn = self.exp_id()?; let mut cc = p_ctx.clone(); let fs = self.parse_binders(lps, eps, &mut cc, Some(si))?;
+                let r = if self.eat_type_sep() { Some(self.expr(lps, eps, &mut cc, Some(si))?) } else { None };
+                raw.push((cn, fs, r));
+                let sep = self.eat_s(Sym::Semi) || self.eat_s(Sym::Dunhao);
+                if !sep && *self.peek() != Tok::S(Sym::Pipe) { break; }
+            }
+        }
+        Ok((ind_id, p_ctx, p_terms, ind_ty, raw))
+    }
+    fn compile_ind(&mut self, is_struct: bool) -> Result<(), GoalError> {
+        let (name, lps, eps, decl_eff) = self.sig_head()?; if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
+        let exp_names = self.peek_binder_names();
+        let cand = self.build_cand(&name, true, is_struct, &exp_names);
+        let (save_pos, save_id) = (self.pos, self.next_id);
+        let (mut ind_id, mut p_ctx, mut p_terms, mut ind_ty, mut raw) = self.parse_ind_body(&name, &lps, &eps, is_struct, &cand)?;
+        if !cand.is_empty() {
+            let mut used = vec![false; cand.len()];
+            for (j, pb) in p_terms.iter().enumerate().skip(cand.len()) { self.mark_cand_fvs(&pb.4, cand.len(), j - cand.len(), &mut used)?; }
+            let exp_len = p_terms.len() - cand.len();
+            let mut inner_ty = &ind_ty;
+            for _ in 0..p_terms.len() { if let Term::Pi { cod, .. } = inner_ty { inner_ty = cod; } }
+            self.mark_cand_fvs(inner_ty, cand.len(), exp_len, &mut used)?;
+            for (_, fs, ret_opt) in &raw {
+                for (fi, fb) in fs.iter().enumerate() { self.mark_cand_fvs(&fb.4, cand.len(), if is_struct { exp_len } else { exp_len + fi }, &mut used)?; }
+                if let Some(rt) = ret_opt { self.mark_cand_fvs(rt, cand.len(), exp_len + fs.len(), &mut used)?; }
+            }
+            self.close_cand_deps(&cand, &mut used)?;
+            if used.iter().any(|u| !*u) {
+                let kept: Vec<_> = cand.into_iter().zip(used).filter(|(_, u)| *u).map(|(c, _)| c).collect();
+                self.pos = save_pos; self.next_id = save_id;
+                (ind_id, p_ctx, p_terms, ind_ty, raw) = self.parse_ind_body(&name, &lps, &eps, is_struct, &kept)?;
+            }
+        }
         let cids: Vec<ConstId> = (0..raw.len()).map(|_| self.alloc_id()).collect(); let rec_id = self.alloc_id(); let (mut ctor_inputs, mut ctor_imps) = (Vec::new(), Vec::new());
         for (ci, (cn, fs, ret_opt)) in raw.iter().enumerate() {
             let mut cty = if let Some(rt) = ret_opt { rt.clone() } else { Term::mk_apps(Term::const_with(ind_id, (0..lps.len() as u32).map(Level::Param).collect(), (0..eps.len() as u32).map(|i| TaintEffect::eff_var(Stratum::S1, i)).collect()), (0..p_terms.len()).map(|p| Term::Var((fs.len() + p_terms.len() - 1 - p) as u32)).collect(), &mut self.budget)? };
-            for b in fs.iter().rev().chain(p_terms.iter().rev()) { cty = Term::Pi { role: b.2, dom_eff: b.3.clone(), latent_eff: TaintEffect::clean_s1(), dom: Box::new(b.4.clone()), cod: Box::new(cty) }; }
+            for (fi, b) in fs.iter().enumerate().rev() {
+                let dom = if is_struct && fi > 0 { b.4.shift(fi as u32, 0, &mut self.budget)? } else { b.4.clone() };
+                cty = Term::Pi { role: b.2, dom_eff: b.3.clone(), latent_eff: TaintEffect::clean_s1(), dom: Box::new(dom), cod: Box::new(cty) };
+            }
+            for b in p_terms.iter().rev() { cty = Term::Pi { role: b.2, dom_eff: b.3.clone(), latent_eff: TaintEffect::clean_s1(), dom: Box::new(b.4.clone()), cod: Box::new(cty) }; }
             let full = if cn.contains('.') { cn.clone() } else { format!("{}.{}", name, cn) };
-            ctor_imps.push((cids[ci], full.clone(), cn.clone(), p_terms.iter().chain(fs.iter()).take_while(|b| b.1).count())); ctor_inputs.push(CtorInput { id: cids[ci], name: full, ty: cty });
+            let imp_cnt = if is_struct { p_terms.len() + fs.iter().take_while(|b| b.1).count() } else { p_terms.iter().chain(fs.iter()).take_while(|b| b.1).count() };
+            ctor_imps.push((cids[ci], full.clone(), cn.clone(), imp_cnt)); ctor_inputs.push(CtorInput { id: cids[ci], name: full, ty: cty });
         }
         let ind_in = DeclInput::Inductive(InductiveInput { id: ind_id, name: name.clone(), level_params: lps.len() as u32, eff_params: eps.len() as u32, declared_eff: decl_eff.clone(), num_params: p_terms.len() as u32, mutual_count: 1, ty: ind_ty, ctors: ctor_inputs, rec_id, rec_name: format!("{}.rec", name), level_constraints: vec![] });
-        self.env.add_decl(ind_in.clone(), &mut self.budget)?; self.decls.push(ind_in); self.names.insert(name.clone(), ind_id); self.imps.insert(ind_id, p_terms.iter().take_while(|b| b.1).count());
-        for (cid, full, short, imp) in ctor_imps { self.names.insert(full, cid); self.names.entry(short).or_insert(cid); self.imps.insert(cid, imp); }
+        self.env.add_decl(ind_in.clone(), &mut self.budget)?; self.decls.push(ind_in); self.names.insert(name.clone(), ind_id); self.shadow_domain(&name); self.imps.insert(ind_id, p_terms.iter().take_while(|b| b.1).count());
+        for (cid, full, short, imp) in ctor_imps { self.shadow_domain(&full); self.shadow_domain(&short); self.names.insert(full, cid); self.names.entry(short).or_insert(cid); self.imps.insert(cid, imp); }
         self.names.insert(format!("{}.rec", name), rec_id);
         if is_struct && raw.len() == 1 {
             let fs = &raw[0].1; let extra = self.env.get(rec_id).map(|d| d.level_params > lps.len() as u32).unwrap_or(false); let mut fctx = Self::kctx(&p_ctx);
-            for (fi, (fnm, _, _, fde, fty)) in fs.iter().enumerate() {
-                if fnm == "_" { fctx.push(LocalEntry { ty: fty.clone(), eff: fde.clone(), val: None }); continue; }
+            for (fi, (fnm, _, _, _, fty)) in fs.iter().enumerate() {
+                if fnm == "_" { continue; }
                 let (pid, pname) = (self.alloc_id(), format!("{}.{}", name, fnm));
                 let ind_app = Term::mk_apps(Term::const_with(ind_id, (0..lps.len() as u32).map(Level::Param).collect(), (0..eps.len() as u32).map(|i| TaintEffect::eff_var(Stratum::S1, i)).collect()), (0..p_terms.len()).map(|p| Term::Var((p_terms.len() - 1 - p) as u32)).collect(), &mut self.budget)?;
                 let mut rls: Vec<Level> = (0..lps.len() as u32).map(Level::Param).collect(); if extra { let um = match infer_type_with_ctx(&self.env, &mut fctx, fty, &mut self.budget).and_then(|(st, _)| whnf_with_ctx(&self.env, &mut fctx, &st, &mut self.budget)) { Ok(Term::Sort(u)) => u, _ => Level::one() }; rls.push(um); }
-                let mut minor = Term::Var((fs.len() - 1 - fi) as u32); for b in fs.iter().rev() { minor = Term::Lam { role: RoleSlot::Value, dom_eff: b.3.clone(), capture_eff: TaintEffect::clean_s1(), dom: Box::new(b.4.clone()), body: Box::new(minor) }; }
-                let pval0 = Term::lam_clean(RoleSlot::Value, ind_app.clone(), Term::mk_apps(Term::const_with(rec_id, rls, vec![]), vec![Term::lam_clean(RoleSlot::Value, ind_app.clone(), fty.shift(1, 0, &mut self.budget)?), minor, Term::Var(0)], &mut self.budget)?);
-                let (pty, pval) = wrap_clean(&p_terms, Term::pi_clean(RoleSlot::Value, ind_app, fty.shift(1, 0, &mut self.budget)?), pval0);
+                let mut minor = Term::Var((fs.len() - 1 - fi) as u32);
+                for (j, b) in fs.iter().enumerate().rev() { minor = Term::Lam { role: RoleSlot::Value, dom_eff: b.3.clone(), capture_eff: TaintEffect::clean_s1(), dom: Box::new(b.4.shift((1 + j) as u32, 0, &mut self.budget)?), body: Box::new(minor) }; }
+                let mut rec_args: Vec<Term> = (0..p_terms.len()).map(|j| Term::Var((p_terms.len() - j) as u32)).collect();
+                rec_args.push(Term::lam_clean(RoleSlot::Value, ind_app.shift(1, 0, &mut self.budget)?, fty.shift(2, 0, &mut self.budget)?));
+                rec_args.push(minor);
+                rec_args.push(Term::Var(0));
+                let pval0 = Term::lam_clean(RoleSlot::Value, ind_app.clone(), Term::mk_apps(Term::const_with(rec_id, rls, vec![]), rec_args, &mut self.budget)?);
+                let (mut pty, mut pval) = (Term::pi_clean(RoleSlot::Value, ind_app, fty.shift(1, 0, &mut self.budget)?), pval0);
+                for (_, _, _, de, dt) in p_terms.iter().rev() {
+                    pty = Term::Pi { role: RoleSlot::Domain, dom_eff: de.clone(), latent_eff: TaintEffect::clean_s1(), dom: Box::new(dt.clone()), cod: Box::new(pty) };
+                    pval = Term::Lam { role: RoleSlot::Domain, dom_eff: de.clone(), capture_eff: TaintEffect::clean_s1(), dom: Box::new(dt.clone()), body: Box::new(pval) };
+                }
                 let pd = DeclInput::Def { id: pid, name: pname.clone(), level_params: lps.len() as u32, eff_params: eps.len() as u32, declared_eff: decl_eff.clone(), totality: Totality::Total, ty: pty, val: pval, transparent: true, level_constraints: vec![] };
-                self.env.add_decl(pd.clone(), &mut self.budget)?; self.decls.push(pd); self.names.insert(pname, pid); fctx.push(LocalEntry { ty: fty.clone(), eff: fde.clone(), val: None });
+                self.env.add_decl(pd.clone(), &mut self.budget)?; self.decls.push(pd); self.names.insert(pname.clone(), pid); self.shadow_domain(&pname); self.imps.insert(pid, p_terms.len());
             }
         }
         Ok(())
     }
-    fn compile_val(&mut self, is_thm: bool, transparent: bool) -> Result<Option<ConstId>, GoalError> {
-        let (name, lps, eps, decl_eff, mut p_ctx, p_terms) = self.sig()?; if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
-        let id = self.alloc_id(); self.exp_s(Sym::Col)?; let mut fty = self.expr(&lps, &eps, &mut p_ctx, None)?;
-        if !self.eat_s(Sym::ColEq) && !matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "by" | "证" | "以证")) { return Err(syn(self.pos, "expected ':=' or '证'/'by'")); }
-        let (is_root, fval) = if is_thm { self.skip_body()?; (!self.has_more_vals(), None) } else {
-            let save = self.pos; self.skip_body()?;
-            if !self.has_more_vals() { (true, None) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { let b = self.eat_s(Sym::LB); if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr(&lps, &eps, &mut p_ctx, None)?; self.eat_s(Sym::Semi); if b { if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); } e } else { self.expr(&lps, &eps, &mut p_ctx, None)? })) }
+    fn parse_val_body(&mut self, name: &str, lps: &[String], eps: &[String], is_thm: bool, cand: &[(String, Term, bool)]) -> Result<(Ctx, Vec<Binder>, Term, bool, Option<Term>, Option<(usize, usize)>), GoalError> {
+        let mut p_ctx: Ctx = cand.iter().map(|(n, t, _)| (n.clone(), TaintEffect::clean_s1(), t.clone(), None)).collect();
+        let exp_terms = self.parse_binders(lps, eps, &mut p_ctx, None)?;
+        let mut p_terms: Vec<Binder> = cand.iter().map(|(n, t, _)| (n.clone(), false, RoleSlot::Value, TaintEffect::clean_s1(), t.clone())).collect();
+        p_terms.extend(exp_terms);
+        if is_thm { if !self.eat_type_sep() && !self.eat_id(&["where", "曰"]) { return Err(syn(self.pos, "expected ':', '为', or '曰'")); } } else { self.exp_type_sep()?; }
+        let fty = self.expr(lps, eps, &mut p_ctx, None)?;
+        if !self.eat_s(Sym::ColEq) && !self.eat_id(&["where", "曰"]) && !matches!(self.peek(), Tok::Id(w) if matches!(w.as_str(), "by" | "证" | "以证")) { return Err(syn(self.pos, "expected ':=', '曰', or '证'/'by'")); }
+        let (is_root, fval, skip_span) = if is_thm { let sp = self.skip_body()?; (!self.has_more_vals(), None, Some(sp)) } else {
+            let save = self.pos; let sp = self.skip_body()?;
+            if !self.has_more_vals() { (true, None, Some(sp)) } else { self.pos = save; (false, Some(if self.eat_id(&["by", "证", "以证"]) { let b = self.eat_s(Sym::LB); if !self.eat_id(&["exact", "确", "确证"]) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } let e = self.expr_exp(lps, eps, &mut p_ctx, None, Some(&fty))?; self.eat_s(Sym::Semi); if b { if *self.peek() != Tok::S(Sym::RB) { return Err(GoalError::new("E-GOAL-NONROOT-TACTIC-DEF", name)); } self.bump(); } e } else { self.expr_exp(lps, eps, &mut p_ctx, None, Some(&fty))? }), None) }
         };
+        Ok((p_ctx, p_terms, fty, is_root, fval, skip_span))
+    }
+    fn compile_val(&mut self, is_thm: bool, transparent: bool) -> Result<Option<ConstId>, GoalError> {
+        let (name, lps, eps, decl_eff) = self.sig_head()?; if self.names.contains_key(&name) { return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name)); }
+        let exp_names = self.peek_binder_names();
+        let cand = self.build_cand(&name, false, false, &exp_names);
+        let id = self.alloc_id();
+        let save_pos = self.pos;
+        let (mut p_ctx, mut p_terms, mut fty, mut is_root, mut fval, skip_span) = self.parse_val_body(&name, &lps, &eps, is_thm, &cand)?;
+        if !cand.is_empty() {
+            let mut used = vec![false; cand.len()];
+            let exp_len = p_terms.len() - cand.len();
+            for (j, pb) in p_terms.iter().enumerate().skip(cand.len()) { self.mark_cand_fvs(&pb.4, cand.len(), j - cand.len(), &mut used)?; }
+            self.mark_cand_fvs(&fty, cand.len(), exp_len, &mut used)?;
+            if let Some(fv) = &fval { self.mark_cand_fvs(fv, cand.len(), exp_len, &mut used)?; }
+            if let Some((bs, be)) = skip_span {
+                for (i, (cn, _, _)) in cand.iter().enumerate() {
+                    if !used[i] && self.toks[bs..be].iter().any(|t| matches!(t, Tok::Id(w) if w == cn)) { used[i] = true; }
+                }
+            }
+            self.close_cand_deps(&cand, &mut used)?;
+            if used.iter().any(|u| !*u) {
+                let kept: Vec<_> = cand.into_iter().zip(used).filter(|(_, u)| *u).map(|(c, _)| c).collect();
+                self.pos = save_pos;
+                (p_ctx, p_terms, fty, is_root, fval, _) = self.parse_val_body(&name, &lps, &eps, is_thm, &kept)?;
+            }
+        }
         let mut fval_w = fval.clone().unwrap_or_else(Term::prop);
         for idx in (0..p_terms.len()).rev() {
             let (_, _, r, de, dt) = &p_terms[idx]; let mut cap = if fval.is_some() { self.cap(&p_ctx[..=idx].to_vec(), &fval_w)? } else { TaintEffect::clean_s1() }; cap = cap.join(&decl_eff)?;
@@ -268,6 +529,7 @@ impl Dec {
         }
         let d = if is_thm { DeclInput::Thm { id, name: name.clone(), level_params: lps.len() as u32, eff_params: eps.len() as u32, declared_eff: decl_eff, totality: Totality::Total, ty: fty, proof: Term::prop(), level_constraints: vec![] } }
             else { DeclInput::Def { id, name: name.clone(), level_params: lps.len() as u32, eff_params: eps.len() as u32, declared_eff: decl_eff, totality: Totality::Total, ty: fty, val: if is_root { Term::prop() } else { fval_w }, transparent, level_constraints: vec![] } };
+        self.shadow_domain(&name);
         if is_root { self.decls.push(d); return Ok(Some(id)); }
         if !is_thm { self.env.add_decl(d.clone(), &mut self.budget)?; self.decls.push(d); self.names.insert(name, id); self.imps.insert(id, p_terms.iter().take_while(|b| b.1).count()); }
         Ok(None)
@@ -291,5 +553,5 @@ fn stub_eff(g: &GuituEntry) -> Result<TaintEffect, GoalError> { if g.dep_tier ==
 pub fn encode_goal_bundle(source: &str) -> Result<Vec<u8>, GoalError> { encode_goal_bundle_with_guitu(source, &[]) }
 pub fn encode_goal_bundle_with_guitu(source: &str, guitu: &[GuituEntry]) -> Result<Vec<u8>, GoalError> {
     for g in guitu { if !is_guitu_sym(&g.symbol) || g.register.is_empty() || g.role.is_empty() || g.dep_tier.is_empty() { return Err(GoalError::new("E-GUITU-MISSING", g.symbol.clone())); } if g.expr.is_empty() { return Err(GoalError::new("E-GUITU-UNANCHORED", g.symbol.clone())); } stub_eff(g)?; }
-    Dec { toks: tokenize(source)?, pos: 0, depth: 0, env: Env::new(), names: BTreeMap::new(), imps: BTreeMap::new(), offers: BTreeSet::new(), readings: BTreeSet::new(), decls: Vec::new(), next_id: 1, budget: KernelBudget::default() }.compile(guitu)
+    Dec { toks: tokenize(source)?, pos: 0, depth: 0, env: Env::new(), names: BTreeMap::new(), imps: BTreeMap::new(), offers: BTreeSet::new(), readings: BTreeSet::new(), domains: Vec::new(), decls: Vec::new(), next_id: 1, budget: KernelBudget::default() }.compile(guitu)
 }
