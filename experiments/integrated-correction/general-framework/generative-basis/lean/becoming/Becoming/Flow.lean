@@ -781,6 +781,16 @@ theorem not_more_of_bounded {cs : List C} {n : Nat} (bounded : ∀ t, L.takers c
   fun more => match more (n + 1) with
     | ⟨T, many⟩ => Nat.not_succ_le_self n (Nat.le_trans (many T (Nat.le_refl T)) (bounded T))
 
+/-- A flow's levels across its steps, on the conditions in `rel`, as a process whose move at a
+step is the step. -/
+def levelProcess (L : Flow F C) (rel : C → Prop) : Generative.Process (C → Nat) Nat :=
+  ⟨fun l t l' => ∀ c, rel c → l' c + L.taken t c = l c + L.given t c⟩
+
+/-- A flow balancing on `rel` is a run of that process. -/
+def levelRun (rel : C → Prop) (bal : ∀ t c, rel c → L.BalancesOn W [c] t) :
+    Run (levelProcess L rel) :=
+  ⟨W.level, fun t => t, fun t c hc => bal t c hc c (.head _)⟩
+
 end Flow
 
 /-! ## Rising without coming to stand -/

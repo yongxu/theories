@@ -959,10 +959,16 @@ of `m` moves, which `trace_steps` reads as `m` steps of the grammar, and then wi
 `m + n` (`«迭内之接»`), read on traces by `withinMoves_iff_withinSteps`. -/
 theorem WithinMoves.after_course {n : Nat} :
     ∀ {s t : S} {xs : List A}, Trace P s xs t → WithinMoves P realized t n bundle →
-      WithinMoves P realized s (xs.length + n) bundle :=
-  fun path within => match withinMoves_iff_withinSteps.mp within with
+      WithinMoves P realized s (xs.length + n) bundle := by
+  intro s t xs path within
+  match withinMoves_iff_withinSteps.mp within with
   | ⟨u, rest, holds⟩ =>
-    withinMoves_iff_withinSteps.mpr ⟨u, «迭内之接» ⟨_, Nat.le_refl _, trace_steps path⟩ rest, holds⟩
+    exact withinMoves_iff_withinSteps.mpr
+      (_root_.Becoming.Kernel.Modal.diamond_mono_rel
+        (R := fun a y => a = s ∧ «迭内» (Steps P) n t y)
+        (R' := «迭内» (Steps P) (xs.length + n))
+        (fun _ _ ⟨hs, rest'⟩ => hs ▸ «迭内之接» ⟨_, Nat.le_refl _, trace_steps path⟩ rest')
+        (x := s) ⟨u, ⟨rfl, rest⟩, holds⟩)
 
 /-- **Realizable together within some bound is a reachable configuration realizing the
 bundle.** -/

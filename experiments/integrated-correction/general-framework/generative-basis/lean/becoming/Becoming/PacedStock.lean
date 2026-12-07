@@ -1548,6 +1548,47 @@ theorem pace_margin_feasibility_window_exact {A U R O : Type}
   rcases LineOnAStock.mem_of_ne_nil wNe with ⟨u, mu⟩
   exact ⟨xLow, xHigh, ⟨u, mu, Nat.le_trans (needsPos u).2 xLow⟩⟩
 
+/-- **Pace-margin `CutAt` turnaround window (`Kernel.FiniteCounting.CutAt`):**
+for any positive threshold `0 < H₂ + y₂ ≤ x₀` and monotone per-step worst-case drain `t ↦ H₁ * t`,
+surviving margin `H₂ + y₂ ≤ x₀ - H₁ * t` is antitone (`monotone_reserve_antitone`), admits a unique
+`CutAt` deadline `K`, satisfies `H₂ + y₂ + H₁ * (t + δ) ≤ x₀ ↔ t + δ < K` (`CutAt.turn_in_time_iff`),
+and breaches `x₀ - H₁ * (t + δ) < H₂ + y₂` whenever `K ≤ t + δ` (`CutAt.late_turn_fails` +
+`late_margin_breach`). -/
+theorem pace_margin_cutAt_window {H₁ H₂ y₂ x₀ : Nat}
+    (hPosFloor : 0 < H₂ + y₂) (hInit : H₂ + y₂ ≤ x₀) (hPosDrain : 0 < H₁) :
+    ∃ K, Kernel.FiniteCounting.CutAt (fun t => H₂ + y₂ ≤ x₀ - H₁ * t) K ∧
+      (∀ t δ, H₂ + y₂ + H₁ * (t + δ) ≤ x₀ ↔ t + δ < K) ∧
+      (∀ t δ, K ≤ t + δ → x₀ - H₁ * (t + δ) < H₂ + y₂) := by
+  have hMono : Kernel.FiniteCounting.MonotoneNat (fun t => H₁ * t) :=
+    fun _ _ hle => Nat.mul_le_mul_left H₁ hle
+  have hAnti : Kernel.FiniteCounting.AntitoneNat (fun t => H₂ + y₂ ≤ x₀ - H₁ * t) :=
+    Kernel.FiniteCounting.monotone_reserve_antitone hPosFloor hInit hMono
+  have hPast : ¬ (H₂ + y₂ ≤ x₀ - H₁ * (x₀ + 1)) := by
+    have hGt : x₀ < H₁ * (x₀ + 1) :=
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self x₀)
+        (Nat.le_trans (Nat.le_of_eq (Nat.one_mul (x₀ + 1)).symm)
+          (Nat.mul_le_mul_right (x₀ + 1) hPosDrain))
+    have hZero : x₀ - H₁ * (x₀ + 1) = 0 := sub_eq_zero_of_le (Nat.le_of_lt hGt)
+    exact fun h => Nat.not_lt_zero _ (Nat.lt_of_lt_of_le hPosFloor (hZero ▸ h))
+  obtain ⟨K, _, hCut⟩ := Kernel.FiniteCounting.cutAt_of_past
+    (Rec := fun t => H₂ + y₂ ≤ x₀ - H₁ * t)
+    (fun t => match Nat.decLe (H₂ + y₂) (x₀ - H₁ * t) with
+      | isTrue h => .inl h
+      | isFalse h => .inr h)
+    hPast
+  refine ⟨K, hCut, fun t δ => ?_, fun t δ hLate => ?_⟩
+  · have hTurn := hCut.turn_in_time_iff hAnti t δ
+    have hMarg := Kernel.FiniteCounting.reserve_margin_viable_iff (d := H₁ * (t + δ)) hPosFloor hInit
+    exact ⟨fun hBud => hTurn.mp (hMarg.mpr (Naturals.le_sub_of_add_le (Nat.add_comm (H₂ + y₂) _ ▸ hBud))),
+      fun hLt =>
+        have hSub : H₁ * (t + δ) ≤ x₀ - (H₂ + y₂) := hMarg.mp (hTurn.mpr hLt)
+        Nat.le_trans (Nat.add_le_add_left hSub (H₂ + y₂))
+          (Nat.le_of_eq ((Nat.add_comm _ _).trans (Naturals.sub_add_cancel hInit)))⟩
+  · have hFail := hCut.late_turn_fails hAnti hLate
+    have hOver : x₀ - (H₂ + y₂) < H₁ * (t + δ) :=
+      Nat.lt_of_not_ge fun h => hFail ((Kernel.FiniteCounting.reserve_margin_viable_iff hPosFloor hInit).mpr h)
+    exact Kernel.FiniteCounting.late_margin_breach hPosFloor hInit hOver
+
 private theorem not_goes_of_zero {U : Type} {need : U → Nat}
     (needsPos : ∀ u, 0 < need u) (w : List U) :
     ¬ LineOnAStock.Goes need (w, 0) :=

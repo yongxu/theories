@@ -80,6 +80,24 @@ theorem Run.window_trace {P : Process S A} (r : Run P) :
     have shift : n + 1 + k = n + (k + 1) := (Nat.succ_add n k).trans (Nat.add_succ n k).symm
     exact .cons (r.step n) (shift ▸ Run.window_trace r k (n + 1))
 
+/-- **Two runs stay related** where each pair of steps keeps the relation and the moves at each
+step are related wherever the runs have been related up to it. -/
+theorem runs_related {S S' A A' : Type} {P : Process S A} {P' : Process S' A'}
+    (R : S → S' → Prop) (Act : A → A' → Prop)
+    (keep : ∀ s s' a a' u u', R s s' → Act a a' → P.step s a u → P'.step s' a' u' → R u u')
+    (r : Run P) (r' : Run P') (start : R (r.state 0) (r'.state 0))
+    (acts : ∀ n, (∀ k, k ≤ n → R (r.state k) (r'.state k)) → Act (r.act n) (r'.act n)) :
+    ∀ n k, k ≤ n → R (r.state k) (r'.state k)
+  | 0, k, le => match k, le with
+    | 0, _ => start
+    | _ + 1, le => absurd le (Nat.not_succ_le_zero _)
+  | n + 1, k, le =>
+    have ih := runs_related R Act keep r r' start acts n
+    match Nat.lt_or_eq_of_le le with
+    | .inl before => ih k (Nat.le_of_lt_succ before)
+    | .inr same => same ▸
+        keep _ _ _ _ _ _ (ih n (Nat.le_refl n)) (acts n ih) (r.step n) (r'.step n)
+
 /-! ## Closure -/
 
 /-- A region is closed under a relation: whatever a member bears the relation to is a member. It
