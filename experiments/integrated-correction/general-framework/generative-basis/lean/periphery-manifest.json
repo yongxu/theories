@@ -2045,6 +2045,34 @@
       "receipt": "gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
       "checker": "gravity-attraction-bridge/check_gravity_attraction_bridge.py",
       "tamper_test": "gravity-attraction-bridge/test_gravity_attraction_bridge_tampers.py"
+    },
+    {
+      "module": "CausalContinuumPreGeometry",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-kleitman-rothschild-suppression-discrete-lorentzian-null-distance-and-causal-rg-pregeometry",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
+      "receipt": "causal-continuum-pregeometry/causal-continuum-pregeometry-verification.json",
+      "checker": "causal-continuum-pregeometry/check_causal_continuum_pregeometry.py",
+      "tamper_test": "causal-continuum-pregeometry/test_causal_continuum_pregeometry_tampers.py"
+    },
+    {
+      "module": "LorentzianContinuumEmergence",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "loomis-carlip-kr-phase-suppression-sormani-vega-null-distance-synthetic-tcd-and-conditional-4d-selection",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
+      "receipt": "lorentzian-continuum-emergence/lorentzian-continuum-emergence-verification.json",
+      "checker": "lorentzian-continuum-emergence/check_lorentzian_continuum_emergence.py",
+      "tamper_test": "lorentzian-continuum-emergence/test_lorentzian_continuum_emergence_tampers.py"
     }
   ]
 }

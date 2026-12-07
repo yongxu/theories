@@ -148,7 +148,8 @@
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge"
+        "GravityAttractionBridge",
+        "LorentzianContinuumEmergence"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -193,7 +194,8 @@
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge"
+        "GravityAttractionBridge",
+        "LorentzianContinuumEmergence"
       ]
     },
     "bridges-legacy": {
@@ -300,7 +302,8 @@
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
-        "CausalMetricEquivalence"
+        "CausalMetricEquivalence",
+        "CausalContinuumPreGeometry"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -388,7 +391,8 @@
         "FiniteSampleNonlinearDiscovery",
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
-        "CausalMetricEquivalence"
+        "CausalMetricEquivalence",
+        "CausalContinuumPreGeometry"
       ],
       "compat_alias_modules": []
     }
