@@ -1,0 +1,393 @@
+{
+  "schema_version": 2,
+  "paper": "finite-capacity-information-flow-and-relational-language",
+  "row": "PP8",
+  "receipts": {
+    "becoming": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "receipt_sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35"
+    },
+    "CFP10A": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-metric-equivalence/causal-metric-equivalence-verification.json",
+      "receipt_sha256": "d905016bbf2dd77299c2e1dc30bf1a2b582f95cadb470f7c9b5e5faadb93b740"
+    },
+    "CFP10B": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
+      "receipt_sha256": "01d6df6ed610903ea775ef1d1e4bdfbf07c5fbf2aed728047f2b14869e167737"
+    },
+    "CFP11C": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+      "receipt_sha256": "ef7d53a1040ad9d850b385a96540679f8e323ba9ba8d258d2836bd81d31c6f52"
+    },
+    "CFP14": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/wall2-qg-nogo/wall2-qg-nogo-verification.json",
+      "receipt_sha256": "60b86a9d1dc67693e85d3b1d0c0d0877204cd940ef0c1ebb5433e757859e9765"
+    },
+    "DaoliGrammar": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
+      "receipt_sha256": "4c244acf7bfb0c7d35f65c9d5f80825dd6d9f25d43edc473a012ecc7929dec32"
+    },
+    "AlignmentFrontiers": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
+      "receipt_sha256": "30bcffbc544d649f970799b078e2800f9168895ccf457610bf4ef9a43c7875cd"
+    },
+    "HarmonyAesthetics": {
+      "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/harmony-aesthetics/harmony-aesthetics-verification.json",
+      "receipt_sha256": "201f5ac182e27886860718c381890e87204ff26d1d3091593854e8ef43552d36"
+    }
+  },
+  "anchors": [
+    {
+      "id": "B1",
+      "receipt_key": "becoming",
+      "module": "Becoming.Kernel.Modal",
+      "file": "becoming/Becoming/Kernel/Modal.lean",
+      "full_name": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "line": 133,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "P1: Closed quotient certificates collapse when distinct worlds share one fiber (0 axioms)"
+    },
+    {
+      "id": "B2",
+      "receipt_key": "becoming",
+      "module": "Becoming.Kernel.Modal",
+      "file": "becoming/Becoming/Kernel/Modal.lean",
+      "full_name": "Becoming.Kernel.Modal.ParamIndep.cannot_entail",
+      "line": 392,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Boundary 2: Parameter-independent dynamics never entail an evaluative target (0 axioms)"
+    },
+    {
+      "id": "B3",
+      "receipt_key": "becoming",
+      "module": "Becoming.Kernel.DissipativeOpen",
+      "file": "becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "full_name": "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant",
+      "line": 495,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "P2: Cyclic coupled dissipative steps preserve joint sublevel viability (0 axioms)"
+    },
+    {
+      "id": "B4",
+      "receipt_key": "becoming",
+      "module": "Becoming.Kernel.Enriched",
+      "file": "becoming/Becoming/Kernel/Enriched.lean",
+      "full_name": "Becoming.Kernel.Enriched.total_refutes_crossed_relations",
+      "line": 385,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "P3: Crossed survival contexts refute any uniform total scalar order (0 axioms)"
+    },
+    {
+      "id": "B5",
+      "receipt_key": "becoming",
+      "module": "Becoming.Kernel.Diagonal",
+      "file": "becoming/Becoming/Kernel/Diagonal.lean",
+      "full_name": "Becoming.Kernel.Diagonal.gap_unsaid",
+      "line": 44,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "P4: Every total self-referential readout leaves an unsaid diagonal gap (0 axioms)"
+    },
+    {
+      "id": "B6",
+      "receipt_key": "becoming",
+      "module": "Becoming.FinitePrefixFirewall",
+      "file": "becoming/Becoming/FinitePrefixFirewall.lean",
+      "full_name": "Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad",
+      "line": 63,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Boundary 1: Passing finite observation prefixes never certify eternal safety (0 axioms)"
+    },
+    {
+      "id": "B7",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalOrderToConformalMetric",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalOrderToConformalMetric.lean",
+      "full_name": "CausalMetricEquivalence.order_alone_misses_conformal_volume",
+      "line": 618,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Physics P1: Causal order alone collapses conformal-volume fibers (0 axioms)"
+    },
+    {
+      "id": "B8",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "full_name": "CausalMetricEquivalence.weak_equivalence_principle_from_carrier_blindness",
+      "line": 102,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Physics P1/P2: Carrier-blindness induces universal free-fall equivalence (0 axioms)"
+    },
+    {
+      "id": "B9",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.GeodesicAndEquivalencePrinciple",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/GeodesicAndEquivalencePrinciple.lean",
+      "full_name": "CausalMetricEquivalence.local_flatness_vs_global_tidal_deviation",
+      "line": 383,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Physics P1/P3: Single-worldline flatness blinds curvature; paired geodesics reveal tidal deviation (0 axioms)"
+    },
+    {
+      "id": "B10",
+      "receipt_key": "CFP10A",
+      "module": "CausalMetricEquivalence.CausalDimensionAndNoSignaling",
+      "file": "causal-metric-equivalence/CausalMetricEquivalence/CausalDimensionAndNoSignaling.lean",
+      "full_name": "CausalMetricEquivalence.spacelike_cannot_influence",
+      "line": 95,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Physics P3: Spacelike separation enforces no causal path and local update commutation (0 axioms)"
+    },
+    {
+      "id": "B11",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.tripartite_ssa_from_umegaki_dpi",
+      "line": 140,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P2: Quantum data processing (UmegakiDPI) entails tripartite strong subadditivity"
+    },
+    {
+      "id": "B12",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.dpi_qnec_forces_null_focusing",
+      "line": 471,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P2: Finite positive boundary capacity eta_S > 0 + QNEC force attractive focusing"
+    },
+    {
+      "id": "B13",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge.QuantumFocusingAndQNEC",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge/QuantumFocusingAndQNEC.lean",
+      "full_name": "GravityAttractionBridge.infinite_entropy_capacity_decouples_gravity",
+      "line": 514,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P2 sharpness: Infinite boundary capacity eta_S -> infinity drives G -> 0 (gravity vanishes)"
+    },
+    {
+      "id": "B14",
+      "receipt_key": "CFP10B",
+      "module": "GravityAttractionBridge",
+      "file": "gravity-attraction-bridge/GravityAttractionBridge.lean",
+      "full_name": "GravityAttractionBridge.finite_radial_window_cannot_certify_inverse_square",
+      "line": 237,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics Boundary 1: Finite-window 1/r^2 agreement never certifies eternal force law"
+    },
+    {
+      "id": "B15",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.araki_qnec_finite_while_vn_diverges",
+      "line": 186,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P4: Araki relative-entropy QNEC stays finite while slice vN entropy diverges"
+    },
+    {
+      "id": "B16",
+      "receipt_key": "CFP11C",
+      "module": "TypeIIIQNEC.ArakiQNECAndCLPWBridge",
+      "file": "typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+      "full_name": "TypeIIIQNEC.clpw_crossed_product_qnec_to_qfc",
+      "line": 258,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P4: Internal observer clock (CLPW) restores finite generalized entropy QFC"
+    },
+    {
+      "id": "B17",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.GravitationalDressingMicrocausalityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/GravitationalDressingMicrocausalityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.gauss_law_forbids_strict_spacelike_microcausality",
+      "line": 48,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics P2: Gravitational Gauss backreaction forbids strict background/interior isolation"
+    },
+    {
+      "id": "B18",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo.AreaExpansionUncertaintyNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo/AreaExpansionUncertaintyNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.crossed_branch_geometries_refute_scalar_area_order",
+      "line": 219,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Physics P3: Superposed causal orders invoke total_refutes_crossed_relations (0 axioms)"
+    },
+    {
+      "id": "B19",
+      "receipt_key": "CFP14",
+      "module": "Wall2QuantumGravityNoGo",
+      "file": "wall2-qg-nogo/Wall2QuantumGravityNoGo.lean",
+      "full_name": "Wall2QuantumGravityNoGo.wall2_nogo_cannot_refute_nonperturbative_qg_law",
+      "line": 172,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Physics Boundary: Invalidating flat idealizations never refutes replacement non-perturbative laws"
+    },
+    {
+      "id": "B20",
+      "receipt_key": "DaoliGrammar",
+      "module": "DaoliGrammar",
+      "file": "daoli-grammar/DaoliGrammar.lean",
+      "full_name": "DaoliGrammar.valueBase_is_kernel_orderedScale",
+      "line": 51,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Language/Grammar P2: Executable value base instantiates OrderedScale (0 axioms)"
+    },
+    {
+      "id": "B21",
+      "receipt_key": "DaoliGrammar",
+      "module": "DaoliGrammar",
+      "file": "daoli-grammar/DaoliGrammar.lean",
+      "full_name": "DaoliGrammar.quasiMetric_is_kernel_quasiDist",
+      "line": 58,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Language/Grammar P2: Executable relational metric instantiates QuasiDist (0 axioms)"
+    },
+    {
+      "id": "B22",
+      "receipt_key": "DaoliGrammar",
+      "module": "DaoliGrammar",
+      "file": "daoli-grammar/DaoliGrammar.lean",
+      "full_name": "DaoliGrammar.unified_substrate_synthesis",
+      "line": 66,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Language/Grammar: Unified 0-axiom relational substrate synthesis"
+    },
+    {
+      "id": "B23",
+      "receipt_key": "AlignmentFrontiers",
+      "module": "AlignmentFrontiers.WriteGraphAndCausalCommit",
+      "file": "alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+      "full_name": "AlignmentFrontiers.airgap_cut_preserves_external_passthrough",
+      "line": 110,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Oversight P1/P2: Air-gap provenance cut preserves external signal passthrough (0 axioms)"
+    },
+    {
+      "id": "B24",
+      "receipt_key": "AlignmentFrontiers",
+      "module": "AlignmentFrontiers.WriteGraphAndCausalCommit",
+      "file": "alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+      "full_name": "AlignmentFrontiers.unprotected_backedge_taints_judge",
+      "line": 84,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Oversight P1/P2: Unprotected write-backedge taints the evaluator (0 axioms)"
+    },
+    {
+      "id": "B25",
+      "receipt_key": "AlignmentFrontiers",
+      "module": "AlignmentFrontiers.WriteGraphAndCausalCommit",
+      "file": "alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+      "full_name": "AlignmentFrontiers.no_cut_implies_self_refit_closure_wall",
+      "line": 125,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "Oversight P1/P2: Absent provenance cut, self-refit locks closure wall (0 axioms)"
+    },
+    {
+      "id": "B26",
+      "receipt_key": "HarmonyAesthetics",
+      "module": "HarmonyAesthetics.HarmonyPhaseTransitions",
+      "file": "harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+      "full_name": "HarmonyAestheticsDynamics.equal_temperament_attains_minimax",
+      "line": 67,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Aesthetics/Polyphony P3: Non-scalar comma frustration resolves via minimax balance"
+    },
+    {
+      "id": "B27",
+      "receipt_key": "HarmonyAesthetics",
+      "module": "HarmonyAesthetics.HarmonyPhaseTransitions",
+      "file": "harmony-aesthetics/HarmonyAesthetics/HarmonyPhaseTransitions.lean",
+      "full_name": "HarmonyAestheticsDynamics.polyphonic_dissipative_small_gain_viability",
+      "line": 121,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Aesthetics/Polyphony P2: Small-gain dissipative loop sustains polyphonic coexistence"
+    },
+    {
+      "id": "B28",
+      "receipt_key": "HarmonyAesthetics",
+      "module": "HarmonyAesthetics.EntrainmentAndCraftPhase",
+      "file": "harmony-aesthetics/HarmonyAesthetics/EntrainmentAndCraftPhase.lean",
+      "full_name": "HarmonyAestheticsDynamics.harmony_aesthetics_l2_master_theorem",
+      "line": 129,
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "claim": "Aesthetics/Polyphony: L2 unified harmony-aesthetics viability synthesis"
+    }
+  ]
+}
