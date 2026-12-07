@@ -27,7 +27,7 @@ PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
     "BatchCoordination (Row BO9, 0-axiom Init-only L1 constructive package): formalizes "
-    "multi-agent batch coordination laws across three modules importing only Init, "
+    "multi-agent batch coordination laws across four modules importing only Init, "
     "Becoming.Kernel.Modal, and Becoming.Kernel.FiniteCounting: "
     "(1) BatchAmortization: micro-batch amortization viability cone (totalDraw, avgDrawLt, "
     "singleton_exceeds_cap_wall, oversized_batch_exceeds_cap_wall, microbatch_viability_cone_sandwich), "
@@ -48,7 +48,12 @@ SCOPE = (
     "Becoming.Kernel.FiniteCounting.Reach (salvage_preserves_recovery_reach, "
     "unsalvaged_destructive_clean_irreversible_wall), and both non-entailments "
     "(finite_green_trains_never_certify_eternal, "
-    "throughput_optimality_not_entails_care). "
+    "throughput_optimality_not_entails_care); and "
+    "(4) AdaptiveVilleBoundary (Row FC2): predictable-plugin supermartingale invariance and "
+    "finite-horizon Ville maximal inequality (predictable_step_supermartingale, "
+    "stopped_supermartingale_le, ville_maximal_inequality), and the adaptation-bandwidth "
+    "failure wall (ewma_step_slew_le, ewma_qnonneg_slew_le, drift_exceeds_bandwidth_lag, "
+    "downward_shift_blindness_wall). "
     "Not proved and outside this package (Rule 2 limitations): empirical calibration of overhead G, "
     "linear work L, contention c, or reserve floors on live multi-agent systems; completeness of real "
     "build cache keys against hidden ambient environment; certification of eternal batch health from "
@@ -59,6 +64,7 @@ MODULES = [
     ("BatchCoordination.BatchAmortization", "batch-coordination/BatchCoordination/BatchAmortization.lean"),
     ("BatchCoordination.GroupFaultIsolation", "batch-coordination/BatchCoordination/GroupFaultIsolation.lean"),
     ("BatchCoordination.HermeticCacheAndBackpressure", "batch-coordination/BatchCoordination/HermeticCacheAndBackpressure.lean"),
+    ("BatchCoordination.AdaptiveVilleBoundary", "batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean"),
     ("BatchCoordination", "batch-coordination/BatchCoordination.lean"),
 ]
 
@@ -69,6 +75,7 @@ ALLOWED_IMPORTS = frozenset({
     "BatchCoordination.BatchAmortization",
     "BatchCoordination.GroupFaultIsolation",
     "BatchCoordination.HermeticCacheAndBackpressure",
+    "BatchCoordination.AdaptiveVilleBoundary",
 })
 
 REQUIRED_HEADLINE_THEOREMS = (
@@ -96,6 +103,13 @@ REQUIRED_HEADLINE_THEOREMS = (
     "BatchCoordination.unsalvaged_destructive_clean_irreversible_wall",
     "BatchCoordination.finite_green_trains_never_certify_eternal",
     "BatchCoordination.throughput_optimality_not_entails_care",
+    "AdaptiveVilleBoundary.predictable_step_supermartingale",
+    "AdaptiveVilleBoundary.stopped_supermartingale_le",
+    "AdaptiveVilleBoundary.ville_maximal_inequality",
+    "AdaptiveVilleBoundary.ewma_step_slew_le",
+    "AdaptiveVilleBoundary.ewma_qnonneg_slew_le",
+    "AdaptiveVilleBoundary.drift_exceeds_bandwidth_lag",
+    "AdaptiveVilleBoundary.downward_shift_blindness_wall",
 )
 
 MARKET_WORDS = frozenset({

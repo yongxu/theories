@@ -198,7 +198,17 @@ class TestLiveRepoOversightFC2(unittest.TestCase):
         self.assertTrue(syn["H4b_upward_drift_exceeds_bandwidth_wall"]["passed"])
 
     def test_lean_adaptive_ville_boundary_zero_axioms(self) -> None:
-        lean_path = FC2_DIR / "AdaptiveVilleBoundary.lean"
+        lean_path = (
+            REPO_ROOT
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / "batch-coordination"
+            / "BatchCoordination"
+            / "AdaptiveVilleBoundary.lean"
+        )
         self.assertTrue(lean_path.is_file())
         lean_src = lean_path.read_text(encoding="utf-8")
         for forbidden_dup in ("FiberSplit", "ParamIndep", "FinitePrefix"):
@@ -247,7 +257,15 @@ class TestLiveRepoOversightFC2(unittest.TestCase):
         owned_files = [
             FC2_DIR / "PROTOCOL.md",
             FC2_DIR / "FREEZE-SPEC.json",
-            FC2_DIR / "AdaptiveVilleBoundary.lean",
+            REPO_ROOT
+            / "experiments"
+            / "integrated-correction"
+            / "general-framework"
+            / "generative-basis"
+            / "lean"
+            / "batch-coordination"
+            / "BatchCoordination"
+            / "AdaptiveVilleBoundary.lean",
             FC2_DIR / "extract_telemetry_fc2.py",
             FC2_DIR / "run_dogfood_fc2.py",
             FC2_DIR / "test_fc2_dogfood.py",

@@ -92,7 +92,7 @@ BASELINE_ARM_NAMES: tuple[str, ...] = (
 
 FROZEN_FILES_REL: tuple[str, ...] = (
     "experiments/live-repo-oversight-dogfood-fc2/PROTOCOL.md",
-    "experiments/live-repo-oversight-dogfood-fc2/AdaptiveVilleBoundary.lean",
+    "experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean",
     "experiments/live-repo-oversight-dogfood-fc2/extract_telemetry_fc2.py",
     "experiments/live-repo-oversight-dogfood-fc2/run_dogfood_fc2.py",
     "experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py",

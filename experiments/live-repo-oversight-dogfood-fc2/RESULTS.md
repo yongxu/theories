@@ -4,7 +4,7 @@
 **Pre-Registered Range (`PRE_FC1_HEAD..PRE_FC2_HEAD`):** `6648fae0d5a382bff8e09caec2db5c5d174b1872..62160dcaf11f3eae8164bc5ad19769c87f2de6ee` (`824` unseen chronological `--first-parent -m` commits; oldest `90f16b22b5d4688b2940fdba6575390f6028a5cd`, newest `62160dcaf11f3eae8164bc5ad19769c87f2de6ee`).
 **Calibration Reference (`dev`):** Original FC1 `dev` split (`0..299` prior to `PRE_FC1_HEAD`, `34` incidents) + synthetic stress simulations.
 **Freeze & Determinism Integrity:** Verified against [`FREEZE-SPEC.json`](FREEZE-SPEC.json) (`5` frozen SHA-256 digests untouched; byte-identical JSON in [`results/fc2_results.json`](results/fc2_results.json) under `-B -O` across `PYTHONHASHSEED=1` and `2`).
-**Formal Boundary Verification:** [`AdaptiveVilleBoundary.lean`](AdaptiveVilleBoundary.lean) (`Init`-only, `0` axioms, `0` `sorry`, `0` warnings via `lean`).
+**Formal Boundary Verification:** [`BatchCoordination/AdaptiveVilleBoundary.lean`](../integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean) (`Init`-only, `0` axioms, zero proof placeholders, `0` warnings via `lean`, folded into `BatchCoordination`).
 
 ---
 
@@ -94,9 +94,9 @@ Both ledgers enforce `1` `ARCH_ENFORCED` causal time-order invariant and `1` `CO
 
 ---
 
-## 4. Standalone `0`-Axiom Lean Verification ([`AdaptiveVilleBoundary.lean`](AdaptiveVilleBoundary.lean))
+## 4. `0`-Axiom Lean Verification in `BatchCoordination` ([`BatchCoordination/AdaptiveVilleBoundary.lean`](../integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean))
 
-Checked directly via `lean experiments/live-repo-oversight-dogfood-fc2/AdaptiveVilleBoundary.lean` (`Init`-only, zero Mathlib, zero duplicate `FiberSplit`/`ParamIndep`/`FinitePrefix`, zero `sorry`):
+Checked directly via `lean experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/AdaptiveVilleBoundary.lean` and via `BatchCoordination` (`check_batch_coordination.py`; `Init`-only, zero Mathlib, zero duplicate `FiberSplit`/`ParamIndep`/`FinitePrefix`, zero proof placeholders):
 - `predictable_step_supermartingale` — `does not depend on any axioms`
 - `stopped_supermartingale_le` — `does not depend on any axioms`
 - `ville_maximal_inequality` — `does not depend on any axioms`

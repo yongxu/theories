@@ -1,13 +1,14 @@
 import BatchCoordination.BatchAmortization
 import BatchCoordination.GroupFaultIsolation
 import BatchCoordination.HermeticCacheAndBackpressure
+import BatchCoordination.AdaptiveVilleBoundary
 
 /-!
 # BatchCoordination — Root Barrel (`L1`, `0` axioms)
 
-AI-written (Row `BO9`, 6 December 2026). Pure `0`-axiom, `Init`-only root module importing ONLY
-`Init`, `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, and the three internal
-`BatchCoordination.*` modules:
+AI-written (Row `BO9`, 6 December 2026; `Row FC2` folded 8 December 2026). Pure `0`-axiom,
+`Init`-only root module importing ONLY `Init`, `Becoming.Kernel.Modal`,
+`Becoming.Kernel.FiniteCounting`, and the four internal `BatchCoordination.*` modules:
 - `BatchCoordination.BatchAmortization`: Micro-batch amortization viability cone (`totalDraw`,
   `avgDrawLt`, `singleton_exceeds_cap_wall`, `oversized_batch_exceeds_cap_wall`,
   `microbatch_viability_cone_sandwich`), bottleneck migration over nonempty stage capacities
@@ -28,6 +29,12 @@ AI-written (Row `BO9`, 6 December 2026). Pure `0`-axiom, `Init`-only root module
   `unsalvaged_destructive_clean_irreversible_wall`), and both non-entailments (`验 ⊭` and `独 ⊭`:
   `finite_green_trains_never_certify_eternal`,
   `throughput_optimality_not_entails_care`).
+- `BatchCoordination.AdaptiveVilleBoundary` (`Row FC2` adaptive operational oversight boundary,
+  namespace `AdaptiveVilleBoundary`): predictable-plugin supermartingale invariance and
+  finite-horizon Ville maximal inequality (`predictable_step_supermartingale`,
+  `stopped_supermartingale_le`, `ville_maximal_inequality`), and the adaptation-bandwidth
+  failure wall (`ewma_step_slew_le`, `ewma_qnonneg_slew_le`, `drift_exceeds_bandwidth_lag`,
+  `downward_shift_blindness_wall`).
 
 Not proved and outside this package (Rule 2 limitations): empirical calibration of overhead `G`,
 linear work `L`, contention `c`, or reserve floors on live multi-agent systems; completeness of real

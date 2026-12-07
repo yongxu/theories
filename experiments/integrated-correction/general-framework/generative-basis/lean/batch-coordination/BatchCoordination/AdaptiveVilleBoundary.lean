@@ -1,11 +1,11 @@
 /-!
-# Adaptive EWMA-Ville Operational Oversight Boundary (`AdaptiveVilleBoundary.lean`)
+# Adaptive EWMA-Ville Operational Oversight Boundary (`BatchCoordination.AdaptiveVilleBoundary`)
 
-Standalone `Init`-only, `0`-axiom Lean 4 formalization for `Row FC2`
-(`experiments/live-repo-oversight-dogfood-fc2/`).
+AI-written (Row `FC2`, 8 December 2026). Pure `Init`-only, `0`-axiom Lean 4 formalization
+for `Row FC2` (`experiments/live-repo-oversight-dogfood-fc2/`), folded into `BatchCoordination`.
 
 Proves two core structural laws with zero axioms (`0` `propext`, `0` `Classical.choice`,
-`0` `Quot.sound`, `0` `sorry`, `0` warnings):
+`0` `Quot.sound`, zero proof placeholders, `0` warnings):
 1. **Predictable-Plugin Supermartingale Invariance & Finite-Horizon Ville Maximal Inequality:**
    For any predictable adaptive baseline `muHat : H → Nat` and predictable betting fraction
    `kappa : H → Nat` (`kappa h ≤ scale`), the bounded-mean betting factor
@@ -29,52 +29,53 @@ namespace AdaptiveVilleBoundary
 
 /-! ## 1. Axiom-Free Nat Arithmetic & Exact Nonnegative Rationals (`QNonneg`) -/
 
-private theorem nat_mul_pos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
+theorem nat_mul_pos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 0 < a * b :=
   Nat.mul_pos ha hb
 
-private theorem nat_mul_assoc (a b : Nat) : ∀ c : Nat, a * b * c = a * (b * c)
+theorem fc2_nat_mul_assoc (a b : Nat) : ∀ c : Nat, a * b * c = a * (b * c)
   | 0 => rfl
   | c + 1 => by
-    rw [Nat.mul_succ, Nat.mul_succ, nat_mul_assoc a b c, Nat.mul_add]
+    rw [Nat.mul_succ, Nat.mul_succ, fc2_nat_mul_assoc a b c, Nat.mul_add]
 
-private theorem nat_mul_right_comm (a b c : Nat) : a * b * c = a * c * b := by
-  rw [nat_mul_assoc, Nat.mul_comm b c, ← nat_mul_assoc]
+theorem nat_mul_right_comm (a b c : Nat) : a * b * c = a * c * b := by
+  rw [fc2_nat_mul_assoc, Nat.mul_comm b c, ← fc2_nat_mul_assoc]
 
-private theorem nat_mul_left_comm (a b c : Nat) : a * (b * c) = b * (a * c) := by
-  rw [← nat_mul_assoc, Nat.mul_comm a b, nat_mul_assoc]
+theorem nat_mul_left_comm (a b c : Nat) : a * (b * c) = b * (a * c) := by
+  rw [← fc2_nat_mul_assoc, Nat.mul_comm a b, fc2_nat_mul_assoc]
 
-private theorem nat_lt_of_mul_lt_mul_right {a b c : Nat} (h : a * c < b * c) : a < b := by
+theorem nat_lt_of_mul_lt_mul_right {a b c : Nat} (h : a * c < b * c) : a < b := by
   cases Nat.decLe b a with
   | isFalse hNot => exact Nat.gt_of_not_le hNot
   | isTrue hBa =>
     exact False.elim (Nat.not_le_of_gt h (Nat.mul_le_mul_right c hBa))
 
-private theorem nat_mul_four_swap (a b c d : Nat) : (a * b) * (c * d) = (a * c) * (b * d) := by
-  rw [nat_mul_assoc a b (c * d), nat_mul_left_comm b c d, ← nat_mul_assoc a c (b * d)]
+theorem nat_mul_four_swap (a b c d : Nat) : (a * b) * (c * d) = (a * c) * (b * d) := by
+  rw [fc2_nat_mul_assoc a b (c * d), nat_mul_left_comm b c d, ← fc2_nat_mul_assoc a c (b * d)]
 
-private theorem nat_sub_add_cancel : ∀ (a b : Nat), b ≤ a → a - b + b = a
+theorem fc2_nat_sub_add_cancel : ∀ (a b : Nat), b ≤ a → a - b + b = a
   | a, 0, _ => rfl
   | 0, _ + 1, h => nomatch h
   | a + 1, b + 1, h => by
     rw [Nat.succ_sub_succ, Nat.add_succ]
-    exact congrArg Nat.succ (nat_sub_add_cancel a b (Nat.le_of_succ_le_succ h))
+    exact congrArg Nat.succ (fc2_nat_sub_add_cancel a b (Nat.le_of_succ_le_succ h))
 
-private theorem nat_sub_le : ∀ (a b : Nat), a - b ≤ a
+theorem fc2_nat_sub_le : ∀ (a b : Nat), a - b ≤ a
   | a, 0 => Nat.le_refl a
   | 0, b + 1 => by
     rw [Nat.zero_sub]
     exact Nat.le_refl 0
   | a + 1, b + 1 => by
     rw [Nat.succ_sub_succ]
-    exact Nat.le_trans (nat_sub_le a b) (Nat.le_succ a)
+    exact Nat.le_trans (fc2_nat_sub_le a b) (Nat.le_succ a)
 
-private theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
+theorem fc2_nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
   rw [Nat.mul_comm, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]
 
-private theorem nat_sub_add_le_cancel {a b c : Nat} (h : a ≤ b) :
+theorem nat_sub_add_le_cancel {a b c : Nat} (h : a ≤ b) :
     (b - a) * c + a * c = b * c := by
-  rw [← nat_add_mul, nat_sub_add_cancel b a h]
+  rw [← fc2_nat_add_mul, fc2_nat_sub_add_cancel b a h]
 
+set_option genInjectivity false in
 /-- Exact nonnegative rational `(num / den)` with `0 < den`, requiring zero axioms. -/
 structure QNonneg where
   num : Nat
@@ -142,9 +143,9 @@ theorem add_le_add {a b c d : QNonneg} (hac : le a c) (hbd : le b d) :
       _ = (d.num * a.den) * (c.den * b.den) := congrArg (d.num * a.den * ·) (Nat.mul_comm b.den c.den)
       _ = (d.num * c.den) * (a.den * b.den) := nat_mul_four_swap d.num a.den c.den b.den
   calc (a.num * b.den + b.num * a.den) * (c.den * d.den)
-      = (a.num * b.den) * (c.den * d.den) + (b.num * a.den) * (c.den * d.den) := nat_add_mul _ _ _
+      = (a.num * b.den) * (c.den * d.den) + (b.num * a.den) * (c.den * d.den) := fc2_nat_add_mul _ _ _
     _ ≤ (c.num * d.den) * (a.den * b.den) + (d.num * c.den) * (a.den * b.den) := Nat.add_le_add hleft hright
-    _ = (c.num * d.den + d.num * c.den) * (a.den * b.den) := (nat_add_mul _ _ _).symm
+    _ = (c.num * d.den + d.num * c.den) * (a.den * b.den) := (fc2_nat_add_mul _ _ _).symm
 
 theorem mul_le_mul_left (c : QNonneg) {a b : QNonneg} (h : le a b) :
     le (mul c a) (mul c b) := by
@@ -174,12 +175,12 @@ theorem mul_comm_le (a b : QNonneg) : le (mul a b) (mul b a) := by
 
 theorem mul_assoc_le (a b c : QNonneg) : le (mul (mul a b) c) (mul a (mul b c)) := by
   dsimp only [le, mul]
-  rw [nat_mul_assoc a.num b.num c.num, nat_mul_assoc a.den b.den c.den]
+  rw [fc2_nat_mul_assoc a.num b.num c.num, fc2_nat_mul_assoc a.den b.den c.den]
   exact Nat.le_refl _
 
 theorem mul_assoc_le_symm (a b c : QNonneg) : le (mul a (mul b c)) (mul (mul a b) c) := by
   dsimp only [le, mul]
-  rw [nat_mul_assoc a.num b.num c.num, nat_mul_assoc a.den b.den c.den]
+  rw [fc2_nat_mul_assoc a.num b.num c.num, fc2_nat_mul_assoc a.den b.den c.den]
   exact Nat.le_refl _
 
 theorem maxOne_of_le_one {a : QNonneg} (h : le a one) : maxOne a = one := by
@@ -237,7 +238,7 @@ theorem sumNat_mul_right {Obs : Type} (c : Nat) (f : Obs → Nat) :
   | [] => (Nat.zero_mul c).symm
   | x :: xs => by
     dsimp only [sumNat]
-    rw [sumNat_mul_right c f xs, nat_add_mul]
+    rw [sumNat_mul_right c f xs, fc2_nat_add_mul]
 
 /-- Weighted `QNonneg` sum over a finite outcome list. -/
 def qSum {Obs : Type} : List Obs → (Obs → QNonneg) → QNonneg
@@ -252,7 +253,7 @@ theorem qSum_le {Obs : Type} (f g : Obs → QNonneg) :
     QNonneg.add_le_add (h x (List.Mem.head xs))
       (qSum_le f g xs (fun y hy => h y (List.Mem.tail x hy)))
 
-private theorem q_distrib_step (c a b : QNonneg) :
+theorem q_distrib_step (c a b : QNonneg) :
     ((c.num * a.num) * (c.den * b.den) + (c.num * b.num) * (c.den * a.den)) *
       (c.den * (a.den * b.den)) =
     (c.num * (a.num * b.den + b.num * a.den)) *
@@ -262,29 +263,29 @@ private theorem q_distrib_step (c a b : QNonneg) :
         (c.den * (a.den * b.den)) =
       ((c.num * a.num) * (c.den * b.den)) * (c.den * (a.den * b.den)) +
         ((c.num * b.num) * (c.den * a.den)) * (c.den * (a.den * b.den)) :=
-    nat_add_mul _ _ _
+    fc2_nat_add_mul _ _ _
   have ha :
       ((c.num * a.num) * (c.den * b.den)) * (c.den * (a.den * b.den)) =
       (c.num * (a.num * b.den)) * ((c.den * a.den) * (c.den * b.den)) := by
     calc ((c.num * a.num) * (c.den * b.den)) * (c.den * (a.den * b.den))
-        = (c.num * a.num) * ((c.den * b.den) * (c.den * (a.den * b.den))) := nat_mul_assoc _ _ _
+        = (c.num * a.num) * ((c.den * b.den) * (c.den * (a.den * b.den))) := fc2_nat_mul_assoc _ _ _
       _ = (c.num * a.num) * (b.den * ((c.den * c.den) * (a.den * b.den))) := by
           rw [nat_mul_four_swap c.den b.den c.den (a.den * b.den),
               nat_mul_left_comm (c.den * c.den) b.den (a.den * b.den)]
       _ = (c.num * (a.num * b.den)) * ((c.den * c.den) * (a.den * b.den)) := by
-          rw [← nat_mul_assoc (c.num * a.num) b.den, nat_mul_assoc c.num a.num b.den]
+          rw [← fc2_nat_mul_assoc (c.num * a.num) b.den, fc2_nat_mul_assoc c.num a.num b.den]
       _ = (c.num * (a.num * b.den)) * ((c.den * a.den) * (c.den * b.den)) := by
           rw [nat_mul_four_swap c.den c.den a.den b.den]
   have hb :
       ((c.num * b.num) * (c.den * a.den)) * (c.den * (a.den * b.den)) =
       (c.num * (b.num * a.den)) * ((c.den * a.den) * (c.den * b.den)) := by
     calc ((c.num * b.num) * (c.den * a.den)) * (c.den * (a.den * b.den))
-        = (c.num * b.num) * ((c.den * a.den) * (c.den * (a.den * b.den))) := nat_mul_assoc _ _ _
+        = (c.num * b.num) * ((c.den * a.den) * (c.den * (a.den * b.den))) := fc2_nat_mul_assoc _ _ _
       _ = (c.num * b.num) * (a.den * ((c.den * c.den) * (a.den * b.den))) := by
           rw [nat_mul_four_swap c.den a.den c.den (a.den * b.den),
               nat_mul_left_comm (c.den * c.den) a.den (a.den * b.den)]
       _ = (c.num * (b.num * a.den)) * ((c.den * c.den) * (a.den * b.den)) := by
-          rw [← nat_mul_assoc (c.num * b.num) a.den, nat_mul_assoc c.num b.num a.den]
+          rw [← fc2_nat_mul_assoc (c.num * b.num) a.den, fc2_nat_mul_assoc c.num b.num a.den]
       _ = (c.num * (b.num * a.den)) * ((c.den * a.den) * (c.den * b.den)) := by
           rw [nat_mul_four_swap c.den c.den a.den b.den]
   have hRHS :
@@ -299,7 +300,7 @@ private theorem q_distrib_step (c a b : QNonneg) :
         (c.num * (b.num * a.den)) * ((c.den * a.den) * (c.den * b.den)) :=
         congrArg₂_add ha hb
     _ = (c.num * (a.num * b.den) + c.num * (b.num * a.den)) *
-        ((c.den * a.den) * (c.den * b.den)) := (nat_add_mul _ _ _).symm
+        ((c.den * a.den) * (c.den * b.den)) := (fc2_nat_add_mul _ _ _).symm
     _ = (c.num * (a.num * b.den + b.num * a.den)) * ((c.den * a.den) * (c.den * b.den)) := hRHS
 where
   congrArg₂_add {x₁ x₂ y₁ y₂ : Nat} (hx : x₁ = x₂) (hy : y₁ = y₂) : x₁ + y₁ = x₂ + y₂ := by
@@ -365,10 +366,11 @@ theorem qSum_ofNat_div_le {Obs : Type} (w : Obs → Nat) (v : Obs → Nat)
           ⟨sumNat xs (fun y => w y * v y), denW * denV, nat_mul_pos hdW hdV⟩)
         ⟨w x * v x + sumNat xs (fun y => w y * v y), denW * denV, nat_mul_pos hdW hdV⟩ := by
       dsimp only [QNonneg.le, QNonneg.add]
-      rw [← nat_add_mul, nat_mul_assoc (w x * v x + sumNat xs (fun y => w y * v y)) (denW * denV)]
+      rw [← fc2_nat_add_mul, fc2_nat_mul_assoc (w x * v x + sumNat xs (fun y => w y * v y)) (denW * denV)]
       exact Nat.le_refl _
     exact QNonneg.le_trans h1 h2
 
+set_option genInjectivity false in
 /-- A predictable adaptive Ville betting plugin over history state `H` and outcome `Obs`. -/
 structure PredictableVillePlugin (H Obs : Type) where
   outcomes : List Obs
@@ -609,14 +611,14 @@ theorem ewma_step_slew_le (D B est obs nextEst : Nat) (hD : 0 < D)
   have hHigh : (D - B) * est + B * obs ≤ (est + B) * D := by
     calc (D - B) * est + B * obs
         ≤ D * est + B * D :=
-          Nat.add_le_add (Nat.mul_le_mul_right est (nat_sub_le D B)) (Nat.mul_le_mul_left B hObs)
+          Nat.add_le_add (Nat.mul_le_mul_right est (fc2_nat_sub_le D B)) (Nat.mul_le_mul_left B hObs)
       _ = est * D + B * D := by rw [Nat.mul_comm D est]
-      _ = (est + B) * D := (nat_add_mul est B D).symm
+      _ = (est + B) * D := (fc2_nat_add_mul est B D).symm
   have hDiv1 : est ≤ nextEst + B := by
     have hStep : ((D - B) * est + B * obs) + B * D < (nextEst * D + D) + B * D :=
       Nat.add_lt_add_right hUpper (B * D)
     have hSum : (nextEst * D + D) + B * D = (nextEst + B + 1) * D := by
-      rw [nat_add_mul, nat_add_mul, Nat.one_mul, Nat.add_assoc,
+      rw [fc2_nat_add_mul, fc2_nat_add_mul, Nat.one_mul, Nat.add_assoc,
           Nat.add_comm D (B * D), ← Nat.add_assoc]
     have hMul : est * D < (nextEst + B + 1) * D :=
       Nat.lt_of_le_of_lt hLow (hSum ▸ hStep)
@@ -649,9 +651,9 @@ theorem ewma_qnonneg_slew_le (D B est obs : Nat) (hD : 0 < D)
     rw [Nat.mul_one]
     calc (D - B) * est + B * obs
         ≤ D * est + B * D :=
-          Nat.add_le_add (Nat.mul_le_mul_right est (nat_sub_le D B)) (Nat.mul_le_mul_left B hObs)
+          Nat.add_le_add (Nat.mul_le_mul_right est (fc2_nat_sub_le D B)) (Nat.mul_le_mul_left B hObs)
       _ = est * D + B * D := by rw [Nat.mul_comm D est]
-      _ = (est + B) * D := (nat_add_mul est B D).symm
+      _ = (est + B) * D := (fc2_nat_add_mul est B D).symm
   exact ⟨h1, h2⟩
 
 /-- **Theorem 4 (Drift-Exceeds-Bandwidth Tracking Lag Wall):**
@@ -681,7 +683,7 @@ theorem drift_exceeds_bandwidth_lag (est target : Nat → Nat) (B drift gap : Na
               ← Nat.add_assoc (est t + gap) ((drift - B) * t) (B + (drift - B)),
               ← Nat.add_assoc (est t + gap + (drift - B) * t)]
       _ = (est t + gap + (drift - B) * t) + drift := by
-          rw [Nat.add_comm B (drift - B), nat_sub_add_cancel drift B hOver]
+          rw [Nat.add_comm B (drift - B), fc2_nat_sub_add_cancel drift B hOver]
       _ ≤ target t + drift := Nat.add_le_add_right ih drift
       _ ≤ target (t + 1) := hDrift t
 
