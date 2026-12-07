@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 56,
+  "zero_fan_in_total": 55,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -220,7 +220,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 52,
+      "fan_in": 53,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -1487,7 +1487,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 52,
+      "fan_in": 53,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -3573,7 +3573,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -3648,7 +3648,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 3,
-      "file_count": 4,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3661,8 +3661,10 @@
         "P4"
       ],
       "periphery_deps": [
+        "BipolarOpenTowerContinuous",
         "ConstructiveSynthesis",
         "FrontierB",
+        "OperationalSpace",
         "ProbabilityCore",
         "ScopeOrderFormation"
       ]
