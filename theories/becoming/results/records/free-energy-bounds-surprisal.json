@@ -409,7 +409,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "role": "integration",
-      "sha256": "f78c80324b8f10bebb9e35f1f2ecb65ce0d937b718ed5083827228f34f8c618d"
+      "sha256": "7f11a6b76fb4288b4ece284b456f8feb983647b84b9c096c622a80c7ef0cda5c"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -454,7 +454,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
+      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
       "declarations": []
     },
     {

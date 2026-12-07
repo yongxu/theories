@@ -36,6 +36,8 @@
         "GenerativeCore",
         "RelationalRenewal",
         "InquirySufficiency",
+        "ScientificInquiryNecessity",
+        "SupportNecessity",
         "Becoming"
       ],
       "mathlib": false,
@@ -149,7 +151,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -195,24 +198,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
-      ]
-    },
-    "bridges-legacy": {
-      "package": "BecomingLegacyBridges",
-      "lake_libs": [
-        "ScientificInquiryNecessity",
-        "SupportNecessity",
-        "FallibleInquiry",
-        "RenewalBridge"
-      ],
-      "mathlib": false,
-      "axiom_policy": "constructive-or-zero-axiom",
-      "freeze_policy": "frozen-compatibility",
-      "description": "Compatibility bridges tying pre-spine October modules into the current Becoming spine.",
-      "modules": [
-        "Becoming.FallibleInquiry",
-        "RenewalBridge"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ]
     },
     "L1-L3-constructive": {
@@ -303,7 +290,10 @@
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
         "CausalMetricEquivalence",
-        "CausalContinuumPreGeometry"
+        "CausalContinuumPreGeometry",
+        "FallibleInquiry",
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -392,7 +382,10 @@
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
         "CausalMetricEquivalence",
-        "CausalContinuumPreGeometry"
+        "CausalContinuumPreGeometry",
+        "Becoming.FallibleInquiry",
+        "RenewalBridge",
+        "AttentionCommonsFraming"
       ],
       "compat_alias_modules": []
     }

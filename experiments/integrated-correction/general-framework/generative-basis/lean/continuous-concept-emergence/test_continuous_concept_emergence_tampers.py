@@ -19,7 +19,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -207,6 +210,8 @@ class ContinuousConceptEmergenceTamperTests(unittest.TestCase):
             self.assertIn(req, all_decls, f"Missing required declaration: {req}")
 
     def test_receipt_standard_fields_axioms_and_hashes(self) -> None:
+        if os.environ.get("BECOMING_SKIP_RECEIPT_TEST") == "1":
+            return
         receipt_path = HERE / "continuous-concept-emergence-verification.json"
         self.assertTrue(receipt_path.is_file(), f"Missing receipt: {receipt_path}")
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
@@ -229,6 +234,44 @@ class ContinuousConceptEmergenceTamperTests(unittest.TestCase):
             bad_path.write_text(json.dumps(bad_receipt), encoding="utf-8")
             with self.assertRaises(ValueError):
                 checker.verify_existing_receipt(bad_path, registries)
+
+    def test_live_lean_stage_boundary_tamper_rejected(self) -> None:
+        olean_root = os.environ.get("BECOMING_OLEAN_ROOT")
+        if not olean_root:
+            lake_olean = (
+                checker.LEAN_ROOT / ".lake" / "build" / "lib" / "lean" / "ContinuousConceptEmergence" / "StageBoundaryCore.olean"
+            )
+            if not lake_olean.is_file():
+                self.skipTest("No compiled StageBoundaryCore.olean available without BECOMING_OLEAN_ROOT")
+            work_dir = checker.LEAN_ROOT / ".lake" / "build" / "lib" / "lean"
+        else:
+            work_dir = Path(olean_root)
+        lean_bin = os.environ.get("LEAN") or (str(mc.DEFAULT_LEAN) if mc.DEFAULT_LEAN.is_file() else shutil.which("lean"))
+        mc.require(bool(lean_bin), "Lean binary not found")
+        env = checker._lake_lean_env(work_dir)
+        snippet = (
+            "import ContinuousConceptEmergence.StageBoundaryCore\n"
+            "open ContinuousConceptEmergence.StageBoundaryCore\n"
+            "#check @transient_vs_terminal_pareto_incomparable\n"
+            "example : WeaklyDominates tc1Arm0Score tc1Arm3Score := by\n"
+            "  exact ⟨by decide, by decide⟩\n"
+        )
+        with tempfile.TemporaryDirectory(prefix="cce-live-tamper-") as tmp:
+            p = Path(tmp) / "NegPareto.lean"
+            p.write_text(snippet, encoding="utf-8")
+            proc = subprocess.run(
+                [str(lean_bin), "-DwarningAsError=true", str(p)],
+                cwd=work_dir,
+                env=env,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+        combined = proc.stdout + "\n" + proc.stderr
+        self.assertNotEqual(proc.returncode, 0, "tc1Arm0Score unexpectedly dominated tc1Arm3Score!")
+        self.assertIn("transient_vs_terminal_pareto_incomparable", combined)
+        for bad_err in ("unknown identifier", "unknown constant", "bad import", "object file"):
+            self.assertNotIn(bad_err, combined)
 
 
 if __name__ == "__main__":

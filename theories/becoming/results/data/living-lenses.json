@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 146,
+  "manifest_total_modules": 148,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 130,
+    "living-lens": 132,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 60,
+  "zero_fan_in_total": 56,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 55,
+      "fan_in": 56,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -220,7 +220,7 @@
     {
       "module": "ConstructiveSynthesis",
       "role": "spine-constructive",
-      "fan_in": 38,
+      "fan_in": 39,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -277,19 +277,20 @@
       "id": "L-align",
       "en": "Alignment, Adversarial Oversight & Runtime Guards",
       "zh": "对齐、对抗监督与运行期护轨",
-      "module_count": 12,
-      "zero_axiom_count": 6,
+      "module_count": 13,
+      "zero_axiom_count": 7,
       "mathlib_count": 6,
       "verified_pillar_coverage": {
-        "P1": 10,
-        "P2": 10,
-        "P3": 9,
-        "P4": 7
+        "P1": 11,
+        "P2": 11,
+        "P3": 10,
+        "P4": 8
       },
       "modules": [
         "AlignmentFrontiers",
         "AlignmentLimits",
         "AlignmentReals",
+        "AttentionCommonsFraming",
         "BatchCoordination",
         "CryptoClosure",
         "EvaluativeLegitimacy",
@@ -467,14 +468,14 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 25,
+      "module_count": 26,
       "zero_axiom_count": 3,
-      "mathlib_count": 22,
+      "mathlib_count": 23,
       "verified_pillar_coverage": {
-        "P1": 22,
-        "P2": 22,
-        "P3": 20,
-        "P4": 14
+        "P1": 23,
+        "P2": 23,
+        "P3": 21,
+        "P4": 15
       },
       "modules": [
         "AlgebraicCancellation",
@@ -501,6 +502,7 @@
         "ScaleRenormalization",
         "SlowingDown",
         "Tier1UnifiedSpine",
+        "TypeIIIQNEC",
         "UmegakiDPI"
       ],
       "razor": {
@@ -1323,8 +1325,8 @@
     {
       "module": "Becoming.FallibleInquiry",
       "source": "becoming/Becoming/FallibleInquiry.lean",
-      "package": "BecomingLegacyBridges",
-      "layer": "bridges-legacy",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
       "mathlib": false,
       "role": "archived-capstone",
       "lens": "archived",
@@ -1364,8 +1366,8 @@
     {
       "module": "RenewalBridge",
       "source": "conditional/renewal/RenewalBridge.lean",
-      "package": "BecomingLegacyBridges",
-      "layer": "bridges-legacy",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
       "mathlib": false,
       "role": "archived-capstone",
       "lens": "archived",
@@ -1483,7 +1485,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 55,
+      "fan_in": 56,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -1618,7 +1620,7 @@
       "mathlib": true,
       "role": "spine-constructive",
       "lens": "spine",
-      "fan_in": 38,
+      "fan_in": 39,
       "file_count": 26,
       "direct_pillars": [
         "P1",
@@ -1992,7 +1994,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 0,
+      "fan_in": 2,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2022,7 +2024,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2076,7 +2078,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-harmony-society",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2155,7 +2157,7 @@
       "mathlib": true,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 8,
       "direct_pillars": [
         "P1",
@@ -2265,6 +2267,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
+        "DaoliL2",
         "OpenOntology",
         "OperationalSpace",
         "ProbabilityCore",
@@ -2450,6 +2453,8 @@
         "P4"
       ],
       "periphery_deps": [
+        "AffectiveAttractors",
+        "CognitiveAttractors",
         "ConstructiveSynthesis",
         "GenerativeViability",
         "OpenConcern",
@@ -2680,7 +2685,8 @@
         "GenerativeViability",
         "OpenConcern",
         "OpenFrontier",
-        "OverlappingBoundaries"
+        "OverlappingBoundaries",
+        "SocietalAllostasis"
       ]
     },
     {
@@ -2779,6 +2785,7 @@
         "P4"
       ],
       "periphery_deps": [
+        "AffectiveAttractors",
         "ConstructiveSynthesis",
         "OpenConcern",
         "OperationalSpace"
@@ -3162,7 +3169,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 5,
+      "fan_in": 6,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3487,7 +3494,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4029,7 +4036,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4103,7 +4110,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4296,6 +4303,59 @@
         "OperationalSpace",
         "QuantumFrontierFoundations",
         "ScaleRenormalization"
+      ]
+    },
+    {
+      "module": "AttentionCommonsFraming",
+      "source": "attention-commons-framing/AttentionCommonsFraming.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-align",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "AlignmentFrontiers",
+        "ConstructiveSynthesis",
+        "MindGenesisChain"
+      ]
+    },
+    {
+      "module": "TypeIIIQNEC",
+      "source": "typeiii-qnec/TypeIIIQNEC.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "OperationalSpace",
+        "QuantumFrontierFoundations"
       ]
     }
   ]

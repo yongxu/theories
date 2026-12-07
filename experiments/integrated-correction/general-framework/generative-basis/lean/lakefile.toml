@@ -774,3 +774,13 @@ roots = ["CausalContinuumPreGeometry"]
 name = "LorentzianContinuumEmergence"
 srcDir = "lorentzian-continuum-emergence"
 roots = ["LorentzianContinuumEmergence"]
+
+[[lean_lib]]
+name = "AttentionCommonsFraming"
+srcDir = "attention-commons-framing"
+roots = ["AttentionCommonsFraming"]
+
+[[lean_lib]]
+name = "TypeIIIQNEC"
+srcDir = "typeiii-qnec"
+roots = ["TypeIIIQNEC"]

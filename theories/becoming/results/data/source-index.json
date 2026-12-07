@@ -3586,6 +3586,16 @@
         "theories/becoming/topics/THE-THEORY-OF-BECOMING.md"
       ]
     },
+    "experiments/attention-commons-lab/README.md": {
+      "title": "Multi-Sender Concurrent Attention Commons Boundary Lab (`ACF1`)",
+      "local_links": [
+        "experiments/attention-commons-lab/FREEZE-SPEC.json",
+        "experiments/attention-commons-lab/results/summary.json",
+        "experiments/attention-commons-lab/run_lab.py",
+        "experiments/attention-commons-lab/test_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming.lean"
+      ]
+    },
     "experiments/bipolar-open-tower-continuous-trial/README.md": {
       "title": "`BOT2` Boundary Trial (`试界场`): Continuous & Quantum Bipolar Open-System Lift (`BipolarOpenTowerContinuous`)",
       "local_links": [
@@ -7930,6 +7940,7 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/README.md",
         "papers/alignment-limits-and-co-alignment/paper-en.md",
+        "papers/attention-commons-and-concurrent-framing/README.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -7973,6 +7984,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "theories/becoming/topics/USES-EXAMPLES.md",
         "tools/daoli.py"
@@ -8047,6 +8059,7 @@
         "experiments/reserve-coupled-reading-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
         "papers/alignment-limits-and-co-alignment/paper-zh.md",
+        "papers/attention-commons-and-concurrent-framing/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -8092,6 +8105,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "theories/becoming/topics/USES-EXAMPLES.zh.md",
         "tools/daoli.py"
@@ -14207,6 +14221,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/README.md",
+        "papers/attention-commons-and-concurrent-framing/README.md",
         "papers/evolution-selecting-the-way-and-conscience/README.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
@@ -14247,6 +14262,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -14276,6 +14292,7 @@
         "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
         "experiments/neural-alignment-stress-lab/RESULTS.md",
         "papers/aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md",
+        "papers/attention-commons-and-concurrent-framing/paper-zh.md",
         "papers/evolution-selecting-the-way-and-conscience/paper-zh.md",
         "papers/harmony-aesthetics-and-six-word-boundaries/paper-zh.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
@@ -14317,6 +14334,7 @@
         "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.zh.md",
         "theories/becoming/topics/SCALE-RENORMALIZATION.zh.md",
         "theories/becoming/topics/SOCIETAL-ALLOSTASIS.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md",
         "tools/research/tests/test_universal_kernel_tampers.py"
       ]
@@ -15197,6 +15215,48 @@
         "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md",
         "theories/becoming/topics/CANONICAL-MAP.zh.md",
         "theories/becoming/topics/SYMBOLIC-FLOW-AND-LIVE-DUALITY.md"
+      ]
+    },
+    "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md": {
+      "title": "Type III AQFT, Borchers–Wiesbrock HSMI, Connes Cocycle, and QNEC (`CFP11C`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp11-typeiii-qnec-lab/test_typeiii_qnec_lab.py",
+        "experiments/cfp11-typeiii-qnec-lab/typeiii_hsmi_cocycle_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md"
+      ]
+    },
+    "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.zh.md": {
+      "title": "III 型代数量子场论、Borchers–Wiesbrock 半侧模包含、Connes 上链与 QNEC（`CFP11C`）",
+      "local_links": [
+        "README.zh.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/DIRECTION.md",
+        "experiments/cfp11-typeiii-qnec-lab/test_typeiii_qnec_lab.py",
+        "experiments/cfp11-typeiii-qnec-lab/typeiii_hsmi_cocycle_lab.py",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/TYPEIII-AQFT-QNEC-AND-HSMI.md"
       ]
     },
     "theories/becoming/topics/UNIFICATION-FRONTIERS.md": {

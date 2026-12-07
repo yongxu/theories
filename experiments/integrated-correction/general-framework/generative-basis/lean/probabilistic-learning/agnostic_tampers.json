@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_agnostic",
+      "kind": "source_mutation",
+      "module": "ProbabilisticLearning.Agnostic",
+      "source_rel": "ProbabilisticLearning/Agnostic.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_zero_subgaussian_param",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import ProbabilisticLearning.Agnostic\n#check @ProbabilisticLearning.Agnostic.centered_loss_subgaussian\n",
+      "body": "import ProbabilisticLearning.Agnostic\nopen MeasureTheory in\nexample {Z : Type*} [MeasurableSpace Z] (D : Measure Z) [IsProbabilityMeasure D]\n    (f : Z → ℝ) (hf : Measurable f) (hb : ∀ z, f z ∈ Set.Icc 0 1) :\n    ProbabilityTheory.HasSubgaussianMGF (fun z => f z - ProbabilisticLearning.Agnostic.risk D f) 0 D :=\n  ProbabilisticLearning.Agnostic.centered_loss_subgaussian D f hf hb\n"
+    }
+  ]
+}

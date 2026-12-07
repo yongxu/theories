@@ -84,7 +84,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Universal evaluative independence, coupled value dynamics, and the six-rung scope poset](#evaluative-independence-universal) | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Non-possessive support across L1, L2, and L3](#non-possessive-support) | [non-possessive-support](../../records/non-possessive-support.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Multi-modal affective routing and metabolic sweet-spot viability (多模情绪路由与代谢甜点存活性)](#affective-mode-bank-and-valence-routing) | [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md) | periphery | recorded-checked (theorem) | 2 | 1 |
-| [Benign emulation versus malicious envy and the Red Queen race (良性效法、恶性嫉妒与红皇后竞赛)](#benign-emulation-vs-malicious-envy-red-queen) | — | periphery | argued, no record | 0 | 1 |
+| [Benign emulation versus malicious envy and the Red Queen race (良性效法、恶性嫉妒与红皇后竞赛)](#benign-emulation-vs-malicious-envy-red-queen) | [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="generation-and-degeneration-at-two-grains"></a>
 ### Generation, keeping and degeneration at two grains (生成、守、退化)
@@ -2934,15 +2934,15 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 
 - **Mechanism.** Affordable emulation catches up in skill while preserving both reserves. Positive repeated sabotage costs exhaust both reserves; passive resentment does not catch up. Separately, positional utility has the unique dominant effort e* = (1 + beta) / c: equal effort preserves the rank tie while rank weight can push joint consumption beyond renewal. C2.5 and C7.2 distinguish capability growth from positional expenditure.
 - **Base.** periphery
-- **How far seen.** argued, with no record
+- **How far seen.** [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem)
 - **Declarations.** `CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth`, `CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation`, `CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium`, `CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy`, `CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness`
 - **Hypotheses, quoted from the records.** None.
 - **Premises, by law.** None.
 - **Forbids.** Neither an improved relative position nor a symmetric best-response equilibrium certifies joint viability; emulation itself needs learning-cost headroom.
 - **Exits.** None.
 - **Transitions.**
-  - juncture: C2.5: 0 < floor, floor + learnCost <= rA, floor <= rB and sA < sB permit viable catch-up; positive self and other sabotage costs force both reserves to zero by rA + rB. Passive resentment preserves both floors only in the stated zero-drain case. (`CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation`).
-  - exact threshold: C7.2: for beta >= 0 and c > 0, beta <= betaCrit c renew with both initial reserves >= floor preserves the pair kernel; beta > betaCrit c renew eventually places both reserves permanently below any given floor. This compares fixed-parameter orbits and does not prove an adaptive switch. (`CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium`, `CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy`, `CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness`).
+  - juncture: C2.5: 0 < floor, floor + learnCost <= rA, floor <= rB and sA < sB permit viable catch-up; positive self and other sabotage costs force both reserves to zero by rA + rB. Passive resentment preserves both floors only in the stated zero-drain case. (`CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation`). Records: [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem).
+  - exact threshold: C7.2: for beta >= 0 and c > 0, beta <= betaCrit c renew with both initial reserves >= floor preserves the pair kernel; beta > betaCrit c renew eventually places both reserves permanently below any given floor. This compares fixed-parameter orbits and does not prove an adaptive switch. (`CognitiveAttractorsDynamics.red_queen_dominant_nash_equilibrium`, `CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy`, `CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness`). Records: [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) recorded-checked (theorem).
 - **Tests.**
   - [experiments/cognitive-attractors-lab/RESULTS.md](../../../../../experiments/cognitive-attractors-lab/RESULTS.md): None, run
 - **Open.**

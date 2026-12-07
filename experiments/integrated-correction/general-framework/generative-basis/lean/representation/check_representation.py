@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on what discrete steps and whole amounts represent.
+"""Check the periphery module on what discrete steps and whole amounts represent (supports --with-tampers).
 
 `Representation` imports the core's `Becoming.Frequency` and Mathlib's reals, integrals and limits, so it is
 compiled with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'representation_tampers.json',
     )
 
 

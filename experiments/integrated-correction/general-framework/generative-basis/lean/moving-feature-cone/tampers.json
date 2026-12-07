@@ -1,0 +1,23 @@
+{
+  "cases": [
+    {
+      "name": "reject_sorry_in_moving_feature_cone",
+      "kind": "source_mutation",
+      "module": "MovingFeatureCone",
+      "source_rel": "MovingFeatureCone.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_ep_implies_fp_at_zero_bound",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import MovingFeatureCone\n#check @Becoming.MovingFeatureCone.ep_implies_fp\n",
+      "body": "import MovingFeatureCone\nexample (g : ℕ → ℝ) (h : Becoming.MovingFeatureCone.EP g 0) : Becoming.MovingFeatureCone.FP g 0 :=\n  Becoming.MovingFeatureCone.ep_implies_fp (by decide) h\n"
+    }
+  ]
+}

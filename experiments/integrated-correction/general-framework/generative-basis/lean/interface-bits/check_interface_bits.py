@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the Mathlib periphery module `InterfaceBits` (`Becoming.RelSpan` + `C_7^n`).
+"""Check the Mathlib periphery module `InterfaceBits` (`Becoming.RelSpan` + `C_7^n`, supports --with-tampers).
 
 AI-written (Wave 4 Track B4, 25 November 2026).
 
@@ -97,6 +97,7 @@ def main() -> None:
         package='BecomingMath',
         required_declarations=REQUIRED_DECLARATIONS,
         strict_env_audit=True,
+        tampers_file=HERE / 'tampers.json',
     )
 
 

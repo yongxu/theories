@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on variational free energy over the reals.
+"""Check the periphery module on variational free energy over the reals (supports --with-tampers).
 
 `FreeEnergyReals` imports the core's `Becoming.ConditionalWeights` and
 `Becoming.FreeEnergyCounting` and Mathlib's real logarithm and finite sums, so it is compiled with
@@ -48,6 +48,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'free_energy_reals_tampers.json',
     )
 
 

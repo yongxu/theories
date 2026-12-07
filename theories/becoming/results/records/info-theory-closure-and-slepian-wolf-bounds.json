@@ -177,12 +177,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/check_info_theory_closure.py",
       "role": "integration",
-      "sha256": "464cb2d432fc8e269f40b7744cc3541f71a65386a61008efe0592083070bd688"
+      "sha256": "16941951d6f1821e1da771fb5a318bddc9fc057495e50f9cc729899275c379bd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/test_info_theory_closure_tampers.py",
       "role": "provenance",
-      "sha256": "93f977ea34949d868c8fcaa25247da72a1ea691bf1a702984db3fe280f862061"
+      "sha256": "c811ab5f11a06d1ff1acdb4e70160f9e9329f376ca3f147922df967946ec7d53"
     }
   ],
   "proof_bindings": [

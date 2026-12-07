@@ -87,7 +87,7 @@
       "source": "physics/EntropyProduction.lean",
       "receipt": "physics/entropy-production-verification.json",
       "checker": "physics/check_entropy_production.py",
-      "record": "entropy-production-over-reals"
+      "record": "least-loss-from-entropy-production"
     },
     {
       "module": "CausalFlowPhysics",
@@ -421,10 +421,10 @@
     {
       "module": "Becoming.FallibleInquiry",
       "region": "knowing",
-      "layer": "bridges-legacy",
-      "package": "BecomingLegacyBridges",
-      "role": "legacy-bridge",
-      "axiom_policy": "constructive",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "constructive-inquiry-necessity-bridge",
+      "axiom_policy": "constructive-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
       "source": "becoming/Becoming/FallibleInquiry.lean",
@@ -449,10 +449,10 @@
     {
       "module": "RenewalBridge",
       "region": "map",
-      "layer": "bridges-legacy",
-      "package": "BecomingLegacyBridges",
-      "role": "legacy-bridge",
-      "axiom_policy": "zero-axiom",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-renewal-keepability-bridge",
+      "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
       "source": "conditional/renewal/RenewalBridge.lean",
@@ -962,7 +962,7 @@
       "source": "probability-core/ProbabilityCore.lean",
       "receipt": "probability-core/probability-core-verification.json",
       "checker": "probability-core/check_probability_core.py",
-      "record": "probability-core"
+      "record": "finite-probability-and-krylov-foundation"
     },
     {
       "module": "ObservationalChannels",
@@ -976,7 +976,7 @@
       "source": "observational-channels/ObservationalChannels.lean",
       "receipt": "observational-channels/observational-channels-verification.json",
       "checker": "observational-channels/check_observational_channels.py",
-      "record": "observational-channels"
+      "record": "observational-fidelity-and-multi-regime-error"
     },
     {
       "module": "RealDynamics",
@@ -2016,7 +2016,8 @@
       "source": "remaining-formal-closures/RemainingFormalClosures.lean",
       "receipt": "remaining-formal-closures/remaining-formal-closures-verification.json",
       "checker": "remaining-formal-closures/check_remaining_formal_closures.py",
-      "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py"
+      "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py",
+      "record": "remaining-formal-closures-items-2-8-9-10-11"
     },
     {
       "module": "CausalMetricEquivalence",
@@ -2073,6 +2074,34 @@
       "receipt": "lorentzian-continuum-emergence/lorentzian-continuum-emergence-verification.json",
       "checker": "lorentzian-continuum-emergence/check_lorentzian_continuum_emergence.py",
       "tamper_test": "lorentzian-continuum-emergence/test_lorentzian_continuum_emergence_tampers.py"
+    },
+    {
+      "module": "AttentionCommonsFraming",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-multi-sender-concurrent-attention-commons-tragedy-aggregate-open-mirror-gate-and-equilibrium-race-walls",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "attention-commons-framing/AttentionCommonsFraming.lean",
+      "receipt": "attention-commons-framing/attention-commons-verification.json",
+      "checker": "attention-commons-framing/check_attention_commons.py",
+      "tamper_test": "attention-commons-framing/test_attention_commons_tampers.py"
+    },
+    {
+      "module": "TypeIIIQNEC",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "type-iii-aqft-qnec-connes-cocycle-hsmi-and-clpw-qfc-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "typeiii-qnec/TypeIIIQNEC.lean",
+      "receipt": "typeiii-qnec/typeiii-qnec-verification.json",
+      "checker": "typeiii-qnec/check_typeiii_qnec.py",
+      "tamper_test": "typeiii-qnec/test_typeiii_qnec_tampers.py"
     }
   ]
 }

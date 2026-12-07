@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the peripheral eigenvalues, period and cyclic classes of a finite nonempty irreducible nonnegative real matrix, and the equivalence of period one with an entrywise positive power at a positive exponent.
+"""Check the peripheral eigenvalues, period and cyclic classes of a finite nonempty irreducible nonnegative real matrix, and the equivalence of period one with an entrywise positive power at a positive exponent (supports --with-tampers).
 
 `Representation.PerronIrreducible` imports `Representation.PerronPrimitive`, `Mathlib.LinearAlgebra.Matrix.Irreducible.Defs` and `Mathlib.NumberTheory.FrobeniusNumber`, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'perron_irreducible_tampers.json',
     )
 
 

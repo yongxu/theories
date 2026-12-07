@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on Mathlib's partial recursive codes: a universal member under the core's pairings, and the limit of a sound certifier.
+"""Check the periphery module on Mathlib's partial recursive codes: a universal member under the core's pairings, and the limit of a sound certifier (supports --with-tampers).
 
 `KolmogorovCodes` imports the core's `Becoming.DescriptionComplexity` and Mathlib's `Computability.PartrecCode`, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'kolmogorov_codes_tampers.json',
     )
 
 

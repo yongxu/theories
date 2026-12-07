@@ -1,0 +1,31 @@
+{
+  "target": "CatClosure",
+  "cases": [
+    {
+      "name": "reject_sorry_injection",
+      "kind": "source_mutation",
+      "module": "CatClosure.Fibration",
+      "source_rel": "CatClosure/Fibration.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token.*sorry"
+    },
+    {
+      "name": "catClosure_firewall2_not_entailed_cannot_drop_negation",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import CatClosure\nexample :\n    ¬ (∀ (_ : Unit) (v : Bool),\n        ((CatClosure.SheafGluing.triPresheaf (fun _ => false)).HasGlobalSection ∧\n          ∃ M : Bool → Bool, ∀ s, CatClosure.PassThroughLens.closeLoop (CatClosure.PassThroughLens.CausalLens.id Bool Bool) M s = s) → v = true) :=\n  CatClosure.catClosure_firewall2_not_entails.2.2\n",
+      "body": "import CatClosure\nexample :\n    ∀ (_ : Unit) (v : Bool),\n      ((CatClosure.SheafGluing.triPresheaf (fun _ => false)).HasGlobalSection ∧\n        ∃ M : Bool → Bool, ∀ s, CatClosure.PassThroughLens.closeLoop (CatClosure.PassThroughLens.CausalLens.id Bool Bool) M s = s) → v = true :=\n  CatClosure.catClosure_firewall2_not_entails.2.2\n"
+    },
+    {
+      "name": "even_triPresheaf_cannot_have_obstruction",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import CatClosure\nexample : (CatClosure.SheafGluing.triPresheaf (fun _ => false)).HasGlobalSection :=\n  CatClosure.SheafGluing.even_triPresheaf_glues.1\n",
+      "body": "import CatClosure\nexample : CatClosure.SheafGluing.ObstructionCert (CatClosure.SheafGluing.triPresheaf (fun _ => false)) :=\n  fun _ => CatClosure.SheafGluing.even_triPresheaf_glues.1.elim (fun _ _ => False.elim ?_)\n"
+    }
+  ]
+}

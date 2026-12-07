@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the periphery module on the length-first pairing: a universal member among Mathlib's partial recursive codes, and the limit of a sound certifier at its size plus logarithmic terms.
+"""Check the periphery module on the length-first pairing: a universal member among Mathlib's partial recursive codes, and the limit of a sound certifier at its size plus logarithmic terms (supports --with-tampers).
 
 `KolmogorovPairing` imports `KolmogorovCodes` and the core's `Becoming.DescriptionPairing`, so it is compiled
 with Lean 4.30.0-rc2 against the installed Mathlib (`SYSTEMS_MATHLIB_PROJECT`, default
@@ -46,6 +46,7 @@ def main() -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer='bridges-domain',
         package='BecomingBridges',
+        tampers_file=HERE / 'kolmogorov_pairing_tampers.json',
     )
 
 
