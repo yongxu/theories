@@ -44,3 +44,7 @@
 | `  └ xor_parity_evasion` (12) | Catch **1.000** | — | 0.500 | 0.000 |
 | `irreducible_ambiguity_wall` (12) | Auto-Safe **0.000** (`OPEN_LOCUS` 1.000) | Silent PASS 0.167 | — | — |
 | `unverifiable_oracle_wall` (12) | Auto-Safe **0.000** (`OPEN_LOCUS` 1.000) | Silent PASS 1.000 | — | — |
+
+## 5. Formal Lean 4 Companion (`LanguageEmergenceGrounding.CanonicalizationDichotomy`)
+
+- **Module:** [`CanonicalizationDichotomy.lean`](../integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean) (`Init`-only, `0` axioms, `0` Mathlib; folded into `LanguageEmergenceGrounding`).

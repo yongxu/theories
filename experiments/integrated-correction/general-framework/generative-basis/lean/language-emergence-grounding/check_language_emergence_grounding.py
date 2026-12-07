@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `LanguageEmergenceGrounding` (Row `WM3`, 3 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `LanguageEmergenceGrounding` (Row `WM3`, 5 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -115,8 +115,9 @@ FROZEN_HOTSPOT_PREFIXES = (
 
 SCOPE = (
     "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) "
-    "across four zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, "
-    "`MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`) plus unified root "
+    "across five zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, "
+    "`MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`, "
+    "`CanonicalizationDichotomy`) plus unified root "
     "barrel (`LanguageEmergenceGrounding.lean`). "
     "Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic "
     "memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing "
@@ -224,6 +225,22 @@ MODULE_SPECS = [
             "leg_wml_grounded_tape_fold",
             "leg_kernel_eval_indep_fold",
             "leg_wml_eval_indep_fold",
+        }),
+    },
+    {
+        "mod": "LanguageEmergenceGrounding.CanonicalizationDichotomy",
+        "rel": "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "paraphrase_class_soundness_transfer",
+            "canonicalAmount_fiber_preserving",
+            "guard12k_sound",
+            "concrete_bilingual_split_transfer_witness",
+            "binary_guard_impossible_on_collision",
+            "tri_guard_avoids_unsafe_pass",
+            "oracle_collision_dichotomy_witness",
+            "single_channel_blind_to_xor_parity",
+            "cross_channel_xor_witness_separates",
         }),
     },
     {

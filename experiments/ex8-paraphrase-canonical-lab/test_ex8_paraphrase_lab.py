@@ -193,7 +193,11 @@ class TestEx8ParaphraseCanonicalLab(unittest.TestCase):
         self.assertEqual(outputs[0], outputs[1])
 
     def test_07_lean_zero_axiom_and_no_duplicates(self) -> None:
-        lean_file = HERE / "CanonicalizationDichotomy.lean"
+        lean_file = (
+            REPO_ROOT
+            / "experiments/integrated-correction/general-framework/generative-basis/lean/"
+            "language-emergence-grounding/LanguageEmergenceGrounding/CanonicalizationDichotomy.lean"
+        )
         self.assertTrue(lean_file.is_file())
         lean_src = lean_file.read_text(encoding="utf-8")
         self.assertNotRegex(lean_src, r"\bsorry\b")

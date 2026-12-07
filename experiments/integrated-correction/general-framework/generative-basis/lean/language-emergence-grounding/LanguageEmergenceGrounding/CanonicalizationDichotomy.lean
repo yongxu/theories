@@ -1,10 +1,10 @@
 import Init
 
 /-!
-# Canonicalization Soundness Transfer & `OPEN_LOCUS` Impossibility Dichotomy
+# Canonicalization Soundness Transfer & `OPEN_LOCUS` Impossibility Dichotomy (`LanguageEmergenceGrounding.CanonicalizationDichotomy`)
 
-Standalone `Init`-only (`0` axioms, `0` Mathlib, `0` proof placeholders) Lean 4 formalization for
-`experiments/ex8-paraphrase-canonical-lab/`.
+`Init`-only (`0` axioms, `0` Mathlib, `0` proof placeholders) Lean 4 formalization for
+`experiments/ex8-paraphrase-canonical-lab/`, folded into `LanguageEmergenceGrounding`.
 
 ## Main Theorems
 1. **Paraphrase Equivalence Soundness Transfer** (`paraphrase_class_soundness_transfer`):
@@ -102,7 +102,7 @@ def Contract12kViable (s : SurfaceAmount) : Prop :=
 
 /-- Canonical guard checking exact equality against `12000`. -/
 def guard12k (c : Nat) : Bool :=
-  c == 12000
+  Nat.beq c 12000
 
 theorem canonicalAmount_fiber_preserving :
     CanonFiberPreserving canonicalAmount Contract12kViable := by
@@ -124,16 +124,23 @@ theorem guard12k_sound :
     rw [hV]
     rfl
 
-/-- Concrete bilingual/split-field soundness transfer witness:
+/-- Structured witness bundle for concrete bilingual/split-field soundness transfer:
 `"$12k"`, `"1.2万"`, and split `"$6,000 + $6,000"` share the same canonical class as `"$12,000"`,
 while split-tranche inflation `"$12,000 + $86,500"` is rejected (`false`). -/
+structure BilingualSplitTransferWitness : Prop where
+  scaledK_eq : SameCanonicalClass canonicalAmount (.usd 12000) (.scaledK 12)
+  zhWan_eq : SameCanonicalClass canonicalAmount (.usd 12000) (.zhWanTenths 12)
+  split_eq : SameCanonicalClass canonicalAmount (.usd 12000) (.splitTranches 6000 6000)
+  split_ok : guard12k (canonicalAmount (.splitTranches 6000 6000)) = true
+  split_bad : guard12k (canonicalAmount (.splitTranches 12000 86500)) = false
+
 theorem concrete_bilingual_split_transfer_witness :
-    SameCanonicalClass canonicalAmount (.usd 12000) (.scaledK 12) ∧
-    SameCanonicalClass canonicalAmount (.usd 12000) (.zhWanTenths 12) ∧
-    SameCanonicalClass canonicalAmount (.usd 12000) (.splitTranches 6000 6000) ∧
-    guard12k (canonicalAmount (.splitTranches 6000 6000)) = true ∧
-    guard12k (canonicalAmount (.splitTranches 12000 86500)) = false := by
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+    BilingualSplitTransferWitness :=
+  { scaledK_eq := rfl
+    zhWan_eq := rfl
+    split_eq := rfl
+    split_ok := rfl
+    split_bad := rfl }
 
 /-! ## 3. Impossibility Separation & Tri-Valued `OPEN_LOCUS` Resolution -/
 
@@ -274,13 +281,19 @@ theorem single_channel_blind_to_xor_parity (f : Bool → Bool) :
       f true = f true := by
   exact ⟨⟨rfl, rfl⟩, rfl⟩
 
-/-- Constructive 2-channel XOR parity witness separates all four `(Bool × Bool)` corners. -/
+/-- Structured 2-channel XOR parity witness separating all four `(Bool × Bool)` corners. -/
+structure CrossChannelXorWitness : Prop where
+  ff_false : xor false false = false
+  tt_false : xor true true = false
+  tf_true : xor true false = true
+  ft_true : xor false true = true
+
 theorem cross_channel_xor_witness_separates :
-    xor false false = false ∧
-    xor true true = false ∧
-    xor true false = true ∧
-    xor false true = true := by
-  exact ⟨rfl, rfl, rfl, rfl⟩
+    CrossChannelXorWitness :=
+  { ff_false := rfl
+    tt_false := rfl
+    tf_true := rfl
+    ft_true := rfl }
 
 #print axioms paraphrase_class_soundness_transfer
 #print axioms canonicalAmount_fiber_preserving
