@@ -11,6 +11,261 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 8
 
+<a id="module-024c5b81adc2"></a>
+
+<details>
+<summary>SplitMergeLineage.lean — 80 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean`
+
+Imports: `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenCarrierIdentity.spanEquiv_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L92) | 92 |
+| [OpenCarrierIdentity.spanEquiv_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L95) | 95 |
+| [OpenCarrierIdentity.spanEquiv_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L99) | 99 |
+| [OpenCarrierIdentity.spanEquiv_iff_refines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L103) | 103 |
+| [OpenCarrierIdentity.spanComp_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L109) | 109 |
+| [OpenCarrierIdentity.spanComp_id_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L117) | 117 |
+| [OpenCarrierIdentity.spanComp_id_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L124) | 124 |
+| [OpenCarrierIdentity.spanComp_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L130) | 130 |
+| [OpenCarrierIdentity.spanComp_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L138) | 138 |
+| [OpenCarrierIdentity.spanConverse_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L144) | 144 |
+| [OpenCarrierIdentity.spanConverse_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L148) | 148 |
+| [OpenCarrierIdentity.functionalStep_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L155) | 155 |
+| [OpenCarrierIdentity.LineageChain.length_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L197) | 197 |
+| [OpenCarrierIdentity.LineageChain.append_nil_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L204) | 204 |
+| [OpenCarrierIdentity.LineageChain.append_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L209) | 209 |
+| [OpenCarrierIdentity.LineageChain.collapse_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L215) | 215 |
+| [OpenCarrierIdentity.LineageChain.collapse_snoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L224) | 224 |
+| [OpenCarrierIdentity.LineageChain.collapse_reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L230) | 230 |
+| [OpenCarrierIdentity.lineageTrace_to_collapse_link](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L250) | 250 |
+| [OpenCarrierIdentity.collapse_link_to_nonempty_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L256) | 256 |
+| [OpenCarrierIdentity.collapse_link_iff_nonempty_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L266) | 266 |
+| [OpenCarrierIdentity.isBirthSpan_iff_not_hasPredecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L333) | 333 |
+| [OpenCarrierIdentity.isDeathSpan_iff_not_hasSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L337) | 337 |
+| [OpenCarrierIdentity.isBirthSpan_converse_iff_isDeathSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L341) | 341 |
+| [OpenCarrierIdentity.isDeathSpan_converse_iff_isBirthSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L345) | 345 |
+| [OpenCarrierIdentity.isSplitSpan_converse_iff_isMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L349) | 349 |
+| [OpenCarrierIdentity.isChimericRecomb_converse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L355) | 355 |
+| [OpenCarrierIdentity.two_distinct_members_of_two_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L374) | 374 |
+| [OpenCarrierIdentity.IsCompleteChimeric.toChimericRecomb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L382) | 382 |
+| [OpenCarrierIdentity.IsSplitSpan.to_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L397) | 397 |
+| [OpenCarrierIdentity.IsMergeSpan.to_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L403) | 403 |
+| [OpenCarrierIdentity.birthExtensionStep_none_isBirth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L439) | 439 |
+| [OpenCarrierIdentity.deathRestrictionStep_none_isDeath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L443) | 443 |
+| [OpenCarrierIdentity.forkStep_isSplitSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L447) | 447 |
+| [OpenCarrierIdentity.mergeStep_isMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L460) | 460 |
+| [OpenCarrierIdentity.completeSpan_bool_isChimeric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L474) | 474 |
+| [OpenCarrierIdentity.chimericMixStep_bool_has_split_and_merge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L486) | 486 |
+| [OpenCarrierIdentity.spanComp_preserves_birth_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L495) | 495 |
+| [OpenCarrierIdentity.spanComp_preserves_death_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L501) | 501 |
+| [OpenCarrierIdentity.spanComp_delayed_death](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L507) | 507 |
+| [OpenCarrierIdentity.spanComp_split_propagates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L513) | 513 |
+| [OpenCarrierIdentity.spanComp_merge_propagates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L521) | 521 |
+| [OpenCarrierIdentity.spanComp_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L533) | 533 |
+| [OpenCarrierIdentity.modal_closed_iff_self_inherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L541) | 541 |
+| [OpenCarrierIdentity.closed_of_self_chain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L546) | 546 |
+| [OpenCarrierIdentity.heterogeneous_no_fixed_bijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L558) | 558 |
+
+Definitions and types:
+
+- `structure` [OpenCarrierIdentity.CarrierStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L52) (L52)
+- `def` [OpenCarrierIdentity.SpanId](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L56) (L56)
+- `def` [OpenCarrierIdentity.SpanComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L60) (L60)
+- `def` [OpenCarrierIdentity.SpanConverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L65) (L65)
+- `def` [OpenCarrierIdentity.SpanRefines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L69) (L69)
+- `def` [OpenCarrierIdentity.SpanEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L73) (L73)
+- `def` [OpenCarrierIdentity.functionalStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L77) (L77)
+- `def` [OpenCarrierIdentity.subStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L81) (L81)
+- `def` [OpenCarrierIdentity.completeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L85) (L85)
+- `def` [OpenCarrierIdentity.emptySpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L89) (L89)
+- `inductive` [OpenCarrierIdentity.LineageChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L165) (L165)
+- `def` [OpenCarrierIdentity.LineageChain.length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L173) (L173)
+- `def` [OpenCarrierIdentity.LineageChain.collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L178) (L178)
+- `def` [OpenCarrierIdentity.LineageChain.append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L183) (L183)
+- `def` [OpenCarrierIdentity.LineageChain.snoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L188) (L188)
+- `def` [OpenCarrierIdentity.LineageChain.reverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L193) (L193)
+- `inductive` [OpenCarrierIdentity.LineageTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L244) (L244)
+- `def` [OpenCarrierIdentity.HasPredecessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L273) (L273)
+- `def` [OpenCarrierIdentity.HasSuccessor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L277) (L277)
+- `def` [OpenCarrierIdentity.IsBirthSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L281) (L281)
+- `def` [OpenCarrierIdentity.IsDeathSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L285) (L285)
+- `def` [OpenCarrierIdentity.IsSplitPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L289) (L289)
+- `structure` [OpenCarrierIdentity.IsSplitSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L294) (L294)
+- `def` [OpenCarrierIdentity.IsMergePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L300) (L300)
+- `structure` [OpenCarrierIdentity.IsMergeSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L305) (L305)
+- `structure` [OpenCarrierIdentity.IsChimericRecomb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L313) (L313)
+- `structure` [OpenCarrierIdentity.IsCompleteChimeric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L325) (L325)
+- `def` [OpenCarrierIdentity.birthExtensionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L412) (L412)
+- `def` [OpenCarrierIdentity.deathRestrictionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L419) (L419)
+- `def` [OpenCarrierIdentity.forkStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L425) (L425)
+- `def` [OpenCarrierIdentity.mergeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L429) (L429)
+- `def` [OpenCarrierIdentity.chimericMixStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L434) (L434)
+- `def` [OpenCarrierIdentity.SpanInherits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L530) (L530)
+- `def` [OpenCarrierIdentity.heterogeneousSizeShiftChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-carrier-identity/OpenCarrierIdentity/SplitMergeLineage.lean#L552) (L552)
+
+</details>
+
+<a id="module-d41c629a7152"></a>
+
+<details>
+<summary>OpenFrontier.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier.lean`
+
+Imports: `OpenFrontier.ConcernMorphogenesis`, `OpenFrontier.EvolvingCertificatesCore`, `OpenFrontier.EvolvingCertificates`, `OpenFrontier.NonMarkovRobustness`, `OpenFrontier.BasinSelectionFirewall`, `OpenFrontier.InfiniteDimAndRecovery`, `OpenFrontier.AsymmetricZhige`, `OpenFrontier.Synthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-85cf1e621c40"></a>
+
+<details>
+<summary>AsymmetricZhige.lean — 10 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean`
+
+Imports: `OverlappingBoundaries.StoppingConflictCore`, `OverlappingBoundaries.StoppingConflictDynamics`, `ResourceSpectrum.AsymptoticSpectrum`, `ResourceSpectrum.SharedObservationGeometry`, `ConstructiveSynthesis.WaldChernoffDetection`, `Becoming.EvaluativeIndependence`, `Mathlib.Data.Real.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.AsymmetricZhige.architectural_legibility_beats_spoofing_clock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L93) | 93 |
+| [OpenFrontier.AsymmetricZhige.dual_use_spoofing_indistinguishability_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L182) | 182 |
+| [OpenFrontier.AsymmetricZhige.endogenous_c1_discovery_flips_zerosum_to_positive_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L239) | 239 |
+| [OpenFrontier.AsymmetricZhige.c1_widening_lowers_zhige_reopen_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L338) | 338 |
+| [OpenFrontier.AsymmetricZhige.interdependence_restores_deterrence_below_asymmetry_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L433) | 433 |
+| [OpenFrontier.AsymmetricZhige.radical_asymmetry_exhausts_mechanics_hits_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L503) | 503 |
+| [OpenFrontier.AsymmetricZhige.asymmetric_zhige_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L599) | 599 |
+
+Definitions and types:
+
+- `def` [OpenFrontier.AsymmetricZhige.c1WidenedTemptation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L214) (L214)
+- `def` [OpenFrontier.AsymmetricZhige.asymmetryHorizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L413) (L413)
+- `def` [OpenFrontier.AsymmetricZhige.netPredationGain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/AsymmetricZhige.lean#L418) (L418)
+
+</details>
+
+<a id="module-a798c6cc6dc7"></a>
+
+<details>
+<summary>BasinSelectionFirewall.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/open-frontier-2026-12-02/OPEN-FRONTIER-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewall.lean`
+
+Imports: `OpenFrontier.BasinSelectionFirewallTheory`, `OpenFrontier.BasinSelectionFirewallWitnesses`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-263ddc47428a"></a>
+
+<details>
+<summary>BasinSelectionFirewallTheory.lean — 37 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean`
+
+Imports: `ConstructiveSynthesis.APSSelfGeneration`, `OverlappingBoundaries.StoppingConflictDynamics`, `OpenConcern.ReplicatorThresholds`, `Becoming.EvaluativeIndependence`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.BasinSelectionFirewall.stageReturn_invariant_under_interface](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L116) | 116 |
+| [OpenFrontier.BasinSelectionFirewall.defectRisk_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L150) | 150 |
+| [OpenFrontier.BasinSelectionFirewall.defectRisk_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L155) | 155 |
+| [OpenFrontier.BasinSelectionFirewall.uCC_ge_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L163) | 163 |
+| [OpenFrontier.BasinSelectionFirewall.uDC_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L169) | 169 |
+| [OpenFrontier.BasinSelectionFirewall.coopSurplus_baseline_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L179) | 179 |
+| [OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_aps_strict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L187) | 187 |
+| [OpenFrontier.BasinSelectionFirewall.coopSurplus_pos_of_zhige](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L203) | 203 |
+| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L224) | 224 |
+| [OpenFrontier.BasinSelectionFirewall.payoffGap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L233) | 233 |
+| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L244) | 244 |
+| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_r](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L273) | 273 |
+| [OpenFrontier.BasinSelectionFirewall.tippingThreshold_strictMono_rho](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L303) | 303 |
+| [OpenFrontier.BasinSelectionFirewall.interface_knobs_shift_basin_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L338) | 338 |
+| [OpenFrontier.BasinSelectionFirewall.interface_knobs_flip_risk_dominance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L371) | 371 |
+| [OpenFrontier.BasinSelectionFirewall.zhige_threshold_decreases_with_clarity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L406) | 406 |
+| [OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams_tippingPoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L431) | 431 |
+| [OpenFrontier.BasinSelectionFirewall.affineReplicator_eq_payoffGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L437) | 437 |
+| [OpenFrontier.BasinSelectionFirewall.coordCoopFitness_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L455) | 455 |
+| [OpenFrontier.BasinSelectionFirewall.coordDefectFitness_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L468) | 468 |
+| [OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit_mem_Ioo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L479) | 479 |
+| [OpenFrontier.BasinSelectionFirewall.replicator_flows_to_coop_above_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L499) | 499 |
+
+Definitions and types:
+
+- `structure` [OpenFrontier.BasinSelectionFirewall.StagePayoffCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L75) (L75)
+- `structure` [OpenFrontier.BasinSelectionFirewall.InterfaceKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L88) (L88)
+- `def` [OpenFrontier.BasinSelectionFirewall.toGC2Spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L101) (L101)
+- `def` [OpenFrontier.BasinSelectionFirewall.uCC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L125) (L125)
+- `def` [OpenFrontier.BasinSelectionFirewall.uDC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L131) (L131)
+- `def` [OpenFrontier.BasinSelectionFirewall.uCD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L136) (L136)
+- `def` [OpenFrontier.BasinSelectionFirewall.uDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L140) (L140)
+- `def` [OpenFrontier.BasinSelectionFirewall.coopSurplus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L143) (L143)
+- `def` [OpenFrontier.BasinSelectionFirewall.defectRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L147) (L147)
+- `def` [OpenFrontier.BasinSelectionFirewall.coopExpectedPayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L211) (L211)
+- `def` [OpenFrontier.BasinSelectionFirewall.defectExpectedPayoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L215) (L215)
+- `def` [OpenFrontier.BasinSelectionFirewall.tippingThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L221) (L221)
+- `def` [OpenFrontier.BasinSelectionFirewall.toBistableSynergyParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L418) (L418)
+- `def` [OpenFrontier.BasinSelectionFirewall.coordReplicatorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L444) (L444)
+- `def` [OpenFrontier.BasinSelectionFirewall.coordReplicatorOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallTheory.lean#L451) (L451)
+
+</details>
+
+<a id="module-5e09f7c56bb0"></a>
+
+<details>
+<summary>BasinSelectionFirewallWitnesses.lean — 22 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean`
+
+Imports: `OpenFrontier.BasinSelectionFirewallTheory`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenFrontier.BasinSelectionFirewall.fwPotential_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L36) | 36 |
+| [OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L61) | 61 |
+| [OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L67) | 67 |
+| [OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L83) | 83 |
+| [OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect_is_least](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L99) | 99 |
+| [OpenFrontier.BasinSelectionFirewall.low_noise_resistance_dominates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L106) | 106 |
+| [OpenFrontier.BasinSelectionFirewall.kmr_eventual_coop_lt_defect_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L122) | 122 |
+| [OpenFrontier.BasinSelectionFirewall.stochastic_stability_cooperative_basin_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L166) | 166 |
+| [OpenFrontier.BasinSelectionFirewall.below_structural_threshold_defect_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L217) | 217 |
+| [OpenFrontier.BasinSelectionFirewall.concrete_fixed_payoff_interface_steering_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L307) | 307 |
+| [OpenFrontier.BasinSelectionFirewall.basin_steering_preserves_evaluative_independence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L379) | 379 |
+
+Definitions and types:
+
+- `def` [OpenFrontier.BasinSelectionFirewall.resistanceToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L23) (L23)
+- `def` [OpenFrontier.BasinSelectionFirewall.resistanceToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L28) (L28)
+- `def` [OpenFrontier.BasinSelectionFirewall.fwPotential](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L33) (L33)
+- `def` [OpenFrontier.BasinSelectionFirewall.fwPotentialToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L54) (L54)
+- `def` [OpenFrontier.BasinSelectionFirewall.fwPotentialToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L58) (L58)
+- `def` [OpenFrontier.BasinSelectionFirewall.kmrMinMutToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L75) (L75)
+- `def` [OpenFrontier.BasinSelectionFirewall.kmrMinMutToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L80) (L80)
+- `def` [OpenFrontier.BasinSelectionFirewall.fixedStageCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L269) (L269)
+- `def` [OpenFrontier.BasinSelectionFirewall.subcriticalKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L279) (L279)
+- `def` [OpenFrontier.BasinSelectionFirewall.supercriticalKnobs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L291) (L291)
+- `def` [OpenFrontier.BasinSelectionFirewall.StructuralSteersToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-frontier/OpenFrontier/BasinSelectionFirewallWitnesses.lean#L361) (L361)
+
+</details>
+
 <a id="module-587ffe19d6d7"></a>
 
 <details>
@@ -5044,216 +5299,6 @@ Definitions and types:
 - `def` [QuantumDeepFoundations.epistemicZModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L647) (L647)
 - `def` [QuantumDeepFoundations.epistemicXModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L666) (L666)
 - `def` [QuantumDeepFoundations.deterministicMeasurePBRModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L1053) (L1053)
-
-</details>
-
-<a id="module-8a76a8ec6890"></a>
-
-<details>
-<summary>SpatialCollapseAndMicrocausality.lean — 60 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean) · [Theory](../../topics/QUANTUM-DEEP-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean`
-
-Imports: `InfiniteDimOperational.InfiniteDimNoBroadcasting`, `InfiniteDimOperational.ExergyWillemsBridge`, `OperationalSpace.InfiniteDim`, `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PartialTrace`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.BellBlindness`, `QuantumOnticFoundations.ObjectiveCollapseBounds`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumDeepFoundations.spatialCollapseRate_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L105) | 105 |
-| [QuantumDeepFoundations.spatialCollapseRate_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L115) | 115 |
-| [QuantumDeepFoundations.spatialCollapseRate_zero_dx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L127) | 127 |
-| [QuantumDeepFoundations.spatialCollapseRate_lt_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L131) | 131 |
-| [QuantumDeepFoundations.spatialHeatingPower_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L141) | 141 |
-| [QuantumDeepFoundations.spatialHeatingPower_mono_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L150) | 150 |
-| [QuantumDeepFoundations.spatialHeatingPower_antimono_rC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L160) | 160 |
-| [QuantumDeepFoundations.spatialCollapseRate_mono_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L174) | 174 |
-| [QuantumDeepFoundations.spatialCollapseRate_mono_dx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L184) | 184 |
-| [QuantumDeepFoundations.spatialCollapseRate_antimono_rC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L199) | 199 |
-| [QuantumDeepFoundations.spatialCollapse_heatingDrift_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L222) | 222 |
-| [QuantumDeepFoundations.cslKineticEnergy_eq_momentumVar_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L227) | 227 |
-| [QuantumDeepFoundations.spatialCollapse_visibility_and_heating](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L235) | 235 |
-| [QuantumDeepFoundations.spatialCollapse_heating_coupling_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L245) | 245 |
-| [QuantumDeepFoundations.spatialCSL_ratio_eliminates_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L256) | 256 |
-| [QuantumDeepFoundations.spatialCSL_observable_ratio_eliminates_lam](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L268) | 268 |
-| [QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_visibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L281) | 281 |
-| [QuantumDeepFoundations.spatialCSL_lam_upper_bound_from_heating](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L298) | 298 |
-| [QuantumDeepFoundations.spatialCSL_joint_falsification_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L310) | 310 |
-| [QuantumDeepFoundations.spatialModeFlip0_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L350) | 350 |
-| [QuantumDeepFoundations.spatialModeFlip0_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L358) | 358 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_basis_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L368) | 368 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_basis_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L379) | 379 |
-| [QuantumDeepFoundations.l2MinusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L390) | 390 |
-| [QuantumDeepFoundations.l2Plus_l2Minus_inner_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L405) | 405 |
-| [QuantumDeepFoundations.spatialModeFlip0_apply_l2PlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L411) | 411 |
-| [QuantumDeepFoundations.spatialDephaseHeis_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L475) | 475 |
-| [QuantumDeepFoundations.vectorFunctional_conj_flip0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L482) | 482 |
-| [QuantumDeepFoundations.spatialDephaseMap_fixes_basis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L496) | 496 |
-| [QuantumDeepFoundations.spatialDephaseMap_l2PlusVec_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L518) | 518 |
-| [QuantumDeepFoundations.spatialDephase_l2Nat_coherence_and_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L535) | 535 |
-| [QuantumDeepFoundations.spatialDephase_contracts_l2Nat_baseDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L635) | 635 |
-| [QuantumDeepFoundations.spatial_wh1_no_broadcasting_and_pointer_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L676) | 676 |
-| [QuantumDeepFoundations.microcausality_heisenberg_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L710) | 710 |
-| [QuantumDeepFoundations.microcausality_expectation_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L728) | 728 |
-| [QuantumDeepFoundations.no_instantaneous_spacelike_collapse_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L750) | 750 |
-| [QuantumDeepFoundations.microcausality_entangled_bell_no_signaling_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L881) | 881 |
-| [QuantumDeepFoundations.spatial_csl_undetectability_window](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L899) | 899 |
-
-Definitions and types:
-
-- `structure` [QuantumDeepFoundations.SpatialCSLParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L72) (L72)
-- `def` [QuantumDeepFoundations.spatialCollapseRate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L84) (L84)
-- `def` [QuantumDeepFoundations.spatialHeatingPower](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L88) (L88)
-- `def` [QuantumDeepFoundations.cslMomentumVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L92) (L92)
-- `def` [QuantumDeepFoundations.cslKineticEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L96) (L96)
-- `def` [QuantumDeepFoundations.cslPositionVar](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L101) (L101)
-- `def` [QuantumDeepFoundations.spatialCollapseChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L218) (L218)
-- `def` [QuantumDeepFoundations.spatialModeFlip0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L347) (L347)
-- `def` [QuantumDeepFoundations.l2MinusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L387) (L387)
-- `def` [QuantumDeepFoundations.spatialDephaseHeis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L418) (L418)
-- `def` [QuantumDeepFoundations.spatialDephaseMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L471) (L471)
-- `def` [QuantumDeepFoundations.spatialDephaseWillemsSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L614) (L614)
-- `def` [QuantumDeepFoundations.SpatialContractiveBroadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L644) (L644)
-- `def` [QuantumDeepFoundations.SpatialUnitBroadcastable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L658) (L658)
-- `structure` [QuantumDeepFoundations.MicrocausalityNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L687) (L687)
-- `def` [QuantumDeepFoundations.IsLocalKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L702) (L702)
-- `def` [QuantumDeepFoundations.IsLocallyRealizableUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L740) (L740)
-- `inductive` [QuantumDeepFoundations.BipartiteRegion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L763) (L763)
-- `def` [QuantumDeepFoundations.leftDiamondSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L770) (L770)
-- `def` [QuantumDeepFoundations.rightDiamondSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L795) (L795)
-- `def` [QuantumDeepFoundations.bipartiteDiamondNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L820) (L820)
-- `def` [QuantumDeepFoundations.leftBitFlipChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L865) (L865)
-
-</details>
-
-<a id="module-2a02ba7b8301"></a>
-
-<details>
-<summary>QuantumFrontierFoundations.lean — 11 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean`
-
-Imports: `QuantumFrontierFoundations.RelaxedPBR`, `QuantumFrontierFoundations.AlgebraicQFTAndModularFlow`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `QuantumFrontierFoundations.QuantitativeFirewallEnvelopes`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumFrontierFoundations.quantumFrontierLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L141) | 141 |
-| [QuantumFrontierFoundations.quantumFrontierLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L186) | 186 |
-| [QuantumFrontierFoundations.quantum_frontier_empirical_correspondence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L196) | 196 |
-| [QuantumFrontierFoundations.quantum_frontier_zero_collapse_uncertifiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L220) | 220 |
-| [QuantumFrontierFoundations.quantum_frontier_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L252) | 252 |
-| [QuantumFrontierFoundations.quantum_frontier_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L261) | 261 |
-| [QuantumFrontierFoundations.quantum_frontier_guard_requires_external_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L276) | 276 |
-
-Definitions and types:
-
-- `structure` [QuantumFrontierFoundations.QuantumFrontierConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L82) (L82)
-- `structure` [QuantumFrontierFoundations.QuantumFrontierLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L109) (L109)
-- `def` [QuantumFrontierFoundations.quantumFrontierConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L170) (L170)
-- `def` [QuantumFrontierFoundations.quantumFrontierEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L239) (L239)
-
-</details>
-
-<a id="module-e0797299bb73"></a>
-
-<details>
-<summary>AlgebraicQFTAndModularFlow.lean — 82 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean`
-
-Imports: `Mathlib.Analysis.VonNeumannAlgebra.Basic`, `Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap`, `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`, `Mathlib.Analysis.CStarAlgebra.Exponential`, `Mathlib.Analysis.Normed.Algebra.MatrixExponential`, `Mathlib.Analysis.InnerProductSpace.Trace`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Tactic`, `InfiniteDimOperational.InfiniteDimNoBroadcasting`, `QuantumDeepFoundations.SpatialCollapseAndMicrocausality`, `UmegakiDPI.Core`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumFrontierFoundations.topVonNeumannAlgebra_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L115) | 115 |
-| [QuantumFrontierFoundations.vonNeumann_isClosed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L120) | 120 |
-| [QuantumFrontierFoundations.vnNet_comm_of_spacelike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L153) | 153 |
-| [QuantumFrontierFoundations.vnNet_alg_le_commutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L161) | 161 |
-| [QuantumFrontierFoundations.vnNet_unitary_heisenberg_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L171) | 171 |
-| [QuantumFrontierFoundations.vnNet_unitary_adjoint_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L180) | 180 |
-| [QuantumFrontierFoundations.vnNet_unitary_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L194) | 194 |
-| [QuantumFrontierFoundations.HilbertKrausChannel.adjoint_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L216) | 216 |
-| [QuantumFrontierFoundations.HilbertKrausChannel.adjoint_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L223) | 223 |
-| [QuantumFrontierFoundations.cstarMatrix_sum_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L281) | 281 |
-| [QuantumFrontierFoundations.vnNet_kraus_heisenberg_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L340) | 340 |
-| [QuantumFrontierFoundations.vnNet_kraus_no_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L358) | 358 |
-| [QuantumFrontierFoundations.vnNet_no_instantaneous_spacelike_collapse_signaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L386) | 386 |
-| [QuantumFrontierFoundations.actLeftHom_mem_l2LeftVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L411) | 411 |
-| [QuantumFrontierFoundations.actRightHom_mem_l2RightVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L419) | 419 |
-| [QuantumFrontierFoundations.liftLeftKrausChannel_isLocal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L482) | 482 |
-| [QuantumFrontierFoundations.l2Composite_left_channel_no_signaling_and_wh1_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L492) | 492 |
-| [QuantumFrontierFoundations.HasTwoSelfOrthogonalIsometries.complement_eq_star_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L642) | 642 |
-| [QuantumFrontierFoundations.typeIII_no_faithful_finite_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L705) | 705 |
-| [QuantumFrontierFoundations.typeIII_infinite_split_no_faithful_finite_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L721) | 721 |
-| [QuantumFrontierFoundations.evenShiftFun_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L751) | 751 |
-| [QuantumFrontierFoundations.oddShiftFun_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L782) | 782 |
-| [QuantumFrontierFoundations.star_evenShift_mul_evenShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L851) | 851 |
-| [QuantumFrontierFoundations.star_oddShift_mul_oddShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L886) | 886 |
-| [QuantumFrontierFoundations.star_evenShift_mul_oddShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L921) | 921 |
-| [QuantumFrontierFoundations.l2LeftVN_no_faithful_finite_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L957) | 957 |
-| [QuantumFrontierFoundations.typeIII_operational_dpi_survives](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1040) | 1040 |
-| [QuantumFrontierFoundations.cstarFlow_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1071) | 1071 |
-| [QuantumFrontierFoundations.cstarFlow_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1075) | 1075 |
-| [QuantumFrontierFoundations.cstarFlow_real_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1098) | 1098 |
-| [QuantumFrontierFoundations.cstarFlow_analytic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1149) | 1149 |
-| [QuantumFrontierFoundations.cstar_gibbs_satisfies_kms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1174) | 1174 |
-| [QuantumFrontierFoundations.modularGenerator_exp_neg_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1267) | 1267 |
-| [QuantumFrontierFoundations.modularGenerator_exp_eq_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1288) | 1288 |
-| [QuantumFrontierFoundations.modular_automorphism_satisfies_kms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1309) | 1309 |
-| [QuantumFrontierFoundations.unruhTemperature_mul_rindlerInverseTemp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1377) | 1377 |
-| [QuantumFrontierFoundations.unruhTemperature_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1383) | 1383 |
-| [QuantumFrontierFoundations.bisognano_wichmann_unruh_kms_temperature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1394) | 1394 |
-| [QuantumFrontierFoundations.matrix_bisognano_wichmann_unruh_kms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1445) | 1445 |
-| [QuantumFrontierFoundations.qubit_rindler_unruh_kms_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1540) | 1540 |
-| [QuantumFrontierFoundations.unruh_shift_countermodel_wall_misaligned_boost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1654) | 1654 |
-
-Definitions and types:
-
-- `def` [QuantumFrontierFoundations.vonNeumannCentralizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L94) (L94)
-- `def` [QuantumFrontierFoundations.topVonNeumannAlgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L104) (L104)
-- `def` [QuantumFrontierFoundations.vonNeumannCStarAlgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L128) (L128)
-- `structure` [QuantumFrontierFoundations.VonNeumannMicrocausalityNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L138) (L138)
-- `structure` [QuantumFrontierFoundations.HilbertKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L205) (L205)
-- `def` [QuantumFrontierFoundations.HilbertKrausChannel.adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L211) (L211)
-- `def` [QuantumFrontierFoundations.HilbertKrausChannel.adjointCLM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L238) (L238)
-- `def` [QuantumFrontierFoundations.HilbertKrausChannel.heisenbergUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L265) (L265)
-- `def` [QuantumFrontierFoundations.HilbertKrausChannel.schrodingerUnitMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L275) (L275)
-- `def` [QuantumFrontierFoundations.HilbertKrausChannel.toCompletelyPositiveMap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L291) (L291)
-- `def` [QuantumFrontierFoundations.IsLocalHilbertKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L335) (L335)
-- `def` [QuantumFrontierFoundations.IsLocallyRealizableVNStateUpdate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L374) (L374)
-- `def` [QuantumFrontierFoundations.l2RightVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L404) (L404)
-- `def` [QuantumFrontierFoundations.l2LeftVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L408) (L408)
-- `def` [QuantumFrontierFoundations.l2CompositeMicrocausalityNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L430) (L430)
-- `def` [QuantumFrontierFoundations.liftLeftKrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L476) (L476)
-- `def` [QuantumFrontierFoundations.matrixToEuclideanCLMStarAlgEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L511) (L511)
-- `def` [QuantumFrontierFoundations.finiteMicrocausalityNet_to_vonNeumann](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L531) (L531)
-- `structure` [QuantumFrontierFoundations.FaithfulFiniteTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L599) (L599)
-- `structure` [QuantumFrontierFoundations.HasTwoSelfOrthogonalIsometries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L611) (L611)
-- `structure` [QuantumFrontierFoundations.HasInfiniteIsometrySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L623) (L623)
-- `def` [QuantumFrontierFoundations.HasInfiniteIsometrySplit.toTwoSelfOrthogonalIsometries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L631) (L631)
-- `def` [QuantumFrontierFoundations.evenShiftFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L730) (L730)
-- `def` [QuantumFrontierFoundations.oddShiftFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L741) (L741)
-- `def` [QuantumFrontierFoundations.evenShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L814) (L814)
-- `def` [QuantumFrontierFoundations.oddShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L833) (L833)
-- `def` [QuantumFrontierFoundations.boundedOpL2_hasTwoSelfOrthogonalIsometries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L936) (L936)
-- `def` [QuantumFrontierFoundations.l2LeftVN_hasTwoSelfOrthogonalIsometries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L947) (L947)
-- `def` [QuantumFrontierFoundations.typeI_density_admits_faithful_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L965) (L965)
-- `def` [QuantumFrontierFoundations.IsKMSState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1061) (L1061)
-- `def` [QuantumFrontierFoundations.cstarFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1068) (L1068)
-- `def` [QuantumFrontierFoundations.cstarFlowStarAut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1109) (L1109)
-- `def` [QuantumFrontierFoundations.cstarFlowLM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1141) (L1141)
-- `def` [QuantumFrontierFoundations.matrixFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1243) (L1243)
-- `def` [QuantumFrontierFoundations.densityExpectation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1250) (L1250)
-- `def` [QuantumFrontierFoundations.posSpectralWitnessOfPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1257) (L1257)
-- `def` [QuantumFrontierFoundations.modularGenerator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1263) (L1263)
-- `def` [QuantumFrontierFoundations.unruhTemperature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1370) (L1370)
-- `def` [QuantumFrontierFoundations.rindlerInverseTemp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1374) (L1374)
-- `def` [QuantumFrontierFoundations.qubitRindlerBoostGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1504) (L1504)
-- `def` [QuantumFrontierFoundations.rindlerUnruhGibbsState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations/AlgebraicQFTAndModularFlow.lean#L1508) (L1508)
 
 </details>
 

@@ -20,22 +20,22 @@
     "classification": "Path-based documentary roles; working-source is not a claim of accepted, complete, canonical or checked status. A file containing only #print axioms and no inventoried named declarations is an audit-driver."
   },
   "statistics": {
-    "lean_paths": 3147,
-    "distinct_byte_contents": 2769,
+    "lean_paths": 3150,
+    "distinct_byte_contents": 2772,
     "byte_identical_duplicate_groups": 113,
     "roles": {
       "audit-driver": 18,
       "development-attempt": 1150,
       "historical-draft": 3,
       "imported-archive": 23,
-      "working-source": 1953
+      "working-source": 1956
     },
-    "working_named_theorem_lemma_occurrences": 55831,
-    "working_explicit_named_declaration_occurrences": 86986,
+    "working_named_theorem_lemma_occurrences": 55866,
+    "working_explicit_named_declaration_occurrences": 87066,
     "working_groups": {
       "abstraction": 45,
       "becoming-core": 594,
-      "becoming-periphery": 674,
+      "becoming-periphery": 677,
       "becoming-ring": 19,
       "concern": 15,
       "core": 187,
@@ -24148,7 +24148,7 @@
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
-      "sha256": "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac",
+      "sha256": "285160ffbe0028f6591bd78ceafd3055c9cc66b0b1ce7bb6c0ecaf3d2724afd0",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -24158,6 +24158,24 @@
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.md",
         "theories/becoming/topics/ITEM12-AND-CRUX-SYNTHESIS.zh.md"
       ],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousCouplingNetwork.lean",
+      "sha256": "0ca22bec24c479f9c7006ea5e1a9a45eef6901224a6d8a9fad01b0cb06cf873b",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/ContinuousOneWayFirewall.lean",
+      "sha256": "1c69ed0011ff5f3e715c6f3d52082565d619b078a520c605a7a8238930fcde04",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
       "proof_status": "not_assessed_by_catalogue"
     },
     {
@@ -24172,6 +24190,15 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/OverlappingGenerationsCrux.lean",
       "sha256": "6520dac4df70d02e7a470d1c66b7f4ecc6eae8cc614fdb996c80e4e6234ea4a8",
+      "role": "working-source",
+      "group": "becoming-periphery",
+      "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
+      "direct_documentation_links_from": [],
+      "proof_status": "not_assessed_by_catalogue"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticMultiAgentPercolation.lean",
+      "sha256": "8681f1bf53d40eb5ea01ebcaee2f3db303b543bfff2845bfe7aa26bbea0c0390",
       "role": "working-source",
       "group": "becoming-periphery",
       "package_readme": "experiments/integrated-correction/general-framework/generative-basis/lean/README.md",
@@ -80170,6 +80197,191 @@
       },
       "print_axioms_commands": 0
     },
+    "0ca22bec24c479f9c7006ea5e1a9a45eef6901224a6d8a9fad01b0cb06cf873b": {
+      "byte_size": 30296,
+      "line_count": 589,
+      "imports": [
+        "Mathlib.Analysis.ODE.Gronwall",
+        "Mathlib.Tactic",
+        "OperationalSpace.ContinuousDissipative",
+        "OperationalSpace.WillemsDissipative",
+        "BipolarOpenTowerContinuous.ContinuousFourWallCone",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
+        "Becoming.EvaluativeIndependence"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "FiniteCouplingNetwork",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.FiniteCouplingNetwork",
+          "line": 75
+        },
+        {
+          "kind": "def",
+          "name": "weightedDeficit",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit",
+          "line": 85
+        },
+        {
+          "kind": "theorem",
+          "name": "weightedDeficit_nonpos_of_viable",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.weightedDeficit_nonpos_of_viable",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "network_weighted_storage_antitone",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_weighted_storage_antitone",
+          "line": 101
+        },
+        {
+          "kind": "theorem",
+          "name": "network_gronwall_tube",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_gronwall_tube",
+          "line": 122
+        },
+        {
+          "kind": "def",
+          "name": "networkToCyclicWillems",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.networkToCyclicWillems",
+          "line": 132
+        },
+        {
+          "kind": "theorem",
+          "name": "network_four_wall_certifies_kernel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.network_four_wall_certifies_kernel",
+          "line": 152
+        },
+        {
+          "kind": "structure",
+          "name": "ContinuousTrapParams",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousTrapParams",
+          "line": 170
+        },
+        {
+          "kind": "def",
+          "name": "keepReserveAt",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.keepReserveAt",
+          "line": 192
+        },
+        {
+          "kind": "def",
+          "name": "severReserveAt",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.severReserveAt",
+          "line": 197
+        },
+        {
+          "kind": "def",
+          "name": "fullSynergyReserveAt",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fullSynergyReserveAt",
+          "line": 202
+        },
+        {
+          "kind": "def",
+          "name": "coEvolveEdgeWeight",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.coEvolveEdgeWeight",
+          "line": 207
+        },
+        {
+          "kind": "def",
+          "name": "PositiveRecipRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.PositiveRecipRel",
+          "line": 214
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_wall_it12_1_decoupling_trap",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_wall_it12_1_decoupling_trap",
+          "line": 225
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_trap_severs_reachesAlong",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_severs_reachesAlong",
+          "line": 254
+        },
+        {
+          "kind": "def",
+          "name": "fin3TrapParams",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3TrapParams",
+          "line": 298
+        },
+        {
+          "kind": "def",
+          "name": "fin3InitialWeights",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3InitialWeights",
+          "line": 318
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_trap_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_trap_witness",
+          "line": 321
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_reciprocal_absorption_tube",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_reciprocal_absorption_tube",
+          "line": 355
+        },
+        {
+          "kind": "theorem",
+          "name": "absorption_sublevel_modal_closed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.absorption_sublevel_modal_closed",
+          "line": 383
+        },
+        {
+          "kind": "def",
+          "name": "zeroDrawAbsorptionEnv",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.zeroDrawAbsorptionEnv",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_absorption_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_absorption_witness",
+          "line": 411
+        },
+        {
+          "kind": "structure",
+          "name": "ContinuousHysteresisParams",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.ContinuousHysteresisParams",
+          "line": 467
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_hysteresis_irreversibility",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_irreversibility",
+          "line": 493
+        },
+        {
+          "kind": "def",
+          "name": "fin3HysteresisParams",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.fin3HysteresisParams",
+          "line": 544
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_hysteresis_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousCouplingNetwork.continuous_hysteresis_witness",
+          "line": 561
+        }
+      ],
+      "declaration_counts": {
+        "def": 11,
+        "structure": 3,
+        "theorem": 12
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "0cae4b8a1e5083af5c86c801ed33922101c81ff697f910e659eec1a6e868412e": {
       "byte_size": 41488,
       "line_count": 735,
@@ -125266,6 +125478,259 @@
       },
       "print_axioms_commands": 0
     },
+    "1c69ed0011ff5f3e715c6f3d52082565d619b078a520c605a7a8238930fcde04": {
+      "byte_size": 26915,
+      "line_count": 548,
+      "imports": [
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
+        "Becoming.Kernel.Modal",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Weightings",
+        "FrontierB.RevealedPreferenceCore",
+        "ScopeOrderFormation.EndogenousOrder",
+        "ScopeOrderFormation.WideningAndFirewall",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "ContinuousStochasticNetwork",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticNetwork",
+          "line": 71
+        },
+        {
+          "kind": "def",
+          "name": "ZeroCausalReturnSubset",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ZeroCausalReturnSubset",
+          "line": 90
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousStochasticDynamicsHolds",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticDynamicsHolds",
+          "line": 102
+        },
+        {
+          "kind": "theorem",
+          "name": "zeroCausalReturn_no_reachesAlong",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.zeroCausalReturn_no_reachesAlong",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_oneWay_outside_endogenous_scope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_outside_endogenous_scope",
+          "line": 133
+        },
+        {
+          "kind": "def",
+          "name": "fin4Items",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Items",
+          "line": 169
+        },
+        {
+          "kind": "def",
+          "name": "fin4Eq",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq",
+          "line": 171
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4Eq_true_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Eq_true_iff",
+          "line": 178
+        },
+        {
+          "kind": "def",
+          "name": "fin4CoreScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope",
+          "line": 182
+        },
+        {
+          "kind": "def",
+          "name": "fin4AllScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4AllScope",
+          "line": 188
+        },
+        {
+          "kind": "def",
+          "name": "fin4CausalRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CausalRel",
+          "line": 191
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4CoreScope_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CoreScope_iff",
+          "line": 194
+        },
+        {
+          "kind": "def",
+          "name": "fin4Renew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Renew",
+          "line": 220
+        },
+        {
+          "kind": "def",
+          "name": "fin4Formation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation",
+          "line": 224
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4Formation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation_recip",
+          "line": 232
+        },
+        {
+          "kind": "def",
+          "name": "fin4CouplingNet",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CouplingNet",
+          "line": 267
+        },
+        {
+          "kind": "def",
+          "name": "fin4OneWayNet",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4OneWay_zeroReturn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn",
+          "line": 291
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4OneWayNet_holds",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds",
+          "line": 312
+        },
+        {
+          "kind": "def",
+          "name": "fin4DropPosW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropPosW",
+          "line": 345
+        },
+        {
+          "kind": "def",
+          "name": "fin4DropNegW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropNegW",
+          "line": 351
+        },
+        {
+          "kind": "def",
+          "name": "fin4CareW",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareW",
+          "line": 357
+        },
+        {
+          "kind": "def",
+          "name": "fin4DropOneWay",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay",
+          "line": 363
+        },
+        {
+          "kind": "def",
+          "name": "fin4CareOneWay",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay",
+          "line": 367
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4DropOneWay_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4DropOneWay_increasingInOwn",
+          "line": 370
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4CareOneWay_increasingInOwn",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4CareOneWay_increasingInOwn",
+          "line": 401
+        },
+        {
+          "kind": "theorem",
+          "name": "fin4_oneWay_identical_survivors",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4_oneWay_identical_survivors",
+          "line": 408
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousStochasticCareUnentailed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticCareUnentailed",
+          "line": 432
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_oneWay_evaluative_independence",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_evaluative_independence",
+          "line": 446
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_oneWay_unrestricted_unentailed",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_unrestricted_unentailed",
+          "line": 468
+        },
+        {
+          "kind": "def",
+          "name": "ContinuousStochasticTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.ContinuousStochasticTrace",
+          "line": 487
+        },
+        {
+          "kind": "def",
+          "name": "csTracePrefix",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix",
+          "line": 490
+        },
+        {
+          "kind": "def",
+          "name": "eternallyActiveCSTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.eternallyActiveCSTrace",
+          "line": 494
+        },
+        {
+          "kind": "def",
+          "name": "delayedSeverCSTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.delayedSeverCSTrace",
+          "line": 497
+        },
+        {
+          "kind": "def",
+          "name": "EternallyViableCSTrace",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.EternallyViableCSTrace",
+          "line": 500
+        },
+        {
+          "kind": "theorem",
+          "name": "csTracePrefix_agree_before",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.csTracePrefix_agree_before",
+          "line": 503
+        },
+        {
+          "kind": "theorem",
+          "name": "continuous_oneWay_prefix_noncertification",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.continuous_oneWay_prefix_noncertification",
+          "line": 522
+        }
+      ],
+      "declaration_counts": {
+        "def": 22,
+        "structure": 1,
+        "theorem": 14
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "1c78c6dae53bc9b7c15ae3a24a63d83558d585fa07a4c402c25c571229514e74": {
       "byte_size": 10643,
       "line_count": 272,
@@ -165581,6 +166046,28 @@
         "abbrev": 2,
         "theorem": 17
       },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
+    "285160ffbe0028f6591bd78ceafd3055c9cc66b0b1ce7bb6c0ecaf3d2724afd0": {
+      "byte_size": 4526,
+      "line_count": 57,
+      "imports": [
+        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
+        "Item12ScopePhaseBoundary.StochasticOrderThreshold",
+        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux",
+        "Item12ScopePhaseBoundary.ContinuousCouplingNetwork",
+        "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation",
+        "Item12ScopePhaseBoundary.ContinuousOneWayFirewall"
+      ],
+      "declarations": [],
+      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
@@ -464233,6 +464720,137 @@
       },
       "print_axioms_commands": 0
     },
+    "8681f1bf53d40eb5ea01ebcaee2f3db303b543bfff2845bfe7aa26bbea0c0390": {
+      "byte_size": 26964,
+      "line_count": 466,
+      "imports": [
+        "Item12ScopePhaseBoundary.StochasticOrderThreshold",
+        "ProbabilityCore.RelativeEntropyDPI",
+        "ProbabilityCore.ClassicalRecovery",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "ConstructiveSynthesis.WaldChernoffDetection",
+        "ScopeOrderFormation.EndogenousOrder",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "MultiAgentPercolationConfig",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.MultiAgentPercolationConfig",
+          "line": 67
+        },
+        {
+          "kind": "def",
+          "name": "clusterEdgeAllowance",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.clusterEdgeAllowance",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_agent_percolation_expansion_threshold",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_percolation_expansion_threshold",
+          "line": 89
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_percolation_fragmentation_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_percolation_fragmentation_bound",
+          "line": 186
+        },
+        {
+          "kind": "theorem",
+          "name": "coarse_channel_percolation_fragmentation_bound",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.coarse_channel_percolation_fragmentation_bound",
+          "line": 206
+        },
+        {
+          "kind": "theorem",
+          "name": "multi_agent_adaptive_percolation_barrier",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.multi_agent_adaptive_percolation_barrier",
+          "line": 278
+        },
+        {
+          "kind": "def",
+          "name": "fin3Items",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Items",
+          "line": 302
+        },
+        {
+          "kind": "def",
+          "name": "fin3Eq",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq",
+          "line": 304
+        },
+        {
+          "kind": "theorem",
+          "name": "fin3Eq_true_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3Eq_true_iff",
+          "line": 310
+        },
+        {
+          "kind": "def",
+          "name": "fin3RecipRel",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3RecipRel",
+          "line": 314
+        },
+        {
+          "kind": "def",
+          "name": "fin3AllScope",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope",
+          "line": 317
+        },
+        {
+          "kind": "theorem",
+          "name": "fin3AllScope_iff",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3AllScope_iff",
+          "line": 319
+        },
+        {
+          "kind": "def",
+          "name": "fin3ClusterRenew",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterRenew",
+          "line": 330
+        },
+        {
+          "kind": "def",
+          "name": "fin3ClusterFormation",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation",
+          "line": 334
+        },
+        {
+          "kind": "theorem",
+          "name": "fin3ClusterFormation_recip",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.fin3ClusterFormation_recip",
+          "line": 342
+        },
+        {
+          "kind": "theorem",
+          "name": "percolation_expansion_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.percolation_expansion_witness",
+          "line": 375
+        },
+        {
+          "kind": "theorem",
+          "name": "subthreshold_fragmentation_witness",
+          "qualified_name_hint": "Item12ScopePhaseBoundary.StochasticMultiAgentPercolation.subthreshold_fragmentation_witness",
+          "line": 438
+        }
+      ],
+      "declaration_counts": {
+        "def": 7,
+        "structure": 1,
+        "theorem": 9
+      },
+      "textual_markers": {
+        "sorry": [],
+        "admit": [],
+        "axiom": [],
+        "native_decide": [],
+        "unsafe": []
+      },
+      "print_axioms_commands": 0
+    },
     "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619": {
       "byte_size": 34756,
       "line_count": 825,
@@ -712923,25 +713541,6 @@
         "inductive": 1,
         "theorem": 13
       },
-      "textual_markers": {
-        "sorry": [],
-        "admit": [],
-        "axiom": [],
-        "native_decide": [],
-        "unsafe": []
-      },
-      "print_axioms_commands": 0
-    },
-    "d3c25cfa6fcef71e2eddba63c46518d8bffc63c6d16748aa28efe95cf5b854ac": {
-      "byte_size": 2816,
-      "line_count": 36,
-      "imports": [
-        "Item12ScopePhaseBoundary.EndogenousCouplingEvolution",
-        "Item12ScopePhaseBoundary.StochasticOrderThreshold",
-        "Item12ScopePhaseBoundary.OverlappingGenerationsCrux"
-      ],
-      "declarations": [],
-      "declaration_counts": {},
       "textual_markers": {
         "sorry": [],
         "admit": [],
