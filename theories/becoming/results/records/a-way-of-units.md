@@ -70,7 +70,7 @@ A way is the units present; each unit goes on while the level meets its own need
 ## Does not show
 
 - Units only end. Nothing builds a unit, and nothing derives that a unit which needs more is there.
-- The marks of a way that conditions on a reading (TurningInTime's marks, the lock's window, the gauges of reading in time) are not derived.
+- The marks of a way that conditions on a reading (TurningInTime's marks, the lock's window, the gauges of reading in time): they are supplied.
 - The comparison theorems are for two units; none is stated for any number of units. That nothing given from nothing is needed is proved (GivenFromNothing); for each other premise they keep, only computed cases, not Lean, show it needed.
 - Nothing about a trained system.
 - **Counterexample:** Against reading the needs and the sum taken as enough: With and Against have the same needs, nine and one, the same sum taken, five, and the same levels up to the first unit's ending and one step after, nine, eight and six; with the first unit taking four the line never ends (With.goes_on), with it taking one it ends (Against.turns_and_ends). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/WayOfUnits.lean)

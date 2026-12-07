@@ -5,7 +5,7 @@
 
 `the-gap-for-ones-own-act` · **recorded-checked** · theorem · F04 · [record](the-gap-for-ones-own-act.json) · [register](../../../../RESULTS.md)
 
-> Where the rest follows a law of exchange reading through coupling, an act whose difference stays beyond the actor's coupling closure is selected alike, with and without it, by every selection through any member of the closure; with both acts laws nothing is supplied.
+> Where the rest follows a law of exchange reading through coupling, an act whose difference stays beyond the actor's coupling closure is selected alike, performed or omitted, by every selection through any member of the closure; with both acts laws nothing is supplied.
 
 <a id="laws--规律"></a>
 ## Laws

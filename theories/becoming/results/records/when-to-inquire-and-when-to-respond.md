@@ -43,7 +43,7 @@
 - How to acquire the observation classes or a choice over infinitely many readings: the equivalence assumes the choice, and existence of a policy is not an algorithm for it.
 - That inquiry is better than immediate response, or the reverse: each wins in one checked case, and the selector that picks between them can pick an inquiry that stops. Witness: `InquiryChoice.selected_inquiry_can_lack_support`.
 - The numbered dosing examples use fixed parameter values. The guarded selector’s guarantee covers every loss in the supplied interval if it selects inquiry or an immediate dose under the given two-step dose law.
-- The new inquiry law concerns one supplied inquiry. Selecting among inquiries and pricing the wait lie outside the comparison.
+- The new inquiry law concerns one supplied inquiry. Selecting among inquiries and valuing the wait lie outside the comparison.
 - The proposed union of the selection, move, own-act and holding proofs was withdrawn. The holding case uses its own weighted tie law. The inquiry case invokes the fibre theorem on pairs of readings.
 - **Counterexample:** The first selector chooses inquiry with only 4 to give, and the run stops at level 2, below the target (selected_inquiry_can_lack_support); the second guard refuses it. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/systems-complexity/analysis/InquiryChoice.lean)
 - **Counterexample:** One reading of two configurations, each needing a different move: each has a good move and no choice from the reading is good at both (statewise_not_uniform). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GuardHorizon.lean)
@@ -60,7 +60,7 @@ Canonical source: [InquiryChoice.lean](../../../../experiments/integrated-correc
 <a id="next--下一步"></a>
 ## Next
 
-Compare several available inquiries, including what each wait costs. The general one-step law can be specialized to the dosing process by identifying its step relation, observations and replies.
+Compare several available inquiries, including what each wait loses. The general one-step law can be specialized to the dosing process by identifying its step relation, observations and replies.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

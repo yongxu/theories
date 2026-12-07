@@ -123,7 +123,7 @@ flowchart TD
 
 ### 5.4 Root Synthesis Theorems (`OrderCondensation`)
 
-The root module `OrderCondensation.lean` (`52` authored theorems = `47` proved theorems + `5` structure `Prop` projections, `297` authored declarations, `427` kernel constants, `[]` zero axioms, receipt SHA-256 `df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301`) synthesizes the package into three headline theorems:
+The root module `OrderCondensation.lean` (`52` authored theorems = `47` proved theorems + `5` structure `Prop` projections, `296` authored declarations, `426` kernel constants, `[]` zero axioms, receipt SHA-256 `01645804b42af700fe4501c2a9b20ac2247df34ccbe44f18bc39ebf85f751c87`) synthesizes the package into three headline theorems:
 - **`order_condensation_seeing_and_second_order_separation`:** Unites `VetoGuardedOrder` proxy-flood resistance, crossed-context incomparability friction, and three-regime separation on `triBundle`.
 - **`order_condensation_awakening_phase_separation`:** Unites locked sealed introspection, post-`NoReturnAt` pain-shock viability failure, and pre-`NoReturnAt` Channel B + C awakening restoring `Viability.Kernel` and `OpenFuture`.
 - **`order_condensation_open_locus_and_boundaries`:** Unites Living `立心` `OPEN_LOCUS` meta-capture prevention, the finite-prefix epistemic boundary (`验 ⊭`), and evaluative non-entailment (`独 ⊭`).

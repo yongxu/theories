@@ -5,7 +5,7 @@
 
 `what-taking-all-excludes` · **recorded-checked** · theorem · F01 · [record](what-taking-all-excludes.json) · [register](../../../../RESULTS.md)
 
-> Where renewal depends on what it renews, a formation taking all that is given and continuing leaves no other taking through all of any window one step longer than the level: one living by taking ends. Taking jointly within what is given keeps all; the levels still admit the excluded where it ends.
+> Where renewal depends on what it renews, a formation taking all that is given and continuing leaves every other taking lapsing within every window one step longer than the level: one living by taking ends. Taking jointly within what is given keeps all; the levels still admit the excluded where it ends.
 
 <a id="laws--规律"></a>
 ## Laws

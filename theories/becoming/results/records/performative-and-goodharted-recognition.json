@@ -189,6 +189,16 @@
       "role": "receipt",
       "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
+    },
+    {
+      "path": "experiments/empirical-closed-loop/RESULTS.md",
+      "role": "integration",
+      "sha256": "c4e1e7c5e4639e2eb55eb412c1192b9436542e45998f36c32d99929da6338eea"
+    },
+    {
+      "path": "experiments/hard-unknowns/lean-rule2-recognition/README.md",
+      "role": "provenance",
+      "sha256": "255cf953c90ddfe597d3c69c04aa20913ff61935a5af1a4d3858a6c5edb7e40c"
     }
   ],
   "proof_bindings": [

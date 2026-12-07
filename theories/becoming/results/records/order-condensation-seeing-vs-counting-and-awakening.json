@@ -186,7 +186,7 @@
         "OrderCondensation.vetoGuardedOrder_strictOrder",
         "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood"
       ],
-      "sha256": "474aa615a5f34a194694d8804193a817d0a12a5ed2e2a1b53c229922579482e6"
+      "sha256": "a1052a83f1b63dccb89f74129e4b2f40489c540471db57079364f29114aa993a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
@@ -258,7 +258,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301"
+      "sha256": "01645804b42af700fe4501c2a9b20ac2247df34ccbe44f18bc39ebf85f751c87"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/check_order_condensation.py",

@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Read off configurations a list holds, an amount that does not rise falls strictly at most as often as the list is long, over any amounts: no least loss, Archimedean property, totality or decision. Falls that recur need a reading no list holds.",
+    "en": "Read off configurations a list holds, an amount steady or falling falls strictly at most as often as the list is long, over any amounts: no least loss, Archimedean property, totality or decision. Falls that recur need a reading no list holds.",
     "zh": "读自一个列表所容纳的构形、不上升的量，严格下降的次数至多是列表的长度，对任何量成立：不需要最小损失、阿基米德性质、全序或判定。反复出现的下降需要没有列表容纳的读取。"
   },
   "laws": [
@@ -51,7 +51,7 @@
       "kind": "scope"
     },
     {
-      "en": "That the configurations of any actual system are finitely many at the resolution an amount is read: finiteness is a premise (a list), not derived; physics supplies it where a bounded system has finitely many distinguishable states.",
+      "en": "That the configurations of any actual system are finitely many at the resolution an amount is read: finiteness is a premise (a list), not a conclusion; physics supplies it where a bounded system has finitely many distinguishable states.",
       "zh": "任何实际系统在量被读取的分辨率下构形有限：有限性是前提（一个列表），不是推出的；物理在有界系统有有限多个可区分状态之处给出它。",
       "kind": "scope"
     },

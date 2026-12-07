@@ -164,6 +164,11 @@
       "role": "counterexample",
       "declarations": [],
       "sha256": "aa15341471badc834c871ad88556e6b7cbda5e3e1f1ee7710bce0bbdd35a8f5c"
+    },
+    {
+      "path": "experiments/immanent-causal-chain-lab/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "065b10603598195c1569d61aa603de509b6f14f3774459f65484a6975004b112"
     }
   ],
   "related": [],

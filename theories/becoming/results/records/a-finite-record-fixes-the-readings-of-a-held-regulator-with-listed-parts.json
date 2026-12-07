@@ -41,7 +41,7 @@
   ],
   "does_not_show": [
     {
-      "en": "Robustness across a family of entries or under perturbations of either law remains open here.",
+      "en": "Robustness across a family of entries or under perturbations of either law.",
       "kind": "scope"
     },
     {

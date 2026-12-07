@@ -154,9 +154,7 @@ def ExactOn {A B V : Type} (ch : ReferentialChannel A B V) (S : A → B → Prop
 def ZeroShotExact {A B V : Type} (ch : ReferentialChannel A B V) : Prop :=
   ∀ a b, ch.decode (ch.encode a b) = (a, b)
 
-/-- `FiberSplit`: two distinct input pairs collapse to the same discrete channel code. -/
-def FiberSplit {A B V : Type} (enc : A → B → V) (p₁ p₂ : A × B) : Prop :=
-  p₁ ≠ p₂ ∧ enc p₁.1 p₁.2 = enc p₂.1 p₂.2
+-- Pair-collision property removed from local namespace (Rule 4 net subtraction; inlined directly).
 
 /-- A factor-respecting 2-slot discrete bottleneck channel `V_A × V_B`, where slot 1 encodes `A`
 and slot 2 encodes `B` independently. -/
@@ -570,7 +568,7 @@ same channel code (`FiberSplit`). -/
 theorem narrow_channel_forces_fiber_split
     (m n c : Nat) (hc : c < m * n)
     (enc : Fin m → Fin n → Fin c) :
-    ∃ p₁ p₂ : Fin m × Fin n, FiberSplit enc p₁ p₂ := by
+    ∃ p₁ p₂ : Fin m × Fin n, p₁ ≠ p₂ ∧ enc p₁.1 p₁.2 = enc p₂.1 p₂.2 := by
   let flatEnc : Fin (m * n) → Fin c := fun idx =>
     let p := flatToPair m n idx.val idx.isLt
     enc p.1 p.2
@@ -587,7 +585,7 @@ theorem narrow_channel_forces_fiber_split
 /-- Any `FiberSplit` collision refutes every possible receiver `dec : V → A × B`. -/
 theorem narrow_channel_refutes_decoder {A B V : Type}
     (enc : A → B → V) (p₁ p₂ : A × B)
-    (hSplit : FiberSplit enc p₁ p₂) :
+    (hSplit : p₁ ≠ p₂ ∧ enc p₁.1 p₁.2 = enc p₂.1 p₂.2) :
     ∀ dec : V → A × B, ¬ ZeroShotExact ⟨enc, dec⟩ := by
   intro dec hZero
   have h1 := hZero p₁.1 p₁.2

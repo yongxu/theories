@@ -5,7 +5,7 @@
 
 `a-pattern-lasts-through-passing` · **recorded-checked** · theorem · F01 · [record](a-pattern-lasts-through-passing.json) · [register](../../../../RESULTS.md)
 
-> A pattern present from T on whose carriers are brief for d lets no d consecutive steps pass without a carrier beginning (in double-negation form); under the passing premise it is passed across one of every d steps, one empty step ends it, and if passing stops it ends within d steps.
+> A pattern present from T on whose carriers are brief for d has a carrier beginning within every d consecutive steps, in double-negation form: it lets no d consecutive steps pass without one; under the passing premise it is passed across one of every d steps, one empty step ends it, and if passing stops it ends within d steps.
 
 <a id="laws--规律"></a>
 ## Laws

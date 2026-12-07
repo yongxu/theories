@@ -5,7 +5,7 @@
 
 `requirement-is-the-weakest-sound-reading` · **recorded-checked** · theorem · F01 · [record](requirement-is-the-weakest-sound-reading.json) · [register](../../../../RESULTS.md)
 
-> Over every relation of exchange, necessary response is the weakest reading of requirement that does not read the current level of what is required and under which activity needs support on every run; possible response is not sound.
+> Over every relation of exchange, necessary response is the weakest reading of requirement that leaves the current level of what is required unread and under which activity needs support on every run; possible response is not sound.
 
 <a id="laws--规律"></a>
 ## Laws

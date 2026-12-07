@@ -5,7 +5,7 @@
 
 `imposing-a-code-breaks-the-symmetry` · **recorded-checked** · theorem · F01 · [record](imposing-a-code-breaks-the-symmetry.json) · [register](../../../../RESULTS.md)
 
-> For any family and any forms, imposing one code makes all agree in a step, keeps every exchange of formations and keeps no renaming that moves a form it gives: agreement from symmetry without a formation above the others.
+> For any family and any forms, imposing one code makes all agree in a step, keeps every exchange of formations and breaks every renaming that moves a form it gives: agreement from symmetry without a formation above the others.
 
 <a id="laws--规律"></a>
 ## Laws

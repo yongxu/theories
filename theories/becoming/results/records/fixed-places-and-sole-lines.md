@@ -5,7 +5,7 @@
 
 `fixed-places-and-sole-lines` · **recorded-checked** · theorem · F01 · [record](fixed-places-and-sole-lines.json) · [register](../../../../RESULTS.md)
 
-> Read with no fixed place at the bottom and top, every statement of place in the 彖 and the 小象 holds; no parity of the top place can. A line answered by all others is unique, rests on no place or phase, never lasts a step of waxing and waning, and leaves at the top to enter at the bottom.
+> Read with the bottom and top places unfixed, every statement of place in the 彖 and the 小象 holds; no parity of the top place can. A line answered by all others is unique, rests on no place or phase, never lasts a step of waxing and waning, and leaves at the top to enter at the bottom.
 
 <a id="laws--规律"></a>
 ## Laws

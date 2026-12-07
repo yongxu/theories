@@ -109,7 +109,6 @@ FROZEN_HOTSPOT_EXACT = frozenset({
 FROZEN_HOTSPOT_PREFIXES = (
     "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/",
     "experiments/integrated-correction/general-framework/generative-basis/lean/Becoming/",
-    "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/",
     "daoli/",
     "daoli-wasm/",
 )
@@ -291,7 +290,7 @@ def ensure_wml_oleans(staging_dir: Path, becoming_olean_dir: Path) -> None:
         olean_path.parent.mkdir(parents=True, exist_ok=True)
         comp = run_lean_cmd(
             ["-o", str(olean_path), str(src_path)],
-            extra_lean_paths=[staging_dir],
+            extra_lean_paths=[staging_dir, becoming_olean_dir],
         )
         require(
             comp.returncode == 0,

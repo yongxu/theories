@@ -73,6 +73,7 @@ Directly resolves the chapter-8 open-target seam: showing how far dynamical pers
 | receipt | [scope-order-formation-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/scope-order-formation-verification.json) | — |
 | integration | [check_scope_order_formation.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/check_scope_order_formation.py) | — |
 | provenance | [test_scope_order_formation_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/scope-order-formation/test_scope_order_formation_tampers.py) | — |
+| integration | [RESULTS.md](../../../../experiments/seedbed-escape-lab/RESULTS.md) | — |
 
 Aliases: `ScopeOrderFormation.CrossTrackPullback.scope_order_formation_master_theorem`, `ScopeOrderFormation.WideningAndFirewall.exact_seam_endogenous_scope_vs_shengsheng`, `ScopeOrderFormation.EndogenousOrder.crossed_survival_refutes_scalar_utility`, `ScopeOrderFormation.CrossTrackPullback.three_member_coalition_plus_outsider_witness`
 

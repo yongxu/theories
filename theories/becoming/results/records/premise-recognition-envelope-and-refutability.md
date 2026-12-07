@@ -73,6 +73,9 @@ Reading: turns Rule 2 empirical premise recognition into a formal classification
 | review | [RULE2-RECOGNITION-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/rule2-recognition-2026-11-25/RULE2-RECOGNITION-NOTE.md) | — |
 | integration | [test_rule2_recognition_tampers.py](../../../../experiments/hard-unknowns/test_rule2_recognition_tampers.py) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| integration | [RESULTS.md](../../../../experiments/empirical-closed-loop/RESULTS.md) | — |
+| integration | [LLM-AUDIT-RESULTS.md](../../../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md) | — |
+| provenance | [README.md](../../../../experiments/hard-unknowns/lean-rule2-recognition/README.md) | — |
 
 Aliases: `Becoming.PremiseRecognition.coarsening_gap_survives_misspec`, `Becoming.PremiseRecognition.slack_handoff_safety_or_loss_constructive`, `Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise`
 

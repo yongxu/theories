@@ -1,0 +1,267 @@
+{
+  "schema_version": 2,
+  "id": "bipolar-open-tower-four-layer-and-four-wall-cone",
+  "title": {
+    "en": "Zero-axiom bipolar open-system four-layer tower: unified four-wall headroom cone, lossless group-slice limit, and absorbing approximate seat invariance"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F01",
+  "reviewed_at_utc": "2026-12-07T18:40:00+00:00",
+  "statement": {
+    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 5 modules (68 theorems, 52 defs, 10 types, 130 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; and V_sim absorbing approximate seat invariance vs. supercritical tube escape."
+  },
+  "laws": [
+    {
+      "en": "Four-layer non-degeneracy and open unfolding (BipolarOpenTower.Core, Init 0-ax): proves DissipativeLayer neutral storage closes sublevels, InvarianceLayer constant coarse observables close fibers, BipolarTower neutral layers preserve Gfp viability while unfolding never closes, neither carrier nor dissipation determines invariance or agency, disembodied agency bypasses mutual renewal, and dynamics leave external stance open (DissipativeLayer.neutral_closes_sublevel, InvarianceLayer.constancy_iff_coarse_closed, BipolarTower.gfp_viability_of_neutral, BipolarTower.unfolding_never_closes, carrier_not_determines_dissipative, dissipative_not_determines_invariance, invariance_not_determines_agency, disembodied_agency_bypasses_mutual_renewal, tower_leaves_external_stance_open).",
+      "declarations": [
+        "BipolarOpenTower.DissipativeLayer.neutral_closes_sublevel",
+        "BipolarOpenTower.InvarianceLayer.constancy_iff_coarse_closed",
+        "BipolarOpenTower.BipolarTower.gfp_viability_of_neutral",
+        "BipolarOpenTower.BipolarTower.unfolding_never_closes",
+        "BipolarOpenTower.carrier_not_determines_dissipative",
+        "BipolarOpenTower.dissipative_not_determines_invariance",
+        "BipolarOpenTower.invariance_not_determines_agency",
+        "BipolarOpenTower.disembodied_agency_bypasses_mutual_renewal",
+        "BipolarOpenTower.tower_leaves_external_stance_open"
+      ]
+    },
+    {
+      "en": "Unified four-wall headroom cone and single-wall breach witnesses (BipolarOpenTower.FourWallUnifiedCone, Init 0-ax): proves exact equivalence between four-wall sum-of-draws headroom fit and reserve viability certifying Gfp survival, alongside constructive witnesses where only one wall breaches (coarse, interface, lag, or pooled) while the other three fit (unified_four_wall_headroom_iff, unified_four_wall_certifies_gfp, dissipative_four_wall_certifies_gfp, breach_coarse_wall_only, breach_interface_wall_only, breach_lag_wall_only, breach_pooled_wall_only).",
+      "declarations": [
+        "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+        "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp",
+        "BipolarOpenTower.FourWall.dissipative_four_wall_certifies_gfp",
+        "BipolarOpenTower.FourWall.breach_coarse_wall_only",
+        "BipolarOpenTower.FourWall.breach_interface_wall_only",
+        "BipolarOpenTower.FourWall.breach_lag_wall_only",
+        "BipolarOpenTower.FourWall.breach_pooled_wall_only"
+      ]
+    },
+    {
+      "en": "Lossless Klein-4 group-slice degeneration and dissipation collapse (BipolarOpenTower.GroupSliceDegeneration, Init 0-ax): characterizes lossless group slices under zero dissipation and equal readout, constructs a V4 bitwise-XOR periodic witness, and proves unit dissipation and boundary-condition failure destroy inverses and macro slices (group_slice_degeneration_iff, v4_klein_group_slice_witness, unit_dissipation_breaks_group_inverse, bc_failure_breaks_macro_group_slice).",
+      "declarations": [
+        "BipolarOpenTower.GroupSlice.group_slice_degeneration_iff",
+        "BipolarOpenTower.GroupSlice.v4_klein_group_slice_witness",
+        "BipolarOpenTower.GroupSlice.unit_dissipation_breaks_group_inverse",
+        "BipolarOpenTower.GroupSlice.bc_failure_breaks_macro_group_slice"
+      ]
+    },
+    {
+      "en": "Absorbing approximate seat invariance vs. supercritical escape (BipolarOpenTower.ApproximateSeatInvariance, Init 0-ax): proves radius-0 approximate seat invariance recovers exact bisimulation and Weihe reciprocity, absorbing radius bounds preserve Gfp kernel traces, and supercritical gain escapes every finite seat tube (approxSeat_zero_recovers_exact_bisim, approxSeat_two_way_recovers_weihe, approxSeat_absorbing_preserves_gfp, supercritical_drift_escapes_seat_tube, supercritical_gain_cannot_close_tube).",
+      "declarations": [
+        "BipolarOpenTower.ApproxSeat.approxSeat_zero_recovers_exact_bisim",
+        "BipolarOpenTower.ApproxSeat.approxSeat_two_way_recovers_weihe",
+        "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
+        "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
+        "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 5 modules (68 theorems, 52 defs, 10 types, 130 total declarations)."
+    },
+    {
+      "en": "Discrete bipolar cone and tube theorems assume explicit four-wall envelope headroom, neutral/zero-dissipation conditions for group slices, and absorbing gain bounds for approximate seat invariance."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Dynamical cone viability, group reversibility, and four-layer tower persistence never entail an external normative stance or Becoming.Unrestricted (独 ⊭).",
+      "witness": "BipolarOpenTower.tower_leaves_external_stance_open"
+    },
+    {
+      "kind": "scope",
+      "en": "Finite-horizon runs in bipolar-open-tower-trial (T = 40) never certify eternal safety or unbounded group closure (NEVER_CERTIFIED_BY_FINITE_LOGS, 验 ⊭)."
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether a real adaptive architecture realizes the four bipolar layers or satisfies four-wall headroom headroom inequalities is an empirical identification under Rule 2."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+      "detail": {
+        "en": "breach_coarse_wall_only, breach_interface_wall_only, breach_lag_wall_only, and breach_pooled_wall_only prove single-wall headroom failure despite all three companion walls fitting."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+      "detail": {
+        "en": "unit_dissipation_breaks_group_inverse and bc_failure_breaks_macro_group_slice show 1-unit dissipation and boundary-condition violations break injectivity and macro group slices."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+      "detail": {
+        "en": "supercritical_drift_escapes_seat_tube exhibits explicit supercritical exponential escape past arbitrary tube radius R."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261206T190801.254866Z): 5 modules, 68 theorems, 52 defs, 10 types (130 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "correspondence": {
+    "en": "Formalizes the discrete Init-only bipolar open-system tower (Carrier / Dissipative / Invariance / Mutual Renewal), unified four-wall cone, V4 group-slice limit, and absorbing V_sim tube documented in BIPOLAR-OPEN-TOWER.md and BIPOLAR-OPEN-TOWER.zh.md."
+  },
+  "next_delta": {
+    "en": "Track real-valued and quantum channel lifts in bipolar-open-tower-continuous-operational-lift (BOT2)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
+  "aliases": [
+    "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+    "BipolarOpenTower.GroupSlice.v4_klein_group_slice_witness",
+    "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
+    "BipolarOpenTower.tower_leaves_external_stance_open"
+  ],
+  "dependencies": [
+    {
+      "id": "what-the-dynamics-leave-open",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Uses Becoming.Kernel.Modal.ParamIndep / open-stance separation in tower_leaves_external_stance_open."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "c506913e8f2440372fb976b5d51cfaf87c08c1ed5fb8ef38fe8485fc0b069e81"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.DissipativeLayer.neutral_closes_sublevel",
+        "BipolarOpenTower.InvarianceLayer.constancy_iff_coarse_closed",
+        "BipolarOpenTower.BipolarTower.gfp_viability_of_neutral",
+        "BipolarOpenTower.BipolarTower.unfolding_never_closes",
+        "BipolarOpenTower.carrier_not_determines_dissipative",
+        "BipolarOpenTower.dissipative_not_determines_invariance",
+        "BipolarOpenTower.invariance_not_determines_agency",
+        "BipolarOpenTower.disembodied_agency_bypasses_mutual_renewal",
+        "BipolarOpenTower.tower_leaves_external_stance_open"
+      ],
+      "sha256": "4232a5e057e0c4b01525e4bea253ed37ecb421814a79e25d8ab0a5472fd34cef"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
+        "BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp",
+        "BipolarOpenTower.FourWall.dissipative_four_wall_certifies_gfp",
+        "BipolarOpenTower.FourWall.breach_coarse_wall_only",
+        "BipolarOpenTower.FourWall.breach_interface_wall_only",
+        "BipolarOpenTower.FourWall.breach_lag_wall_only",
+        "BipolarOpenTower.FourWall.breach_pooled_wall_only"
+      ],
+      "sha256": "b86ba67c0c1d0e0302df636925df062523947c89d9a93329184ab3b25634be14"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.GroupSlice.group_slice_degeneration_iff",
+        "BipolarOpenTower.GroupSlice.v4_klein_group_slice_witness",
+        "BipolarOpenTower.GroupSlice.unit_dissipation_breaks_group_inverse",
+        "BipolarOpenTower.GroupSlice.bc_failure_breaks_macro_group_slice"
+      ],
+      "sha256": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.ApproxSeat.approxSeat_zero_recovers_exact_bisim",
+        "BipolarOpenTower.ApproxSeat.approxSeat_two_way_recovers_weihe",
+        "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
+        "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
+        "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
+      ],
+      "sha256": "909c8e250d7757980ff64c37e9d80836844ea449ed74714335a26b5f3e0a7962"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "03917a75232df469696bb9cbb68f1063a728919ca09fa57d0d730c0ca5c585c0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/check_bipolar_open_tower.py",
+      "role": "integration",
+      "sha256": "56ba38b676fd8e987d43959bebddac5c09f8a7fedeb0b2a182b1ef60183e234f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/test_bipolar_open_tower_tampers.py",
+      "role": "provenance",
+      "sha256": "f391765388e874fd9980c3387c8d5a5974836cb7cad7f3ec9970a8f6b404aad3"
+    },
+    {
+      "path": "experiments/bipolar-open-tower-trial/run_trial.py",
+      "role": "integration",
+      "sha256": "116e49b36f76c7e20b15a5d779709fe7aed4aee428b3f03fa901a0601d6e9cf4"
+    },
+    {
+      "path": "experiments/bipolar-open-tower-trial/RESULTS.json",
+      "role": "provenance",
+      "sha256": "acbf38e4d9f0b8aa5e5082c31f73287bc10161238c9174a4b6c2679936050bc1"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.Core",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.FourWallUnifiedCone",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.GroupSliceDegeneration",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.ApproximateSeatInvariance",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row NSUB1): Added Schema-2 record for verified BipolarOpenTower (BOT1) package and bipolar-open-tower-trial. AI-written."
+    }
+  ]
+}

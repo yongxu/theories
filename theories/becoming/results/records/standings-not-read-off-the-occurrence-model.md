@@ -5,7 +5,7 @@
 
 `standings-not-read-off-the-occurrence-model` · **recorded-checked** · theorem · F01 · [record](standings-not-read-off-the-occurrence-model.json) · [register](../../../../RESULTS.md)
 
-> For k > 1, a world counted in a unit k times finer balances where it does and agrees on the occurrence model's selected relations, so no reading of them returns a positive standing in both. In still worlds relabellings keeping sign and order keep them: none gives all worlds' standings up to a unit.
+> For k > 1, a world counted in a unit k times finer balances where it does and agrees on the occurrence model's selected relations; hence no reading of them returns a positive standing in both. In still worlds relabellings keeping sign and order keep them: none gives all worlds' standings up to a unit.
 
 <a id="laws--规律"></a>
 ## Laws

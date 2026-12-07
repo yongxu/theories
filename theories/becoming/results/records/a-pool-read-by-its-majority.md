@@ -5,7 +5,7 @@
 
 `a-pool-read-by-its-majority` · **recorded-checked** · theorem · F01 · [record](a-pool-read-by-its-majority.json) · [register](../../../../RESULTS.md)
 
-> Taking what more than half the members read is a selection through the pooled coupling, separating no more than the pool; where more than half read alike on two histories it goes alike on them, though the fewer than half left may tell them apart: shares decide what it separates.
+> Taking what more than half the members read is a selection through the pooled coupling, separating at most what the pool separates; where more than half read alike on two histories it goes alike on them, though the fewer than half left may tell them apart: shares decide what it separates.
 
 <a id="laws--规律"></a>
 ## Laws

@@ -252,6 +252,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/test_quantum_deep_foundations_tampers.py",
       "role": "provenance",
       "sha256": "832d4c280d0c39a1687782227bbd03370e9a711e30209680c9d95efc3fde2ad6"
+    },
+    {
+      "path": "experiments/deep-quantum-foundations-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "dc16f1326293d42c9eacdc98a1d775ff19bc318211da3a4e3300203bed586a75"
     }
   ],
   "proof_bindings": [

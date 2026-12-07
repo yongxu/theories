@@ -100,7 +100,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That a race for relative position produces joint excess: that is a premise of the join, not derived from the counting law or from any race dynamic.",
+      "en": "That a race for relative position produces joint excess: that is a premise of the join, drawn neither from the counting law nor from any race dynamic.",
       "zh": "相对位置的竞逐会产生联合超出：这是连接的前提，并非由计数规律或任何竞逐动力推出。",
       "kind": "non-implication"
     },

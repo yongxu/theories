@@ -11,7 +11,7 @@
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
     "zh": "耗散之下，取用复现的有限家族，连同包含它的每个由不同条件组成的有限家族，不从任何一步起一直封闭；被围住时，也不从任何一步起一直向内（不从其外汲入）。",
-    "en": "Under dissipation, a finite family on which taking recurs, with every finite family of distinct conditions containing it, is closed from no step on and, enclosed around, inward from no step on: it cannot stop drawing in from beyond it."
+    "en": "Under dissipation, a finite family on which taking recurs, with every finite family of distinct conditions containing it, keeps drawing in from beyond it: it is closed from no step on and, enclosed around, inward from no step on."
   },
   "laws": [
     {

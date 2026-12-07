@@ -37,8 +37,8 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That more offspring go to raisers: a premise, not derived from the flow; the offspring relation is any listing of generations, not descent in the flow.
-- That the selecting formation causes the break beyond the accounting; the break is read at the step's start, as in Becoming.Dependence. Which dependence breaks when several take at once is stated by the joint draw (Becoming.JointDraw), from the amounts each takes and gives, which the flow supplies.
+- That more offspring go to raisers: a premise, not a consequence of the flow; the offspring relation is any listing of generations, not descent in the flow.
+- That the selecting formation causes the break beyond the tally; the break is read at the step's start, as in Becoming.Dependence. Which dependence breaks when several take at once is stated by the joint draw (Becoming.JointDraw), from the amounts each takes and gives, which the flow supplies.
 - Replenishment of the beyond from outside the whole, which the gainless premise excludes, and the rise it sustains; the openness law bounds the family's stock, not the share.
 - That the draw is wrong or the ending a harm: the laws say where what a rise draws lands and why a selection through the group does not take it in.
 - **Counterexample:** Lapsing: with the same offspring, more going to the taker which raises the store, nothing is discordant, yet the taker's offspring do not reach beyond and the share falls from a half to nothing: selection alone does not carry the share (Lapsing.share_falls). WithinSlack: a rise equal to the slack breaks nothing. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/DrawnBeyond.lean)

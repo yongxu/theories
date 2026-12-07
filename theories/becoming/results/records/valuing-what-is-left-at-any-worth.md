@@ -71,6 +71,8 @@ The turnpike: a finite-horizon optimum stays on the path of greatest yield and d
 - related, not a proved adapter: [horizon-optima-hold-the-greatest-renewal](horizon-optima-hold-the-greatest-renewal.md). Its holding steps are generalized below (holdingTo_steps_of); at worth nothing its optima drain at the end.
 - related, not a proved adapter: [steps-met-again-after-a-fall](steps-met-again-after-a-fall.md). Counted at every step met, wherever, a coupling a step keeps a need under every optimum where r + e < q + c + m and e < c, strictly above the count from the start.
 
+**Used by:** [remaining-formal-closures-items-2-8-9-10-11](remaining-formal-closures-items-2-8-9-10-11.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

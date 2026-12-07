@@ -10,7 +10,7 @@
   "family": "F07",
   "reviewed_at_utc": "2026-10-25T14:49:05+00:00",
   "statement": {
-    "en": "Invariant grades give invariant standing, not conversely. On levels of continuation, a strictly increasing transform ranks every widening higher, one strictly concave up to a bound decides mixed transfers, of which C asks nothing, and a threshold of sufficiency ties above it.",
+    "en": "Invariant grades give invariant standing; the converse fails. On levels of continuation, a strictly increasing transform ranks every widening higher, one strictly concave up to a bound decides mixed transfers, of which C asks nothing, and a threshold of sufficiency ties above it.",
     "zh": "等级不变则“是否算数”不变，反之不然。在延续的层级上，严格递增的变换把每个扩大排得更高，直到某界严格凹的变换决定混合的转移（C 对其无所要求），充足的阈值在其之上持平。"
   },
   "laws": [

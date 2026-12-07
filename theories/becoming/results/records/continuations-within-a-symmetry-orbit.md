@@ -67,6 +67,8 @@ Which actual relations of a world (requires, need, draws, Feeds, Affects, a read
 - **formal-reuse**: [identity-across-steps](identity-across-steps.md). Reidentify, World.reidentify, World.Conserves, balanced_reidentify_iff, transpose, stepBeyond and Reidentify.exchangeAfter; World.fixed_iff, whose statement World.fixed_iff_as_case shares.
 - **formal-reuse**: [classes-along-a-continuation](classes-along-a-continuation.md). World.continues_as_alike, whose statement World.continues_as_alike_as_case shares; the module imports Becoming.ContinuedClasses for it.
 
+**Used by:** [remaining-formal-closures-items-2-8-9-10-11](remaining-formal-closures-items-2-8-9-10-11.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

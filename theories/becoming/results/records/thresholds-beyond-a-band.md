@@ -5,7 +5,7 @@
 
 `thresholds-beyond-a-band` · **recorded-checked** · theorem · F01 · [record](thresholds-beyond-a-band.json) · [register](../../../../RESULTS.md)
 
-> Beyond a band, a bound on the run decides by a finite check whether a condition of a finite web ends, and under mutual support each point of no return is exact and at most what it was as any other level rises.
+> Beyond a band, a bound on the run decides by a finite check whether a condition of a finite web ends; under mutual support each point of no return is exact and at most what it was as any other level rises.
 
 <a id="laws--规律"></a>
 ## Laws

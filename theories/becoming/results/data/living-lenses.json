@@ -2,42 +2,32 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 144,
+  "manifest_total_modules": 146,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 128,
+    "living-lens": 130,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 58,
+  "zero_fan_in_total": 60,
   "duplicate_primitives": {
     "baseline": {
-      "FiberSplit": 5,
-      "ParamIndep": 3,
-      "FinitePrefix": 1
+      "FiberSplit": 1,
+      "ParamIndep": 0,
+      "FinitePrefix": 0
     },
     "observed": {
-      "FiberSplit": 5,
-      "ParamIndep": 3,
-      "FinitePrefix": 1
+      "FiberSplit": 1,
+      "ParamIndep": 0,
+      "FinitePrefix": 0
     },
     "locations": {
       "FiberSplit": [
-        "compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean (1)",
-        "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean (1)",
-        "order-condensation/OrderCondensation/SeeingVsCounting.lean (1)",
-        "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean (1)",
-        "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
+        "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean (1)"
       ],
-      "ParamIndep": [
-        "daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean (1)",
-        "daoli-grammar/DaoliGrammar/Semantics.lean (1)",
-        "world-model-language/WorldModelLanguage/MetaPolarity.lean (1)"
-      ],
-      "FinitePrefix": [
-        "world-model-language/WorldModelLanguage/LanguageToLearning.lean (1)"
-      ]
+      "ParamIndep": [],
+      "FinitePrefix": []
     }
   },
   "root_tension": {
@@ -220,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 54,
+      "fan_in": 55,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -477,19 +467,20 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 23,
-      "zero_axiom_count": 2,
-      "mathlib_count": 21,
+      "module_count": 25,
+      "zero_axiom_count": 3,
+      "mathlib_count": 22,
       "verified_pillar_coverage": {
-        "P1": 20,
-        "P2": 20,
-        "P3": 18,
-        "P4": 13
+        "P1": 22,
+        "P2": 22,
+        "P3": 20,
+        "P4": 14
       },
       "modules": [
         "AlgebraicCancellation",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
+        "CausalContinuumPreGeometry",
         "CausalFlowPhysics",
         "CausalMetricEquivalence",
         "CausalSpaceProjection",
@@ -499,6 +490,7 @@
         "GravityAttractionBridge",
         "InevitableLaws",
         "InfiniteDimOperational",
+        "LorentzianContinuumEmergence",
         "MultiObserverNoGo",
         "QuantumDeepFoundations",
         "QuantumFrontierFoundations",
@@ -839,7 +831,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -896,7 +888,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 7,
       "direct_pillars": [
         "P1",
@@ -1491,7 +1483,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 54,
+      "fan_in": 55,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -2829,7 +2821,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -3495,7 +3487,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3630,7 +3622,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 4,
       "direct_pillars": [
         "P1",
@@ -4252,6 +4244,58 @@
         "QuantumMultiBody",
         "QuantumOperatorLayer",
         "UmegakiDPI"
+      ]
+    },
+    {
+      "module": "CausalContinuumPreGeometry",
+      "source": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 4,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "periphery_deps": [
+        "CFP9DiscreteGaugeGravity"
+      ]
+    },
+    {
+      "module": "LorentzianContinuumEmergence",
+      "source": "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CausalFlowPhysics",
+        "InevitableLaws",
+        "OperationalSpace",
+        "QuantumFrontierFoundations",
+        "ScaleRenormalization"
       ]
     }
   ]

@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-10-25T14:43:25+00:00",
   "statement": {
-    "en": "Where participants are listed once at each step, the exchanging relata are listed with no decision procedure wherever a named family closes each step, and every finite world has a census with its rest counted; a census missing at a step is refuted, and one at each step of every flow over Nat is LPO.",
+    "en": "Where participants are listed once at each step, the exchanging relata are listed, decision procedure unneeded, wherever a named family closes each step, and every finite world has a census with its rest counted; a census missing at a step is refuted, and one at each step of every flow over Nat is LPO.",
     "zh": "参与者每步各列一次时，凡有一个具名的家族围住每一步，交换者就被列出，不需判定程序，每个有限世界算入其余都有普查；在某一步缺普查被否证，而对 Nat 上每个流的每一步要求普查是有限全知原则。"
   },
   "laws": [

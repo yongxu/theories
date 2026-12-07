@@ -31,7 +31,7 @@
       "source": "free-energy/FreeEnergyReals.lean",
       "receipt": "free-energy/free-energy-reals-verification.json",
       "checker": "free-energy/check_free_energy_reals.py",
-      "record": "free-energy-over-reals"
+      "record": "free-energy-bounds-surprisal"
     },
     {
       "module": "ExpectedFreeEnergyReals",
@@ -45,7 +45,7 @@
       "source": "free-energy/ExpectedFreeEnergyReals.lean",
       "receipt": "free-energy/expected-free-energy-reals-verification.json",
       "checker": "free-energy/check_expected_free_energy_reals.py",
-      "record": "expected-free-energy-over-reals"
+      "record": "expected-free-energy-and-its-terms"
     },
     {
       "module": "CellsUnderNoise",
@@ -59,7 +59,7 @@
       "source": "free-energy/CellsUnderNoise.lean",
       "receipt": "free-energy/cells-under-noise-verification.json",
       "checker": "free-energy/check_cells_under_noise.py",
-      "record": "noisy-cell-identification"
+      "record": "identical-cells-under-noise"
     },
     {
       "module": "LinearBlankets",
@@ -101,7 +101,8 @@
       "source": "causal-flow-physics/CausalFlowPhysics.lean",
       "receipt": "causal-flow-physics/causal-flow-physics-verification.json",
       "checker": "causal-flow-physics/check_causal_flow_physics.py",
-      "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py"
+      "tamper_test": "causal-flow-physics/test_causal_flow_physics_tampers.py",
+      "record": "causal-flow-physics-decoherence-and-entropy-production"
     },
     {
       "module": "CausalSpaceProjection",
@@ -115,7 +116,8 @@
       "source": "causal-space-projection/CausalSpaceProjection.lean",
       "receipt": "causal-space-projection/causal-space-projection-verification.json",
       "checker": "causal-space-projection/check_causal_space_projection.py",
-      "tamper_test": "causal-space-projection/test_causal_space_projection_tampers.py"
+      "tamper_test": "causal-space-projection/test_causal_space_projection_tampers.py",
+      "record": "causal-space-projection-and-complex-necessity"
     },
     {
       "module": "InevitableLaws",
@@ -129,7 +131,8 @@
       "source": "inevitable-laws/InevitableLaws.lean",
       "receipt": "inevitable-laws/inevitable-laws-verification.json",
       "checker": "inevitable-laws/check_inevitable_laws.py",
-      "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py"
+      "tamper_test": "inevitable-laws/test_inevitable_laws_tampers.py",
+      "record": "inevitable-laws-and-unavoidable-information-loss"
     },
     {
       "module": "MultiObserverNoGo",
@@ -143,7 +146,8 @@
       "source": "multi-observer-nogo/MultiObserverNoGo.lean",
       "receipt": "multi-observer-nogo/multi-observer-nogo-verification.json",
       "checker": "multi-observer-nogo/check_multi_observer_nogo.py",
-      "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py"
+      "tamper_test": "multi-observer-nogo/test_multi_observer_nogo_tampers.py",
+      "record": "multi-observer-nogo-and-local-friendliness"
     },
     {
       "module": "QuantumUniqueness",
@@ -157,7 +161,8 @@
       "source": "quantum-uniqueness/QuantumUniqueness.lean",
       "receipt": "quantum-uniqueness/quantum-uniqueness-verification.json",
       "checker": "quantum-uniqueness/check_quantum_uniqueness.py",
-      "tamper_test": "quantum-uniqueness/test_quantum_uniqueness_tampers.py"
+      "tamper_test": "quantum-uniqueness/test_quantum_uniqueness_tampers.py",
+      "record": "quantum-uniqueness-and-post-quantum-obstructions"
     },
     {
       "module": "QuantumOnticFoundations",
@@ -171,7 +176,8 @@
       "source": "quantum-ontic-foundations/QuantumOnticFoundations.lean",
       "receipt": "quantum-ontic-foundations/quantum-ontic-foundations-verification.json",
       "checker": "quantum-ontic-foundations/check_quantum_ontic_foundations.py",
-      "tamper_test": "quantum-ontic-foundations/test_quantum_ontic_foundations_tampers.py"
+      "tamper_test": "quantum-ontic-foundations/test_quantum_ontic_foundations_tampers.py",
+      "record": "quantum-ontic-foundations-and-pbr-contextuality"
     },
     {
       "module": "AlgebraicCancellation",
@@ -185,7 +191,8 @@
       "source": "algebraic-cancellation/AlgebraicCancellation.lean",
       "receipt": "algebraic-cancellation/algebraic-cancellation-verification.json",
       "checker": "algebraic-cancellation/check_algebraic_cancellation.py",
-      "tamper_test": "algebraic-cancellation/test_algebraic_cancellation_tampers.py"
+      "tamper_test": "algebraic-cancellation/test_algebraic_cancellation_tampers.py",
+      "record": "algebraic-cancellation-and-permanent-lower-bounds"
     },
     {
       "module": "RegimeReals",
@@ -199,7 +206,7 @@
       "source": "regime/RegimeReals.lean",
       "receipt": "regime/regime-reals-verification.json",
       "checker": "regime/check_regime_reals.py",
-      "record": "continuous-regime-rests"
+      "record": "regime-in-any-amounts"
     },
     {
       "module": "Representation",
@@ -213,7 +220,7 @@
       "source": "representation/Representation.lean",
       "receipt": "representation/representation-verification.json",
       "checker": "representation/check_representation.py",
-      "record": "frequency-representation-bounds"
+      "record": "what-discrete-steps-and-whole-amounts-represent"
     },
     {
       "module": "Representation.Perron",
@@ -828,7 +835,8 @@
       "mathlib": true,
       "source": "cognitive-attractors/CognitiveAttractorsCore.lean",
       "receipt": "cognitive-attractors/cognitive-attractors-verification.json",
-      "checker": "cognitive-attractors/check_cognitive_attractors.py"
+      "checker": "cognitive-attractors/check_cognitive_attractors.py",
+      "record": "cognitive-attractors-and-theory-of-mind"
     },
     {
       "module": "InterconnectedBecoming",
@@ -841,7 +849,8 @@
       "mathlib": true,
       "source": "interconnected-becoming/InterconnectedBecomingCore.lean",
       "receipt": "interconnected-becoming/interconnected-becoming-verification.json",
-      "checker": "interconnected-becoming/check_interconnected_becoming.py"
+      "checker": "interconnected-becoming/check_interconnected_becoming.py",
+      "record": "interconnected-becoming-and-phase-transitions"
     },
     {
       "module": "SocietalAllostasis",
@@ -854,7 +863,8 @@
       "mathlib": true,
       "source": "societal-allostasis/SocietalAllostasisCore.lean",
       "receipt": "societal-allostasis/societal-allostasis-verification.json",
-      "checker": "societal-allostasis/check_societal_allostasis.py"
+      "checker": "societal-allostasis/check_societal_allostasis.py",
+      "record": "societal-allostasis-and-guardian-free-probing"
     },
     {
       "module": "EvolutionaryWay",
@@ -867,7 +877,8 @@
       "mathlib": true,
       "source": "evolutionary-way/EvolutionaryWayCore.lean",
       "receipt": "evolutionary-way/evolutionary-way-verification.json",
-      "checker": "evolutionary-way/check_evolutionary_way.py"
+      "checker": "evolutionary-way/check_evolutionary_way.py",
+      "record": "evolutionary-way-selection-and-conscience"
     },
     {
       "module": "ImmanentChain",
@@ -908,7 +919,8 @@
       "mathlib": false,
       "source": "projection-audit/ProjectionAudit.lean",
       "receipt": "projection-audit/projection-audit-verification.json",
-      "checker": "projection-audit/check_projection_audit.py"
+      "checker": "projection-audit/check_projection_audit.py",
+      "record": "projection-audit-seams-and-situationality"
     },
     {
       "module": "FrontierB",
@@ -978,7 +990,7 @@
       "source": "real-dynamics/RealDynamics.lean",
       "receipt": "real-dynamics/real-dynamics-verification.json",
       "checker": "real-dynamics/check_real_dynamics.py",
-      "record": "real-dynamics"
+      "record": "real-dynamics-operational-residual-dichotomy"
     },
     {
       "module": "ComplexityBarriers",
@@ -992,7 +1004,7 @@
       "source": "complexity-barriers/ComplexityBarriers.lean",
       "receipt": "complexity-barriers/complexity-barriers-verification.json",
       "checker": "complexity-barriers/check_complexity_barriers.py",
-      "record": "complexity-barriers"
+      "record": "complexity-barriers-and-resolution-lower-bounds"
     },
     {
       "module": "CompositionalDepth",
@@ -1006,7 +1018,7 @@
       "source": "compositional-depth/CompositionalDepth.lean",
       "receipt": "compositional-depth/compositional-depth-verification.json",
       "checker": "compositional-depth/check_compositional_depth.py",
-      "record": "compositional-depth"
+      "record": "compositional-depth-krw-and-negation-seams"
     },
     {
       "module": "ComputationalArrow",
@@ -1020,7 +1032,7 @@
       "source": "computational-arrow/ComputationalArrow.lean",
       "receipt": "computational-arrow/computational-arrow-verification.json",
       "checker": "computational-arrow/check_computational_arrow.py",
-      "record": "computational-arrow"
+      "record": "computational-arrow-and-two-arrows-of-time"
     },
     {
       "module": "BoundaryCalculus",
@@ -1033,7 +1045,8 @@
       "mathlib": false,
       "source": "boundary-calculus/BoundaryCalculusCore.lean",
       "receipt": "boundary-calculus/boundary-calculus-verification.json",
-      "checker": "boundary-calculus/check_boundary_calculus.py"
+      "checker": "boundary-calculus/check_boundary_calculus.py",
+      "record": "boundary-calculus-and-human-vocabulary-map"
     },
     {
       "module": "DaoliGrammar",
@@ -1046,7 +1059,8 @@
       "mathlib": false,
       "source": "daoli-grammar/DaoliGrammar.lean",
       "receipt": "daoli-grammar/daoli-grammar-verification.json",
-      "checker": "daoli-grammar/check_daoli_grammar.py"
+      "checker": "daoli-grammar/check_daoli_grammar.py",
+      "record": "daoli-grammar-substrate-and-formal-chinese-contracts"
     },
     {
       "module": "DaoliUCIC",
@@ -1059,7 +1073,8 @@
       "mathlib": false,
       "source": "daoli-ucic-metatheory/DaoliUCIC.lean",
       "receipt": "daoli-ucic-metatheory/daoli-ucic-verification.json",
-      "checker": "daoli-ucic-metatheory/verify_daoli_ucic.py"
+      "checker": "daoli-ucic-metatheory/verify_daoli_ucic.py",
+      "record": "daoli-ucic-soundness-and-carneiro-metatheory"
     },
     {
       "module": "LightweightRuntimeTheory",
@@ -1072,7 +1087,8 @@
       "mathlib": false,
       "source": "lightweight-runtime-theory/LightweightRuntimeTheory.lean",
       "receipt": "lightweight-runtime-theory/lightweight-runtime-theory-verification.json",
-      "checker": "lightweight-runtime-theory/verify_lrt_lean.py"
+      "checker": "lightweight-runtime-theory/verify_lrt_lean.py",
+      "record": "lightweight-runtime-theory-and-dual-taint-boundaries"
     },
     {
       "module": "InfoTheoryClosure",
@@ -1085,7 +1101,8 @@
       "mathlib": true,
       "source": "info-theory-closure/InfoTheoryClosure.lean",
       "receipt": "info-theory-closure/info-theory-closure-verification.json",
-      "checker": "info-theory-closure/check_info_theory_closure.py"
+      "checker": "info-theory-closure/check_info_theory_closure.py",
+      "record": "info-theory-closure-and-slepian-wolf-bounds"
     },
     {
       "module": "ProbabilityClosure",
@@ -1098,7 +1115,8 @@
       "mathlib": true,
       "source": "probability-closure/ProbabilityClosure.lean",
       "receipt": "probability-closure/probability-closure-verification.json",
-      "checker": "probability-closure/check_probability_closure.py"
+      "checker": "probability-closure/check_probability_closure.py",
+      "record": "probability-closure-causal-scm-and-sequential-detection"
     },
     {
       "module": "CryptoClosure",
@@ -1111,7 +1129,8 @@
       "mathlib": true,
       "source": "crypto-closure/CryptoClosure.lean",
       "receipt": "crypto-closure/crypto-closure-verification.json",
-      "checker": "crypto-closure/check_crypto_closure.py"
+      "checker": "crypto-closure/check_crypto_closure.py",
+      "record": "crypto-closure-commitments-zk-and-aps-bridge"
     },
     {
       "module": "CatClosure",
@@ -1124,7 +1143,8 @@
       "mathlib": false,
       "source": "cat-closure/CatClosure.lean",
       "receipt": "cat-closure/cat-closure-verification.json",
-      "checker": "cat-closure/check_cat_closure.py"
+      "checker": "cat-closure/check_cat_closure.py",
+      "record": "cat-closure-fibration-sheaf-and-passthrough-lens"
     },
     {
       "module": "EndogenousDiscovery",
@@ -1150,7 +1170,8 @@
       "mathlib": true,
       "source": "transition-escape/TransitionEscape.lean",
       "receipt": "transition-escape/transition-escape-verification.json",
-      "checker": "transition-escape/check_transition_escape.py"
+      "checker": "transition-escape/check_transition_escape.py",
+      "record": "transition-escape-and-coalition-basin-dynamics"
     },
     {
       "module": "ScopeOrderFormation",
@@ -1163,7 +1184,8 @@
       "mathlib": false,
       "source": "scope-order-formation/ScopeOrderFormation.lean",
       "receipt": "scope-order-formation/scope-order-formation-verification.json",
-      "checker": "scope-order-formation/check_scope_order_formation.py"
+      "checker": "scope-order-formation/check_scope_order_formation.py",
+      "record": "scope-order-formation-and-endogenous-widening"
     },
     {
       "module": "CharacterPolymorphism",
@@ -1176,7 +1198,8 @@
       "mathlib": true,
       "source": "character-polymorphism/CharacterPolymorphism.lean",
       "receipt": "character-polymorphism/character-polymorphism-verification.json",
-      "checker": "character-polymorphism/check_character_polymorphism.py"
+      "checker": "character-polymorphism/check_character_polymorphism.py",
+      "record": "character-polymorphism-and-fiber-entropy-bounds"
     },
     {
       "module": "StructuralBasis",
@@ -1189,7 +1212,8 @@
       "mathlib": false,
       "source": "structural-basis/StructuralBasis.lean",
       "receipt": "structural-basis/structural-basis-verification.json",
-      "checker": "structural-basis/check_structural_basis.py"
+      "checker": "structural-basis/check_structural_basis.py",
+      "record": "structural-basis-erlangen-and-minimal-generators"
     },
     {
       "module": "HarmonyAesthetics",
@@ -1202,7 +1226,8 @@
       "mathlib": true,
       "source": "harmony-aesthetics/HarmonyAesthetics.lean",
       "receipt": "harmony-aesthetics/harmony-aesthetics-verification.json",
-      "checker": "harmony-aesthetics/check_harmony_aesthetics.py"
+      "checker": "harmony-aesthetics/check_harmony_aesthetics.py",
+      "record": "harmony-aesthetics-and-six-word-boundaries"
     },
     {
       "module": "NeuralCognitiveDynamics",
@@ -1215,7 +1240,8 @@
       "mathlib": true,
       "source": "neural-cognitive-dynamics/NeuralCognitiveDynamics.lean",
       "receipt": "neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
-      "checker": "neural-cognitive-dynamics/check_neural_cognitive_dynamics.py"
+      "checker": "neural-cognitive-dynamics/check_neural_cognitive_dynamics.py",
+      "record": "neural-cognitive-dynamics-four-primitives"
     },
     {
       "module": "ScaleRenormalization",
@@ -1228,7 +1254,8 @@
       "mathlib": true,
       "source": "scale-renormalization/ScaleRenormalization.lean",
       "receipt": "scale-renormalization/scale-renormalization-verification.json",
-      "checker": "scale-renormalization/check_scale_renormalization.py"
+      "checker": "scale-renormalization/check_scale_renormalization.py",
+      "record": "unified-structural-axes-and-scale-renormalization"
     },
     {
       "module": "OpenCarrierEmergence",
@@ -1241,7 +1268,8 @@
       "mathlib": false,
       "source": "open-carrier-emergence/OpenCarrierEmergence.lean",
       "receipt": "open-carrier-emergence/open-carrier-emergence-verification.json",
-      "checker": "open-carrier-emergence/check_open_carrier_emergence.py"
+      "checker": "open-carrier-emergence/check_open_carrier_emergence.py",
+      "record": "open-carrier-emergence-and-non-markov-scope"
     },
     {
       "module": "KRWComposition",
@@ -1254,7 +1282,8 @@
       "mathlib": true,
       "source": "krw-composition/KRWComposition.lean",
       "receipt": "krw-composition/krw-composition-verification.json",
-      "checker": "krw-composition/check_krw_composition.py"
+      "checker": "krw-composition/check_krw_composition.py",
+      "record": "krw-composition-universal-and-spectral-bounds"
     },
     {
       "module": "QuantumShallowAdvantage",
@@ -1267,7 +1296,8 @@
       "mathlib": true,
       "source": "quantum-shallow-advantage/QuantumShallowAdvantage.lean",
       "receipt": "quantum-shallow-advantage/quantum-shallow-advantage-verification.json",
-      "checker": "quantum-shallow-advantage/check_quantum_shallow_advantage.py"
+      "checker": "quantum-shallow-advantage/check_quantum_shallow_advantage.py",
+      "record": "quantum-shallow-circuit-advantage-and-light-cone-bound"
     },
     {
       "module": "RobustInternalModelStability",
@@ -1280,7 +1310,8 @@
       "mathlib": true,
       "source": "robust-internal-model-stability/RobustInternalModelStability.lean",
       "receipt": "robust-internal-model-stability/robust-internal-model-stability-verification.json",
-      "checker": "robust-internal-model-stability/check_robust_internal_model_stability.py"
+      "checker": "robust-internal-model-stability/check_robust_internal_model_stability.py",
+      "record": "robust-internal-model-stability-and-nonlinear-iss"
     },
     {
       "module": "StatisticalLearningBounds",
@@ -1293,7 +1324,8 @@
       "mathlib": true,
       "source": "statistical-learning-bounds/StatisticalLearningBounds.lean",
       "receipt": "statistical-learning-bounds/statistical-learning-bounds-verification.json",
-      "checker": "statistical-learning-bounds/check_statistical_learning_bounds.py"
+      "checker": "statistical-learning-bounds/check_statistical_learning_bounds.py",
+      "record": "statistical-learning-bounds-and-bandit-blindness"
     },
     {
       "module": "InfiniteDimOperational",
@@ -1306,7 +1338,8 @@
       "mathlib": true,
       "source": "infinite-dim-operational/InfiniteDimOperational.lean",
       "receipt": "infinite-dim-operational/infinite-dim-operational-verification.json",
-      "checker": "infinite-dim-operational/check_infinite_dim_operational.py"
+      "checker": "infinite-dim-operational/check_infinite_dim_operational.py",
+      "record": "infinite-dimensional-operational-base-and-exergy-bridge"
     },
     {
       "module": "OverlapGapGluing",
@@ -1319,7 +1352,8 @@
       "mathlib": true,
       "source": "overlap-gap-gluing/OverlapGapGluing.lean",
       "receipt": "overlap-gap-gluing/overlap-gap-gluing-verification.json",
-      "checker": "overlap-gap-gluing/check_overlap_gap_gluing.py"
+      "checker": "overlap-gap-gluing/check_overlap_gap_gluing.py",
+      "record": "overlap-gap-gluing-and-step-stability"
     },
     {
       "module": "CrossScaleUnification",
@@ -1332,7 +1366,8 @@
       "mathlib": true,
       "source": "cross-scale-unification/CrossScaleUnification.lean",
       "receipt": "cross-scale-unification/cross-scale-unification-verification.json",
-      "checker": "cross-scale-unification/check_cross_scale_unification.py"
+      "checker": "cross-scale-unification/check_cross_scale_unification.py",
+      "record": "cross-scale-unification-windows-and-conditioning"
     },
     {
       "module": "AestheticCognitionMirror",
@@ -1345,7 +1380,8 @@
       "mathlib": true,
       "source": "aesthetic-cognition-mirror/AestheticCognitionMirror.lean",
       "receipt": "aesthetic-cognition-mirror/aesthetic-cognition-mirror-verification.json",
-      "checker": "aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py"
+      "checker": "aesthetic-cognition-mirror/check_aesthetic_cognition_mirror.py",
+      "record": "aesthetic-mirror-frustration-and-cognitive-learning"
     },
     {
       "module": "QuantumAC0Advantage",
@@ -1358,7 +1394,8 @@
       "mathlib": true,
       "source": "quantum-ac0-advantage/QuantumAC0Advantage.lean",
       "receipt": "quantum-ac0-advantage/quantum-ac0-advantage-verification.json",
-      "checker": "quantum-ac0-advantage/check_quantum_ac0_advantage.py"
+      "checker": "quantum-ac0-advantage/check_quantum_ac0_advantage.py",
+      "record": "quantum-ac0-advantage-and-leaky-bgk"
     },
     {
       "module": "PnPFrontierBridge",
@@ -1372,7 +1409,8 @@
       "source": "pnp-frontier-bridge/PnPFrontierBridge.lean",
       "receipt": "pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
       "checker": "pnp-frontier-bridge/check_pnp_frontier_bridge.py",
-      "tamper_test": "pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py"
+      "tamper_test": "pnp-frontier-bridge/test_pnp_frontier_bridge_tampers.py",
+      "record": "pnp-frontier-bridge-and-complexity-walls"
     },
     {
       "module": "PolyTimeOversight",
@@ -1385,7 +1423,8 @@
       "mathlib": true,
       "source": "polytime-oversight/PolyTimeOversight.lean",
       "receipt": "polytime-oversight/polytime-oversight-verification.json",
-      "checker": "polytime-oversight/check_polytime_oversight.py"
+      "checker": "polytime-oversight/check_polytime_oversight.py",
+      "record": "polynomial-time-oversight-and-delegated-verification"
     },
     {
       "module": "AlignmentFrontiers",
@@ -1399,7 +1438,8 @@
       "source": "alignment-frontiers/AlignmentFrontiers.lean",
       "receipt": "alignment-frontiers/alignment-frontiers-verification.json",
       "checker": "alignment-frontiers/check_alignment_frontiers.py",
-      "tamper_test": "alignment-frontiers/test_alignment_frontiers_tampers.py"
+      "tamper_test": "alignment-frontiers/test_alignment_frontiers_tampers.py",
+      "record": "alignment-frontiers-eval-aware-krylov-and-airgap"
     },
     {
       "module": "AestheticMirrorDeepening",
@@ -1413,7 +1453,8 @@
       "source": "aesthetic-mirror-deepening/AestheticMirrorDeepening.lean",
       "receipt": "aesthetic-mirror-deepening/aesthetic-mirror-deepening-verification.json",
       "checker": "aesthetic-mirror-deepening/check_aesthetic_mirror_deepening.py",
-      "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py"
+      "tamper_test": "aesthetic-mirror-deepening/test_aesthetic_mirror_deepening_tampers.py",
+      "record": "aesthetic-mirror-deepening-generalized-comma-and-lag"
     },
     {
       "module": "LivingCoexistence",
@@ -1441,7 +1482,8 @@
       "source": "quantum-deep-foundations/QuantumDeepFoundations.lean",
       "receipt": "quantum-deep-foundations/quantum-deep-foundations-verification.json",
       "checker": "quantum-deep-foundations/check_quantum_deep_foundations.py",
-      "tamper_test": "quantum-deep-foundations/test_quantum_deep_foundations_tampers.py"
+      "tamper_test": "quantum-deep-foundations/test_quantum_deep_foundations_tampers.py",
+      "record": "quantum-deep-foundations-measure-pbr-highdim-microcausality"
     },
     {
       "module": "FaultTolerantShallowQuantum",
@@ -1469,7 +1511,8 @@
       "source": "structural-recurrence/StructuralRecurrence.lean",
       "receipt": "structural-recurrence/structural-recurrence-verification.json",
       "checker": "structural-recurrence/check_structural_recurrence.py",
-      "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py"
+      "tamper_test": "structural-recurrence/test_structural_recurrence_tampers.py",
+      "record": "structural-recurrence-and-dynamical-nexus-laws"
     },
     {
       "module": "WorldModelLanguage",
@@ -1483,7 +1526,8 @@
       "source": "world-model-language/WorldModelLanguage.lean",
       "receipt": "world-model-language/world-model-language-verification.json",
       "checker": "world-model-language/check_world_model_language.py",
-      "tamper_test": "world-model-language/test_world_model_language_tampers.py"
+      "tamper_test": "world-model-language/test_world_model_language_tampers.py",
+      "record": "world-model-language-colanguage-and-grounding"
     },
     {
       "module": "AestheticMirrorHA4",
@@ -1651,7 +1695,8 @@
       "source": "item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean",
       "receipt": "item12-scope-phase-boundary/item12-scope-phase-boundary-verification.json",
       "checker": "item12-scope-phase-boundary/check_item12_scope_phase_boundary.py",
-      "tamper_test": "item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py"
+      "tamper_test": "item12-scope-phase-boundary/test_item12_scope_phase_boundary_tampers.py",
+      "record": "item12-scope-phase-boundary-coupling-stochastic-olg"
     },
     {
       "module": "ProtoValenceGenesis",
@@ -1665,7 +1710,8 @@
       "source": "proto-valence-genesis/ProtoValenceGenesis.lean",
       "receipt": "proto-valence-genesis/proto-valence-genesis-verification.json",
       "checker": "proto-valence-genesis/check_proto_valence_genesis.py",
-      "tamper_test": "proto-valence-genesis/test_proto_valence_genesis_tampers.py"
+      "tamper_test": "proto-valence-genesis/test_proto_valence_genesis_tampers.py",
+      "record": "proto-valence-genesis-autopoietic-ladder-and-pullback"
     },
     {
       "module": "BatchCoordination",
@@ -1679,7 +1725,8 @@
       "source": "batch-coordination/BatchCoordination.lean",
       "receipt": "batch-coordination/batch-coordination-verification.json",
       "checker": "batch-coordination/check_batch_coordination.py",
-      "tamper_test": "batch-coordination/test_batch_coordination_tampers.py"
+      "tamper_test": "batch-coordination/test_batch_coordination_tampers.py",
+      "record": "batch-coordination-and-multi-agent-engineering"
     },
     {
       "module": "OrderCondensation",
@@ -1693,7 +1740,8 @@
       "source": "order-condensation/OrderCondensation.lean",
       "receipt": "order-condensation/order-condensation-verification.json",
       "checker": "order-condensation/check_order_condensation.py",
-      "tamper_test": "order-condensation/test_order_condensation_tampers.py"
+      "tamper_test": "order-condensation/test_order_condensation_tampers.py",
+      "record": "order-condensation-seeing-vs-counting-and-awakening"
     },
     {
       "module": "IntersubjectiveScopeWidening",
@@ -1707,7 +1755,8 @@
       "source": "intersubjective-scope-widening/IntersubjectiveScopeWidening.lean",
       "receipt": "intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
       "checker": "intersubjective-scope-widening/check_intersubjective_scope_widening.py",
-      "tamper_test": "intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py"
+      "tamper_test": "intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py",
+      "record": "intersubjective-scope-widening-lexicon-ferry-mirror"
     },
     {
       "module": "LanguageEmergenceGrounding",
@@ -1721,7 +1770,8 @@
       "source": "language-emergence-grounding/LanguageEmergenceGrounding.lean",
       "receipt": "language-emergence-grounding/language-emergence-grounding-verification.json",
       "checker": "language-emergence-grounding/check_language_emergence_grounding.py",
-      "tamper_test": "language-emergence-grounding/test_language_emergence_grounding_tampers.py"
+      "tamper_test": "language-emergence-grounding/test_language_emergence_grounding_tampers.py",
+      "record": "language-emergence-grounding-bottleneck-and-renewal"
     },
     {
       "module": "CompressionSpillover",
@@ -1735,7 +1785,8 @@
       "source": "compression-spillover/CompressionSpillover.lean",
       "receipt": "compression-spillover/compression-spillover-verification.json",
       "checker": "compression-spillover/check_compression_spillover.py",
-      "tamper_test": "compression-spillover/test_compression_spillover_tampers.py"
+      "tamper_test": "compression-spillover/test_compression_spillover_tampers.py",
+      "record": "compression-spillover-four-phase-scope-genesis"
     },
     {
       "module": "ReflexiveEpistemicGame",
@@ -1749,7 +1800,8 @@
       "source": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
       "receipt": "reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "checker": "reflexive-epistemic-game/check_reflexive_epistemic_game.py",
-      "tamper_test": "reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py"
+      "tamper_test": "reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
+      "record": "reflexive-epistemic-game-eval-aware-mirror-steering"
     },
     {
       "module": "LivingLanguageDynamics",
@@ -1763,7 +1815,8 @@
       "source": "living-language-dynamics/LivingLanguageDynamics.lean",
       "receipt": "living-language-dynamics/living-language-dynamics-verification.json",
       "checker": "living-language-dynamics/check_living_language_dynamics.py",
-      "tamper_test": "living-language-dynamics/test_living_language_dynamics_tampers.py"
+      "tamper_test": "living-language-dynamics/test_living_language_dynamics_tampers.py",
+      "record": "living-language-dynamics-coevolution-and-open-lexicon"
     },
     {
       "module": "NeuroBoundaryBridges",
@@ -1847,7 +1900,8 @@
       "source": "open-carrier-identity/OpenCarrierIdentity.lean",
       "receipt": "open-carrier-identity/open-carrier-identity-verification.json",
       "checker": "open-carrier-identity/check_open_carrier_identity.py",
-      "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py"
+      "tamper_test": "open-carrier-identity/test_open_carrier_identity_tampers.py",
+      "record": "open-carrier-identity-split-merge-and-mixed-tradeoff"
     },
     {
       "module": "OpenOperatorsFullPicture",
@@ -1875,7 +1929,8 @@
       "source": "mind-genesis-chain/MindGenesisChain.lean",
       "receipt": "mind-genesis-chain/mind-genesis-chain-verification.json",
       "checker": "mind-genesis-chain/check_mind_genesis_chain.py",
-      "tamper_test": "mind-genesis-chain/test_mind_genesis_chain_tampers.py"
+      "tamper_test": "mind-genesis-chain/test_mind_genesis_chain_tampers.py",
+      "record": "mind-genesis-chain-five-stage-unification-and-framing"
     },
     {
       "module": "EndogenousOrderEscape",
@@ -1889,7 +1944,8 @@
       "source": "endogenous-order-escape/EndogenousOrderEscape.lean",
       "receipt": "endogenous-order-escape/endogenous-order-escape-verification.json",
       "checker": "endogenous-order-escape/check_endogenous_order_escape.py",
-      "tamper_test": "endogenous-order-escape/test_endogenous_order_escape_tampers.py"
+      "tamper_test": "endogenous-order-escape/test_endogenous_order_escape_tampers.py",
+      "record": "endogenous-order-escape-veto-order-and-wall-escapes"
     },
     {
       "module": "MetamathematicalMinimalBasis",
@@ -1945,7 +2001,8 @@
       "source": "evaluative-legitimacy/EvaluativeLegitimacy.lean",
       "receipt": "evaluative-legitimacy/evaluative-legitimacy-verification.json",
       "checker": "evaluative-legitimacy/check_evaluative_legitimacy.py",
-      "tamper_test": "evaluative-legitimacy/test_evaluative_legitimacy_tampers.py"
+      "tamper_test": "evaluative-legitimacy/test_evaluative_legitimacy_tampers.py",
+      "record": "evaluative-legitimacy-j4-coupling-and-capture-walls"
     },
     {
       "module": "RemainingFormalClosures",
@@ -1988,6 +2045,34 @@
       "receipt": "gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
       "checker": "gravity-attraction-bridge/check_gravity_attraction_bridge.py",
       "tamper_test": "gravity-attraction-bridge/test_gravity_attraction_bridge_tampers.py"
+    },
+    {
+      "module": "CausalContinuumPreGeometry",
+      "region": "knowing",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-kleitman-rothschild-suppression-discrete-lorentzian-null-distance-and-causal-rg-pregeometry",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "causal-continuum-pregeometry/CausalContinuumPreGeometry.lean",
+      "receipt": "causal-continuum-pregeometry/causal-continuum-pregeometry-verification.json",
+      "checker": "causal-continuum-pregeometry/check_causal_continuum_pregeometry.py",
+      "tamper_test": "causal-continuum-pregeometry/test_causal_continuum_pregeometry_tampers.py"
+    },
+    {
+      "module": "LorentzianContinuumEmergence",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "loomis-carlip-kr-phase-suppression-sormani-vega-null-distance-synthetic-tcd-and-conditional-4d-selection",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "lorentzian-continuum-emergence/LorentzianContinuumEmergence.lean",
+      "receipt": "lorentzian-continuum-emergence/lorentzian-continuum-emergence-verification.json",
+      "checker": "lorentzian-continuum-emergence/check_lorentzian_continuum_emergence.py",
+      "tamper_test": "lorentzian-continuum-emergence/test_lorentzian_continuum_emergence_tampers.py"
     }
   ]
 }

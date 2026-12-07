@@ -18,7 +18,7 @@
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 4. Where each formation continues only itself and f is active at every step, the classes along that continuation from step 0 are the name classes RenewingIn and ConsumingIn. (`Becoming.Web.itself`, `Becoming.Web.Continuing.itself_same`, `Becoming.Web.Continuing.itself_onward`, `Becoming.Web.Continuing.itself_from_zero`, `Becoming.Web.renewingAlong_itself_iff`, `Becoming.Web.consumingAlong_itself_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
-5. A merge decides a class: a formation drawing only on a condition kept at its need renews as named, and, merged with one drawing on a spent condition into a formation that draws on it, consumes along the merge and does not renew along it. (`Becoming.MergeClass.web`, `Becoming.MergeClass.merge`, `Becoming.MergeClass.first_renews`, `Becoming.MergeClass.first_consumes_along`, `Becoming.MergeClass.readings`)
+5. A merge decides a class: a formation drawing only on a condition kept at its need renews as named, and, merged with one drawing on an exhausted condition into a formation that draws on it, consumes along the merge and does not renew along it. (`Becoming.MergeClass.web`, `Becoming.MergeClass.merge`, `Becoming.MergeClass.first_renews`, `Becoming.MergeClass.first_consumes_along`, `Becoming.MergeClass.readings`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 6. Tenure and undermining along a continuation: a dependence's tenure is read along links across which it holds, with nothing asked of activity, and undermining along a continuation is drawing after which a condition is below a dependence's present need and below a need met along the continuation while it held. Along each formation continuing itself they are tenure and undermining as named. (`Becoming.Web.Linked`, `Becoming.Web.holdingOn`, `Becoming.Web.MetAboveAlong`, `Becoming.Web.UnderminingAlong`, `Becoming.Web.Linked.itself_held`, `Becoming.Web.Linked.itself_onward`, `Becoming.le_dest`, `Becoming.Web.metAboveAlong_itself_iff`, `Becoming.Web.underminingAlong_itself_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -33,7 +33,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- Which continuation holds: it is supplied. Where it is read off a world's conservation (World.Conserves), it is fixed except where standings coincide after a step (World.fixed_iff), and there no record of the world decides (World.continues_as_alike); continuations read from informational or organizational relations are not derived.
+- Which continuation holds: it is supplied. Where it is read off a world's conservation (World.Conserves), it is fixed except where standings coincide after a step (World.fixed_iff), and there no record of the world decides (World.continues_as_alike); continuations read from informational or organizational relations are likewise supplied.
 - That a class along a merge is the better reading of the merged formations' class: the merge law says how consuming passes back, not which continuation to read.
 - **Counterexample:** MergeClass: a formation that renews as named consumes along a merge, so the name class and the class along a continuation part. [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ContinuedClasses.lean)
 

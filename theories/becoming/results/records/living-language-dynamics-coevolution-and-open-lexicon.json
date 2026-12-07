@@ -9,7 +9,7 @@
   "family": "F03",
   "reviewed_at_utc": "2026-12-06T21:22:43+00:00",
   "statement": {
-    "en": "Formalizes arbiter-free two-layer co-lexicalization across heterogeneous agents, characterizes when reversible chunking resists diachronic `idiom_drift`, and captures provisional open analogy (`Ru`) that preserves residual open loci without forcing premature closure. (LivingLanguageDynamics: 4 verified Lean files, 43 authored theorems, 62 authored definitions and types under Lean v4.30.0-rc2)."
+    "en": "Formalizes arbiter-free two-layer co-lexicalization across heterogeneous agents, characterizes when reversible chunking resists diachronic `idiom_drift`, and captures provisional open analogy (`Ru`) that preserves residual open loci and leaves closure unforced. (LivingLanguageDynamics: 4 verified Lean files, 43 authored theorems, 62 authored definitions and types under Lean v4.30.0-rc2)."
   },
   "laws": [
     {

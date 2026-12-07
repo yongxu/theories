@@ -168,6 +168,11 @@
       "role": "receipt",
       "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
+    },
+    {
+      "path": "experiments/agentdojo-causal-oversight/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "547413c9f2a97c98eea9a044c92af3c868f739fd4019654eba0c06250397241d"
     }
   ],
   "proof_bindings": [

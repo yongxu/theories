@@ -5,7 +5,7 @@
 
 `continuing-self-fed-from-beyond` · **recorded-checked** · theorem · F01 · [record](continuing-self-fed-from-beyond.json) · [register](../../../../RESULTS.md)
 
-> A continuing family cannot from any step on be fed from nothing beyond it, the conveyance form of the draw-in laws. With equality decided, being fed from beyond is exactly a step that is not inward; being fed is needed, and no source condition need recur.
+> A continuing family is fed from beyond at or after every step, in double-negation form: it cannot from any step on be fed from nothing beyond it, the conveyance form of the draw-in laws. With equality decided, being fed from beyond is exactly a step that is not inward; being fed is needed, and no source condition need recur.
 
 <a id="laws--规律"></a>
 ## Laws

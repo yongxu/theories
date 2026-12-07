@@ -147,6 +147,9 @@ Provides the unified zero-axiom grammar, substrate, empirical-wall, and executab
 | receipt | [daoli-grammar-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json) | — |
 | integration | [check_daoli_grammar.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py) | — |
 | provenance | [test_daoli_grammar_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py) | — |
+| counterexample | [README.md](../../../../experiments/cgg-empirical-falsification/README.md) | — |
+| integration | [README.md](../../../../experiments/cognitive-grammar-alignment/README.md) | — |
+| integration | [README.md](../../../../experiments/formal-chinese-contract/README.md) | — |
 
 Aliases: `DaoliGrammar.unified_substrate_synthesis`, `CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit`, `CognitiveEmpiricalFoundations.pure_provenance_dominates_brittle_lexical_gate`, `FormalChineseContract.formal_chinese_contract_master_theorem`
 

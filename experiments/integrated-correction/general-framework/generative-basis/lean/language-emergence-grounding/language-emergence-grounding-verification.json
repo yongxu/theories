@@ -4,9 +4,9 @@
   "bridge_module": "LanguageEmergenceGrounding",
   "row": "WM3",
   "status": "passed",
-  "python_optimize": true,
+  "python_optimize": false,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T222443.456328Z",
+  "utc": "20261207T112152.904031Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `LanguageEmergenceGrounding` (`Row WM3` / `WM7`) across four zero-axiom Init-only L1 submodules (`CompositionalBottleneck`, `MultiGenCorpusRenewal`, `DeterministicGroundingBridge`, `KernelBridge`) plus unified root barrel (`LanguageEmergenceGrounding.lean`). Formalizes: (A) discrete factorized bottleneck emergence `X → X元` separating wide holistic memorization failure (`holistic_memorization_fails_novel_pair`) and narrow `FiberSplit` aliasing (`narrow_channel_forces_fiber_split`, `narrow_channel_refutes_decoder`) from factorized compositional zero-shot generalization (`compositional_bottleneck_zero_shot_generalization`), heterogeneous alignment, misaligned split failure, and finite-cover undecidability (`验 ⊭`); (B) multi-generation `World ↔ Model ↔ Corpus` co-evolution proving irreversible synthetic extinction (`pure_synthetic_extinction_irreversible`), diachronic `idiom_drift` hollowing, sharp `delta <= gamma` grounded `贯` renewal vs `gamma < delta` collapse, overlapping-generations archive advantage, and evaluation independence (`独 ⊭`); (C) deterministic contract grounding separating same-channel self-audit blindness from typed numeric poison closure (`EX8_H2` fixable gap) while proving the paraphrase scope boundary and the `EX8_H3` unverifiable oracle wall; and (D) `KernelBridge` folding these results directly onto `Becoming.Kernel.{Modal, Diagonal, FiniteCounting}` (`ExactSummary`, `agree_refutes_closed_cert`, `no_injective_into_shorter_list`, `gap_unsaid`, `ParamIndep.not_entails`) and `WorldModelLanguage.{MetaPolarity, LanguageToLearning}` (`Process`/`Viable`, `FiberSplit`/`corpus_cert_refutes_soundness`, `grounded_tape_succeeds_all`). Limitations & failure walls: all theorems hold strictly inside discrete `Init`-only models and never establish empirical correspondence to real neural networks, multi-generation LLM corpora, or tool pipelines (Rule 2); finite passing logs never certify eternal safety (`验 ⊭`), typed parsers leave unparsed free-text paraphrases outside their contract, and dynamical laws never entail normative orientation (`独 ⊭`).",
   "source_paths": {
@@ -17,17 +17,17 @@
     "LanguageEmergenceGrounding": "language-emergence-grounding/LanguageEmergenceGrounding.lean"
   },
   "source_sha256": {
-    "LanguageEmergenceGrounding.CompositionalBottleneck": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096",
+    "LanguageEmergenceGrounding.CompositionalBottleneck": "4f8298e2dc1ffb0613168fded9f213cc4eef6eaee312c6891d8393dd26dbe732",
     "LanguageEmergenceGrounding.MultiGenCorpusRenewal": "ed1a420abc41457ff4d1c8cf77011b6e496298aea795ca5c388bb24def91d0ce",
     "LanguageEmergenceGrounding.DeterministicGroundingBridge": "9cfe75461d0efb32be128046e1f5fa80d730c94d5f1e6deeda37a5e37469f065",
-    "LanguageEmergenceGrounding.KernelBridge": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a",
+    "LanguageEmergenceGrounding.KernelBridge": "768b3277739ff5d9167f3d6957c26679a788af503054d1b075ebd8f4911bf4f0",
     "LanguageEmergenceGrounding": "8237136035ccdffcbe667cc521add081c4845e2212a962e74928e2fd3e3e59bc"
   },
   "modules": [
     {
       "module": "LanguageEmergenceGrounding.CompositionalBottleneck",
       "file": "language-emergence-grounding/LanguageEmergenceGrounding/CompositionalBottleneck.lean",
-      "sha256": "a47072c557f78bcba36a54fdeefb27cc5d6fe49e5fd3b3d6fad7500b9aded096",
+      "sha256": "4f8298e2dc1ffb0613168fded9f213cc4eef6eaee312c6891d8393dd26dbe732",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
@@ -37,9 +37,9 @@
         "Init"
       ],
       "transitive_import_count": 590,
-      "total_env_constants": 242,
+      "total_env_constants": 241,
       "authored_theorem_count": 55,
-      "authored_def_and_type_count": 102,
+      "authored_def_and_type_count": 101,
       "compiler_helper_count": 85,
       "authored_theorems": {
         "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents.factored₁": [],
@@ -113,7 +113,6 @@
         "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.noConfusion": [],
         "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.recOn": [],
         "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.toReferential": [],
-        "LanguageEmergenceGrounding.CompositionalBottleneck.FiberSplit": [],
         "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents": [],
         "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_1": [],
         "LanguageEmergenceGrounding.CompositionalBottleneck.HeterogeneousAgents._sizeOf_inst": [],
@@ -545,11 +544,6 @@
         },
         {
           "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FactorizedChannel.toReferential",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "LanguageEmergenceGrounding.CompositionalBottleneck.FiberSplit",
           "kind": "definition",
           "axioms": []
         },
@@ -2865,7 +2859,7 @@
     {
       "module": "LanguageEmergenceGrounding.KernelBridge",
       "file": "language-emergence-grounding/LanguageEmergenceGrounding/KernelBridge.lean",
-      "sha256": "988cfd9776aadbfd47f9dd3896efa70219560df6bced568681ee8eb7fea33b6a",
+      "sha256": "768b3277739ff5d9167f3d6957c26679a788af503054d1b075ebd8f4911bf4f0",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero Mathlib)",
@@ -2883,7 +2877,7 @@
         "WorldModelLanguage.MetaPolarity",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "transitive_import_count": 602,
+      "transitive_import_count": 603,
       "total_env_constants": 33,
       "authored_theorem_count": 16,
       "authored_def_and_type_count": 13,
@@ -3086,7 +3080,7 @@
         "LanguageEmergenceGrounding.KernelBridge",
         "LanguageEmergenceGrounding.MultiGenCorpusRenewal"
       ],
-      "transitive_import_count": 603,
+      "transitive_import_count": 604,
       "total_env_constants": 18,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 4,
@@ -3198,5 +3192,5 @@
     }
   ],
   "total_authored_theorems": 154,
-  "total_authored_declarations": 499
+  "total_authored_declarations": 498
 }

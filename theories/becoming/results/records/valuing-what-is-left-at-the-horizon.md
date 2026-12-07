@@ -5,7 +5,7 @@
 
 `valuing-what-is-left-at-the-horizon` · **recorded-checked** · theorem · F01 · [record](valuing-what-is-left-at-the-horizon.json) · [register](../../../../RESULTS.md)
 
-> With what is left after the horizon valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon and the drain at the end is no longer forced; a dependence above every such level is still broken at the first step.
+> With what is left after the horizon valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon, and the drain at the end becomes optional; a dependence above every such level is still broken at the first step.
 
 <a id="laws--规律"></a>
 ## Laws

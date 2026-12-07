@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "id": "bipolar-open-tower-continuous-operational-lift",
+  "title": {
+    "en": "Continuous and quantum-channel lift of the bipolar open-system tower: ℝ-valued four-wall Grönwall cones, lossless channel isometry limits, and operational seat tubes"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-07T18:40:00+00:00",
+  "statement": {
+    "en": "BipolarOpenTowerContinuous lifts the discrete bipolar open-system tower into OperationalSpace across 4 Std-3 modules (36 theorems, 21 defs, 2 types, 59 declarations): real-valued four-wall cones with Grönwall upper bounds and Willems small-gain dichotomies; invertible positive-unital channels as exact baseDist/storage isometries broken by strict mixing contraction; and operational V_sim seat tubes preserving kernel viability under absorbing margin and escaping under supercritical drift."
+  },
+  "laws": [
+    {
+      "en": "Real-valued four-wall cone, continuous-time Grönwall bound, and Willems small-gain dichotomy (BipolarOpenTowerContinuous.ContinuousFourWallCone, Mathlib/Std 3): proves equivalence between continuous four-wall headroom fit and reserve kernel survival, proves continuous-time Grönwall exponential bounds and Willems small-gain dichotomy, and exhibits single-wall real breaches (continuous_four_wall_headroom_iff, continuous_four_wall_certifies_kernel, continuous_time_four_wall_gronwall_bound, willems_small_gain_dichotomy_witness, real_breach_coarse_only, real_breach_interface_only, real_breach_lag_only, real_breach_pooled_only).",
+      "declarations": [
+        "BipolarOpenTowerContinuous.FourWall.continuous_four_wall_headroom_iff",
+        "BipolarOpenTowerContinuous.FourWall.continuous_four_wall_certifies_kernel",
+        "BipolarOpenTowerContinuous.FourWall.continuous_time_four_wall_gronwall_bound",
+        "BipolarOpenTowerContinuous.FourWall.willems_small_gain_dichotomy_witness",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_coarse_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_interface_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_lag_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_pooled_only"
+      ]
+    },
+    {
+      "en": "Lossless symmetry limit as positive-unital channel isometry (BipolarOpenTowerContinuous.LosslessSymmetryLimit, Mathlib/Std 3): proves invertible channels act as exact baseDist and pair-storage isometries forming a group under composition, whereas strict contraction and convex mixing break channel invertibility (invertible_channel_is_baseDist_isometry, invertible_channel_state_isometry, invertible_channel_conserves_pair_storage, strict_contraction_breaks_channel_inverse, mixState_breaks_channel_inverse, mixChannel_breaks_invertible_witness).",
+      "declarations": [
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_is_baseDist_isometry",
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_state_isometry",
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_conserves_pair_storage",
+        "BipolarOpenTowerContinuous.SymmetryLimit.strict_contraction_breaks_channel_inverse",
+        "BipolarOpenTowerContinuous.SymmetryLimit.mixState_breaks_channel_inverse",
+        "BipolarOpenTowerContinuous.SymmetryLimit.mixChannel_breaks_invertible_witness"
+      ]
+    },
+    {
+      "en": "Operational V_sim seat tubes and supercritical escape (BipolarOpenTowerContinuous.OperationalSeatTube, Mathlib/Std 3): transfers kernel viability across zero-excursion channel simulations, proves absorbing gain bounds certify operational seat tubes including contractive mixed states, and proves supercritical gain greater than one escapes every finite tube (channel_vsim_transfers_kernel, operational_seat_tube_absorbing_iff, operational_seat_tube_certifies_kernel, mixState_contractive_tube_certifies_kernel, supercritical_operational_drift_escapes, supercritical_gain_gt_one_escapes).",
+      "declarations": [
+        "BipolarOpenTowerContinuous.SeatTube.channel_vsim_transfers_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.operational_seat_tube_absorbing_iff",
+        "BipolarOpenTowerContinuous.SeatTube.operational_seat_tube_certifies_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.mixState_contractive_tube_certifies_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.supercritical_operational_drift_escapes",
+        "BipolarOpenTowerContinuous.SeatTube.supercritical_gain_gt_one_escapes"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 BipolarOpenTowerContinuous package (Std 3 / L2-L3 over OperationalSpace): 4 modules, 36 theorems, 21 defs, 2 types, 59 declarations."
+    },
+    {
+      "en": "Theorems assume ℝ-valued four-wall envelope bounds, Grönwall / Willems small-gain hypotheses, invertible positive-unital channels for the symmetry limit, and absorbing margin conditions for operational seat tubes."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "non-implication",
+      "en": "Continuous four-wall cone viability, Grönwall upper bounds, and quantum-channel isometries never entail an external normative orientation (DYNAMICS_GUARDED_ORIENTATION_OPEN, 独 ⊭)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite-horizon simulations in bipolar-open-tower-continuous-trial (T = 60, dt = 0.25, [0, 4] ODE grids) never certify eternal safety or unbounded continuous-time invariance (NEVER_CERTIFIED_BY_FINITE_LOGS, 验 ⊭)."
+    },
+    {
+      "kind": "correspondence",
+      "en": "Whether a physical or neural continuous-time system instantiates positive-unital channel dynamics or Grönwall bounds is an empirical recognition under Rule 2."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+      "detail": {
+        "en": "real_breach_coarse_only, real_breach_interface_only, real_breach_lag_only, real_breach_pooled_only, and willems_small_gain_dichotomy_witness exhibit ℝ-valued single-wall and small-gain blowup failures."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+      "detail": {
+        "en": "strict_contraction_breaks_channel_inverse, mixState_breaks_channel_inverse, and mixChannel_breaks_invertible_witness prove convex mixing contraction destroys channel left inverses."
+      }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+      "detail": {
+        "en": "supercritical_operational_drift_escapes and supercritical_gain_gt_one_escapes exhibit supercritical tube escape whenever gain exceeds 1."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise",
+    "no-evaluation",
+    "standard-periphery-axioms",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-continuous-verification.json (status: passed, tampers_checked: true, union_axioms: [propext, Classical.choice, Quot.sound], utc: 20261206T195140.485823Z): 4 modules, 36 theorems, 21 defs, 2 types (59 declarations), paired with the 8-regime deterministic Boundary Trial in experiments/bipolar-open-tower-continuous-trial/ (T = 60, dt = 0.25, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+  },
+  "correspondence": {
+    "en": "Lifts the discrete BipolarOpenTower laws into OperationalSpace continuous and quantum-channel dynamics as documented in BIPOLAR-OPEN-TOWER-CONTINUOUS.md and BIPOLAR-OPEN-TOWER-CONTINUOUS.zh.md."
+  },
+  "next_delta": {
+    "en": "Connect empirical ODE / channel noise sweeps against real continuous controllers under Rule 2 pre-registration."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+  "aliases": [
+    "BipolarOpenTowerContinuous.FourWall.continuous_four_wall_certifies_kernel",
+    "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_is_baseDist_isometry",
+    "BipolarOpenTowerContinuous.SeatTube.operational_seat_tube_certifies_kernel"
+  ],
+  "dependencies": [
+    {
+      "id": "bipolar-open-tower-four-layer-and-four-wall-cone",
+      "relation": "formal-reuse",
+      "detail": {
+        "en": "Lifts the discrete four-wall cone, group-slice limit, and absorbing V_sim seat tube of BOT1 to ℝ and OperationalSpace channels."
+      }
+    }
+  ],
+  "related": [],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "d13a810dcb7dd243c631f8c8b5748714c6cb4be02e02855808b2645e87b75f42"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTowerContinuous.FourWall.continuous_four_wall_headroom_iff",
+        "BipolarOpenTowerContinuous.FourWall.continuous_four_wall_certifies_kernel",
+        "BipolarOpenTowerContinuous.FourWall.continuous_time_four_wall_gronwall_bound",
+        "BipolarOpenTowerContinuous.FourWall.willems_small_gain_dichotomy_witness",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_coarse_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_interface_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_lag_only",
+        "BipolarOpenTowerContinuous.FourWall.real_breach_pooled_only"
+      ],
+      "sha256": "c28e954c6c36a133f409f35845715592a51a4f631c3cd4384cbdb6ea365bcf51"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_is_baseDist_isometry",
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_state_isometry",
+        "BipolarOpenTowerContinuous.SymmetryLimit.invertible_channel_conserves_pair_storage",
+        "BipolarOpenTowerContinuous.SymmetryLimit.strict_contraction_breaks_channel_inverse",
+        "BipolarOpenTowerContinuous.SymmetryLimit.mixState_breaks_channel_inverse",
+        "BipolarOpenTowerContinuous.SymmetryLimit.mixChannel_breaks_invertible_witness"
+      ],
+      "sha256": "b3467befe04799b8cd72aad84fb1a8b13c6ae2e5cbcb7efe6ee0438f6f1b3517"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTowerContinuous.SeatTube.channel_vsim_transfers_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.operational_seat_tube_absorbing_iff",
+        "BipolarOpenTowerContinuous.SeatTube.operational_seat_tube_certifies_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.mixState_contractive_tube_certifies_kernel",
+        "BipolarOpenTowerContinuous.SeatTube.supercritical_operational_drift_escapes",
+        "BipolarOpenTowerContinuous.SeatTube.supercritical_gain_gt_one_escapes"
+      ],
+      "sha256": "cab1ff2339847e7ef32b4a853c76e34ac12584b7cf58e0f961db9496b555709c"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "0b6983e7ac0c846a53c792f219d6b66c5b3483d9e24faf1859353fce063672c0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/check_bipolar_open_tower_continuous.py",
+      "role": "integration",
+      "sha256": "ce1a647b818ba770424f937aef7789ffc691d6d5ec03f56c65fcd1d4321d2274"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/test_bipolar_open_tower_continuous_tampers.py",
+      "role": "provenance",
+      "sha256": "eddae87d1d77b9c64c1969c9e723ee3413903c916fb6f7f059f0e8aba13e5dec"
+    },
+    {
+      "path": "experiments/bipolar-open-tower-continuous-trial/run_trial.py",
+      "role": "integration",
+      "sha256": "2bf9dcd856530eb31faf726d0144c5d6ff445471731ee1fe941cf2995801cef7"
+    },
+    {
+      "path": "experiments/bipolar-open-tower-continuous-trial/RESULTS.json",
+      "role": "provenance",
+      "sha256": "c62af70b5d3895588e14c7070a4df93a9e3a63d4251638da96f2143580d6351b"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTowerContinuous",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/ContinuousFourWallCone.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTowerContinuous.ContinuousFourWallCone",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/LosslessSymmetryLimit.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTowerContinuous.LosslessSymmetryLimit",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/BipolarOpenTowerContinuous/OperationalSeatTube.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower-continuous/bipolar-open-tower-continuous-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTowerContinuous.OperationalSeatTube",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "history": [
+    {
+      "en": "2026-12-07 (Row NSUB1): Added Schema-2 record for verified BipolarOpenTowerContinuous (BOT2) package and bipolar-open-tower-continuous-trial. AI-written."
+    }
+  ]
+}

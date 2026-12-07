@@ -5,7 +5,7 @@
 
 `confined-rise-within-a-whole` · **recorded-checked** · theorem · F01 · [record](confined-rise-within-a-whole.json) · [register](../../../../RESULTS.md)
 
-> A lineage confined to a whole's conditions in excess has no member once they end, whatever selection within raised; selection within a whole founded uniform needs variation arisen in it; where next founders carry their founder's value, selection among wholes decides the rise.
+> A lineage confined to a whole's conditions in excess is empty once they end, whatever selection within raised; selection within a whole founded uniform needs variation arisen in it; where next founders carry their founder's value, selection among wholes decides the rise.
 
 <a id="laws--规律"></a>
 ## Laws

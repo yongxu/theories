@@ -5,7 +5,7 @@
 
 `the-lock-draws-its-readers-out` · **recorded-checked** · theorem · F01 · [record](the-lock-draws-its-readers-out.json) · [register](../../../../RESULTS.md)
 
-> Readers of a loss, standing while it is below a bound, are removed by it, not readmitted; past it the course is the share's own loop. With all monotone and the readers never above the share-readers, a share not lower draws a loss not lower, so they go no later; going sooner leaves it not lower.
+> Readers of a loss, standing while it is below a bound, are removed by it and stay out; past it the course is the share's own loop. With all monotone and the readers never above the share-readers, a share not lower draws a loss not lower, so they go no later; going sooner leaves it not lower.
 
 <a id="laws--规律"></a>
 ## Laws

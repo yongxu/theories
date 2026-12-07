@@ -5,7 +5,7 @@
 
 `no-finite-part-bears-taking` · **recorded-checked** · theorem · F01 · [record](no-finite-part-bears-taking.json) · [register](../../../../RESULTS.md)
 
-> Under dissipation, a finite family on which taking recurs, with every finite family of distinct conditions containing it, is closed from no step on and, enclosed around, inward from no step on: it cannot stop drawing in from beyond it.
+> Under dissipation, a finite family on which taking recurs, with every finite family of distinct conditions containing it, keeps drawing in from beyond it: it is closed from no step on and, enclosed around, inward from no step on.
 
 <a id="laws--规律"></a>
 ## Laws

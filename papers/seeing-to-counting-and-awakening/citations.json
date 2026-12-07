@@ -3,7 +3,7 @@
   "paper": "seeing-to-counting-and-awakening",
   "row": "OC1",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
-  "receipt_sha256": "df032645618964f2c562e895d33c493eebba2ec0358d33042ef503e7e55e5301",
+  "receipt_sha256": "01645804b42af700fe4501c2a9b20ac2247df34ccbe44f18bc39ebf85f751c87",
   "probe_report_file": "experiments/seeing-to-counting-probe/results/probe_report.json",
   "probe_report_sha256": "20fa9dbfe947038f4878ca80b7182fc7ef5493fd0b6d6521d08237e619405276",
   "anchors": [

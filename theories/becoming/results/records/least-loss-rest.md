@@ -5,7 +5,7 @@
 
 `least-loss-rest` · **recorded-checked** · theorem · F01 · [record](least-loss-rest.json) · [register](../../../../RESULTS.md)
 
-> In Archimedean amounts a closed amount approaches rest with no least loss: few steps lose at least any ε above nothing. Rest needs a least loss at each change counted: halving approaches rest and never reaches it. Whole numbers are the instance with ε one; a loss needs a law that merges.
+> In Archimedean amounts a closed amount approaches rest, a least loss unneeded: few steps lose at least any ε above nothing. Rest needs a least loss at each change counted: halving approaches rest and never reaches it. Whole numbers are the instance with ε one; a loss needs a law that merges.
 
 <a id="laws--规律"></a>
 ## Laws

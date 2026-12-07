@@ -359,6 +359,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/verify_daoli_ucic.py",
       "role": "integration",
       "sha256": "51de819bf804275c68f9efaa55dcc58de0de792b5090c8eff3ad5e87aa4d7743"
+    },
+    {
+      "path": "experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md",
+      "role": "integration",
+      "sha256": "3045cec919f8fc9e339f44964605dde4468f3a4d38ffec1cdb081d6f7f7c466c"
     }
   ],
   "proof_bindings": [

@@ -10,7 +10,7 @@
 <a id="laws--规律"></a>
 ## Laws
 
-1. When a detector-branched Run triggers an admissible upgrade paying switchDraw across SwitchoverHandoffGate, the executed controller trace remains in switchoverClosedProcess Viability.Kernel, recovering SeamLoop at switchDraw := 0. (`Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv`, `Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch`)
+1. When a detector-branched Run triggers an admissible upgrade drawing switchDraw across SwitchoverHandoffGate, the executed controller trace remains in switchoverClosedProcess Viability.Kernel, recovering SeamLoop at switchDraw := 0. (`Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv`, `Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.reach_zeroSwitchDraw_iff_epoch`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_preserves_switchover_kernel_on_run`, `Becoming.SeamLoopSwitchoverBridge.detected_upgrade_zero_draw_recovers_epoch`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
 2. On SwitchoverDrawWitness (draw 5, floor 3), initial reserve 7 is refused despite firing detection (7 - 5 = 2 < 3), whereas initial reserve 12 executes a concrete detector-branched Run staying viable forever. (`Becoming.SeamLoopSwitchoverBridge.switchover_reserve7_refused_despite_detect`, `Becoming.SeamLoopSwitchoverBridge.r12Orbit_post_epoch`, `Becoming.SeamLoopSwitchoverBridge.switchover_reserve12_admitted_on_run`)
    - *Shared laws, by Lean dependency:* closure; its declarations reach the grammar.
@@ -39,7 +39,7 @@ Canonical source: [SeamLoopSwitchoverBridge.lean](../../../../experiments/integr
 <a id="next--下一步"></a>
 ## Next
 
-Human read by Ren; couple costed switchover budgets to dynamic endpoint reprobing.
+Human read by Ren; couple bounded switchover draws to dynamic endpoint reprobing.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 

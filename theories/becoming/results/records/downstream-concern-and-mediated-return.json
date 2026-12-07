@@ -9,11 +9,11 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Chain-context regularization yields exact terminal acquisition and choice crossover, yet no mechanism keeps d in both reversed-efficacy twins: one twin has d = 0 at every step after the first; every tripartite system whose updater runs over the emergence items (epistemic harm detection plus self-return, downstream item uncoupled) leaves cFull and cSafe unranked, and L-hop return separates K + 1 <= 2h viability from one-way drain indifference."
+    "en": "Chain-context regularization yields exact terminal acquisition and choice crossover, yet every mechanism lets d fall to 0 in one of the reversed-efficacy twins: one twin has d = 0 at every step after the first; every tripartite system whose updater runs over the emergence items (epistemic harm detection plus self-return, downstream item uncoupled) leaves cFull and cSafe unranked, and L-hop return separates K + 1 <= 2h viability from one-way drain indifference."
   },
   "laws": [
     {
-      "en": "On ChainTemplateSpec, prefix dominance eliminates detached islands, yielding exact full-chain acquisition iff C(edges+1) < N and C(edges+1) < C(k+1) + w_k, tie-break and weak-link truncation, greedy trap (4,7,11,2) and paid crossover. In the reversed-efficacy twins the upstream states, internal states and acts agree whether the downstream parameter keep is true or false, and keep reverses the acts' effect. Under chainDownstreamExt d = 0 is absorbing (chainDownstreamExt_zero_absorbing), and the first act, the same in both twins, sets d to 0 in one of them, so for every mechanism, disturbance and start one twin has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first). Under the acquired disposition, which protects at every step in both twins, d stays 1 with keep = true and is 0 at t = 1 with keep = false.",
+      "en": "On ChainTemplateSpec, prefix dominance eliminates detached islands, yielding exact full-chain acquisition iff C(edges+1) < N and C(edges+1) < C(k+1) + w_k, tie-break and weak-link truncation, greedy trap (4,7,11,2) and sacrifice-to-protect crossover. In the reversed-efficacy twins the upstream states, internal states and acts agree whether the downstream parameter keep is true or false, and keep reverses the acts' effect. Under chainDownstreamExt d = 0 is absorbing (chainDownstreamExt_zero_absorbing), and the first act, the same in both twins, sets d to 0 in one of them, so for every mechanism, disturbance and start one twin has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first). Under the acquired disposition, which protects at every step in both twins, d stays 1 with keep = true and is 0 at t = 1 with keep = false.",
       "declarations": [
         "Becoming.DownstreamConcernAndMediatedReturn.leadPrefix_dominates_mask",
         "Becoming.DownstreamConcernAndMediatedReturn.full_chain_strictly_best_iff",
@@ -57,7 +57,7 @@
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "That behavioral transfer of costly protection entails actual downstream protection: no mechanism keeps d in both twins, since one twin has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first, stated at the twin in same_act_twins_opposite_downstream).",
+      "en": "That behavioral transfer of self-sacrificing protection entails actual downstream protection: no mechanism keeps d in both twins, since one twin has d = 0 at every step after the first (reversed_efficacy_one_twin_zero_after_first, stated at the twin in same_act_twins_opposite_downstream).",
       "witness": "Becoming.DownstreamConcernAndMediatedReturn.same_act_twins_opposite_downstream"
     }
   ],
@@ -150,6 +150,11 @@
       "role": "receipt",
       "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
+    },
+    {
+      "path": "experiments/shared-grammar-coordination/README.md",
+      "role": "integration",
+      "sha256": "e756aac3e23afa36e152d9d492117094543167bfde8d5cd1c1aa093d80513a9e"
     }
   ],
   "proof_bindings": [

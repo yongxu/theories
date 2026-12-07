@@ -77,6 +77,7 @@ Reading: formalizes why pure self-returning dynamics leave strictly one-way down
 | review | [CONE-HANDOFF-NOTE.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/hard-unknowns-2026-11-24/CONE-HANDOFF-NOTE.md) | — |
 | integration | [test_cone_handoff_tampers.py](../../../../experiments/hard-unknowns/test_cone_handoff_tampers.py) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
+| integration | [RESULTS.md](../../../../experiments/empirical-closed-loop/RESULTS.md) | — |
 
 Aliases: `Becoming.CausalConeDownstream.universal_causal_cone_invariance`, `Becoming.CausalConeDownstream.buffered_latency_iff_le_two_h`, `Becoming.CausalConeDownstream.causal_cone_metaethical_firewall`
 

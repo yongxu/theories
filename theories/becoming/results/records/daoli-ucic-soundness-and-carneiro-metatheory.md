@@ -101,6 +101,7 @@ Provides the machine-checked kernel metatheory, consistency, and non-interferenc
 | proof | [Typing.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/DaoliUCIC/Typing.lean) | `DaoliUCIC.scanTerm_valid`, `DaoliUCIC.reject_partial_def`, `DaoliUCIC.reject_partial_thm`, `DaoliUCIC.reject_offer_in_logical_env`, `DaoliUCIC.reject_reading_in_logical_env` |
 | receipt | [daoli-ucic-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/daoli-ucic-verification.json) | — |
 | integration | [verify_daoli_ucic.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-ucic-metatheory/verify_daoli_ucic.py) | — |
+| integration | [FIVE-PLANE-INVARIANT-MATRIX.md](../../../../experiments/daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md) | — |
 
 Aliases: `DaoliUCIC.CarneiroSoundness.carneiro_tower_consistency_withOr`, `DaoliUCIC.AczelConsistency.consistency_of_closed_realization`, `DaoliUCIC.taint_preserved_across_erasure`, `DaoliUCIC.obstruction_unrestricted_prop_conversion`
 

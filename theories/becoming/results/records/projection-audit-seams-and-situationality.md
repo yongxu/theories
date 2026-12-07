@@ -74,6 +74,8 @@ Turns projection loss, discourse seam leaks, and structural turns into exact che
 | receipt | [projection-audit-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/projection-audit-verification.json) | — |
 | integration | [check_projection_audit.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/check_projection_audit.py) | — |
 | provenance | [test_projection_audit_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/projection-audit/test_projection_audit_tampers.py) | — |
+| counterexample | [RESULTS.md](../../../../experiments/computational-arrow-lab/RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/convergence-crucible/RESULTS.md) | — |
 
 Aliases: `ProjectionAudit.projection_audit_master_witnesses`, `ProjectionAudit.model_fiber_split_refutes_every_verbal_refinement`, `ProjectionAudit.seamLeak_refutes_composition`, `ProjectionAudit.evaluative_turn_smuggling_refuted`
 

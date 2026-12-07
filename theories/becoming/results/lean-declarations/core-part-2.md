@@ -2879,6 +2879,21 @@ Definitions and types:
 
 </details>
 
+<a id="module-6d64497668d5"></a>
+
+<details>
+<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean`
+
+Imports: `LorentzianContinuumEmergence`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
 <a id="module-619dc251989d"></a>
 
 <details>

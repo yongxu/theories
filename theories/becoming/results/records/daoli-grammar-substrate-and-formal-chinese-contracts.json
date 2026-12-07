@@ -359,7 +359,7 @@
         "CognitiveGrammarAlignment.authorized_channel_overlap_wall",
         "CognitiveGrammarAlignment.user_task_15_overlap_witness"
       ],
-      "sha256": "f4a5e190273a17b4dc2f033864e5dc51a39b0159c8ac52e3d4c75ce87b064165"
+      "sha256": "892b573b52030e8f5bbe8f2edd7d88534d4d492f781bbdfd6311b3cd43b997c3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
@@ -370,7 +370,7 @@
         "CognitiveGrammarAlignment.exactGrammarLaw_paramIndep",
         "CognitiveGrammarAlignment.machiavellian_exact_grammar_witness"
       ],
-      "sha256": "97d5e546bb2afbc0ca65a593810aadfa8da8c3270a3e691d3831aac790f6d51f"
+      "sha256": "0597c058241c71d79d2d629e182447f074e963b6b9c0e94d452bd51970862798"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/SymbolicFlow.lean",
@@ -495,7 +495,7 @@
         "CognitiveGrammar.live_revision_preserves_firewall1",
         "CognitiveGrammar.live_revision_preserves_firewall2"
       ],
-      "sha256": "8e9e8d73e15f3a915c58e081c36cf699a9578ec83f14b9dbbbf0344791815270"
+      "sha256": "2fa6682c2c8a7d14a01d7d74d9d5963e32798c7c372f9de0e399b591fdd07cbf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Metatheory.lean",
@@ -507,7 +507,7 @@
         "CognitiveGrammar.wall3_k6b_fw2_gate_independent",
         "CognitiveGrammar.wall3_k6c_wall4_gate_independent"
       ],
-      "sha256": "983671cdde4b86f68eb6f678f88150540b007a1e848908140df4e90fdd77b9ec"
+      "sha256": "9cf5c48a7810ed9b4677559430ddb5fdc85236c76107d7f4e6fda5d975ba5ef8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ParametricFiber.lean",
@@ -548,7 +548,7 @@
         "CognitiveGrammar.Reach.refl",
         "CognitiveGrammar.Reach.step"
       ],
-      "sha256": "f526b5ec89dcb6dbe0ac429f54a46b14ee93eb4547e4e72f9c3f8b7d56d485ea"
+      "sha256": "890fe5ec03bf78cef97ae8ea633464a96e58f8f488089aee7debb73fd3a80e4e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
@@ -611,7 +611,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d13f9f72e121308319e54c0cac6cfbde3c38a68c9a7e9897b264a121a2dccdff"
+      "sha256": "4c244acf7bfb0c7d35f65c9d5f80825dd6d9f25d43edc473a012ecc7929dec32"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
@@ -622,6 +622,21 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
       "sha256": "71fc16fcd1665a335af2dd8bfa5eb1ec4c51d9088a64166af1daf188ae47f671"
+    },
+    {
+      "path": "experiments/cgg-empirical-falsification/README.md",
+      "role": "counterexample",
+      "sha256": "3ad74655dac88786475aae9bc93973e19cfbf936e7b246fa0f1db771fe3a7a0d"
+    },
+    {
+      "path": "experiments/cognitive-grammar-alignment/README.md",
+      "role": "integration",
+      "sha256": "4fc0bd3ab40fdbc5e29ffde3bca75422ecd05545fff898be9ff4fc8cb9f2d063"
+    },
+    {
+      "path": "experiments/formal-chinese-contract/README.md",
+      "role": "integration",
+      "sha256": "24ec0a8821a86de153b53d4806fa7db0a6dc3235113deae237e08b9efca6f914"
     }
   ],
   "proof_bindings": [

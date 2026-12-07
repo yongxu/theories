@@ -131,7 +131,7 @@
       "kind": "scope"
     },
     {
-      "en": "The backward walk listing has length at most Δ^n under the in-degree bound. A sharper nonbacktracking upper bound for symmetric webs and a coupling with a tree remain open here. For the full binary tree, see the sibling tree record for the degree-two specialization.",
+      "en": "The backward walk listing has length at most Δ^n under the in-degree bound. This record gives neither a sharper nonbacktracking upper bound for symmetric webs nor a coupling with a tree. For the full binary tree, see the sibling tree record for the degree-two specialization.",
       "kind": "scope"
     },
     {

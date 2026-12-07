@@ -238,6 +238,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/test_computational_arrow_tampers.py",
       "role": "provenance",
       "sha256": "3450b11e6c0f0c73557c401f1b4d5516b0b84d95a05d5f5f1298faabba5cbbf2"
+    },
+    {
+      "path": "experiments/computational-arrow-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "625232a0efc1e274d546ecb0441c85db5b566adeed0b1d3af890e2facddf3f77"
     }
   ],
   "proof_bindings": [

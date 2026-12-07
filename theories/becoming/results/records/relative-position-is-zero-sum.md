@@ -32,7 +32,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That a race for relative position produces joint excess: that is a premise of the join, not derived from the counting law or from any race dynamic.
+- That a race for relative position produces joint excess: that is a premise of the join, drawn neither from the counting law nor from any race dynamic.
 - That any actual part depends on what its race draws down: for the present race this is the empirical premise the opening calls the entangled Earth.
 - Positions read as ranks or shares, several shared conditions with different needs, or the dynamics by which parts race.
 - **Counterexample:** Gated renewal is needed for the end to last: in Restored a renewer that requires nothing gives at the race's end; the race ends the part, greatest at every step, at its end (through Flow.ends_at_race_end), and the renewal restores it from the next step on (Restored.returns). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/RelativePosition.lean)

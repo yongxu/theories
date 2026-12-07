@@ -37,7 +37,7 @@
   ],
   "does_not_show": [
     {
-      "en": "That any goal passes across a descent: the condition is not derived from descent.",
+      "en": "That any goal passes across a descent: the condition is supplied alongside descent.",
       "zh": "任一目标跨降而传：此条件不由降推出。",
       "kind": "non-implication"
     }

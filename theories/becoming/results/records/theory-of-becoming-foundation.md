@@ -5,7 +5,7 @@
 
 `theory-of-becoming-foundation` · **open** · target · F01 · [record](theory-of-becoming-foundation.json) · [register](../../../../RESULTS.md)
 
-> Target: the deductive necessity of Becoming as a whole, with no added substantive axiom: formally, every central law over every law of exchange; philosophically, its determinations as moments of one unfolding; generation, persistence, degeneration, dissolution, life, evolution, evaluation within it.
+> Target: the deductive necessity of Becoming as a whole, with zero added substantive axioms: formally, every central law over every law of exchange; philosophically, its determinations as moments of one unfolding; generation, persistence, degeneration, dissolution, life, evolution, evaluation within it.
 
 <a id="progress--已接通"></a>
 ## Progress

@@ -340,7 +340,7 @@ theorem cleanS1_comb_seq {a b : CGGExpr}
 
 theorem firewall2_param_indep_not_entails {D : Type u} {V : Type v}
     (law : D → V → Prop) (target : D → V → Prop)
-    (hind : ParamIndep law) {d : D} {v v0 : V}
+    (hind : Becoming.Kernel.Modal.ParamIndep law) {d : D} {v v0 : V}
     (hwit : law d v) (hcounter : ¬ target d v0) :
     ¬ (∀ d' v', law d' v' → target d' v') :=
   Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep hind hwit hcounter
@@ -1177,7 +1177,7 @@ theorem wall3_k6b_fw2_gate_independent :
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k6b = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
     (∀ (D : Type u) (V : Type v) (law target : D → V → Prop),
-      ParamIndep law → ∀ (d : D) (v v0 : V), law d v → ¬ target d v0 →
+      Becoming.Kernel.Modal.ParamIndep law → ∀ (d : D) (v v0 : V), law d v → ¬ target d v0 →
       ¬ (∀ d' v', law d' v' → target d' v')) := by
   refine ⟨?_, fun _ _ law target hInd _ _ _ hWit hCounter =>
     Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep hInd hWit hCounter⟩

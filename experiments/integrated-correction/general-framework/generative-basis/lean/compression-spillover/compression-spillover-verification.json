@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T210718.125091Z",
+  "utc": "20261207T113531.754982Z",
   "frozen_and_hotspots_untouched": true,
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) pure 0-axiom (`[]`) Init-only L1 Lean 4 package for Row `CS1` (`CompressionSpillover`: PrefixAndCapacityObstruction, FiberSpilloverGenesis, FourPhaseRegimes, EvaluativeBoundaryAndSynthesis, and root barrel). Formalizes finite-prefix separator impossibility, bounded-capacity pigeonhole FiberSplit, O(1) vs |Code| >= K lower bounds, Core Fiber Spillover via Kernel.Modal.merged_reads_alike, strict ScopeLt widening beyond EndoRelevantAt, sharp carrying-margin threshold, shared-latent StandpointInvariant care, truncation-vs-spillover duality, four-phase scope genesis across a 6-role PhaseWorld, scarcity/stealth/scaling de-generalization walls, ParamIndep evaluative boundary over SpilloverSystem, and architectural surface re-gating. Limitations & Failure Walls (Rule 2): empirical correspondence with real neural networks or biological systems is outside the proof; finite prefixes never certify permanent irrelevance (`验 ⊭`); dynamics never entail ethical choices (`独 ⊭`); spillover fails under scarcity, stealth extraction, and scaling reversal.",
@@ -18,8 +18,8 @@
     "CompressionSpillover": "compression-spillover/CompressionSpillover.lean"
   },
   "source_sha256": {
-    "CompressionSpillover.PrefixAndCapacityObstruction": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e",
-    "CompressionSpillover.FiberSpilloverGenesis": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec",
+    "CompressionSpillover.PrefixAndCapacityObstruction": "5598a6311d131470a3e8ff031fde0216d12a32dec5cce04b78d3d673c2697fd8",
+    "CompressionSpillover.FiberSpilloverGenesis": "12254bad6e2ff063cedee19e75de2807f2c637ffea5b2e78aaab5f7f91b63f49",
     "CompressionSpillover.FourPhaseRegimes": "43a150fe0d63857ec5b26227259a18b64da1cefc26c936ad549cd444fa5445bc",
     "CompressionSpillover.EvaluativeBoundaryAndSynthesis": "d5126212833437aa996d9a64d80aac5d64e03063db20aad74d8e49d750ac719d",
     "CompressionSpillover": "1dd7f2e9d0d7d7f8d48d04c59b952719497c357e9f30d95bf46cfc2f4a2686a1"
@@ -27,7 +27,7 @@
   "modules": {
     "CompressionSpillover.PrefixAndCapacityObstruction": {
       "file": "compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
-      "sha256": "33e8307ef4ef05f0c84c0d05a337ad1c443ce8c899d5fe0c200efeffe0636c7e",
+      "sha256": "5598a6311d131470a3e8ff031fde0216d12a32dec5cce04b78d3d673c2697fd8",
       "axiom_policy": "zero-axiom-all-constants (Init-only L1, strictly [] across every authored and compiler constant; zero transitive Mathlib)",
       "header_imports": [
         "Becoming.FinitePrefixFirewall",
@@ -38,10 +38,10 @@
         "Init",
         "ScopeOrderFormation.EndogenousOrder"
       ],
-      "transitive_import_count": 662,
-      "total_env_constants": 30,
+      "transitive_import_count": 663,
+      "total_env_constants": 29,
       "authored_theorem_count": 11,
-      "authored_def_and_type_count": 4,
+      "authored_def_and_type_count": 3,
       "compiler_helper_count": 15,
       "authored_theorems": {
         "CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification": [],
@@ -57,7 +57,6 @@
         "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero": []
       },
       "authored_defs": {
-        "CompressionSpillover.PrefixAndCapacityObstruction.FiberSplit": [],
         "CompressionSpillover.PrefixAndCapacityObstruction.HasExtractionWithin": [],
         "CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix": [],
         "CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace": []
@@ -67,7 +66,7 @@
     },
     "CompressionSpillover.FiberSpilloverGenesis": {
       "file": "compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
-      "sha256": "f7f911096f727e3c25212a89116351b24a210b7a055018d3ae5ebe9f2b1c88ec",
+      "sha256": "12254bad6e2ff063cedee19e75de2807f2c637ffea5b2e78aaab5f7f91b63f49",
       "axiom_policy": "zero-axiom-all-constants (Init-only L1, strictly [] across every authored and compiler constant; zero transitive Mathlib)",
       "header_imports": [
         "Becoming.Boundaries",
@@ -77,7 +76,7 @@
         "Init",
         "ScopeOrderFormation.WideningAndFirewall"
       ],
-      "transitive_import_count": 664,
+      "transitive_import_count": 665,
       "total_env_constants": 40,
       "authored_theorem_count": 13,
       "authored_def_and_type_count": 11,
@@ -127,7 +126,7 @@
         "Init",
         "ScopeOrderFormation.EndogenousOrder"
       ],
-      "transitive_import_count": 665,
+      "transitive_import_count": 666,
       "total_env_constants": 195,
       "authored_theorem_count": 33,
       "authored_def_and_type_count": 84,
@@ -272,7 +271,7 @@
         "ScopeOrderFormation.EndogenousOrder",
         "ScopeOrderFormation.WideningAndFirewall"
       ],
-      "transitive_import_count": 666,
+      "transitive_import_count": 667,
       "total_env_constants": 80,
       "authored_theorem_count": 26,
       "authored_def_and_type_count": 24,
@@ -346,7 +345,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 667,
+      "transitive_import_count": 668,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -358,7 +357,7 @@
     }
   },
   "authored_theorems": 83,
-  "authored_declarations": 206,
-  "total_env_constants": 345,
+  "authored_declarations": 205,
+  "total_env_constants": 344,
   "authored_axioms": []
 }

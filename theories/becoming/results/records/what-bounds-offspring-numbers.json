@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "Selection on offspring number itself is its spread over pairs, never negative; offspring numbers are bounded by what is given and taken; a lineage within a family dissipated on ends within its stock, so its transmission must lower offspring number by more than selection raises it.",
+    "en": "Selection on offspring number itself is its spread over pairs, always at least zero; offspring numbers are bounded by what is given and taken; a lineage within a family dissipated on ends within its stock, so its transmission must lower offspring number by more than selection raises it.",
     "zh": "对后代数本身的选择即其在各对上的离散，从不为负；后代数受给予与所取之量约束；被耗散的族内的世系在其存量内终止，故其传递对后代数的降低必超过选择的升高。"
   },
   "laws": [

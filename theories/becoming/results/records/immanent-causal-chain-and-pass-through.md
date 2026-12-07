@@ -77,6 +77,7 @@ Operationalizes Ren's 2 December immanent causal flow anchor: minds, species, mo
 | proof | [ImmanentChainDynamics.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/ImmanentChainDynamics.lean) | `«通链定量».«深层透传与退化崩塌二分»`, `«通链定量».«语境切换与主动私探定量分离»`, `«通链定量».«短视不可共济»`, `«通链定量».«长视共济与分岔并存»`, `«通链定量».«高阶对称收敛与分岔律»`, `«通链定量».«定量内在因果通链总纲»` |
 | receipt | [immanent-chain-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/immanent-chain-verification.json) | — |
 | counterexample | [test_immanent_chain_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/immanent-chain/test_immanent_chain_tampers.py) | — |
+| counterexample | [RESULTS.md](../../../../experiments/immanent-causal-chain-lab/RESULTS.md) | — |
 
 Aliases: `«通链».«内在因果通链总定理»`, `«通链».«生灵不可一维排序»`, `«通链定量».«定量内在因果通链总纲»`
 

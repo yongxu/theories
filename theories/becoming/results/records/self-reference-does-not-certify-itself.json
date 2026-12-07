@@ -79,7 +79,7 @@
       "kind": "scope"
     },
     {
-      "en": "That a carrying reflexive for every value is transitive: strict to tolerant carries every value to itself, established to unsettled and unsettled to absent, but not established to absent.",
+      "en": "That a carrying reflexive for every value is transitive: strict to tolerant carries every value to itself, established to unsettled and unsettled to absent, but fails to carry established to absent.",
       "zh": "对每个值自反的承载是传递的：由严到宽使每个值自承载，已定到未定、未定到缺失皆承载，已定到缺失却不承载。",
       "kind": "non-implication",
       "witness": "Generative.ReflectiveIdentity.reflexive_assessment_can_fail_composition"

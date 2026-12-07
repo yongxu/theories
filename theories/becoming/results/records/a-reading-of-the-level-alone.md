@@ -36,7 +36,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That any actual selection, reward, judge, market or training run meets these premises, or that what it does when a level is marked is one fixed correction: the response is handed in, not derived.
+- That any actual selection, reward, judge, market or training run meets these premises, or that what it does when a level is marked is one fixed correction: the response is handed in.
 - Anything of a reading that reads more than the level (the way, the step, or the levels before), of a marking that marks the start's level beyond the three facts of readBy, which hold of every marking, or of a correction that takes effect at the step from the marked level: the pair's step has the one-step lag built in, and on Twelve the two stated levels (ten, then four) are all that is stated of it. Witness: `Becoming.LevelAlone.Twelve.level_at_five_six`.
 - That the earliest marking's being in time makes a later one too late: only that where the marking of every level other than the start's fails, every marking silent at the start's level fails.
 - The form in the use where the level may rise: it is stated only under the premises from which the level never rises.

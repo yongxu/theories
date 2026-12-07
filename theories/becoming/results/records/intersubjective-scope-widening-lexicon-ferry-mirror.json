@@ -9,7 +9,7 @@
   "family": "F05",
   "reviewed_at_utc": "2026-12-06T21:44:22+00:00",
   "statement": {
-    "en": "Proves that role-symmetric harm predicates cannot erase underlying channel fiber splits, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2)."
+    "en": "Proves that underlying channel fiber splits survive every role-symmetric harm predicate, formalizes bounded aesthetic headroom ferrying (`AestheticHeadroomFerry`), separates dyadic echo traps from triangulated open mirrors, establishes pairwise non-redundancy across five anti-capture walls, and bridges unified cross-package co-language scope. (IntersubjectiveScopeWidening: 6 verified Lean files, 117 authored theorems, 365 authored definitions and types under Lean v4.30.0-rc2)."
   },
   "laws": [
     {
@@ -202,7 +202,7 @@
         "IntersubjectiveScopeWidening.semantic_symmetry_choice_fork",
         "IntersubjectiveScopeWidening.swapAB_involutive"
       ],
-      "sha256": "63f56f50c9eface94804d0bd7cfeb78d1fa6e5f915c187645b0e738c0b464ec1"
+      "sha256": "27bbd2a8f9e6c5ee0064c733851a3eab54c4b34d727af12d8113d2d6c3878a99"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening/AestheticHeadroomFerry.lean",
@@ -297,7 +297,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/intersubjective-scope-widening-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "273eabd3a2fe756e4ac65d8752c047e73289ef58cde6950c62825d8f2371293c"
+      "sha256": "693027e82bb76a2c2cfa4e9ca5aaa644acc44b2c99de965fc56671b5c7d30706"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/check_intersubjective_scope_widening.py",
@@ -308,6 +308,11 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/test_intersubjective_scope_widening_tampers.py",
       "role": "provenance",
       "sha256": "8601fcd7d08b2fe2059b83a1c113cd0a898c74eced5022a4df3c8fc67bdce4b5"
+    },
+    {
+      "path": "experiments/real-llm-colanguage-trial/RESULTS.md",
+      "role": "integration",
+      "sha256": "9533768838f4df9258a4e2c3775cd73e9feb1ad956c6d22849615703253e1449"
     }
   ],
   "proof_bindings": [

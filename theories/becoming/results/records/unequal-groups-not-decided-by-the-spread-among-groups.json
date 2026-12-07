@@ -26,7 +26,7 @@
       ]
     },
     {
-      "en": "Each unit kept giving two to every other member of its group at a cost of one to its keeper (K = 3, q = 2, nothing coming back to the keeper alone): with the keepers together the whole selects for keeping, and with each keeper alone, where a member's group total goes with its group's mean half as steeply, it selects against keeping.",
+      "en": "Each unit kept giving two to every other member of its group at a loss of one to its keeper (K = 3, q = 2, nothing coming back to the keeper alone): with the keepers together the whole selects for keeping, and with each keeper alone, where a member's group total goes with its group's mean half as steeply, it selects against keeping.",
       "zh": "每留一单位，其组每一他成员得二，保留者净付一（K = 3，q = 2，无所独返于保留者）：保留者同组则整体选留，每保留者独处、成员之组总量随其组均值之斜率减半，则整体之选择逆于保留。",
       "declarations": [
         "Becoming.SelectionLevels.Sized.togetherOffspring",

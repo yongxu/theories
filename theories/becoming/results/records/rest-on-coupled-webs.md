@@ -5,7 +5,7 @@
 
 `rest-on-coupled-webs` · **recorded-checked** · theorem · F01 · [record](rest-on-coupled-webs.json) · [register](../../../../RESULTS.md)
 
-> For finitely many coupled conditions within a band under mutual support, a run comes to rest, and each condition's point of no return, given the others, is exact and does not rise as any other level rises.
+> For finitely many coupled conditions within a band under mutual support, a run comes to rest; each condition's point of no return, given the others, is exact and does not rise as any other level rises.
 
 <a id="laws--规律"></a>
 ## Laws

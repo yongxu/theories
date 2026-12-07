@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-28T23:26:33+00:00",
   "statement": {
-    "en": "On 240 English statements written and blind-coded by two model families, no negative combined author-coder interaction was detected for referents planted in the coder's own text (+0.02, CI [-0.05, +0.08]); one family's coder lists more excess in faithful texts (+0.16); LLM-coded, provisional.",
+    "en": "On 240 English statements written and blind-coded by two model families, the combined author-coder interaction for referents planted in the coder's own text was +0.02 (CI [-0.05, +0.08]), an interval spanning zero; one family's coder lists more excess in faithful texts (+0.16); LLM-coded, provisional.",
     "zh": "两个模型族各写各盲编 240 句英文陈述，各编己文与他文：于编码者己文之植入，未检出作者与编码者之负向合并交互（+0.02，区间 −0.05 至 +0.08）；一族之编码者于忠实之句列多余所指更多（+0.16）；大模型编码，暂定。"
   },
   "hypotheses": [

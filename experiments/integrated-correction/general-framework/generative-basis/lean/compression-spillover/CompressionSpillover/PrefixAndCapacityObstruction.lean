@@ -45,10 +45,10 @@ universe u v w x
 
 /-! ## 1. Fiber Split & Finite-Prefix Separator Impossibility -/
 
-/-- A predicate `P : S → Prop` splits a fiber of `q : S → Q` when two states sharing the same
-compressed summary `q x = q y` disagree on `P`. -/
-def FiberSplit {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop) : Prop :=
-  ∃ x y, q x = q y ∧ P x ∧ ¬ P y
+-- Net-subtraction cleanup (Rule 4): redundant local `def FiberSplit` removed in favor
+-- of existential fiber-splitting witnesses inlined directly below, preserving line
+-- anchors across `PrefixAndCapacityObstruction` and downstream callers.
+-- (`FiberSplit q P := ∃ x y, q x = q y ∧ P x ∧ ¬ P y`)
 
 /-- **Theorem 1.1 (`finite_prefix_refutes_exact_oneWay_separator`, `0` axioms):**
 Whenever two traces/agents `tr₁, tr₂ : Tr` agree on `prefixOf T` while `OneWay tr₁` and
@@ -151,11 +151,11 @@ theorem bounded_capacity_forces_regime_fiberSplit
     (hSep : ∀ p₁ p₂, p₁ ∈ profiles → p₂ ∈ profiles → p₁ ≠ p₂ →
       ∃ c : Ctx, live c p₁ ∧ ¬ live c p₂) :
     (¬ ∀ p₁ p₂, p₁ ∈ profiles → p₂ ∈ profiles → q p₁ = q p₂ → p₁ = p₂) ∧
-    (∃ c : Ctx, FiberSplit q (live c)) ∧
+    (∃ c : Ctx, ∃ x y, q x = q y ∧ live c x ∧ ¬ live c y) ∧
     ¬ Kernel.Modal.ExactSummary live q := by
   have hNotInj : ¬ ∀ p₁ p₂, p₁ ∈ profiles → p₂ ∈ profiles → q p₁ = q p₂ → p₁ = p₂ :=
     fun hInj => no_injective_into_shorter_list hDist q hCover hInj hShort
-  have hSplit : ∃ c : Ctx, FiberSplit q (live c) := by
+  have hSplit : ∃ c : Ctx, ∃ x y, q x = q y ∧ live c x ∧ ¬ live c y := by
     cases profiles with
     | nil => exact absurd hShort (Nat.not_lt_zero _)
     | cons p₀ rest =>

@@ -5,7 +5,7 @@
 
 `rest-from-a-finite-reading` · **recorded-checked** · theorem · F01 · [record](rest-from-a-finite-reading.json) · [register](../../../../RESULTS.md)
 
-> Read off configurations a list holds, an amount that does not rise falls strictly at most as often as the list is long, over any amounts: no least loss, Archimedean property, totality or decision. Falls that recur need a reading no list holds.
+> Read off configurations a list holds, an amount steady or falling falls strictly at most as often as the list is long, over any amounts: no least loss, Archimedean property, totality or decision. Falls that recur need a reading no list holds.
 
 <a id="laws--规律"></a>
 ## Laws
@@ -26,7 +26,7 @@
 ## Does not show
 
 - How far the amount falls, or that it approaches any value: the law bounds how often it falls strictly.
-- That the configurations of any actual system are finitely many at the resolution an amount is read: finiteness is a premise (a list), not derived; physics supplies it where a bounded system has finitely many distinguishable states.
+- That the configurations of any actual system are finitely many at the resolution an amount is read: finiteness is a premise (a list), not a conclusion; physics supplies it where a bounded system has finitely many distinguishable states.
 - That a least loss is derived: it is made unnecessary where the reading is finite. With a decided total order the finitely many losses have a least one, but the law does not go through it.
 - **Counterexample:** Halving.stock_unlisted: the halving stock falls strictly at every step, and no list holds its values; with no list, the law gives nothing and the stock never rests (Halving.never_rests). [source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LeastLoss.lean)
 

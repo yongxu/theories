@@ -5,12 +5,12 @@
 
 `on-whom-the-loss-falls` · **recorded-checked** · theorem · F01 · [record](on-whom-the-loss-falls.json) · [register](../../../../RESULTS.md)
 
-> Borne by the shapers, a loss is a cost in the lever of shaping; borne by the others, a return. Borne by the others alone a lock stays closed with no reader of the loss; borne by the shapers past what the rule gives them, the share falls with no reader of it.
+> Borne by the shapers, a loss is a drag in the lever of shaping; borne by the others, a return. Borne by the others alone a lock stays closed with no reader of the loss; borne by the shapers past what the rule gives them, the share falls with no reader of it.
 
 <a id="laws--规律"></a>
 ## Laws
 
-1. Written as the capacity to shape the rule writes a cost and a return, a loss borne by the shapers adds to the others' count and one borne by the others to the shapers'. On the rule after shaping it adds to the cost, or to what comes back to the shapers alone; the rule favours them exactly where the cost with the loss is at most what comes back, or the cost at most what comes back with it. (`Becoming.PoolFromCourse.bear`, `Becoming.PoolFromCourse.borneStep`, `Becoming.PoolFromCourse.bear_shaped_shapers`, `Becoming.PoolFromCourse.bear_shaped_others`, `Becoming.PoolFromCourse.borne_by_shapers_favours_iff`, `Becoming.PoolFromCourse.borne_by_others_favours_iff`)
+1. Written as the capacity to shape the rule writes a drag and a return, a loss borne by the shapers adds to the others' count and one borne by the others to the shapers'. On the rule after shaping it adds to the drag, or to what comes back to the shapers alone; the rule favours them exactly where the drag with the loss is at most what comes back, or the drag at most what comes back with it. (`Becoming.PoolFromCourse.bear`, `Becoming.PoolFromCourse.borneStep`, `Becoming.PoolFromCourse.bear_shaped_shapers`, `Becoming.PoolFromCourse.bear_shaped_others`, `Becoming.PoolFromCourse.borne_by_shapers_favours_iff`, `Becoming.PoolFromCourse.borne_by_others_favours_iff`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
 2. Borne by the others alone, the joint selection raises the share under every favouring rule, so, under a share-readers' rule monotone in the share, a lock that is closed stays closed with no reader of the loss. Borne by the shapers past what the rule in force gives them, the share falls strictly, the shapers present. (`Becoming.PoolFromCourse.borne_by_others_raises`, `Becoming.PoolFromCourse.borne_falls`)
    - *Shared laws, by Lean dependency:* no shared law's anchor among the constants its declarations use.
@@ -20,7 +20,7 @@
 <a id="conditions--条件"></a>
 ## Conditions
 
-- Natural counts; selection multiplying each kind by what the rule in force gives it, the loss borne added as the capacity to shape the rule writes a cost and a return.
+- Natural counts; selection multiplying each kind by what the rule in force gives it, the loss borne added as the capacity to shape the rule writes a drag and a return.
 - Whom the loss falls on is supplied, as a function of the loss, which grows one a step.
 - For the lock staying closed: the share-readers' rule monotone in the share, favouring kept upward.
 
@@ -59,7 +59,7 @@ Reading (from recollection): liability and internalized externalities (a pollute
 - **formal-reuse**: [shaping-the-rule-selected-by-what-comes-back](shaping-the-rule-selected-by-what-comes-back.md). Reuses the rule after shaping, where it favours the shapers, and the strict fall of the share.
   - Output: The rule after shaping; the lever.
   - Input: The rule in force with the loss borne.
-  - Preserved conditions: The loss added as a cost or a return. [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean)
+  - Preserved conditions: The loss added as a drag or a return. [PoolFromCourse.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PoolFromCourse.lean)
 - **formal-reuse**: [a-pool-read-off-the-course](a-pool-read-off-the-course.md). Reuses closed, it stays closed, with no reader of the loss.
   - Output: A lock kept at every step.
   - Input: The selection with the loss borne by the others.

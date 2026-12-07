@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-25T17:52:00+00:00",
   "statement": {
-    "en": "For any family and any forms, imposing one code makes all agree in a step, keeps every exchange of formations and keeps no renaming that moves a form it gives: agreement from symmetry without a formation above the others.",
+    "en": "For any family and any forms, imposing one code makes all agree in a step, keeps every exchange of formations and breaks every renaming that moves a form it gives: agreement from symmetry without a formation above the others.",
     "zh": "对任意族与任意形式，施加一码一步使众一致，保持形成之一切交换，而不保持移动其所给之形之改名：无一形成居上而自对称得一致。"
   },
   "laws": [

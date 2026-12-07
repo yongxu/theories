@@ -25,7 +25,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That every becoming has a law or relation of exchange whose readings these are: discrete steps and natural-number amounts stay commitments of the representation.
+- That every becoming has a law or relation of exchange whose readings these are: the step-by-step form and natural-number amounts stay commitments of the representation.
 - Which law of exchange holds, or whether it meets the states the laws take.
 - The laws over the world's own relata where closure fails: there the rest is a relatum the laws count, a giver or a feeder.
 - The warrant of locality, on which reading requirement as necessary response rests: necessary response is the weakest local reading under which activity needs support (requirement-is-the-weakest-sound-reading); read as possible response, activity needing support fails.

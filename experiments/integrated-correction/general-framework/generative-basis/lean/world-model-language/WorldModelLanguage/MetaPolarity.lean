@@ -1,9 +1,11 @@
 import Init
+import Becoming.Kernel.Modal
 
 /-!
 # Meta-Polarity (`升` / `落` / `贯`), Residual Pass-Through, & Cross-Scale Packaging
 
-AI-written zero-axiom (`import Init`, `[]` axiom profile, `0` `sorry`) module formalizing the
+AI-written zero-axiom (`import Init
+import Becoming.Kernel.Modal`, `[]` axiom profile, `0` `sorry`) module formalizing the
 meta-polarity and cross-scale leg of `World ↔ Neural ↔ Language`:
 
 1. **Shared Foundations (`Section 0`):** Relational invariance (`Closed`, `FiberRel`, `FiberSplit`),
@@ -30,7 +32,8 @@ meta-polarity and cross-scale leg of `World ↔ Neural ↔ Language`:
    and the `[]`-axiom `ThreeLayerWitness`).
 
 Scope note: models discrete finite/recursive state carriers over `Nat`/`Int`/`Bool`; continuous measure
-spaces and ungrounded empirical claims lie outside this `import Init` module.
+spaces and ungrounded empirical claims lie outside this `import Init
+import Becoming.Kernel.Modal` module.
 -/
 
 namespace WorldModelLanguage.MetaPolarity
@@ -45,9 +48,7 @@ def Closed {S : Type u} (R : S → S → Prop) (P : S → Prop) : Prop :=
 def FiberRel {S : Type u} {Q : Type v} (π : S → Q) (x y : S) : Prop :=
   π x = π y
 
-/-- A predicate `K` splits a fiber of `π` when two merged states disagree on `K`. -/
-def FiberSplit {S : Type u} {Q : Type v} (π : S → Q) (K : S → Prop) : Prop :=
-  ∃ x y, π x = π y ∧ K x ∧ ¬ K y
+-- Fiber split property removed from local namespace (Rule 4 net subtraction; use existential witnesses directly).
 
 /-- Labeled transition process `P` over state carrier `S` and action type `A`. -/
 structure Process (S A : Type) where
@@ -135,9 +136,7 @@ theorem Certificate.viable {S A : Type} {P : Process S A} {guard K : S → Prop}
     | cons hStep _ ih => exact ih (cert.closed _ _ _ hStep hx)
   exact cert.within t (recK tr hs)
 
-/-- Parameter independence (`ParamIndep`) for `独 ⊭`. -/
-def ParamIndep {D : Type u} {V : Type v} (law : D → V → Prop) : Prop :=
-  ∀ d v v', law d v → law d v'
+-- `ParamIndep` folded directly onto `Becoming.Kernel.Modal.ParamIndep`.
 
 /-- Unrestricted orientation over a boolean significance domain. -/
 def Unrestricted (sig : Bool → Prop) : Prop :=
@@ -1786,7 +1785,7 @@ theorem not_viable_misaligned : ¬ Viable coupledProc coupledGuard (false, 1) :=
   exact Nat.not_succ_le_zero 0 (hv (false, 0) (Reach.of_step (a := ()) rfl))
 
 theorem coupled_fiber_split :
-    FiberSplit naiveProj (Viable coupledProc coupledGuard) :=
+    ∃ x y, naiveProj x = naiveProj y ∧ Viable coupledProc coupledGuard x ∧ ¬ Viable coupledProc coupledGuard y :=
   ⟨(true, 1), (false, 1), rfl, viable_aligned, not_viable_misaligned⟩
 
 theorem naive_packaging_refutes_soundness :
@@ -1800,7 +1799,8 @@ theorem naive_packaging_refutes_soundness :
 
 theorem fiberSplit_persists_up_tower {S Q₁ Q₂ : Type}
     {π₁ : S → Q₁} {π₂ : Q₁ → Q₂} {K : S → Prop}
-    (hSplit : FiberSplit π₁ K) : FiberSplit (fun s => π₂ (π₁ s)) K :=
+    (hSplit : ∃ x y, π₁ x = π₁ y ∧ K x ∧ ¬ K y) :
+    ∃ x y, π₂ (π₁ x) = π₂ (π₁ y) ∧ K x ∧ ¬ K y :=
   let ⟨x, y, hEq, hKx, hNotKy⟩ := hSplit
   ⟨x, y, congrArg π₂ hEq, hKx, hNotKy⟩
 

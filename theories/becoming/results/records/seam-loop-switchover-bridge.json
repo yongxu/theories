@@ -13,7 +13,7 @@
   },
   "laws": [
     {
-      "en": "When a detector-branched Run triggers an admissible upgrade paying switchDraw across SwitchoverHandoffGate, the executed controller trace remains in switchoverClosedProcess Viability.Kernel, recovering SeamLoop at switchDraw := 0.",
+      "en": "When a detector-branched Run triggers an admissible upgrade drawing switchDraw across SwitchoverHandoffGate, the executed controller trace remains in switchoverClosedProcess Viability.Kernel, recovering SeamLoop at switchDraw := 0.",
       "declarations": [
         "Becoming.SeamLoopSwitchoverBridge.switchoverStep_upgrade_inv",
         "Becoming.SeamLoopSwitchoverBridge.trace_zeroSwitchDraw_iff_epoch",
@@ -64,7 +64,7 @@
     "en": "Promoted into 0-axiom Init-only core closure on Lean v4.30.0-rc2 (becoming-checks/20261127T021500.926859Z): 8 theorems, 16 declarations, 0 nonempty axioms, 0 market words."
   },
   "next_delta": {
-    "en": "Human read by Ren; couple costed switchover budgets to dynamic endpoint reprobing."
+    "en": "Human read by Ren; couple bounded switchover draws to dynamic endpoint reprobing."
   },
   "correspondence": {
     "en": "Reading: unifies SeamLoop executed-run safety with OpenEndedComposition switchover draws."

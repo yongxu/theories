@@ -5,7 +5,7 @@
 
 `becoming-finite-horizon` · **recorded-checked** · theorem · F01 · [record](becoming-finite-horizon.json) · [register](../../../../RESULTS.md)
 
-> In the renewable process, and with feedback in the support-gated law, no finite prefix decides whether drawing renews or consumes.
+> In the renewable process, and with feedback in the support-gated law, every finite prefix leaves open whether drawing renews or consumes.
 
 <a id="laws--规律"></a>
 ## Laws

@@ -29,7 +29,7 @@
 <a id="does-not-show--未表明"></a>
 ## Does not show
 
-- That the configurations of any actual system are finitely many at the resolution its total is read: finiteness is a premise (a list), not derived.
+- That the configurations of any actual system are finitely many at the resolution its total is read: finiteness is a premise (a list), not a conclusion.
 - The other natural-number laws of flows, webs and worlds over any amounts (needs, support, gain, loops): only the rest theorem and the law of one step on which it turns are stated here.
 - That a least loss is derived: where the reading is finite none is needed; where it is not, as along an amount falling at every step (Pass), the world need not rest.
 - How soon the world rests, or naming the step: that is a principle of omniscience (World.lpo_of_finite_ends), and the law bounds how often the total falls strictly by the list's length, not when.

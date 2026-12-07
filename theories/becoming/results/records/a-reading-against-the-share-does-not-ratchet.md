@@ -5,7 +5,7 @@
 
 `a-reading-against-the-share-does-not-ratchet` · **recorded-checked** · theorem · F01 · [record](a-reading-against-the-share-does-not-ratchet.json) · [register](../../../../RESULTS.md)
 
-> Where the rule is read against the share and selection under a favouring rule does not lower the share, along a course whose rules favour the rule read at a later reading step is not above the rule read at an earlier one: the rise the lock rests on does not form.
+> Where the rule is read against the share and selection under a favouring rule leaves the share at or above where it stood, along a course whose rules favour the rule read at a later reading step is at or below the rule read at an earlier one: the rise the lock rests on does not form.
 
 <a id="laws--规律"></a>
 ## Laws

@@ -150,7 +150,8 @@
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge"
+        "GravityAttractionBridge",
+        "LorentzianContinuumEmergence"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -195,7 +196,8 @@
         "QuantumFrontierFoundations",
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge"
+        "GravityAttractionBridge",
+        "LorentzianContinuumEmergence"
       ]
     },
     "L1-L3-constructive": {
@@ -286,6 +288,7 @@
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
         "CausalMetricEquivalence",
+        "CausalContinuumPreGeometry",
         "FallibleInquiry",
         "RenewalBridge"
       ],
@@ -376,6 +379,7 @@
         "EvaluativeLegitimacy",
         "RemainingFormalClosures",
         "CausalMetricEquivalence",
+        "CausalContinuumPreGeometry",
         "Becoming.FallibleInquiry",
         "RenewalBridge"
       ],

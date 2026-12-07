@@ -10,7 +10,7 @@
   "family": "F01",
   "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
   "statement": {
-    "en": "A rule that never reads the fast level is unreached and loses what it merges; a fast difference reaches a rule only at a reading step. Given two values, a stretch of L steps fixes every pair of held courses with at most N states exactly when L ≥ 2N − 1.",
+    "en": "A fast difference reaches a rule only at a reading step; a rule that never reads the fast level is unreached and loses what it merges. Given two values, a stretch of L steps fixes every pair of held courses with at most N states exactly when L ≥ 2N − 1.",
     "zh": "从不读快层的规则不被触及，并失去它所合并者；快层的差别只在读取之步触及规则。给定两个值，L 步的段落确定每对至多 N 个状态的持守进程，恰当 L ≥ 2N − 1。"
   },
   "laws": [
