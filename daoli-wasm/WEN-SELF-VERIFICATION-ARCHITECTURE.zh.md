@@ -1,0 +1,185 @@
+# 统一「文 3.0 · 双镜栈」自我验证与自举架构设计及 `M0–M5` 路线图
+
+> **英文代号：** `Unified Wen 3.0 · Dual-Mirror Stack`（`WEN6` 史诗架构总纲）  
+> **上游契约：** [`_process/FULL-PICTURE-CONTRACT.md`](../_process/FULL-PICTURE-CONTRACT.md) §1.5 · [`DAOLI-WEN-FULL-MAP.zh.md`](../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md) · [`DESIGN.md`](DESIGN.md) · [`STEP6A.md`](STEP6A.md) · [`STEP6B.md`](STEP6B.md) · [`README.md`](README.md) · [`tools/lean_to_dcert/README.md`](../tools/lean_to_dcert/README.md)  
+> **看板认领：** `_process/board/rows/WEN6.md`（任务行 `WEN6`）  
+> **境界与诚实声明（[`AGENTS.md`](../AGENTS.md) 规则 1、2）：** 本文区分 **(a) `HC-TRAIN-154` 实仓已核验基线** 与 **(b) `WEN6` `M0–M5` 设计契约**。任何有限测试与自举不动点均受 **`验 ⊭`**（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 **`独 ⊭`**（`ParamIndep`）约束；零命中语料条目保持 `unmapped_yet`（`依然未知`，如 `如`），绝不妄断为 `死字`。
+
+---
+
+## 一、`HC-TRAIN-154` 实仓精确基线
+
+截至 `HC-TRAIN-154`（`main @ 23c0a5ceb9`），全栈「文」与形式内核已站稳在以下可复现基线之上：
+
+| 维度 | 实测精确基线（`HC-TRAIN-154`） | 核验来源 |
+|---|---|---|
+| **Lean 4 核心收束** | **`618` closure / `596` core / `28,517` 定理**（`27,355` core 定理、`40,617` 声明、`0` 核心公理，`v4.30.0-rc2`） | `U4C` (`HC-TRAIN-153`) 核心回执 `20261207T135142.020061Z`、[`README.zh.md`](../README.zh.md) |
+| **算析拓域覆盖** | **`148/148` 活跃扩展域**（`106` Mathlib + `42` 非 Mathlib；`41` `bridges-domain`；`0` compat-alias 空壳、`0` 遗留桥、`0` 重复原语 `1/0/0` 棘轮、`0` 过期回执） | `CFP11C` (`HC-TRAIN-154`)、看板 `HC1` |
+| **Lean → `DCERT\x01` 带外普查** | **`2,271 / 2,287` = `99.3%`**（精确 `99.30%` 总目标；扣除 `1` 项 `OperationalSpace.Base` `lean_checked_std3_cited`，`0`-公理 `Init` 目标为 `2,271 / 2,286 = 99.34%`，`13/14` 核心模块 `100.0%`；剩余 `15` 项均在 `Becoming.DoubleKernel` 且仅因冻结核 `budget` 超限，`nat_depth / k_like / struct_eta / proj / nested_ind / string_lit / other` 全部为 **`0`**） | [`experiments/wall3-fixed-point/lean-dcert-census.json`](../experiments/wall3-fixed-point/lean-dcert-census.json)、`FC1A` |
+| **`WEN5` 自举执行不动点** | **`wen-stage2.wasm == wen-stage3.wasm` 比特级精确一致，体积 `112,967 B`（`0` WASM 导入）**；单序无标古典「文」（`一动`）× 诚实 WASM 底层分界；`245/245` Cargo 测试 + `16/16` 内环 WASM 阶段全绿 | `WEN5`（`HC-TRAIN-146`）、[`daoli-wasm/wen-compiler/`](wen-compiler/main.wen) |
+| **冻结 Rust `daoli-kernel` v1.1** | **`daoli_kernel_wasm.wasm` 体积 `178,251 B`（`0` 导入、`0` 浮点）**，**SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`**（`18a4c3069ffa82d0...`）；`#![no_std]` + `#![forbid(unsafe_code)]`、`0` 外部 crate；`12` 个 `.rs` 源码共 `6,309` 行 | [`daoli-kernel/src/lib.rs`](crates/daoli-kernel/src/lib.rs)、[`STEP6B.md`](STEP6B.md) |
+| **现有独立裁判与伴侣形式化** | `daoli-goal`（`641` 行 `#![no_std]`，仅依 `daoli-kernel`，不依 `daoli-elab`）；`daoli-elab`（Rust 三表面细化 + LCF 策略 + `daoli-smt` 只读预言机）；[`KernelSoundness.lean`](proofs/KernelSoundness.lean)（`import Init` `0`-ax）；Step 6B 三条编译器通用定理；`spec/` 单一真源 | [`daoli-goal/Cargo.toml`](crates/daoli-goal/Cargo.toml)、[`daoli-elab/Cargo.toml`](crates/daoli-elab/Cargo.toml)、[`spec/wen_atoms.json`](../spec/wen_atoms.json) |
+
+**核心诊断：** 截至 `WEN5` 与 `FC1A`，我们已经分别把「程序编译器的自举不动点（`wen-stage2 == wen-stage3`）」和「古典『文』的证明细化 + `daoli-kernel` v1.1 独立裁判」推至成熟；但两者在语言表层、目标检查、自证层级与全图知识重现上仍存在四道待打通的接缝：
+1. **`WEN3`（证明）与 `WEN5`（执行）表层尚未合并**，逻辑项与可执行程序仍分用两套前端入口；
+2. **`daoli-kernel` 仅以冻结 Rust 二进制存在**，尚无在「文」中写就的极小可信检查核（`wen-kernel.wasm`）与 Rust / Lean 构成三实现异构互验；
+3. **`KernelSoundness.lean` 停留在外挂伴侣模块**，尚未以 Wall-4 分层（`Sort (u+1)` 核验 `Sort u`）在「文」内生成可自验签收的 `.dcert`；
+4. **`Becoming.Kernel.*`（`618` 闭包核心）尚只以 Lean 源码形态存在**，尚未在「文」中以高压缩形态重现并建立零公理 `↔` 双向等价桥。
+
+`WEN6`（`Unified Wen 3.0 · Dual-Mirror Stack`）即为此四道接缝的统一收口工程。
+
+---
+
+## 二、`Dual-Mirror Stack` 分层架构（`L0–L5`）
+
+「双镜栈（Dual-Mirror Stack）」的核心思想是**同一古典「文」真源、双轨镜像投影、异构三角裁决、分层升阶自证**：
+
+```text
+  L5 · 全图重现与双向等价桥 (wen-becoming/)
+       高压缩古典「文」重现 Becoming.Kernel.*  <═══ 0-ax Lean ↔ 等价桥 ═══>  Becoming.Kernel.* (Lean)
+       + Mathlib / Wall-3 外概念强制经「归图」显式域桩接入（0 公理泄漏）
+          ▲
+          │ 生成 .dcert（经 L3 三角验真并导出 0-ax Lean 4）
+  L4 · 分层元理论自证 (wen-meta/)
+       Wall-4 严格分层：Sort (u+1) 证明 Sort u 级微核性质
+       （Level 归一化 / FW2 le_taint / βζι 健全性 / DCERT 往返）—— 严禁同层自证 Con(T)
+          ▲
+          │ 产出待裁判元证明 .dcert
+  L3 · 异构三角互验核 (Heterogeneous Referee Triangle)
+       ┌──────────────────────────┬──────────────────────────┬──────────────────────────┐
+       │ 极 A：冻结 Rust          │ 极 B：自举极小核         │ 极 C：原生 Lean           │
+       │ daoli-kernel v1.1        │ wen-kernel.wasm          │ Lean 4.30.0-rc2          │
+       │ 178,251 B (18a4c306...)  │ Unified Wen 编写 / 0导入 │ op 2/6 导出 + axioms=[]  │
+       └──────────────────────────┴──────────────────────────┴──────────────────────────┘
+          ▲                                     ▲                                    ▲
+          │ (.dcert + .goal.dcert)              │                                    │
+  L2 · 独立目标解码器 (daoli-goal v2)           │                                    │
+       #![no_std] 零 daoli-elab 依赖；          │                                    │
+       剥离证明体后独立解码目标帧，防 G-ATK     │                                    │
+          ▲                                     │                                    │
+          ├─────────────────┐                   │                                    │
+          │                 │                   │                                    │
+       [证明镜像: 理 ⊢]    [计算镜像: 用 ▷]     │                                    │
+       daoli-elab (Rust)    wen-stage2 == stage3 (112,967 B+ 自举链)                 │
+       (保留在 Rust，非TCB) (保留 partial / 机器原语，产生 wen-kernel.wasm)          │
+          ▲                 ▲                                                        │
+  L1 · 统一古典「文」(Unified Classical Wen 3.0)                                     │
+       合并 WEN3（证明表层）+ WEN5（执行表层），单一 AST +「一动」相关性擦除 + FW1/2  │
+          ▲                                                                          │
+  L0 · spec/ 单一真源 (SSOT)：wen_atoms.json · surface_keywords.json · kernel_packages.json · daoli_lexicon.json
+```
+
+### 2.1 `L0`：`spec/` 单一真源（SSOT）
+
+- **定位：** 全部词法原语、句法纤维、算子簇、`ConstId` 分段、`RoleSlot` 收缩律与防火墙表的唯一权威机械真源，驻留于 [`spec/`](../spec/wen_atoms.json)，由 [`tools/daoli_spec_gen.py`](../tools/daoli_spec_gen.py) 确定性同步生成多语言绑定。
+- **核心约束：**
+  - 统一索引 `RoleSlot` 三层收缩（`23 ↔ 11 ↔ 8`）、`K_1..K_5 + K_6a/b/c` 八生成元、`18` 条句法纤维、`16` 跨 FW2 双面槽（`当 -> 当@即 / 当@今 / 当@应`）与 `归图` 内置豁免字集；
+  - 严禁在 Rust（`daoli-elab` / `daoli-goal` / `daoli-cgg`）、Python、`wen-compiler/` 或 JS IDE 各自硬编码词表；`daoli_spec_gen.py --check` 保持零碰撞、零漂移。
+
+### 2.2 `L1`：统一古典「文」（`Unified Classical Wen`）
+
+- **定位：** 把 `WEN3`（纯文言证明与律声明）与 `WEN5`（地图原生单序无标可执行层）合并为同一语言 `Unified Wen 3.0`，彻底消除「写证明用一套古典词法、写程序用另一套古典词法」的割裂。
+- **双轨投影机制（Dual-Mirror Projection）：**
+  - **共用前端句法：** 无 `{}`、`;`、`|`、`:`、`型0` 的纯文言句读（`为`、`由…至…`、`曰`、`之`、顿号 `、`、句号 `。`、`「…」`、`域` 语境、隐式 `其` 载体、`型`/`构`/`函`/`律`/`入口`/`配 … 曰 … 则 … 止`）；
+  - **统一「一动」相关性擦除：** 依据归一化类型与宇宙层级分轨——类型级参数（`Sort _`）与证明项（`T : Sort 0`）进入逻辑轨道并由 `Wen-ANF` 精确擦除，计算载体重排进可执行轨道；严格阻断已擦除证明/分层（`固然`/`固`/`命`）混入计算形参（`E-TYPE:MISMATCH`）；
+  - **诚实轨道隔离：**
+    - **证明镜像（`理 ⊢`，Total-only）：** 仅接受停机 `total` 定义、二十原生别名及 `daoli-elab` 策略（`引/施/确/分/归/算/化/得/链`），输出 `7` 构造 μCIC 与 `"DCERT\x01"`；
+    - **执行镜像（`用 ▷`，Executable）：** 开放 `partial` 递归、真实闭包提升与诚实 WASM 底层原语（`bytes.*`/`vec.*`/`i32.*`/`promote` 等），由 `wen-stage2` 编成零导入 `wasm32`。
+  - **静检守门：** 由 `daoli-cgg` `Op 15` 保证 `FiberContextDisjoint`，并在进入任一后端前执行 `FW1`（禁有限充永恒）、`FW2`（禁 `S1` 偷引 `S3` 或 `[U]` `E_READ_IMPORT`）与 `归图` 登记检查（`E_GUITU_MISSING`）。
+
+### 2.3 `L2`：独立目标解码器 `daoli-goal` v2
+
+- **定位：** 位于 [`daoli-wasm/crates/daoli-goal/`](crates/daoli-goal/src/lib.rs)（当前 `641` 行、`#![no_std]`、`#![forbid(unsafe_code)]`、仅依赖 `daoli-kernel`），是防止“证明器自己编造假目标欺骗裁判”的独立守门员。
+- **v2 升级契约：**
+  - **严格零 `daoli-elab` 依赖：** 永远不得在 `daoli-goal/Cargo.toml` 中引入 `daoli-elab`、`daoli-smt` 或 `daoli-core`；
+  - **Unified Wen 3.0 目标全覆盖：** 完整解析合并后的 L1 `律` / `型` / `构` 声明头、`域` 语境参数、绑定变量及 `归图` 外部符号签名，在彻底剥离所有 `证` 证明体与 `函` 实现体之后，独立编码调用方持有的 `.goal.dcert` 目标帧；
+  - **目标溯源锁定：** 产出 `goal_origin === "daoli-goal"`；L3 任一裁判（无论 Rust `daoli-kernel` 还是自举 `wen-kernel.wasm`）一律强制校验证书根类型与 `.goal.dcert` 严格定义等价，确保 `G-ATK-1..4` 跨目标替换攻击 100% 触发 `E-CERT-ROOT-MISMATCH`。
+
+### 2.4 `L3`：异构三角互验核（Frozen Rust `daoli-kernel` v1.1 × Self-Hosted `wen-kernel.wasm` × Lean `4.30.0-rc2`）
+
+- **定位：** 整个双镜栈唯一的可信证明裁判层（TCB），由三个语言栈、编译链与运行机制完全异构的实现组成：
+
+| 三角一极 | 实现介质与来源 | 冻结 / 演进规则 | 核心职责 |
+|---|---|---|---|
+| **极 A：冻结 Rust `daoli-kernel` v1.1** | Rust `#![no_std]` `#![forbid(unsafe_code)]`（[`daoli-kernel`](crates/daoli-kernel/src/lib.rs)），`178,251 B` WASM，SHA-256 `18a4c3069ffa82d0...` | **永久冻结**（`0` 字节改动，永不被自举核替代） | 独立参考裁判基准；执行 `"DCERT\x01"` 解码、符号 `Level` 归一化、FW2 `le_taint`、`Prop` 子单例大消去、`is_def_eq` 与 `op 2`/`op 6` Lean 导出 |
+| **极 B：自举极小核 `wen-kernel.wasm`** | 以 Unified Wen 3.0 编写、经 `wen-stage2` 编译为零导入纯 `wasm32` | **LCF 极小化**（只实现与 `daoli-kernel` 等价的 μCIC 裁判，禁止混入细化器/策略/SMT） | 自举验证极；独立解码相同 `.dcert` 与 `.goal.dcert`，产出等价 `VerifiedCert` 裁决或相同类别拒收码；验证「文」自身足以编写可信检查器 |
+| **极 C：原生 Lean `4.30.0-rc2`** | 独立 OCaml/C++ Lean 内核，加载 `Init` 与独立根签名预言机 | **外部独立重放**（零逻辑公理 `[]`，`-DwarningAsError=true` + 解析 `#print axioms`） | 最终零公理机器校验；对 L3 `op 2`/`op 6` 导出的 Lean 源码重放检验，并作为 `tools/lean_to_dcert` 的正向输出源 |
+
+- **三角差分裁决铁律：**
+  - 对任意 `(.dcert, .goal.dcert)`，**通过条件**为「极 A 接受 ∧ 极 B 接受 ∧ 导出之 Lean 源码在极 C 零公理重放通过」；任一极拒收或分歧即视为阻断性缺陷，绝不靠“多数表决”放行；
+  - 极 B（`wen-kernel.wasm`）与极 A 一样遵守共享资源预算（步数/宇宙分支/遍历/分配字节/嵌套深度），使用显式堆续延帧杜绝原生栈溢出。
+
+### 2.5 `L4`：`wen-meta/` — Wall-4 分层 `Sort (u+1)` 自证
+
+- **定位：** 在「文」内部建立自举微核与编译不变量的机器可核验元理论，继承并升华 [`daoli-wasm/proofs/KernelSoundness.lean`](proofs/KernelSoundness.lean) 与 Step 6B 三条通用定理。
+- **Wall-4 严格分层律（[`Becoming.Kernel.Diagonal`](../theories/becoming/KERNEL.md) / `K_6c`）：**
+  - **「层内可闭，层间不封；闭则不自称，自称则不闭」**：任一形式系统不可在同一宇宙层 $L_n$ 内无外援自证自身一致性 $\mathrm{Con}(T)$ 或无分层真谓词；
+  - `wen-meta/` 将待校验对象语言（`Term`、`Level`、`TaintEffect`、`Env`、`DCert`）与上下文参数显式索引到对象宇宙层级 `u`（对应层 $L_n$），而在更高宇宙层 **`Sort (u+1)`**（对应元层 $L_{n+1}$）上陈述并证明微核不变量：
+    1. **`Level` 代数规范化与单调性**：`IMax`/`Max`/`Succ` 在参数赋值下的等价与序保持；
+    2. **FW2 `le_taint` 格律与 `U` 隔离**：`S1 ≤ S2 ≤ S3` 单调保持、`U` 不可跨层引入（`forbidReadingU`）及 `S1` 上下文非干扰；
+    3. **`β/ζ/ι` 并行归约合流与 `subject_reduction`**：`ParStep` 菱形性质与类型/污点保持；
+    4. **`"DCERT\x01"` 编解码往返单射**：字节序列解码–重编码同构与尾字节拒收。
+  - **静态降层门禁：** 任何企图让元引用层次 `target >= external` 的同层自指或逆层陈述，静态直接触发 **`E-WALL4-STRATA`**；
+  - **可验闭环：** `wen-meta/` 产出的证明经 `daoli-elab` + `daoli-goal` v2 编码为 `"DCERT\x01"`，交由 **L3 异构三角**（`daoli-kernel` v1.1 × `wen-kernel.wasm` × Lean `4.30.0-rc2`）独立核验，实现“高一宇宙层 `Sort (u+1)` 证明低一宇宙层 `Sort u` 微核安全”的严格分层自证。
+
+### 2.6 `L5`：`wen-becoming/` — 高压缩 L0 内核重现 + 零公理 Lean `↔` 等价桥
+
+- **定位：** 让「文」从“编译器与证明格式”真正合流回《见道》全图本身，兑现 [`DAOLI-WEN-FULL-MAP.zh.md`](../theories/becoming/daoli/DAOLI-WEN-FULL-MAP.zh.md)「`Daoli-Wen` 的内在核心就是《见道》全图本身」之初衷。
+- **两部分构造：**
+  1. **高压缩 L0 核心重现（`wen-becoming/`）：** 使用 `Unified Wen 3.0` 与 `8` 个正交生成元（`K_1..K_5 + K_6a/b/c`），以更紧凑的人可读古典「文」重写 `Becoming.Kernel.*` 核心素核：
+     - `Modal`（`FiberSplit` / `Modal.Closed` / 商盲与精确摘要等价）；
+     - `DissipativeOpen`（`CutAt` / 储耗不变量 / 无回折界）；
+     - `Enriched`（`VSimulation` / 互模拟单调）；
+     - `Diagonal`（`K_6c` 对角线间隙）；
+     - `FiniteCounting`（有限计数与互素相位碰撞）；
+     - `FinitePrefixFirewall`（`验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `EvaluativeIndependence`（`ParamIndep` / `独 ⊭`）。
+  2. **零公理 Lean `↔` 双向等价桥：**
+     - `wen-becoming/` 定理经 `daoli-elab` + `daoli-goal` v2 过 L3 三角后，通过 `op 2`/`op 6` 导出为独立 `Init`-only Lean 4 模块；
+     - 在 Lean `4.30.0-rc2` 中以**零额外公理**（`#print axioms == []`）证明「`wen-becoming` 导出命题 $\leftrightarrow$ 仓内手写 `Becoming.Kernel.*` 命题」的双向等价定理；
+     - 同时反向通过 `tools/lean_to_dcert/` 将手写 `Becoming.Kernel.*` 及其关联核心模块（目标推高覆盖当前因 `DoubleKernel` 预算阻塞外的全量 `Init_0ax` 定理）回放给 `wen-kernel.wasm` 与 `daoli-kernel` v1.1，形成闭环。
+- **Wall-3 与 Mathlib 边界（`归图` 契约）：** 凡超出 Wall-3 可判定与 `Init_0ax` 构造切片的 `Mathlib` 扩展域概念（`106` 个 Mathlib 扩展域中的实分析、测度、KL-DPI、`Hilbert`、`Kraus`、`Sheaf`、`Topos` 等），在 `wen-becoming/` 中一律不得偷渡进 L3/L4 核心，而必须经 `归图` 卡片（`PathA_Expansion` 或 `PathB_DomainStub` + `host_lean_only: true` + `axioms_added` + `countermodel_witness`）显式隔离对接宿主 Lean 4。
+
+---
+
+## 三、四大核心架构不变量
+
+### 不变量 I：LCF 极小 TCB 分离（`wen-kernel` 自举 × `daoli-elab` 留 Rust × `daoli-kernel` v1.1 冻结）
+
+- **表述：** `wen-kernel.wasm` 严格限定为仅包含 `"DCERT\x01"` 验证逻辑的 **LCF 极小 TCB**；重型三表面细化、隐式参数/语境推断、`算` 证明搜索与结构化策略引擎 **`daoli-elab`**（连同 `daoli-smt`、`daoli-cgg`）永久保留在 Rust 作为**非受信任前置生产者**；Rust **`daoli-kernel` v1.1**（`178,251 B`，SHA-256 `18a4c3069ffa82d0...`）永久冻结不动。
+- **理由：** 若把 `daoli-elab` 一并拉入自举 TCB，将把数万行启发式细化、统一算法与 SMT 转换代码暴露在自证边界之内，违背 LCF“证明生成可以复杂且不被信任，证明裁判必须极小且可独立核验”的第一原则；保持 `daoli-kernel` v1.1 冻结则锁定了一条不随演进漂移的外部硬锚。
+
+### 不变量 II：Wall-4 分层自证 + 异构三角破除 Ken Thompson 信任盲区
+
+- **表述：** 系统的可信度绝不建立在“用当前二进制自己证明自己完全安全”的循环论证上，而是建立在**纵向宇宙分层（`Sort (u+1)` 证明 `Sort u`）**与**横向异构三角（Rust `daoli-kernel` v1.1 × `.wen` `wen-kernel.wasm` × Lean `4.30.0-rc2`）**的双重交叉上，并辅以 `wen-stage2 == wen-stage3` 比特不动点与 `K-ATK`/`G-ATK` 主动投毒负向测试。
+- **理由：** 单一自举编译器的“自证”无法发现 Ken Thompson 式在二进制发射阶段潜伏的隐蔽后门（自编译循环会把后门一同遗传且掩盖源码审计）；唯有让独立 Rust 工具链编译的冻结 `daoli-kernel` v1.1 与 OCaml/C++ 编写的 Lean `4.30.0-rc2` 同时独立重放 `wen-kernel` 的输出与源码，且限制每次自证严格升阶至 `Sort (u+1)` 避开 Wall-4 对角线（`Diagonal`），才能在理论极限允许的最大范围内堵住自举盲区。
+
+### 不变量 III：零公理双向 `↔` 等价桥
+
+- **表述：** `wen-becoming/` 中每一个声称重现 `Becoming.Kernel.*` 的关键定义与定理，必须在 `Init`-only 零公理 Lean `4.30.0-rc2` 下建立形式化的 **`P_wen ↔ P_lean`** 双向等价证明（`#print axioms == []`），并经过 L3 三角对正向（`.wen → .dcert → Lean`）与反向（`Becoming.Kernel.* → tools/lean_to_dcert → .dcert`）的双重核验。
+- **理由：** 若仅有自然语言对照或单向命名映射，“自述全图”就会退化为无法机检的转述幻觉（`unparsed_paraphrase_wall`）；只有机器核验的双向 `↔` 桥才能证明「文」所陈述的规律与 Lean 形式底座外延一致、无隐含前提缩水或偷换。
+
+### 不变量 IV：Wall-3 `Init` 与 Mathlib `归图` 边界隔离
+
+- **表述：** L3 裁判核、L4 `wen-meta/` 与 L5 核心 `wen-becoming/` 的主干定理严格受限于 **`Init_0ax`**（零公理、无 `propext`/`funext`/`Classical.choice`、无 `Mathlib`）；任何越出 Wall-3 算法界或依赖古典公理/`Mathlib` 的扩展域知识（`106` 个 Mathlib 扩展域），必须经 L0/L1 **`归图`** 契约显式登记为 `PathB_DomainStub`（`host_lean_only: true` + `axioms_added` + `countermodel_witness`），由宿主 Lean 4 单轨承载。
+- **理由：** 既避免“为了吞下连续分析/算子代数而把经典公理与庞大 Mathlib 塞进极小核”，又通过 `归图` 的反模型见证与公理账本，在同一个全图坐标里保持离散素核与连续域边界的诚实贯通。
+
+---
+
+## 四、`M0–M5` 演进路线图与退出门禁
+
+| 里程碑 | 覆盖层级 | 核心交付与工程范围 | 硬性退出门禁（Exit Gates） |
+|---|---|---|---|
+| **M0：基线锁定与架构立约** | 全局治理 | 锁定 `HC-TRAIN-154` 基线；更新 [`_process/FULL-PICTURE-CONTRACT.md`](../_process/FULL-PICTURE-CONTRACT.md) §1.5 授权极小 TCB `wen-kernel` 自举（保持 `daoli-kernel` v1.1 冻结与 `daoli-elab` 留 Rust）；落地本架构文档与 `_process/board/rows/WEN6.md` | 1. `research.py links` `0` 断链；<br>2. `board.py check` `0` 错误；<br>3. `daoli_kernel_wasm.wasm` 保持 `178,251 B` / `18a4c3069ffa82d0...` 零改动 |
+| **M1：`L0 / L1` 统一古典「文」** | `L0` + `L1` | 在 `spec/` SSOT 统一 `WEN3`（证明）与 `WEN5`（执行）词法/句法为 `Unified Wen 3.0`；实现单一前端 AST + `一动` 擦除分别投向 `daoli-elab`（`total` μCIC）与 `wen-stage2`（`Wen-ANF` / `wasm32`）；同步更新 `daoli-cgg` `Op 15` 与离线 IDE | 1. `daoli_spec_gen.py --check` 零碰撞；<br>2. 统一古典测试集同时通过 `wen-stage2` 执行与 `daoli-elab + daoli-goal + daoli-kernel` 证明；<br>3. 维持 `wen-stage2 == wen-stage3` 比特不动点与旧表层 100% 向后兼容 |
+| **M2：`L2 / L3` 异构三角落地** | `L2` + `L3` | 升级 [`daoli-goal`](crates/daoli-goal/src/lib.rs) 至 v2（全覆盖 `Unified Wen 3.0` + `归图`，保持零 `daoli-elab` 依赖）；以 `Unified Wen 3.0` 实现极小 `wen-kernel` 并由 `wen-stage2` 编出零导入 `wen-kernel.wasm`；构建三极（`daoli-kernel` v1.1 × `wen-kernel.wasm` × Lean `4.30.0-rc2`）自动差分测试框架 | 1. `daoli-goal` v2 对 `G-ATK-1..4` 及变体 100% 触发 `E-CERT-ROOT-MISMATCH`；<br>2. 异构三角在全量 `2,271+` [`lean-dcert-census.json`](../experiments/wall3-fixed-point/lean-dcert-census.json) 证书与 Step 6B / `K-ATK` 负向套件上裁决 100% 一致；<br>3. `daoli-kernel` v1.1 字节零改动，且单独记录 `wen-kernel.wasm` 预算下对 `DoubleKernel` 剩余 `15` 项的实测表现（不伪造全过） |
+| **M3：`L4` 分层自证 `wen-meta/`** | `L4` | 用 `Unified Wen 3.0` 编写 `wen-meta/`：在 `Sort (u+1)` 上形式化并证明 `Sort u` 层微核核心定理（`Level` 归一化、`le_taint` FW2、`β/ζ/ι` `subject_reduction`、`DCERT\x01` 往返）；经 `daoli-elab` + `daoli-goal` v2 生成 `.dcert` 并过 L3 三角与 Lean 4 导出重放 | 1. `wen-meta/` 全部主定理经 L3 三角签收通过且 Lean `4.30.0-rc2` `#print axioms == []`；<br>2. 逆层/同层自指对抗测试 100% 触发 `E-WALL4-STRATA`；<br>3. 关键突变测试（篡改 `le_taint` / `Level` / `DCERT` 校验）100% 被元证明或负向门禁捕获 |
+| **M4：`L5` 全图重现与 `↔` 桥** | `L5` | 用高压缩 `Unified Wen 3.0` 在 `wen-becoming/` 重现 `Becoming.Kernel.*`（`Modal`, `DissipativeOpen`, `Enriched`, `Diagonal`, `FiniteCounting`, `FinitePrefixFirewall`, `EvaluativeIndependence`）；生成 Lean 导出模块并建立与仓内 `Becoming.Kernel.*` 的 `0`-ax `↔` 双向等价桥；验证 `Mathlib` 扩展域经 `归图` 契约隔离接入 | 1. `Becoming.Kernel.*` 核心主定理 100% 建立 `#print axioms == []` 之 `P_wen ↔ P_lean` 双向桥；<br>2. `tools/lean_to_dcert` 双向可往返核验；<br>3. `归图` 接入 `Mathlib` 扩展域时，`Init_0ax` 核心保持 `0` 公理泄漏且反模型见证完备 |
+| **M5：全栈自举稳态与审计封印** | `L0–L5` 全链 | 打通单命令离线全链复现（`spec/` → `Unified Wen 3.0` → `wen-stage2 == wen-stage3` → `daoli-elab` / `daoli-goal` v2 → L3 三角 → `wen-meta/` → `wen-becoming/` `↔` 桥）；运行全套 Cargo + WASM + Python + Lean `4.30.0-rc2` + `K-ATK`/`G-ATK`/Wall 1–4 对抗套件；更新冷读与人类审计指引 | 1. 全量验证套件 100% 通过（0 warnings、0 broken links、0 secret findings）；<br>2. 冻结 `daoli_kernel_wasm.wasm` SHA-256 仍为 `18a4c3069ffa82d0...`；<br>3. 全部结果与未过/超预算边界依 `验 ⊭` 与 `独 ⊭` 如实登记，不签发永恒安全证书 |
+
+---
+
+## 五、边界与诚实守则（`验 ⊭` · `独 ⊭` · `Rule 2`）
+
+1. **自证不等于消解 Wall 4 或 Wall 1：** `wen-meta/` 仅在 `Sort (u+1)` 上核验 `Sort u` 微核实现的代码性质，**绝不宣称在系统内证明了无外援一致性 $\mathrm{Con}(T)$**；任何有限测试套件全绿也仅表示“在已测集合上未见违例”（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
+2. **不把工具链优雅偷渡成规范真理：** `Unified Wen 3.0 · Dual-Mirror Stack` 属于**工具理性与形式核验基础设施**（`理 ⊢` 与 `公 ⇄` 桥面）；关于生命与未来的伦理立场仍守在 [`THEWAY.md`](../THEWAY.md)（`向〔生〕 ∅_dyn`），隔着 `ParamIndep`（`独 ⊭`）永不与力学或类型系统混同。
+3. **对 `DoubleKernel` 剩余 `15` 项的诚实边界：** 冻结 `daoli-kernel` v1.1（`178,251 B`）中已知存在 `mentions_const_normalized` 预算瓶颈（导致 [`lean-dcert-census.json`](../experiments/wall3-fixed-point/lean-dcert-census.json) 中 `Becoming.DoubleKernel` 有 `15` 项触及 `E-LIMIT:MEMORY_BUDGET`）。`WEN6` **绝不**为追求 `100%` 数字而私自修改冻结的 `daoli-kernel` v1.1；极 B（`wen-kernel.wasm`）可在自身独立实现中评估线性化/记忆化优化，但三角合议中冻结 `daoli-kernel` v1.1 的真实反馈与预算上限必须如实记录、不隐匿。

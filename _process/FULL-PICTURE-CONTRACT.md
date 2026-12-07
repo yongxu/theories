@@ -20,9 +20,9 @@
    - 四类不可混淆层级：句法引语层 `Form@n` ≠ 外延高阶函数 `OrderTower` ≠ 闭环控制 `元选` ≠ 物理尺度粗粒化。
 5. **工具理性分工（防手段 Goodhart 异化）**：
    - **Lean 4**：重型数学与极限边界主战场；
-   - **Rust / Python**：系统实现与运行时；
-   - **冻结 `daoli-kernel` v1.1**（`178,251 B` WASM，SHA-256 `18a4c3069ffa82d0...`，`"DCERT\x01"`）：唯一零扩张极小证明裁判核（`TCB`）；
-   - **极简无 `{}`/`；` 之「文」**：古人可读道律建模（`严文` + `疏文`）与 AI 自由转述防盲探针（Route B 重型 `.wen` 自举退场 `daoli-elab` 设明确需求闸门，暂不抢跑）。
+   - **Rust / Python**：系统实现与运行时；重型细化器与策略引擎 **`daoli-elab`**（及 `daoli-smt`、`daoli-cgg`）继续保留在 Rust（作为非受信任前置生产者，其产出须经极小核裁决）；
+   - **冻结 Rust `daoli-kernel` v1.1**（`178,251 B` WASM，SHA-256 `18a4c3069ffa82d0...`，`"DCERT\x01"`）：永久冻结的零扩张极小证明参考裁判核（永不修改或替代）；
+   - **极简无 `{}`/`；` 之「文」与极小 TCB `wen-kernel` 自举（`WEN6` `M0–M5`）**：古人可读道律建模（`严文` + `疏文`）与 AI 自由转述防盲探针；依 [文自我验证架构与路线图](../daoli-wasm/WEN-SELF-VERIFICATION-ARCHITECTURE.zh.md) 授权极小 TCB **`wen-kernel`**（`wen-kernel.wasm`）以「文」自举并与冻结 Rust `daoli-kernel` v1.1 × Lean `4.30.0-rc2` 构成异构三角互验（Route B 重型 `.wen` 自举退场 `daoli-elab` 仍设明确需求闸门，暂不抢跑）。
 
 ## 二、规范原语唯一权威表（新 Lean 包禁止原地重复定义）
 
