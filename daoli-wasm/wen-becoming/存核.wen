@@ -1,0 +1,401 @@
+// 《存核篇》—— Becoming.Viability 核心存续核与扰动历史守恒定理（纯古典文，跨宇宙多态，daoli-goal 独立校验，双核零公理导出）
+序。
+// 0. 核底构造与极简引理（Exists / List / Unit / Process / Trace / Le）
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+  mk (w 为 α) (h 为 P w)。
+型 List.{u} (α 为 Type u) 为 Type u 曰
+  nil、 cons (hd 为 α) (tl 为 List.{u} α)。
+型 Mem.{u} (α 为 Type u) (x 为 α) 为 由 List.{u} α 至 命 曰
+  head (tl 为 List.{u} α) 为 Mem.{u} α x (List.cons.{u} α x tl)、
+  tail (b 为 α) (tl 为 List.{u} α) (h 为 Mem.{u} α x tl) 为 Mem.{u} α x (List.cons.{u} α b tl)。
+定 length.{u} (α 为 Type u) (l 为 List.{u} α) 为 数 曰
+  List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 数) 零 (函 (_ 为 α) (_ 为 List.{u} α) (ih 为 数) => 继 ih) l。
+定 append.{u} (α 为 Type u) (xs 为 List.{u} α) (ys 为 List.{u} α) 为 List.{u} α 曰
+  List.rec.{u, succ u} α (函 (_ 为 List.{u} α) => List.{u} α) ys (函 (a 为 α) (_ 为 List.{u} α) (ih 为 List.{u} α) => List.cons.{u} α a ih) xs。
+定 foldl.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (s 为 S) (l 为 List.{v} A) 为 S 曰
+  List.rec.{v, succ u} A (函 (_ 为 List.{v} A) => 由 S 至 S) (函 (z 为 S) => z) (函 (a 为 A) (_ 为 List.{v} A) (ih 为 由 S 至 S) (z 为 S) => ih (f z a)) l s。
+定 isCons.{v} (A 为 Type v) (l 为 List.{v} A) 为 命 曰
+  List.rec.{v, 1} A (函 (_ 为 List.{v} A) => 命) 悖 (函 (_ 为 A) (_ 为 List.{v} A) (_ 为 命) => 固) l。
+定 listTail.{v} (A 为 Type v) (l 为 List.{v} A) 为 List.{v} A 曰
+  List.rec.{v, succ v} A (函 (_ 为 List.{v} A) => List.{v} A) (List.nil.{v} A) (函 (_ 为 A) (tl 为 List.{v} A) (_ 为 List.{v} A) => tl) l。
+定 listHead.{v} (A 为 Type v) (d 为 A) (l 为 List.{v} A) 为 A 曰
+  List.rec.{v, succ v} A (函 (_ 为 List.{v} A) => A) d (函 (hd 为 A) (_ 为 List.{v} A) (_ 为 A) => hd) l。
+型 Unit 为 型 曰 star。
+
+构 Process.{u, v} (S 为 Type u) (A 为 Type v) 为 Type (max u v) 曰
+  step 为 由 S 至 由 A 至 由 S 至 命。
+型 Trace.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) 为 由 S 至 由 List.{v} A 至 由 S 至 命 曰
+  nil (s 为 S) 为 Trace.{u, v} S A P s (List.nil.{v} A) s、
+  cons (s 为 S) (m 为 S) (t 为 S) (a 为 A) (as 为 List.{v} A) (hs 为 @Process.step.{u, v} S A P s a m) (ht 为 Trace.{u, v} S A P m as t) 为 Trace.{u, v} S A P s (List.cons.{v} A a as) t。
+
+律 exfalso (P 为 命) (h 为 悖) 为 P 证
+  确 (悖之归 (函 (_ 为 悖) => P) h)。
+律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
+律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+
+型 Le (n 为 数) 为 由 数 至 命 曰
+  refl 为 Le n n、 step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
+律 le_trans (n 为 数) (m 为 数) (k 为 数) (h1 为 Le n m) (h2 为 Le m k) 为 Le n k 证
+  确 (Le.rec m (函 (z 为 数) (_ 为 Le m z) => Le n z) h1 (函 (z 为 数) (_ 为 Le m z) (ih 为 Le n z) => Le.step n z ih) k h2)。
+律 zero_le (n 为 数) 为 Le 零 n 证
+  确 (数之归 (函 (k 为 数) => Le 零 k) (Le.refl 零) (函 (k 为 数) (ih 为 Le 零 k) => Le.step 零 k ih) n)。
+律 succ_le_succ (n 为 数) (m 为 数) (h 为 Le n m) 为 Le (继 n) (继 m) 证
+  确 (Le.rec n (函 (k 为 数) (_ 为 Le n k) => Le (继 n) (继 k)) (Le.refl (继 n)) (函 (k 为 数) (_ 为 Le n k) (ih 为 Le (继 n) (继 k)) => Le.step (继 n) (继 k) ih) m h)。
+律 le_of_succ_le (n 为 数) (m 为 数) (h 为 Le (继 n) m) 为 Le n m 证
+  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h)。
+
+// 1. 模态与存续核（Modal, Reach, Held, Kernel, Certificate）
+定 Box.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (x 为 S) 为 命 曰 凡 (y 为 S)，R x y 即 P y。
+定 Closed.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) 为 命 曰 凡 (x 为 S)，P x 即 Box.{u} S R P x。
+定 procStepRel.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (s 为 S) (t 为 S) 为 命 曰
+  Exists.{succ v} A (函 (a 为 A) => @Process.step.{u, v} S A P s a t)。
+定 MonotoneOp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) 为 命 曰
+  凡 (P 为 由 S 至 命) (Q 为 由 S 至 命)，(凡 (x 为 S)，P x 即 Q x) 即 凡 (x 为 S)，F P x 即 F Q x。
+定 PostFixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) 为 命 曰 凡 (x 为 S)，K x 即 F K x。
+定 Gfp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (x 为 S) 为 命 曰
+  Exists.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (PostFixed.{u} S F K) (K x))。
+定 guardBoxOp.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) (x 为 S) 为 命 曰
+  并 (guard x) (Box.{u} S R K x)。
+
+定 Reach.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (s 为 S) (t 为 S) 为 命 曰
+  Exists.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A P s as t)。
+定 Held.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为 命 曰
+  凡 (t 为 S)，Reach.{u, v} S A P s t 即 guard t。
+定 Kernel.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为 命 曰
+  Gfp.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) s。
+定 Certificate.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (K 为 由 S 至 命) 为 命 曰
+  并 (凡 (s 为 S)，K s 即 guard s) (Closed.{u} S (procStepRel.{u, v} S A P) K)。
+
+律 box_mono.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (P 为 由 S 至 命) (Q 为 由 S 至 命) (hSub 为 凡 (x 为 S)，P x 即 Q x) (x 为 S) (hBox 为 Box.{u} S R P x) 为 Box.{u} S R Q x 证
+  确 (函 y hxy => hSub y (hBox y hxy))。
+律 gfp_greatest.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) (hPost 为 PostFixed.{u} S F K) (x 为 S) (hx 为 K x) 为 Gfp.{u} S F x 证
+  确 (Exists.mk.{succ u} (由 S 至 命) (函 (K' 为 由 S 至 命) => 并 (PostFixed.{u} S F K') (K' x)) K (@并证 (PostFixed.{u} S F K) (K x) hPost hx))。
+律 gfp_postfixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (hMono 为 MonotoneOp.{u} S F) 为 PostFixed.{u} S F (Gfp.{u} S F) 证
+  入 x hGfp、施 (ex_elim.{succ u} _ _ _ hGfp)、入 K hK、
+  确 (hMono K (Gfp.{u} S F) (gfp_greatest.{u} S F K (fstP _ _ hK)) x ((fstP _ _ hK) x (sndP _ _ hK)))。
+律 guardBoxOp_mono.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) 为 MonotoneOp.{u} S (guardBoxOp.{u} S R guard) 证
+  入 P Q hSub x hGB、施 并证、确 (fstP _ _ hGB)、确 (box_mono.{u} S R P Q hSub x (sndP _ _ hGB))。
+律 postFixed_guardBoxOp_iff.{u} (S 为 Type u) (R 为 由 S 至 由 S 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) 为 (PostFixed.{u} S (guardBoxOp.{u} S R guard) K ↔ 并 (凡 (x 为 S)，K x 即 guard x) (Closed.{u} S R K)) 证
+  施 并证、 入 hPost、施 并证、入 x hx、确 (fstP _ _ (hPost x hx))、入 x hx、确 (sndP _ _ (hPost x hx))、 入 hBoth x hx、施 并证、确 ((fstP _ _ hBoth) x hx)、确 ((sndP _ _ hBoth) x hx)。
+律 postFixed_trace_preserved.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (K 为 由 S 至 命) (hPost 为 PostFixed.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) K) (s 为 S) (t 为 S) (as 为 List.{v} A) (hTr 为 Trace.{u, v} S A P s as t) 为 (K s 即 K t) 证
+  确 (@Trace.rec.{u, v} S A P (函 (s' 为 S) (as' 为 List.{v} A) (t' 为 S) (_ 为 Trace.{u, v} S A P s' as' t') => K s' 即 K t') (函 (s' 为 S) (hs 为 K s') => hs) (函 (s' 为 S) (m' 为 S) (t' 为 S) (a' 为 A) (as' 为 List.{v} A) (hStep 为 @Process.step.{u, v} S A P s' a' m') (_ 为 Trace.{u, v} S A P m' as' t') (ih 为 K m' 即 K t') (hs 为 K s') => ih ((sndP (guard s') (Box.{u} S (procStepRel.{u, v} S A P) K s') (hPost s' hs)) m' (Exists.mk.{succ v} A (函 (a'' 为 A) => @Process.step.{u, v} S A P s' a'' m') a' hStep))) s as t hTr)。
+
+// 律 1: kernel_iff_held (即 gfp_step_viability)
+律 kernel_iff_held.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为
+    (Kernel.{u, v} S A P guard s ↔ Held.{u, v} S A P guard s) 证
+  施 并证、
+  入 hK t hReach、 施 (ex_elim.{succ u} _ _ _ hK)、入 K hPost、 施 (ex_elim.{succ v} _ _ _ hReach)、入 as hTr、
+  确 (fstP (guard t) (Box.{u} S (procStepRel.{u, v} S A P) K t) ((fstP _ _ hPost) t (postFixed_trace_preserved.{u, v} S A P guard K (fstP _ _ hPost) s t as hTr (sndP _ _ hPost))))、
+  入 hHeld、 施 (Exists.mk.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (PostFixed.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) K) (K s)) (Held.{u, v} S A P guard))、 施 并证、
+  入 u' hu'、施 并证、
+  确 (hu' u' (Exists.mk.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A P u' as u') (List.nil.{v} A) (Trace.nil.{u, v} S A P u')))、
+  入 m' hStep t hReachM、 施 (ex_elim.{succ v} _ _ _ hStep)、入 a hStepA、 施 (ex_elim.{succ v} _ _ _ hReachM)、入 as hTrM、
+  确 (hu' t (Exists.mk.{succ v} (List.{v} A) (函 (as' 为 List.{v} A) => Trace.{u, v} S A P u' as' t) (List.cons.{v} A a as) (Trace.cons.{u, v} S A P u' m' t a as hStepA hTrM)))、
+  确 hHeld。
+
+// 律 2: Certificate.kernel
+律 Certificate.kernel.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (K 为 由 S 至 命) (hCert 为 Certificate.{u, v} S A P guard K) (s 为 S) (hs 为 K s) 为
+    Kernel.{u, v} S A P guard s 证
+  确 (gfp_greatest.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) K ((sndP _ _ (postFixed_guardBoxOp_iff.{u} S (procStepRel.{u, v} S A P) guard K)) hCert) s hs)。
+
+// 律 3: kernel_certificate
+律 kernel_certificate.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) 为
+    Certificate.{u, v} S A P guard (Kernel.{u, v} S A P guard) 证
+  确 ((fstP _ _ (postFixed_guardBoxOp_iff.{u} S (procStepRel.{u, v} S A P) guard (Kernel.{u, v} S A P guard))) (gfp_postfixed.{u} S (guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard) (guardBoxOp_mono.{u} S (procStepRel.{u, v} S A P) guard)))。
+
+// 律 4: kernel_iff_certificate
+律 kernel_iff_certificate.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为
+    (Kernel.{u, v} S A P guard s ↔ Exists.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (Certificate.{u, v} S A P guard K) (K s))) 证
+  施 并证、
+  入 hK、确 (Exists.mk.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (Certificate.{u, v} S A P guard K) (K s)) (Kernel.{u, v} S A P guard) (@并证 _ _ (kernel_certificate.{u, v} S A P guard) hK))、
+  入 hEx、施 (ex_elim.{succ u} _ _ _ hEx)、入 K hK、确 (Certificate.kernel.{u, v} S A P guard K (fstP _ _ hK) s (sndP _ _ hK))。
+
+// 律 5: kernel_largest
+律 kernel_largest.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (K 为 由 S 至 命) (hCert 为 Certificate.{u, v} S A P guard K) (s 为 S) (hs 为 K s) 为
+    Kernel.{u, v} S A P guard s 证
+  确 (Certificate.kernel.{u, v} S A P guard K hCert s hs)。
+
+// 律 6: kernel_step_iff
+律 kernel_step_iff.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard 为 由 S 至 命) (s 为 S) 为
+    (Kernel.{u, v} S A P guard s ↔ 并 (guard s) (凡 (a 为 A) (s' 为 S)，@Process.step.{u, v} S A P s a s' 即 Kernel.{u, v} S A P guard s')) 证
+  施 并证、
+  入 hK、
+  确 (令 hC := kernel_certificate.{u, v} S A P guard、
+    @并证 (guard s) (凡 (a 为 A) (s' 为 S)，@Process.step.{u, v} S A P s a s' 即 Kernel.{u, v} S A P guard s') ((fstP _ _ hC) s hK) (函 a s' hSt => (sndP _ _ hC) s hK s' (Exists.mk.{succ v} A (函 (a' 为 A) => @Process.step.{u, v} S A P s a' s') a hSt)))、
+  入 hBoth、
+  确 (令 F := guardBoxOp.{u} S (procStepRel.{u, v} S A P) guard、
+    令 hMono := guardBoxOp_mono.{u} S (procStepRel.{u, v} S A P) guard、
+    令 hPF := gfp_postfixed.{u} S F hMono、
+    gfp_greatest.{u} S F (F (Gfp.{u} S F)) (hMono (Gfp.{u} S F) (F (Gfp.{u} S F)) hPF) s
+      (@并证 (guard s) (Box.{u} S (procStepRel.{u, v} S A P) (Gfp.{u} S F) s) (fstP _ _ hBoth) (函 s' hEx => ex_elim.{succ v} A _ _ hEx (函 a hSt => (sndP _ _ hBoth) a s' hSt))))。
+
+// 律 7: Kernel.mono
+律 Kernel.mono.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (guard1 为 由 S 至 命) (guard2 为 由 S 至 命) (hWider 为 凡 (s 为 S)，guard1 s 即 guard2 s) (s 为 S) (hK 为 Kernel.{u, v} S A P guard1 s) 为
+    Kernel.{u, v} S A P guard2 s 证
+  确 ((sndP _ _ (kernel_iff_held.{u, v} S A P guard2 s)) (函 t hReach => hWider t ((fstP _ _ (kernel_iff_held.{u, v} S A P guard1 s)) hK t hReach)))。
+
+// 律 8: within_not_kernel
+律 bool_ne (h 为 DBool.bfalse 同于 DBool.btrue) 为 悖 证
+  确 (eq_subst.{0} DBool (函 (b 为 DBool) => DBool.rec.{1} (函 (_ 为 DBool) => 命) (DBool.bfalse 同于 DBool.bfalse) 悖 b) DBool.bfalse DBool.btrue h (@自同.{1} DBool DBool.bfalse))。
+定 singleProcess.{u, v} (S 为 Type u) (A 为 Type v) (a 为 S) (b 为 S) 为 Process.{u, v} S A 曰
+  @Process.mk.{u, v} S A (函 (s 为 S) (_ 为 A) (t 为 S) => 并 (s 同于 a) (t 同于 b))。
+定 leaves_process 为 Process.{0, 0} DBool Unit 曰
+  singleProcess.{0, 0} DBool Unit DBool.btrue DBool.bfalse。
+律 within_not_kernel 为
+    并 (DBool.btrue 同于 DBool.btrue)
+       (非 Kernel.{0, 0} DBool Unit leaves_process (函 (b 为 DBool) => b 同于 DBool.btrue) DBool.btrue) 证
+  施 并证、
+  确 (@自同.{1} DBool DBool.btrue)、
+  入 hK、
+  确 (bool_ne ((fstP _ _ (kernel_iff_held.{0, 0} DBool Unit leaves_process (函 (b 为 DBool) => b 同于 DBool.btrue) DBool.btrue)) hK DBool.bfalse
+    (Exists.mk.{1} (List.{0} Unit) (函 (as 为 List.{0} Unit) => Trace.{0, 0} DBool Unit leaves_process DBool.btrue as DBool.bfalse)
+      (List.cons.{0} Unit Unit.star (List.nil.{0} Unit))
+      (Trace.cons.{0, 0} DBool Unit leaves_process DBool.btrue DBool.bfalse DBool.bfalse Unit.star (List.nil.{0} Unit)
+        (@并证 _ _ (@自同.{1} DBool DBool.btrue) (@自同.{1} DBool DBool.bfalse))
+        (Trace.nil.{0, 0} DBool Unit leaves_process DBool.bfalse)))))。
+
+// 2. 扰动过程与历史（disturbedProcess, history, extend, never_leaves_iff_kernel）
+定 disturbedProcess.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) 为 Process.{u, v} S A 曰
+  @Process.mk.{u, v} S A (函 (s 为 S) (a 为 A) (s' 为 S) => 并 (adm a) (s' 同于 f s a))。
+定 history.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (s 为 S) (d 为 由 数 至 A) (k 为 数) 为 S 曰
+  数之归 (函 (_ 为 数) => S) s (函 (m 为 数) (ih 为 S) => f ih (d m)) k。
+定 extend.{v} (A 为 Type v) (plan 为 List.{v} A) (a0 为 A) (k 为 数) 为 A 曰
+  List.rec.{v, succ v} A (函 (_ 为 List.{v} A) => 由 数 至 A) (函 (_ 为 数) => a0)
+    (函 (a 为 A) (_ 为 List.{v} A) (ih 为 由 数 至 A) (n 为 数) => 数之归 (函 (_ 为 数) => A) a (函 (m 为 数) (_ 为 A) => ih m) n)
+    plan k。
+
+// 律 9: trace_disturbed_iff
+律 trace_disturbed_iff.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (s 为 S) (t 为 S) (plan 为 List.{v} A) 为
+    (Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s plan t ↔ 并 (凡 (a 为 A)，Mem.{v} A a plan 即 adm a) (foldl.{u, v} S A f s plan 同于 t)) 证
+  施 并证、
+  入 hTr、
+  确 (@Trace.rec.{u, v} S A (disturbedProcess.{u, v} S A f adm)
+    (函 (u0 为 S) (xs0 为 List.{v} A) (v0 为 S) (_ 为 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 xs0 v0) =>
+      并 (凡 (a 为 A)，Mem.{v} A a xs0 即 adm a) (foldl.{u, v} S A f u0 xs0 同于 v0))
+    (函 (u0 为 S) =>
+      @并证 (凡 (a 为 A)，Mem.{v} A a (List.nil.{v} A) 即 adm a) (u0 同于 u0)
+        (函 (a 为 A) (hMem 为 Mem.{v} A a (List.nil.{v} A)) =>
+          exfalso (adm a) (Mem.rec.{v} A a (函 (xs' 为 List.{v} A) (_ 为 Mem.{v} A a xs') => isCons.{v} A xs') (函 (tl 为 List.{v} A) => 固然) (函 (hd 为 A) (tl 为 List.{v} A) (_ 为 Mem.{v} A a tl) (_ 为 isCons.{v} A tl) => 固然) (List.nil.{v} A) hMem))
+        (@自同.{succ u} S u0))
+    (函 (u0 为 S) (m0 为 S) (v0 为 S) (a0 为 A) (xs0 为 List.{v} A) (hSt 为 @Process.step.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 a0 m0) (_ 为 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) m0 xs0 v0) (ih 为 并 (凡 (b 为 A)，Mem.{v} A b xs0 即 adm b) (foldl.{u, v} S A f m0 xs0 同于 v0)) =>
+      @并证 (凡 (b 为 A)，Mem.{v} A b (List.cons.{v} A a0 xs0) 即 adm b) (foldl.{u, v} S A f (f u0 a0) xs0 同于 v0)
+        (函 (b 为 A) (hMem 为 Mem.{v} A b (List.cons.{v} A a0 xs0)) =>
+          Mem.rec.{v} A b (函 (l 为 List.{v} A) (_ 为 Mem.{v} A b l) => List.cons.{v} A a0 xs0 同于 l 即 adm b)
+            (函 (tl 为 List.{v} A) (hE 为 List.cons.{v} A a0 xs0 同于 List.cons.{v} A b tl) =>
+              eq_subst.{v} A adm a0 b
+                (eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => a0 同于 listHead.{v} A b l) (List.cons.{v} A a0 xs0) (List.cons.{v} A b tl) hE (@自同.{succ v} A a0))
+                (fstP (adm a0) (m0 同于 f u0 a0) hSt))
+            (函 (hd 为 A) (tl 为 List.{v} A) (hMemTl 为 Mem.{v} A b tl) (_ 为 List.cons.{v} A a0 xs0 同于 tl 即 adm b) (hE 为 List.cons.{v} A a0 xs0 同于 List.cons.{v} A hd tl) =>
+              (fstP (凡 (c 为 A)，Mem.{v} A c xs0 即 adm c) (foldl.{u, v} S A f m0 xs0 同于 v0) ih) b
+                (eq_subst.{v} (List.{v} A) (Mem.{v} A b) tl xs0
+                  (eq_symm.{v} (List.{v} A) xs0 tl (eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => xs0 同于 listTail.{v} A l) (List.cons.{v} A a0 xs0) (List.cons.{v} A hd tl) hE (@自同.{succ v} (List.{v} A) xs0)))
+                  hMemTl))
+            (List.cons.{v} A a0 xs0) hMem (@自同.{succ v} (List.{v} A) (List.cons.{v} A a0 xs0)))
+        (eq_subst.{u} S (函 (z 为 S) => foldl.{u, v} S A f z xs0 同于 v0) m0 (f u0 a0) (sndP (adm a0) (m0 同于 f u0 a0) hSt) (sndP (凡 (c 为 A)，Mem.{v} A c xs0 即 adm c) (foldl.{u, v} S A f m0 xs0 同于 v0) ih)))
+    s plan t hTr)、
+  入 hPair、
+  确 (List.rec.{v, 0} A
+    (函 (xs 为 List.{v} A) => 凡 (s0 为 S)，并 (凡 (a 为 A)，Mem.{v} A a xs 即 adm a) (foldl.{u, v} S A f s0 xs 同于 t) 即 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s0 xs t)
+    (函 (s0 为 S) (hP 为 并 (凡 (a 为 A)，Mem.{v} A a (List.nil.{v} A) 即 adm a) (s0 同于 t)) =>
+      eq_subst.{u} S (函 (v0 为 S) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s0 (List.nil.{v} A) v0) s0 t (sndP (凡 (a 为 A)，Mem.{v} A a (List.nil.{v} A) 即 adm a) (s0 同于 t) hP) (Trace.nil.{u, v} S A (disturbedProcess.{u, v} S A f adm) s0))
+    (函 (a 为 A) (xs 为 List.{v} A) (ih 为 凡 (s0 为 S)，并 (凡 (b 为 A)，Mem.{v} A b xs 即 adm b) (foldl.{u, v} S A f s0 xs 同于 t) 即 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s0 xs t) (s0 为 S) (hP 为 并 (凡 (b 为 A)，Mem.{v} A b (List.cons.{v} A a xs) 即 adm b) (foldl.{u, v} S A f (f s0 a) xs 同于 t)) =>
+      Trace.cons.{u, v} S A (disturbedProcess.{u, v} S A f adm) s0 (f s0 a) t a xs
+        (@并证 (adm a) (f s0 a 同于 f s0 a) ((fstP (凡 (b 为 A)，Mem.{v} A b (List.cons.{v} A a xs) 即 adm b) (foldl.{u, v} S A f (f s0 a) xs 同于 t) hP) a (Mem.head.{v} A a xs)) (@自同.{succ u} S (f s0 a)))
+        (ih (f s0 a) (@并证 (凡 (b 为 A)，Mem.{v} A b xs 即 adm b) (foldl.{u, v} S A f (f s0 a) xs 同于 t) (函 (b 为 A) (hb 为 Mem.{v} A b xs) => (fstP (凡 (c 为 A)，Mem.{v} A c (List.cons.{v} A a xs) 即 adm c) (foldl.{u, v} S A f (f s0 a) xs 同于 t) hP) b (Mem.tail.{v} A b a xs hb)) (sndP (凡 (c 为 A)，Mem.{v} A c (List.cons.{v} A a xs) 即 adm c) (foldl.{u, v} S A f (f s0 a) xs 同于 t) hP))))
+    plan s hPair)。
+
+// 律 10: certificate_disturbed_iff
+律 certificate_disturbed_iff.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) 为
+    (Certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard K ↔
+     并 (凡 (x 为 S)，K x 即 guard x) (凡 (x 为 S) (a 为 A)，adm a 即 K x 即 K (f x a))) 证
+  施 并证、
+  入 hCert、
+  确 (@并证 (凡 (x 为 S)，K x 即 guard x) (凡 (x 为 S) (a 为 A)，adm a 即 K x 即 K (f x a))
+    (fstP (凡 (s 为 S)，K s 即 guard s) (Closed.{u} S (procStepRel.{u, v} S A (disturbedProcess.{u, v} S A f adm)) K) hCert)
+    (函 (x 为 S) (a 为 A) (hAdm 为 adm a) (hx 为 K x) =>
+      (sndP (凡 (s 为 S)，K s 即 guard s) (Closed.{u} S (procStepRel.{u, v} S A (disturbedProcess.{u, v} S A f adm)) K) hCert) x hx (f x a)
+        (Exists.mk.{succ v} A (函 (a' 为 A) => 并 (adm a') (f x a 同于 f x a')) a (@并证 (adm a) (f x a 同于 f x a) hAdm (@自同.{succ u} S (f x a))))))、
+  入 hPair、
+  确 (@并证 (凡 (s 为 S)，K s 即 guard s) (Closed.{u} S (procStepRel.{u, v} S A (disturbedProcess.{u, v} S A f adm)) K)
+    (fstP (凡 (x 为 S)，K x 即 guard x) (凡 (x 为 S) (a 为 A)，adm a 即 K x 即 K (f x a)) hPair)
+    (函 (x 为 S) (hx 为 K x) (y 为 S) (hEx 为 procStepRel.{u, v} S A (disturbedProcess.{u, v} S A f adm) x y) =>
+      ex_elim.{succ v} A (函 (a 为 A) => 并 (adm a) (y 同于 f x a)) (K y) hEx (函 (a 为 A) (hSt 为 并 (adm a) (y 同于 f x a)) =>
+        eq_subst.{u} S K (f x a) y (eq_symm.{u} S y (f x a) (sndP (adm a) (y 同于 f x a) hSt)) ((sndP (凡 (x' 为 S)，K x' 即 guard x') (凡 (x' 为 S) (a' 为 A)，adm a' 即 K x' 即 K (f x' a')) hPair) x a (fstP (adm a) (y 同于 f x a) hSt) hx))))。
+
+// 律 11: history_reach
+律 history_reach.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (s 为 S) (d 为 由 数 至 A) (hAdm 为 凡 (k 为 数)，adm (d k)) (k 为 数) 为
+    Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) s (history.{u, v} S A f s d k) 证
+  确 (数之归 (函 (m 为 数) => Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) s (history.{u, v} S A f s d m))
+    (Exists.mk.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s as s) (List.nil.{v} A) (Trace.nil.{u, v} S A (disturbedProcess.{u, v} S A f adm) s))
+    (函 (m 为 数) (ih 为 Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) s (history.{u, v} S A f s d m)) =>
+      ex_elim.{succ v} (List.{v} A) (函 (as 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s as (history.{u, v} S A f s d m))
+        (Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) s (f (history.{u, v} S A f s d m) (d m))) ih
+        (函 as hTr =>
+          (Trace.rec.{u, v} S A (disturbedProcess.{u, v} S A f adm)
+            (函 (u0 为 S) (as0 为 List.{v} A) (v0 为 S) (_ 为 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 as0 v0) =>
+              凡 (a 为 A)，adm a 即 Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 (f v0 a))
+            (函 (u0 为 S) (a 为 A) (ha 为 adm a) =>
+              Exists.mk.{succ v} (List.{v} A) (函 (xs 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 xs (f u0 a)) (List.cons.{v} A a (List.nil.{v} A))
+                (Trace.cons.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 (f u0 a) (f u0 a) a (List.nil.{v} A) (@并证 _ _ ha (@自同.{succ u} S (f u0 a))) (Trace.nil.{u, v} S A (disturbedProcess.{u, v} S A f adm) (f u0 a))))
+            (函 (u0 为 S) (m0 为 S) (v0 为 S) (a0 为 A) (as0 为 List.{v} A) (hStep0 为 @Process.step.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 a0 m0) (_ 为 Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) m0 as0 v0) (ihTr 为 凡 (a 为 A)，adm a 即 Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) m0 (f v0 a)) => 函 a ha =>
+              ex_elim.{succ v} (List.{v} A) (函 (xs 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) m0 xs (f v0 a))
+                (Reach.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 (f v0 a)) (ihTr a ha)
+                (函 xs hXs => Exists.mk.{succ v} (List.{v} A) (函 (ys 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 ys (f v0 a)) (List.cons.{v} A a0 xs)
+                  (Trace.cons.{u, v} S A (disturbedProcess.{u, v} S A f adm) u0 m0 (f v0 a) a0 xs hStep0 hXs)))
+            s as (history.{u, v} S A f s d m) hTr (d m) (hAdm m))))
+    k)。
+
+// 律 12: extend_admissible
+律 extend_admissible.{v} (A 为 Type v) (adm 为 由 A 至 命) (a0 为 A) (h0 为 adm a0) (plan 为 List.{v} A) (hPlan 为 凡 (a 为 A)，Mem.{v} A a plan 即 adm a) (k 为 数) 为
+    adm (extend.{v} A plan a0 k) 证
+  确 (List.rec.{v, 0} A
+    (函 (xs 为 List.{v} A) => (凡 (a 为 A)，Mem.{v} A a xs 即 adm a) 即 凡 (n 为 数)，adm (extend.{v} A xs a0 n))
+    (函 _ _ => h0)
+    (函 a xs ih hAll n =>
+      数之归 (函 (m 为 数) => adm (extend.{v} A (List.cons.{v} A a xs) a0 m))
+        (hAll a (Mem.head.{v} A a xs))
+        (函 m _ => ih (函 b hb => hAll b (Mem.tail.{v} A b a xs hb)) m)
+        n)
+    plan hPlan k)。
+
+// helper history_shift
+律 history_shift.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (s 为 S) (d 为 由 数 至 A) (k 为 数) 为
+    history.{u, v} S A f s d (继 k) 同于 history.{u, v} S A f (f s (d 零)) (函 (m 为 数) => d (继 m)) k 证
+  确 (数之归 (函 (m 为 数) => history.{u, v} S A f s d (继 m) 同于 history.{u, v} S A f (f s (d 零)) (函 (j 为 数) => d (继 j)) m)
+    (@自同.{succ u} S (f s (d 零)))
+    (函 (m 为 数) (ih 为 history.{u, v} S A f s d (继 m) 同于 history.{u, v} S A f (f s (d 零)) (函 (j 为 数) => d (继 j)) m) =>
+      eq_subst.{u} S (函 (z 为 S) => f (history.{u, v} S A f s d (继 m)) (d (继 m)) 同于 f z (d (继 m))) (history.{u, v} S A f s d (继 m)) (history.{u, v} S A f (f s (d 零)) (函 (j 为 数) => d (继 j)) m) ih (@自同.{succ u} S (f (history.{u, v} S A f s d (继 m)) (d (继 m)))))
+    k)。
+
+// 律 13: history_extend
+律 history_extend.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (a0 为 A) (plan 为 List.{v} A) (s 为 S) 为
+    history.{u, v} S A f s (extend.{v} A plan a0) (length.{v} A plan) 同于 foldl.{u, v} S A f s plan 证
+  确 (List.rec.{v, 0} A
+    (函 (xs 为 List.{v} A) => 凡 (s0 为 S)，history.{u, v} S A f s0 (extend.{v} A xs a0) (length.{v} A xs) 同于 foldl.{u, v} S A f s0 xs)
+    (函 s0 => @自同.{succ u} S s0)
+    (函 a xs ih s0 => eq_trans.{u} S _ _ _ (history_shift.{u, v} S A f s0 (extend.{v} A (List.cons.{v} A a xs) a0) (length.{v} A xs)) (ih (f s0 a)))
+    plan s)。
+
+// 律 14: never_leaves_iff_kernel
+律 never_leaves_iff_kernel.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (a0 为 A) (h0 为 adm a0) (guard 为 由 S 至 命) (s 为 S) 为
+    ((凡 (d 为 由 数 至 A)，(凡 (k 为 数)，adm (d k)) 即 凡 (k 为 数)，guard (history.{u, v} S A f s d k)) ↔ Kernel.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard s) 证
+  施 并证、
+  入 hNever、
+  确 ((sndP _ _ (kernel_iff_held.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard s))
+    (函 t hReach => ex_elim.{succ v} (List.{v} A) (函 (plan 为 List.{v} A) => Trace.{u, v} S A (disturbedProcess.{u, v} S A f adm) s plan t) (guard t) hReach
+      (函 plan hTr =>
+        令 hPair := (fstP _ _ (trace_disturbed_iff.{u, v} S A f adm s t plan)) hTr、
+        eq_subst.{u} S guard (foldl.{u, v} S A f s plan) t (sndP _ _ hPair)
+          (eq_subst.{u} S guard (history.{u, v} S A f s (extend.{v} A plan a0) (length.{v} A plan)) (foldl.{u, v} S A f s plan)
+            (history_extend.{u, v} S A f a0 plan s)
+            (hNever (extend.{v} A plan a0) (extend_admissible.{v} A adm a0 h0 plan (fstP _ _ hPair)) (length.{v} A plan))))))、
+  入 hK d hAdm k、
+  确 ((fstP _ _ (kernel_iff_held.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard s)) hK (history.{u, v} S A f s d k) (history_reach.{u, v} S A f adm s d hAdm k))。
+
+// 律 15: never_leaves_iff_certificate
+律 never_leaves_iff_certificate.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (a0 为 A) (h0 为 adm a0) (guard 为 由 S 至 命) (s 为 S) 为
+    ((凡 (d 为 由 数 至 A)，(凡 (k 为 数)，adm (d k)) 即 凡 (k 为 数)，guard (history.{u, v} S A f s d k)) ↔ Exists.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (Certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard K) (K s))) 证
+  施 并证、
+  入 hNever、确 ((fstP _ _ (kernel_iff_certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard s)) ((fstP _ _ (never_leaves_iff_kernel.{u, v} S A f adm a0 h0 guard s)) hNever))、
+  入 hCert、确 ((sndP _ _ (never_leaves_iff_kernel.{u, v} S A f adm a0 h0 guard s)) ((sndP _ _ (kernel_iff_certificate.{u, v} S A (disturbedProcess.{u, v} S A f adm) guard s)) hCert))。
+
+// 律 16: certificate_never_leaves
+律 certificate_never_leaves.{u, v} (S 为 Type u) (A 为 Type v) (f 为 由 S 至 由 A 至 S) (adm 为 由 A 至 命) (guard 为 由 S 至 命) (K 为 由 S 至 命) (hPost 为 凡 (s 为 S)，K s 即 guard s) (hStep 为 凡 (s 为 S) (a 为 A)，K s 即 adm a 即 K (f s a)) (s 为 S) (hs 为 K s) (d 为 由 数 至 A) (hAdm 为 凡 (k 为 数)，adm (d k)) (k 为 数) 为
+    guard (history.{u, v} S A f s d k) 证
+  确 (hPost (history.{u, v} S A f s d k) (数之归 (函 (m 为 数) => K (history.{u, v} S A f s d m)) hs (函 (m 为 数) (ih 为 K (history.{u, v} S A f s d m)) => hStep (history.{u, v} S A f s d m) (d m) ih (hAdm m)) k))。
+
+// 3. 确定性过程与迭代 (detProcess, iterMap, strict_mono, trace_split)
+定 detProcess.{u} (S 为 Type u) (g 为 由 S 至 S) 为 Process.{u, 0} S Unit 曰
+  @Process.mk.{u, 0} S Unit (函 (s 为 S) (_ 为 Unit) (s' 为 S) => s' 同于 g s)。
+定 iterMap.{u} (S 为 Type u) (g 为 由 S 至 S) (n 为 数) (x 为 S) 为 S 曰
+  数之归 (函 (_ 为 数) => 由 S 至 S) (函 (z 为 S) => z) (函 (_ 为 数) (ih 为 由 S 至 S) (z 为 S) => ih (g z)) n x。
+
+// 律 17: iterMap_succ_apply
+律 iterMap_succ_apply.{u} (S 为 Type u) (g 为 由 S 至 S) (n 为 数) (x 为 S) 为
+    iterMap.{u} S g (继 n) x 同于 g (iterMap.{u} S g n x) 证
+  确 (数之归 (函 (k 为 数) => 凡 (z 为 S)，iterMap.{u} S g (继 k) z 同于 g (iterMap.{u} S g k z))
+    (函 z => @自同.{succ u} S (g z))
+    (函 (k 为 数) (ih 为 凡 (z 为 S)，iterMap.{u} S g (继 k) z 同于 g (iterMap.{u} S g k z)) => 函 z => ih (g z))
+    n x)。
+
+// 律 18: trace_detProcess_eq_iterMap
+律 trace_detProcess_eq_iterMap.{u} (S 为 Type u) (g 为 由 S 至 S) (x 为 S) (us 为 List.{0} Unit) (y 为 S) (hTr 为 Trace.{u, 0} S Unit (detProcess.{u} S g) x us y) 为
+    y 同于 iterMap.{u} S g (length.{0} Unit us) x 证
+  确 (Trace.rec.{u, 0} S Unit (detProcess.{u} S g)
+    (函 (s0 为 S) (us0 为 List.{0} Unit) (t0 为 S) (_ 为 Trace.{u, 0} S Unit (detProcess.{u} S g) s0 us0 t0) => t0 同于 iterMap.{u} S g (length.{0} Unit us0) s0)
+    (函 (s0 为 S) => @自同.{succ u} S s0)
+    (函 (s0 为 S) (m0 为 S) (t0 为 S) (_ 为 Unit) (us0 为 List.{0} Unit) (hSt 为 @Process.step.{u, 0} S Unit (detProcess.{u} S g) s0 Unit.star m0) (_ 为 Trace.{u, 0} S Unit (detProcess.{u} S g) m0 us0 t0) (ih 为 t0 同于 iterMap.{u} S g (length.{0} Unit us0) m0) =>
+      eq_subst.{u} S (函 (z 为 S) => t0 同于 iterMap.{u} S g (length.{0} Unit us0) z) m0 (g s0) hSt ih)
+    x us y hTr)。
+
+// 律 19: reach_detProcess_iterMap
+律 reach_detProcess_iterMap.{u} (S 为 Type u) (g 为 由 S 至 S) (n 为 数) (x 为 S) 为
+    Reach.{u, 0} S Unit (detProcess.{u} S g) x (iterMap.{u} S g n x) 证
+  确 (数之归 (函 (k 为 数) => 凡 (z 为 S)，Reach.{u, 0} S Unit (detProcess.{u} S g) z (iterMap.{u} S g k z))
+    (函 z => Exists.mk.{1} (List.{0} Unit) (函 (us 为 List.{0} Unit) => Trace.{u, 0} S Unit (detProcess.{u} S g) z us z) (List.nil.{0} Unit) (Trace.nil.{u, 0} S Unit (detProcess.{u} S g) z))
+    (函 (k 为 数) (ih 为 凡 (z 为 S)，Reach.{u, 0} S Unit (detProcess.{u} S g) z (iterMap.{u} S g k z)) => 函 z =>
+      ex_elim.{1} (List.{0} Unit) (函 (us 为 List.{0} Unit) => Trace.{u, 0} S Unit (detProcess.{u} S g) (g z) us (iterMap.{u} S g k (g z)))
+        (Reach.{u, 0} S Unit (detProcess.{u} S g) z (iterMap.{u} S g (继 k) z)) (ih (g z))
+        (函 us hTr => Exists.mk.{1} (List.{0} Unit) (函 (us' 为 List.{0} Unit) => Trace.{u, 0} S Unit (detProcess.{u} S g) z us' (iterMap.{u} S g (继 k) z))
+          (List.cons.{0} Unit Unit.star us)
+          (Trace.cons.{u, 0} S Unit (detProcess.{u} S g) z (g z) (iterMap.{u} S g (继 k) z) Unit.star us (@自同.{succ u} S (g z)) hTr)))
+    n x)。
+
+// 律 20: kernel_detProcess_iff_iterMap
+律 kernel_detProcess_iff_iterMap.{u} (S 为 Type u) (g 为 由 S 至 S) (G 为 由 S 至 命) (x 为 S) 为
+    (Kernel.{u, 0} S Unit (detProcess.{u} S g) G x ↔ (凡 (n 为 数)，G (iterMap.{u} S g n x))) 证
+  施 并证、
+  入 hK n、确 ((fstP _ _ (kernel_iff_held.{u, 0} S Unit (detProcess.{u} S g) G x)) hK (iterMap.{u} S g n x) (reach_detProcess_iterMap.{u} S g n x))、
+  入 hIter、确 ((sndP _ _ (kernel_iff_held.{u, 0} S Unit (detProcess.{u} S g) G x))
+    (函 y hReach => ex_elim.{1} (List.{0} Unit) (函 (us 为 List.{0} Unit) => Trace.{u, 0} S Unit (detProcess.{u} S g) x us y) (G y) hReach
+      (函 us hTr => eq_subst.{u} S G (iterMap.{u} S g (length.{0} Unit us) x) y (eq_symm.{u} S y (iterMap.{u} S g (length.{0} Unit us) x) (trace_detProcess_eq_iterMap.{u} S g x us y hTr)) (hIter (length.{0} Unit us)))))。
+
+// 律 21: strict_mono_le
+律 strict_mono_le (σ 为 由 数 至 数) (hStrict 为 凡 (k 为 数)，Le (继 (σ k)) (σ (继 k))) (i 为 数) (j 为 数) (hLe 为 Le i j) 为 Le (σ i) (σ j) 证
+  确 (Le.rec i (函 (z 为 数) (_ 为 Le i z) => Le (σ i) (σ z)) (Le.refl (σ i))
+    (函 (z 为 数) (_ 为 Le i z) (ih 为 Le (σ i) (σ z)) => le_trans (σ i) (σ z) (σ (继 z)) ih (le_of_succ_le (σ z) (σ (继 z)) (hStrict z)))
+    j hLe)。
+
+// 律 22: trace_split
+律 trace_split.{u, v} (S 为 Type u) (A 为 Type v) (P 为 Process.{u, v} S A) (s 为 S) (as1 为 List.{v} A) (as2 为 List.{v} A) (t 为 S) (hTr 为 Trace.{u, v} S A P s (append.{v} A as1 as2) t) 为
+    Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P s as1 m) (Trace.{u, v} S A P m as2 t)) 证
+  确 (List.rec.{v, 0} A (函 (xs 为 List.{v} A) => 凡 (s0 为 S)，Trace.{u, v} S A P s0 (append.{v} A xs as2) t 即 Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P s0 xs m) (Trace.{u, v} S A P m as2 t)))
+    (函 s0 hT => Exists.mk.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P s0 (List.nil.{v} A) m) (Trace.{u, v} S A P m as2 t)) s0 (@并证 _ _ (Trace.nil.{u, v} S A P s0) hT))
+    (函 (a 为 A) (xs 为 List.{v} A) (ih 为 凡 (s0 为 S)，Trace.{u, v} S A P s0 (append.{v} A xs as2) t 即 Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P s0 xs m) (Trace.{u, v} S A P m as2 t))) => 函 s0 hT =>
+      @Trace.rec.{u, v} S A P
+        (函 (u0 为 S) (ys0 为 List.{v} A) (v0 为 S) (_ 为 Trace.{u, v} S A P u0 ys0 v0) =>
+          (ys0 同于 List.cons.{v} A a (append.{v} A xs as2)) 即 (v0 同于 t) 即 Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P u0 (List.cons.{v} A a xs) m) (Trace.{u, v} S A P m as2 t)))
+        (函 (u0 为 S) => 函 hNil _ => exfalso _ (eq_subst.{v} (List.{v} A) (isCons.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) (List.nil.{v} A) (eq_symm.{v} (List.{v} A) (List.nil.{v} A) (List.cons.{v} A a (append.{v} A xs as2)) hNil) 固然))
+        (函 (u0 为 S) (m0 为 S) (v0 为 S) (a0 为 A) (ys0 为 List.{v} A) (hSt 为 @Process.step.{u, v} S A P u0 a0 m0) (hRest 为 Trace.{u, v} S A P m0 ys0 v0) (_ 为 _) => 函 hEq hV =>
+          令 hA := eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => a0 同于 listHead.{v} A a l) (List.cons.{v} A a0 ys0) (List.cons.{v} A a (append.{v} A xs as2)) hEq (@自同.{succ v} A a0)、
+          令 hTl := eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => ys0 同于 listTail.{v} A l) (List.cons.{v} A a0 ys0) (List.cons.{v} A a (append.{v} A xs as2)) hEq (@自同.{succ v} (List.{v} A) ys0)、
+          令 hSt' := eq_subst.{v} A (函 (z 为 A) => @Process.step.{u, v} S A P u0 z m0) a0 a hA hSt、
+          令 hRest1 := eq_subst.{v} (List.{v} A) (函 (l 为 List.{v} A) => Trace.{u, v} S A P m0 l v0) ys0 (append.{v} A xs as2) hTl hRest、
+          令 hRest2 := eq_subst.{u} S (函 (z 为 S) => Trace.{u, v} S A P m0 (append.{v} A xs as2) z) v0 t hV hRest1、
+          ex_elim.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P m0 xs m) (Trace.{u, v} S A P m as2 t))
+            (Exists.{succ u} S (函 (m 为 S) => 并 (Trace.{u, v} S A P u0 (List.cons.{v} A a xs) m) (Trace.{u, v} S A P m as2 t)))
+            (ih m0 hRest2)
+            (函 m hm => Exists.mk.{succ u} S (函 (m' 为 S) => 并 (Trace.{u, v} S A P u0 (List.cons.{v} A a xs) m') (Trace.{u, v} S A P m' as2 t)) m
+              (@并证 (Trace.{u, v} S A P u0 (List.cons.{v} A a xs) m) (Trace.{u, v} S A P m as2 t) (Trace.cons.{u, v} S A P u0 m0 m a xs hSt' (fstP _ _ hm)) (sndP _ _ hm))))
+        s0 (List.cons.{v} A a (append.{v} A xs as2)) t hT (@自同.{succ v} (List.{v} A) (List.cons.{v} A a (append.{v} A xs as2))) (@自同.{succ u} S t))
+    as1 s hTr)。
+
+// 律 23: strict_lt_of_lt
+律 strict_lt_of_lt (σ 为 由 数 至 数) (hStrict 为 凡 (k 为 数)，Le (继 (σ k)) (σ (继 k))) (j 为 数) (k 为 数) (hLt 为 Le (继 j) k) 为 Le (继 (σ j)) (σ k) 证
+  确 (Le.rec (继 j) (函 (m 为 数) (_ 为 Le (继 j) m) => Le (继 (σ j)) (σ m)) (hStrict j)
+    (函 (m 为 数) (_ 为 Le (继 j) m) (ih 为 Le (继 (σ j)) (σ m)) => le_trans (继 (σ j)) (继 (σ m)) (σ (继 m)) (le_trans (继 (σ j)) (σ m) (继 (σ m)) ih (Le.step (σ m) (σ m) (Le.refl (σ m)))) (hStrict m))
+    k hLt)。
+
+// 4. 总束律
+律 Viability_all (P 为 命) (h 为 P) 为 P 证
+  确 (令 t1 := @kernel_iff_held.{0, 0}、令 t3 := @kernel_certificate.{0, 0}、令 t4 := @kernel_iff_certificate.{0, 0}、令 t5 := @kernel_largest.{0, 0}、令 t6 := @kernel_step_iff.{0, 0}、令 t7 := @Kernel.mono.{0, 0}、令 t8 := within_not_kernel、令 t9 := @trace_disturbed_iff.{0, 0}、令 t10 := @certificate_disturbed_iff.{0, 0}、令 t15 := @never_leaves_iff_certificate.{0, 0}、令 t16 := @certificate_never_leaves.{0, 0}、令 t17 := @iterMap_succ_apply.{0}、令 t20 := @kernel_detProcess_iff_iterMap.{0}、令 t21 := strict_mono_le、令 t22 := @trace_split.{0, 0}、令 t23 := strict_lt_of_lt、h)。

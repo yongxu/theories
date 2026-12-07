@@ -1,0 +1,330 @@
+// 《迭核篇》—— Becoming.Kernel.PredicateIteration 全二十六律暨可判二定（纯古典文，跨宇宙多态，daoli-goal 独立校验，双核零公理导出）
+序。
+// 0. 核底构造与极简引理（Exists / List / Mem / Dec / Gfp）
+型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
+  mk (w 为 α) (h 为 P w)。
+型 List.{u} (α 为 Type u) 为 Type u 曰
+  nil、 cons (hd 为 α) (tl 为 List.{u} α)。
+型 Mem.{u} (α 为 Type u) (a 为 α) 为 由 List.{u} α 至 命 曰
+  head (tl 为 List.{u} α) 为 Mem.{u} α a (List.cons.{u} α a tl)、
+  tail (hd 为 α) (tl 为 List.{u} α) (h 为 Mem.{u} α a tl) 为 Mem.{u} α a (List.cons.{u} α hd tl)。
+型 Dec (p 为 命) 为 型 曰
+  isFalse (h 为 非 p)、 isTrue (h 为 p)。
+
+定 length.{u} (α 为 Type u) (l 为 List.{u} α) 为 数 曰
+  List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 数) 零 (函 (_ 为 α) (_ 为 List.{u} α) (ih 为 数) => 继 ih) l。
+定 pred (n 为 数) 为 数 曰
+  数之归 (函 (_ 为 数) => 数) 零 (函 (k 为 数) (_ 为 数) => k) n。
+定 isZero (n 为 数) 为 命 曰
+  数之归 (函 (_ 为 数) => 命) 固 (函 (_ 为 数) (_ 为 命) => 悖) n。
+定 isCons.{u} (α 为 Type u) (l 为 List.{u} α) 为 命 曰
+  List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 命) 悖 (函 (_ 为 α) (_ 为 List.{u} α) (_ 为 命) => 固) l。
+
+定 decidable_of_decidable_of_iff (P 为 命) (Q 为 命) (d 为 Dec P) (h 为 P ↔ Q) 为 Dec Q 曰
+  Dec.rec.{1} P (函 (_ 为 Dec P) => Dec Q)
+    (函 (hn 为 非 P) => Dec.isFalse Q (函 (hq 为 Q) => hn (并之归 (P 即 Q) (Q 即 P) (函 (_ 为 并 (P 即 Q) (Q 即 P)) => Q 即 P) (函 (_ 为 P 即 Q) (b 为 Q 即 P) => b) h hq)))
+    (函 (hp 为 P) => Dec.isTrue Q (并之归 (P 即 Q) (Q 即 P) (函 (_ 为 并 (P 即 Q) (Q 即 P)) => P 即 Q) (函 (a 为 P 即 Q) (_ 为 Q 即 P) => a) h hp))
+    d。
+
+律 exfalso (P 为 命) (h 为 悖) 为 P 证
+  确 (悖之归 (函 (_ 为 悖) => P) h)。
+律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
+  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
+律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
+  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
+律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
+  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
+律 congrSucc (a 为 数) (b 为 数) (h 为 a 同于 b) 为 继 a 同于 继 b 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => 继 a 同于 继 z) a b h (@自同.{1} 数 (继 a)))。
+律 succ_inj (a 为 数) (b 为 数) (h 为 继 a 同于 继 b) 为 a 同于 b 证
+  确 (eq_subst.{0} 数 (函 (z 为 数) => a 同于 pred z) (继 a) (继 b) h (@自同.{1} 数 a))。
+律 succ_ne_zero (n 为 数) (h 为 继 n 同于 零) 为 悖 证
+  确 (eq_subst.{0} 数 isZero 零 (继 n) (eq_symm.{0} 数 (继 n) 零 h) 固然)。
+律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
+  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
+律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
+  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
+律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
+  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
+律 iff_refl (P 为 命) 为 (P ↔ P) 证
+  确 (@并证 (P 即 P) (P 即 P) (函 (h 为 P) => h) (函 (h 为 P) => h))。
+律 iff_symm (P 为 命) (Q 为 命) (h 为 P ↔ Q) 为 (Q ↔ P) 证
+  确 (@并证 (Q 即 P) (P 即 Q) (sndP (P 即 Q) (Q 即 P) h) (fstP (P 即 Q) (Q 即 P) h))。
+律 iff_trans (P 为 命) (Q 为 命) (R 为 命) (h1 为 P ↔ Q) (h2 为 Q ↔ R) 为 (P ↔ R) 证
+  确 (@并证 (P 即 R) (R 即 P) (函 (p 为 P) => (fstP (Q 即 R) (R 即 Q) h2) ((fstP (P 即 Q) (Q 即 P) h1) p)) (函 (r 为 R) => (sndP (P 即 Q) (Q 即 P) h1) ((sndP (Q 即 R) (R 即 Q) h2) r)))。
+
+律 mem_nil_absurd.{u} (α 为 Type u) (x 为 α) (h 为 Mem.{u} α x (List.nil.{u} α)) 为 悖 证
+  确 (Mem.rec.{u} α x (函 (l 为 List.{u} α) (_ 为 Mem.{u} α x l) => isCons.{u} α l)
+    (函 (_ 为 List.{u} α) => 固然) (函 (_ 为 α) (tl 为 List.{u} α) (_ 为 Mem.{u} α x tl) (_ 为 isCons.{u} α tl) => 固然)
+    (List.nil.{u} α) h)。
+律 mem_cons_cases.{u} (α 为 Type u) (x 为 α) (b 为 α) (l 为 List.{u} α) (h 为 Mem.{u} α x (List.cons.{u} α b l)) 为 择 (x 同于 b) (Mem.{u} α x l) 证
+  确 (Mem.rec.{u} α x (函 (xs 为 List.{u} α) (_ 为 Mem.{u} α x xs) => List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 命) 固 (函 (hd 为 α) (tl 为 List.{u} α) (_ 为 命) => 择 (x 同于 hd) (Mem.{u} α x tl)) xs)
+    (函 (tl 为 List.{u} α) => 左择 (@自同.{succ u} α x))
+    (函 (hd 为 α) (tl 为 List.{u} α) (hm 为 Mem.{u} α x tl) (_ 为 List.rec.{u, 1} α (函 (_ 为 List.{u} α) => 命) 固 (函 (hd' 为 α) (tl' 为 List.{u} α) (_ 为 命) => 择 (x 同于 hd') (Mem.{u} α x tl')) tl) => 右择 hm)
+    (List.cons.{u} α b l) h)。
+律 mem_length_zero_absurd.{u} (α 为 Type u) (l 为 List.{u} α) (hlen 为 length.{u} α l 同于 零) (x 为 α) (hmem 为 Mem.{u} α x l) 为 悖 证
+  确 (List.rec.{u, 0} α (函 (xs 为 List.{u} α) => length.{u} α xs 同于 零 即 Mem.{u} α x xs 即 悖)
+    (函 _ hm => mem_nil_absurd.{u} α x hm)
+    (函 (hd 为 α) (tl 为 List.{u} α) (_ 为 length.{u} α tl 同于 零 即 Mem.{u} α x tl 即 悖) (hs 为 继 (length.{u} α tl) 同于 零) (_ 为 Mem.{u} α x (List.cons.{u} α hd tl)) => succ_ne_zero (length.{u} α tl) hs)
+    l hlen hmem)。
+
+// 1. 列表引理 (remove_mem / gather_listed)
+// 律 1: remove_mem
+律 remove_mem.{u} (X 为 Type u) (l 为 List.{u} X) (x 为 X) (hmem 为 Mem.{u} X x l) 为
+    Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X l) (凡 (y 为 X)，Mem.{u} X y l 即 择 (y 同于 x) (Mem.{u} X y l'))) 证
+  确 (List.rec.{u, 0} X (函 (xs 为 List.{u} X) => Mem.{u} X x xs 即 Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X xs) (凡 (y 为 X)，Mem.{u} X y xs 即 择 (y 同于 x) (Mem.{u} X y l'))))
+    (函 hm => exfalso (Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X (List.nil.{u} X)) (凡 (y 为 X)，Mem.{u} X y (List.nil.{u} X) 即 择 (y 同于 x) (Mem.{u} X y l')))) (mem_nil_absurd.{u} X x hm))
+    (函 (a 为 X) (t 为 List.{u} X) (ih 为 Mem.{u} X x t 即 Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X t) (凡 (y 为 X)，Mem.{u} X y t 即 择 (y 同于 x) (Mem.{u} X y l')))) (hm 为 Mem.{u} X x (List.cons.{u} X a t)) =>
+      择之归 (x 同于 a) (Mem.{u} X x t)
+        (函 (_ 为 择 (x 同于 a) (Mem.{u} X x t)) => Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y l'))))
+        (函 (same 为 x 同于 a) => Exists.mk.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y l'))) t
+          (@并证 (继 (length.{u} X t) 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y t))
+            (@自同.{1} 数 (继 (length.{u} X t)))
+            (函 y hy => 择之归 (y 同于 a) (Mem.{u} X y t) (函 (_ 为 择 (y 同于 a) (Mem.{u} X y t)) => 择 (y 同于 x) (Mem.{u} X y t))
+              (函 here => 左择 (eq_trans.{u} X y a x here (eq_symm.{u} X x a same)))
+              (函 later => 右择 later)
+              (mem_cons_cases.{u} X y a t hy))))
+        (函 (later 为 Mem.{u} X x t) => ex_elim.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 length.{u} X t) (凡 (y 为 X)，Mem.{u} X y t 即 择 (y 同于 x) (Mem.{u} X y l'))) (Exists.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y l')))) (ih later) (函 t' ht' =>
+          Exists.mk.{succ u} (List.{u} X) (函 (l' 为 List.{u} X) => 并 (继 (length.{u} X l') 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y l'))) (List.cons.{u} X a t')
+            (@并证 (继 (继 (length.{u} X t')) 同于 继 (length.{u} X t)) (凡 (y 为 X)，Mem.{u} X y (List.cons.{u} X a t) 即 择 (y 同于 x) (Mem.{u} X y (List.cons.{u} X a t')))
+              (congrSucc (继 (length.{u} X t')) (length.{u} X t) (fstP _ _ ht'))
+              (函 y hy => 择之归 (y 同于 a) (Mem.{u} X y t) (函 (_ 为 择 (y 同于 a) (Mem.{u} X y t)) => 择 (y 同于 x) (Mem.{u} X y (List.cons.{u} X a t')))
+                (函 here => 右择 (eq_subst.{u} X (函 (w 为 X) => Mem.{u} X w (List.cons.{u} X a t')) a y (eq_symm.{u} X y a here) (Mem.head.{u} X a t')))
+                (函 later' => 择之归 (y 同于 x) (Mem.{u} X y t') (函 (_ 为 择 (y 同于 x) (Mem.{u} X y t')) => 择 (y 同于 x) (Mem.{u} X y (List.cons.{u} X a t')))
+                  (函 same' => 左择 same')
+                  (函 kept => 右择 (Mem.tail.{u} X y a t' kept))
+                  ((sndP _ _ ht') y later'))
+                (mem_cons_cases.{u} X y a t hy)))))
+        (mem_cons_cases.{u} X x a t hm))
+    l hmem)。
+
+// 律 2: gather_listed
+律 gather_listed.{u} (A 为 Type u) (D 为 由 A 至 命) (G 为 命) (members 为 List.{u} A) (each 为 凡 (a 为 A)，Mem.{u} A a members 即 (D a 即 G) 即 G) (finish 为 (凡 (a 为 A)，Mem.{u} A a members 即 D a) 即 G) 为
+    G 证
+  确 (List.rec.{u, 0} A (函 (xs 为 List.{u} A) => (凡 (a 为 A)，Mem.{u} A a xs 即 (D a 即 G) 即 G) 即 ((凡 (a 为 A)，Mem.{u} A a xs 即 D a) 即 G) 即 G)
+    (函 _ fin => fin (函 a hm => exfalso (D a) (mem_nil_absurd.{u} A a hm)))
+    (函 (a 为 A) (rest 为 List.{u} A) (ih 为 (凡 (b 为 A)，Mem.{u} A b rest 即 (D b 即 G) 即 G) 即 ((凡 (b 为 A)，Mem.{u} A b rest 即 D b) 即 G) 即 G) => 函 eac fin =>
+      eac a (Mem.head.{u} A a rest) (函 head =>
+        ih (函 b mem => eac b (Mem.tail.{u} A b a rest mem)) (函 tail =>
+          fin (函 b mem => 择之归 (b 同于 a) (Mem.{u} A b rest) (函 (_ 为 择 (b 同于 a) (Mem.{u} A b rest)) => D b)
+            (函 same => eq_subst.{u} A D a b (eq_symm.{u} A b a same) head)
+            (函 later => tail b later)
+            (mem_cons_cases.{u} A b a rest mem)))))
+    members each finish)。
+
+// 2. 迭代定义与单调算子 (iter / MonotoneStep / PostFixed / Gfp)
+定 iter.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (n 为 数) (x 为 S) 为 命 曰
+  数之归 (函 (_ 为 数) => 由 S 至 命) V0 (函 (_ 为 数) (ih 为 由 S 至 命) => Φ ih) n x。
+定 MonotoneStep.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) 为 命 曰
+  凡 (X 为 由 S 至 命) (Y 为 由 S 至 命)，(凡 (z 为 S)，X z 即 Y z) 即 凡 (y 为 S)，Φ X y 即 Φ Y y。
+定 PostFixed.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (K 为 由 S 至 命) 为 命 曰
+  凡 (x 为 S)，K x 即 F K x。
+定 Gfp.{u} (S 为 Type u) (F 为 由 (由 S 至 命) 至 由 S 至 命) (x 为 S) 为 命 曰
+  Exists.{succ u} (由 S 至 命) (函 (K 为 由 S 至 命) => 并 (PostFixed.{u} S F K) (K x))。
+
+// 律 3: iter_iff_stages
+律 iter_iff_stages.{u} (T 为 Type u) (Φ 为 由 (由 T 至 命) 至 由 T 至 命) (start 为 由 T 至 命) (stage 为 由 数 至 由 T 至 命) (mono 为 MonotoneStep.{u} T Φ) (zero 为 凡 (z 为 T)，start z ↔ stage 零 z) (next 为 凡 (n 为 数) (z 为 T)，Φ (stage n) z ↔ stage (继 n) z) (n 为 数) (z 为 T) 为
+    (iter.{u} T Φ start n z ↔ stage n z) 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 T)，iter.{u} T Φ start k w ↔ stage k w)
+    zero
+    (函 (k 为 数) (ih 为 凡 (w 为 T)，iter.{u} T Φ start k w ↔ stage k w) (w 为 T) =>
+      iff_trans (Φ (iter.{u} T Φ start k) w) (Φ (stage k) w) (stage (继 k) w)
+        (@并证 (Φ (iter.{u} T Φ start k) w 即 Φ (stage k) w) (Φ (stage k) w 即 Φ (iter.{u} T Φ start k) w)
+          (mono (iter.{u} T Φ start k) (stage k) (函 t => fstP _ _ (ih t)) w)
+          (mono (stage k) (iter.{u} T Φ start k) (函 t => sndP _ _ (ih t)) w))
+        (next k w))
+    n z)。
+
+// 律 4: iter_pred
+律 iter_pred.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (n 为 数) (y 为 S) 为
+    iter.{u} S Φ V0 (继 n) y 即 iter.{u} S Φ V0 n y 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 S)，iter.{u} S Φ V0 (继 k) w 即 iter.{u} S Φ V0 k w)
+    start
+    (函 (k 为 数) (ih 为 凡 (w 为 S)，iter.{u} S Φ V0 (继 k) w 即 iter.{u} S Φ V0 k w) => mono (iter.{u} S Φ V0 (继 k)) (iter.{u} S Φ V0 k) ih)
+    n y)。
+
+// 律 5: prefixed_above_iter
+律 prefixed_above_iter.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (K 为 由 S 至 命) (above 为 凡 (y 为 S)，V0 y 即 K y) (hPre 为 凡 (y 为 S)，Φ K y 即 K y) (n 为 数) (y 为 S) (h 为 iter.{u} S Φ V0 n y) 为
+    K y 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 K w)
+    above
+    (函 (k 为 数) (ih 为 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 K w) => 函 w hw => hPre w (mono (iter.{u} S Φ V0 k) K ih w hw))
+    n y h)。
+
+// 律 6: iter_within
+律 iter_within.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (n 为 数) (y 为 S) (h 为 iter.{u} S Φ V0 n y) 为
+    V0 y 证
+  确 (prefixed_above_iter.{u} S Φ V0 mono V0 (函 _ hw => hw) start n y h)。
+
+// 律 7: extend_at_places
+律 extend_at_places.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (n 为 数) (left 为 List.{u} S) (len 为 length.{u} S left 同于 n) (cover 为 凡 (z 为 S)，V0 z 即 择 (Mem.{u} S z left) (iter.{u} S Φ V0 (继 n) z)) (y 为 S) (kept 为 iter.{u} S Φ V0 n y) 为
+    iter.{u} S Φ V0 (继 n) y 证
+  确 (数之归 (函 (k 为 数) => 凡 (l 为 List.{u} S)，length.{u} S l 同于 k 即 (凡 (z 为 S)，V0 z 即 择 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 k) z)) 即 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 iter.{u} S Φ V0 (继 k) w)
+    (函 l l0 cov w kp => 择之归 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 零) w) (函 (_ 为 择 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 零) w)) => iter.{u} S Φ V0 (继 零) w)
+      (函 mem => exfalso _ (mem_length_zero_absurd.{u} S l l0 w mem))
+      (函 ok => ok)
+      (cov w kp))
+    (函 (k 为 数) (ih 为 凡 (l 为 List.{u} S)，length.{u} S l 同于 k 即 (凡 (z 为 S)，V0 z 即 择 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 k) z)) 即 凡 (w 为 S)，iter.{u} S Φ V0 k w 即 iter.{u} S Φ V0 (继 k) w) => 函 l lSk cov w kp =>
+      择之归 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 (继 k)) w) (函 (_ 为 择 (Mem.{u} S w l) (iter.{u} S Φ V0 (继 (继 k)) w)) => iter.{u} S Φ V0 (继 (继 k)) w)
+        (函 mem => ex_elim.{succ u} (List.{u} S) (函 (l' 为 List.{u} S) => 并 (继 (length.{u} S l') 同于 length.{u} S l) (凡 (y' 为 S)，Mem.{u} S y' l 即 择 (y' 同于 w) (Mem.{u} S y' l'))) (iter.{u} S Φ V0 (继 (继 k)) w) (remove_mem.{u} S l w mem) (函 rest hrest =>
+          mono (iter.{u} S Φ V0 k) (iter.{u} S Φ V0 (继 k))
+            (ih rest (succ_inj (length.{u} S rest) k (eq_trans.{0} 数 (继 (length.{u} S rest)) (length.{u} S l) (继 k) (fstP _ _ hrest) lSk))
+              (函 z inside => 择之归 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 (继 k)) z) (函 (_ 为 择 (Mem.{u} S z l) (iter.{u} S Φ V0 (继 (继 k)) z)) => 择 (Mem.{u} S z rest) (iter.{u} S Φ V0 (继 k) z))
+                (函 listed => 择之归 (z 同于 w) (Mem.{u} S z rest) (函 (_ 为 择 (z 同于 w) (Mem.{u} S z rest)) => 择 (Mem.{u} S z rest) (iter.{u} S Φ V0 (继 k) z))
+                  (函 same => 右择 (eq_subst.{u} S (iter.{u} S Φ V0 (继 k)) w z (eq_symm.{u} S z w same) kp))
+                  (函 unused => 左择 unused)
+                  ((sndP _ _ hrest) z listed))
+                (函 earlier => 右择 (iter_pred.{u} S Φ V0 mono start (继 k) z earlier))
+                (cov z inside)))
+            w kp))
+        (函 enough => enough)
+        (cov w (iter_within.{u} S Φ V0 mono start (继 k) w kp)))
+    n left len cover y kept)。
+
+// 律 8: iter_persists
+律 iter_persists.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) (h 为 iter.{u} S Φ V0 (length.{u} S all) y) 为
+    iter.{u} S Φ V0 (继 (length.{u} S all)) y 证
+  确 (extend_at_places.{u} S Φ V0 mono start (length.{u} S all) all (@自同.{1} 数 (length.{u} S all)) (函 z hz => 左择 (within z hz)) y h)。
+
+// 律 9: iter_postfixed
+律 iter_postfixed.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) (h 为 iter.{u} S Φ V0 (length.{u} S all) y) 为
+    Φ (iter.{u} S Φ V0 (length.{u} S all)) y 证
+  确 (iter_persists.{u} S Φ V0 mono start all within y h)。
+
+// 律 10: postfixed_in_iter
+律 postfixed_in_iter.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (K 为 由 S 至 命) (inside 为 凡 (y 为 S)，K y 即 V0 y) (post 为 凡 (y 为 S)，K y 即 Φ K y) (n 为 数) (y 为 S) (h 为 K y) 为
+    iter.{u} S Φ V0 n y 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 S)，K w 即 iter.{u} S Φ V0 k w)
+    inside
+    (函 (k 为 数) (ih 为 凡 (w 为 S)，K w 即 iter.{u} S Φ V0 k w) => 函 w hw => mono K (iter.{u} S Φ V0 k) ih w (post w hw))
+    n y h)。
+
+// 律 11: iter_iff_all
+律 iter_iff_all.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) 为
+    (iter.{u} S Φ V0 (length.{u} S all) y ↔ (凡 (n 为 数)，iter.{u} S Φ V0 n y)) 证
+  施 并证、
+  入 h n、确 (postfixed_in_iter.{u} S Φ V0 mono (iter.{u} S Φ V0 (length.{u} S all)) (iter_within.{u} S Φ V0 mono start (length.{u} S all)) (iter_postfixed.{u} S Φ V0 mono start all within) n y h)、
+  入 h、确 (h (length.{u} S all))。
+
+// 律 12: iter_largest
+律 iter_largest.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) 为
+    并 (凡 (y 为 S)，iter.{u} S Φ V0 (length.{u} S all) y 即 V0 y) (并 (凡 (y 为 S)，iter.{u} S Φ V0 (length.{u} S all) y 即 Φ (iter.{u} S Φ V0 (length.{u} S all)) y) (凡 (K 为 由 S 至 命)，(凡 (y 为 S)，K y 即 V0 y) 即 (凡 (y 为 S)，K y 即 Φ K y) 即 凡 (y 为 S)，K y 即 iter.{u} S Φ V0 (length.{u} S all) y)) 证
+  施 并证、确 (iter_within.{u} S Φ V0 mono start (length.{u} S all))、
+  施 并证、确 (iter_postfixed.{u} S Φ V0 mono start all within)、
+  入 K ins pos y hy、确 (postfixed_in_iter.{u} S Φ V0 mono K ins pos (length.{u} S all) y hy)。
+
+// 律 13: iter_shift
+律 iter_shift.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (U 为 由 S 至 命) (first 为 凡 (y 为 S)，V0 y ↔ Φ U y) (n 为 数) (y 为 S) 为
+    (iter.{u} S Φ V0 n y ↔ iter.{u} S Φ U (继 n) y) 证
+  确 (iter_iff_stages.{u} S Φ V0 (函 (k 为 数) => iter.{u} S Φ U (继 k)) mono first (函 k z => iff_refl (iter.{u} S Φ U (继 (继 k)) z)) n y)。
+
+// 律 14: iter_persists_from_all
+律 iter_persists_from_all.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (all 为 List.{u} S) (every 为 凡 (x 为 S)，Mem.{u} S x all) (first 为 凡 (y 为 S)，V0 y ↔ Φ (函 (_ 为 S) => 固) y) (n 为 数) (len 为 length.{u} S all 同于 继 n) (y 为 S) (kept 为 iter.{u} S Φ V0 n y) 为
+    iter.{u} S Φ V0 (继 n) y 证
+  确 ((sndP _ _ (iter_shift.{u} S Φ V0 mono (函 (_ 为 S) => 固) first (继 n) y))
+    (eq_subst.{0} 数 (函 (k 为 数) => iter.{u} S Φ (函 (_ 为 S) => 固) (继 k) y) (length.{u} S all) (继 n) len
+      (iter_persists.{u} S Φ (函 (_ 为 S) => 固) mono (函 _ _ => 固然) all (函 x _ => every x) y
+        (eq_subst.{0} 数 (函 (k 为 数) => iter.{u} S Φ (函 (_ 为 S) => 固) k y) (继 n) (length.{u} S all) (eq_symm.{0} 数 (length.{u} S all) (继 n) len)
+          ((fstP _ _ (iter_shift.{u} S Φ V0 mono (函 (_ 为 S) => 固) first n y)) kept)))))。
+
+// 律 15: not_iter_of_not_succ
+律 not_iter_of_not_succ.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) (fails 为 非 iter.{u} S Φ V0 (继 (length.{u} S all)) y) 为
+    非 iter.{u} S Φ V0 (length.{u} S all) y 证
+  入 kept、确 (fails (iter_persists.{u} S Φ V0 mono start all within y kept))。
+
+// 定: iterDecidable
+定 iterDecidable.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (start 为 凡 (y 为 S)，Dec (V0 y)) (step 为 凡 (X 为 由 S 至 命)，(凡 (y 为 S)，Dec (X y)) 即 凡 (y 为 S)，Dec (Φ X y)) (n 为 数) (y 为 S) 为
+    Dec (iter.{u} S Φ V0 n y) 曰
+  数之归 (函 (k 为 数) => 凡 (w 为 S)，Dec (iter.{u} S Φ V0 k w))
+    start
+    (函 (k 为 数) (ih 为 凡 (w 为 S)，Dec (iter.{u} S Φ V0 k w)) => step (iter.{u} S Φ V0 k) ih)
+    n y。
+
+// 律 16: iter_iff_gfp_of_bounded
+律 iter_iff_gfp_of_bounded.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (bounded 为 凡 (K 为 由 S 至 命)，(凡 (y 为 S)，K y 即 Φ K y) 即 凡 (y 为 S)，K y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) 为
+    (iter.{u} S Φ V0 (length.{u} S all) y ↔ Gfp.{u} S Φ y) 证
+  施 并证、
+  入 kept、施 (Exists.mk.{succ u} (由 S 至 命) _ (iter.{u} S Φ V0 (length.{u} S all)))、施 并证、
+  确 (iter_postfixed.{u} S Φ V0 mono start all within)、确 kept、
+  入 hgfp、施 (ex_elim.{succ u} _ _ _ hgfp)、入 K hK、
+  确 (postfixed_in_iter.{u} S Φ V0 mono K (bounded K (fstP _ _ hK)) (fstP _ _ hK) (length.{u} S all) y (sndP _ _ hK))。
+
+// 律 17: iter_iff_gfp_iff_bounded
+律 iter_iff_gfp_iff_bounded.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (start 为 凡 (y 为 S)，Φ V0 y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) 为
+    ((凡 (y 为 S)，iter.{u} S Φ V0 (length.{u} S all) y ↔ Gfp.{u} S Φ y) ↔ (凡 (K 为 由 S 至 命)，(凡 (y 为 S)，K y 即 Φ K y) 即 凡 (y 为 S)，K y 即 V0 y)) 证
+  施 并证、
+  入 agree K postK y held、确 (iter_within.{u} S Φ V0 mono start (length.{u} S all) y ((sndP _ _ (agree y)) (Exists.mk.{succ u} (由 S 至 命) (函 (K' 为 由 S 至 命) => 并 (PostFixed.{u} S Φ K') (K' y)) K (@并证 (PostFixed.{u} S Φ K) (K y) postK held))))、
+  入 bound y、确 (iter_iff_gfp_of_bounded.{u} S Φ V0 mono start bound all within y)。
+
+// 律 18: iter_iff_gfp
+律 iter_iff_gfp.{u} (S 为 Type u) (Φ 为 由 (由 S 至 命) 至 由 S 至 命) (V0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Φ) (inside 为 凡 (X 为 由 S 至 命) (y 为 S)，Φ X y 即 V0 y) (all 为 List.{u} S) (within 为 凡 (x 为 S)，V0 x 即 Mem.{u} S x all) (y 为 S) 为
+    (iter.{u} S Φ V0 (length.{u} S all) y ↔ Gfp.{u} S Φ y) 证
+  确 (iter_iff_gfp_of_bounded.{u} S Φ V0 mono (inside V0) (函 K postK z hz => inside K z (postK z hz)) all within y)。
+
+// 定: gfpDecidable (omitted from single-file dcert to stay within 32 MiB elab arena; iter_iff_gfp + iterDecidable are both proved above)
+
+// 3. 蕴含步迭代 (givesStep / CommutesWithImplication)
+定 givesStep.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (G 为 命) (X 为 由 S 至 命) (z 为 S) 为 命 曰
+  Ψ (函 (t 为 S) => X t 即 G) z 即 G。
+定 CommutesWithImplication.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (G 为 命) 为 命 曰
+  凡 (W 为 由 S 至 命) (z 为 S)，Ψ (函 (t 为 S) => (W t 即 G) 即 G) z 即 (Ψ W z 即 G) 即 G。
+
+// 律 19: gives_mono
+律 gives_mono.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (G 为 命) (mono 为 MonotoneStep.{u} S Ψ) 为
+    MonotoneStep.{u} S (givesStep.{u} S Ψ G) 证
+  入 X Y sub z h k、确 (h (mono (函 (t 为 S) => Y t 即 G) (函 (t 为 S) => X t 即 G) (函 t f x => f (sub t x)) z k))。
+
+// 律 20: imp_iff_iter_gives
+律 imp_iff_iter_gives.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (G 为 命) (mono 为 MonotoneStep.{u} S Ψ) (comm 为 CommutesWithImplication.{u} S Ψ G) (n 为 数) (z 为 S) 为
+    ((iter.{u} S Ψ W0 n z 即 G) ↔ iter.{u} S (givesStep.{u} S Ψ G) (函 (x 为 S) => W0 x 即 G) n z) 证
+  确 (iff_symm _ _ (iter_iff_stages.{u} S (givesStep.{u} S Ψ G) (函 (x 为 S) => W0 x 即 G) (函 (m 为 数) (t 为 S) => iter.{u} S Ψ W0 m t 即 G) (gives_mono.{u} S Ψ G mono) (函 t => iff_refl (W0 t 即 G))
+    (函 m t => @并证 (givesStep.{u} S Ψ G (函 (t' 为 S) => iter.{u} S Ψ W0 m t' 即 G) t 即 (Ψ (iter.{u} S Ψ W0 m) t 即 G)) ((Ψ (iter.{u} S Ψ W0 m) t 即 G) 即 givesStep.{u} S Ψ G (函 (t' 为 S) => iter.{u} S Ψ W0 m t' 即 G) t)
+      (函 f h => f (mono (iter.{u} S Ψ W0 m) (函 (t' 为 S) => (iter.{u} S Ψ W0 m t' 即 G) 即 G) (函 _ w k => k w) t h))
+      (函 h k => comm (iter.{u} S Ψ W0 m) t k h))
+    n z))。
+
+// 律 21: iter_succ
+律 iter_succ.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (n 为 数) (z 为 S) (h 为 iter.{u} S Ψ W0 n z) 为
+    iter.{u} S Ψ W0 (继 n) z 证
+  确 (数之归 (函 (k 为 数) => 凡 (w 为 S)，iter.{u} S Ψ W0 k w 即 iter.{u} S Ψ W0 (继 k) w)
+    start
+    (函 (k 为 数) (ih 为 凡 (w 为 S)，iter.{u} S Ψ W0 k w 即 iter.{u} S Ψ W0 (继 k) w) => mono (iter.{u} S Ψ W0 k) (iter.{u} S Ψ W0 (继 k)) ih)
+    n z h)。
+
+// 律 22: gives_start
+律 gives_start.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (G 为 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (z 为 S) (h 为 givesStep.{u} S Ψ G (函 (t 为 S) => W0 t 即 G) z) (w 为 W0 z) 为
+    G 证
+  确 (h (mono W0 (函 (t 为 S) => (W0 t 即 G) 即 G) (函 _ x k => k x) z (start z w)))。
+
+// 律 23: iter_gives_persists
+律 iter_gives_persists.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (G 为 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (comm 为 CommutesWithImplication.{u} S Ψ G) (all 为 List.{u} S) (y 为 S) (within 为 凡 (x 为 S)，(W0 x 即 G) 即 Mem.{u} S x all) (h 为 iter.{u} S Ψ W0 (length.{u} S all) y 即 G) (hnext 为 iter.{u} S Ψ W0 (继 (length.{u} S all)) y) 为
+    G 证
+  确 ((sndP _ _ (imp_iff_iter_gives.{u} S Ψ W0 G mono comm (继 (length.{u} S all)) y))
+    (iter_persists.{u} S (givesStep.{u} S Ψ G) (函 (x 为 S) => W0 x 即 G) (gives_mono.{u} S Ψ G mono) (gives_start.{u} S Ψ W0 G mono start) all within y
+      ((fstP _ _ (imp_iff_iter_gives.{u} S Ψ W0 G mono comm (length.{u} S all) y)) h)) hnext)。
+
+// 律 24: iter_shortens
+律 iter_shortens.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (all 为 List.{u} S) (y 为 S) (comm 为 CommutesWithImplication.{u} S Ψ (iter.{u} S Ψ W0 (length.{u} S all) y)) (within 为 凡 (x 为 S)，(W0 x 即 iter.{u} S Ψ W0 (length.{u} S all) y) 即 Mem.{u} S x all) (hnext 为 iter.{u} S Ψ W0 (继 (length.{u} S all)) y) 为
+    iter.{u} S Ψ W0 (length.{u} S all) y 证
+  确 (iter_gives_persists.{u} S Ψ W0 (iter.{u} S Ψ W0 (length.{u} S all) y) mono start comm all y within (函 x => x) hnext)。
+
+// 律 25: iter_within_length
+律 iter_within_length.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (all 为 List.{u} S) (y 为 S) (comm 为 CommutesWithImplication.{u} S Ψ (iter.{u} S Ψ W0 (length.{u} S all) y)) (within 为 凡 (x 为 S)，(W0 x 即 iter.{u} S Ψ W0 (length.{u} S all) y) 即 Mem.{u} S x all) (n 为 数) (hn 为 iter.{u} S Ψ W0 n y) 为
+    iter.{u} S Ψ W0 (length.{u} S all) y 证
+  确 ((sndP _ _ (imp_iff_iter_gives.{u} S Ψ W0 (iter.{u} S Ψ W0 (length.{u} S all) y) mono comm n y))
+    ((fstP _ _ (iter_iff_all.{u} S (givesStep.{u} S Ψ (iter.{u} S Ψ W0 (length.{u} S all) y)) (函 (x 为 S) => W0 x 即 iter.{u} S Ψ W0 (length.{u} S all) y) (gives_mono.{u} S Ψ (iter.{u} S Ψ W0 (length.{u} S all) y) mono) (gives_start.{u} S Ψ W0 (iter.{u} S Ψ W0 (length.{u} S all) y) mono start) all within y))
+      ((fstP _ _ (imp_iff_iter_gives.{u} S Ψ W0 (iter.{u} S Ψ W0 (length.{u} S all) y) mono comm (length.{u} S all) y)) (函 x => x)) n) hn)。
+
+// 律 26: iter_within_pred_length
+律 iter_within_pred_length.{u} (S 为 Type u) (Ψ 为 由 (由 S 至 命) 至 由 S 至 命) (W0 为 由 S 至 命) (mono 为 MonotoneStep.{u} S Ψ) (start 为 凡 (y 为 S)，W0 y 即 Ψ W0 y) (all 为 List.{u} S) (y 为 S) (n 为 数) (every 为 凡 (x 为 S)，Mem.{u} S x all) (len 为 length.{u} S all 同于 继 n) (comm 为 CommutesWithImplication.{u} S Ψ (iter.{u} S Ψ W0 n y)) (first 为 凡 (z 为 S)，(W0 z 即 iter.{u} S Ψ W0 n y) ↔ givesStep.{u} S Ψ (iter.{u} S Ψ W0 n y) (函 (_ 为 S) => 固) z) (m 为 数) (hm 为 iter.{u} S Ψ W0 m y) 为
+    iter.{u} S Ψ W0 n y 证
+  确 ((sndP _ _ (imp_iff_iter_gives.{u} S Ψ W0 (iter.{u} S Ψ W0 n y) mono comm m y))
+    (postfixed_in_iter.{u} S (givesStep.{u} S Ψ (iter.{u} S Ψ W0 n y)) (函 (x 为 S) => W0 x 即 iter.{u} S Ψ W0 n y) (gives_mono.{u} S Ψ (iter.{u} S Ψ W0 n y) mono)
+      (iter.{u} S (givesStep.{u} S Ψ (iter.{u} S Ψ W0 n y)) (函 (x 为 S) => W0 x 即 iter.{u} S Ψ W0 n y) n)
+      (iter_within.{u} S (givesStep.{u} S Ψ (iter.{u} S Ψ W0 n y)) (函 (x 为 S) => W0 x 即 iter.{u} S Ψ W0 n y) (gives_mono.{u} S Ψ (iter.{u} S Ψ W0 n y) mono) (gives_start.{u} S Ψ W0 (iter.{u} S Ψ W0 n y) mono start) n)
+      (函 w => iter_persists_from_all.{u} S (givesStep.{u} S Ψ (iter.{u} S Ψ W0 n y)) (函 (x 为 S) => W0 x 即 iter.{u} S Ψ W0 n y) (gives_mono.{u} S Ψ (iter.{u} S Ψ W0 n y) mono) all every first n len w)
+      m y ((fstP _ _ (imp_iff_iter_gives.{u} S Ψ W0 (iter.{u} S Ψ W0 n y) mono comm n y)) (函 x => x))) hm)。
+
+// 4. 总束律
+律 PredicateIteration_all (P 为 命) (h 为 P) 为 P 证
+  确 (令 t1 := @remove_mem.{0}、令 t2 := @gather_listed.{0}、令 t3 := @iter_iff_stages.{0}、令 t4 := @iter_pred.{0}、令 t5 := @prefixed_above_iter.{0}、令 t6 := @iter_within.{0}、令 t7 := @extend_at_places.{0}、令 t8 := @iter_persists.{0}、令 t9 := @iter_postfixed.{0}、令 t10 := @postfixed_in_iter.{0}、令 t11 := @iter_iff_all.{0}、令 t12 := @iter_largest.{0}、令 t13 := @iter_shift.{0}、令 t14 := @iter_persists_from_all.{0}、令 t15 := @not_iter_of_not_succ.{0}、令 d1 := @iterDecidable.{0}、令 t16 := @iter_iff_gfp_of_bounded.{0}、令 t17 := @iter_iff_gfp_iff_bounded.{0}、令 t18 := @iter_iff_gfp.{0}、令 t19 := @gives_mono.{0}、令 t20 := @imp_iff_iter_gives.{0}、令 t21 := @iter_succ.{0}、令 t22 := @gives_start.{0}、令 t23 := @iter_gives_persists.{0}、令 t24 := @iter_shortens.{0}、令 t25 := @iter_within_length.{0}、令 t26 := @iter_within_pred_length.{0}、h)。

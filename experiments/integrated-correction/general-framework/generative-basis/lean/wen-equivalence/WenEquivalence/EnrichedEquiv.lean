@@ -1,0 +1,1065 @@
+/-
+  EnrichedEquiv.lean — Structural equivalence proof between
+  `DaoliKernelExport` (compiled from `daoli-wasm/wen-becoming/合阻.wen` via
+  `daoli-elab` + `daoli-goal` and verified on both frozen `daoli_kernel_wasm.wasm`
+  and Wave 1 `wen-kernel.wasm`) and `Becoming.Kernel.Enriched` (20/20 exported
+  core theorems across `QuasiDist`/`iterMap`/`DPI`, anti-ranking impossibility,
+  and `BoundedRankChain` stabilization).
+
+  Pure `Init`-only (axiom-free, hole-free, zero propositional/functional extensionality) structural
+  `↔` bridges: zero theorem cross-citations in `_equiv` proofs (`bad_refs = 0`).
+-/
+import Becoming.Kernel.Enriched
+import WenExport.EnrichedExport
+
+set_option autoImplicit false
+
+namespace WenEquivalence.Enriched
+
+open DaoliKernelExport
+
+-- ============================================================================
+-- 1. Core Data & Arithmetic Bridges (DNat ↔ Nat, Le ↔ Nat.le, dadd/sub)
+-- ============================================================================
+
+def dnOfNat : Nat → DNat
+  | 0 => DNat.zero
+  | n + 1 => DNat.succ (dnOfNat n)
+
+def natOfDn : DNat → Nat
+  | DNat.zero => 0
+  | DNat.succ n => natOfDn n + 1
+
+theorem dnat_roundtrip (n : DNat) : dnOfNat (natOfDn n) = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg DNat.succ ih
+
+theorem nat_roundtrip (n : Nat) : natOfDn (dnOfNat n) = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact congrArg Nat.succ ih
+
+theorem deq_iff_eq {α : Sort _} {a b : α} : DEq α a b ↔ a = b :=
+  ⟨fun h => by cases h; rfl, fun h => by cases h; exact DEq.refl a⟩
+
+theorem dfalse_iff_false : DFalse ↔ False :=
+  ⟨fun h => nomatch h, fun h => False.elim h⟩
+
+theorem dand_iff_and {P Q : Prop} : DAnd P Q ↔ P ∧ Q :=
+  ⟨fun h => by cases h with | intro hp hq => exact ⟨hp, hq⟩,
+   fun ⟨hp, hq⟩ => DAnd.intro hp hq⟩
+
+theorem dor_iff_or {P Q : Prop} : DOr P Q ↔ P ∨ Q :=
+  ⟨fun h => by cases h with | inl hp => exact Or.inl hp | inr hq => exact Or.inr hq,
+   fun h => by cases h with | inl hp => exact DOr.inl hp | inr hq => exact DOr.inr hq⟩
+
+theorem dadd_eq_add (a b : DNat) : natOfDn (dadd a b) = natOfDn a + natOfDn b := by
+  induction a with
+  | zero => exact (Nat.zero_add (natOfDn b)).symm
+  | succ a ih =>
+    change natOfDn (dadd a b) + 1 = (natOfDn a + 1) + natOfDn b
+    rw [ih, Nat.succ_add]
+
+theorem dn_add_eq (a b : Nat) : dnOfNat (a + b) = dadd (dnOfNat a) (dnOfNat b) := by
+  have h : natOfDn (dnOfNat (a + b)) = natOfDn (dadd (dnOfNat a) (dnOfNat b)) := by
+    rw [nat_roundtrip, dadd_eq_add, nat_roundtrip, nat_roundtrip]
+  have h' := congrArg dnOfNat h
+  rw [dnat_roundtrip, dnat_roundtrip] at h'
+  exact h'
+
+theorem pred_eq_pred (n : DNat) : natOfDn (DaoliKernelExport.pred n) = Nat.pred (natOfDn n) := by
+  cases n <;> rfl
+
+theorem sub_eq_sub (a b : DNat) : natOfDn (DaoliKernelExport.sub a b) = natOfDn a - natOfDn b := by
+  induction b with
+  | zero => rfl
+  | succ b ih =>
+    change natOfDn (DaoliKernelExport.pred (DaoliKernelExport.sub a b)) = natOfDn a - (natOfDn b + 1)
+    rw [pred_eq_pred, ih]
+    rfl
+
+theorem dn_sub_eq (a b : Nat) :
+    dnOfNat (a - b) = DaoliKernelExport.sub (dnOfNat a) (dnOfNat b) := by
+  have h : natOfDn (dnOfNat (a - b)) =
+      natOfDn (DaoliKernelExport.sub (dnOfNat a) (dnOfNat b)) := by
+    rw [nat_roundtrip, sub_eq_sub, nat_roundtrip, nat_roundtrip]
+  have h' := congrArg dnOfNat h
+  rw [dnat_roundtrip, dnat_roundtrip] at h'
+  exact h'
+
+theorem natLe_of_dnatLe {a b : DNat} (h : DaoliKernelExport.Le a b) : natOfDn a ≤ natOfDn b := by
+  induction h with
+  | refl => exact Nat.le_refl _
+  | step _ _ ih => exact Nat.le_step ih
+
+theorem dnatLe_of_natLe {a b : Nat} (h : a ≤ b) :
+    DaoliKernelExport.Le (dnOfNat a) (dnOfNat b) := by
+  induction h with
+  | refl => exact DaoliKernelExport.Le.refl
+  | step _ ih => exact DaoliKernelExport.Le.step _ ih
+
+theorem dnatLe_of_natOfDn_le {a b : DNat} (h : natOfDn a ≤ natOfDn b) :
+    DaoliKernelExport.Le a b := by
+  have h' := dnatLe_of_natLe h
+  rw [dnat_roundtrip, dnat_roundtrip] at h'
+  exact h'
+
+-- ============================================================================
+-- 2. Domain Bridges (OrderedScale, QuasiDist, Preorder, TotalPreorder, BRC)
+-- ============================================================================
+
+def scaleToLean {V : Type _} (M : DaoliKernelExport.OrderedScale V) :
+    Becoming.Kernel.DissipativeOpen.OrderedScale V where
+  zero := OS_zero V M
+  add := OS_add V M
+  le := OS_le V M
+  le_refl := fun a => OS_le_refl V M a
+  le_trans := fun {a b c} h1 h2 => OS_le_trans V M a b c h1 h2
+  zero_add := fun a => by cases M with | mk _ _ _ _ _ hz _ _ => exact deq_iff_eq.mp (hz a)
+  add_zero := fun a => by cases M with | mk _ _ _ _ _ _ ha _ => exact deq_iff_eq.mp (ha a)
+  add_le_add := fun {a b c d} h1 h2 => by
+    cases M with | mk _ _ _ _ _ _ _ hadd => exact hadd a b c d h1 h2
+
+def scaleToWen {V : Type _} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V) :
+    DaoliKernelExport.OrderedScale V :=
+  DaoliKernelExport.OrderedScale.mk M.zero M.add M.le M.le_refl
+    (fun _ _ _ h1 h2 => M.le_trans h1 h2)
+    (fun a => deq_iff_eq.mpr (M.zero_add a))
+    (fun a => deq_iff_eq.mpr (M.add_zero a))
+    (fun _ _ _ _ h1 h2 => M.add_le_add h1 h2)
+
+def qdToLean {V S : Type _} {M : DaoliKernelExport.OrderedScale V}
+    (Q : DaoliKernelExport.QuasiDist V M S) :
+    Becoming.Kernel.Enriched.QuasiDist (scaleToLean M) S where
+  d := QD_d V M S Q
+  refl := fun x => by cases Q with | mk _ hr _ => exact deq_iff_eq.mp (hr x)
+  tri := fun x y z => by cases Q with | mk _ _ ht => exact ht x y z
+
+def qdToWen {V S : Type _} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    (Q : Becoming.Kernel.Enriched.QuasiDist M S) :
+    DaoliKernelExport.QuasiDist V (scaleToWen M) S :=
+  DaoliKernelExport.QuasiDist.mk Q.d (fun x => deq_iff_eq.mpr (Q.refl x)) Q.tri
+
+theorem iterMap_dn_eq {S : Type _} (g : S → S) (n : Nat) (x : S) :
+    DaoliKernelExport.iterMap S g (dnOfNat n) x = Becoming.Kernel.Enriched.iterMap g n x := by
+  induction n generalizing x with
+  | zero => rfl
+  | succ n ih => exact ih (g x)
+
+theorem iterMap_nat_eq {S : Type _} (g : S → S) (n : DNat) (x : S) :
+    DaoliKernelExport.iterMap S g n x = Becoming.Kernel.Enriched.iterMap g (natOfDn n) x := by
+  have h := iterMap_dn_eq g (natOfDn n) x
+  rw [dnat_roundtrip] at h
+  exact h
+
+def poToLean {S : Type _} (P : DaoliKernelExport.Preorder S) :
+    Becoming.Kernel.Enriched.Preorder S where
+  le := PO_le S P
+  refl := fun s => by cases P with | mk _ hr _ => exact hr s
+  trans := fun {a b c} h1 h2 => by cases P with | mk _ _ ht => exact ht a b c h1 h2
+
+def poToWen {S : Type _} (P : Becoming.Kernel.Enriched.Preorder S) :
+    DaoliKernelExport.Preorder S :=
+  DaoliKernelExport.Preorder.mk P.le P.refl (fun _ _ _ h1 h2 => P.trans h1 h2)
+
+def tpToLean {S : Type _} (P : DaoliKernelExport.TotalPreorder S) :
+    Becoming.Kernel.Enriched.TotalPreorder S where
+  le := TP_le S P
+  refl := fun s => by cases P with | mk _ hr _ _ => exact hr s
+  trans := fun {a b c} h1 h2 => by cases P with | mk _ _ ht _ => exact ht a b c h1 h2
+  total := fun s t => by cases P with | mk _ _ _ htot => exact dor_iff_or.mp (htot s t)
+
+def tpToWen {S : Type _} (P : Becoming.Kernel.Enriched.TotalPreorder S) :
+    DaoliKernelExport.TotalPreorder S :=
+  DaoliKernelExport.TotalPreorder.mk P.le P.refl (fun _ _ _ h1 h2 => P.trans h1 h2)
+    (fun s t => dor_iff_or.mpr (P.total s t))
+
+def brcToLean {N : DNat} (C : DaoliKernelExport.BoundedRankChain N) :
+    Becoming.Kernel.Enriched.BoundedRankChain (natOfDn N) where
+  rank := fun k => natOfDn (BRC_rank N C (dnOfNat k))
+  mono := fun k => by
+    cases C with
+    | mk r hm hb =>
+      exact natLe_of_dnatLe (hm (dnOfNat k))
+  bound := fun k => by
+    cases C with
+    | mk r hm hb =>
+      exact natLe_of_dnatLe (hb (dnOfNat k))
+
+def brcToWen {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N) :
+    DaoliKernelExport.BoundedRankChain (dnOfNat N) :=
+  DaoliKernelExport.BoundedRankChain.mk (fun k => dnOfNat (C.rank (natOfDn k)))
+    (fun k => dnatLe_of_natLe (C.mono (natOfDn k)))
+    (fun k => dnatLe_of_natLe (C.bound (natOfDn k)))
+
+theorem nestedProfiles_iff {C S : Type _} (live : C → S → Prop) :
+    DaoliKernelExport.NestedProfiles C S live ↔ Becoming.Kernel.Enriched.NestedProfiles live :=
+  ⟨fun h s t => dor_iff_or.mp (h s t),
+   fun h s t => dor_iff_or.mpr (h s t)⟩
+
+-- ============================================================================
+-- 3. All 20 Enriched Equivalence Theorems (20/20 = 100%)
+-- ============================================================================
+
+-- 1. iterMap_succ_apply
+def iterMap_succ_apply_wen_stmt : Prop :=
+  ∀ {S : Type _} (g : S → S) (n : DNat) (x : S),
+    DEq S (DaoliKernelExport.iterMap S g (DNat.succ n) x)
+      (g (DaoliKernelExport.iterMap S g n x))
+
+def iterMap_succ_apply_becoming_stmt : Prop :=
+  ∀ {S : Type _} (g : S → S) (n : Nat) (x : S),
+    Becoming.Kernel.Enriched.iterMap g (n + 1) x = g (Becoming.Kernel.Enriched.iterMap g n x)
+
+theorem iterMap_succ_apply_wen_witness : iterMap_succ_apply_wen_stmt :=
+  fun g n x => DaoliKernelExport.iterMap_succ_apply _ g n x
+
+theorem iterMap_succ_apply_becoming_witness : iterMap_succ_apply_becoming_stmt :=
+  fun g n x => Becoming.Kernel.Enriched.iterMap_succ_apply g n x
+
+theorem iterMap_succ_apply_equiv :
+    iterMap_succ_apply_wen_stmt ↔ iterMap_succ_apply_becoming_stmt := by
+  constructor
+  · intro h S g n x
+    have hD := deq_iff_eq.mp (h g (dnOfNat n) x)
+    change DaoliKernelExport.iterMap S g (dnOfNat (n + 1)) x =
+      g (DaoliKernelExport.iterMap S g (dnOfNat n) x) at hD
+    rw [iterMap_dn_eq, iterMap_dn_eq] at hD
+    exact hD
+  · intro h S g n x
+    refine deq_iff_eq.mpr ?_
+    rw [iterMap_nat_eq, iterMap_nat_eq]
+    exact h g (natOfDn n) x
+
+-- 2. iterMap_mono
+def iterMap_mono_wen_stmt : Prop :=
+  ∀ {V : Type _} (M : DaoliKernelExport.OrderedScale V) (g : V → V),
+    (∀ a b : V, OS_le V M a b → OS_le V M (g a) (g b)) →
+    ∀ (n : DNat) (x y : V),
+      OS_le V M x y → OS_le V M (DaoliKernelExport.iterMap V g n x) (DaoliKernelExport.iterMap V g n y)
+
+def iterMap_mono_becoming_stmt : Prop :=
+  ∀ {V : Type _} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V) {g : V → V},
+    (∀ {a b : V}, M.le a b → M.le (g a) (g b)) →
+    ∀ (n : Nat) {x y : V}, M.le x y →
+      M.le (Becoming.Kernel.Enriched.iterMap g n x) (Becoming.Kernel.Enriched.iterMap g n y)
+
+theorem iterMap_mono_wen_witness : iterMap_mono_wen_stmt :=
+  fun M g hMono n x y h => DaoliKernelExport.iterMap_mono _ M g hMono n x y h
+
+theorem iterMap_mono_becoming_witness : iterMap_mono_becoming_stmt :=
+  fun M hMono n h => Becoming.Kernel.Enriched.iterMap_mono M hMono n h
+
+theorem iterMap_mono_equiv : iterMap_mono_wen_stmt ↔ iterMap_mono_becoming_stmt := by
+  constructor
+  · intro h V M g hMono n x y hxy
+    have hR := h (scaleToWen M) g (fun a b => hMono) (dnOfNat n) x y hxy
+    rw [iterMap_dn_eq, iterMap_dn_eq] at hR
+    exact hR
+  · intro h V M g hMono n x y hxy
+    have hR := h (scaleToLean M) (fun {a b} => hMono a b) (natOfDn n) hxy
+    rw [← iterMap_nat_eq, ← iterMap_nat_eq] at hR
+    exact hR
+
+-- 3. iterMap_le_of_absorb
+def iterMap_le_of_absorb_wen_stmt : Prop :=
+  ∀ {V : Type _} (M : DaoliKernelExport.OrderedScale V) (g : V → V) (Δ : V),
+    (∀ a : V, OS_le V M a Δ → OS_le V M (g a) Δ) →
+    ∀ (n : DNat) (r : V), OS_le V M r Δ → OS_le V M (DaoliKernelExport.iterMap V g n r) Δ
+
+def iterMap_le_of_absorb_becoming_stmt : Prop :=
+  ∀ {V : Type _} (M : Becoming.Kernel.DissipativeOpen.OrderedScale V) {g : V → V} {Δ : V},
+    (∀ {a : V}, M.le a Δ → M.le (g a) Δ) →
+    ∀ (n : Nat) {r : V}, M.le r Δ → M.le (Becoming.Kernel.Enriched.iterMap g n r) Δ
+
+theorem iterMap_le_of_absorb_wen_witness : iterMap_le_of_absorb_wen_stmt :=
+  fun M g Δ hAbs n r h => DaoliKernelExport.iterMap_le_of_absorb _ M g Δ hAbs n r h
+
+theorem iterMap_le_of_absorb_becoming_witness : iterMap_le_of_absorb_becoming_stmt :=
+  fun M hAbs n h => Becoming.Kernel.Enriched.iterMap_le_of_absorb M hAbs n h
+
+theorem iterMap_le_of_absorb_equiv :
+    iterMap_le_of_absorb_wen_stmt ↔ iterMap_le_of_absorb_becoming_stmt := by
+  constructor
+  · intro h V M g Δ hAbs n r hr
+    have hR := h (scaleToWen M) g Δ (fun a => hAbs) (dnOfNat n) r hr
+    rw [iterMap_dn_eq] at hR
+    exact hR
+  · intro h V M g Δ hAbs n r hr
+    have hR := h (scaleToLean M) (fun {a} => hAbs a) (natOfDn n) hr
+    rw [← iterMap_nat_eq] at hR
+    exact hR
+
+-- 4. dpi_scale_id
+def dpi_scale_id_wen_stmt : Prop :=
+  ∀ {V : Type _} (M : DaoliKernelExport.OrderedScale V) {S : Type _}
+    (dS : DaoliKernelExport.QuasiDist V M S),
+    DaoliKernelExport.IsScaleDPI V M S S dS dS (fun x => x)
+
+def dpi_scale_id_becoming_stmt : Prop :=
+  ∀ {V : Type _} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type _}
+    (dS : Becoming.Kernel.Enriched.QuasiDist M S),
+    Becoming.Kernel.Enriched.IsScaleDPI dS dS id
+
+theorem dpi_scale_id_wen_witness : dpi_scale_id_wen_stmt :=
+  fun M dS => DaoliKernelExport.dpi_scale_id _ M _ dS
+
+theorem dpi_scale_id_becoming_witness : dpi_scale_id_becoming_stmt :=
+  fun dS => Becoming.Kernel.Enriched.dpi_scale_id dS
+
+theorem dpi_scale_id_equiv : dpi_scale_id_wen_stmt ↔ dpi_scale_id_becoming_stmt := by
+  constructor
+  · intro h V M S dS x y
+    exact h (scaleToWen M) (qdToWen dS) x y
+  · intro h V M S dS x y
+    exact h (qdToLean dS) x y
+
+-- 5. dpi_scale_comp
+def dpi_scale_comp_wen_stmt : Prop :=
+  ∀ {V : Type _} (M : DaoliKernelExport.OrderedScale V) {S T W : Type _}
+    (dS : DaoliKernelExport.QuasiDist V M S)
+    (dT : DaoliKernelExport.QuasiDist V M T)
+    (dW : DaoliKernelExport.QuasiDist V M W)
+    (g : T → W) (f : S → T),
+    DaoliKernelExport.IsScaleDPI V M T W dT dW g →
+    DaoliKernelExport.IsScaleDPI V M S T dS dT f →
+    DaoliKernelExport.IsScaleDPI V M S W dS dW (fun x => g (f x))
+
+def dpi_scale_comp_becoming_stmt : Prop :=
+  ∀ {V : Type _} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
+    {S T W : Type _}
+    {dS : Becoming.Kernel.Enriched.QuasiDist M S}
+    {dT : Becoming.Kernel.Enriched.QuasiDist M T}
+    {dW : Becoming.Kernel.Enriched.QuasiDist M W}
+    {g : T → W} {f : S → T},
+    Becoming.Kernel.Enriched.IsScaleDPI dT dW g →
+    Becoming.Kernel.Enriched.IsScaleDPI dS dT f →
+    Becoming.Kernel.Enriched.IsScaleDPI dS dW (fun x => g (f x))
+
+theorem dpi_scale_comp_wen_witness : dpi_scale_comp_wen_stmt :=
+  fun M dS dT dW g f hg hf =>
+    DaoliKernelExport.dpi_scale_comp _ M _ _ _ dS dT dW g f hg hf
+
+theorem dpi_scale_comp_becoming_witness : dpi_scale_comp_becoming_stmt :=
+  fun hg hf => Becoming.Kernel.Enriched.dpi_scale_comp hg hf
+
+theorem dpi_scale_comp_equiv : dpi_scale_comp_wen_stmt ↔ dpi_scale_comp_becoming_stmt := by
+  constructor
+  · intro h V M S T W dS dT dW g f hg hf x y
+    exact h (scaleToWen M) (qdToWen dS) (qdToWen dT) (qdToWen dW) g f hg hf x y
+  · intro h V M S T W dS dT dW g f hg hf x y
+    exact @h V (scaleToLean M) S T W (qdToLean dS) (qdToLean dT) (qdToLean dW) g f hg hf x y
+
+-- 6. dpi_scale_iter
+def dpi_scale_iter_wen_stmt : Prop :=
+  ∀ {V : Type _} (M : DaoliKernelExport.OrderedScale V) {S : Type _}
+    (dS : DaoliKernelExport.QuasiDist V M S) (f : S → S),
+    DaoliKernelExport.IsScaleDPI V M S S dS dS f →
+    ∀ (n : DNat) (x y : S),
+      OS_le V M (QD_d V M S dS (DaoliKernelExport.iterMap S f n x) (DaoliKernelExport.iterMap S f n y))
+        (QD_d V M S dS x y)
+
+def dpi_scale_iter_becoming_stmt : Prop :=
+  ∀ {V : Type _} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V} {S : Type _}
+    {dS : Becoming.Kernel.Enriched.QuasiDist M S} {f : S → S},
+    Becoming.Kernel.Enriched.IsScaleDPI dS dS f →
+    ∀ (n : Nat) (x y : S),
+      M.le (dS.d (Becoming.Kernel.Enriched.iterMap f n x) (Becoming.Kernel.Enriched.iterMap f n y))
+        (dS.d x y)
+
+theorem dpi_scale_iter_wen_witness : dpi_scale_iter_wen_stmt :=
+  fun M dS f hf n x y => DaoliKernelExport.dpi_scale_iter _ M _ dS f hf n x y
+
+theorem dpi_scale_iter_becoming_witness : dpi_scale_iter_becoming_stmt :=
+  fun hf n x y => Becoming.Kernel.Enriched.dpi_scale_iter hf n x y
+
+theorem dpi_scale_iter_equiv : dpi_scale_iter_wen_stmt ↔ dpi_scale_iter_becoming_stmt := by
+  constructor
+  · intro h V M S dS f hf n x y
+    have hR := h (scaleToWen M) (qdToWen dS) f hf (dnOfNat n) x y
+    change M.le (dS.d (DaoliKernelExport.iterMap S f (dnOfNat n) x)
+        (DaoliKernelExport.iterMap S f (dnOfNat n) y)) (dS.d x y) at hR
+    rw [iterMap_dn_eq, iterMap_dn_eq] at hR
+    exact hR
+  · intro h V M S dS f hf n x y
+    have hR := @h V (scaleToLean M) S (qdToLean dS) f hf (natOfDn n) x y
+    change OS_le V M (QD_d V M S dS (Becoming.Kernel.Enriched.iterMap f (natOfDn n) x)
+        (Becoming.Kernel.Enriched.iterMap f (natOfDn n) y)) (QD_d V M S dS x y) at hR
+    rw [← iterMap_nat_eq, ← iterMap_nat_eq] at hR
+    exact hR
+
+-- 7. total_refutes_crossed_relations
+def total_refutes_crossed_relations_wen_stmt : Prop :=
+  ∀ {C S : Type _} (live : C → S → Prop) (le : S → S → Prop),
+    (∀ x y : S, DOr (le x y) (le y x)) →
+    ∀ (c d : C) (a b : S),
+      live c a → (live c b → DFalse) → live d b → (live d a → DFalse) →
+      (∀ x y : S, le x y → ∀ ctx : C, live ctx x → live ctx y) → DFalse
+
+def total_refutes_crossed_relations_becoming_stmt : Prop :=
+  ∀ {C S : Type _} (live : C → S → Prop) (le : S → S → Prop),
+    (∀ x y, le x y ∨ le y x) →
+    ∀ {c d : C} {a b : S},
+      live c a → ¬ live c b → live d b → ¬ live d a →
+      ¬ (∀ x y, le x y → ∀ ctx, live ctx x → live ctx y)
+
+theorem total_refutes_crossed_relations_wen_witness :
+    total_refutes_crossed_relations_wen_stmt :=
+  fun live le hTot c d a b h1 h2 h3 h4 hS =>
+    DaoliKernelExport.total_refutes_crossed_relations _ _ live le hTot c d a b h1 h2 h3 h4 hS
+
+theorem total_refutes_crossed_relations_becoming_witness :
+    total_refutes_crossed_relations_becoming_stmt :=
+  fun live le hTot h1 h2 h3 h4 =>
+    Becoming.Kernel.Enriched.total_refutes_crossed_relations live le hTot h1 h2 h3 h4
+
+theorem total_refutes_crossed_relations_equiv :
+    total_refutes_crossed_relations_wen_stmt ↔ total_refutes_crossed_relations_becoming_stmt := by
+  constructor
+  · intro h C S live le hTot c d a b h1 h2 h3 h4 hS
+    exact dfalse_iff_false.mp (h live le (fun x y => dor_iff_or.mpr (hTot x y)) c d a b h1
+      (fun hc => dfalse_iff_false.mpr (h2 hc)) h3 (fun hd => dfalse_iff_false.mpr (h4 hd)) hS)
+  · intro h C S live le hTot c d a b h1 h2 h3 h4 hS
+    exact dfalse_iff_false.mpr (h live le (fun x y => dor_iff_or.mp (hTot x y)) h1
+      (fun hc => dfalse_iff_false.mp (h2 hc)) h3 (fun hd => dfalse_iff_false.mp (h4 hd)) hS)
+
+-- 8. total_safe_iff_nested
+def total_safe_iff_nested_wen_stmt : Prop :=
+  ∀ {C S : Type _} (live : C → S → Prop),
+    DAnd (DaoliKernelExport.Exists (DaoliKernelExport.TotalPreorder S)
+            (fun P => DaoliKernelExport.SafeOrder C S live (TP_le S P)) →
+          DaoliKernelExport.NestedProfiles C S live)
+         (DaoliKernelExport.NestedProfiles C S live →
+          DaoliKernelExport.Exists (DaoliKernelExport.TotalPreorder S)
+            (fun P => DaoliKernelExport.SafeOrder C S live (TP_le S P)))
+
+def total_safe_iff_nested_becoming_stmt : Prop :=
+  ∀ {C S : Type _} (live : C → S → Prop),
+    (∃ P : Becoming.Kernel.Enriched.TotalPreorder S,
+      Becoming.Kernel.Enriched.SafeOrder live P.le) ↔
+      Becoming.Kernel.Enriched.NestedProfiles live
+
+theorem total_safe_iff_nested_wen_witness : total_safe_iff_nested_wen_stmt :=
+  fun live => DaoliKernelExport.total_safe_iff_nested _ _ live
+
+theorem total_safe_iff_nested_becoming_witness : total_safe_iff_nested_becoming_stmt :=
+  fun live => Becoming.Kernel.Enriched.total_safe_iff_nested live
+
+theorem total_safe_iff_nested_equiv :
+    total_safe_iff_nested_wen_stmt ↔ total_safe_iff_nested_becoming_stmt := by
+  constructor
+  · intro h C S live
+    have hD := dand_iff_and.mp (h live)
+    constructor
+    · intro ⟨P, hSafe⟩
+      exact (nestedProfiles_iff live).mp (hD.1 (DaoliKernelExport.Exists.mk (tpToWen P) hSafe))
+    · intro hNest
+      cases hD.2 ((nestedProfiles_iff live).mpr hNest) with
+      | mk P hSafe => exact ⟨tpToLean P, hSafe⟩
+  · intro h C S live
+    have hB := h live
+    refine dand_iff_and.mpr ⟨?_, ?_⟩
+    · intro hEx
+      cases hEx with
+      | mk P hSafe =>
+        exact (nestedProfiles_iff live).mpr (hB.1 ⟨tpToLean P, hSafe⟩)
+    · intro hNest
+      cases hB.2 ((nestedProfiles_iff live).mp hNest) with
+      | intro P hSafe => exact DaoliKernelExport.Exists.mk (tpToWen P) hSafe
+
+-- 9. monotone_scalar_collapse
+def monotone_scalar_collapse_wen_stmt : Prop :=
+  ∀ {α V : Type _} (P : DaoliKernelExport.TotalPreorder V) (Viab : α → α → Prop)
+    (a b : α), Viab a b → (Viab a a → DFalse) → (Viab b b → DFalse) →
+    ∀ (J : α → V) (Cert : V → V → Prop),
+      DaoliKernelExport.UpwardClosed V P Cert →
+      DAnd (∀ x y : α, Viab x y → Cert (J x) (J y))
+           (∀ x y : α, Cert (J x) (J y) → Viab x y) → DFalse
+
+def monotone_scalar_collapse_becoming_stmt : Prop :=
+  ∀ {α V : Type _} (P : Becoming.Kernel.Enriched.TotalPreorder V) (Viab : α → α → Prop)
+    {a b : α}, Viab a b → ¬ Viab a a → ¬ Viab b b →
+    ∀ (J : α → V) (Cert : V → V → Prop), Becoming.Kernel.Enriched.UpwardClosed P Cert →
+      ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y))
+
+theorem monotone_scalar_collapse_wen_witness : monotone_scalar_collapse_wen_stmt :=
+  fun P Viab a b h1 h2 h3 J Cert hUp hIff =>
+    DaoliKernelExport.monotone_scalar_collapse _ _ P Viab a b h1 h2 h3 J Cert hUp hIff
+
+theorem monotone_scalar_collapse_becoming_witness : monotone_scalar_collapse_becoming_stmt :=
+  fun P Viab h1 h2 h3 J Cert hUp =>
+    Becoming.Kernel.Enriched.monotone_scalar_collapse P Viab h1 h2 h3 J Cert hUp
+
+theorem monotone_scalar_collapse_equiv :
+    monotone_scalar_collapse_wen_stmt ↔ monotone_scalar_collapse_becoming_stmt := by
+  constructor
+  · intro h α V P Viab a b h1 h2 h3 J Cert hUp hAnd
+    exact dfalse_iff_false.mp (h (tpToWen P) Viab a b h1
+      (fun ha => dfalse_iff_false.mpr (h2 ha)) (fun hb => dfalse_iff_false.mpr (h3 hb))
+      J Cert hUp (dand_iff_and.mpr hAnd))
+  · intro h α V P Viab a b h1 h2 h3 J Cert hUp hAnd
+    exact dfalse_iff_false.mpr (h (tpToLean P) Viab h1
+      (fun ha => dfalse_iff_false.mp (h2 ha)) (fun hb => dfalse_iff_false.mp (h3 hb))
+      J Cert hUp (dand_iff_and.mp hAnd))
+
+-- 10. monotone_aggregator_clone_dominates
+def monotone_aggregator_clone_dominates_wen_stmt : Prop :=
+  ∀ {α V W : Type _} (P : DaoliKernelExport.TotalPreorder V) (Q : DaoliKernelExport.Preorder W)
+    (G : V → V → W),
+    (∀ x1 x2 y1 y2 : V, TP_le V P x1 x2 → TP_le V P y1 y2 → PO_le W Q (G x1 y1) (G x2 y2)) →
+    ∀ (J : α → V) (a b : α),
+      DOr (PO_le W Q (G (J a) (J b)) (G (J a) (J a)))
+          (PO_le W Q (G (J a) (J b)) (G (J b) (J b)))
+
+def monotone_aggregator_clone_dominates_becoming_stmt : Prop :=
+  ∀ {α V W : Type _} (P : Becoming.Kernel.Enriched.TotalPreorder V)
+    (Q : Becoming.Kernel.Enriched.Preorder W) (G : V → V → W),
+    (∀ x1 x2 y1 y2, P.le x1 x2 → P.le y1 y2 → Q.le (G x1 y1) (G x2 y2)) →
+    ∀ (J : α → V) (a b : α),
+      Q.le (G (J a) (J b)) (G (J a) (J a)) ∨ Q.le (G (J a) (J b)) (G (J b) (J b))
+
+theorem monotone_aggregator_clone_dominates_wen_witness :
+    monotone_aggregator_clone_dominates_wen_stmt :=
+  fun P Q G hMono J a b =>
+    DaoliKernelExport.monotone_aggregator_clone_dominates _ _ _ P Q G hMono J a b
+
+theorem monotone_aggregator_clone_dominates_becoming_witness :
+    monotone_aggregator_clone_dominates_becoming_stmt :=
+  fun P Q G hMono J a b =>
+    Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates P Q G hMono J a b
+
+theorem monotone_aggregator_clone_dominates_equiv :
+    monotone_aggregator_clone_dominates_wen_stmt ↔
+      monotone_aggregator_clone_dominates_becoming_stmt := by
+  constructor
+  · intro h α V W P Q G hMono J a b
+    exact dor_iff_or.mp (h (tpToWen P) (poToWen Q) G hMono J a b)
+  · intro h α V W P Q G hMono J a b
+    exact dor_iff_or.mpr (h (tpToLean P) (poToLean Q) G hMono J a b)
+
+-- 11. witnessed_rank_steady_or_grown
+def witnessed_rank_steady_or_grown_wen_stmt : Prop :=
+  ∀ (G : DNat → DNat → Prop) (Steady : DNat → Prop) (N : DNat),
+    (∀ j m : DNat, G j m → Le m N) →
+    (∀ j m : DNat, G j m → DOr (Steady j) (G (DNat.succ j) (DNat.succ m))) →
+    ∀ c : DNat, G DNat.zero c →
+    ∀ j : DNat,
+      DOr (DaoliKernelExport.Exists DNat (fun k => DAnd (Le (dadd k c) N) (Steady k)))
+          (G j (dadd c j))
+
+def witnessed_rank_steady_or_grown_becoming_stmt : Prop :=
+  ∀ {G : Nat → Nat → Prop} {Steady : Nat → Prop} {N : Nat},
+    (∀ j m, G j m → m ≤ N) →
+    (∀ j m, G j m → Steady j ∨ G (j + 1) (m + 1)) →
+    ∀ {c : Nat}, G 0 c → ∀ j : Nat, (∃ k, k + c ≤ N ∧ Steady k) ∨ G j (c + j)
+
+theorem witnessed_rank_steady_or_grown_wen_witness :
+    witnessed_rank_steady_or_grown_wen_stmt :=
+  fun G Steady N hB hS c h0 j =>
+    DaoliKernelExport.witnessed_rank_steady_or_grown G Steady N hB hS c h0 j
+
+theorem witnessed_rank_steady_or_grown_becoming_witness :
+    witnessed_rank_steady_or_grown_becoming_stmt :=
+  fun hB hS h0 j =>
+    Becoming.Kernel.Enriched.witnessed_rank_steady_or_grown hB hS h0 j
+
+theorem witnessed_rank_steady_or_grown_equiv :
+    witnessed_rank_steady_or_grown_wen_stmt ↔ witnessed_rank_steady_or_grown_becoming_stmt := by
+  constructor
+  · intro h G Steady N hB hS c h0 j
+    have hR := h (fun dj dm => G (natOfDn dj) (natOfDn dm)) (fun dk => Steady (natOfDn dk))
+      (dnOfNat N) (fun dj dm hG => dnatLe_of_natOfDn_le (by
+        rw [nat_roundtrip]
+        exact hB (natOfDn dj) (natOfDn dm) hG))
+      (fun dj dm hG => dor_iff_or.mpr (hS (natOfDn dj) (natOfDn dm) hG))
+      (dnOfNat c) (by change G 0 (natOfDn (dnOfNat c)); rw [nat_roundtrip]; exact h0)
+      (dnOfNat j)
+    cases hR with
+    | inl hEx =>
+      cases hEx with
+      | mk k hk =>
+        cases hk with
+        | intro hkLe hkSt =>
+          refine Or.inl ⟨natOfDn k, ?_, hkSt⟩
+          have hkLe' := natLe_of_dnatLe hkLe
+          rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at hkLe'
+          exact hkLe'
+    | inr hG =>
+      rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at hG
+      exact Or.inr hG
+  · intro h G Steady N hB hS c h0 j
+    have hR := @h (fun i m => G (dnOfNat i) (dnOfNat m)) (fun k => Steady (dnOfNat k))
+      (natOfDn N) (fun i m hG => by
+        have hLe := natLe_of_dnatLe (hB (dnOfNat i) (dnOfNat m) hG)
+        rw [nat_roundtrip] at hLe
+        exact hLe)
+      (fun i m hG => dor_iff_or.mp (hS (dnOfNat i) (dnOfNat m) hG))
+      (natOfDn c) (by change G DNat.zero (dnOfNat (natOfDn c)); rw [dnat_roundtrip]; exact h0)
+      (natOfDn j)
+    cases hR with
+    | inl hEx =>
+      cases hEx with
+      | intro k hk =>
+        refine DOr.inl (DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ hk.2))
+        exact dnatLe_of_natOfDn_le (by
+          rw [dadd_eq_add, nat_roundtrip]
+          exact hk.1)
+    | inr hG =>
+      rw [← dn_add_eq, dnat_roundtrip, dnat_roundtrip] at hG
+      exact DOr.inr hG
+
+-- 12. witnessed_rank_stabilizes
+def witnessed_rank_stabilizes_wen_stmt : Prop :=
+  ∀ (G : DNat → DNat → Prop) (Steady : DNat → Prop) (N : DNat),
+    (∀ j m : DNat, G j m → Le m N) →
+    (∀ j m : DNat, G j m → DOr (Steady j) (G (DNat.succ j) (DNat.succ m))) →
+    ∀ c : DNat, G DNat.zero c →
+    DaoliKernelExport.Exists DNat (fun k => DAnd (Le (dadd k c) N) (Steady k))
+
+def witnessed_rank_stabilizes_becoming_stmt : Prop :=
+  ∀ {G : Nat → Nat → Prop} {Steady : Nat → Prop} {N : Nat},
+    (∀ j m, G j m → m ≤ N) →
+    (∀ j m, G j m → Steady j ∨ G (j + 1) (m + 1)) →
+    ∀ {c : Nat}, G 0 c → ∃ k, k + c ≤ N ∧ Steady k
+
+theorem witnessed_rank_stabilizes_wen_witness : witnessed_rank_stabilizes_wen_stmt :=
+  fun G Steady N hB hS c h0 =>
+    DaoliKernelExport.witnessed_rank_stabilizes G Steady N hB hS c h0
+
+theorem witnessed_rank_stabilizes_becoming_witness : witnessed_rank_stabilizes_becoming_stmt :=
+  fun hB hS h0 => Becoming.Kernel.Enriched.witnessed_rank_stabilizes hB hS h0
+
+theorem witnessed_rank_stabilizes_equiv :
+    witnessed_rank_stabilizes_wen_stmt ↔ witnessed_rank_stabilizes_becoming_stmt := by
+  constructor
+  · intro h G Steady N hB hS c h0
+    have hR := h (fun dj dm => G (natOfDn dj) (natOfDn dm)) (fun dk => Steady (natOfDn dk))
+      (dnOfNat N) (fun dj dm hG => dnatLe_of_natOfDn_le (by
+        rw [nat_roundtrip]
+        exact hB (natOfDn dj) (natOfDn dm) hG))
+      (fun dj dm hG => dor_iff_or.mpr (hS (natOfDn dj) (natOfDn dm) hG))
+      (dnOfNat c) (by change G 0 (natOfDn (dnOfNat c)); rw [nat_roundtrip]; exact h0)
+    cases hR with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkSt =>
+        refine ⟨natOfDn k, ?_, hkSt⟩
+        have hkLe' := natLe_of_dnatLe hkLe
+        rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at hkLe'
+        exact hkLe'
+  · intro h G Steady N hB hS c h0
+    have hR := @h (fun i m => G (dnOfNat i) (dnOfNat m)) (fun k => Steady (dnOfNat k))
+      (natOfDn N) (fun i m hG => by
+        have hLe := natLe_of_dnatLe (hB (dnOfNat i) (dnOfNat m) hG)
+        rw [nat_roundtrip] at hLe
+        exact hLe)
+      (fun i m hG => dor_iff_or.mp (hS (dnOfNat i) (dnOfNat m) hG))
+      (natOfDn c) (by change G DNat.zero (dnOfNat (natOfDn c)); rw [dnat_roundtrip]; exact h0)
+    cases hR with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ hk.2)
+      exact dnatLe_of_natOfDn_le (by
+        rw [dadd_eq_add, nat_roundtrip]
+        exact hk.1)
+
+-- 13. monotone_chain_stabilizes_within
+def monotone_chain_stabilizes_within_wen_stmt : Prop :=
+  ∀ (f : DNat → DNat) (N : DNat),
+    (∀ k : DNat, Le (f k) (f (DNat.succ k))) →
+    (∀ k : DNat, Le (f k) N) →
+    ∀ (s j : DNat), Le (DaoliKernelExport.sub N (f j)) s →
+    DaoliKernelExport.Exists DNat (fun k => DAnd (Le k (dadd j s)) (DEq DNat (f k) (f (DNat.succ k))))
+
+def monotone_chain_stabilizes_within_becoming_stmt : Prop :=
+  ∀ (f : Nat → Nat) (N : Nat),
+    (∀ k, f k ≤ f (k + 1)) → (∀ k, f k ≤ N) →
+    ∀ (s j : Nat), N - f j ≤ s → ∃ k, k ≤ j + s ∧ f k = f (k + 1)
+
+theorem monotone_chain_stabilizes_within_wen_witness :
+    monotone_chain_stabilizes_within_wen_stmt :=
+  fun f N hM hB s j hS =>
+    DaoliKernelExport.monotone_chain_stabilizes_within f N hM hB s j hS
+
+theorem monotone_chain_stabilizes_within_becoming_witness :
+    monotone_chain_stabilizes_within_becoming_stmt :=
+  fun f N hM hB s j hS =>
+    Becoming.Kernel.Enriched.monotone_chain_stabilizes_within f N hM hB s j hS
+
+theorem monotone_chain_stabilizes_within_equiv :
+    monotone_chain_stabilizes_within_wen_stmt ↔ monotone_chain_stabilizes_within_becoming_stmt := by
+  constructor
+  · intro h f N hM hB s j hS
+    have hS' : Le (DaoliKernelExport.sub (dnOfNat N) (dnOfNat (f (natOfDn (dnOfNat j))))) (dnOfNat s) := by
+      rw [← dn_sub_eq, nat_roundtrip]
+      exact dnatLe_of_natLe hS
+    have hR := h (fun dk => dnOfNat (f (natOfDn dk))) (dnOfNat N)
+      (fun dk => dnatLe_of_natLe (hM (natOfDn dk)))
+      (fun dk => dnatLe_of_natLe (hB (natOfDn dk)))
+      (dnOfNat s) (dnOfNat j) hS'
+    cases hR with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkEq =>
+        refine ⟨natOfDn k, ?_, ?_⟩
+        · have hkLe' := natLe_of_dnatLe hkLe
+          rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at hkLe'
+          exact hkLe'
+        · have hkEq' := congrArg natOfDn (deq_iff_eq.mp hkEq)
+          rw [nat_roundtrip, nat_roundtrip] at hkEq'
+          exact hkEq'
+  · intro h f N hM hB s j hS
+    have hS' : natOfDn N - natOfDn (f (dnOfNat (natOfDn j))) ≤ natOfDn s := by
+      rw [dnat_roundtrip, ← sub_eq_sub]
+      exact natLe_of_dnatLe hS
+    have hR := h (fun k => natOfDn (f (dnOfNat k))) (natOfDn N)
+      (fun k => natLe_of_dnatLe (hM (dnOfNat k)))
+      (fun k => natLe_of_dnatLe (hB (dnOfNat k)))
+      (natOfDn s) (natOfDn j) hS'
+    cases hR with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ ?_)
+      · exact dnatLe_of_natOfDn_le (by
+          rw [nat_roundtrip, dadd_eq_add]
+          exact hk.1)
+      · refine deq_iff_eq.mpr ?_
+        have hkEq := congrArg dnOfNat hk.2
+        change dnOfNat (natOfDn (f (dnOfNat k))) = dnOfNat (natOfDn (f (DNat.succ (dnOfNat k)))) at hkEq
+        rw [dnat_roundtrip, dnat_roundtrip] at hkEq
+        exact hkEq
+
+-- 14. BoundedRankChain.stabilizes_within_slack
+def brc_stabilizes_within_slack_wen_stmt : Prop :=
+  ∀ (N : DNat) (C : DaoliKernelExport.BoundedRankChain N),
+    DaoliKernelExport.Exists DNat (fun k =>
+      DAnd (Le k (DaoliKernelExport.sub N (BRC_rank N C DNat.zero)))
+           (DEq DNat (BRC_rank N C k) (BRC_rank N C (DNat.succ k))))
+
+def brc_stabilizes_within_slack_becoming_stmt : Prop :=
+  ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N),
+    ∃ k, k ≤ N - C.rank 0 ∧ C.rank k = C.rank (k + 1)
+
+theorem brc_stabilizes_within_slack_wen_witness : brc_stabilizes_within_slack_wen_stmt :=
+  fun N C => DaoliKernelExport.BoundedRankChain.stabilizes_within_slack N C
+
+theorem brc_stabilizes_within_slack_becoming_witness : brc_stabilizes_within_slack_becoming_stmt :=
+  fun C => Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_within_slack C
+
+theorem brc_stabilizes_within_slack_equiv :
+    brc_stabilizes_within_slack_wen_stmt ↔ brc_stabilizes_within_slack_becoming_stmt := by
+  constructor
+  · intro h N C
+    cases h (dnOfNat N) (brcToWen C) with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkEq =>
+        refine ⟨natOfDn k, ?_, ?_⟩
+        · have hkLe' := natLe_of_dnatLe hkLe
+          change natOfDn k ≤ natOfDn (DaoliKernelExport.sub (dnOfNat N) (dnOfNat (C.rank 0))) at hkLe'
+          rw [sub_eq_sub, nat_roundtrip, nat_roundtrip] at hkLe'
+          exact hkLe'
+        · have hkEq' := congrArg natOfDn (deq_iff_eq.mp hkEq)
+          change natOfDn (dnOfNat (C.rank (natOfDn k))) =
+            natOfDn (dnOfNat (C.rank (natOfDn k + 1))) at hkEq'
+          rw [nat_roundtrip, nat_roundtrip] at hkEq'
+          exact hkEq'
+  · intro h N C
+    cases h (brcToLean C) with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ ?_)
+      · refine dnatLe_of_natOfDn_le ?_
+        rw [nat_roundtrip, sub_eq_sub]
+        exact hk.1
+      · refine deq_iff_eq.mpr ?_
+        have hkEq := congrArg dnOfNat hk.2
+        change dnOfNat (natOfDn (BRC_rank N C (dnOfNat k))) =
+          dnOfNat (natOfDn (BRC_rank N C (DNat.succ (dnOfNat k)))) at hkEq
+        rw [dnat_roundtrip, dnat_roundtrip] at hkEq
+        exact hkEq
+
+-- 15. BoundedRankChain.stabilizes
+def brc_stabilizes_wen_stmt : Prop :=
+  ∀ (N : DNat) (C : DaoliKernelExport.BoundedRankChain N),
+    DaoliKernelExport.Exists DNat (fun k =>
+      DAnd (Le k N) (DEq DNat (BRC_rank N C k) (BRC_rank N C (DNat.succ k))))
+
+def brc_stabilizes_becoming_stmt : Prop :=
+  ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N),
+    ∃ k, k ≤ N ∧ C.rank k = C.rank (k + 1)
+
+theorem brc_stabilizes_wen_witness : brc_stabilizes_wen_stmt :=
+  fun N C => DaoliKernelExport.BoundedRankChain.stabilizes N C
+
+theorem brc_stabilizes_becoming_witness : brc_stabilizes_becoming_stmt :=
+  fun C => Becoming.Kernel.Enriched.BoundedRankChain.stabilizes C
+
+theorem brc_stabilizes_equiv : brc_stabilizes_wen_stmt ↔ brc_stabilizes_becoming_stmt := by
+  constructor
+  · intro h N C
+    cases h (dnOfNat N) (brcToWen C) with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkEq =>
+        refine ⟨natOfDn k, ?_, ?_⟩
+        · have hkLe' := natLe_of_dnatLe hkLe
+          rw [nat_roundtrip] at hkLe'
+          exact hkLe'
+        · have hkEq' := congrArg natOfDn (deq_iff_eq.mp hkEq)
+          change natOfDn (dnOfNat (C.rank (natOfDn k))) =
+            natOfDn (dnOfNat (C.rank (natOfDn k + 1))) at hkEq'
+          rw [nat_roundtrip, nat_roundtrip] at hkEq'
+          exact hkEq'
+  · intro h N C
+    cases h (brcToLean C) with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ ?_)
+      · exact dnatLe_of_natOfDn_le (by rw [nat_roundtrip]; exact hk.1)
+      · refine deq_iff_eq.mpr ?_
+        have hkEq := congrArg dnOfNat hk.2
+        change dnOfNat (natOfDn (BRC_rank N C (dnOfNat k))) =
+          dnOfNat (natOfDn (BRC_rank N C (DNat.succ (dnOfNat k)))) at hkEq
+        rw [dnat_roundtrip, dnat_roundtrip] at hkEq
+        exact hkEq
+
+-- 16. BoundedRankChain.stabilizes_pred
+def brc_stabilizes_pred_wen_stmt : Prop :=
+  ∀ (N : DNat) (C : DaoliKernelExport.BoundedRankChain N),
+    Le (DNat.succ DNat.zero) (BRC_rank N C DNat.zero) →
+    DaoliKernelExport.Exists DNat (fun k =>
+      DAnd (Le k (DaoliKernelExport.sub N (DNat.succ DNat.zero)))
+           (DEq DNat (BRC_rank N C k) (BRC_rank N C (DNat.succ k))))
+
+def brc_stabilizes_pred_becoming_stmt : Prop :=
+  ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N),
+    1 ≤ C.rank 0 → ∃ k, k ≤ N - 1 ∧ C.rank k = C.rank (k + 1)
+
+theorem brc_stabilizes_pred_wen_witness : brc_stabilizes_pred_wen_stmt :=
+  fun N C hPos => DaoliKernelExport.BoundedRankChain.stabilizes_pred N C hPos
+
+theorem brc_stabilizes_pred_becoming_witness : brc_stabilizes_pred_becoming_stmt :=
+  fun C hPos => Becoming.Kernel.Enriched.BoundedRankChain.stabilizes_pred C hPos
+
+theorem brc_stabilizes_pred_equiv :
+    brc_stabilizes_pred_wen_stmt ↔ brc_stabilizes_pred_becoming_stmt := by
+  constructor
+  · intro h N C hPos
+    cases h (dnOfNat N) (brcToWen C) (dnatLe_of_natLe hPos) with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkEq =>
+        refine ⟨natOfDn k, ?_, ?_⟩
+        · have hkLe' := natLe_of_dnatLe hkLe
+          rw [sub_eq_sub, nat_roundtrip] at hkLe'
+          exact hkLe'
+        · have hkEq' := congrArg natOfDn (deq_iff_eq.mp hkEq)
+          change natOfDn (dnOfNat (C.rank (natOfDn k))) =
+            natOfDn (dnOfNat (C.rank (natOfDn k + 1))) at hkEq'
+          rw [nat_roundtrip, nat_roundtrip] at hkEq'
+          exact hkEq'
+  · intro h N C hPos
+    cases h (brcToLean C) (natLe_of_dnatLe hPos) with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ ?_)
+      · exact dnatLe_of_natOfDn_le (by
+          rw [nat_roundtrip, sub_eq_sub]
+          exact hk.1)
+      · refine deq_iff_eq.mpr ?_
+        have hkEq := congrArg dnOfNat hk.2
+        change dnOfNat (natOfDn (BRC_rank N C (dnOfNat k))) =
+          dnOfNat (natOfDn (BRC_rank N C (DNat.succ (dnOfNat k)))) at hkEq
+        rw [dnat_roundtrip, dnat_roundtrip] at hkEq
+        exact hkEq
+
+-- 17. BoundedRankChain.strict_ascent_lower_bound
+def brc_strict_ascent_lower_bound_wen_stmt : Prop :=
+  ∀ (N : DNat) (C : DaoliKernelExport.BoundedRankChain N) (L : DNat),
+    (∀ k : DNat, Le (DNat.succ k) L → Le (DNat.succ (BRC_rank N C k)) (BRC_rank N C (DNat.succ k))) →
+    Le (dadd (BRC_rank N C DNat.zero) L) (BRC_rank N C L)
+
+def brc_strict_ascent_lower_bound_becoming_stmt : Prop :=
+  ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N) (L : Nat),
+    (∀ k, k < L → C.rank k < C.rank (k + 1)) → C.rank 0 + L ≤ C.rank L
+
+theorem brc_strict_ascent_lower_bound_wen_witness : brc_strict_ascent_lower_bound_wen_stmt :=
+  fun N C L hSt => DaoliKernelExport.BoundedRankChain.strict_ascent_lower_bound N C L hSt
+
+theorem brc_strict_ascent_lower_bound_becoming_witness :
+    brc_strict_ascent_lower_bound_becoming_stmt :=
+  fun C L hSt => Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_lower_bound C L hSt
+
+theorem brc_strict_ascent_lower_bound_equiv :
+    brc_strict_ascent_lower_bound_wen_stmt ↔ brc_strict_ascent_lower_bound_becoming_stmt := by
+  constructor
+  · intro h N C L hSt
+    have hSt' : ∀ k : DNat, Le (DNat.succ k) (dnOfNat L) →
+        Le (DNat.succ (BRC_rank (dnOfNat N) (brcToWen C) k))
+           (BRC_rank (dnOfNat N) (brcToWen C) (DNat.succ k)) := by
+      intro k hk
+      have hk' := natLe_of_dnatLe hk
+      rw [nat_roundtrip] at hk'
+      exact dnatLe_of_natLe (hSt (natOfDn k) hk')
+    have hR := natLe_of_dnatLe (h (dnOfNat N) (brcToWen C) (dnOfNat L) hSt')
+    rw [dadd_eq_add] at hR
+    change natOfDn (dnOfNat (C.rank 0)) + natOfDn (dnOfNat L) ≤
+      natOfDn (dnOfNat (C.rank (natOfDn (dnOfNat L)))) at hR
+    rw [nat_roundtrip, nat_roundtrip, nat_roundtrip] at hR
+    exact hR
+  · intro h N C L hSt
+    have hSt' : ∀ k : Nat, k < natOfDn L →
+        (brcToLean C).rank k < (brcToLean C).rank (k + 1) := by
+      intro k hk
+      have hk' : Le (DNat.succ (dnOfNat k)) L := dnatLe_of_natOfDn_le (by
+        change natOfDn (dnOfNat k) + 1 ≤ natOfDn L
+        rw [nat_roundtrip]
+        exact hk)
+      exact natLe_of_dnatLe (hSt (dnOfNat k) hk')
+    have hR := h (brcToLean C) (natOfDn L) hSt'
+    rw [dnat_roundtrip] at hR
+    exact dnatLe_of_natOfDn_le (by
+      rw [dadd_eq_add]
+      exact hR)
+
+-- 18. BoundedRankChain.strict_ascent_length_le
+def brc_strict_ascent_length_le_wen_stmt : Prop :=
+  ∀ (N : DNat) (C : DaoliKernelExport.BoundedRankChain N) (L : DNat),
+    (∀ k : DNat, Le (DNat.succ k) L → Le (DNat.succ (BRC_rank N C k)) (BRC_rank N C (DNat.succ k))) →
+    Le L N
+
+def brc_strict_ascent_length_le_becoming_stmt : Prop :=
+  ∀ {N : Nat} (C : Becoming.Kernel.Enriched.BoundedRankChain N) {L : Nat},
+    (∀ k, k < L → C.rank k < C.rank (k + 1)) → L ≤ N
+
+theorem brc_strict_ascent_length_le_wen_witness : brc_strict_ascent_length_le_wen_stmt :=
+  fun N C L hSt => DaoliKernelExport.BoundedRankChain.strict_ascent_length_le N C L hSt
+
+theorem brc_strict_ascent_length_le_becoming_witness : brc_strict_ascent_length_le_becoming_stmt :=
+  fun C hSt => Becoming.Kernel.Enriched.BoundedRankChain.strict_ascent_length_le C hSt
+
+theorem brc_strict_ascent_length_le_equiv :
+    brc_strict_ascent_length_le_wen_stmt ↔ brc_strict_ascent_length_le_becoming_stmt := by
+  constructor
+  · intro h N C L hSt
+    have hSt' : ∀ k : DNat, Le (DNat.succ k) (dnOfNat L) →
+        Le (DNat.succ (BRC_rank (dnOfNat N) (brcToWen C) k))
+           (BRC_rank (dnOfNat N) (brcToWen C) (DNat.succ k)) := by
+      intro k hk
+      have hk' := natLe_of_dnatLe hk
+      rw [nat_roundtrip] at hk'
+      exact dnatLe_of_natLe (hSt (natOfDn k) hk')
+    have hR := natLe_of_dnatLe (h (dnOfNat N) (brcToWen C) (dnOfNat L) hSt')
+    rw [nat_roundtrip, nat_roundtrip] at hR
+    exact hR
+  · intro h N C L hSt
+    have hSt' : ∀ k : Nat, k < natOfDn L →
+        (brcToLean C).rank k < (brcToLean C).rank (k + 1) := by
+      intro k hk
+      have hk' : Le (DNat.succ (dnOfNat k)) L := dnatLe_of_natOfDn_le (by
+        change natOfDn (dnOfNat k) + 1 ≤ natOfDn L
+        rw [nat_roundtrip]
+        exact hk)
+      exact natLe_of_dnatLe (hSt (dnOfNat k) hk')
+    exact dnatLe_of_natOfDn_le (h (brcToLean C) hSt')
+
+-- 19. antitone_le_zero
+def antitone_le_zero_wen_stmt : Prop :=
+  ∀ (f : DNat → DNat),
+    (∀ k : DNat, Le (f (DNat.succ k)) (f k)) →
+    ∀ k : DNat, Le (f k) (f DNat.zero)
+
+def antitone_le_zero_becoming_stmt : Prop :=
+  ∀ (f : Nat → Nat),
+    (∀ k, f (k + 1) ≤ f k) → ∀ k : Nat, f k ≤ f 0
+
+theorem antitone_le_zero_wen_witness : antitone_le_zero_wen_stmt :=
+  fun f hAnti k => DaoliKernelExport.antitone_le_zero f hAnti k
+
+theorem antitone_le_zero_becoming_witness : antitone_le_zero_becoming_stmt :=
+  fun f hAnti k => Becoming.Kernel.Enriched.antitone_le_zero f hAnti k
+
+theorem antitone_le_zero_equiv : antitone_le_zero_wen_stmt ↔ antitone_le_zero_becoming_stmt := by
+  constructor
+  · intro h f hAnti k
+    have hR := natLe_of_dnatLe
+      (h (fun dk => dnOfNat (f (natOfDn dk)))
+         (fun dk => dnatLe_of_natLe (hAnti (natOfDn dk))) (dnOfNat k))
+    rw [nat_roundtrip, nat_roundtrip] at hR
+    exact hR
+  · intro h f hAnti k
+    exact dnatLe_of_natOfDn_le
+      (h (fun m => natOfDn (f (dnOfNat m)))
+         (fun m => natLe_of_dnatLe (hAnti (dnOfNat m))) (natOfDn k))
+
+-- 20. antitone_chain_stabilizes
+def antitone_chain_stabilizes_wen_stmt : Prop :=
+  ∀ (f : DNat → DNat),
+    (∀ k : DNat, Le (f (DNat.succ k)) (f k)) →
+    DaoliKernelExport.Exists DNat (fun k =>
+      DAnd (Le k (f DNat.zero)) (DEq DNat (f (DNat.succ k)) (f k)))
+
+def antitone_chain_stabilizes_becoming_stmt : Prop :=
+  ∀ (f : Nat → Nat),
+    (∀ k, f (k + 1) ≤ f k) → ∃ k, k ≤ f 0 ∧ f (k + 1) = f k
+
+theorem antitone_chain_stabilizes_wen_witness : antitone_chain_stabilizes_wen_stmt :=
+  fun f hAnti => DaoliKernelExport.antitone_chain_stabilizes f hAnti
+
+theorem antitone_chain_stabilizes_becoming_witness : antitone_chain_stabilizes_becoming_stmt :=
+  fun f hAnti => Becoming.Kernel.Enriched.antitone_chain_stabilizes f hAnti
+
+theorem antitone_chain_stabilizes_equiv :
+    antitone_chain_stabilizes_wen_stmt ↔ antitone_chain_stabilizes_becoming_stmt := by
+  constructor
+  · intro h f hAnti
+    cases h (fun dk => dnOfNat (f (natOfDn dk)))
+        (fun dk => dnatLe_of_natLe (hAnti (natOfDn dk))) with
+    | mk k hk =>
+      cases hk with
+      | intro hkLe hkEq =>
+        refine ⟨natOfDn k, ?_, ?_⟩
+        · have hkLe' := natLe_of_dnatLe hkLe
+          change natOfDn k ≤ natOfDn (dnOfNat (f 0)) at hkLe'
+          rw [nat_roundtrip] at hkLe'
+          exact hkLe'
+        · have hkEq' := congrArg natOfDn (deq_iff_eq.mp hkEq)
+          change natOfDn (dnOfNat (f (natOfDn k + 1))) = natOfDn (dnOfNat (f (natOfDn k))) at hkEq'
+          rw [nat_roundtrip, nat_roundtrip] at hkEq'
+          exact hkEq'
+  · intro h f hAnti
+    cases h (fun m => natOfDn (f (dnOfNat m)))
+        (fun m => natLe_of_dnatLe (hAnti (dnOfNat m))) with
+    | intro k hk =>
+      refine DaoliKernelExport.Exists.mk (dnOfNat k) (DAnd.intro ?_ ?_)
+      · exact dnatLe_of_natOfDn_le (by rw [nat_roundtrip]; exact hk.1)
+      · refine deq_iff_eq.mpr ?_
+        have hkEq := congrArg dnOfNat hk.2
+        change dnOfNat (natOfDn (f (DNat.succ (dnOfNat k)))) =
+          dnOfNat (natOfDn (f (dnOfNat k))) at hkEq
+        rw [dnat_roundtrip, dnat_roundtrip] at hkEq
+        exact hkEq
+
+-- ============================================================================
+-- 4. Axiom Hygiene Audit Checks
+-- ============================================================================
+
+#print axioms iterMap_succ_apply_equiv
+#print axioms iterMap_mono_equiv
+#print axioms iterMap_le_of_absorb_equiv
+#print axioms dpi_scale_id_equiv
+#print axioms dpi_scale_comp_equiv
+#print axioms dpi_scale_iter_equiv
+#print axioms total_refutes_crossed_relations_equiv
+#print axioms total_safe_iff_nested_equiv
+#print axioms monotone_scalar_collapse_equiv
+#print axioms monotone_aggregator_clone_dominates_equiv
+#print axioms witnessed_rank_steady_or_grown_equiv
+#print axioms witnessed_rank_stabilizes_equiv
+#print axioms monotone_chain_stabilizes_within_equiv
+#print axioms brc_stabilizes_within_slack_equiv
+#print axioms brc_stabilizes_equiv
+#print axioms brc_stabilizes_pred_equiv
+#print axioms brc_strict_ascent_lower_bound_equiv
+#print axioms brc_strict_ascent_length_le_equiv
+#print axioms antitone_le_zero_equiv
+#print axioms antitone_chain_stabilizes_equiv
+
+end WenEquivalence.Enriched
