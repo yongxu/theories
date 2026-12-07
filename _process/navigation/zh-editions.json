@@ -10,14 +10,14 @@
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-08",
    "english": "86cf8a5ab0e2eb6d3d5a7df0fcfdf07c1b3b5b9a8c14d00dcdf0b7fe3d7cbe03",
-   "chinese": "5d27f5001693791576529f467dcf9fb6f009924f8e12d952860adf12f88bfe46",
+   "chinese": "c26b291717c33e9985931bc2bc02999c56307287550a3d5b19e666701e2d50d7",
    "english_commit": "948d8a29c4"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-08",
-   "english": "c1248fcd3094ce5d7c6915b9f7dbda09a62096e6e9beab6427acb324228aa9e2",
-   "chinese": "5ae17ceddca257b937b45407e769861e3cfe6e4be49afc4215b392d1c586cdb3",
-   "english_commit": "a026a654be"
+   "english": "e79c5aece51747db0cc1e7dff66ed1007aab72a445d04f69ee0fa2fe031eab1c",
+   "chinese": "fe9e7526e05fc15916f4c532adef00e85d9c8f7429b70f84fd9d53e100c2297c",
+   "english_commit": "c3d958cd06"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
