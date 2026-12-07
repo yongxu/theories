@@ -14,7 +14,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 |---|---:|---:|
 | [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,857 |
 | [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
-| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 745 | 16,230 |
+| [Becoming active periphery](lean-declarations/becoming-periphery.md) | 745 | 16,157 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
 | [Attainable inquiry, contact and process laws](lean-declarations/inquiry.md) | 71 | 1,864 |
@@ -778,7 +778,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [Gain.lean](lean-declarations/becoming-core-part-3.md#module-188ce1040026) | Becoming pure core |
 | [GaleNetwork.lean](lean-declarations/becoming-core-part-3.md#module-f4c7248e2af6) | Becoming pure core |
 | [Gated.lean](lean-declarations/becoming-core-part-3.md#module-6f388ada14e2) | Becoming pure core |
-| [GeneratedCones.lean](lean-declarations/becoming-periphery-part-7.md#module-0dcf618eff47) | Becoming active periphery |
+| [GeneratedCones.lean](lean-declarations/becoming-periphery-part-6.md#module-0dcf618eff47) | Becoming active periphery |
 | [GeneratedContraction.lean](lean-declarations/core-part-2.md#module-e17df05af34f) | Generative core and relational structure |
 | [GeneratedPaths.lean](lean-declarations/core-part-2.md#module-553e96448b89) | Generative core and relational structure |
 | [GeneratedSelectionRecurrence.lean](lean-declarations/ethics-part-1.md#module-c93091b64bb3) | The ethics and the generative direction |

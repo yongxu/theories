@@ -3346,7 +3346,7 @@ Imports: `Representation.PerronGap`, `Mathlib.Algebra.Ring.GeomSum`
 <details>
 <summary>ResourceSpectrum.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/resource-spectrum/ResourceSpectrum.lean`
 

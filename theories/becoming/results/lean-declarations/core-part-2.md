@@ -3428,7 +3428,7 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <details>
 <summary>ProbabilisticLearning.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning.lean`
 

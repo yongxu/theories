@@ -12,7 +12,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 194 modules are listed on 2 parts of about equal size, the largest 408,161 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 194 modules are listed on 2 parts of about equal size, the largest 408,163 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|

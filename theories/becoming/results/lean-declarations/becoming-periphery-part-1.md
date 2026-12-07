@@ -918,7 +918,7 @@ Definitions and types:
 <details>
 <summary>AffectiveAttractorsCore.lean — 54 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean) · [Theory](../../topics/AFFECTIVE-ATTRACTORS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/affective-attractors/AffectiveAttractorsCore.lean`
 
@@ -1991,7 +1991,7 @@ Definitions and types:
 <a id="module-c8c3f7b6a910"></a>
 
 <details>
-<summary>ConcurrentSalienceCrowding.lean — 43 explicit declarations</summary>
+<summary>ConcurrentSalienceCrowding.lean — 42 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
@@ -2010,14 +2010,13 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.OplaxHistory`,
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.take_replicate_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L178) | 178 |
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_harm_replicate_threat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L186) | 186 |
 | [AttentionCommonsFraming.ConcurrentSalienceCrowding.containsKind_threat_replicate_threat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L191) | 191 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.replicate_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L196) | 196 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommons_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L218) | 218 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L279) | 279 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive_rx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L381) | 381 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L389) | 389 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_preserves_kernel_solo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L425) | 425 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacro_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L438) | 438 |
-| [AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L471) | 471 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommons_drain_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L213) | 213 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L274) | 274 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive_rx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L376) | 376 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L384) | 384 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaive_reach_preserves_kernel_solo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L420) | 420 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacro_not_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L433) | 433 |
+| [AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L466) | 466 |
 
 Definitions and types:
 
@@ -2032,21 +2031,21 @@ Definitions and types:
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.headFact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L144) (L144)
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.salienceHeadStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L150) (L150)
 - `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.concurrentMergeMsg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L155) (L155)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L202) (L202)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L206) (L206)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L209) (L209)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.LocalOpenMirrorParallelCollapseOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L245) (L245)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CommonsMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L364) (L364)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L368) (L368)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaiveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L371) (L371)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L374) (L374)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L394) (L394)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.allOpenMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L402) (L402)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelAuditObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L409) (L409)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L416) (L416)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L419) (L419)
-- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L422) (L422)
-- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelFiberSplitOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L456) (L456)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L197) (L197)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedCommonsInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L201) (L201)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CrowdedTraceInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L204) (L204)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.LocalOpenMirrorParallelCollapseOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L240) (L240)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.CommonsMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L359) (L359)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L363) (L363)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.commonsNaiveProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L366) (L366)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.iterCommonsNaive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L369) (L369)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.openMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L389) (L389)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.allOpenMirrorBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L397) (L397)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelAuditObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L404) (L404)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.perChannelAudit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L411) (L411)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.soloMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L414) (L414)
+- `def` [AttentionCommonsFraming.ConcurrentSalienceCrowding.crowdedMacroState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L417) (L417)
+- `structure` [AttentionCommonsFraming.ConcurrentSalienceCrowding.PerChannelFiberSplitOutcome](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/ConcurrentSalienceCrowding.lean#L451) (L451)
 
 </details>
 
@@ -2134,63 +2133,51 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 <a id="module-b8987a4b8511"></a>
 
 <details>
-<summary>BatchAmortization.lean — 46 explicit declarations</summary>
+<summary>BatchAmortization.lean — 32 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean`
 
+Imports: `Becoming.Kernel.FiniteCounting`
+
 | Theorem or lemma | Line |
 |---|---:|
-| [BatchCoordination.nat_add_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L33) | 33 |
-| [BatchCoordination.nat_mul_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L40) | 40 |
-| [BatchCoordination.nat_mul_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L43) | 43 |
-| [BatchCoordination.nat_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L48) | 48 |
-| [BatchCoordination.nat_min_eq_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L53) | 53 |
-| [BatchCoordination.nat_min_eq_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L57) | 57 |
-| [BatchCoordination.nat_min_le_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L63) | 63 |
-| [BatchCoordination.nat_min_le_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L68) | 68 |
-| [BatchCoordination.nat_sub_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L73) | 73 |
-| [BatchCoordination.nat_sub_pos_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L83) | 83 |
-| [BatchCoordination.nat_mul_lt_mul_of_pos_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L95) | 95 |
-| [BatchCoordination.nat_lt_of_mul_lt_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L109) | 109 |
-| [BatchCoordination.nat_lt_of_add_lt_add_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L116) | 116 |
-| [BatchCoordination.nat_lt_of_add_lt_add_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L125) | 125 |
-| [BatchCoordination.totalDraw_mul_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L146) | 146 |
-| [BatchCoordination.avgDrawLt_iff_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L157) | 157 |
-| [BatchCoordination.singleton_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L180) | 180 |
-| [BatchCoordination.oversized_batch_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L191) | 191 |
-| [BatchCoordination.microbatch_beats_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L206) | 206 |
-| [BatchCoordination.microbatch_beats_larger_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L236) | 236 |
-| [BatchCoordination.microbatch_viability_cone_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L268) | 268 |
-| [BatchCoordination.microbatch_cap_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L277) | 277 |
-| [BatchCoordination.raiseAt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L306) | 306 |
-| [BatchCoordination.raiseAt_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L315) | 315 |
-| [BatchCoordination.getCap_raiseAt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L324) | 324 |
-| [BatchCoordination.getCap_raiseAt_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L333) | 333 |
-| [BatchCoordination.minCap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L351) | 351 |
-| [BatchCoordination.exists_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L360) | 360 |
-| [BatchCoordination.eq_minCap_of_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L373) | 373 |
-| [BatchCoordination.raise_non_bottleneck_preserves_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L388) | 388 |
-| [BatchCoordination.raise_unique_bottleneck_migrates_to_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L415) | 415 |
-| [BatchCoordination.disjoint_shard_updates_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L469) | 469 |
-| [BatchCoordination.deferred_reduce_eq_eager_reduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L485) | 485 |
-| [BatchCoordination.deferred_reduce_saves_global_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L498) | 498 |
+| [BatchCoordination.totalDraw_mul_expand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L50) | 50 |
+| [BatchCoordination.avgDrawLt_iff_quad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L61) | 61 |
+| [BatchCoordination.singleton_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L84) | 84 |
+| [BatchCoordination.oversized_batch_exceeds_cap_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L95) | 95 |
+| [BatchCoordination.microbatch_beats_singleton_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L110) | 110 |
+| [BatchCoordination.microbatch_beats_larger_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L142) | 142 |
+| [BatchCoordination.microbatch_viability_cone_sandwich](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L176) | 176 |
+| [BatchCoordination.microbatch_cap_cone_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L185) | 185 |
+| [BatchCoordination.raiseAt_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L214) | 214 |
+| [BatchCoordination.raiseAt_ne_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L223) | 223 |
+| [BatchCoordination.getCap_raiseAt_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L232) | 232 |
+| [BatchCoordination.getCap_raiseAt_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L241) | 241 |
+| [BatchCoordination.minCap_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L259) | 259 |
+| [BatchCoordination.exists_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L268) | 268 |
+| [BatchCoordination.eq_minCap_of_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L281) | 281 |
+| [BatchCoordination.raise_non_bottleneck_preserves_minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L296) | 296 |
+| [BatchCoordination.raise_unique_bottleneck_migrates_to_second](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L323) | 323 |
+| [BatchCoordination.disjoint_shard_updates_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L377) | 377 |
+| [BatchCoordination.deferred_reduce_eq_eager_reduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L393) | 393 |
+| [BatchCoordination.deferred_reduce_saves_global_draws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L406) | 406 |
 
 Definitions and types:
 
-- `def` [BatchCoordination.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L133) (L133)
-- `def` [BatchCoordination.avgDrawLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L138) (L138)
-- `def` [BatchCoordination.perItemWithinCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L143) (L143)
-- `def` [BatchCoordination.minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L289) (L289)
-- `def` [BatchCoordination.getCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L295) (L295)
-- `def` [BatchCoordination.raiseAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L301) (L301)
-- `def` [BatchCoordination.writeShard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L437) (L437)
-- `def` [BatchCoordination.applyShardBatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L441) (L441)
-- `def` [BatchCoordination.eagerReduceFinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L448) (L448)
-- `def` [BatchCoordination.deferredReduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L457) (L457)
-- `def` [BatchCoordination.eagerGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L462) (L462)
-- `def` [BatchCoordination.deferredGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L465) (L465)
+- `def` [BatchCoordination.totalDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L37) (L37)
+- `def` [BatchCoordination.avgDrawLt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L42) (L42)
+- `def` [BatchCoordination.perItemWithinCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L47) (L47)
+- `def` [BatchCoordination.minCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L197) (L197)
+- `def` [BatchCoordination.getCap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L203) (L203)
+- `def` [BatchCoordination.raiseAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L209) (L209)
+- `def` [BatchCoordination.writeShard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L345) (L345)
+- `def` [BatchCoordination.applyShardBatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L349) (L349)
+- `def` [BatchCoordination.eagerReduceFinal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L356) (L356)
+- `def` [BatchCoordination.deferredReduce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L365) (L365)
+- `def` [BatchCoordination.eagerGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L370) (L370)
+- `def` [BatchCoordination.deferredGlobalDraws](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/batch-coordination/BatchCoordination/BatchAmortization.lean#L373) (L373)
 
 </details>
 
@@ -2300,7 +2287,7 @@ Definitions and types:
 <details>
 <summary>BecomingReals.lean — 38 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/becoming-reals/BecomingReals.lean`
 
