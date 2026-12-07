@@ -700,6 +700,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Beyond its couplings.** Not stated.
 - **Sources.** [03-KNOWING.md#r-learning-by-refutation](../../../chapters/03-KNOWING.md#r-learning-by-refutation), [03-KNOWING.md#refutation](../../../chapters/03-KNOWING.md#refutation), [03-KNOWING.md#r-batch-and-online-shattering](../../../chapters/03-KNOWING.md#r-batch-and-online-shattering), [03-KNOWING.md#r-private-draws-and-diagonal-regret](../../../chapters/03-KNOWING.md#r-private-draws-and-diagonal-regret)
 - **Uses between proofs.** Computed at render from what Lean printed of its proof terms, typed by no one. A line says that the proof of one theorem, as written, uses another theorem, the two listed under different dynamics. It is not a case, a joining or an exit, and it is about those two theorems, not about the two dynamics ([what it does not show](../TERRAIN.md#uses-between-proofs)).
+  - *Printed before a change.* Theorems listed here are declared in `Becoming.Learning`, and their lines were printed before that module last changed. Such a line may show a use that is gone, and a use made since is not shown.
   - *Used directly by proofs here.*
     - `Becoming.Amounts.rests`, in `Becoming.Learning.misses_not_recurring`, listed under [The least loss as a premise of rest](g.md#least-loss-rest).
   - *Reached through theorems no dynamic lists.* Each step is one proof using the next. The chain is of the proofs as written: the first theorem need not need the last.

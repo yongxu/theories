@@ -277,7 +277,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean",
       "role": "proof",
-      "sha256": "a97c429d7d5a74109dc2a38c055c3b7982271d5a061c073defca5861ca777adf",
+      "sha256": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c",
       "declarations": [
         "Becoming.«所闭当且仅当同一或及»",
         "Becoming.«及当且仅当一步而所闭»"
@@ -320,7 +320,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
+      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
     }
   ],

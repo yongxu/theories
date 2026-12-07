@@ -223,7 +223,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
       "role": "receipt",
-      "sha256": "6b1bea78d1971bd05b9d47fa025a52beae081fe1e994c7806467035fc281d0b5",
+      "sha256": "ec1d50f11b343438c30a24ec2dd2cc4bc543fa9f46f22fa5d171e8d169649e97",
       "declarations": []
     }
   ],

@@ -260,13 +260,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
       "role": "receipt",
-      "sha256": "aff09ffdbd8e07481b3a276952ad6439a632c355053a61226a12e5b30a6a0955",
+      "sha256": "3354738e0f7b27871d2205c39f75f86a2e0d21b9358e66a7be6139e4208115d6",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "fb27bdaa4c0a3d277e5771f9bc24a82d532b15ff1f0d136c761da2b57a14302a",
+      "sha256": "2b911fedf005f6c5104f43077dde65dd0f5c93df986bc53e5ee7a51a1ebc9a2f",
       "declarations": []
     }
   ],

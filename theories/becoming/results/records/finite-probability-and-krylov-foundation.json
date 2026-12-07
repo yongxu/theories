@@ -183,7 +183,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e684c944b7adbfbcab90f79db5d41ac3b9980162e6e21e6ef37a3c36a98cbb76"
+      "sha256": "e3a27af1fe71d45bc2699f70f698d9f9dedcfdc1b203d4fd8f72ca8d0b51eef8"
     }
   ],
   "proof_bindings": [

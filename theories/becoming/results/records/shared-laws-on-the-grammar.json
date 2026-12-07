@@ -1017,7 +1017,7 @@
         "Becoming.GrammarLaws.pair_eq",
         "Becoming.GrammarLaws.stage_search"
       ],
-      "sha256": "a97c429d7d5a74109dc2a38c055c3b7982271d5a061c073defca5861ca777adf"
+      "sha256": "b76a461d9ba673ecaf129212baeb18fd70b35de4acb439947a4d129fa2e2b62c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean",
@@ -1206,7 +1206,7 @@
       "declarations": [
         "Becoming.Learning.lasso_of_held"
       ],
-      "sha256": "1bf89793becc271f89c2800bb72a1ce8c5c55737f992a756d97ef55868d13b0d"
+      "sha256": "46c251b2d8fa1ca1c47dfcd90782eea214a31da29ed596f2dcf3da1440f03e9f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Junctures.lean",
@@ -1214,7 +1214,7 @@
       "declarations": [
         "Becoming.Branching.step_back"
       ],
-      "sha256": "9610626b21f2599f0cafcbf772806cd58c5dfe73e8c0ff09176485b7b39c1a37"
+      "sha256": "6e3683fac56d9cb4ab1b01ea458c5bb5622de7ad18b0417d966fb6e0a433cc41"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ReachableRanges.lean",
@@ -1528,7 +1528,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "dd29b639275677cadb1e54d6e04cb8557fd057f040cd3cb0eee6e683d12b3332",
+      "sha256": "c95e37cb0e194032802d7e74bcf430b804fefd6b7e47869f511ef5b7df791442",
       "declarations": []
     }
   ],

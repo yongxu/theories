@@ -2,7 +2,7 @@
 
 # The completion criterion, run
 
-The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261207T023027.556951Z` and the connectivity measure of `f82f48ae1` (core receipt `20261207T023027.556951Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
+The criterion K1–K7, proposed in [study §218](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/218.md#218-r25-the-twentieth-reviews-step-1-docs-now) and adopted on 20 October 2026 ([§231](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/231.md#231-the-completion-criterion-runs-r39)), run by [`completion.py`](../../../../tools/research/completion.py) on the coverage file [`COVERAGE.json`](COVERAGE.json), the core receipt `20261207T055349.198632Z` and the connectivity measure of `034224502` (core receipt `20261207T055349.198632Z`). A criterion is met when it has no finding. Statements are read from the Lean source text, so a premise reached only through a definition the statement unfolds is not found.
 
 | | Criterion | Met | Findings |
 |---|---|---|---:|
@@ -101,17 +101,17 @@ No finding.
 <a id="shared-laws"></a>
 ## The shared laws (EC, not a criterion)
 
-Board item EC aims at an elegant completion: few laws, each stated once at the lowest layer, every central result following from them (board rule 9). For each central declaration of the coverage file, the shared laws among its reasons: an anchor of the law that its type or value reaches in the compiled environment, directly or through other constants, as the connectivity measure of the commit above records it (`THEOREM-CONNECTIVITY.json`, `shared_laws`). A measurement of dependency, not of meaning; it is not a criterion of K1–K7. Counted per row: 103 of 126 central declarations rest on at least one shared law.
+Board item EC aims at an elegant completion: few laws, each stated once at the lowest layer, every central result following from them (board rule 9). For each central declaration of the coverage file, the shared laws among its reasons: an anchor of the law that its type or value reaches in the compiled environment, directly or through other constants, as the connectivity measure of the commit above records it (`THEOREM-CONNECTIVITY.json`, `shared_laws`). A measurement of dependency, not of meaning; it is not a criterion of K1–K7. Counted per row: 102 of 126 central declarations rest on at least one shared law.
 
 | Law | Statement | Anchors | Central declarations resting on it |
 |---|---|---|---:|
-| Closure | what a relation carries reaches exactly its closure, and nothing within a closure bears the relation to what lies beyond it | `WithinClosure`, `«所闭当且仅当同一或及»`, `«所闭»`, `Kernel.Modal.Closed`, `Kernel.Modal.Closed.not_entails`, `Kernel.Modal.agree_refutes_closed_cert`, `Kernel.Modal.diamond_mono_rel`, `Kernel.Modal.paramIndep_of_dynamics`, `Iteration.iter_iff_stages` | 48 |
+| Closure | what a relation carries reaches exactly its closure, and nothing within a closure bears the relation to what lies beyond it | `WithinClosure`, `«所闭当且仅当同一或及»`, `«所闭»`, `Kernel.Modal.Closed`, `Kernel.Modal.Closed.not_entails`, `Kernel.Modal.agree_refutes_closed_cert`, `Kernel.Modal.diamond_mono_rel`, `Kernel.Modal.paramIndep_of_dynamics`, `Iteration.iter_iff_stages` | 47 |
 | Balance | a level changes by what is given and taken, at each step and over every stretch | `Flow.Balances`, `Flow.BalancesOn`, `Flow.BalancesBetween`, `balance_over_stretch_on`, `«守数当且仅当可对»`, `«程守数当且仅当可对»`, `Kernel.DissipativeOpen.OrderedScale.sum_le`, `Kernel.DissipativeOpen.natOrderedScale_rightCancellative` | 58 |
 | Finite runs | within finitely many configurations a law returns every configuration or is drawn; where every course of no rise then a least fall ends, falls along a line that does not rise do not recur, and rest is not a case of being drawn | `Branching.Returns`, `Branching.Lossless`, `revisits_within`, `Amounts.rests`, `Amounts.FallsStop`, `«入当且仅当有不返»`, `«有限遍后定后则定前当且仅当皆返»`, `«尽则不或屡»` | 14 |
 | Lumping | a part read alone carries a law exactly where the rest makes no difference to its next value | `GoAlikeUnder`, `«像定后当且仅当同行»`, `«同行»`, `Kernel.Modal.merged_reads_alike` | 5 |
 | Widening | widening (including and exceeding) is irreflexive, one-way and transitive; under the continuation condition it is retaining and adding; a result ranking the wider course above names its order among its theorem's hypotheses | `Web.Widens`, `Weighting.WidensOn`, `«广不可逆»`, `«广之传递»`, `«广»` | 8 |
 
-Resting on no shared law (23), by row:
+Resting on no shared law (24), by row:
 
 - Maintenance: `Tolerance.answers_restores_iff`
 - Actor: `Web.roles_supported`, `Dependence.differenceOnlyTogether_iff`
@@ -121,10 +121,10 @@ Resting on no shared law (23), by row:
 - Responsibility: `Dependence.Overdetermined.only_together`
 - Life: `Web.roles_alive`, `Web.living_on_reaches`, `Flow.descent_reaches`
 - Evolution: `Web.transmits_at_iff`, `SelectionTerm.covariation`, `SelectionTerm.Flow.support_not_lower`, `SelectionTerm.Flow.support_moved_rises`, `SelectionLevels.levels_sized`, `SelectionLevels.rises_exact_iff_levels`, `GroupEnding.Flow.rises_iff_inactive`, `GroupEnding.Flow.all_end`, `Drift.falls_back`
-- Learning: `Limit.identifies_iff_tracks`
+- Learning: `Limit.identifies_iff_tracks`, `Learning.Training.unselected_beyond_data`
 - Significance: `unrestricted_iff_livingSignificance`
 
-Explicit accounting outside the 5 shared laws (`5` independent domain atom families = `12` decls; definitional / single-application lemmas = `11` decls; `22/23` non-shared-law entries classified, `125/126` total central rows accounted):
+Explicit accounting outside the 5 shared laws (`5` independent domain atom families = `12` decls; definitional / single-application lemmas = `11` decls; `22/24` non-shared-law entries classified, `124/126` total central rows accounted):
 
 - **Joint difference-making (Dependence)** (`1`): `Dependence.differenceOnlyTogether_iff` — dichotomy of a determined process over joint difference-making.
 - **Price covariance, group partition & active-gives support (Evolution)** (`8`): `Flow.selection_within`, `SelectionTerm.covariation`, `SelectionTerm.Flow.support_not_lower`, `SelectionTerm.Flow.support_moved_rises`, `SelectionLevels.levels_sized`, `SelectionLevels.rises_exact_iff_levels`, `GroupEnding.Flow.rises_iff_inactive`, `GroupEnding.Flow.all_end` — Price covariance identity, group-level partition, and active-gives support premise.

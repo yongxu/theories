@@ -205,7 +205,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/infinite-dim-operational-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "83bc64aeca8616b7ecefe5a28ba74fad2ff51a77783a17c31dd702a05e9b0ea4"
+      "sha256": "bbf3125af8e3fa8fcd9034f8831e7c7da028d831761b6021957993c2eca2eac4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/check_infinite_dim_operational.py",

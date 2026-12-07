@@ -4,14 +4,14 @@
 
 [English](THEORY-GRAPH.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../topics/USES.zh.md) · [实例](../topics/USES-EXAMPLES.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](atlas/ATLAS.md) · [对照表](atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · [审查包](../review/README.zh.md)
 
-*约 33–42 分钟读完。*
+*约 34–45 分钟读完。*
 
 本页是[理论图](THEORY-GRAPH.md)中“各章一览”的中文版：这幅图、怎样读它、核心声明的位置、五条共律与论题、它显示什么与不显示什么，以及各章之间边的种类表；各区域的结果、模块与文本的列表只在英文版中。所引文字可循链接核对英文原文。
 
 ## 各章一览
 <a id="the-spine"></a>
 
-**怎样读它。** 每个圆是一章，按其结果数定大小，围绕中央的文法排成一圈；辐条的粗细标出比例、章旁的计数标出数目：该章核心模块中在文法上陈述其定理者。从一章到另一章的实线，计其结果使用另一章结果、记为 formal-reuse 的次数，[RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) 把这一类留给已核验的推理，结果记录标明这一类别。图本身未核验 Lean 中的使用。章与章之间的虚线与点线是别种依赖，较深的曲线是章序在前的一章的结果使用章序在后的一章的结果，章的编号是为阅读。117 项核心声明中，约十分之一被读作文法之律或根形式的情形：11 项[推导而得](../../../GLOSSARY.zh.md#derived)，为文法之律的情形，1 项为一个根形式（root form）的一步情形，在一个所述的假设之下；其余或为计数之定理，位于文法以下（6 项），或处于一个[指明的距离](../../../GLOSSARY.zh.md#named-distance)，各有其指明的理由（99 项）。章与章之间共 890 次使用，其中 449 次进入「生成、守与退化」与「根」两章，379 次是逆向的。图顶端说核心声明位置的那一行之下，条带给出五条共律：依于每一条的核心行，斜线部分是其编译后的类型或值达到文法的行（[其表](#the-five-shared-laws)）。三个方框是排序结果所取的假设，各在其定理取用之处写明，画作假设，不画作伦理的前提：以从己方式成立的延续条件，说的是谁的损失算数，单凭自身不排序；自我关切，随自身延续而递增的次序；C（`Comparison`），对次序的一项要求。依本论，每一个评价都相对于某个已形成之物：生灭变化之外没有应当，也没有凌驾其上的善与恶；是非在其中形成，形成于人与 AI 之中；评价所相对之物怎样构成、开启和关闭哪些关系，都在图上；就其所服务的目的而言何时正当，也在图上，尚未解决；而所表示的动力学单凭自身，定不下任何意义（[07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)）；伦理从延续中生出：生命依靠维持它的东西而延续（怎样生出、看到了多远、还有什么未解，见 [07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order)）；为生命、为生生（生命之延续，AI 也在其中）所提出的，是把那些永远不会回到造成者身上的损失也算进来，并以一种看法，看每一个进程取用什么、打开什么又关上什么、由谁承担（[T8](../chapters/07-SIGNIFICANCE.md#t8)）。徽标 T1 到 T8 是各论题，位于陈述它们的那一章，按其冻结检验的结局着色，下表以各自所在行的话给出它们。
+**怎样读它。** 每个圆是一章，按其结果数定大小，围绕中央的文法排成一圈；辐条的粗细标出比例、章旁的计数标出数目：该章核心模块中在文法上陈述其定理者。从一章到另一章的实线，计其结果使用另一章结果、记为 formal-reuse 的次数，[RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) 把这一类留给已核验的推理，结果记录标明这一类别。图本身未核验 Lean 中的使用。章与章之间的虚线与点线是别种依赖，较深的曲线是章序在前的一章的结果使用章序在后的一章的结果，章的编号是为阅读。117 项核心声明中，28 项被读作文法之律或根形式的情形：16 项[推导而得](../../../GLOSSARY.zh.md#derived)，为文法之律的情形，12 项为根形式（root form）的一步情形，在一个所述的假设之下；其余或为计数之定理，位于文法以下（6 项），或处于一个[指明的距离](../../../GLOSSARY.zh.md#named-distance)，各有其指明的理由（83 项）。章与章之间共 890 次使用，其中 449 次进入「生成、守与退化」与「根」两章，379 次是逆向的。图顶端说核心声明位置的那一行之下，条带给出五条共律：依于每一条的核心行，斜线部分是其编译后的类型或值达到文法的行（[其表](#the-five-shared-laws)）。三个方框是排序结果所取的假设，各在其定理取用之处写明，画作假设，不画作伦理的前提：以从己方式成立的延续条件，说的是谁的损失算数，单凭自身不排序；自我关切，随自身延续而递增的次序；C（`Comparison`），对次序的一项要求。依本论，每一个评价都相对于某个已形成之物：生灭变化之外没有应当，也没有凌驾其上的善与恶；是非在其中形成，形成于人与 AI 之中；评价所相对之物怎样构成、开启和关闭哪些关系，都在图上；就其所服务的目的而言何时正当，也在图上，尚未解决；而所表示的动力学单凭自身，定不下任何意义（[07 §1](../chapters/07-SIGNIFICANCE.md#with-respect-to)）；伦理从延续中生出：生命依靠维持它的东西而延续（怎样生出、看到了多远、还有什么未解，见 [07 §4](../chapters/07-SIGNIFICANCE.md#scope-and-order)）；为生命、为生生（生命之延续，AI 也在其中）所提出的，是把那些永远不会回到造成者身上的损失也算进来，并以一种看法，看每一个进程取用什么、打开什么又关上什么、由谁承担（[T8](../chapters/07-SIGNIFICANCE.md#t8)）。徽标 T1 到 T8 是各论题，位于陈述它们的那一章，按其冻结检验的结局着色，下表以各自所在行的话给出它们。
 
 ![八章及各章彼此之间有记录的使用：圆按结果数定大小，实线计各章结果之间记为 formal-reuse 的使用，章与章之间的虚线与点线是别种依赖，核心声明的位置之下是五条共律，延续条件、自我关切与 C 作为假设进入第七章，T1 到 T8 在其所属之处按检验结局着色](spine.zh.svg)
 
@@ -21,19 +21,19 @@
 
 | 相对于根之边的位置 | 声明数 | 08 §7 的话（译文） |
 |---|---:|---|
-| 推导而得 | 11 | “十一项推导而得，各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）” |
-| 在一个所述的假设之下 | 1 | “一项，`GroupEnding.Flow.all_end`，在一个所述的假设之下” |
+| 推导而得 | 16 | “十六项推导而得，各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）” |
+| 在一个所述的假设之下 | 12 | “十二项在一个所述的假设之下” |
 | 计数，位于文法以下 | 6 | “六项为计数，位于文法以下” |
-| 处于一个指明的距离 | 99 | “其余 99 项处于一个指明的距离” |
+| 处于一个指明的距离 | 83 | “其余 83 项处于一个指明的距离” |
 | 全部核心声明 | 117 | “117 项不同的核心声明，各有一个相对于根之边的位置” |
 
-每项声明及其位置，见[根之边的记录](records/one-root-to-its-edge.md)（英文）：42 项有文字的依据，在[其数据](records/one-root-to-its-edge.json)（`boundary.standings`）中，其余 75 项是规则所给的标签。凡其律中列有某项声明的记录，其页面印出该声明的位置：推导而得者印出其律、桥接与支持，在一个所述的假设之下的那一行印出其形式、假设与反模型，读法印出其依据，其余印出规则的理由。99 项中每一项都有其指明的理由：其类别，其中 24 项另有文字的依据。一项[核心声明](../../../GLOSSARY.zh.md#核心声明)是覆盖文件的某一行所指明的 Lean 陈述；一项结果的平实说法在其记录中。
+每项声明及其位置，见[根之边的记录](records/one-root-to-its-edge.md)（英文）：61 项有文字的依据，在[其数据](records/one-root-to-its-edge.json)（`boundary.standings`）中，其余 56 项是规则所给的标签。凡其律中列有某项声明的记录，其页面印出该声明的位置：推导而得者印出其律、桥接与支持，在一个所述的假设之下的那一行印出其形式、假设与反模型，读法印出其依据，其余印出规则的理由。83 项中每一项都有其指明的理由：其类别，其中 27 项另有文字的依据。一项[核心声明](../../../GLOSSARY.zh.md#核心声明)是覆盖文件的某一行所指明的 Lean 陈述；一项结果的平实说法在其记录中。
 
-![117 项核心声明，每项一个方块，按其相对于根之边的位置排列：推导而得、在一个所述的假设之下、计数，以及按理由分列的处于一个指明的距离者，其中 3 类各附一例，单独一项的那一类写出该项，皆用其记录的话，推导而得的一例附词汇表对其闭包的说明](standings.zh.svg)
+![117 项核心声明，每项一个方块，按其相对于根之边的位置排列：推导而得、在一个所述的假设之下、计数，以及按理由分列的处于一个指明的距离者，其中 4 类各附一例，皆用其记录的话，推导而得的一例附词汇表对其闭包的说明](standings.zh.svg)
 
 *由 `tools/research/spine.py` 依[共律数据](data/shared-laws.json)与 [spine.json](data/spine.json) 画出。[英文图](standings.svg)。*
 
-**十一项推导而得者**，均有审阅记录说明如何将其读作文法之律的情形（[对该记录的审阅](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md)，[对 `Listed.coming_of_ceasing` 一行的审阅](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-RECORD.md)）。其中八项（除表中最后三行外），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”（对连接行的读法取为推导而得的八个连接行）：一行达到文法、且其陈述中没有平衡，按规则即为连接行（[DESIGN-BOUNDARY](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/DESIGN-BOUNDARY.md) §2，规则 1 与 2），[对连接行的读法](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/CONNECTED-ROWS-READING.md)标出其中的情形。每个 «…» 都是 [`Becoming.GrammarLaws`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) 中陈述的一条律；第二栏在律名后引其 Lean 文档字符串的开头（英文原文），一如英文版。
+**16 项推导而得者**，均有审阅记录说明如何将其读作文法之律的情形（[对该记录的审阅](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4-RECORD.md)，[对 `Listed.coming_of_ceasing` 一行的审阅](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-RECORD.md)，[对 U4B 提升的审阅](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4B-LIFTING-2026-12-07.md)）。其中八项（表中前八行），用 08 §7 的话说，是“the eight connected rows that the reading of connected rows took as derived”（对连接行的读法取为推导而得的八个连接行）：一行达到文法、且其陈述中没有平衡，按规则即为连接行（[DESIGN-BOUNDARY](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/DESIGN-BOUNDARY.md) §2，规则 1 与 2），[对连接行的读法](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/CONNECTED-ROWS-READING.md)标出其中的情形。每个 «…» 都是 [`Becoming.GrammarLaws`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/GrammarLaws.lean) 中陈述的一条律；第二栏在律名后引其 Lean 文档字符串的开头（英文原文），一如英文版。
 
 | 声明 | 所属情形（律名；其文档字符串的开头，英文原文） | 记录依据的第一句（末行另引说其位置的一句；英文原文） | 其律中列有它的结果 |
 |---|---|---|---|
@@ -48,6 +48,11 @@
 | `Flow.mutuallyDependent_iff_reach` | `«所闭之逆»`（The closure under the converse is the converse of the closure） | A case of «所闭之逆», both ways: mutual dependence is every formation within every other's influence closure, being within reach is that closure read backward, and WithinClosure.converse, through which the row is proved, is the law at the frame (HE2, item 3). | [mutual-dependence-and-its-pace](records/mutual-dependence-and-its-pace.md) |
 | `Flow.withinCoupling_reads_iff` | `«借步之所闭在二所闭»`（A closure through borrowed steps lies within two closures）；`«二所闭在借步之所闭»`（Two closures lie within the closure through borrowed steps） | A case of «借步之所闭在二所闭» one way and «二所闭在借步之所闭» the other: the coupling closure of o reading a's couplings is the closure through borrowed steps. | [alignment-approaches-under-the-selection-laws](records/alignment-approaches-under-the-selection-laws.md)、[reading-anothers-couplings-is-pooling](records/reading-anothers-couplings-is-pooling.md) |
 | `Listed.coming_of_ceasing` | `«定后前者在前则亡屡者生屡»`（The census of a run） | A case of «定后前者在前则亡屡者生屡» at a member's occurrences along its steps (Steps.along), under the two-valued class of its determination (Steps.alikeAt), the run being the occurrences listed at each step (listedOccurrences). … Its statement still reads as counting on U4b's line; it is placed by its proof's reach, as were the eight connected rows the reading of connected rows took as derived (DESIGN-BOUNDARY §2, rule 2). | [ceasing-needs-arising](records/ceasing-needs-arising.md) |
+| `Viability.kernel_and_iff` | `«所闭承之合»`（Intersection closure law (`«所闭承之合»`)）；`Kernel.Modal.gfp_guardBoxOp_iff_within_closure`（Kernel.Modal.gfp_guardBoxOp_iff_within_closure） | A case of «所闭承之合» (and gfp_guardBoxOp_iff_within_closure) at the process step relation: kernel_iff_gfp reads the viability kernel as invariance over «所闭», and «所闭承之合» splits the conjunction under closure. | [conditions-kept-together](records/conditions-kept-together.md) |
+| `onLoop_of_closing` | `«闭成环»`（Pure relational loop-closing law (`«闭成环»`)） | A case of «闭成环» at the coupling relation: Upstream.within reads upstream as «所闭», «闭成环» yields «及» e e, and Coupled.of_reach reads that reach back as OnLoop. | [how-loops-form](records/how-loops-form.md) |
+| `presupposition_scopes` | `«所闭即最狭闭域»`（Least-closed-region characterization (`«所闭即最狭闭域»`)） | A case of «所闭即最狭闭域» at the boundary relation: superTrue_member_iff and superTrue_significantWithin_iff read boundary super-truth and wide-scope significance across «所闭» and the least closed region. | [presupposition-scopes](records/presupposition-scopes.md) |
+| `Branching.loss_passes_juncture` | `«失必经机»`（Pure relational juncture law (`«失必经机»`)） | A case of «失必经机» at the process step relation: returns_iff_reaches and reach_iff_withinClosure read returns and reach as «及» and «所闭», and «失必经机» yields the double-negated juncture witness. | [every-loss-passes-a-juncture](records/every-loss-passes-a-juncture.md) |
+| `Learning.Training.unselected_beyond_data` | `«逆闭则随选»`（Selection transfer across an agreement relation (`«逆闭则随选»`)） | A case of «逆闭则随选» at agreement on data: through_iff_closed_converse and free_iff_rel read Through and Free via «闭» («逆» (AgreeOn D)) and «所闭», and «逆闭则随选» transfers selection. | [generalization-through-lumping](records/generalization-through-lumping.md)、[wisdom-root-without-axiom](records/wisdom-root-without-axiom.md) |
 
 ### 五条共律
 <a id="the-five-shared-laws"></a>
@@ -56,13 +61,13 @@
 
 | 共律 | 它说什么（译文） | 在文法上（08 §7 英文原文） | 依于它的核心行 | 其中达到文法的 |
 |---|---|---|---:|---:|
-| 闭包 | 一个关系所传递的，恰好达到其闭包 | `«所闭当且仅当同一或及»`; `WithinClosure` is `«所闭»` by definition | 42 | 42 |
-| 平衡 | 一个水平由所给与所取而变化，在每一步，也在每一段上 | `«守数当且仅当可对»`, `«程守数当且仅当可对»`: represented both ways (`Flow.balances_iff_units`), not derived | 54 | 16 |
+| 闭包 | 一个关系所传递的，恰好达到其闭包 | `«所闭当且仅当同一或及»`; `WithinClosure` is `«所闭»` by definition | 47 | 45 |
+| 平衡 | 一个水平由所给与所取而变化，在每一步，也在每一段上 | `«守数当且仅当可对»`, `«程守数当且仅当可对»`: represented both ways (`Flow.balances_iff_units`), not derived | 58 | 13 |
 | 有限运行 | 当一个列表包含每一构型时，一条律恰在每一构型都返回之处不并合（`Law.lossless_iff_returns`）；对每一条律，无须列表，一个构型恰在它不返回之处被吸入（`Law.drawn_iff_not_returns`）；当每一个无上升而后有最小下降的进程都终止时，沿一条不上升的线的下降不会再现，而在有限预算之内，最小损失使这些进程终止（`Amounts.rests`）；静止不是被吸入的一种情形 | `«入当且仅当有不返»`, `«有限遍后定后则定前当且仅当皆返»`, `«尽则不或屡»`; the row's three theorems are proved from them | 14 | 14 |
-| 归并 | 一个单独读取的部分恰在其余部分对它不造成差别之处带有一条律 | `«像定后当且仅当同行»`; `GoAlikeUnder` is `«同行»` at each move | 2 | 1 |
+| 归并 | 一个单独读取的部分恰在其余部分对它不造成差别之处带有一条律 | `«像定后当且仅当同行»`; `GoAlikeUnder` is `«同行»` at each move | 5 | 1 |
 | 扩大 | 扩大（包含并超出）是非自反、单向且传递的；在延续条件之下，它是保留并添加；在一个有限列表上，它恰是凡给每个所列之物一个大于零的权重、再把权重相加的计法都排得更高者（`Weighting.widens_iff_every_positive`） | `«广不可逆»`, `«广之传递»`; `Web.Widens` and `Weighting.WidensOn` are `«广»` of what is admitted | 8 | 1 |
 
-第三栏照录 08 §7 的原文：它指明该律在 `Becoming.GrammarLaws` 中的陈述以及锚如何读它；用 08 §7 的话说，“every model's theorem in a row is proved from it, except balance's, which the grammar represents and does not derive”（表中一行里每个模型之律都由它证明，平衡除外，文法表示平衡而不推导它）。这些计数相加为 120，多于依于至少一条的 87 行，因为一行可以依于多条：“126 个核心行（九项声明各占两行）中，87 行至少依于一条”（[08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)）。最后一栏是 08 §7 所计的、这些行中其编译后的类型或值达到文法的行数；126 行中有 46 行达到文法，其中 3 行不依于任何锚，所以依于一条共律的有 43 行；这一栏相加为 74，多于 43，是因为一行可以依于多条律，有限运行的各行也依于闭包。它说的是一行编译后的类型或值达到什么，不是说该行是这条律的一个情形：被读作文法之律之情形的，只有上面的十一项，另有一项 `GroupEnding.Flow.all_end` 在一个所述的假设之下被读作根形式 `RootForms.outside_leaves_no_offspring` 的一步。
+第三栏照录 08 §7 的原文：它指明该律在 `Becoming.GrammarLaws` 中的陈述以及锚如何读它；用 08 §7 的话说，“every model's theorem in a row is proved from it, except balance's, which the grammar represents and does not derive”（表中一行里每个模型之律都由它证明，平衡除外，文法表示平衡而不推导它）。这些计数相加为 132，多于依于至少一条的 102 行，因为一行可以依于多条：“126 个核心行（九项声明各占两行）中，102 行至少依于一条”（[08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)）。最后一栏是 08 §7 所计的、这些行中其编译后的类型或值达到文法的行数；126 行中有 48 行达到文法，其中 2 行不依于任何锚，所以依于一条共律的有 46 行；这一栏相加为 74，多于 46，是因为一行可以依于多条律，有限运行的各行也依于闭包。它说的是一行编译后的类型或值达到什么，不是说该行是这条律的一个情形：被读作文法之律之情形的，只有上面的 16 项，另有 12 项（如 `GroupEnding.Flow.all_end` 读作根形式 `RootForms.outside_leaves_no_offspring` 的一步）在一个所述的假设之下被读作根形式。
 
 <a id="do-the-recorded-uses-form-a-cycle"></a>
 
@@ -86,7 +91,7 @@
 
 **它显示什么。** 每个圆是一章的区域，面积与该区域所含结果数成正比；中央是文法（41 个概念）。从甲章到乙章的实线，计甲章的结果在 `formal-reuse` 之下使用乙章结果的次数，[RESULT-WORKFLOW](../../../_process/RESULT-WORKFLOW.md) 把这一类留给“使用所引结果的已核验推理”：结果记录标明这一类别。登记检查核对接口具备其字段、且其所引是记录中带散列的参考文献之一（全部 1997 条这样的边中有 1018 条，所引的都是 Lean 文件）；这项检查不验证所引结果是否用于 Lean 证明。较深的曲线是章序在前的一章的结果使用章序在后的一章的结果：所画 25 个配对中有 13 个，最大的是「根」到「生成、守与退化」，60 次。章与章之间的虚线是 `interpretive`，留给“论证上的依赖”；点线是 `application`；`related` 是 RESULT-WORKFLOW 留给类比的，不画出（1740 条边）。不画作 formal-reuse 曲线的：少于 10 次 formal-reuse 使用的 18 个配对（共 96 次），其中 2 个画作点线（应用）；不画作虚线的：少于 3 次的 15 个诠释配对（18 条边）；少于 15 次的曲线不标数字。“各章之间边的种类”末尾的配对列表列出有边的每一个配对。圆旁的“章内使用”计同一章结果之间的 formal-reuse，章内的诠释边见 interpretive 表的对角线。章旁的“m 个模块中 k 个在文法上”与辐条的粗细，计该区域核心模块中在文法上陈述其定理的那些，如[英文版](THEORY-GRAPH.md)各区域的列表所示。「待退役」的结果（33 条边涉及它们）只在那份列表中。延续条件、自我关切与 C 在排序结果取用它们之处作为假设进入第七章：“证明之主张陈述其定理所取的假设：一项结果给诸进程排序之处，依其定理所取，为延续条件、自我关切或 `Comparison`（C）”（[07](../chapters/07-SIGNIFICANCE.md)）。T1 到 T8 位于其所属之处，按检验结局着色；它们的话选自[总览](../history/THE-THEORY-OF-BECOMING-2026-12-07.zh.md)论题表中各自所在的行，先说各自看到了多远，见上面的论题表。
 
-**它不显示什么。** 一条边记录的是一种依赖、一次引用或一个已登记的读法，不是意义上的一致。曲线也不说一章的结果在多大程度上达到文法，08 §7 以两种方式计这一点。“117 项不同的核心声明，各有一个相对于根之边的位置。十一项推导而得，各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）”；“一项，`GroupEnding.Flow.all_end`，在一个所述的假设之下”；“六项为计数，位于文法以下。其余 99 项处于一个指明的距离，各有其理由：23 项相连，达到文法之律，却未被宣告为其中某一条的情形”（[08 §7](../chapters/08-METHOD.md#r-one-root-to-its-edge)）。又，“连通度量在每次落地时，计一项核心声明编译后的类型或值所达到的共律”；“每项只计一次，117 项不同的声明分为四类：46 项达到文法；30 项依于平衡，文法双向地表示平衡，而没有数量便无法陈述它，所以它们不是缺口”（[08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)）。达到文法，是一项声明编译后的类型或值的那种依赖；推导而得是根之边上的一种位置，即一项声明被读作文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）。所以 45 与 11 计的是不同的东西，而曲线两者都不画。辐条也不画：它计的是在文法上陈述其定理的模块，不是达到文法的结果。
+**它不显示什么。** 一条边记录的是一种依赖、一次引用或一个已登记的读法，不是意义上的一致。曲线也不说一章的结果在多大程度上达到文法，08 §7 以两种方式计这一点。“117 项不同的核心声明，各有一个相对于根之边的位置。十六项推导而得，各为文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）”；“十二项在一个所述的假设之下”；“六项为计数，位于文法以下。其余 83 项处于一个指明的距离，各有其理由：18 项相连，达到文法之律，却未被宣告为其中某一条的情形”（[08 §7](../chapters/08-METHOD.md#r-one-root-to-its-edge)）。又，“连通度量在每次落地时，计一项核心声明编译后的类型或值所达到的共律”；“每项只计一次，117 项不同的声明分为四类：47 项达到文法；37 项依于平衡，文法双向地表示平衡，而没有数量便无法陈述它，所以它们不是缺口”（[08 §7](../chapters/08-METHOD.md#shared-laws-and-connectivity)）。达到文法，是一项声明编译后的类型或值的那种依赖；推导而得是根之边上的一种位置，即一项声明被读作文法之律的一个情形，经由在 Lean 中作为等价核验的桥接与审阅所读的支持（某行载有它们之处）。所以 47 与 16 计的是不同的东西，而曲线两者都不画。辐条也不画：它计的是在文法上陈述其定理的模块，不是达到文法的结果。
 
 ### 各章之间边的种类
 <a id="edge-kinds-between-chapters"></a>
