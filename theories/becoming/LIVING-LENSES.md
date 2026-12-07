@@ -33,7 +33,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 | Legacy Taxonomy | Exact Resolution in Warp & Weft |
 |---|---|
-| 7 Mother Structures (`KERNEL.md` pre-consolidation) | Folded into the Warp (`经`): `#1`->`P1`; `#2`->`P2`; `#3/#4`->`P1/P2`; `#5`->`P3`; `#6`->`P4`; `#7 ConstructiveSynthesis` re-seated orthogonally as Constructive Dual (`构 ⊤`) |
+| 7 Mother Structures (`KERNEL.md` pre-consolidation) | Implemented directly inside `KERNEL{.zh}.md` as the Warp (`经`): `#1/#2` (`Gfp`/dissipation)->`P2`; `#3/#4` (quotient blindness/capture)->`P1`; `#5`->`P2/P3`; `#6`->`P3/P4`; `#7 ConstructiveSynthesis` re-seated orthogonally as Constructive Dual (`构 ⊤`) |
 | `WISDOM-KERNEL` Slots `K1–K12` | Keep stable IDs `K1–K12`; display directly as 12 translation windows under Pillars `P1` (`K1,K9`), `P2` (`K2,K3,K6,K7,K10,K11`), `P3` (`K4,K8,K12`), `P4` (`K5,K12`) |
 | 3 Thematic Continents (`TERMINOLOGY.md` §1) | Superseded by open Situational Lenses (`纬轴`); link targets such as `ENDOGENOUS-MODELING-AND-LANGUAGE` remain live inside `L-language-cognition` |
 | 2D Skeleton (`三域 · 二不推 · 公`) | Preserved intact as the orthogonal **Epistemic Guardrail** (evidence & `⊭` boundaries), cleanly separated from the 4 dynamical pillars |
