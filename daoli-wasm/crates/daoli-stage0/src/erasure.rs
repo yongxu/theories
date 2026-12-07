@@ -23,6 +23,23 @@ impl ClosureSig {
         bound.truncate(outer);
         equal
     }
+
+    pub(crate) fn join_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> Option<Self> {
+        if self.params.len() != other.params.len() { return None; }
+        let outer = bound.len();
+        let mut params = Vec::with_capacity(self.params.len());
+        for (i, (left, right)) in self.params.iter().zip(&other.params).enumerate() {
+            let Some(joined) = left.join_in(right, bound) else {
+                bound.truncate(outer);
+                return None;
+            };
+            params.push(joined);
+            bound.push((&self.names[i], &other.names[i]));
+        }
+        let result = self.result.join_in(&other.result, bound);
+        bound.truncate(outer);
+        Some(Self { params, names: self.names.clone(), result: result? })
+    }
 }
 
 impl PartialEq for ClosureSig {
@@ -41,6 +58,55 @@ impl Ty {
                 }
             }
             _ => self == other,
+        }
+    }
+
+    fn rebind_from_right(&self, bound: &[(&str, &str)]) -> Option<Self> {
+        if bound.is_empty() { return Some(self.clone()); }
+        match self {
+            Self::Proof(name) => match bound.iter().rposition(|(_, rn)| rn == name) {
+                Some(idx) => Some(Self::Proof(bound[idx].0.into())),
+                None if bound.iter().any(|(ln, _)| ln == name) => None,
+                None => Some(Self::Proof(name.clone())),
+            },
+            Self::Closure(Some(sig)) => {
+                let mut inner_bound: Vec<(&str, &str)> = bound.to_vec();
+                let mut params = Vec::with_capacity(sig.params.len());
+                for (i, ty) in sig.params.iter().enumerate() {
+                    params.push(ty.rebind_from_right(&inner_bound)?);
+                    inner_bound.push((&sig.names[i], &sig.names[i]));
+                }
+                let result = sig.result.rebind_from_right(&inner_bound)?;
+                Some(Self::Closure(Some(Rc::new(ClosureSig {
+                    params,
+                    names: sig.names.clone(),
+                    result,
+                }))))
+            }
+            other => Some(other.clone()),
+        }
+    }
+
+    pub(crate) fn join_in<'a>(&'a self, other: &'a Self, bound: &mut Vec<(&'a str, &'a str)>) -> Option<Self> {
+        match (self, other) {
+            (Self::Closure(Some(a)), Self::Closure(Some(b))) => {
+                Some(Self::Closure(Some(Rc::new(a.join_in(b, bound)?))))
+            }
+            (Self::Closure(_), Self::Closure(_)) => None,
+            (Self::Proof(a), Self::Proof(b)) => {
+                match (bound.iter().rposition(|(n, _)| n == a), bound.iter().rposition(|(_, n)| n == b)) {
+                    (None, None) if a == b => Some(Self::Proof(a.clone())),
+                    (Some(left), Some(right)) if left == right => Some(Self::Proof(a.clone())),
+                    _ => None,
+                }
+            }
+            (Self::Never, other) => other.rebind_from_right(bound),
+            (other, Self::Never) => Some(other.clone()),
+            (Self::Auto, other) if other.relevant() => other.rebind_from_right(bound),
+            (other, Self::Auto) if other.relevant() => Some(other.clone()),
+            (Self::I32, Self::I64) | (Self::I64, Self::I32) => Some(Self::I64),
+            _ if self == other => Some(self.clone()),
+            _ => None,
         }
     }
 

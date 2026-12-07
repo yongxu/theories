@@ -36,12 +36,11 @@ fn require(a:&Ty,b:&Ty)->Result<()> {
         Err("E-TYPE:MISMATCH")
     }
 }
-fn check_branch(a: &Info, b: &Info) -> Result<()> {
-    match (&a.ty, &b.ty) {
-        (Ty::Closure(Some(left)), Ty::Closure(Some(right))) if left == right => Ok(()),
-        (Ty::Closure(_), Ty::Closure(_)) => Err("E-TYPE:CLOSURE-SIGNATURE"),
-        (Ty::Auto, other) | (other, Ty::Auto) if !other.relevant() => Err("E-TYPE:MISMATCH"),
-        _ => require(&a.ty, &b.ty),
+fn join_branch(a: &Info, b: &Info) -> Result<Info> {
+    match a.ty.join_in(&b.ty, &mut Vec::new()) {
+        Some(ty) => Ok(Info::ty(ty)),
+        None if matches!((&a.ty, &b.ty), (Ty::Closure(_), Ty::Closure(_))) => Err("E-TYPE:CLOSURE-SIGNATURE"),
+        None => Err("E-TYPE:MISMATCH"),
     }
 }
 enum Work {
@@ -175,22 +174,13 @@ pub fn check(m:&Module)->Result<Checked> {
                         infos[id]=match &m.nodes[id].kind {
                             Kind::Let(_,_,b)=>infos[*b].clone(),Kind::If(c,a,b)=> {
                                 require(&infos[*c].ty,&Ty::I64)?;
-                                check_branch(&infos[*a],&infos[*b])?;
-                                if matches!(infos[*a].ty, Ty::Auto | Ty::Never) && infos[*b].ty != Ty::Never {
-                                    infos[*b].clone()
-                                }
-                                else {
-                                    infos[*a].clone()
-                                }
+                                join_branch(&infos[*a],&infos[*b])?
                             }, Kind::Match(_,bs)=> {
                                 let mut iter=bs.iter();
                                 let first=iter.next().ok_or("E-MATCH:EMPTY")?.2;
                                 let mut acc=infos[first].clone();
                                 for b in iter {
-                                    check_branch(&infos[b.2],&acc)?;
-                                    if acc.ty==Ty::Never || (acc.ty==Ty::Auto && infos[b.2].ty!=Ty::Auto && infos[b.2].ty!=Ty::Never) {
-                                        acc=infos[b.2].clone();
-                                    }
+                                    acc=join_branch(&acc,&infos[b.2])?;
                                 }
                                 acc
                             },_=>return Err("E-TYPE:INTERNAL")

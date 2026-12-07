@@ -586,4 +586,78 @@ mod capture_tests {
             }
         }
     }
+
+    #[test]
+    fn wen5_closure_branch_join_evaluates_to_42() {
+        #[derive(Clone)]
+        enum Val {
+            Int(i64),
+            Ctor(u32, Vec<Val>),
+            Closure(usize, Vec<Val>),
+        }
+        fn run_fn(m: &AnfModule, fid: usize, args: &[Val], caps: &[Val]) -> Val {
+            let f = &m.functions[fid];
+            let mut regs = vec![Val::Int(0); f.registers as usize];
+            for (i, v) in args.iter().enumerate() { regs[i] = v.clone(); }
+            for (i, v) in caps.iter().enumerate() { regs[f.params.len() + i] = v.clone(); }
+            let mut pc = 0usize;
+            while pc < f.code.len() {
+                match &f.code[pc].op {
+                    Op::Int(d, v) => { regs[*d as usize] = Val::Int(*v); pc += 1; }
+                    Op::Move(d, s) => { regs[*d as usize] = regs[*s as usize].clone(); pc += 1; }
+                    Op::Ctor(d, tag, fs) => {
+                        regs[*d as usize] = Val::Ctor(*tag, fs.iter().map(|r| regs[*r as usize].clone()).collect());
+                        pc += 1;
+                    }
+                    Op::Field(d, s, slot) => {
+                        let Val::Ctor(_, fs) = &regs[*s as usize] else { panic!("expected ctor"); };
+                        regs[*d as usize] = fs[*slot as usize].clone();
+                        pc += 1;
+                    }
+                    Op::Closure(d, target, env) => {
+                        regs[*d as usize] = Val::Closure(*target, env.iter().map(|r| regs[*r as usize].clone()).collect());
+                        pc += 1;
+                    }
+                    Op::Apply { dst, callee, args, .. } => {
+                        let Val::Closure(target, env) = regs[*callee as usize].clone() else { panic!("expected closure"); };
+                        let vals: Vec<_> = args.iter().map(|r| regs[*r as usize].clone()).collect();
+                        regs[*dst as usize] = run_fn(m, target, &vals, &env);
+                        pc += 1;
+                    }
+                    Op::Prim(d, op, args) => {
+                        let (Val::Int(a), Val::Int(b)) = (&regs[args[0] as usize], &regs[args[1] as usize]) else { panic!("expected ints"); };
+                        regs[*d as usize] = Val::Int(match op.as_str() {
+                            "add" => a.wrapping_add(*b),
+                            other => panic!("unexpected op {other}"),
+                        });
+                        pc += 1;
+                    }
+                    Op::Branch(c, yes, no) => {
+                        let Val::Int(v) = regs[*c as usize] else { panic!("expected int"); };
+                        pc = f.labels[if v != 0 { *yes } else { *no }];
+                    }
+                    Op::Match(s, cases) => {
+                        let Val::Ctor(tag, _) = regs[*s as usize] else { panic!("expected ctor"); };
+                        pc = f.labels[cases[tag as usize]];
+                    }
+                    Op::Jump(l) => pc = f.labels[*l],
+                    Op::Return(r) => return regs[*r as usize].clone(),
+                    other => panic!("unexpected op {other:?}"),
+                }
+            }
+            panic!("function did not return");
+        }
+
+        for (src, expected) in [
+            ("入口 主。型 盒 曰 空、装(实)。函 主 曰 令 施 曰 配 装(32) 曰 空 则 函(值) => 值、装(实) 则 函(乙) 曰 加(10、乙) 止、返 施(32)。", 42),
+            ("入口 主。型 盒 曰 空、装(实)。函 主 曰 令 施 曰 配 空 曰 空 则 函(值) => 值、装(实) 则 函(乙) 曰 加(10、乙) 止、返 施(42)。", 42),
+            ("fn main(){let f=if(0, lam(v){return v;}, lam(b){return add(10, b);}); return f(32);}", 42),
+            ("fn main(){let f=if(1, lam(v){return v;}, lam(b){return add(10, b);}); return f(42);}", 42),
+        ] {
+            let m = crate::lower_source(src).unwrap();
+            crate::compile(src, crate::WasmProfile::Mvp).unwrap();
+            let Val::Int(got) = run_fn(&m, m.entry, &[], &[]) else { panic!("expected int"); };
+            assert_eq!(got, expected, "{src}");
+        }
+    }
 }

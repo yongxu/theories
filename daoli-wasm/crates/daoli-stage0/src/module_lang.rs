@@ -1234,6 +1234,55 @@ mod tests {
         let f_fn = inferred.functions.iter().find(|f| f.name == "f").unwrap();
         assert_eq!(f_fn.result_type, Ty::I64);
     }
+
+    #[test]
+    fn wen5_closure_sig_pointwise_branch_join() {
+        // (a) `lam(v) => v` (`[Auto]->Auto`) joined with `lam(b) => add(10, b)` (`[Auto]->I64`)
+        // succeeds in both `match` and `if`, refining the closure return type to `I64`.
+        for src in [
+            "入口 主。型 盒 曰 空、装(实)。函 主 曰 令 施 曰 配 装(32) 曰 空 则 函(值) => 值、装(实) 则 函(乙) 曰 加(10、乙) 止、返 施(32)。",
+            "fn main(){let f=if(0, lam(v){return v;}, lam(b){return add(10, b);}); return f(32);}",
+            "fn main(){let f=if(1, lam(P:Prop,v){return v;}, lam(Q:Prop,b){return add(10, b);}); return f(True, 32);}",
+            "fn main(){let f=if(1, lam(P:Prop,h:P){return h;}, lam(Q:Prop,k:Q){return k;}); return 0;}",
+        ] {
+            crate::compile(src, crate::WasmProfile::Mvp).unwrap_or_else(|e| panic!("mvp {src}: {e}"));
+            crate::compile(src, crate::WasmProfile::TailCall).unwrap_or_else(|e| panic!("tail {src}: {e}"));
+            let m = crate::lower_source(src).unwrap();
+            assert_eq!(m.functions[m.entry].result_type, Ty::I64, "{src}");
+        }
+
+        // (b) 3-arm `[Auto->Auto, Auto->I64, Auto->Bytes]` rejects with E-TYPE:CLOSURE-SIGNATURE
+        // because arm 2 refines the join accumulator to `[Auto]->I64`.
+        for bad in [
+            "inductive T{A;B;C;} fn main(){let f=match A{A=>lam(v){return v;};B=>lam(b){return add(10,b);};C=>lam(b){return bytes(\"hi\");};}; return 0;}",
+            "inductive T{A;B;C;} fn main(){let f=match A{A=>lam(v){return 1;};B=>lam(b:i64){return b;};C=>lam(b:Bytes){return 1;};}; return 0;}",
+            // (c) `Auto` inside ClosureSig must NEVER join with erased `Prop`/`Proof`/`Sort` (either order).
+            "fn main(){return if(1, lam(v){return v;}, lam(p:Prop){return p;});}",
+            "fn main(){return if(1, lam(p:Prop){return p;}, lam(v){return v;});}",
+            "fn main(){return if(1, lam(v){return v;}, lam(v){return proof;});}",
+            "fn main(){return if(1, lam(v){return proof;}, lam(v){return v;});}",
+            "inductive T{A;B;} fn main(){return match A{A=>lam(v){return v;};B=>lam(p:Prop){return p;};};}",
+            "inductive T{A;B;} fn main(){return match A{A=>lam(v){return v;};B=>lam(v){return proof;};};}",
+            // Mismatched arity & opaque Closure(None) vs Closure(Some) still reject.
+            "fn main(){return if(1, lam(v){return v;}, lam(a,b){return add(a,b);});}",
+            "fn f(k:Closure){return if(1, k, lam(v){return v;});} fn main(){return 0;}",
+        ] {
+            assert_eq!(
+                crate::compile(bad, crate::WasmProfile::Mvp),
+                Err("E-TYPE:CLOSURE-SIGNATURE"),
+                "{bad}"
+            );
+        }
+
+        // Refined `[Auto]->I64` joined closure still blocks passing `proof` to its `Auto` param.
+        assert_eq!(
+            crate::compile(
+                "fn main(){let f=if(0, lam(v){return v;}, lam(b){return add(10, b);}); return f(proof);}",
+                crate::WasmProfile::Mvp,
+            ),
+            Err("E-TYPE:MISMATCH")
+        );
+    }
     #[test]
 fn deep() {
         let s=alloc::format!("fn main(){{return {}0{};}}","add(1,".repeat(5000),")".repeat(5000));
