@@ -2,10 +2,10 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 147,
+  "manifest_total_modules": 148,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 131,
+    "living-lens": 132,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
@@ -210,7 +210,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 55,
+      "fan_in": 56,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -468,14 +468,14 @@
       "id": "L-physics-geometry",
       "en": "Physics, Quantum Foundations & Cross-Scale Geometry",
       "zh": "物理、量子基础与跨尺度几何",
-      "module_count": 25,
+      "module_count": 26,
       "zero_axiom_count": 3,
-      "mathlib_count": 22,
+      "mathlib_count": 23,
       "verified_pillar_coverage": {
-        "P1": 22,
-        "P2": 22,
-        "P3": 20,
-        "P4": 14
+        "P1": 23,
+        "P2": 23,
+        "P3": 21,
+        "P4": 15
       },
       "modules": [
         "AlgebraicCancellation",
@@ -502,6 +502,7 @@
         "ScaleRenormalization",
         "SlowingDown",
         "Tier1UnifiedSpine",
+        "TypeIIIQNEC",
         "UmegakiDPI"
       ],
       "razor": {
@@ -1484,7 +1485,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 55,
+      "fan_in": 56,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -3493,7 +3494,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4109,7 +4110,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -4329,6 +4330,32 @@
         "AlignmentFrontiers",
         "ConstructiveSynthesis",
         "MindGenesisChain"
+      ]
+    },
+    {
+      "module": "TypeIIIQNEC",
+      "source": "typeiii-qnec/TypeIIIQNEC.lean",
+      "package": "BecomingBridges",
+      "layer": "bridges-domain",
+      "mathlib": true,
+      "role": "living-lens",
+      "lens": "L-physics-geometry",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "periphery_deps": [
+        "CFP9AnalyticFrontiers",
+        "OperationalSpace",
+        "QuantumFrontierFoundations"
       ]
     }
   ]

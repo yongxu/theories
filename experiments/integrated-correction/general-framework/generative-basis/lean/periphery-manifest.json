@@ -2088,6 +2088,20 @@
       "receipt": "attention-commons-framing/attention-commons-verification.json",
       "checker": "attention-commons-framing/check_attention_commons.py",
       "tamper_test": "attention-commons-framing/test_attention_commons_tampers.py"
+    },
+    {
+      "module": "TypeIIIQNEC",
+      "region": "knowing",
+      "layer": "bridges-domain",
+      "package": "BecomingBridges",
+      "role": "type-iii-aqft-qnec-connes-cocycle-hsmi-and-clpw-qfc-bridge",
+      "axiom_policy": "standard-mathlib",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": true,
+      "source": "typeiii-qnec/TypeIIIQNEC.lean",
+      "receipt": "typeiii-qnec/typeiii-qnec-verification.json",
+      "checker": "typeiii-qnec/check_typeiii_qnec.py",
+      "tamper_test": "typeiii-qnec/test_typeiii_qnec_tampers.py"
     }
   ]
 }

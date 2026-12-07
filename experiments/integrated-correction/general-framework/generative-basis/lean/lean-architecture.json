@@ -151,7 +151,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ],
       "mathlib": true,
       "axiom_policy": "standard-mathlib",
@@ -197,7 +198,8 @@
         "EpistemicConcernUnification",
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
-        "LorentzianContinuumEmergence"
+        "LorentzianContinuumEmergence",
+        "TypeIIIQNEC"
       ]
     },
     "L1-L3-constructive": {
