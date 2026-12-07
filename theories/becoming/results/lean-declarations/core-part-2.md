@@ -2879,31 +2879,16 @@ Definitions and types:
 
 </details>
 
-<a id="module-6d64497668d5"></a>
+<a id="module-3d6658768d8c"></a>
 
 <details>
 <summary>HeadlineContracts.lean — 0 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/HeadlineContracts.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-continuum-emergence/HeadlineContracts.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/HeadlineContracts.lean`
 
-Imports: `LorentzianContinuumEmergence`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-784e3e15d799"></a>
-
-<details>
-<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/HeadlineContracts.lean) · [Theory](../../topics/LORENTZIAN-SPLITTING-THEOREM.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-splitting-theorem/HeadlineContracts.lean`
-
-Imports: `LorentzianSplittingTheorem`
+Imports: `LorentzianSpacetimeGravity`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3375,21 +3360,6 @@ Definitions and types:
 - `def` [Generative.Naturalism.dipped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/naturalism/WholeQualityNaturalism.lean#L324) (L324)
 
 Contains 25 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-974992016cf5"></a>
-
-<details>
-<summary>HeadlineContracts.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/nonlinear-nullcone-gravity/HeadlineContracts.lean`
-
-Imports: `NonlinearNullConeGravity`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 
