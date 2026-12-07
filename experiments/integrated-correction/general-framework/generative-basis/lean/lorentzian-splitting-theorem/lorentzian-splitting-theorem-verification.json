@@ -1,0 +1,3429 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "anti_drift_gates": {
+    "declarations_scanned": 104,
+    "findings": {
+      "gate2_underscore_premises": [],
+      "gate3a_empty_firewall2": [],
+      "gate3b_tuple_conjunctions": [],
+      "gate3c_firewall_boilerplate": [],
+      "gate4_admission_card": []
+    },
+    "gate_module": "tools/research/tests/test_anti_drift_gates.py",
+    "positive_controls": {
+      "gate2": true,
+      "gate3a": true,
+      "gate3b": true,
+      "gate3c": true
+    },
+    "theorems_scanned": 55
+  },
+  "bridge_module": "LorentzianSplittingTheorem",
+  "checker_files": {
+    "HeadlineContracts.lean": "4fe4290d4247ce461459e35f592015a7edfd70efaabcc40dc9fbf859b39eddeb",
+    "check_lorentzian_splitting_theorem.py": "a6426eb5a53730d0d8e568da6c4a3b02ca3f223f677ef566a51b4ee3aa8f2353",
+    "test_lorentzian_splitting_theorem_tampers.py": "542b0d3b119a00433e84cfe736d16a4d21f8418cf5c719d9fea66c9645f8ca6d"
+  },
+  "counts": {
+    "def": 35,
+    "theorem": 55,
+    "type": 14
+  },
+  "frozen": {
+    "diff_main_tip": [],
+    "diff_merge_base": [],
+    "frozen_lean_paths": [
+      "GenerativeCore.lean",
+      "lean-toolchain",
+      "becoming/Becoming/Kernel",
+      "operational-space/OperationalSpace",
+      "infinite-dim-operational/InfiniteDimOperational",
+      "infinite-dim-operational/InfiniteDimOperational.lean",
+      "quantum-ontic-foundations/QuantumOnticFoundations",
+      "quantum-ontic-foundations/QuantumOnticFoundations.lean",
+      "quantum-uniqueness/QuantumUniqueness",
+      "quantum-uniqueness/QuantumUniqueness.lean",
+      "quantum-deep-foundations/QuantumDeepFoundations",
+      "quantum-deep-foundations/QuantumDeepFoundations.lean"
+    ],
+    "frozen_repo_paths": [
+      "papers/CATALOG.json",
+      "papers/README.md",
+      "_process/FOUNDATION-FREEZE-v1.json"
+    ],
+    "head": "e2cafc70c6f985303d475842eafb2aef81f70ecc",
+    "main": "62160dcaf11f3eae8164bc5ad19769c87f2de6ee",
+    "status": []
+  },
+  "frozen_paths_checked_untouched": true,
+  "headline_contract_count": 33,
+  "headline_contracts_verified": true,
+  "modules": {
+    "LorentzianSplittingTheorem": {
+      "authored": {
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 75
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 236
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 105
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 139
+        },
+        "LorentzianSplittingTheorem.finite_window_cannot_certify_global_splitting": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 220
+        },
+        "LorentzianSplittingTheorem.globalNonnegRicci": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 193
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 89
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingEvaluativeWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 255
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 118
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_inhabited": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 132
+        },
+        "LorentzianSplittingTheorem.lorentzian_splitting_cannot_entail_target": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 277
+        },
+        "LorentzianSplittingTheorem.lorentzian_splitting_evaluative_non_entails": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 268
+        },
+        "LorentzianSplittingTheorem.lorentzian_splitting_open_frontiers_not_entailed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 246
+        },
+        "LorentzianSplittingTheorem.ricciWindowAgree": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 189
+        },
+        "LorentzianSplittingTheorem.screenedNegativeRicciProfile": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 197
+        },
+        "LorentzianSplittingTheorem.screenedNegativeRicciProfile_agrees": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 200
+        },
+        "LorentzianSplittingTheorem.screenedNegativeRicciProfile_breaks_global": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 205
+        },
+        "LorentzianSplittingTheorem.splitting_to_tangent_cone_chain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 156
+        }
+      },
+      "authored_def_count": 5,
+      "authored_theorem_count": 9,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_holds",
+        "LorentzianSplittingTheorem.lorentzianSplittingTheoremLaw_inhabited",
+        "LorentzianSplittingTheorem.splitting_to_tangent_cone_chain",
+        "LorentzianSplittingTheorem.finite_window_cannot_certify_global_splitting",
+        "LorentzianSplittingTheorem.lorentzian_splitting_open_frontiers_not_entailed",
+        "LorentzianSplittingTheorem.lorentzian_splitting_evaluative_non_entails",
+        "LorentzianSplittingTheorem.lorentzian_splitting_cannot_entail_target"
+      ],
+      "file": "LorentzianSplittingTheorem.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "LorentzianSplittingTheorem.EllipticPDalembertianRigidity",
+        "LorentzianSplittingTheorem.FlatStripAndProductIsometry",
+        "LorentzianSplittingTheorem.TangentConeBlowupSplitting",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base",
+        "ScaleRenormalization.ContinuousTimeScaling",
+        "InevitableLaws.HorizonThermodynamicsAndGravity",
+        "GravityAttractionBridge.RaychaudhuriToEinstein"
+      ],
+      "other_constants": {
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.K": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hhbar": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hp0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hp1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hx₀Lt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hx₀Pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.hη": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.p": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.x₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingConfig.η_S": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.deSitterStrictGapAtHalf": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.sobolevCheegerColdingIndep": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingOpenFrontiers.sobolevCheegerColdingUnentailed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.blowupCurvatureVanishes": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.busemannCalibrated": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.classicalP2Indefinite": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.deSitterCountermodel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.ellipticPConvex": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.horizonNewtonPos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.LorentzianSplittingTheoremLaw.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.blowupLimitZero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.ellipticPConvexAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.newtonConstPos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.sqrtAreaConcaveAt": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.SplittingToTangentConeChainResult.tangentConeSplits": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_7": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingConfigWitness._proof_8": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzianSplittingEvaluativeWitness._proof_1": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.screenedNegativeRicciProfile.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "679bbe4ebaaca65cb6a4df0e1afe7c1b65cb23760bed1283a0e33b3b63b41b67",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LorentzianSplittingTheorem.BusemannAndCoRayFoliation": {
+      "authored": {
+        "LorentzianSplittingTheorem.CoRayPair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 233
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 47
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.inLineDomain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 57
+        },
+        "LorentzianSplittingTheorem.InLineDomain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 53
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 36
+        },
+        "LorentzianSplittingTheorem.bMinus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 85
+        },
+        "LorentzianSplittingTheorem.bMinusApprox": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 69
+        },
+        "LorentzianSplittingTheorem.bMinusApprox_le_bPlusApprox": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 115
+        },
+        "LorentzianSplittingTheorem.bMinusApprox_monotone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 103
+        },
+        "LorentzianSplittingTheorem.bMinusSet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 77
+        },
+        "LorentzianSplittingTheorem.bMinusSet_bddAbove": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 145
+        },
+        "LorentzianSplittingTheorem.bMinusSet_nonempty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 132
+        },
+        "LorentzianSplittingTheorem.bPlus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 81
+        },
+        "LorentzianSplittingTheorem.bPlusApprox": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 65
+        },
+        "LorentzianSplittingTheorem.bPlusApprox_antitone": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 90
+        },
+        "LorentzianSplittingTheorem.bPlusSet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 73
+        },
+        "LorentzianSplittingTheorem.bPlusSet_bddBelow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 137
+        },
+        "LorentzianSplittingTheorem.bPlusSet_nonempty": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 127
+        },
+        "LorentzianSplittingTheorem.busemann_eq_param_on_line": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 168
+        },
+        "LorentzianSplittingTheorem.busemann_minus_le_plus": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 157
+        },
+        "LorentzianSplittingTheorem.busemann_steep_time_function": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 201
+        },
+        "LorentzianSplittingTheorem.gluedCoRay": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 248
+        },
+        "LorentzianSplittingTheorem.gluedCoRay_le_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 251
+        },
+        "LorentzianSplittingTheorem.gluedCoRay_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 255
+        },
+        "LorentzianSplittingTheorem.zero_gap_glues_complete_timelike_line": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 267
+        }
+      },
+      "authored_def_count": 7,
+      "authored_theorem_count": 14,
+      "authored_type_count": 4,
+      "expected_theorems": [
+        "LorentzianSplittingTheorem.bPlusApprox_antitone",
+        "LorentzianSplittingTheorem.bMinusApprox_monotone",
+        "LorentzianSplittingTheorem.busemann_minus_le_plus",
+        "LorentzianSplittingTheorem.busemann_eq_param_on_line",
+        "LorentzianSplittingTheorem.busemann_steep_time_function",
+        "LorentzianSplittingTheorem.zero_gap_glues_complete_timelike_line"
+      ],
+      "file": "LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "LorentzianSplittingTheorem.CoRayPair.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.future_calibrates": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.future_domain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.future_prec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.future_unit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.meet_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.no_backward_prec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.past_calibrates": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.past_domain": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.past_prec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.past_unit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.CoRayPair.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.prec_iff_le": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CompleteTimelikeLine.unit_speed": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.future_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.past_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.InLineDomain.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.prec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.prec_refl": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.prec_trans": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.reverse_triangle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.tau": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.tau_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.tau_self": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.LorentzianCausalSpace.tau_zero_of_not_prec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.gluedCoRay.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "a108345bf2fc0072609dab76b0d706700596e457e3d04eae0592ea7ac4434676",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LorentzianSplittingTheorem.EllipticPDalembertianRigidity": {
+      "authored": {
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 554
+        },
+        "LorentzianSplittingTheorem.PositiveWeightReachable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 217
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 183
+        },
+        "LorentzianSplittingTheorem.classical_p2_wave_hamiltonian_indefinite": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 196
+        },
+        "LorentzianSplittingTheorem.deSitter2DCoshKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 265
+        },
+        "LorentzianSplittingTheorem.deSitter2DCoshKernel_shift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 322
+        },
+        "LorentzianSplittingTheorem.deSitter2DLine": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 495
+        },
+        "LorentzianSplittingTheorem.deSitter2DLine_complete": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 497
+        },
+        "LorentzianSplittingTheorem.deSitter2DPrec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 270
+        },
+        "LorentzianSplittingTheorem.deSitter2DRicci00": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 261
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 473
+        },
+        "LorentzianSplittingTheorem.deSitter2DTau": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 274
+        },
+        "LorentzianSplittingTheorem.deSitter2DTau_reverse_triangle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 339
+        },
+        "LorentzianSplittingTheorem.deSitterHyperboloid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 279
+        },
+        "LorentzianSplittingTheorem.desitter2d_negative_timelike_ricci_strict_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 574
+        },
+        "LorentzianSplittingTheorem.elliptic_strong_min_forces_zero_busemann_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 225
+        },
+        "LorentzianSplittingTheorem.lorentzPHamiltonian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 42
+        },
+        "LorentzianSplittingTheorem.lorentzian_p_hamiltonian_strictly_convex": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 150
+        },
+        "LorentzianSplittingTheorem.mink3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 285
+        },
+        "LorentzianSplittingTheorem.mink3_deSitterHyperboloid": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 288
+        },
+        "LorentzianSplittingTheorem.one_le_deSitter2DCoshKernel": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 299
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 47
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_second_deriv": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 81
+        },
+        "LorentzianSplittingTheorem.sInf_eq_tendsto_of_antitone_tail": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 513
+        },
+        "LorentzianSplittingTheorem.sSup_eq_tendsto_of_monotone_tail": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 533
+        }
+      },
+      "authored_def_count": 10,
+      "authored_theorem_count": 13,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv",
+        "LorentzianSplittingTheorem.p_hamiltonian_second_deriv",
+        "LorentzianSplittingTheorem.lorentzian_p_hamiltonian_strictly_convex",
+        "LorentzianSplittingTheorem.classical_p2_wave_hamiltonian_indefinite",
+        "LorentzianSplittingTheorem.elliptic_strong_min_forces_zero_busemann_gap",
+        "LorentzianSplittingTheorem.deSitter2DTau_reverse_triangle",
+        "LorentzianSplittingTheorem.desitter2d_negative_timelike_ricci_strict_gap"
+      ],
+      "file": "LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Analysis.SpecialFunctions.Arcosh",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.bMinus_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.bMinus_tendsto": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.bPlus_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.bPlus_tendsto": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.cosh_formula": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.ricci_neg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.DeSitter2DStrictGapResult.strict_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.spacelike_hessian_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.spacelike_pos": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.timelike_hessian_eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.WaveHamiltonianIndefinite.timelike_neg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.bMinusSet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.bPlusSet.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DLine_complete._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DLine_complete._simp_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DLine_complete._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DSpace._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.deSitter2DTau.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzPHamiltonian._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.lorentzPHamiltonian.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.p_hamiltonian_first_deriv._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "3eada7f543c8a219946064042b50c2f2b9250c867f2816d0897d876ff19450ff",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LorentzianSplittingTheorem.FlatStripAndProductIsometry": {
+      "authored": {
+        "LorentzianSplittingTheorem.CausalZigzag": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 37
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 54
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 67
+        },
+        "LorentzianSplittingTheorem.flat_strip_minkowski_isometry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 402
+        },
+        "LorentzianSplittingTheorem.lorentzian_splitting_isometry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 455
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 232
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_line_complete": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 259
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 274
+        },
+        "LorentzianSplittingTheorem.prodPrec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 159
+        },
+        "LorentzianSplittingTheorem.prodTau": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 164
+        },
+        "LorentzianSplittingTheorem.prodTau_reverse_triangle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 167
+        },
+        "LorentzianSplittingTheorem.radarLenSet": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 81
+        },
+        "LorentzianSplittingTheorem.radarLenSet_bddBelow": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 88
+        },
+        "LorentzianSplittingTheorem.realRadarDist": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 85
+        },
+        "LorentzianSplittingTheorem.realRadarDistToDistinguishability": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 146
+        },
+        "LorentzianSplittingTheorem.realRadarDist_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 95
+        },
+        "LorentzianSplittingTheorem.realRadarDist_self": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 105
+        },
+        "LorentzianSplittingTheorem.realRadarDist_symm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 111
+        },
+        "LorentzianSplittingTheorem.realRadarDist_triangle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 123
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 43
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_append": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 59
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 48
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_reverse": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 72
+        }
+      },
+      "authored_def_count": 9,
+      "authored_theorem_count": 13,
+      "authored_type_count": 1,
+      "expected_theorems": [
+        "LorentzianSplittingTheorem.realRadarDist_nonneg",
+        "LorentzianSplittingTheorem.realRadarDist_self",
+        "LorentzianSplittingTheorem.realRadarDist_symm",
+        "LorentzianSplittingTheorem.realRadarDist_triangle",
+        "LorentzianSplittingTheorem.prodTau_reverse_triangle",
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap",
+        "LorentzianSplittingTheorem.flat_strip_minkowski_isometry",
+        "LorentzianSplittingTheorem.lorentzian_splitting_isometry"
+      ],
+      "file": "LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSplittingTheorem.BusemannAndCoRayFoliation",
+        "OperationalSpace.Base",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "LorentzianSplittingTheorem.CausalZigzag._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append._sunfold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append._unsafe_rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append.eq_def": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.append.match_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.below": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.brecOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.brecOn.eq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.brecOn.go": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.ctorElim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.ctorElimType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.nil": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.nil.elim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.nil.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.nil.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse._sunfold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse._unsafe_rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.reverse.eq_def": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.congr_simp": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.elim": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.CausalZigzag.step.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdSpace._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_line_complete._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProd_zero_busemann_gap._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.prodTau.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.realRadarDistToDistinguishability._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen._sunfold": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen._unsafe_rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen.eq_def": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen.match_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_append._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_append.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_nonneg._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_nonneg.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_reverse._f": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.zigzagNullLen_reverse.match_1_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.CausalZigzag.append.match_1.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.CausalZigzag.append.match_1.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.CausalZigzag.append.match_1.splitter": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.zigzagNullLen.match_1.eq_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.zigzagNullLen.match_1.eq_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "_private.LorentzianSplittingTheorem.FlatStripAndProductIsometry.0.LorentzianSplittingTheorem.zigzagNullLen.match_1.splitter": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        }
+      },
+      "sha256": "46d1f77bdd0d0189e5c301f55139add8fdc3169d386b8f18dba01514c8db0b07",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "LorentzianSplittingTheorem.TangentConeBlowupSplitting": {
+      "authored": {
+        "LorentzianSplittingTheorem.TangentConeDescriptiveLaw": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 156
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 140
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 88
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 103
+        },
+        "LorentzianSplittingTheorem.blowupCurvatureScale": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 41
+        },
+        "LorentzianSplittingTheorem.blowupCurvatureScale_homogeneous": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 63
+        },
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 70
+        },
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 76
+        },
+        "LorentzianSplittingTheorem.non_smooth_sobolev_cheeger_colding_open_boundary": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 171
+        },
+        "LorentzianSplittingTheorem.tangentConeDescriptiveLaw_holds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 161
+        },
+        "LorentzianSplittingTheorem.tangentConeOpenConfigWitness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 147
+        },
+        "LorentzianSplittingTheorem.tangent_cone_with_line_splits_time_factor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 120
+        },
+        "LorentzianSplittingTheorem.tcd_blowup_curvature_tendsto_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 47
+        }
+      },
+      "authored_def_count": 4,
+      "authored_theorem_count": 6,
+      "authored_type_count": 3,
+      "expected_theorems": [
+        "LorentzianSplittingTheorem.tcd_blowup_curvature_tendsto_zero",
+        "LorentzianSplittingTheorem.blowupCurvatureScale_homogeneous",
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry",
+        "LorentzianSplittingTheorem.tangent_cone_with_line_splits_time_factor",
+        "LorentzianSplittingTheorem.non_smooth_sobolev_cheeger_colding_open_boundary"
+      ],
+      "file": "LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSplittingTheorem.EllipticPDalembertianRigidity",
+        "LorentzianSplittingTheorem.FlatStripAndProductIsometry",
+        "Becoming.Kernel.Modal",
+        "ScaleRenormalization.ContinuousTimeScaling",
+        "GravityAttractionBridge.RaychaudhuriToEinstein",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic"
+      ],
+      "other_constants": {
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.K": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.hp0": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.hp1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.p": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.TangentConeOpenConfig.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.base_line": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.coray_pair": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.fiber_unit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.nontrivial_slice": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.null_cone_zero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.prec_iff": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.slice_quad": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingData.zero_gap_at_x₀": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.glued_line": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.glued_zero_gap": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.product_isometry": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSplittingTheorem.TangentConeSplittingResult.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.minkowskiProdTimeSemigroup_isometry._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.tangentConeOpenConfigWitness._proof_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.tangentConeOpenConfigWitness._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSplittingTheorem.tangentConeOpenConfigWitness._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "de1313b1a4b7170440a1f24f1ddef40e4c72ae700708c7c5d43c4d6522b83013",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "package": "LorentzianSplittingTheorem",
+  "python_optimize": true,
+  "row": "CFP13B",
+  "scope": "Track 2 Mathlib Analytic lane formalizing the Lorentzian Splitting Theorem, 2024 elliptic p-d'Alembertian breakthrough, and tangent-cone blow-up (CFP13B, strictly Mathlib 3 axioms [Classical.choice, Quot.sound, propext], zero UniversalKernel and zero CFP11A/CFP11B/CFP13A imports): (1) BusemannAndCoRayFoliation: LorentzianCausalSpace and CompleteTimelikeLine, forward/backward Busemann approximants bPlusApprox/bMinusApprox (antitone/monotone), bMinus <= bPlus, busemann_eq_param_on_line, busemann_steep_time_function, and Eschenburg-Galloway zero_gap_glues_complete_timelike_line; (2) EllipticPDalembertianRigidity: Mathlib HasDerivAt second directional derivative of lorentzPHamiltonian p t x = -(1/p)(t^2 - x^2)^(p/2) proving strict convexity for all 0 < p < 1 versus classical hyperbolic p = 2 wave indefiniteness (-1 < 0 vs +1 > 0), discrete connected elliptic p-superharmonic strong minimum principle forcing zero gap, and sharp 2D flat-sliced de Sitter (R_tt = -1 < 0) negative-timelike-Ricci countermodel proving via Filter.Tendsto that bPlus(0, x_0) = -Real.log(1 - x_0^2) > 0 and bMinus(0, x_0) = 0 for 0 < |x_0| < 1; (3) FlatStripAndProductIsometry: Sormani-Vega radar/null distance realRadarDist metric axioms bridged to OperationalSpace.Distinguishability, complete R x Sigma Minkowski product causal space, flat_strip_minkowski_isometry, and global lorentzian_splitting_isometry; (4) TangentConeBlowupSplitting & root LorentzianSplittingTheorem: blow-up curvature vanishing epsilon^2 * K -> 0 (ScaleRenormalization.ContinuousTimeScaling), tangent-cone R x Sigma time-factor splitting, Raychaudhuri-Jacobson bridge (GravityAttractionBridge.RaychaudhuriToEinstein and InevitableLaws.HorizonThermodynamicsAndGravity), Boundary 1 (finite-window Ricci/Busemann logs never certify global splitting), and Boundary 2 (normative orientation unentailed via OperationalSpace.metaethical_firewall_universal and ParamIndep). Explicit limitations and open frontiers (Not proved): full non-smooth synthetic TCD_p(0, N) Sobolev-to-metric Cheeger-Colding splitting without smooth/finite-slice regularity (non_smooth_sobolev_cheeger_colding_open_boundary), global nonlinear 4D Einstein PDE evolution, eternal global splitting from finite time windows, and evaluative orientation.",
+  "source_paths": {
+    "LorentzianSplittingTheorem": "lorentzian-splitting-theorem/LorentzianSplittingTheorem.lean",
+    "LorentzianSplittingTheorem.BusemannAndCoRayFoliation": "lorentzian-splitting-theorem/LorentzianSplittingTheorem/BusemannAndCoRayFoliation.lean",
+    "LorentzianSplittingTheorem.EllipticPDalembertianRigidity": "lorentzian-splitting-theorem/LorentzianSplittingTheorem/EllipticPDalembertianRigidity.lean",
+    "LorentzianSplittingTheorem.FlatStripAndProductIsometry": "lorentzian-splitting-theorem/LorentzianSplittingTheorem/FlatStripAndProductIsometry.lean",
+    "LorentzianSplittingTheorem.TangentConeBlowupSplitting": "lorentzian-splitting-theorem/LorentzianSplittingTheorem/TangentConeBlowupSplitting.lean"
+  },
+  "source_sha256": {
+    "LorentzianSplittingTheorem": "679bbe4ebaaca65cb6a4df0e1afe7c1b65cb23760bed1283a0e33b3b63b41b67",
+    "LorentzianSplittingTheorem.BusemannAndCoRayFoliation": "a108345bf2fc0072609dab76b0d706700596e457e3d04eae0592ea7ac4434676",
+    "LorentzianSplittingTheorem.EllipticPDalembertianRigidity": "3eada7f543c8a219946064042b50c2f2b9250c867f2816d0897d876ff19450ff",
+    "LorentzianSplittingTheorem.FlatStripAndProductIsometry": "46d1f77bdd0d0189e5c301f55139add8fdc3169d386b8f18dba01514c8db0b07",
+    "LorentzianSplittingTheorem.TangentConeBlowupSplitting": "de1313b1a4b7170440a1f24f1ddef40e4c72ae700708c7c5d43c4d6522b83013"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "absolute_path_leak": "passed",
+    "anti_drift_gate_positive_controls": "passed",
+    "char_literal_positive_control": "passed",
+    "check_only_receipt_mismatch": "passed",
+    "desitter_negative_ricci_zero_gap_wall": "passed",
+    "environment_attribute": "passed",
+    "environment_extern": "passed",
+    "environment_implemented_by": "passed",
+    "environment_unsafe": "passed",
+    "evaluative_independence_wall": "passed",
+    "finite_window_global_splitting_wall": "passed",
+    "forbidden_imports": "passed",
+    "headline_type_drift": "passed",
+    "lexical_injection": "passed",
+    "missing_or_renamed_tamper_receipt": "passed",
+    "non_smooth_cheeger_colding_unentailed_wall": "passed",
+    "p2_hyperbolic_indefinite_wall": "passed",
+    "positive_control": "passed",
+    "source_hygiene": "passed",
+    "unreferenced_axiom_leak": "passed",
+    "unused_kernel_premise": "passed",
+    "unused_variable_warning": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "upstream_cache": {
+    "direct_upstream_digests": {
+      "Becoming.FinitePrefixFirewall": {
+        "lake_uint64_hash": "0020c54dcf8dfed9",
+        "lean_sha256": "ceab58a28038aafce1fa47b619716c1c7fb27f7f5fbd04649983893fa9fb1783",
+        "olean_sha256": "2560420bfc18d55fb6f10bcc6cb5379b5a9a0e0d5a97da754571e42ec2526350"
+      },
+      "Becoming.Kernel.Modal": {
+        "lake_uint64_hash": "00603bbab2d740c8",
+        "lean_sha256": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
+        "olean_sha256": "3327142dde1b8e66578bf3999940c2995dbf960920d0d716d21deb55677fa98b"
+      },
+      "GravityAttractionBridge.RaychaudhuriToEinstein": {
+        "lake_uint64_hash": "154e9ae75a13bbe0",
+        "lean_sha256": "0a1b9eadd20caa1c423cf0ac95ca13ead26717c5c90ff013b5eabe2b16eb56cf",
+        "olean_sha256": "e8d285f33402263c471a00e74851ca6f9593ad340ef98c764e2280fcc60ba4b1"
+      },
+      "InevitableLaws.HorizonThermodynamicsAndGravity": {
+        "lake_uint64_hash": "e1cdf721c9b35013",
+        "lean_sha256": "c6af5ea8d9150a83d5581cc3dbe4b325e41917d4b3e5be9ae4f90b6e9df5649b",
+        "olean_sha256": "12e7484cdfab9091dce80e63a0ed00c493c4c0983fa098039b9311e236429a0e"
+      },
+      "OperationalSpace.Base": {
+        "lake_uint64_hash": "0cf38f6a5e6b1905",
+        "lean_sha256": "ea0d90bfd9ef5285226f06a4beb541ff5df345ca2456556aed016e461dbe56ed",
+        "olean_sha256": "34923a4fdb41aebd1f4bf44262ce581b9dee4c0b19909756f732053ac69ca8ec"
+      },
+      "ScaleRenormalization.ContinuousTimeScaling": {
+        "lake_uint64_hash": "cfd23d35b1efb46a",
+        "lean_sha256": "cba493ac0d8b59e7ed7941df7f88788398dbf4926acb7f83601bd35c9a66a511",
+        "olean_sha256": "a7363ebd015b9a23eaeff1236bd624fe7e431af101ac0e870d8bfd003d4972fb"
+      }
+    },
+    "direct_upstream_targets": [
+      "Becoming.FinitePrefixFirewall",
+      "Becoming.Kernel.Modal",
+      "GravityAttractionBridge.RaychaudhuriToEinstein",
+      "InevitableLaws.HorizonThermodynamicsAndGravity",
+      "OperationalSpace.Base",
+      "ScaleRenormalization.ContinuousTimeScaling"
+    ],
+    "hash_kind": "lake_uint64_trace_plus_sha256_recorded",
+    "leaf_olean_bytes_matched_trace": true,
+    "mode": "lake_no_build_and_leaf_trace_verified",
+    "rehash_enabled": false
+  },
+  "utc": "20261207T215633Z",
+  "zero_axiom_expected": []
+}
