@@ -570,9 +570,88 @@ export function chunkLargeStructProjections(byName, chunkSz = 11) {
 
     const prefix = `${structName}.`;
     const recName = ind.rec_name || `${structName}.rec`;
+    const lawDropBuilt = new Set();
+    const ensureLawDrop = (targetCi, ci) => {
+      if (ci >= targetCi) return null;
+      const dropName = `${structName}._law_drop_${targetCi}_${ci}`;
+      if (lawDropBuilt.has(dropName)) return dropName;
+      lawDropBuilt.add(dropName);
+      const [cStart, cEnd] = lawIndices[ci];
+      const cCount = cEnd - cStart;
+      const [tStart] = lawIndices[targetCi];
+      const nextDrop = ci + 1 < targetCi ? ensureLawDrop(targetCi, ci + 1) : null;
+
+      let kTy = ['var', (n - tStart) + lawStart];
+      for (let j = n - 1; j >= tStart; j--) {
+        kTy = ['pi', shiftTermVars(fields[j], lawStart - tStart, 0), kTy];
+      }
+
+      let tyBody = ['var', (n - cStart) + 1 + lawStart];
+      for (let j = n - 1; j >= cStart; j--) {
+        tyBody = ['pi', shiftTermVars(fields[j], lawStart - cStart + 1, 0), tyBody];
+      }
+      tyBody = ['pi', kTy, tyBody];
+      for (let i = lawStart - 1; i >= 0; i--) {
+        tyBody = ['pi', fields[i], tyBody];
+      }
+      const fullTy = ['pi', ['sort', ['param', 0]], tyBody];
+
+      let valBody;
+      if (!nextDrop) {
+        valBody = ['var', cCount];
+      } else {
+        valBody = ['const', nextDrop, [['param', 0]]];
+        valBody = ['app', valBody, ['var', cCount + 1 + lawStart]];
+        for (let i = 0; i < lawStart; i++) {
+          valBody = ['app', valBody, ['var', cCount + (lawStart - i)]];
+        }
+        valBody = ['app', valBody, ['var', cCount]];
+      }
+      for (let j = cEnd - 1; j >= cStart; j--) {
+        valBody = ['lam', shiftTermVars(fields[j], lawStart - cStart + 1, 0), valBody];
+      }
+      valBody = ['lam', kTy, valBody];
+      for (let i = lawStart - 1; i >= 0; i--) {
+        valBody = ['lam', fields[i], valBody];
+      }
+      const fullVal = ['lam', ['sort', ['param', 0]], valBody];
+
+      const refSet = collectTermConsts(fullTy);
+      collectTermConsts(fullVal, refSet);
+      const depSet = new Set();
+      for (const r of refSet) {
+        const ow = ownerMap.get(r) || r;
+        if (ow !== dropName) depSet.add(ow);
+      }
+      if (nextDrop) depSet.add(nextDrop);
+
+      byName.set(dropName, {
+        name: dropName,
+        kind: 'def',
+        module: ind.module || 'Becoming',
+        is_target: false,
+        declared_stratum: 'S1',
+        provenance_grades: [],
+        axioms: [],
+        twin_applied: null,
+        ok: true,
+        reject_reason: null,
+        reject_bucket: null,
+        level_params: 1,
+        eff_params: 0,
+        transparent: true,
+        totality: 'Total',
+        deps: [...depSet],
+        ty: fullTy,
+        val: fullVal,
+      });
+      ownerMap.set(dropName, dropName);
+      return dropName;
+    };
+
     for (const [dname, d] of byName.entries()) {
       if (d.kind !== 'def' || !dname.startsWith(prefix)) continue;
-      if (firstChunkAllDeps.has(dname) || /\._tail_\d+$/.test(dname)) continue;
+      if (firstChunkAllDeps.has(dname) || /\._(tail|law_drop)_\d+/.test(dname)) continue;
       if (!Array.isArray(d.val) || d.val[0] !== 'lam') continue;
       const app3 = d.val[2];
       if (!Array.isArray(app3) || app3[0] !== 'app') continue;
@@ -600,16 +679,53 @@ export function chunkLargeStructProjections(byName, chunkSz = 11) {
       }
       if (cnt !== n || !Array.isArray(m) || m[0] !== 'var') continue;
       const idx = n - 1 - m[1];
-      if (idx < 0 || idx >= lawStart) continue;
+      if (idx < 0 || idx >= n) continue;
 
       const motiveLvl = recC[2][0];
       const retAtLawStart = shiftTermVars(fields[idx], lawStart - idx, 0);
-      let newMinor = ['const', firstChunk, [motiveLvl]];
-      newMinor = ['app', newMinor, retAtLawStart];
-      for (let i = 0; i < lawStart; i++) {
-        newMinor = ['app', newMinor, ['var', lawStart - 1 - i]];
+      let newMinor;
+      const extraDeps = new Set();
+      if (idx < lawStart) {
+        newMinor = ['const', firstChunk, [motiveLvl]];
+        newMinor = ['app', newMinor, retAtLawStart];
+        for (let i = 0; i < lawStart; i++) {
+          newMinor = ['app', newMinor, ['var', lawStart - 1 - i]];
+        }
+        newMinor = ['app', newMinor, ['var', lawStart - 1 - idx]];
+        extraDeps.add(firstChunk);
+      } else {
+        const targetCi = lawIndices.findIndex(([s, e]) => idx >= s && idx < e);
+        const [tStart, tEnd] = lawIndices[targetCi];
+        const tCount = tEnd - tStart;
+        const nextTail = targetCi + 1 < lawIndices.length ? `${structName}._tail_${targetCi + 1}` : null;
+        let kTerm;
+        if (!nextTail) {
+          kTerm = ['var', tEnd - 1 - idx];
+        } else {
+          kTerm = ['const', nextTail, [motiveLvl]];
+          kTerm = ['app', kTerm, shiftTermVars(retAtLawStart, tCount, 0)];
+          for (let i = 0; i < lawStart; i++) {
+            kTerm = ['app', kTerm, ['var', tCount + lawStart - 1 - i]];
+          }
+          kTerm = ['app', kTerm, ['var', tEnd - 1 - idx]];
+          extraDeps.add(nextTail);
+        }
+        for (let j = tEnd - 1; j >= tStart; j--) {
+          kTerm = ['lam', shiftTermVars(fields[j], lawStart - tStart, 0), kTerm];
+        }
+        const dropName = ensureLawDrop(targetCi, 0);
+        if (!dropName) {
+          newMinor = kTerm;
+        } else {
+          newMinor = ['const', dropName, [motiveLvl]];
+          newMinor = ['app', newMinor, retAtLawStart];
+          for (let i = 0; i < lawStart; i++) {
+            newMinor = ['app', newMinor, ['var', lawStart - 1 - i]];
+          }
+          newMinor = ['app', newMinor, kTerm];
+          extraDeps.add(dropName);
+        }
       }
-      newMinor = ['app', newMinor, ['var', lawStart - 1 - idx]];
       for (let i = lawStart - 1; i >= 0; i--) {
         newMinor = ['lam', fields[i], newMinor];
       }
@@ -621,7 +737,7 @@ export function chunkLargeStructProjections(byName, chunkSz = 11) {
         const ow = ownerMap.get(r) || r;
         if (ow !== dname) newDeps.add(ow);
       }
-      newDeps.add(firstChunk);
+      for (const ed of extraDeps) newDeps.add(ed);
       byName.set(dname, { ...d, val: newVal, deps: [...newDeps] });
     }
   }
@@ -638,6 +754,7 @@ const PRIMITIVE_OPACITY_PREFIX_RE =
   /^(Eq|HEq|Nat|Bool|Option|List|Prod|PProd|PLift|PULift|And|Or|Exists|Subtype|Fin|BitVec|Char|String|UInt|Int|Sum|Sigma|PSigma|Decidable|WellFounded|Acc|id|Function)\b/;
 const HELPER_OPACITY_TOKEN_RE =
   /(^|\.)(brecOn|below|ibelow|casesOn|recOn|binductionOn|noConfusion|ctorIdx|ctorElim|_f|match_\d+)(\.|$)/;
+const SOFT_HELPER_OPACITY_RE = /(^|\.)(_f|_sunfold|match_\d+)(\.|$)/;
 
 function collectOpacityCandidates(byName, closure, ownerMap, rootName) {
   const owners = ownerMap || buildOwnerMap(byName);
@@ -678,20 +795,24 @@ function collectOpacityCandidates(byName, closure, ownerMap, rootName) {
   const allCands = [];
   const indCands = [];
   const nonProjIndCands = [];
+  const softHelperCands = [];
   for (const d of closure) {
     if (d.kind !== 'def' || d.name === rootName || d.transparent === false) continue;
     if (d.module === 'Init' || (d.module && d.module.startsWith('Init.'))) continue;
     if (structFieldTypeDeps.has(d.name)) continue;
-    if (/\._proj_\d+$/.test(d.name) || /\._tail_\d+$/.test(d.name)) continue;
+    if (/\._(proj|tail|law_drop)_\d+/.test(d.name)) continue;
     if (PRIMITIVE_OPACITY_PREFIX_RE.test(d.name)) continue;
-    if (HELPER_OPACITY_TOKEN_RE.test(d.name)) continue;
+    if (HELPER_OPACITY_TOKEN_RE.test(d.name)) {
+      if (SOFT_HELPER_OPACITY_RE.test(d.name)) softHelperCands.push(d.name);
+      continue;
+    }
     allCands.push(d.name);
     if (indCtorRefDefs.has(d.name)) {
       indCands.push(d.name);
       if (!structProjDefs.has(d.name)) nonProjIndCands.push(d.name);
     }
   }
-  return { closure, allCands, indCands, nonProjIndCands };
+  return { closure, allCands, indCands, nonProjIndCands, softHelperCands };
 }
 
 export async function verifyTargetWithOpacityFallback(
@@ -710,40 +831,25 @@ export async function verifyTargetWithOpacityFallback(
   const owners = ownerMap || buildOwnerMap(byName);
   const rootDecl = byName.get(rootName);
   const stratum = declaredStratum ?? (rootDecl?.declared_stratum || 'S1');
+  const hasExplicitBudget =
+    budget &&
+    (budget.max_steps !== undefined ||
+      budget.max_level_branches !== undefined ||
+      budget.max_traversals !== undefined ||
+      budget.max_depth !== undefined ||
+      budget.max_alloc_bytes !== undefined);
 
-  const tryOpaque = async (opaqueSet) => {
+  const tryOpaque = async (opaqueSet, useBudget = budget) => {
     const pair = buildDcertPairFromIndex(byName, rootName, goalSource, {
       opaqueNames: opaqueSet,
       ownerMap: owners,
     });
     const res = await verifier.verifyDcert(pair.certBytes, pair.goalBytes, {
       declaredStratum: stratum,
-      budget,
+      budget: useBudget,
       exportLean,
     });
     return { pair, res, opaqueSet };
-  };
-
-  const filterSafe = async (list, baseSafe, cap = 24) => {
-    let probes = 0;
-    const run = async (slice) => {
-      if (slice.length === 0 || probes >= cap) return null;
-      const cand = new Set(baseSafe);
-      for (const x of slice) cand.add(x);
-      probes += 1;
-      const att = await tryOpaque(cand);
-      if (att.res.ok) return att;
-      if (att.res.code !== 'E-KERNEL-TYPE-MISMATCH') {
-        for (const x of slice) baseSafe.add(x);
-        return null;
-      }
-      if (slice.length === 1) return null;
-      const mid = slice.length >> 1;
-      const leftWin = await run(slice.slice(0, mid));
-      if (leftWin) return leftWin;
-      return await run(slice.slice(mid));
-    };
-    return await run(list);
   };
 
   const recordWin = (att) => {
@@ -754,6 +860,7 @@ export async function verifyTargetWithOpacityFallback(
     return { pair: att.pair, res: att.res };
   };
 
+  let seededSafe = null;
   if (opaqueHints && opaqueHints.size > 0) {
     const rawClosure = topoClosure(byName, rootName);
     const hintList = rawClosure
@@ -762,6 +869,9 @@ export async function verifyTargetWithOpacityFallback(
     if (hintList.length > 0) {
       const hintAtt = await tryOpaque(new Set(hintList));
       if (hintAtt.res.ok) return recordWin(hintAtt);
+      if (hintAtt.res.code === 'E-LIMIT:MEMORY_BUDGET') {
+        seededSafe = new Set(hintList);
+      }
     }
   }
 
@@ -776,24 +886,93 @@ export async function verifyTargetWithOpacityFallback(
   }
 
   const rawClosure = topoClosure(byName, rootName);
-  const { allCands, indCands, nonProjIndCands } = collectOpacityCandidates(
+  const { allCands, indCands, nonProjIndCands, softHelperCands } = collectOpacityCandidates(
     byName,
     rawClosure,
     owners,
     rootName
   );
-  if (allCands.length === 0) {
+  if (allCands.length === 0 && softHelperCands.length === 0) {
     return { pair: fastPair, res: fastRes };
   }
 
+  const probeBudget = hasExplicitBudget ? budget : (verifier.info?.ceilings || budget);
+
+  const purgePoisonedSafe = async (safeSet) => {
+    if (safeSet.size === 0) return null;
+    const baseAtt = await tryOpaque(safeSet, probeBudget);
+    if (baseAtt.res.ok) return baseAtt;
+    if (baseAtt.res.code !== 'E-KERNEL-TYPE-MISMATCH') return null;
+    const items = Array.from(safeSet);
+    safeSet.clear();
+    const keepSafe = async (slice) => {
+      if (slice.length === 0) return null;
+      const cand = new Set(safeSet);
+      for (const x of slice) cand.add(x);
+      const att = await tryOpaque(cand, probeBudget);
+      if (att.res.ok) return att;
+      if (att.res.code !== 'E-KERNEL-TYPE-MISMATCH') {
+        for (const x of slice) safeSet.add(x);
+        return null;
+      }
+      if (slice.length === 1) return null;
+      const mid = slice.length >> 1;
+      const lw = await keepSafe(slice.slice(0, mid));
+      if (lw) return lw;
+      return await keepSafe(slice.slice(mid));
+    };
+    return await keepSafe(items);
+  };
+
+  const filterSafe = async (list, baseSafe, cap = 24) => {
+    let probes = 0;
+    const run = async (slice) => {
+      if (slice.length === 0 || probes >= cap) return null;
+      const cand = new Set(baseSafe);
+      for (const x of slice) cand.add(x);
+      probes += 1;
+      const att = await tryOpaque(cand, probeBudget);
+      if (att.res.ok) return att;
+      if (att.res.code !== 'E-KERNEL-TYPE-MISMATCH') {
+        for (const x of slice) baseSafe.add(x);
+        return null;
+      }
+      if (baseSafe.size > 0) {
+        const purgedWin = await purgePoisonedSafe(baseSafe);
+        if (purgedWin) return purgedWin;
+        // Re-test slice with purged baseSafe if baseSafe shrank
+        const cand2 = new Set(baseSafe);
+        for (const x of slice) cand2.add(x);
+        if (cand2.size < cand.size) {
+          probes += 1;
+          const att2 = await tryOpaque(cand2, probeBudget);
+          if (att2.res.ok) return att2;
+          if (att2.res.code !== 'E-KERNEL-TYPE-MISMATCH') {
+            for (const x of slice) baseSafe.add(x);
+            return null;
+          }
+        }
+      }
+      if (slice.length === 1) return null;
+      const mid = slice.length >> 1;
+      const leftWin = await run(slice.slice(0, mid));
+      if (leftWin) return leftWin;
+      return await run(slice.slice(mid));
+    };
+    return await run(list);
+  };
+
   const nonProjSet = new Set(nonProjIndCands);
   const indSet = new Set(indCands);
+  const projIndCands = indCands.filter((x) => !nonProjSet.has(x));
+  const restCands = allCands.filter((x) => !indSet.has(x));
   const stages = [
-    [nonProjIndCands, 16],
-    [indCands.filter((x) => !nonProjSet.has(x)), 24],
-    [allCands.filter((x) => !indSet.has(x)), 16],
+    [nonProjIndCands, Math.min(48, Math.max(24, nonProjIndCands.length * 2))],
+    [projIndCands, Math.min(64, Math.max(32, projIndCands.length * 2))],
+    [restCands, Math.min(96, Math.max(48, restCands.length * 2))],
+    [softHelperCands, Math.min(48, Math.max(24, softHelperCands.length * 2))],
   ];
-  const safe = new Set();
+  const safe = seededSafe || new Set();
   for (const [list, cap] of stages) {
     const todo = list.filter((x) => !safe.has(x));
     if (todo.length === 0) continue;

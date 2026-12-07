@@ -1179,6 +1179,229 @@ class LeanToDcertPipelineTests(unittest.TestCase):
         self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
         self.assertEqual(receipt["totals"]["failure_buckets"]["budget"], 0)
 
+    @unittest.skipUnless(_has_kernel_wasm(), "daoli_kernel_wasm.wasm not built yet")
+    def test_17_law_projection_chunking_and_opacity_poison_recovery(self) -> None:
+        # 1. Verify chunkLargeStructProjections chunks law fields (idx >= lawStart) across multiple chunks
+        #    and passes frozen daoli_kernel_wasm.wasm without errors.
+        eq_ind = {
+            "name": "Eq",
+            "kind": "ind",
+            "module": "Init",
+            "declared_stratum": "S1",
+            "level_params": 1,
+            "eff_params": 0,
+            "num_params": 2,
+            "mutual_count": 1,
+            "rec_name": "Eq.rec",
+            "deps": [],
+            "ty": ["pi", ["sort", ["param", 0]], ["pi", ["var", 0], ["pi", ["var", 1], ["sort", ["zero"]]]]],
+            "ctors": [
+                {
+                    "name": "Eq.refl",
+                    "ty": [
+                        "pi",
+                        ["sort", ["param", 0]],
+                        [
+                            "pi",
+                            ["var", 0],
+                            [
+                                "app",
+                                ["app", ["app", ["const", "Eq", [["param", 0]]], ["var", 1]], ["var", 0]],
+                                ["var", 0],
+                            ],
+                        ],
+                    ],
+                }
+            ],
+        }
+        fields: list[object] = [["sort", ["succ", ["zero"]]], ["var", 0]]
+        for i in range(26):
+            fields.append(
+                [
+                    "app",
+                    ["app", ["app", ["const", "Eq", [["succ", ["zero"]]]], ["var", 1 + i]], ["var", i]],
+                    ["var", i],
+                ]
+            )
+        ctor_ty: object = ["const", "TestLawStruct", []]
+        for fld in reversed(fields):
+            ctor_ty = ["pi", fld, ctor_ty]
+        struct_ind = {
+            "name": "TestLawStruct",
+            "kind": "ind",
+            "module": "TestLaw",
+            "declared_stratum": "S1",
+            "level_params": 0,
+            "eff_params": 0,
+            "num_params": 0,
+            "mutual_count": 1,
+            "rec_name": "TestLawStruct.rec",
+            "deps": ["Eq"],
+            "ty": ["sort", ["succ", ["succ", ["zero"]]]],
+            "ctors": [{"name": "TestLawStruct.mk", "ty": ctor_ty}],
+        }
+
+        def make_proj(pname: str, idx: int) -> dict[str, object]:
+            if idx == 0:
+                field_expr: object = ["sort", ["succ", ["zero"]]]
+                motive_lvl: list[object] = ["succ", ["succ", ["zero"]]]
+                deps = ["TestLawStruct"]
+            elif idx == 1:
+                field_expr = ["app", ["const", "TestLawStruct.A", []], ["var", 0]]
+                motive_lvl = ["succ", ["zero"]]
+                deps = ["TestLawStruct", "TestLawStruct.A"]
+            else:
+                field_expr = [
+                    "app",
+                    [
+                        "app",
+                        ["app", ["const", "Eq", [["succ", ["zero"]]]], ["app", ["const", "TestLawStruct.A", []], ["var", 0]]],
+                        ["app", ["const", "TestLawStruct.x", []], ["var", 0]],
+                    ],
+                    ["app", ["const", "TestLawStruct.x", []], ["var", 0]],
+                ]
+                motive_lvl = ["zero"]
+                deps = ["TestLawStruct", "TestLawStruct.A", "TestLawStruct.x", "Eq"]
+            motive = ["lam", ["const", "TestLawStruct", []], field_expr]
+            minor: object = ["var", len(fields) - 1 - idx]
+            for fld in reversed(fields):
+                minor = ["lam", fld, minor]
+            val = [
+                "lam",
+                ["const", "TestLawStruct", []],
+                ["app", ["app", ["app", ["const", "TestLawStruct.rec", [motive_lvl]], motive], minor], ["var", 0]],
+            ]
+            ty = ["pi", ["const", "TestLawStruct", []], field_expr]
+            return {
+                "name": pname,
+                "kind": "def",
+                "module": "TestLaw",
+                "declared_stratum": "S1",
+                "level_params": 0,
+                "eff_params": 0,
+                "transparent": True,
+                "totality": "Total",
+                "deps": deps,
+                "ty": ty,
+                "val": val,
+            }
+
+        targets = [
+            "TestLawStruct.A",
+            "TestLawStruct.x",
+            "TestLawStruct.l0",
+            "TestLawStruct.l12",
+            "TestLawStruct.l24",
+        ]
+        dump = {
+            "schema_version": "lean-to-dcert-v1",
+            "goal_source": "lean-exported",
+            "modules": ["TestLaw"],
+            "targets": targets,
+            "decls": [
+                eq_ind,
+                struct_ind,
+                make_proj("TestLawStruct.A", 0),
+                make_proj("TestLawStruct.x", 1),
+                make_proj("TestLawStruct.l0", 2),
+                make_proj("TestLawStruct.l12", 14),
+                make_proj("TestLawStruct.l24", 26),
+            ],
+        }
+        receipt = census.run_census_on_dump(dump, export_lean=False)
+        self.assertEqual(receipt["totals"]["dual_checked"], 5, msg=str(receipt["items"]))
+        self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
+        self.assertEqual(receipt["totals"]["failure_buckets"]["budget"], 0)
+
+        # 2. Verify verifyTargetWithOpacityFallback recovers from baseSafe poisoning
+        node = census.resolve_node_bin()
+        encode_url = census.ENCODE_MJS.as_uri()
+        js_probe = f"""
+import({json.dumps(encode_url)}).then(async (m) => {{
+  const mkDef = (name, deps) => ({{
+    name, kind: 'def', module: 'M', declared_stratum: 'S1',
+    level_params: 0, eff_params: 0, transparent: true, totality: 'Total',
+    deps, ty: ['sort', ['zero']], val: ['sort', ['zero']]
+  }});
+  // D_poison is checked before D_blocker; if D_blocker is transparent, kernel hits MEMORY_BUDGET
+  // before reaching the late type-mismatch caused by D_poison being opaque.
+  const byName = new Map([
+    ['M.D_poison', mkDef('M.D_poison', [])],
+    ['M.D_blocker', mkDef('M.D_blocker', [])],
+    ['M.root', {{ ...mkDef('M.root', ['M.D_poison', 'M.D_blocker']), kind: 'thm' }}],
+  ]);
+  const origBuild = m.buildDcertPairFromIndex;
+  const verifier = {{
+    info: {{ ceilings: {{ max_steps: 200000000, max_level_branches: 16777216, max_traversals: 2000000000, max_depth: 2048, max_alloc_bytes: 1073741824 }} }},
+    async verifyDcert(certBytes, goalBytes) {{
+      // Inspect opaque flags by decoding or checking certBytes length? Better: track via mock on KernelVerifier?
+      return {{ ok: true, stratum: 'S1' }};
+    }}
+  }};
+  // Use a real mock verifier that intercepts buildDcertPairFromIndex-encoded transparent flags directly from DCERT bytes:
+  // In DCERT, each def encodes transparent byte (0 or 1); instead just test via a closure-aware stub by scanning decl names.
+  const opaqueVerifier = {{
+    info: verifier.info,
+    async verifyDcert(certBytes) {{
+      // M.D_poison is id=1, M.D_blocker is id=2; find each name in certBytes and read transparent byte right after eff_params+taint+totality.
+      const buf = Buffer.from(certBytes);
+      const isOpaque = (nm) => {{
+        const nb = Buffer.from(nm, 'utf8');
+        const idx = buf.indexOf(nb);
+        // After name: level_params(4) + eff_params(4) + taint(1+4+4=9) + totality(1) + transparent(1)
+        const off = idx + nb.length + 4 + 4 + 9 + 1;
+        return buf[off] === 0;
+      }};
+      if (!isOpaque('M.D_blocker')) return {{ ok: false, code: 'E-LIMIT:MEMORY_BUDGET', detail: 'LimitMemoryBudget' }};
+      if (isOpaque('M.D_poison')) return {{ ok: false, code: 'E-KERNEL-TYPE-MISMATCH', detail: 'TypeMismatch' }};
+      return {{ ok: true, stratum: 'S1', sha256: '0'.repeat(64), steps: 10 }};
+    }}
+  }};
+  const out = await m.verifyTargetWithOpacityFallback(opaqueVerifier, byName, 'M.root');
+  console.log(JSON.stringify(out.res));
+}});
+"""
+        proc = subprocess.run(
+            [node, "--no-maglev", "--input-type=module", "-e", js_probe],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=proc.stderr + proc.stdout)
+        probe_res = json.loads(proc.stdout.strip().splitlines()[-1])
+        self.assertTrue(probe_res["ok"], msg=str(probe_res))
+        self.assertEqual(probe_res.get("opaque_defs_count"), 1)
+
+    @unittest.skipIf(
+        os.environ.get("EXACT_LEAN") == "0",
+        "EXACT_LEAN=0: Lean-invoking check deferred to Solo -j 1 slot",
+    )
+    @unittest.skipUnless(_has_kernel_wasm(), "daoli_kernel_wasm.wasm not built yet")
+    def test_18_double_kernel_budget_targets(self) -> None:
+        targets = [
+            "Becoming.DoubleKernel.evalGuardedProof._f",
+            "Becoming.DoubleKernel.evalGuardedProof._sunfold",
+            "Becoming.DoubleKernel.evalGuardedProof",
+            "Becoming.DoubleKernel.guarded_oplax_sound",
+            "Becoming.DoubleKernel.eqCert_sound",
+            "Becoming.DoubleKernel.eqCert_preserves_weight",
+            "Becoming.DoubleKernel.distinct_same_frame_gens_not_cert_eq",
+            "Becoming.DoubleKernel.cell3_eq_preserves_endpoints",
+            "Becoming.DoubleKernel.conservative_over_base_2d",
+            "Becoming.DoubleKernel.hasEndpoints3_weight_mono",
+            "Becoming.DoubleKernel.strict_2d_3d_noncollapse_witness",
+            "Becoming.DoubleKernel.evalCell3Term_endpoints",
+            "Becoming.DoubleKernel.evalCell3Term_compR_compat",
+            "Becoming.DoubleKernel.free_3d_eval_sound.match_1_7",
+            "Becoming.DoubleKernel.free_3d_eval_sound",
+        ]
+        dump = census.run_dump_lean(["Becoming.DoubleKernel"], decls=targets, include_helpers=True)
+        receipt = census.run_census_on_dump(dump, export_lean=False)
+        self.assertEqual(receipt["totals"]["dual_checked"], len(targets), msg=str(receipt["items"]))
+        self.assertEqual(receipt["totals"]["lean_checked_0ax"], 0)
+        self.assertEqual(receipt["totals"]["failure_buckets"]["budget"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

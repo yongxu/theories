@@ -19,6 +19,8 @@ def l0Modules : Array Name := #[
 structure SynthDef where
   name : Name
   module : Name
+  kind : String := "def"
+  transparent : Bool := true
   levelParams : List Name
   ty : Expr
   val : Expr
@@ -31,12 +33,14 @@ structure LowerCtx where
   allowStd3 : Bool := false
   modMap : Std.HashMap Name Name := {}
   currentDecl : Name := .anonymous
+  currentModule : Name := `Init
   deriving Inhabited
 
 structure LowerState where
   synthDefs : Std.HashMap Name SynthDef := {}
   synthOrder : Array Name := #[]
   extraDeps : NameSet := {}
+  nextSubIdx : Nat := 0
   deriving Inhabited
 
 abbrev LowerM := ReaderT LowerCtx (StateT LowerState MetaM)
@@ -640,32 +644,48 @@ partial def desugarStructEta (e : Expr) (expectedTy : Expr) : MetaM (Expr × Boo
     return (e, false)
   | _ => return (e, false)
 
--- Safe O(|DAG|) memoized tree size and scoped let-sharing CSE to prevent exponential DAG-to-tree blowup.
+-- Safe O(|DAG|) memoized tree/DAG size, Prop-branch outlining, and scoped let-sharing CSE
+-- to prevent exponential DAG-to-tree blowup and monolithic proof-term budget exhaustion.
 structure CseStats where
-  sizes : Std.HashMap Expr Nat := {}
+  sizes : Std.HashMap Expr (Nat × Nat) := {} -- (dagSz, treeSz)
   inDeg : Std.HashMap Expr Nat := {}
   deriving Inhabited
 
-partial def collectCseStats (e : Expr) : StateM CseStats Nat := do
+partial def collectCseStats (e : Expr) : StateM CseStats (Nat × Nat) := do
   let st ← get
   if let some sz := st.sizes.get? e then
     if !e.hasLooseBVars then
       modify fun s => { s with inDeg := s.inDeg.insert e (s.inDeg.getD e 0 + 1) }
     return sz
-  let sz ←
+  let (dSz, tSz) ←
     match e with
     | .mdata _ b => collectCseStats b
-    | .app f a => pure (min 1000000 (1 + (← collectCseStats f) + (← collectCseStats a)))
-    | .lam _ d b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats b)))
-    | .forallE _ d b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats b)))
-    | .letE _ d v b _ => pure (min 1000000 (1 + (← collectCseStats d) + (← collectCseStats v) + (← collectCseStats b)))
-    | .proj _ _ b => pure (min 1000000 (1 + (← collectCseStats b)))
-    | _ => pure 1
+    | .app f a => do
+      let (fd, ft) ← collectCseStats f
+      let (ad, aTree) ← collectCseStats a
+      pure (min 1000000 (1 + fd + ad), min 10000000 (1 + ft + aTree))
+    | .lam _ d b _ => do
+      let (dd, dt) ← collectCseStats d
+      let (bd, bt) ← collectCseStats b
+      pure (min 1000000 (1 + dd + bd), min 10000000 (1 + dt + bt))
+    | .forallE _ d b _ => do
+      let (dd, dt) ← collectCseStats d
+      let (bd, bt) ← collectCseStats b
+      pure (min 1000000 (1 + dd + bd), min 10000000 (1 + dt + bt))
+    | .letE _ d v b _ => do
+      let (dd, dt) ← collectCseStats d
+      let (vd, vt) ← collectCseStats v
+      let (bd, bt) ← collectCseStats b
+      pure (min 1000000 (1 + dd + vd + bd), min 10000000 (1 + dt + vt + bt))
+    | .proj _ _ b => do
+      let (bd, bt) ← collectCseStats b
+      pure (min 1000000 (1 + bd), min 10000000 (1 + bt))
+    | _ => pure (1, 1)
   modify fun s => {
-    sizes := s.sizes.insert e sz
+    sizes := s.sizes.insert e (dSz, tSz)
     inDeg := if !e.hasLooseBVars then s.inDeg.insert e (s.inDeg.getD e 0 + 1) else s.inDeg
   }
-  return sz
+  return (dSz, tSz)
 
 partial def replaceWithMap (repl : Std.HashMap Expr Expr) (e : Expr) : StateM (Std.HashMap Expr Expr) Expr := do
   if let some r := repl.get? e then
@@ -687,9 +707,9 @@ partial def replaceWithMap (repl : Std.HashMap Expr Expr) (e : Expr) : StateM (S
 def applyReplMap (repl : Std.HashMap Expr Expr) (e : Expr) : Expr :=
   (replaceWithMap repl e).run' {}
 
-def cseScope (body : Expr) : MetaM Expr := do
-  let (totalSz, st) := (collectCseStats body).run {}
-  if totalSz <= 2500 then
+def cseScope (body : Expr) : LowerM Expr := do
+  let ((_, totalTree), st) := (collectCseStats body).run {}
+  if totalTree <= 800 then
     return body
   let mut cands : Array (Nat × Nat × Expr) := #[]
   for (sub, deg) in st.inDeg.toList do
@@ -698,15 +718,15 @@ def cseScope (body : Expr) : MetaM Expr := do
         | .app .. | .lam .. | .forallE .. => true
         | _ => false
       if isCompound then
-        let sz := st.sizes.getD sub 1
-        if sz >= 12 then
-          cands := cands.push ((deg - 1) * sz, sz, sub)
+        let (_, tSz) := st.sizes.getD sub (1, 1)
+        if tSz >= 12 then
+          cands := cands.push ((deg - 1) * tSz, tSz, sub)
   if cands.isEmpty then
     return body
-  -- Pick top 160 by saved nodes, then sort ascending by size for topological let order.
-  let top := (cands.qsort (fun a b => a.1 > b.1)).extract 0 160
+  -- Pick top 200 by saved tree nodes, then sort ascending by tree size for topological let order.
+  let top := (cands.qsort (fun a b => a.1 > b.1)).extract 0 200
   let ordered := top.qsort (fun a b => a.2.1 < b.2.1)
-  let rec bindLoop (idx : Nat) (repl : Std.HashMap Expr Expr) (fvars : Array Expr) : MetaM Expr := do
+  let rec bindLoop (idx : Nat) (repl : Std.HashMap Expr Expr) (fvars : Array Expr) : LowerM Expr := do
     if idx >= ordered.size then
       let body' := applyReplMap repl body
       Meta.mkLetFVars fvars body'
@@ -722,15 +742,15 @@ def cseScope (body : Expr) : MetaM Expr := do
       match tyOpt with
       | none => bindLoop (idx + 1) repl fvars
       | some ty =>
-        let ty' := applyReplMap repl ty
+        let ty' ← lowerExpr (applyReplMap repl ty)
         Meta.withLetDecl (Name.mkSimple s!"_cse_{idx}") ty' val' fun fv =>
           bindLoop (idx + 1) (repl.insert orig fv) (fvars.push fv)
   bindLoop 0 {} #[]
 
-partial def cseBranches (depth : Nat) (e : Expr) : MetaM Expr := do
+partial def cseBranches (depth : Nat) (e : Expr) : LowerM Expr := do
   if depth == 0 then return e
-  let (totalSz, _) := (collectCseStats e).run {}
-  if totalSz <= 2500 then
+  let (_, totalTree) := ((collectCseStats e).run {}).1
+  if totalTree <= 800 then
     return e
   match e with
   | .mdata md b => return .mdata md (← cseBranches depth b)
@@ -751,8 +771,8 @@ partial def cseBranches (depth : Nat) (e : Expr) : MetaM Expr := do
     let mut anyCh := false
     for i in [:args.size] do
       let ai := args[i]!
-      let (aiSz, _) := (collectCseStats ai).run {}
-      if aiSz > 2500 then
+      let (_, aiTree) := ((collectCseStats ai).run {}).1
+      if aiTree > 800 then
         let ai' ← cseBranches (depth - 1) ai
         newArgs := newArgs.set! i ai'
         anyCh := true
@@ -760,11 +780,128 @@ partial def cseBranches (depth : Nat) (e : Expr) : MetaM Expr := do
     cseScope cur
   | _ => return e
 
-partial def cseExpr (e : Expr) : MetaM Expr := do
-  let (totalSz, _) := (collectCseStats e).run {}
-  if totalSz <= 2500 then
+partial def cseExpr (e : Expr) : LowerM Expr := do
+  let (_, totalTree) := ((collectCseStats e).run {}).1
+  if totalTree <= 800 then
     return e
-  cseBranches 6 e
+  cseBranches 32 e
+
+partial def collectFVarNamesLoop (e : Expr) : StateM (NameSet × Std.HashMap Expr Bool) Unit := do
+  if !e.hasFVar then return
+  let (_, seen) ← get
+  if seen.contains e then return
+  modify fun (fvs, s) => (fvs, s.insert e true)
+  match e with
+  | .fvar fv => modify fun (fvs, s) => (fvs.insert fv.name, s)
+  | .mdata _ b => collectFVarNamesLoop b
+  | .app f a => collectFVarNamesLoop f; collectFVarNamesLoop a
+  | .lam _ d b _ => collectFVarNamesLoop d; collectFVarNamesLoop b
+  | .forallE _ d b _ => collectFVarNamesLoop d; collectFVarNamesLoop b
+  | .letE _ d v b _ => collectFVarNamesLoop d; collectFVarNamesLoop v; collectFVarNamesLoop b
+  | .proj _ _ b => collectFVarNamesLoop b
+  | _ => pure ()
+
+def collectFVarNames (e : Expr) : NameSet :=
+  ((collectFVarNamesLoop e).run ({}, {})).2.1
+
+def nameSetsOverlap (a b : NameSet) : Bool :=
+  a.foldl (fun acc n => acc || b.contains n) false
+
+def exprHasSynthConst (synthDefs : Std.HashMap Name SynthDef) (e : Expr) : Bool :=
+  e.foldConsts false fun n acc => acc || synthDefs.contains n
+
+partial def outlinePropBranches (depth : Nat) (levelParams : List Name)
+    (lamFVars : Array Expr) (letFVarNames : NameSet) (e : Expr) : LowerM Expr := do
+  if depth == 0 then return e
+  let (_, totalTree) := ((collectCseStats e).run {}).1
+  if totalTree <= 4000 then
+    return e
+  match e with
+  | .mdata md b => return .mdata md (← outlinePropBranches depth levelParams lamFVars letFVarNames b)
+  | .lam .. =>
+    Meta.lambdaTelescope e fun xs body => do
+      let body' ← outlinePropBranches (depth - 1) levelParams (lamFVars ++ xs) letFVarNames body
+      Meta.mkLambdaFVars xs body'
+  | .letE n d v b nondep =>
+    let v' ← outlinePropBranches (depth - 1) levelParams lamFVars letFVarNames v
+    Meta.withLetDecl n d v' (nondep := nondep) fun x => do
+      let b' ← outlinePropBranches (depth - 1) levelParams lamFVars (letFVarNames.insert x.fvarId!.name) (b.instantiate1 x)
+      return .letE n d v' (b'.abstract #[x]) nondep
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    let mut newArgs := args
+    let mut anyCh := false
+    for i in [:args.size] do
+      let ai := args[i]!
+      let (_, aiTree) := ((collectCseStats ai).run {}).1
+      if aiTree > 1500 then
+        let st ← get
+        let mut outlined : Option Expr := none
+        if !exprHasSynthConst st.synthDefs ai then
+          let mut needed := collectFVarNames ai
+          if !nameSetsOverlap needed letFVarNames then
+            let mut okTypes := true
+            for j in [:lamFVars.size] do
+              let idx := lamFVars.size - 1 - j
+              let fv := lamFVars[idx]!
+              if needed.contains fv.fvarId!.name then
+                let fvTy ← Meta.inferType fv
+                let tyFvs := collectFVarNames fvTy
+                if nameSetsOverlap tyFvs letFVarNames then
+                  okTypes := false
+                  break
+                needed := tyFvs.foldl (fun acc n => acc.insert n) needed
+            if okTypes then
+              let usedFVars := lamFVars.filter fun fv => needed.contains fv.fvarId!.name
+              let isPropRet ←
+                try
+                  let aiTy ← Meta.inferType ai
+                  Meta.forallTelescope aiTy fun _ ret => Meta.isProp ret
+                catch _ =>
+                  pure false
+              if isPropRet then
+                let rawVal ← Meta.mkLambdaFVars usedFVars ai
+                let rawTy ← Meta.inferType rawVal
+                let outlinedVal ← outlinePropBranches (depth - 1) levelParams #[] {} rawVal
+                let prevExtra := (← get).extraDeps
+                modify fun s => { s with extraDeps := {} }
+                let ty' ← lowerExpr rawTy
+                let subExtra := (← get).extraDeps
+                modify fun s => { s with extraDeps := prevExtra }
+                let val' ← cseExpr outlinedVal
+                let subIdx := (← get).nextSubIdx
+                let helperName := (← read).currentDecl ++ Name.mkSimple s!"_sub_{subIdx}"
+                modify fun s => { s with nextSubIdx := subIdx + 1 }
+                let mut deps := val'.foldConsts (ty'.foldConsts ({} : NameSet) (fun n s => s.insert n)) (fun n s => s.insert n)
+                deps := subExtra.foldl (fun acc d => acc.insert d) deps
+                let modName := (← read).currentModule
+                modify fun s => {
+                  s with
+                  synthDefs := s.synthDefs.insert helperName {
+                    name := helperName
+                    module := modName
+                    kind := "thm"
+                    transparent := false
+                    levelParams := levelParams
+                    ty := ty'
+                    val := val'
+                    deps := deps.toArray
+                  }
+                  synthOrder := s.synthOrder.push helperName
+                }
+                let lvls := levelParams.map Level.param
+                outlined := some (mkAppN (mkConst helperName lvls) usedFVars)
+        match outlined with
+        | some callExpr =>
+          newArgs := newArgs.set! i callExpr
+          anyCh := true
+        | none =>
+          let ai' ← outlinePropBranches (depth - 1) levelParams lamFVars letFVarNames ai
+          newArgs := newArgs.set! i ai'
+          anyCh := true
+    return if anyCh then mkAppN fn newArgs else e
+  | _ => return e
 
 def buildBcRightValEqKfreeVal (origTy : Expr) : MetaM (Option Expr) := do
   -- `bcRight_val_eq_of_eq` has 16 binders:
@@ -924,9 +1061,9 @@ def emitSynthDeclJson (env : Environment) (sd : SynthDef) : Json :=
   let canonDeps := sd.deps.foldl (fun (acc : NameSet) d =>
     let dc := canonConst env d
     if dc == sd.name then acc else acc.insert dc) {}
-  Json.mkObj [
+  let mut fields : List (String × Json) := [
     ("name", Json.str sd.name.toString),
-    ("kind", Json.str "def"),
+    ("kind", Json.str sd.kind),
     ("module", Json.str sd.module.toString),
     ("is_target", Json.bool false),
     ("declared_stratum", Json.str "S1"),
@@ -938,12 +1075,14 @@ def emitSynthDeclJson (env : Environment) (sd : SynthDef) : Json :=
     ("reject_bucket", Json.null),
     ("level_params", Json.num sd.levelParams.length),
     ("eff_params", Json.num 0),
-    ("transparent", Json.bool true),
     ("totality", Json.str "Total"),
     ("deps", Json.arr (canonDeps.toArray.map (Json.str ∘ Name.toString))),
     ("ty", exprToJson env sd.levelParams sd.ty),
     ("val", exprToJson env sd.levelParams sd.val)
   ]
+  if sd.kind == "def" then
+    fields := ("transparent", Json.bool sd.transparent) :: fields
+  Json.mkObj fields
 
 def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : LowerCtx)
     (targets : NameSet) (c : Name) : MetaM (Array Json × Option String) := do
@@ -969,7 +1108,7 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
 
   let runLower {α} (act : LowerM α) : MetaM (Except String (α × LowerState)) := do
     try
-      let (v, st) ← (act.run { ctx with currentDecl := canonical }).run ({} : LowerState)
+      let (v, st) ← (act.run { ctx with currentDecl := canonical, currentModule := mName }).run ({} : LowerState)
       return .ok (v, st)
     catch e =>
       return .error (← e.toMessageData.toString)
@@ -1095,8 +1234,6 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
             valExpr := rewritten
             twinTag := some "struct_eta_free"
     let ownProj? := if twinTag.isNone then findOwnProjTarget? env canonical v else none
-    if ownProj?.isNone then
-      valExpr ← cseExpr valExpr
     let res ← runLower do
       let ty' ← lowerExpr v.type
       let val' ←
@@ -1104,7 +1241,10 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
         | some (structName, idx) =>
           let (_, recVal) ← buildProjRecTerm structName idx v.levelParams
           pure recVal
-        | none => lowerExpr valExpr
+        | none =>
+          let valLow ← lowerExpr valExpr
+          let valOut ← outlinePropBranches 24 v.levelParams #[] {} valLow
+          cseExpr valOut
       pure (ty', val')
     match res with
     | .error err => return (#[emitReject err (classifyRejectBucket err)], some err)
@@ -1238,10 +1378,11 @@ def processDecl (env : Environment) (modMap : Std.HashMap Name Name) (ctx : Lowe
           if defEqOk then
             valExpr := rewritten
             twinTag := some "struct_eta_free"
-    valExpr ← cseExpr valExpr
     let res ← runLower do
       let ty' ← lowerExpr v.type
-      let val' ← lowerExpr valExpr
+      let valLow ← lowerExpr valExpr
+      let valOut ← outlinePropBranches 24 v.levelParams #[] {} valLow
+      let val' ← cseExpr valOut
       pure (ty', val')
     match res with
     | .error err => return (#[emitReject err (classifyRejectBucket err)], some err)
