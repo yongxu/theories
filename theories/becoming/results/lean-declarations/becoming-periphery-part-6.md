@@ -11,6 +11,112 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 9
 
+<a id="module-8c4b902e2968"></a>
+
+<details>
+<summary>InfiniteSentenceRevision.lean — 87 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L82) | 82 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.u_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L87) | 87 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L92) | 92 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3.antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L105) | 105 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_t_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L116) | 116 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_f_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L121) | 121 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3_decided_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L126) | 126 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L149) | 149 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L160) | 160 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L175) | 175 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L190) | 190 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L194) | 194 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L209) | 209 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L224) | 224 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_t_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L228) | 228 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_f_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L233) | 233 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_t_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L238) | 238 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3_f_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L249) | 249 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_t_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L260) | 260 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3_f_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L271) | 271 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L298) | 298 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L325) | 325 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_mono_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L330) | 330 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_below_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L341) | 341 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_decided_persists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L348) | 348 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3_consistent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L352) | 352 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L369) | 369 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le_natMax2_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L375) | 375 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.limitFixed_stage_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L388) | 388 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3_omega_continuous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L402) | 402 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L469) | 469 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.omega_limit_is_least_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L501) | 501 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3_ne_u](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L525) | 525 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L533) | 533 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_stage_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L540) | 540 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_never_settles_finitely](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L548) | 548 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_limitFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L556) | 556 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain_omega_limit_least_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L578) | 578 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_every_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L588) | 588 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers_least_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L591) | 591 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided_u_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L607) | 607 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.exact_k_undecided_fixed_point](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L625) | 625 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L643) | 643 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3_one_add_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L650) | 650 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3_fixed_eq_u](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L662) | 662 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain_every_fixed_leaves_infinitely_many_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L679) | 679 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_never_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L723) | 723 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys_stage_t_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L736) | 736 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_decided_dichotomy_iff_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L780) | 780 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_undecided_dichotomy_iff_wlpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L826) | 826 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.every_system_has_omega_limit_valuation_implies_lpo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L870) | 870 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L901) | 901 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L905) | 905 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_revision_finite_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L936) | 936 |
+| [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infinite_sentence_revision_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L996) | 996 |
+
+Definitions and types:
+
+- `inductive` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Val3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L66) (L66)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.le3Bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L73) (L73)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Le3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L79) (L79)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.neg3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L132) (L132)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.conj3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L138) (L138)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.disj3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L144) (L144)
+- `inductive` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.Term3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L283) (L283)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.eval3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L291) (L291)
+- `abbrev` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.SentenceSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L307) (L307)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.revise3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L310) (L310)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.blank3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L314) (L314)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.stage3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L317) (L317)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.IsFixed3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L322) (L322)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.natMax2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L366) (L366)
+- `structure` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.LimitFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L383) (L383)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L516) (L516)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.parityVal3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L521) (L521)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infTruthTellers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L586) (L586)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.exactKUndecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L604) (L604)
+- `structure` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.ExactKUndecidedFixedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L618) (L618)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.isOdd3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L638) (L638)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.infLiarChain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L659) (L659)
+- `structure` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfLiarChainFixedWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L669) (L669)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.oracleSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L718) (L718)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevDecidedDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L765) (L765)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevUndecidedDichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L769) (L769)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.val3DecidedBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L773) (L773)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.natEq3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L895) (L895)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.sysPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L912) (L912)
+- `def` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.EventuallyTrueAtZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L916) (L916)
+- `structure` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfRevPrefixWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L920) (L920)
+- `structure` [MetamathematicalMinimalBasis.InfiniteSentenceRevision.InfiniteSentenceRevisionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/InfiniteSentenceRevision.lean#L978) (L978)
+
+</details>
+
 <a id="module-d08f0d4ceebf"></a>
 
 <details>
@@ -4664,124 +4770,6 @@ Definitions and types:
 - `def` [OperationalSpace.SimplexBase.classicalDiracVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/SimplexBase.lean#L95) (L95)
 - `def` [OperationalSpace.SimplexBase.classicalDiracState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/SimplexBase.lean#L99) (L99)
 - `def` [OperationalSpace.SimplexBase.classicalWeightForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/SimplexBase.lean#L133) (L133)
-
-</details>
-
-<a id="module-188086580783"></a>
-
-<details>
-<summary>WillemsDissipative.lean — 74 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean`
-
-Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Data.Real.Archimedean`, `Mathlib.Data.Fintype.BigOperators`, `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Algebra.BigOperators.Ring.Finset`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.Positivity`, `Becoming.Frame`, `Becoming.Viability`, `OperationalSpace.RealScale`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OperationalSpace.Willems.realScale_rightCancellative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L79) | 79 |
-| [OperationalSpace.Willems.realScale_interchange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L83) | 83 |
-| [OperationalSpace.Willems.realScale_sum_list](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L94) | 94 |
-| [OperationalSpace.Willems.realScale_sum_univ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L100) | 100 |
-| [OperationalSpace.Willems.RelDissipative.storage_step_le_of_nonpos_supply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L151) | 151 |
-| [OperationalSpace.Willems.RelDissipative.storage_nonincreasing_of_nonpos_supply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L159) | 159 |
-| [OperationalSpace.Willems.RelDissipative.storage_trace_le_of_nonpos_supply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L168) | 168 |
-| [OperationalSpace.Willems.RelDissipative.sublevel_to_viability_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L176) | 176 |
-| [OperationalSpace.Willems.RelDissipative.sublevel_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L184) | 184 |
-| [OperationalSpace.Willems.RelDissipative.run_dissipation_telescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L193) | 193 |
-| [OperationalSpace.Willems.CyclicNetwork.totalStorage_step_dissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L238) | 238 |
-| [OperationalSpace.Willems.CyclicNetwork.toRelDissipative_step_allowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L267) | 267 |
-| [OperationalSpace.Willems.CyclicNetwork.totalStorage_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L275) | 275 |
-| [OperationalSpace.Willems.CyclicNetwork.sublevel_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L283) | 283 |
-| [OperationalSpace.Willems.CyclicNetwork.sublevel_to_viability_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L290) | 290 |
-| [OperationalSpace.Willems.CyclicNetwork.sublevel_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L298) | 298 |
-| [OperationalSpace.Willems.CyclicNetwork.totalStorage_trace_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L307) | 307 |
-| [OperationalSpace.Willems.CyclicNetwork.run_dissipation_telescope](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L316) | 316 |
-| [OperationalSpace.Willems.CyclicNetwork.run_totalStorage_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L327) | 327 |
-| [OperationalSpace.Willems.CyclicNetwork.run_stays_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L336) | 336 |
-| [OperationalSpace.Willems.smallGainWeight₂_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L351) | 351 |
-| [OperationalSpace.Willems.smallGainWeight₂_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L356) | 356 |
-| [OperationalSpace.Willems.quadratic_small_gain_supply_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L360) | 360 |
-| [OperationalSpace.Willems.quadratic_small_gain_supply_le_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L371) | 371 |
-| [OperationalSpace.Willems.quadratic_small_gain_supply_lt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L386) | 386 |
-| [OperationalSpace.Willems.smallGainNetwork_totalStorage_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L477) | 477 |
-| [OperationalSpace.Willems.crossFeedback_reach_to_smallGainNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L493) | 493 |
-| [OperationalSpace.Willems.smallGainNetwork_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L510) | 510 |
-| [OperationalSpace.Willems.quadratic_small_gain_step_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L526) | 526 |
-| [OperationalSpace.Willems.quadratic_small_gain_certificate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L545) | 545 |
-| [OperationalSpace.Willems.quadratic_small_gain_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L560) | 560 |
-| [OperationalSpace.Willems.gainLoopState_two_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L618) | 618 |
-| [OperationalSpace.Willems.one_add_mul_le_pow_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L631) | 631 |
-| [OperationalSpace.Willems.small_gain_gt_one_escapes_parametric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L648) | 648 |
-| [OperationalSpace.Willems.quadratic_small_gain_nonvacuous_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L722) | 722 |
-| [OperationalSpace.Willems.small_gain_gt_one_escapes_any_positive_weights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L750) | 750 |
-| [OperationalSpace.Willems.small_gain_gt_one_escapes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L768) | 768 |
-| [OperationalSpace.Willems.reserve_sublevel_iff_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L799) | 799 |
-| [OperationalSpace.Willems.reserve_headroom_is_willems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L810) | 810 |
-| [OperationalSpace.Willems.reserve_headroom_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L823) | 823 |
-| [OperationalSpace.Willems.nNode_mMatrix_supply_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L849) | 849 |
-| [OperationalSpace.Willems.nNode_small_gain_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L921) | 921 |
-| [OperationalSpace.Willems.RelDissipative.storage_exp_decay_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L943) | 943 |
-| [OperationalSpace.Willems.CyclicNetwork.totalStorage_exp_decay_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L968) | 968 |
-
-Definitions and types:
-
-- `abbrev` [OperationalSpace.Willems.realScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L75) (L75)
-- `def` [OperationalSpace.Willems.realWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L87) (L87)
-- `structure` [OperationalSpace.Willems.RelDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L108) (L108)
-- `def` [OperationalSpace.Willems.RelDissipative.ofDet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L116) (L116)
-- `def` [OperationalSpace.Willems.RelDissipative.toProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L130) (L130)
-- `def` [OperationalSpace.Willems.RelDissipative.toKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L136) (L136)
-- `structure` [OperationalSpace.Willems.CyclicNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L210) (L210)
-- `def` [OperationalSpace.Willems.CyclicNetwork.totalStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L222) (L222)
-- `def` [OperationalSpace.Willems.CyclicNetwork.toKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L227) (L227)
-- `def` [OperationalSpace.Willems.CyclicNetwork.networkProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L233) (L233)
-- `def` [OperationalSpace.Willems.CyclicNetwork.toRelDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L257) (L257)
-- `def` [OperationalSpace.Willems.smallGainWeight₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L347) (L347)
-- `def` [OperationalSpace.Willems.crossFeedbackAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L410) (L410)
-- `def` [OperationalSpace.Willems.crossFeedbackProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L416) (L416)
-- `abbrev` [OperationalSpace.Willems.smallGainStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L424) (L424)
-- `def` [OperationalSpace.Willems.pairToBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L430) (L430)
-- `def` [OperationalSpace.Willems.pairToBoolFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L434) (L434)
-- `def` [OperationalSpace.Willems.smallGainNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L439) (L439)
-- `def` [OperationalSpace.Willems.gainComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L582) (L582)
-- `def` [OperationalSpace.Willems.gainLoopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L591) (L591)
-- `def` [OperationalSpace.Willems.gainLoopState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L595) (L595)
-- `def` [OperationalSpace.Willems.gainLoopRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L600) (L600)
-- `abbrev` [OperationalSpace.Willems.stableComp₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L707) (L707)
-- `abbrev` [OperationalSpace.Willems.stableComp₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L711) (L711)
-- `abbrev` [OperationalSpace.Willems.stableFeedbackRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L715) (L715)
-- `abbrev` [OperationalSpace.Willems.escapeComp₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L736) (L736)
-- `abbrev` [OperationalSpace.Willems.escapeComp₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L740) (L740)
-- `abbrev` [OperationalSpace.Willems.escapeRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L744) (L744)
-- `def` [OperationalSpace.Willems.reserveComponent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L784) (L784)
-- `def` [OperationalSpace.Willems.nNodeSmallGainNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/OperationalSpace/WillemsDissipative.lean#L886) (L886)
-
-</details>
-
-<a id="module-2fedd4fc6ee3"></a>
-
-<details>
-<summary>OrderCondensation.lean — 6 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean) · [Theory](../../topics/ITEM12-AND-CRUX-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean`
-
-Imports: `OrderCondensation.SeeingVsCounting`, `OrderCondensation.SecondOrderCondensation`, `OrderCondensation.AwakeningPhaseTransition`, `OrderCondensation.MetaCaptureAndBoundaries`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OrderCondensation.order_condensation_seeing_and_second_order_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L63) | 63 |
-| [OrderCondensation.order_condensation_awakening_phase_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L84) | 84 |
-| [OrderCondensation.order_condensation_open_locus_and_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L115) | 115 |
-
-Definitions and types:
-
-- `def` [OrderCondensation.EarlyAwakeningViableAndOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L77) (L77)
-- `def` [OrderCondensation.LivingLocusViableAndOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L102) (L102)
-- `def` [OrderCondensation.UnlockedLawNotEntailsUnrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean#L107) (L107)
 
 </details>
 
