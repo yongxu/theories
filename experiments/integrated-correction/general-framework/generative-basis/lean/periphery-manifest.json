@@ -1946,6 +1946,20 @@
       "receipt": "evaluative-legitimacy/evaluative-legitimacy-verification.json",
       "checker": "evaluative-legitimacy/check_evaluative_legitimacy.py",
       "tamper_test": "evaluative-legitimacy/test_evaluative_legitimacy_tampers.py"
+    },
+    {
+      "module": "RemainingFormalClosures",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-items-2-8-9-10-11-local-formal-closures-with-counterexample-walls-and-dual-non-entailment",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "remaining-formal-closures/RemainingFormalClosures.lean",
+      "receipt": "remaining-formal-closures/remaining-formal-closures-verification.json",
+      "checker": "remaining-formal-closures/check_remaining_formal_closures.py",
+      "tamper_test": "remaining-formal-closures/test_remaining_formal_closures_tampers.py"
     }
   ]
 }

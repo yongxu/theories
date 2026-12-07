@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 141,
+  "manifest_total_modules": 142,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 125,
+    "living-lens": 126,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 56,
+  "zero_fan_in_total": 57,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 5,
@@ -337,11 +337,11 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 20,
-      "zero_axiom_count": 10,
+      "module_count": 21,
+      "zero_axiom_count": 11,
       "mathlib_count": 10,
       "verified_pillar_coverage": {
-        "P1": 20,
+        "P1": 21,
         "P2": 20,
         "P3": 18,
         "P4": 17
@@ -361,6 +361,7 @@
         "OpenOntology",
         "OrderCondensation",
         "ProtoValenceGenesis",
+        "RemainingFormalClosures",
         "ScaleIrreducibility",
         "ScopeOrderFormation",
         "StructuralRecurrence",
@@ -4174,6 +4175,24 @@
       "transitive_pillars": [
         "P1",
         "P2"
+      ],
+      "periphery_deps": []
+    },
+    {
+      "module": "RemainingFormalClosures",
+      "source": "remaining-formal-closures/RemainingFormalClosures.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 6,
+      "direct_pillars": [
+        "P1"
+      ],
+      "transitive_pillars": [
+        "P1"
       ],
       "periphery_deps": []
     }

@@ -296,7 +296,8 @@
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
         "FiniteSampleNonlinearDiscovery",
-        "EvaluativeLegitimacy"
+        "EvaluativeLegitimacy",
+        "RemainingFormalClosures"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -382,7 +383,8 @@
         "EndogenousOrderEscape",
         "MetamathematicalMinimalBasis",
         "FiniteSampleNonlinearDiscovery",
-        "EvaluativeLegitimacy"
+        "EvaluativeLegitimacy",
+        "RemainingFormalClosures"
       ],
       "compat_alias_modules": []
     }
