@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 60,
+  "zero_fan_in_total": 56,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 1,
@@ -1992,7 +1992,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 0,
+      "fan_in": 2,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2022,7 +2022,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2076,7 +2076,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-harmony-society",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -2155,7 +2155,7 @@
       "mathlib": true,
       "role": "transverse-bridge",
       "lens": "T-common-ground",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 8,
       "direct_pillars": [
         "P1",
@@ -2265,6 +2265,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
+        "DaoliL2",
         "OpenOntology",
         "OperationalSpace",
         "ProbabilityCore",
@@ -2450,6 +2451,8 @@
         "P4"
       ],
       "periphery_deps": [
+        "AffectiveAttractors",
+        "CognitiveAttractors",
         "ConstructiveSynthesis",
         "GenerativeViability",
         "OpenConcern",
@@ -2680,7 +2683,8 @@
         "GenerativeViability",
         "OpenConcern",
         "OpenFrontier",
-        "OverlappingBoundaries"
+        "OverlappingBoundaries",
+        "SocietalAllostasis"
       ]
     },
     {
@@ -2779,6 +2783,7 @@
         "P4"
       ],
       "periphery_deps": [
+        "AffectiveAttractors",
         "ConstructiveSynthesis",
         "OpenConcern",
         "OperationalSpace"

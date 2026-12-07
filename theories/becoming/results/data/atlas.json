@@ -78060,8 +78060,16 @@
    "mechanism": {
     "en": "Fixed consumption below renewal builds reserve and keeps headroom reachable; spending exactly the renewal can preserve the floor without opening headroom. Repeatedly raising the consumption reference eventually defeats any finite constant renewal. C1.4 separates these three modes from the same initial state; C6.3 gives the real-valued reserve dichotomy. C1.5 separately shows how rereading only the favoured share sustains a lock while loss accrues."
    },
-   "records": [],
-   "standing": [],
+   "records": [
+    "cognitive-attractors-and-theory-of-mind"
+   ],
+   "standing": [
+    {
+     "record": "cognitive-attractors-and-theory-of-mind",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
    "declarations": [
     "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
     "CognitiveAttractors.desire_loop_locks_when_reading_craving_share",
@@ -78082,9 +78090,17 @@
       "en": "C1.5 requires an alternative loss-responsive update turning past threshold N and an actual scheduled read at r with reads r = true and N <= b + r; its orbit leaves favour at r + 1. It does not prove a return to reserve viability."
      },
      "strength": "sufficient",
-     "records": [],
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
      "source": "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map",
-     "standing": []
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     }
    ],
    "transitions": [
@@ -78097,8 +78113,16 @@
       "CognitiveAttractors.joy_vs_craving_ratchet_three_way_separation",
       "CognitiveAttractorsDynamics.hedonic_ratchet_vs_bounded_sufficiency_dichotomy"
      ],
-     "records": [],
-     "standing": []
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     }
    ],
    "tests": [
@@ -78123,7 +78147,7 @@
     "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
-   "standing_without_record": "argued",
+   "standing_without_record": null,
    "premises": [],
    "uses_between_proofs": {
     "read": 0,
@@ -78160,8 +78184,16 @@
    "mechanism": {
     "en": "Affordable emulation catches up in skill while preserving both reserves. Positive repeated sabotage costs exhaust both reserves; passive resentment does not catch up. Separately, positional utility has the unique dominant effort e* = (1 + beta) / c: equal effort preserves the rank tie while rank weight can push joint consumption beyond renewal. C2.5 and C7.2 distinguish capability growth from positional expenditure."
    },
-   "records": [],
-   "standing": [],
+   "records": [
+    "cognitive-attractors-and-theory-of-mind"
+   ],
+   "standing": [
+    {
+     "record": "cognitive-attractors-and-theory-of-mind",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
    "declarations": [
     "CognitiveAttractors.positional_score_prefers_sabotage_over_mutual_growth",
     "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation",
@@ -78184,8 +78216,16 @@
      "declarations": [
       "CognitiveAttractors.emulation_vs_malicious_envy_three_way_separation"
      ],
-     "records": [],
-     "standing": []
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     },
     {
      "kind": "exact threshold",
@@ -78197,8 +78237,16 @@
       "CognitiveAttractorsDynamics.red_queen_positional_arms_race_dichotomy",
       "CognitiveAttractorsDynamics.concrete_red_queen_phase_transition_witness"
      ],
-     "records": [],
-     "standing": []
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     }
    ],
    "tests": [
@@ -78223,7 +78271,7 @@
     "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
-   "standing_without_record": "argued",
+   "standing_without_record": null,
    "premises": [],
    "uses_between_proofs": {
     "read": 0,
@@ -78262,8 +78310,16 @@
    "mechanism": {
     "en": "Reading a partner can resolve coordination ambiguity, but excessive observation depth costs reserve. In C4.3, affordable inquiry clears false suspicion, passive suspicion leaves the port open without acting, and sealed paranoia closes it; the latter two drain. C8.1 bounds a damped mutual-projection loop, and C8.2 contracts error toward fixed true intent under reality coupling. Separately, C4.4 constructs two equally accurate, ego-viable policies: cooperation preserves the partner while extraction depletes it. Accuracy and ego survival therefore do not entail mutual care."
    },
-   "records": [],
-   "standing": [],
+   "records": [
+    "cognitive-attractors-and-theory-of-mind"
+   ],
+   "standing": [
+    {
+     "record": "cognitive-attractors-and-theory-of-mind",
+     "status": "recorded-checked",
+     "kind": "theorem"
+    }
+   ],
    "declarations": [
     "CognitiveAttractors.tom_nesting_depth_sweet_spot",
     "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation",
@@ -78287,8 +78343,16 @@
      "declarations": [
       "CognitiveAttractors.paranoia_vs_open_inquiry_three_way_separation"
      ],
-     "records": [],
-     "standing": []
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     },
     {
      "kind": "exact threshold",
@@ -78299,8 +78363,16 @@
       "CognitiveAttractorsDynamics.tom_paranoia_spiral_vs_damped_mentalizing_dichotomy",
       "CognitiveAttractorsDynamics.reality_anchored_tom_converges_to_true_intent"
      ],
-     "records": [],
-     "standing": []
+     "records": [
+      "cognitive-attractors-and-theory-of-mind"
+     ],
+     "standing": [
+      {
+       "record": "cognitive-attractors-and-theory-of-mind",
+       "status": "recorded-checked",
+       "kind": "theorem"
+      }
+     ]
     }
    ],
    "tests": [
@@ -78325,7 +78397,7 @@
     "theories/becoming/topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems",
     "papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2"
    ],
-   "standing_without_record": "argued",
+   "standing_without_record": null,
    "premises": [],
    "uses_between_proofs": {
     "read": 0,
