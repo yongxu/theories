@@ -40,7 +40,7 @@
 
 ## 3. Lean 4 形式化脊柱（`ApproxHSMIAndEffectiveQNEC` · `理 ⊢`）
 
-[`ApproxHSMIAndEffectiveQNEC`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean)（工作板条目 [`CFP15`](../../../_process/board/rows/CFP15.md)，`order: 290`）已在 Lean `v4.30.0-rc2`（`-DwarningAsError=true`，`0` 警告，严格标准公理 `["Classical.choice", "Quot.sound", "propext"]`，**`41` 条定理 / `24` 个定义 / `6` 个类型 = `71` 条声明**，**`30/30` `HeadlineContracts.lean`** 全部核验，**`22/22` 反篡改**全部通过：`8` 静态 + `9` 审计/漂移/正控 + `5` 壁垒，**Gate 2/3a/3b/3c/4 `0` 发现**，[`approx-hsmi-effective-qnec-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json) SHA-256 `7ea3d190ef602ed27956cbb24a7172f9ea94c8a2929d5909899372f5602f225c`）下通过全量编译审计：
+[`ApproxHSMIAndEffectiveQNEC`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean)（工作板条目 [`CFP15`](../../../_process/BECOMING-WORKBOARD.md)，`order: 290`）已在 Lean `v4.30.0-rc2`（`-DwarningAsError=true`，`0` 警告，严格标准公理 `["Classical.choice", "Quot.sound", "propext"]`，**`41` 条定理 / `24` 个定义 / `6` 个类型 = `71` 条声明**，**`30/30` `HeadlineContracts.lean`** 全部核验，**`22/22` 反篡改**全部通过：`8` 静态 + `9` 审计/漂移/正控 + `5` 壁垒，**Gate 2/3a/3b/3c/4 `0` 发现**，[`approx-hsmi-effective-qnec-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json) SHA-256 `7ea3d190ef602ed27956cbb24a7172f9ea94c8a2929d5909899372f5602f225c`）下通过全量编译审计：
 
 | 模块 | 已证明条件定理（`#L` 行锚） | 显式反模型与边界壁垒（`#L` 行锚） |
 |---|---|---|
