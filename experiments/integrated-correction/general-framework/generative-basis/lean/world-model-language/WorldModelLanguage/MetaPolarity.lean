@@ -4,8 +4,7 @@ import Becoming.Kernel.Modal
 /-!
 # Meta-Polarity (`升` / `落` / `贯`), Residual Pass-Through, & Cross-Scale Packaging
 
-AI-written zero-axiom (`import Init
-import Becoming.Kernel.Modal`, `[]` axiom profile, `0` `sorry`) module formalizing the
+AI-written zero-axiom (`import Init` + `Becoming.Kernel.Modal`, `[]` axiom profile, `0` `sorry`) module formalizing the
 meta-polarity and cross-scale leg of `World ↔ Neural ↔ Language`:
 
 1. **Shared Foundations (`Section 0`):** Relational invariance (`Closed`, `FiberRel`, `FiberSplit`),
@@ -32,8 +31,7 @@ meta-polarity and cross-scale leg of `World ↔ Neural ↔ Language`:
    and the `[]`-axiom `ThreeLayerWitness`).
 
 Scope note: models discrete finite/recursive state carriers over `Nat`/`Int`/`Bool`; continuous measure
-spaces and ungrounded empirical claims lie outside this `import Init
-import Becoming.Kernel.Modal` module.
+spaces and ungrounded empirical claims lie outside this `Init` + `Becoming.Kernel.Modal` module.
 -/
 
 namespace WorldModelLanguage.MetaPolarity

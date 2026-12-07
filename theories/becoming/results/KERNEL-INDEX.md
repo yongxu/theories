@@ -25,8 +25,8 @@
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
 | `Becoming.Kernel.Modal` | `mother_kernel` | `257` (`27+230`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `104` (`4+100`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.EvaluativeIndependence` | `mother_kernel` | `103` (`5+98`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
-| `Becoming.FinitePrefixFirewall` | `mother_kernel` | `102` (`4+98`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.Viability` | `mother_kernel` | `96` (`11+85`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
 | `Becoming.CoreHelpers` | `mother_kernel` | `68` (`35+33`) | `60` / `65` | `564` | [CoreHelpers.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/CoreHelpers.lean) |
 | `Becoming.Kernel.FiniteCounting` | `mother_kernel` | `60` (`15+45`) | `43` / `56` | `919` | [FiniteCounting.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/FiniteCounting.lean) |
@@ -34,7 +34,7 @@
 | `Becoming.Kernel.DissipativeOpen` | `mother_kernel` | `45` (`10+35`) | `32` / `55` | `705` | [DissipativeOpen.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean) |
 | `Becoming.Witnesses` | `witnesses_and_instances` | `43` (`43+0`) | `0` / `9` | `105` | [Witnesses.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Witnesses.lean) |
 | `Becoming.Prelude` | `mother_kernel` | `42` (`26+16`) | `176` / `185` | `1,351` | [Prelude.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Prelude.lean) |
-| `Becoming.Kernel.Diagonal` | `mother_kernel` | `34` (`6+28`) | `18` / `23` | `182` | [Diagonal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) |
+| `Becoming.Kernel.Diagonal` | `mother_kernel` | `35` (`6+29`) | `18` / `23` | `182` | [Diagonal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean) |
 | `Becoming.Frame` | `mother_kernel` | `33` (`24+9`) | `52` / `76` | `598` | [Frame.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Frame.lean) |
 | `Becoming.Kernel.Enriched` | `mother_kernel` | `33` (`12+21`) | `31` / `51` | `575` | [Enriched.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
 | `Becoming.PremiseRecognition` | `mother_kernel` | `29` (`4+25`) | `75` / `111` | `1,516` | [PremiseRecognition.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PremiseRecognition.lean) |
@@ -52,12 +52,12 @@
 
 ## 3. Extended Domains Summary (`periphery-manifest.json`)
 
-- **Total active modules:** `148` (`106` Mathlib, `42` non-Mathlib)
+- **Total active modules:** `145` (`106` Mathlib, `39` non-Mathlib)
 
 | Layer | Modules |
 |---|---:|
 | `L0-universal` | `1` |
-| `L1-L3-constructive` | `86` |
+| `L1-L3-constructive` | `83` |
 | `L2-continuous` | `16` |
 | `L3-operator` | `4` |
 | `bridges-domain` | `41` |

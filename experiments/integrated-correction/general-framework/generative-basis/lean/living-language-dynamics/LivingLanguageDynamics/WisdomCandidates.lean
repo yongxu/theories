@@ -1,13 +1,14 @@
 import Init
 import Becoming.Kernel.Modal
-import OpenOperatorsFullPicture.FourInsightsGeneral
+import LivingLanguageDynamics.OpenAnalogyRu
+import LivingLanguageDynamics.FourInsightsGeneral
 
 /-!
 # Final Four Wisdom Candidate Operators (`OpenOperatorsFullPicture.WisdomCandidates`)
 
-AI-written (Row `LD3`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.Modal`
-formalization closing the remaining four `FUTURE_LEAN_CANDIDATE` characters from `daoli-glyph-dag.json`:
-**`礼 · 忍 · 刚 · 庸`**:
+AI-written (Row `LD3`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.Modal` formalization closing the remaining four `FUTURE_LEAN_CANDIDATE`
+characters from `daoli-glyph-dag.json`: **`礼 · 忍 · 刚 · 庸`**:
 
 1. **`礼` (Mutual Yield Corridor):**
    - `li_mutual_yield_preserves_corridor` vs `li_unilateral_overreach_collapses_corridor`: shared
@@ -28,6 +29,7 @@ formalization closing the remaining four `FUTURE_LEAN_CANDIDATE` characters from
 namespace OpenOperatorsFullPicture.WisdomCandidates
 
 open Becoming.Kernel.Modal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 open OpenOperatorsFullPicture.FourInsightsGeneral
 
 /-! ## Part 1: `礼` — Mutual Yield Protocol -/

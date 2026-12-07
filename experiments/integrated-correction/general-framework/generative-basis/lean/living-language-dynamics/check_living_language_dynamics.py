@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row LD1 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
+"""Unified Row LD1+LD2+LD3 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
 from __future__ import annotations
 
 import argparse
@@ -26,43 +26,49 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "LivingLanguageDynamics (Row LD1, 0-axiom Init-only L1 constructive package): formalizes "
-    "diachronic living-language dynamics and the open provisional morphism 如 (unmapped_yet in "
-    "daoli-glyph-dag.json) across three modules importing only Init and Becoming.Kernel.*: "
-    "(1) OpenAnalogyRu: four faces of 如 (如同 LaxAnalogy + VSimulation transfer via "
-    "verified_analogy_transfers_gfp, forced-K4 closure refutation via "
-    "forced_k4_closure_breaks_transfer and analogy_forced_k4_refutes_sound_cert, 例如 "
-    "WitnessAnchor counterexample refinement and analogy_refinement_stabilizes_within_rank, "
-    "如果 counterfactual_preserves_actual_isolation, 如何 pathQuery_compose and "
-    "entity_naming_does_not_decide_pathQuery), single-layer diagonal impossibility "
-    "(analogy_closure_diagonal_obstruction via Kernel.Diagonal.gap_unsaid), plus finite-prefix "
-    "non-certification (finite_liru_never_certifies_total_analogy) and ParamIndep evaluative "
-    "independence (ru_analogy_dynamics_not_entails_normative); "
-    "(2) DiachronicDrift: time-varying SlotDisjointAt and LosslessAt "
-    "(slotDisjointAt_iff_losslessAt via exactSummary_iff_fibers), compression advantage "
-    "(chunking_strictly_lowers_ifaceDraw, compositional_over_reserve_vs_chunked_viable), "
-    "semi-transparent mid-drift collision (t0_slotDisjoint_holds vs t1_drift_refutes_closed_cert), "
-    "and irreversible SEVERED T2 drain vs ReversibleChunk premise-invalidation unfreezing "
-    "(irreversible_chunk_drains_after_shift, reversible_chunk_survives_shift) bounded by "
-    "unfreeze_overhead_wall; "
-    "(3) CoLexicalization: two-layer lexicon and contravariant AnchorStep preservation "
-    "(anchorStep_preserves_exactSummary), three-way diachronic separation "
-    "(frozen_lexicon_suffocates_under_shift, unanchored_drift_breaks_alignment_and_drains, "
-    "counterexample_split_is_arbiter_free, forced_splitBy_eliminates_collision_and_preserves_anchor, "
-    "anchored_overlay_splitBy_viable), competing-clocks delay horizon "
-    "(delayed_counterexample_breaches_horizon), plus finite-prefix non-certification "
-    "(colex_finite_agreement_never_certifies_alignment) and ParamIndep evaluative independence "
-    "(colex_dynamics_not_entails_normative_unity). "
+    "LivingLanguageDynamics (Unified Rows LD1+LD2+LD3, 0-axiom Init-only L1 constructive package): "
+    "formalizes diachronic living-language dynamics and open provisional morphism 如 (unmapped_yet in "
+    "daoli-glyph-dag.json), Route A discovery loop (疑·试·竟·虽/却), Route B phase-arrow kinematics "
+    "(未·待·渐·顿·兆·迹), their coupled engine, parameter-general four insights, perspective-shift "
+    "operators (我/己·汝/你·他/彼·主/客), and final wisdom candidates (礼·忍·刚·庸) across nine submodules "
+    "importing only Init and Becoming.Kernel.*: "
+    "(1) OpenAnalogyRu: four faces of 如 (如同 LaxAnalogy + VSimulation transfer, forced-K4 refutation, "
+    "例如 WitnessAnchor refinement, 如果 counterfactual isolation, 如何 pathQuery), diagonal impossibility "
+    "(analogy_closure_diagonal_obstruction), single canonical ltBool* helper, plus 验 ⊭ / 独 ⊭; "
+    "(2) DiachronicDrift: SlotDisjointAt/LosslessAt, chunking compression advantage, semi-transparent "
+    "drift collision, and SEVERED T2 drain vs ReversibleChunk bounded by unfreeze_overhead_wall; "
+    "(3) CoLexicalization: AnchorStep preservation, three-way diachronic separation, arbiter-free "
+    "counterexample splitBy, delayed_counterexample_breaches_horizon, plus 验 ⊭ / 独 ⊭; "
+    "(4) DiscoveryLoop: Doubtful fiber split vs negation (doubt_is_not_negation), premature closure "
+    "refutation, bounded informative probing vs blind drain, DefeasibleRule override, surprise "
+    "refinement and rank stabilization, self-oracle diagonal obstruction, plus 验 ⊭ / 独 ⊭; "
+    "(5) PhaseArrow: NotYetAt temporal openness, gated wait horizon, gradual vs abrupt collapse, "
+    "precursor intervention, monotonic scar hysteresis, plus 验 ⊭ / 独 ⊭; "
+    "(6) CoupledEngine: precursor_triggers_doubt_before_flip, proactive scar-free vs reactive scarred "
+    "adaptation, probe_delay_beyond_lead_forces_scar, plus 验 ⊭ / 独 ⊭; "
+    "(7) FourInsightsGeneral: parameter-general 兆↔疑 duality/anti-flattening, surface-equal/"
+    "history-split fragility, competing_clocks_exact_threshold, double-open 如×未 pillar, plus 验 ⊭ / 独 ⊭; "
+    "(8) PerspectiveShift: self-only blindness to third-party scars, dialogue counterpart witness, "
+    "revocable delegation vs irrevocable capture, role-swap break, plus 验 ⊭ / 独 ⊭; "
+    "(9) WisdomCandidates: mutual yield (礼), brittle rigidity (刚) vs elastic tolerance (忍) and "
+    "overload rupture, moderate recurrent corridor (庸) vs extreme overshoot, plus 验 ⊭ / 独 ⊭. "
     "Not proved and outside this package (Rule 2 limitations): empirical correspondence between "
-    "discrete analogy/drift/co-lexicalization models and historical natural-language corpora or "
-    "deployed LLM lexicons; eternal absence of hidden FiberSplit from finite agreement prefixes "
-    "(NEVER_CERTIFIED_BY_FINITE_LOGS); or deriving normative values from dynamical viability."
+    "discrete analogy/drift/discovery/phase/perspective/stress models and historical corpora, "
+    "biological resilience curves, neural grokking, or deployed LLM logs; eternal freedom from hidden "
+    "FiberSplit, surprise, scars, or rupture from finite observation prefixes "
+    "(NEVER_CERTIFIED_BY_FINITE_LOGS); or deriving normative duties from dynamical viability."
 )
 
 MODULES = [
     ("LivingLanguageDynamics.OpenAnalogyRu", "living-language-dynamics/LivingLanguageDynamics/OpenAnalogyRu.lean"),
     ("LivingLanguageDynamics.DiachronicDrift", "living-language-dynamics/LivingLanguageDynamics/DiachronicDrift.lean"),
     ("LivingLanguageDynamics.CoLexicalization", "living-language-dynamics/LivingLanguageDynamics/CoLexicalization.lean"),
+    ("LivingLanguageDynamics.DiscoveryLoop", "living-language-dynamics/LivingLanguageDynamics/DiscoveryLoop.lean"),
+    ("LivingLanguageDynamics.PhaseArrow", "living-language-dynamics/LivingLanguageDynamics/PhaseArrow.lean"),
+    ("LivingLanguageDynamics.CoupledEngine", "living-language-dynamics/LivingLanguageDynamics/CoupledEngine.lean"),
+    ("LivingLanguageDynamics.FourInsightsGeneral", "living-language-dynamics/LivingLanguageDynamics/FourInsightsGeneral.lean"),
+    ("LivingLanguageDynamics.PerspectiveShift", "living-language-dynamics/LivingLanguageDynamics/PerspectiveShift.lean"),
+    ("LivingLanguageDynamics.WisdomCandidates", "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean"),
     ("LivingLanguageDynamics", "living-language-dynamics/LivingLanguageDynamics.lean"),
 ]
 
@@ -75,6 +81,12 @@ ALLOWED_IMPORTS = frozenset({
     "LivingLanguageDynamics.OpenAnalogyRu",
     "LivingLanguageDynamics.DiachronicDrift",
     "LivingLanguageDynamics.CoLexicalization",
+    "LivingLanguageDynamics.DiscoveryLoop",
+    "LivingLanguageDynamics.PhaseArrow",
+    "LivingLanguageDynamics.CoupledEngine",
+    "LivingLanguageDynamics.FourInsightsGeneral",
+    "LivingLanguageDynamics.PerspectiveShift",
+    "LivingLanguageDynamics.WisdomCandidates",
 })
 
 REQUIRED_HEADLINE_THEOREMS = (
@@ -104,6 +116,63 @@ REQUIRED_HEADLINE_THEOREMS = (
     "LivingLanguageDynamics.CoLexicalization.delayed_counterexample_breaches_horizon",
     "LivingLanguageDynamics.CoLexicalization.colex_finite_agreement_never_certifies_alignment",
     "LivingLanguageDynamics.CoLexicalization.colex_dynamics_not_entails_normative_unity",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.doubt_is_not_negation",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.premature_closure_refutes_sound_cert",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.suspension_preserves_settled_safety",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.bounded_probe_resolves_doubt_within_headroom",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.probe_headroom_wall",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.uninformative_probe_drains_without_resolving",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.monotonic_implication_breaks_under_exception",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.concessive_override_consistent_and_separates",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.surprise_triggers_rule_refinement",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_cycle_stabilizes_within_rank",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_self_oracle_diagonal_obstruction",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.finite_trials_never_certify_no_surprise",
+    "DiscoveryAndPhaseOperators.DiscoveryLoop.discovery_dynamics_not_entails_normative",
+    "DiscoveryAndPhaseOperators.PhaseArrow.notYet_strictly_weaker_than_never",
+    "DiscoveryAndPhaseOperators.PhaseArrow.gated_wait_succeeds_before_depletion",
+    "DiscoveryAndPhaseOperators.PhaseArrow.late_readiness_breaches_wait_horizon",
+    "DiscoveryAndPhaseOperators.PhaseArrow.gradual_accumulation_invariant_below_threshold",
+    "DiscoveryAndPhaseOperators.PhaseArrow.abrupt_phase_flip_at_threshold",
+    "DiscoveryAndPhaseOperators.PhaseArrow.precursor_window_enables_intervention",
+    "DiscoveryAndPhaseOperators.PhaseArrow.missing_precursor_or_insufficient_lead_collapses",
+    "DiscoveryAndPhaseOperators.PhaseArrow.scar_monotone_along_reach",
+    "DiscoveryAndPhaseOperators.PhaseArrow.surface_restoration_does_not_erase_trace",
+    "DiscoveryAndPhaseOperators.PhaseArrow.calm_prefix_never_certifies_no_phase_flip",
+    "DiscoveryAndPhaseOperators.PhaseArrow.phase_arrow_dynamics_not_entails_normative",
+    "DiscoveryAndPhaseOperators.CoupledEngine.precursor_triggers_doubt_before_flip",
+    "DiscoveryAndPhaseOperators.CoupledEngine.proactive_probe_avoids_scar_and_survives",
+    "DiscoveryAndPhaseOperators.CoupledEngine.reactive_surprise_refines_with_irreversible_scar",
+    "DiscoveryAndPhaseOperators.CoupledEngine.proactive_vs_reactive_scar_separation",
+    "DiscoveryAndPhaseOperators.CoupledEngine.probe_delay_beyond_lead_forces_scar",
+    "DiscoveryAndPhaseOperators.CoupledEngine.coupled_finite_calm_never_certifies_safety",
+    "DiscoveryAndPhaseOperators.CoupledEngine.coupled_engine_not_entails_normative",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.precursor_implies_coarse_doubt",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.flattening_doubt_blinds_precursor",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.residual_channel_restores_precursor_separation",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.future_accuracy_blind_to_scar_bifurcation",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.scar_strictly_lowers_secondary_threshold",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.competing_clocks_exact_threshold",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.closing_either_ru_or_wei_refutes_soundness",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.double_open_ru_wei_preserves_soundness",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_finite_prefix_undecided",
+    "OpenOperatorsFullPicture.FourInsightsGeneral.four_insights_not_entails_normative",
+    "OpenOperatorsFullPicture.PerspectiveShift.self_only_readout_blind_to_thirdParty_scar",
+    "OpenOperatorsFullPicture.PerspectiveShift.dialogue_counterpart_exposes_self_blindspot",
+    "OpenOperatorsFullPicture.PerspectiveShift.revocable_delegation_preserves_principal_horizon",
+    "OpenOperatorsFullPicture.PerspectiveShift.irrevocable_capture_drains_principal_and_scars_thirdParty",
+    "OpenOperatorsFullPicture.PerspectiveShift.asymmetric_scar_dumping_fails_role_swap",
+    "OpenOperatorsFullPicture.PerspectiveShift.perspective_finite_harmony_never_certifies_no_external_scar",
+    "OpenOperatorsFullPicture.PerspectiveShift.perspective_dynamics_not_entails_normative",
+    "OpenOperatorsFullPicture.WisdomCandidates.li_mutual_yield_preserves_corridor",
+    "OpenOperatorsFullPicture.WisdomCandidates.li_unilateral_overreach_collapses_corridor",
+    "OpenOperatorsFullPicture.WisdomCandidates.gang_zero_yield_snaps_above_rigid_cap",
+    "OpenOperatorsFullPicture.WisdomCandidates.ren_elastic_window_absorbs_transient_overload",
+    "OpenOperatorsFullPicture.WisdomCandidates.ren_overload_beyond_slack_collapses",
+    "OpenOperatorsFullPicture.WisdomCandidates.yong_moderate_step_stays_in_band_forever",
+    "OpenOperatorsFullPicture.WisdomCandidates.extreme_step_overshoots_band_wall",
+    "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_finite_calm_never_certifies_eternal_margin",
+    "OpenOperatorsFullPicture.WisdomCandidates.wisdom_candidates_dynamics_not_entails_normative",
 )
 
 MARKET_WORDS = frozenset({

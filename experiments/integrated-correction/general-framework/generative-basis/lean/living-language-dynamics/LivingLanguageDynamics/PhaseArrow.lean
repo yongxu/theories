@@ -1,12 +1,13 @@
 import Init
 import Becoming.Kernel.Modal
-import DiscoveryAndPhaseOperators.DiscoveryLoop
+import LivingLanguageDynamics.OpenAnalogyRu
+import LivingLanguageDynamics.DiscoveryLoop
 
 /-!
 # Phase Transition & Time Arrow Operators (`DiscoveryAndPhaseOperators.PhaseArrow`)
 
-AI-written (Row `LD2`, 7 December 2026). Pure `0`-axiom (`[]`), `Init` + `Becoming.Kernel.Modal`
-formalization of Route B (**`未 · 待 · 渐 · 顿 · 兆 · 迹`**):
+AI-written (Row `LD2`, unified into `LivingLanguageDynamics` 7 December 2026). Pure `0`-axiom (`[]`),
+`Init` + `Becoming.Kernel.Modal` formalization of Route B (**`未 · 待 · 渐 · 顿 · 兆 · 迹`**):
 
 1. **`未` (`NotYetAt`) & `待` (`GatedWait`):**
    - Formalizes `NotYetAt` as time-indexed open negation (`未 ≠ 永无`, `notYet_strictly_weaker_than_never`)
@@ -30,6 +31,7 @@ formalization of Route B (**`未 · 待 · 渐 · 顿 · 兆 · 迹`**):
 namespace DiscoveryAndPhaseOperators.PhaseArrow
 
 open Becoming.Kernel.Modal
+open LivingLanguageDynamics.OpenAnalogyRu (ltBool ltBool_of_lt ltBool_self ltBool_false_of_le)
 open DiscoveryAndPhaseOperators.DiscoveryLoop
 
 /-! ## Part 1: `未` (Open Time-Indexed Negation) & `待` (Gated Wait Horizon) -/

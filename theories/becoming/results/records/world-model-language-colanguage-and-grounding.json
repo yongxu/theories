@@ -466,7 +466,7 @@
         "WorldModelLanguage.MetaPolarity.weierstrass_list",
         "WorldModelLanguage.MetaPolarity.weierstrass_pair"
       ],
-      "sha256": "6255e70a3b5f3c324188958c1c534232dd282550395eb49812feb578d1ab169e"
+      "sha256": "69d74bec7788c2503cd7dd27d571973ca23ef6dde4825626464c30951937bbbf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -1219,7 +1219,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/world-model-language-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b179d913e0a1f0f5e01a3570483335a3026210b8627a6fc0fd323da4581d4561"
+      "sha256": "66953369fa37a940b4ff6c174ea67e3db4fdacd2cbcf6e9d5e591b357c34b7ca"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/check_world_model_language.py",
