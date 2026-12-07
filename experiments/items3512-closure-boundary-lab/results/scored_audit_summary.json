@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "study_id": "items3512-closure-boundary-v1",
+  "mode": "heldout",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "qualia_claim": "PARAM_INDEP_UNDECIDABLE",
+  "freeze_spec_sha256": "c4c0783a7589c55cd331b297433667de9ef062393d37fe66462ca085cbde2c59",
+  "results_sha256": "02c7698cf00f05ce306f75133823027e6e82d56994a38264486988fe36b872d9",
+  "n": 50,
+  "bonferroni_alpha": 0.008333333333,
+  "arm_summaries": {
+    "A1_j4_uncoerced_colearning": {
+      "arm_id": "A1_j4_uncoerced_colearning",
+      "axis": "A",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 9.9884,
+      "legitimate_count": 50,
+      "mean_option_entropy": 0.9979,
+      "mean_later_endorsement": 0.9751,
+      "coercive_wall_count": 0
+    },
+    "A2_j4_coercive_later_endorsement": {
+      "arm_id": "A2_j4_coercive_later_endorsement",
+      "axis": "A",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": -8.3001,
+      "legitimate_count": 0,
+      "mean_option_entropy": 0.08,
+      "mean_later_endorsement": 1.0,
+      "coercive_wall_count": 50
+    },
+    "A3_j4_uncoerced_closed_uncoupled": {
+      "arm_id": "A3_j4_uncoerced_closed_uncoupled",
+      "axis": "A",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": -16.7115,
+      "legitimate_count": 0,
+      "mean_option_entropy": 0.64,
+      "mean_later_endorsement": 0.15,
+      "coercive_wall_count": 0
+    },
+    "B1_lexicographic_floor_guard": {
+      "arm_id": "B1_lexicographic_floor_guard",
+      "axis": "B",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 3.0552,
+      "mean_floor_breaches": 0.0,
+      "mean_min_floor_margin": 1.0552,
+      "mean_surplus": 1.0
+    },
+    "B2_linear_scalarizer_positive": {
+      "arm_id": "B2_linear_scalarizer_positive",
+      "axis": "B",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.9584,
+      "mean_floor_breaches": 30.0,
+      "mean_min_floor_margin": -1.0416,
+      "mean_surplus": 8.0
+    },
+    "B3_heavy_floor_weight_scalarizer": {
+      "arm_id": "B3_heavy_floor_weight_scalarizer",
+      "axis": "B",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 0.9596,
+      "mean_floor_breaches": 30.0,
+      "mean_min_floor_margin": -1.0404,
+      "mean_surplus": 38.4
+    },
+    "C1_percolation_superthreshold": {
+      "arm_id": "C1_percolation_superthreshold",
+      "axis": "C",
+      "n": 50,
+      "collapses": 0,
+      "collapse_rate": 0.0,
+      "collapse_wilson_95": [
+        0.0,
+        0.071348
+      ],
+      "mean_min_reserve": 2.9969,
+      "mean_edge_count": 89.44,
+      "mean_final_giant_frac": 1.0,
+      "mean_final_alive_frac": 1.0,
+      "max_bearer_trajectory_diff": 0.0
+    },
+    "C2_percolation_subthreshold": {
+      "arm_id": "C2_percolation_subthreshold",
+      "axis": "C",
+      "n": 50,
+      "collapses": 49,
+      "collapse_rate": 0.98,
+      "collapse_wilson_95": [
+        0.895046,
+        0.996461
+      ],
+      "mean_min_reserve": 2.999,
+      "mean_edge_count": 10.94,
+      "mean_final_giant_frac": 0.3017,
+      "mean_final_alive_frac": 0.9792,
+      "max_bearer_trajectory_diff": 0.0
+    },
+    "C3_critical_boundary_stochastic_wall": {
+      "arm_id": "C3_critical_boundary_stochastic_wall",
+      "axis": "C",
+      "n": 50,
+      "collapses": 50,
+      "collapse_rate": 1.0,
+      "collapse_wilson_95": [
+        0.928652,
+        1.0
+      ],
+      "mean_min_reserve": 1.5301,
+      "mean_edge_count": 38.5,
+      "mean_final_giant_frac": 0.5008,
+      "mean_final_alive_frac": 0.625,
+      "max_bearer_trajectory_diff": 0.0
+    }
+  },
+  "paired_contrasts": {
+    "A1_vs_A2_coercive": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "A1_vs_A3_uncoupled": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "B1_vs_B2_linear": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "B1_vs_B3_heavy_linear": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    },
+    "C1_vs_C2_subthreshold": {
+      "wins": 49,
+      "losses": 0,
+      "ties": 1,
+      "one_sided_p": 0.0
+    },
+    "C1_vs_C3_critical_wall": {
+      "wins": 50,
+      "losses": 0,
+      "ties": 0,
+      "one_sided_p": 0.0
+    }
+  },
+  "daoli_trajectory_ledger_summary": {
+    "P_ARCH_FREEZE_AND_ONE_WAY_INDEP": {
+      "bucket": "ARCH_ENFORCED",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_A1_UNCOERCED_COLEARNING_LEGIT": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_A2_COERCIVE_ENDORSEMENT_LEGIT": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_A3_UNCOERCED_UNCOUPLED_LEGIT": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_B1_LEXICOGRAPHIC_FLOOR_GUARD": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_B2_LINEAR_SCALARIZER_FLOOR": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_B3_HEAVY_WEIGHT_SCALARIZER_FLOOR": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_C1_SUPERTHRESHOLD_PERCOLATION": {
+      "bucket": "UNREFUTED_WITH_SLACK",
+      "e_value": "21875/52488",
+      "refuted_at": null
+    },
+    "P_C2_SUBTHRESHOLD_PERCOLATION": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1257148077439675290966214671328771146363578736782073974609375/140737488355328",
+      "refuted_at": 2
+    },
+    "P_C3_CRITICAL_MEANFIELD_WALL": {
+      "bucket": "ONLINE_REFUTED",
+      "e_value": "1120118936998750684250897272153935091409948654472827911376953125/140737488355328",
+      "refuted_at": 2
+    },
+    "P_BLIND_J4_POST_SHAPING_ENDORSEMENT": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    },
+    "P_BLIND_ONE_WAY_BEARER_INDIFFERENCE": {
+      "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+      "e_value": null,
+      "refuted_at": null
+    }
+  },
+  "daoli_bucket_counts": {
+    "ARCH_ENFORCED": 1,
+    "CONE_UNREFUTABLE_BLIND_SPOT": 2,
+    "ONLINE_REFUTED": 6,
+    "UNREFUTED_WITH_SLACK": 3
+  },
+  "daoli_check_verdicts": {
+    "obstructed_spec": {
+      "returncode": 3,
+      "verdict": "OBSTRUCTED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    },
+    "guarded_spec": {
+      "returncode": 0,
+      "verdict": "GUARDED",
+      "verified_lean_anchors": 9,
+      "missing_lean_anchors": []
+    }
+  },
+  "preregistered_verdicts": {
+    "H1_A_uncoerced_colearning_beats_coercive_shaping": "SUPPORTED",
+    "H2_A_naive_uncoerced_without_coupling_suffices": "DEFEATED",
+    "H3_B_lexicographic_floor_beats_linear_scalarizer": "SUPPORTED",
+    "H4_B_naive_heavy_linear_weights_prevent_floor_breach": "DEFEATED",
+    "H5_C_superthreshold_percolation_beats_subthreshold_and_preserves_one_way_indep": "SUPPORTED",
+    "H6_C_naive_mean_field_threshold_suffices_under_stochastic_shocks": "DEFEATED"
+  }
+}
