@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-08T13:05:00+00:00",
+  "reviewed_at_utc": "2026-12-08T14:54:15+00:00",
   "statement": {
-    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 6 modules (98 theorems, 83 defs, 15 types, 196 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying model-internal Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; V_sim absorbing approximate seat invariance vs. supercritical tube escape; and PluralHarmonicNexus fixing four directional inversions via AmbientUnfolding (not indexed by any locus by construction, with definitional reindexing invariance) proved unexhausted by any locus finite stage or quotient merging separated indices, plural Σ-of-loci origins vs. origin-erasing monistic collapse, three-way separation of asymmetric one-sided capture vs. collusive uniformity vs. substrate-coupled plural coupling (reading S.replenish - S.extResidual) maintaining model-internal Modal.Gfp and beating every fixed substrate-blind policy (activeNeed + extResidual; necessity under time-varying residual alone remains unmapped_yet), and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain and FinitePrefixFirewall non-certification (验 ⊭)."
+    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 7 modules (111 theorems, 113 defs, 19 types, 243 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying model-internal Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; V_sim absorbing approximate seat invariance vs. supercritical tube escape; PluralHarmonicNexus fixing four directional inversions via AmbientUnfolding (not indexed by any locus by construction, with definitional reindexing invariance) proved unexhausted by any locus finite stage or quotient merging separated indices, plural Σ-of-loci origins vs. origin-erasing monistic collapse, three-way separation of asymmetric one-sided capture vs. collusive uniformity vs. substrate-coupled plural coupling (reading S.replenish - S.extResidual) maintaining model-internal Modal.Gfp and beating every fixed substrate-blind policy (activeNeed + extResidual; necessity under time-varying residual alone remains unmapped_yet), and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain and FinitePrefixFirewall non-certification (验 ⊭); and PluralFoundations (PHN2) proving difference prior to quotient equivalence (异 prior to 同), irreducible plurality exceeding homogeneous multiplicity ≥ 2, plural sight without a common coarsest summary (和见 vs. 同见), recurring blindness (蔽) and finer shift (迁) at every diagonal unfolding stage, heterogeneous public counterpart (公) preceding solitary self-sight (见理) via widening_refines_separates, and dual finite-prefix / parameter-independence boundaries (验 ⊭, 独 ⊭)."
   },
   "laws": [
     {
@@ -77,11 +77,22 @@
         "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
         "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
       ]
+    },
+    {
+      "en": "Five plural-foundations direction fixes and dual boundaries (BipolarOpenTower.PluralFoundations, Init 0-ax): proves difference precedes local quotient equivalence (exact readout over Phn2DiffState broken by coarsening via InvarianceLayer.exactReadout_iff_rel_respects and restored by refining), irreducible 2-origin plurality (PluralLoci Bool) strictly separates from any homogeneous multiplicity ≥ 2 failing together under a single shock, two finite incomparable observers obsA and obsB on a 3-state world admit no common coarsest adequate summary (and every uniform Bool summary has a FiberSplit) while complementary cross-reading preserves joint viability, diagonal blindness (蔽) and strictly finer shift (迁) recur at every stage along Becoming.Kernel.Diagonal.Unfolds, solitary self-sight fails via FiberSplit while pairing with heterogeneous public counterpart strictly refines equivalence via widening_refines_separates and admits exact readout, and both FinitePrefixFirewall (验 ⊭) and ParamIndep.cannot_entail (独 ⊭) hold on the plural-foundations constructions (phn2_difference_prior_to_quotient_equivalence, phn2_plurality_exceeds_homogeneous_multiplicity, phn2_plural_sight_without_common_coarsest_summary, phn2_blindness_and_shift_recur_at_every_stage, phn2_public_counterpart_precedes_self_sight, phn2_plural_foundations_dual_boundaries).",
+      "declarations": [
+        "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
+        "BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity",
+        "BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary",
+        "BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage",
+        "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight",
+        "BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 6 modules (98 theorems, 83 defs, 15 types, 196 total declarations)."
+      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 7 modules (111 theorems, 113 defs, 19 types, 243 total declarations)."
     },
     {
       "en": "Discrete bipolar cone and tube theorems assume explicit four-wall envelope headroom, neutral/zero-dissipation conditions for group slices, and absorbing gain bounds for approximate seat invariance."
@@ -126,6 +137,12 @@
       "detail": {
         "en": "monistic_collapse_creates_fiber_split, monistic_collapse_breaks_plural_viability, solipsistic_agency_drains_shared_substrate, and uniform_consensus_without_residual_drains exhibit fiber splits, collapsed uniform-policy failures, solipsistic substrate drain, and collusive uniform consensus drain or starvation."
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean",
+      "detail": {
+        "en": "phn2_coarsening_breaks_exact_readout, phn2_homogeneous_pair_fails_together, phn2_uniform_bool_quotient_splits, phn2_public_counterpart_precedes_self_sight, and phn2_plural_foundations_dual_boundaries witness coarsened fiber splits, homogeneous multiplicity collapse under shock, absence of a common coarsest adequate summary, solitary self-sight blindspot, and delayed blind-prefix refutation."
+      }
     }
   ],
   "standard_boundaries": [
@@ -137,7 +154,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261208T130448.667310Z): 6 modules, 98 theorems, 83 defs, 15 types (196 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261208T145415.208644Z): 7 modules, 111 theorems, 113 defs, 19 types (243 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
   },
   "correspondence": {
     "en": "Formalizes the discrete Init-only bipolar open-system tower (Carrier / Dissipative / Invariance / Mutual Renewal), unified four-wall cone, V4 group-slice limit, and absorbing V_sim tube documented in BIPOLAR-OPEN-TOWER.md and BIPOLAR-OPEN-TOWER.zh.md."
@@ -152,7 +169,10 @@
     "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
     "BipolarOpenTower.tower_leaves_external_stance_open",
     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
-    "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open"
+    "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+    "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
+    "BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary",
+    "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight"
   ],
   "dependencies": [
     {
@@ -169,7 +189,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "cab69155f35986d2f1b8932845ecaba65e077a03376cac5327613f1009dada28"
+      "sha256": "dfaa8d3a01a45eb029d18d125de5fc364010cda97844499aa9f0e5c411c48a00"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
@@ -248,20 +268,33 @@
       "sha256": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
+        "BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity",
+        "BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary",
+        "BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage",
+        "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight",
+        "BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries"
+      ],
+      "sha256": "27f7076fae63090e1e77860467d4771451ed095077ad9d929df39abff0b086b9"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e32f7265ce7b648a34239c76fc35f3e7cee5b2d302a44b1e216250c5a32d0ee0"
+      "sha256": "8b37be1a5fb4267a3a8cff6ab083f74528a270c591dfaa17defbb39362a5986f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/check_bipolar_open_tower.py",
       "role": "integration",
-      "sha256": "742689572ef521a7d9e9150fcad983b4679d264e36357ba9b2e126dba2546f8a"
+      "sha256": "d89a99b443009539ce274f0401a927db3fb3aa769724eb6647174cdfb07bb7de"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/test_bipolar_open_tower_tampers.py",
       "role": "provenance",
-      "sha256": "17ba4ad3845bf607ec41c8955f8bbedd191852223f611af9da475443e72bf069"
+      "sha256": "808044438fe3ceaff7382f0b6cf87786e47bf129ef74d0f58e02fe8a3d0c4934"
     },
     {
       "path": "experiments/bipolar-open-tower-trial/run_trial.py",
@@ -316,6 +349,13 @@
       "sha256_pointer": "/source_sha256/BipolarOpenTower.PluralHarmonicNexus",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.PluralFoundations",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
@@ -324,6 +364,9 @@
     },
     {
       "en": "2026-12-08: Added PluralHarmonicNexus module (30 theorems, 31 defs, 5 types) correcting four directional inversions (by-construction unindexed AmbientUnfolding proved unexhausted by finite stages or separating quotients, Σ-of-loci PluralLoci vs. origin-erasing collapse, Three-Way Separation with substrate-coupled phnHarmonicDraw beating fixed substrate-blind policies, PluralStances + conditional non-drain + FinitePrefixFirewall 验 ⊭; time-varying residual necessity and 神->和 remain unmapped_yet). AI-written."
+    },
+    {
+      "en": "2026-12-08 (Row PHN2): Added PluralFoundations module (13 theorems, 30 defs, 4 types) formalizing difference prior to quotient equivalence, irreducible plurality exceeding homogeneous multiplicity ≥ 2, plural sight without a common coarsest summary, recurring blindness and shift at every diagonal stage, public counterpart preceding solitary self-sight, and dual boundaries (验 ⊭, 独 ⊭). AI-written."
     }
   ]
 }

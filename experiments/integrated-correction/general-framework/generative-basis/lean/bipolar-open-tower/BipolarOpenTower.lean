@@ -3,6 +3,7 @@ import BipolarOpenTower.GroupSliceDegeneration
 import BipolarOpenTower.ApproximateSeatInvariance
 import BipolarOpenTower.FourWallUnifiedCone
 import BipolarOpenTower.PluralHarmonicNexus
+import BipolarOpenTower.PluralFoundations
 
 /-!
 # BipolarOpenTower — Root Barrel (`L1-L3-constructive`, `0` axioms)
@@ -36,6 +37,13 @@ zero `propext`, zero `Classical.choice`, zero `Quot.sound`) unifying:
   responsive coupling `灵` preserving `Modal.Gfp`), and plural external stances (`PluralStances I`)
   across `独 ⊭` with conditional non-drain (`plural_nexus_leaves_each_stance_open`,
   `harmonic_coexistence_refutes_one_way_drain`).
+- `BipolarOpenTower.PluralFoundations`: five plural-foundations fixes (`PHN2`): difference prior
+  to quotient equivalence (`phn2_difference_prior_to_quotient_equivalence`), irreducible plurality
+  exceeding homogeneous multiplicity `≥ 2` (`phn2_plurality_exceeds_homogeneous_multiplicity`),
+  plural sight without a common coarsest summary (`phn2_plural_sight_without_common_coarsest_summary`),
+  recurring blindness and shift at every diagonal stage (`phn2_blindness_and_shift_recur_at_every_stage`),
+  public counterpart preceding solitary self-sight (`phn2_public_counterpart_precedes_self_sight`),
+  and dual boundaries `验 ⊭` / `独 ⊭` (`phn2_plural_foundations_dual_boundaries`).
 
 What is not proved and outside this package (`AGENTS.md` Rule 2 limitations): empirical satisfaction
 of tower, group-slice, `VSimulation`, or four-wall premises on physical, biological, or neural-network

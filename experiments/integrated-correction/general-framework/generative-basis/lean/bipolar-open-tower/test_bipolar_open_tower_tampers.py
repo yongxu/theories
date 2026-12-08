@@ -128,6 +128,19 @@ def run_all_controls(
         res = cbot.compile_and_audit(tdir, lean_bin, becoming_oleans)
         results["tamper_plural_nexus_market_word_rejected"] = "passed" if res["errors"] else "failed: market word comment accepted"
 
+    # 9. Tamper H: inject `native_decide` into PluralFoundations.lean (must be rejected).
+    with tempfile.TemporaryDirectory(prefix="bot1_tamper_plural_foundations_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        pf = tdir / "BipolarOpenTower" / "PluralFoundations.lean"
+        pf.write_text(
+            pf.read_text(encoding="utf-8")
+            + "\nnamespace BipolarOpenTower.PluralFoundations\ntheorem phn2_tamper_native_decide : True := by native_decide\nend BipolarOpenTower.PluralFoundations\n",
+            encoding="utf-8",
+        )
+        res = cbot.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_plural_foundations_native_decide_rejected"] = "passed" if res["errors"] else "failed: native_decide accepted"
+
     return results
 
 
