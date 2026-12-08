@@ -1,13 +1,13 @@
 # 止戈与屠龙者：斗争中寻路与免于自锁的完整道理
 
-[English](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [智慧最小核](../daoli/WISDOM-KERNEL.zh.md) · [实证检验](../../../TESTS.md) · [原话存录](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
+[English](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [元吸引子总论 `meta-attractor`](../../meta-attractor/README.md) · [元吸引子跨线对照](../results/atlas/crosswalk/meta-attractor.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [智慧最小核](../daoli/WISDOM-KERNEL.zh.md) · [实证检验](../../../TESTS.md) · [原话存录](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
 
 > **核心命题：**
 > 1. **没有 `向〔生〕` 的立场选择，`武` 只会导向 `霸权自锁` 或 `同归于尽`（`独 ⊭`）。**
 > 2. **一旦选定“既要护住当下不被吞噬，又要护住未来依然敞开（`向〔生〕`）”，那么在真实对抗动力学与跨尺度纠错边界的共同夹击下，`武` 必须且只能长成「止戈」的形状——能打赢、能收手、不入国、可重开。**
 > 3. **让杀了恶龙的勇者不变成恶龙，靠的不是战后“自觉”，而是从开战第一天起就把 `AirGapCut` 写隔离、默认自动日落、独立残差通道、功权分离与可退出机制结构性地钉在斗争框架里。**
 
-本篇把 [策略斗争全图谱（`SD1` / 推进中的 `SD2`）](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md)、[第六章古典文本·武与止戈](../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md#L577)、[`StoppingConflictCore`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean)、[`CoalitionBasinDynamics`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean)、[`CoAlignmentAndNonSovereignMirror`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) 与 [`GrandCoAlignmentSpine`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean) 在**道理层**完整打通，回答三个核心问题：**为何 `武` 不会自动走向 `止戈`？为何 `向〔生〕` 把 `武` 压成 `止戈`？以及怎样让屠龙者不变成恶龙？**
+本篇把 [策略斗争全图谱（`SD1` + `SD2` + `SD4`）](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md)、[元吸引子（`meta-attractor`）](../../meta-attractor/README.md)、[`MetaAttractorAndStoppingHalberdBridge`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean)、[第六章古典文本·武与止戈](../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md#L577)、[`StoppingConflictCore`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean)、[`CoalitionBasinDynamics`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean)、[`CoAlignmentAndNonSovereignMirror`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) 与 [`GrandCoAlignmentSpine`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean) 在**道理层与零公理形式层**完整打通，回答三个核心问题：**为何 `武` 不会自动走向 `止戈`？为何 `向〔生〕` 把 `武` 压成 `止戈`？以及怎样从结构上接通并破除 `meta-attractor`（让屠龙者不变成恶龙）？**
 
 ---
 
@@ -18,7 +18,7 @@
 1. **字源史与价值读法必须分开（[06-CLASSICAL-TEXTS.md](../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md#L577)）：**
    古文字中「止」本为足形，「武」是持戈而行；“止戈为武”出自《左传》宣公十二年楚庄王之语，是关系与价值的重读（“夫文，止戈为武”），而非字形本义。即便楚庄王的原文框架也仍停留在“保大、定功、安民、和众、丰财”的权力霸业语境里（因此第六章记为`相分`）——他自己紧接着就说“犹有晋在，焉得定功”：当双方都以“高于其余一切”为目标时，一次战胜只是截断，不是环的闭合，两个相对位置追求者无法一起静止。
 2. **战时选择压力的内生引力是“恶龙化”，不是“止戈”：**
-   在生死存亡的高压对抗中，环境选择往往偏爱“极速集权、封闭异议、把非常手段常态化”的一方，因为慢速的民意复核与纠错在短期交锋中显得笨重。`SD2` 在 `EndogenousVictorSelectionAndSpineBridge` 中形式化了这一机制（`wartime_selection_endogenously_erodes_error_channel` 与 `endogenous_dragon_capture_from_survival_selection`；并在实验台 `H-SD8` 实测中观察到危机选择使纠错权重连续萎缩并导致战后冲击崩盘）：**只要战时优化可以直接改写纠错通道，打赢恶龙的过程本身就会把勇者内生塑造成新的自盲恶龙。**
+   在生死存亡的高压对抗中，环境选择往往偏爱“极速集权、封闭异议、把非常手段常态化”的一方，因为慢速的民意复核与纠错在短期交锋中显得笨重。`SD2` 在 `EndogenousVictorSelectionAndSpineBridge` 中形式化了这一机制（`wartime_selection_endogenously_erodes_error_channel` 与 `endogenous_dragon_capture_from_survival_selection`；并在实验台 `H-SD8` 实测中观察到危机选择使纠错权重连续萎缩并导致战后冲击崩盘），而 `SD4` 在 [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean) 中直接将其证明为 Becoming 主干 `Becoming.RuleCapture` / `Becoming.ClosedCapture` 的精确实例：**只要战时优化可以直接改写纠错通道，打赢恶龙的过程本身就会把勇者内生塑造成新的自盲恶龙（二阶元吸引子）。**
 3. **律义之界（`独 ⊭` / `ParamIndep`）：**
    纯动力学规律永远推不出“胜者应当收兵”（[`VictoryWithoutSelfCapture.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) 中的 `strategic_win_rate_not_entails_normative_good`）。懂得如何联合、集中兵力、消耗、威慑或避免自锁，只说明“某类结构导致某类后果”；为什么还要在能彻底吞并或无限统摄时选择收手、护住后来者，只能由 [`THEWAY.md`](../../../THEWAY.md) 中公开的 `向〔生〕` 立场来承担，绝不能伪装成物理或博弈必然律。
 
@@ -117,14 +117,36 @@
 
 ---
 
-## 五、全仓接榫索引
+## 五、与元吸引子（`meta-attractor`）的形式化接榫（`SD4`）
+
+这套「武 → 止戈」与六重防异化结构并不是孤立的新模块，而是正中 [元吸引子总论（`theories/meta-attractor/README.md`）](../../meta-attractor/README.md) 与 [元吸引子跨线对照（`crosswalk/meta-attractor.md`）](../results/atlas/crosswalk/meta-attractor.md) 最深的那颗核心钉子——并在 [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean) 中完成了全套 `0`-公理 `Init`-only Lean 4 形式化接榫：
+
+1. **“恶龙”本身就是元吸引子的二阶捕获回路（`wartime_suppression_instantiates_rule_capture_lock`、`unshielded_victor_is_closed_capture_meta_attractor`）：**
+   一轮对抗的胜者（`suppressWeight` 占优）拿走下一轮规则改写权（$\gamma = (\partial F / \partial \sigma)(\partial G / \partial x) > 0$），在形式上直接实例化 `Becoming.RuleCapture` 的共享–规则单调锁，并接入 `Becoming.ClosedCapture.lock_outlives_loss`（未读损失无限累积仍锁死，直至战后基底跌穿 `floor`）。
+2. **“屠龙者变恶龙”直接回答 `meta-attractor` 线头号悬案（`科举 → 八股` / Claim 142）：**
+   [`crosswalk/meta-attractor.md#cx-ma-anti-attractor`](../results/atlas/crosswalk/meta-attractor.md#cx-ma-anti-attractor) 将“成功的反吸引子按构造自己也会变成元吸引子”标为最严峻的未解自毁案例。`SD4` 形式化了精确的二分边界：
+   - 若反吸引子的规则读取仍由自身被选份额单调塑造（`ClosedCapture.readers_uniform_locks`）或在临界质量以上从被选载体抽取读者（`DrawnShaping.drawn_locks`），则按构造锁成新元吸引子（`self_reading_counter_attractor_becomes_meta_attractor`）；
+   - 唯有能力上可偏向他者（`RuleCapture.Alternating.never_locked`）且规则读入接通外部累积损失（`ClosedCapture.turned_by_loss`），才能脱离自锁（`non_self_reading_counter_rule_escapes_lock`）。
+3. **狭窄之门与六重防线逐一对应 `meta-attractor` 底层判准：**
+   - `narrow_gate_wu_to_zhige_separation`：左绝壁（无防卫 / 亡国投降 / 孤立被逐个击破）与右绝壁（冷酷触发战争 / 敌我二元 / 例外穿刺 / 双边毁灭 / 战时内生自锁）把活路压成唯一「止戈」窄门。
+   - **方法 1（`method1_airgap_severs_rule_rewrite`）**：用 `AirGapCut` 切断 $\partial G / \partial x > 0$，同时明示写隔离不足以单独阻挡说服性视角收缩（`airgap_does_not_prevent_mirror_epistemic_steering`）。
+   - **方法 2（`method2_sunset_beats_read_in_time_deadline`）**：把 `CutAt` 倒置默认自动日落直接对准 `Becoming.ReadInTime.deadline`（一旦拖过截止期限，即便他者后来读到损失也已太迟）。
+   - **方法 3（`method3_independent_loss_channel_unlocks_closed_capture`）**：用物质独立残差通道与质询暂停（`inquiry_hold_preserves_openFuture`、`grounded_residual_channel_prevents_steering_without_sovereignty`）破除 `ClosedCapture`，响应 `crosswalk/meta-attractor.md` 物质独立性与可回应性（Answerability）要求。
+   - **方法 4（`method4_merit_decoupling_prevents_winner_take_all_lock`）**：形式化 Ren 2024-07-28 游戏定律——把战功写入统治权必经 `RuleCapture.favouring_locks` 锁死；把战功结算在独立的 `honorLedger`（《老子》“长而不宰”），规则保持向外部损失翻转（回应 First Separation）。
+   - **方法 5（`method5_dismantling_chokepoints_restores_exit_and_plurality`）**：拆除战后退出咽喉垄断，使分叉与脱离维持在 `floor` 之上，配对 `plural_coexistence_separates_from_uniform_capture`。
+   - **方法 6（`method6_non_sovereign_mirror_and_dual_boundaries`）+ 守门人诚实封顶**：拒绝“良善反吸引子/AI 主权取代旧恶龙”（`benevolent_sovereign_destroys_human_agency_and_open_future`），将辅助智能锁死在 `NonSovereignMirror`，并用 `meta_attractor_zhige_finite_prefix_never_certifies`（`验 ⊭`：没有任何静态守门制度能签发永恒安全证书）与 `meta_attractor_zhige_mechanics_not_entails_orientation`（`独 ⊭`）收尾。
+
+---
+
+## 六、全仓接榫索引
 
 - **原话与生成起点：** [`2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md`](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
-- **策略动力学全图谱（`SD1` / `SD2`）：** [`STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md`](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [`strategic-struggle-coalition-and-asymmetric-games.md`](../results/records/strategic-struggle-coalition-and-asymmetric-games.md)
+- **策略动力学全图谱（`SD1` + `SD2` + `SD4`）：** [`STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md`](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [`strategic-struggle-coalition-and-asymmetric-games.md`](../results/records/strategic-struggle-coalition-and-asymmetric-games.md)
+- **元吸引子诊断与跨线对照：** [`theories/meta-attractor/README.md`](../../meta-attractor/README.md) · [`crosswalk/meta-attractor.md`](../results/atlas/crosswalk/meta-attractor.md) · [`02-MAP.md` §9](../chapters/02-MAP.md#capture)
 - **公开伦理立场（`向〔生〕`）：** [`THEWAY.md`](../../../THEWAY.md)
 - **古典与现代形式锚点：**
   - 古典原典辨析：[`06-CLASSICAL-TEXTS.md#L577`](../../../theories/becoming/chapters/06-CLASSICAL-TEXTS.md#L577)（武与止戈）
   - 止戈三方分离与防敌我二元：[`StoppingConflictCore.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean) · [`ObservableInquiryAndException.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean)
   - 临界联盟与可退出性：[`CoalitionBasinDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/CoalitionBasinDynamics.lean)
-  - 胜者防自锁与战略博弈核心：[`VictoryWithoutSelfCapture.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) · [`ReflexiveEpistemicGame.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean)（及 `SD2` 推进中的 `EndogenousVictorSelectionAndSpineBridge` 等四模块）
+  - 胜者防自锁与元吸引子形式总桥（`SD1` + `SD2` + `SD4`）：[`VictoryWithoutSelfCapture.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) · [`EndogenousVictorSelectionAndSpineBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean) · [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean)
   - 非主权镜面与大统一脊梁：[`CoAlignmentAndNonSovereignMirror.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean) · [`GrandCoAlignmentSpine.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean) · [`WISDOM-KERNEL.zh.md`](../daoli/WISDOM-KERNEL.zh.md)

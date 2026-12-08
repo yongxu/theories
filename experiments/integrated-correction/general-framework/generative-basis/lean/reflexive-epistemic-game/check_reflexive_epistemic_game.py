@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2`: 11 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`: 12 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -95,12 +95,12 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2`) "
-    "across eleven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2 + SD4`) "
+    "across twelve zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
     "`BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, "
     "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, "
     "`MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, "
-    "`EndogenousVictorSelectionAndSpineBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
+    "`EndogenousVictorSelectionAndSpineBridge`, `MetaAttractorAndStoppingHalberdBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
     "Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
     "(L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), "
     "refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors "
@@ -151,6 +151,18 @@ SCOPE = (
     "`endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, "
     "`strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, "
     "`strategic_bridge_not_entails`). "
+    "Row SD4 formalizes the Meta-Attractor ↔ `武 -> 止戈` & Six-Method Anti-Capture bridge: wartime "
+    "suppression as `RuleCapture`/`ClosedCapture` (`wartime_suppression_instantiates_rule_capture_lock`, "
+    "`unshielded_victor_is_closed_capture_meta_attractor`), the `科举 -> 八股` anti-attractor dichotomy "
+    "(`self_reading_counter_attractor_becomes_meta_attractor`, `non_self_reading_counter_rule_escapes_lock`), "
+    "narrow-gate separation (`narrow_gate_wu_to_zhige_separation`), all six anti-capture methods "
+    "(`method1_airgap_severs_rule_rewrite`, `method2_sunset_beats_read_in_time_deadline`, "
+    "`method3_independent_loss_channel_unlocks_closed_capture`, "
+    "`method4_merit_decoupling_prevents_winner_take_all_lock`, "
+    "`method5_dismantling_chokepoints_restores_exit_and_plurality`, "
+    "`method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test closure "
+    "(`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`, "
+    "`meta_attractor_zhige_mechanics_not_entails_orientation`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -350,6 +362,27 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.wartime_suppression_instantiates_rule_capture_lock",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.unshielded_victor_is_closed_capture_meta_attractor",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.self_reading_counter_attractor_becomes_meta_attractor",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.non_self_reading_counter_rule_escapes_lock",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.narrow_gate_wu_to_zhige_separation",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method1_airgap_severs_rule_rewrite",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method2_sunset_beats_read_in_time_deadline",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method3_independent_loss_channel_unlocks_closed_capture",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method4_merit_decoupling_prevents_winner_take_all_lock",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method5_dismantling_chokepoints_restores_exit_and_plurality",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.method6_non_sovereign_mirror_and_dual_boundaries",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_master_bridge_canonical",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_finite_prefix_never_certifies",
+            "ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge.meta_attractor_zhige_mechanics_not_entails_orientation",
+        }),
+    },
+    {
         "mod": "ReflexiveEpistemicGame",
         "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
         "layer": "L1",
@@ -511,6 +544,7 @@ PREDEP_L1_MODULES = (
     ("PolyTimeOversight.DelegatedVerification", "polytime-oversight/PolyTimeOversight/DelegatedVerification.lean"),
     ("AlignmentFrontiers.WriteGraphAndCausalCommit", "alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean"),
     ("AlignmentLimits.CoAlignmentAndNonSovereignMirror", "alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean"),
+    ("OverlappingBoundaries.ObservableInquiryAndException", "overlapping-boundaries/OverlappingBoundaries/ObservableInquiryAndException.lean"),
 )
 
 
@@ -546,6 +580,14 @@ def _ensure_predep_oleans(shared_dir: Path, extra_lean_paths: list[Path]) -> Non
         require(src.exists(), f"Missing upstream L1 dependency {src}")
         olean_path = shared_dir.joinpath(*parts).with_suffix(".olean")
         olean_path.parent.mkdir(parents=True, exist_ok=True)
+        if build_lib is not None:
+            pkg_build_dir = build_lib / parts[0]
+            if pkg_build_dir.is_dir():
+                for sib in pkg_build_dir.iterdir():
+                    if sib.suffix == ".olean":
+                        dst = olean_path.parent / sib.name
+                        if not dst.exists():
+                            dst.symlink_to(sib)
         lp = ":".join(str(p) for p in [shared_dir, *extra_lean_paths])
         comp = run_lean_cmd(["-o", str(olean_path), str(src)], extra_lean_path=Path(lp))
         require(
@@ -949,7 +991,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1+SD1+SD2",
+        "row": "RB1+SD1+SD2+SD4",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

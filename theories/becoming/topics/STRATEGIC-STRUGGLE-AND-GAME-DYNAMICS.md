@@ -58,9 +58,9 @@ In prior repository passes (`r-dynamics-physics-complexity`, `r-relational-self-
 
 ---
 
-## 4. Modern Strategic Game Theory & Formal Lean Bridges (`理 ⊢`: 8 Modules in `ReflexiveEpistemicGame`)
+## 4. Modern Strategic Game Theory & Formal Lean Bridges (`理 ⊢`: 9 Modules in `ReflexiveEpistemicGame`)
 
-Building inside [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) (`0` axioms, `Init`-only, zero `Mathlib`/`UniversalKernel`), four `SD1` modules (`CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`) and four deep-water `SD2` modules (`SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`) reuse `Becoming.Kernel.Modal`, `Becoming.DeadlineCore`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.RelativePosition`, `Becoming.OpenGames`, and `AlignmentFrontiers.WriteGraphAndCausalCommit`:
+Building inside [`ReflexiveEpistemicGame`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) (`0` axioms, `Init`-only, zero `Mathlib`/`UniversalKernel`; unified 12-submodule + root receipt: `624` authored theorems / `1940` authored declarations), four `SD1` modules (`CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`), four deep-water `SD2` modules (`SequentialCoalitionAndBargaining`, `MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, `EndogenousVictorSelectionAndSpineBridge`), and the `SD4` Meta-Attractor ↔ `Stopping the Halberd` bridge module (`MetaAttractorAndStoppingHalberdBridge`) reuse `Becoming.Kernel.Modal`, `Becoming.DeadlineCore`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Becoming.RelativePosition`, `Becoming.OpenGames`, `Becoming.{RuleCapture,ClosedCapture,RuleShaping,DrawnShaping,ReadInTime}`, `OverlappingBoundaries.{StoppingConflictCore,ObservableInquiryAndException}`, and `AlignmentFrontiers.WriteGraphAndCausalCommit`:
 
 ### `SD1` Foundation Modules (4 Submodules)
 1. **`CoalitionAndUnitedFront.lean`** (`17` authored theorems / `52` kernel entries / `105` kernel defs): *Hezong* blocking threshold (`hezong_blocks_hegemon_iff`, `individual_vulnerability_vs_hezong`), *Lianheng* split (`lianheng_bribe_breaks_coalition_iff`), 3-party cooperative core (`coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), stylized United Front load dominance (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), and `独 ⊭` by construction (`coalition_dominance_not_entails_orientation`).
@@ -85,6 +85,12 @@ Building inside [`ReflexiveEpistemicGame`](../../../experiments/integrated-corre
    - `AirGapCut`-shielded post-cut sunset & residual rescue (`shielded_sunset_channel_escapes_endogenous_capture`) preserving both crisis survival and post-victory error-channel reopening.
    - Carrier-independent bridge (`StrategicAlignmentCarrier`, `StrategicStruggleAlignmentBridge`, `strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_param_indep`, `strategic_bridge_not_entails`).
 
+### `SD4` Meta-Attractor ↔ `武 → 止戈` Bridge Module (9th Strategic Submodule)
+9. **`MetaAttractorAndStoppingHalberdBridge.lean`** (`83` authored theorems / `91` authored defs):
+   - **The Dragon = Second-Order Meta-Attractor (`RuleCapture` + `ClosedCapture`):** `wartime_suppression_instantiates_rule_capture_lock` and `unshielded_victor_is_closed_capture_meta_attractor` lift wartime selection atrophy directly onto `Becoming.RuleCapture` and `Becoming.ClosedCapture.lock_outlives_loss`.
+   - **Anti-Attractor Self-Undermining Dichotomy (`科举 → 八股`, Claim 142):** `self_reading_counter_attractor_becomes_meta_attractor` (`ClosedCapture.readers_uniform_locks` + `DrawnShaping.drawn_locks`) contrasted against `non_self_reading_counter_rule_escapes_lock` (`RuleCapture.Alternating.never_locked` + `ClosedCapture.turned_by_loss`).
+   - **Narrow Gate & All Six Structural Anti-Capture Methods:** `narrow_gate_wu_to_zhige_separation` closes both left ("no `武`") and right ("unbounded `武`") cliffs; `method1_airgap_severs_rule_rewrite` through `method6_non_sovereign_mirror_and_dual_boundaries` formalize write isolation, `CutAt` sunset before `Becoming.ReadInTime.deadline`, shielded external loss channels, Ren's 2024-07-28 merit–sovereignty decoupling law, chokepoint dismantling for real exitability, and `NonSovereignMirror` + Guardian-Test `验 ⊭`/`独 ⊭` closure (`meta_attractor_zhige_master_bridge_canonical`).
+
 ---
 
 ## 5. Connecting `SD1 + SD2` to `CoAlignmentGrandUnification` & Mainline Fronts
@@ -99,6 +105,7 @@ Building inside [`ReflexiveEpistemicGame`](../../../experiments/integrated-corre
 2. **Mainline Documentation, Lenses & Cross-Tradition Wisdom (`公 ⇄`):**
    - **Collectives & Institutional Open Items:** Grounds the five positional endgames and coalition transition barriers opened in [`05-COLLECTIVES.md`](../chapters/05-COLLECTIVES.md#open);
    - **Front Doors & Living Lenses:** Linked from [`START-HERE.md`](START-HERE.md) / [`START-HERE.zh.md`](START-HERE.zh.md) and indexed in [`LIVING-LENSES.md`](../LIVING-LENSES.md) across `L-align` (adversarial oversight, `AirGapCut`, runtime guards) and `L-harmony-society` (multi-party deterrence, coalition stability, and ceasefire/reopening);
+   - **Meta-Attractor & `止戈` Synthesis (`SD3 + SD4`):** Connects directly via [`MetaAttractorAndStoppingHalberdBridge.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MetaAttractorAndStoppingHalberdBridge.lean) and [`STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md`](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) to [the Meta-Attractor treatise](../../meta-attractor/README.md) and [its crosswalk](../results/atlas/crosswalk/meta-attractor.md);
    - **Cross-Tradition Wisdom Store (`r-sd1-strategic-struggle`):** Audited end-to-end under `PROCESS.md` v7 (`27/27` sayings, `38` links, blind Round 1 & Round 2 second-reader checks recorded under `results/wisdom/checks/`).
 
 ---
