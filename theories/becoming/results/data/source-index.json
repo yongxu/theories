@@ -13903,6 +13903,44 @@
         "tools/daoli.py"
       ]
     },
+    "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.md": {
+      "title": "Dynamic Cut Reconfiguration (`域 <-> 我`) & Five Full-Picture Frontiers (`UnificationFrontiers`, Row `UF2`)",
+      "local_links": [
+        "README.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/dynamic-cut-full-picture-lab/README.md",
+        "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+        "experiments/dynamic-cut-full-picture-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+        "papers/dynamic-cut-and-full-picture-frontiers/paper-en.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.zh.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
+      ]
+    },
+    "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.zh.md": {
+      "title": "动态切口双向重构（`域 <-> 我`）与完整版图五大前沿（`UnificationFrontiers`，看板行 `UF2`）",
+      "local_links": [
+        "README.zh.md",
+        "TERMINOLOGY.md",
+        "THEWAY.md",
+        "experiments/dynamic-cut-full-picture-lab/README.md",
+        "experiments/dynamic-cut-full-picture-lab/RESULTS.json",
+        "experiments/dynamic-cut-full-picture-lab/RESULTS.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/DynamicCutCore.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+        "papers/dynamic-cut-and-full-picture-frontiers/paper-zh.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.md",
+        "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
+      ]
+    },
     "theories/becoming/topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md": {
       "title": "World ↔ Model: Endogenous Modeling — Representation, Learning, Training & Language (`Pillar II` · `Row WM1`)",
       "local_links": [
@@ -15824,9 +15862,11 @@
         "experiments/unification-frontiers-lab/README.md",
         "experiments/unification-frontiers-lab/RESULTS.json",
         "experiments/unification-frontiers-lab/run_trial.py",
+        "papers/dynamic-cut-and-full-picture-frontiers/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.md",
         "theories/becoming/KERNEL.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.md",
+        "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.zh.md"
       ]
     },
@@ -15841,9 +15881,11 @@
         "experiments/unification-frontiers-lab/README.md",
         "experiments/unification-frontiers-lab/RESULTS.json",
         "experiments/unification-frontiers-lab/run_trial.py",
+        "papers/dynamic-cut-and-full-picture-frontiers/README.md",
         "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
         "theories/becoming/KERNEL.zh.md",
         "theories/becoming/topics/BIPOLAR-OPEN-TOWER.zh.md",
+        "theories/becoming/topics/DYNAMIC-CUT-AND-FIVE-FRONTIERS.zh.md",
         "theories/becoming/topics/UNIFICATION-FRONTIERS.md"
       ]
     },

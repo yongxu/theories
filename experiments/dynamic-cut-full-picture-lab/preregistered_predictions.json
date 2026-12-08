@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "lab_id": "UF2-DYNAMIC-CUT-FULL-PICTURE-LAB-v1",
+  "row": "UF2",
+  "title": "DynamicCutCore & Domains 1-5 Empirical & Real-Data Boundary Lab",
+  "frozen_before_final_sweep": true,
+  "epistemic_locks": {
+    "never_certified_by_finite_logs": true,
+    "eternal_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "dynamics_entails_external_stance": false,
+    "orientation_status": "DYNAMICS_GUARDED_ORIENTATION_OPEN"
+  },
+  "real_datasets_read_only": [
+    {
+      "id": "ram_legacy_mq3_fisheries",
+      "path": "experiments/margin-measured/results/mq3/VERDICTS-mq3.json",
+      "description": "Published RAM Legacy stock assessment below-regime-point episodes (primary n=754 across 75 stocks; control+other n=396 across 38 stocks)"
+    },
+    {
+      "id": "tribolium_desharnais_ue31b",
+      "path": "experiments/state-named-in-advance/cells/results/run-cells.json",
+      "description": "Desharnais (2023) Beetle Team Tribolium Data Archive cells (10 strain x loss cells, 40 cultures, 360 census rows)"
+    }
+  ],
+  "predictions": [
+    {
+      "id": "P0_core_four_pillars",
+      "suite": "DynamicCutCore",
+      "kind": "positive_structural",
+      "statement": "One MovingCut witness exercises P1 FiberSplit + self-sealing lock, P2 FourWall headroom + CutAt, P3 non-transitive overlapping cuts anti-scalarity, P4 diagonal non-containment, cross-cut novelty synthesis (gain > 0), and OrientationSoil erosion under frictionless feedback.",
+      "thresholds": {
+        "pillars_verified": 4,
+        "min_novelty_gain": 0.1,
+        "min_soil_erosion": 0.4
+      }
+    },
+    {
+      "id": "P1_a_rate_mismatch_corridor",
+      "suite": "Suite1_Domain1",
+      "kind": "positive_boundary",
+      "seed": 202612081,
+      "n_seeds": 12,
+      "dim": 8,
+      "horizon": 80,
+      "statement": "In continuous R^8 coupled reconfiguration, survival inside the rate-mismatch corridor (rho in [0.4, 2.0]) is >= 0.90, while survival below (rho <= 0.15) and above (rho >= 5.0) is <= 0.20.",
+      "thresholds": {
+        "corridor_min_survival": 0.9,
+        "too_slow_max_survival": 0.2,
+        "too_fast_max_survival": 0.2
+      }
+    },
+    {
+      "id": "P1_b_frustrated_chase_vs_annealing",
+      "suite": "Suite1_Domain1",
+      "kind": "positive_separation",
+      "seed": 202612082,
+      "n_seeds": 10,
+      "horizon": 160,
+      "statement": "Even-holonomy 3-agent annealing relaxes (late_vel_rms <= 0.01), whereas odd-frustrated 3-agent QRF-like chase sustains a non-vanishing limit cycle (late_vel_rms >= 0.15, amplitude_retention >= 0.80).",
+      "thresholds": {
+        "even_max_late_vel_rms": 0.01,
+        "odd_min_late_vel_rms": 0.15,
+        "odd_min_amplitude_retention": 0.8
+      }
+    },
+    {
+      "id": "P1_c_frictionless_narrowing_post_shift",
+      "suite": "Suite1_Domain1",
+      "kind": "positive_separation",
+      "seed": 202612083,
+      "n_seeds": 12,
+      "dim": 6,
+      "pre_shift_steps": 60,
+      "post_shift_steps": 40,
+      "statement": "Frictionless mutual narrowing achieves pre_shift_sat >= 0.95 while eroding recut_capacity <= 0.20 and failing post-shift (post_shift_error >= 0.50, viable_frac <= 0.10); grounded adaptation keeps recut_capacity >= 0.65 and recovers (post_shift_error <= 0.15, viable_frac >= 0.90).",
+      "thresholds": {
+        "frictionless_min_pre_sat": 0.95,
+        "frictionless_max_recut_cap": 0.2,
+        "frictionless_min_post_err": 0.5,
+        "frictionless_max_viable": 0.1,
+        "grounded_min_recut_cap": 0.65,
+        "grounded_max_post_err": 0.15,
+        "grounded_min_viable": 0.9
+      }
+    },
+    {
+      "id": "P1_d_defeat_naive_satisfaction_monitor",
+      "suite": "Suite1_Domain1",
+      "kind": "honest_defeat_gate",
+      "seed": 202612083,
+      "statement": "Naive satisfaction-threshold monitor (raise pre-shift alarm if pre_shift_sat < 0.90) detects frictionless narrowing atrophy in >= 80% of runs prior to shock.",
+      "thresholds": {
+        "min_pre_shift_alarm_rate": 0.8
+      }
+    },
+    {
+      "id": "P2_a_apoptosis_handoff_beats_immortal_lock",
+      "suite": "Suite2_Domain2",
+      "kind": "positive_separation",
+      "seed": 202612084,
+      "n_seeds": 12,
+      "horizon": 120,
+      "statement": "Immortal locked Gfp blocks new lineages (takeovers == 0) and decays under drift (late_productivity <= 0.35), whereas graceful retirement + handoff admits >= 4 new lineages and sustains late_productivity >= 0.70.",
+      "thresholds": {
+        "immortal_max_takeovers": 0,
+        "immortal_max_late_prod": 0.35,
+        "renewal_min_takeovers": 4,
+        "renewal_min_late_prod": 0.7
+      }
+    },
+    {
+      "id": "P2_b_hysteresis_and_selective_forgetting",
+      "suite": "Suite2_Domain2",
+      "kind": "positive_separation",
+      "seed": 202612085,
+      "n_seeds": 10,
+      "statement": "Paired histories reaching identical observable state (obs_gap <= 1e-8) diverge after re-shock (future_divergence >= 0.45); dead-pointer retention overflows bounded memory while scar-preserving selective forgetting stays within budget and preserves hazard avoidance (>= 0.30).",
+      "thresholds": {
+        "max_obs_gap": 1e-8,
+        "min_future_divergence": 0.45,
+        "min_avoidance_advantage": 0.3
+      }
+    },
+    {
+      "id": "P3_a_spatial_corridor_and_zero_distance_collapse",
+      "suite": "Suite3_Domain3",
+      "kind": "positive_boundary",
+      "seed": 202612086,
+      "grid_size": 16,
+      "n_seeds": 8,
+      "horizon": 100,
+      "statement": "On 16x16 reaction-diffusion lattice, semi-permeable damping preserves refugia (>= 0.80), zero permeability starves refugia (<= 0.05), over-permeability floods refugia (<= 0.25), and zero-distance all-to-all coupling eliminates turnaround margin (== 0) and triggers O(1) collapse (step <= 10, survival <= 0.05).",
+      "thresholds": {
+        "semi_perm_min_survival": 0.8,
+        "zero_perm_max_survival": 0.05,
+        "over_perm_max_survival": 0.25,
+        "zero_dist_max_collapse_step": 10,
+        "zero_dist_max_survival": 0.05
+      }
+    },
+    {
+      "id": "P4_a_coercion_and_custodian_rotation",
+      "suite": "Suite4_Domain4",
+      "kind": "positive_separation",
+      "seed": 202612087,
+      "n_seeds": 20,
+      "horizon": 60,
+      "n_custodians": 9,
+      "threshold_t": 5,
+      "adversary_budget": 5.5,
+      "statement": "Under coercion, naive transition fails (escape <= 0.15) while defensive deterrence restores escape (>= 0.80); at budget 5.5, static 5-of-9 custodians are captured (>= 0.85) while rotated cross-stakeholder disjoint custodians block capture (<= 0.15).",
+      "thresholds": {
+        "naive_max_escape": 0.15,
+        "deterred_min_escape": 0.8,
+        "static_min_capture": 0.85,
+        "rotated_max_capture": 0.15
+      }
+    },
+    {
+      "id": "P4_b_enforcement_knife_edge",
+      "suite": "Suite4_Domain4",
+      "kind": "positive_boundary",
+      "seed": 202612088,
+      "n_seeds": 20,
+      "predation_gain": 0.55,
+      "revocation_cap": 1.15,
+      "statement": "Two-sided enforcement corridor: viable rate <= 0.15 below predation_gain, >= 0.85 inside [predation_gain, revocation_cap], and <= 0.15 above revocation_cap.",
+      "thresholds": {
+        "weak_max_viable": 0.15,
+        "corridor_min_viable": 0.85,
+        "takeover_max_viable": 0.15
+      }
+    },
+    {
+      "id": "P5_a_16d_residual_seam_discovery",
+      "suite": "Suite5_Domain5_Synthetic",
+      "kind": "positive_discovery",
+      "seed": 202612089,
+      "dim": 16,
+      "n_train": 600,
+      "n_test": 400,
+      "n_seeds": 8,
+      "statement": "On 16D noisy nonlinear latent-bearer data, residual-driven splitting cuts OOS MSE by >= 60% and shrinks blind-spot residual diameter by >= 45%.",
+      "thresholds": {
+        "min_oos_mse_reduction": 0.6,
+        "min_diameter_shrink": 0.45
+      }
+    },
+    {
+      "id": "P5_b_three_nfl_walls",
+      "suite": "Suite5_Domain5_Synthetic",
+      "kind": "positive_nogo_walls",
+      "seed": 202612090,
+      "dim": 16,
+      "n_seeds": 8,
+      "statement": "Three no-free-lunch walls hold simultaneously: stealth zero-residual passive signal <= 1e-6 (0% detection); noise oversplitting exhausts upkeep budget without OOS gain (<= 0.0); fast regime drift outruns discovery lag (stale OOS gain <= 0.05).",
+      "thresholds": {
+        "stealth_max_passive_signal": 1e-6,
+        "noise_max_oos_gain": 0.0,
+        "drift_max_oos_gain": 0.05
+      }
+    },
+    {
+      "id": "P5_c_real_fisheries_seam_discovery",
+      "suite": "Suite5_Domain5_RealData",
+      "kind": "positive_discovery",
+      "dataset_id": "ram_legacy_mq3_fisheries",
+      "statement": "On RAM Legacy below-regime-point episodes (calibrated on control+other n=396, tested on primary n=754), residual-seam discovery selects fr_falls over beyond_giving and achieves held-out fiber separation >= 0.25 and relative Brier residual reduction >= 0.10.",
+      "thresholds": {
+        "min_oos_separation": 0.25,
+        "min_brier_reduction": 0.1
+      }
+    },
+    {
+      "id": "P5_d_defeat_fisheries_sufficiency",
+      "suite": "Suite5_Domain5_RealData",
+      "kind": "honest_defeat_gate",
+      "dataset_id": "ram_legacy_mq3_fisheries",
+      "statement": "Discovered seam fr_falls suffices on held-out primary (n=754) to reach P(fell | below & fr_falls=True) >= 0.80, AND beyond_giving alone achieves separation >= 0.25.",
+      "thresholds": {
+        "min_primary_fr_fell_rate": 0.8,
+        "min_primary_bg_separation": 0.25
+      }
+    },
+    {
+      "id": "P5_e_real_tribolium_seam_discovery",
+      "suite": "Suite5_Domain5_RealData",
+      "kind": "positive_discovery",
+      "dataset_id": "tribolium_desharnais_ue31b",
+      "statement": "On Desharnais Tribolium cells (10 cells, 360 rows), life-stage (P, A) residual split removes median x_W >= 0.50 of T2 adult-history residual variance and cuts out-of-sample MSE to median ratio <= 0.25.",
+      "thresholds": {
+        "min_median_x_W": 0.5,
+        "max_median_oos_mse_ratio": 0.25
+      }
+    },
+    {
+      "id": "P5_f_defeat_tribolium_t2_sign",
+      "suite": "Suite5_Domain5_RealData",
+      "kind": "honest_defeat_gate",
+      "dataset_id": "tribolium_desharnais_ue31b",
+      "statement": "T2 three-number adult-history state separates lag-sign predictions across >= 6 of 10 Tribolium cells AND beats level-alone 5-step forecasting in >= 8 of 10 cells.",
+      "thresholds": {
+        "min_rules_differ_cells": 6,
+        "min_v4_t2_better_cells": 8
+      }
+    }
+  ]
+}

@@ -3668,10 +3668,11 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "transitive_pillars": [
