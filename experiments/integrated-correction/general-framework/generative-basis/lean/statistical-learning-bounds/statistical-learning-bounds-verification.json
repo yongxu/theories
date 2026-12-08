@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "utc": "20261208T211037.152804Z",
+  "utc": "20261208T224747.299816Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "StatisticalLearningBounds",
   "python_optimize": true,
   "tampers_checked": true,
-  "tamper_count": 33,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T211037.152804Z",
+  "tamper_count": 39,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224747.299816Z",
   "bridge_module": "StatisticalLearningBounds",
   "compile_order": [
     "Becoming.Prelude",
@@ -244,6 +244,82 @@
     "StatisticalLearningBounds.NagarajanKolterWall",
     "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting",
     "StatisticalLearningBounds.AttentionTrainingAndICL",
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag",
+    "ProbabilityCore.RelativeEntropyDPI",
+    "ProbabilityCore",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall",
+    "Becoming.LinearGluing",
+    "Becoming.FieldElimination",
+    "Becoming.Gluing",
+    "ProjectionAudit.Core",
+    "OverlapGapGluing.LocalGlobalGluing",
+    "OverlapGapGluing.OverlapGapCore",
+    "ScaleRenormalization.RenormalizationCore",
+    "OverlapGapGluing.ApproxGluingCore",
+    "Becoming.StandpointReports",
+    "ComplexityBarriers.PolymorphismAndReductions",
+    "OverlapGapGluing.XorSatJumpWall",
+    "QuantumOperatorLayer.QuantumOperatorBase",
+    "QuantumOperatorLayer.PartialTrace",
+    "QuantumOperatorLayer.BellBlindness",
+    "CompositionalDepth.KarchmerWigderson",
+    "OverlapGapGluing.QuantumLocalStabilityAndDepth",
+    "OperationalSpace.WillemsDissipative",
+    "ScaleRenormalization.AxisRotationAndDuality",
+    "ScaleRenormalization.PhaseTransitionAndRG",
+    "OverlapGapGluing.ApproximateGluingOplaxRG",
+    "OverlapGapGluing",
+    "PnPFrontierBridge.SpatialPackingWall",
+    "PnPFrontierBridge.MetaComplexityKt",
+    "PnPFrontierBridge.WilliamsBridge",
+    "PnPFrontierBridge.WhiteBoxTC0FastCAPP",
+    "Becoming.OpenEndedComposition",
+    "Becoming.RevisionRoutes",
+    "Becoming.RevisionPlans",
+    "Becoming.HeldForReading",
+    "Becoming.ValuationFrames",
+    "Becoming.Correspondence",
+    "Becoming.Descent",
+    "Becoming.Standpoints",
+    "Becoming.PremiseRecognition",
+    "Becoming.HandoffOptionEntry",
+    "Becoming.DownstreamFirewall",
+    "Becoming.CausalConeDownstream",
+    "Becoming.PerformativeRecognition",
+    "Becoming.SeamLoop",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+    "CryptoClosure.CommitmentAndAntiRewrite",
+    "Becoming.BoundedSignificance",
+    "Becoming.Boundaries",
+    "Becoming.GroupEnding",
+    "Becoming.Weightings",
+    "Becoming.StrainWorldCore",
+    "Becoming.StrainWorldConeBridge",
+    "Becoming.EndogenousDetectionRace",
+    "CryptoClosure.ZeroKnowledgeAndThreshold",
+    "ObservationalChannels.ClassicalL2",
+    "CryptoClosure.ComputationalIndistinguishability",
+    "ConstructiveSynthesis.APSSelfGenerationTheory",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses",
+    "ConstructiveSynthesis.APSSelfGeneration",
+    "CryptoClosure.ThresholdAndAPSBridge",
+    "CryptoClosure",
+    "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds",
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
+    "ConstructiveSynthesis.ContinualWeightFlowBridge",
+    "OrderCondensation.SeeingVsCounting",
+    "OrderCondensation.SecondOrderCondensation",
+    "OrderCondensation.AwakeningPhaseTransition",
+    "OrderCondensation.MetaCaptureAndBoundaries",
+    "OrderCondensation",
+    "CoAlignmentGrandUnification.NonScalarVetoPolicy",
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
     "StatisticalLearningBounds"
   ],
   "source_paths": {
@@ -270,6 +346,8 @@
     "StatisticalLearningBounds.NagarajanKolterWall": "statistical-learning-bounds/StatisticalLearningBounds/NagarajanKolterWall.lean",
     "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting": "statistical-learning-bounds/StatisticalLearningBounds/FiniteWidthNTKAndBenignOverfitting.lean",
     "StatisticalLearningBounds.AttentionTrainingAndICL": "statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean",
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": "statistical-learning-bounds/StatisticalLearningBounds/LoRATangentAndNonlinearAblation.lean",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": "statistical-learning-bounds/StatisticalLearningBounds/AnisotropicSaddleAndImplicitCS1.lean",
     "StatisticalLearningBounds": "statistical-learning-bounds/StatisticalLearningBounds.lean"
   },
   "source_sha256": {
@@ -296,7 +374,9 @@
     "StatisticalLearningBounds.NagarajanKolterWall": "4a0d10696869279a44dfd83f4668b91c0150d8b5a017e6841b4a71d02a552b35",
     "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting": "e1ad9bb9019ae11067b2b3ba61ddd5e5508822123d5ca8437eaaecd062f57f1b",
     "StatisticalLearningBounds.AttentionTrainingAndICL": "c259c94f1251caeb5f8a3e279d23ebe40227a9559aa810e55788c2b9e00cdcfc",
-    "StatisticalLearningBounds": "c6d566706fc975fe568fdb31e93247bcdbbba4f61de7ae0ec3f8e256b6aff1fb"
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": "f98c92b8e7a3faeebd1d648823eefeb1f2151dbe88b7c0bd38dd14442ee11edd",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": "c7b99634127a6dd5ae81a7f1a97868034d4a5f67eb647445bc61505649281d2b",
+    "StatisticalLearningBounds": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601"
   },
   "transitive_import_artifact_paths": {
     "Becoming.Prelude": "becoming/Becoming/Prelude.lean",
@@ -508,7 +588,81 @@
     "Becoming.Frequency": "becoming/Becoming/Frequency.lean",
     "Representation": "representation/Representation.lean",
     "InfiniteDimOperational.MeasureDonskerVaradhan": "infinite-dim-operational/InfiniteDimOperational/MeasureDonskerVaradhan.lean",
-    "InfiniteDimOperational.HighDimProbAndSmoothing": "infinite-dim-operational/InfiniteDimOperational/HighDimProbAndSmoothing.lean"
+    "InfiniteDimOperational.HighDimProbAndSmoothing": "infinite-dim-operational/InfiniteDimOperational/HighDimProbAndSmoothing.lean",
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+    "ProbabilityCore.RelativeEntropyDPI": "probability-core/ProbabilityCore/RelativeEntropyDPI.lean",
+    "ProbabilityCore": "probability-core/ProbabilityCore.lean",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+    "Becoming.LinearGluing": "becoming/Becoming/LinearGluing.lean",
+    "Becoming.FieldElimination": "becoming/Becoming/FieldElimination.lean",
+    "Becoming.Gluing": "becoming/Becoming/Gluing.lean",
+    "ProjectionAudit.Core": "projection-audit/ProjectionAudit/Core.lean",
+    "OverlapGapGluing.LocalGlobalGluing": "overlap-gap-gluing/OverlapGapGluing/LocalGlobalGluing.lean",
+    "OverlapGapGluing.OverlapGapCore": "overlap-gap-gluing/OverlapGapGluing/OverlapGapCore.lean",
+    "ScaleRenormalization.RenormalizationCore": "scale-renormalization/ScaleRenormalization/RenormalizationCore.lean",
+    "OverlapGapGluing.ApproxGluingCore": "overlap-gap-gluing/OverlapGapGluing/ApproxGluingCore.lean",
+    "Becoming.StandpointReports": "becoming/Becoming/StandpointReports.lean",
+    "ComplexityBarriers.PolymorphismAndReductions": "complexity-barriers/ComplexityBarriers/PolymorphismAndReductions.lean",
+    "OverlapGapGluing.XorSatJumpWall": "overlap-gap-gluing/OverlapGapGluing/XorSatJumpWall.lean",
+    "QuantumOperatorLayer.QuantumOperatorBase": "quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean",
+    "QuantumOperatorLayer.PartialTrace": "quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean",
+    "QuantumOperatorLayer.BellBlindness": "quantum-operator-layer/QuantumOperatorLayer/BellBlindness.lean",
+    "CompositionalDepth.KarchmerWigderson": "compositional-depth/CompositionalDepth/KarchmerWigderson.lean",
+    "OverlapGapGluing.QuantumLocalStabilityAndDepth": "overlap-gap-gluing/OverlapGapGluing/QuantumLocalStabilityAndDepth.lean",
+    "OperationalSpace.WillemsDissipative": "operational-space/OperationalSpace/WillemsDissipative.lean",
+    "ScaleRenormalization.AxisRotationAndDuality": "scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
+    "ScaleRenormalization.PhaseTransitionAndRG": "scale-renormalization/ScaleRenormalization/PhaseTransitionAndRG.lean",
+    "OverlapGapGluing.ApproximateGluingOplaxRG": "overlap-gap-gluing/OverlapGapGluing/ApproximateGluingOplaxRG.lean",
+    "OverlapGapGluing": "overlap-gap-gluing/OverlapGapGluing.lean",
+    "PnPFrontierBridge.SpatialPackingWall": "pnp-frontier-bridge/PnPFrontierBridge/SpatialPackingWall.lean",
+    "PnPFrontierBridge.MetaComplexityKt": "pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
+    "PnPFrontierBridge.WilliamsBridge": "pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean",
+    "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxTC0FastCAPP.lean",
+    "Becoming.OpenEndedComposition": "becoming/Becoming/OpenEndedComposition.lean",
+    "Becoming.RevisionRoutes": "becoming/Becoming/RevisionRoutes.lean",
+    "Becoming.RevisionPlans": "becoming/Becoming/RevisionPlans.lean",
+    "Becoming.HeldForReading": "becoming/Becoming/HeldForReading.lean",
+    "Becoming.ValuationFrames": "becoming/Becoming/ValuationFrames.lean",
+    "Becoming.Correspondence": "becoming/Becoming/Correspondence.lean",
+    "Becoming.Descent": "becoming/Becoming/Descent.lean",
+    "Becoming.Standpoints": "becoming/Becoming/Standpoints.lean",
+    "Becoming.PremiseRecognition": "becoming/Becoming/PremiseRecognition.lean",
+    "Becoming.HandoffOptionEntry": "becoming/Becoming/HandoffOptionEntry.lean",
+    "Becoming.DownstreamFirewall": "becoming/Becoming/DownstreamFirewall.lean",
+    "Becoming.CausalConeDownstream": "becoming/Becoming/CausalConeDownstream.lean",
+    "Becoming.PerformativeRecognition": "becoming/Becoming/PerformativeRecognition.lean",
+    "Becoming.SeamLoop": "becoming/Becoming/SeamLoop.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureTheory.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureOpenFuture.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureWitnesses.lean",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFuture.lean",
+    "CryptoClosure.CommitmentAndAntiRewrite": "crypto-closure/CryptoClosure/CommitmentAndAntiRewrite.lean",
+    "Becoming.BoundedSignificance": "becoming/Becoming/BoundedSignificance.lean",
+    "Becoming.Boundaries": "becoming/Becoming/Boundaries.lean",
+    "Becoming.GroupEnding": "becoming/Becoming/GroupEnding.lean",
+    "Becoming.Weightings": "becoming/Becoming/Weightings.lean",
+    "Becoming.StrainWorldCore": "becoming/Becoming/StrainWorldCore.lean",
+    "Becoming.StrainWorldConeBridge": "becoming/Becoming/StrainWorldConeBridge.lean",
+    "Becoming.EndogenousDetectionRace": "becoming/Becoming/EndogenousDetectionRace.lean",
+    "CryptoClosure.ZeroKnowledgeAndThreshold": "crypto-closure/CryptoClosure/ZeroKnowledgeAndThreshold.lean",
+    "ObservationalChannels.ClassicalL2": "observational-channels/ObservationalChannels/ClassicalL2.lean",
+    "CryptoClosure.ComputationalIndistinguishability": "crypto-closure/CryptoClosure/ComputationalIndistinguishability.lean",
+    "ConstructiveSynthesis.APSSelfGenerationTheory": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationTheory.lean",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses": "constructive-synthesis/ConstructiveSynthesis/APSSelfGenerationWitnesses.lean",
+    "ConstructiveSynthesis.APSSelfGeneration": "constructive-synthesis/ConstructiveSynthesis/APSSelfGeneration.lean",
+    "CryptoClosure.ThresholdAndAPSBridge": "crypto-closure/CryptoClosure/ThresholdAndAPSBridge.lean",
+    "CryptoClosure": "crypto-closure/CryptoClosure.lean",
+    "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean",
+    "ConstructiveSynthesis.ContinualWeightFlowBridge": "constructive-synthesis/ConstructiveSynthesis/ContinualWeightFlowBridge.lean",
+    "OrderCondensation.SeeingVsCounting": "order-condensation/OrderCondensation/SeeingVsCounting.lean",
+    "OrderCondensation.SecondOrderCondensation": "order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+    "OrderCondensation.AwakeningPhaseTransition": "order-condensation/OrderCondensation/AwakeningPhaseTransition.lean",
+    "OrderCondensation.MetaCaptureAndBoundaries": "order-condensation/OrderCondensation/MetaCaptureAndBoundaries.lean",
+    "OrderCondensation": "order-condensation/OrderCondensation.lean",
+    "CoAlignmentGrandUnification.NonScalarVetoPolicy": "coalignment-grand-unification/CoAlignmentGrandUnification/NonScalarVetoPolicy.lean",
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean"
   },
   "transitive_import_artifact_sha256": {
     "Becoming.Prelude": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
@@ -720,35 +874,104 @@
     "Becoming.Frequency": "c35012ea7493797b8054eb7f4fffeca3d3284d64fcd99e11fd46b72f09879816",
     "Representation": "5169f8d2749de3189b9ff3b3e37515935ce169ec26f754a1f7c9c50d0c41704d",
     "InfiniteDimOperational.MeasureDonskerVaradhan": "693884f4f24235d881ca91a028ea7973988459744f6adeaee45473aed1659339",
-    "InfiniteDimOperational.HighDimProbAndSmoothing": "e88f9f674abc9c41093c354113cddf83d528337892441cf4cb471cae9223ae0f"
+    "InfiniteDimOperational.HighDimProbAndSmoothing": "e88f9f674abc9c41093c354113cddf83d528337892441cf4cb471cae9223ae0f",
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag": "d978537f7e8677c76c703aa0c39ed92a999b2162e4b520e0c45d3617e90a41e8",
+    "ProbabilityCore.RelativeEntropyDPI": "3ecd2add818a66c5041d618b4119234e743bf9ffc781d484e1fe835a0a952324",
+    "ProbabilityCore": "774d1b5348b6e7cf07be9015ff25a5b6dcd01507e21c33a9b3dd328aebb60fab",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall": "bd7b732b860939d340f6c0d9055788f9a37f3313f2708861cb6127b9135f2819",
+    "Becoming.LinearGluing": "fd3c5a85fc79f79ad13e5494ea17c12f11e5ba0a53a8c32a3eda9964f7e0063a",
+    "Becoming.FieldElimination": "4760ed0db7b5be83a166a72eb07952b223c29a5294081a9df94a04e8e17116bb",
+    "Becoming.Gluing": "a0ed5d05df7fcce17eee5c1816b5f8b836ce202e399aab3043768fd7272ff689",
+    "ProjectionAudit.Core": "9ad84dfb1ef8ee20ec55779079a214f23a2784940b271e4edbf010c12efea1e3",
+    "OverlapGapGluing.LocalGlobalGluing": "3f6804e5f2f5b212503ae341c73d482f1cd760009d43692d192d38c1555e5eb0",
+    "OverlapGapGluing.OverlapGapCore": "d1206f51ab067ac89ca9a13aa25869a52d9c957b8c10870655a32f68f7c3202d",
+    "ScaleRenormalization.RenormalizationCore": "48f8c073c2067c311557373a1827a273421d928e1019b4166800b7eab3cb8292",
+    "OverlapGapGluing.ApproxGluingCore": "ba6ee5c439341259969500f9c86884422f7d095e9e3d07f343855f0fe355dedd",
+    "Becoming.StandpointReports": "6d07668db10ee54f93a0d6d2e0c45b552e1e6287091731c0c7ed45d09817df25",
+    "ComplexityBarriers.PolymorphismAndReductions": "721e912909c932469b55a32942024e22921b8518a96b51a09fc7a6859cf5d9da",
+    "OverlapGapGluing.XorSatJumpWall": "22692d86f205f0bb989845bb42564f634664d4ac4c319e86778efc9ddff788e3",
+    "QuantumOperatorLayer.QuantumOperatorBase": "a1d1e3192484eb8cdf3334351baecd48637357f1b3c793853dd8159e0576d530",
+    "QuantumOperatorLayer.PartialTrace": "36f0e310efe04fa35f42cce1c1b55edd9f52762c0dc8f570b6601f1ec6038710",
+    "QuantumOperatorLayer.BellBlindness": "6635e963beed470dd332e12bc0be87e8fc288dce36bb2172c194d02a90ebad8c",
+    "CompositionalDepth.KarchmerWigderson": "ab850e77e89471c359a210354a720ce88d9e3718f7f897ef3b4521e7235cd374",
+    "OverlapGapGluing.QuantumLocalStabilityAndDepth": "0ffdbc972691783b95dae2d7b40e044a21f4fe246498617f7e27d3e3efa6a3ab",
+    "OperationalSpace.WillemsDissipative": "81ba0e6d3d4d8d11cdd2c7d441eb5a828ef2ada0b06c34862d27fac4d9eb0608",
+    "ScaleRenormalization.AxisRotationAndDuality": "977b46f67e65140fe4ca7dcb86cfb599f9771a0e2d38a4233f6dcae2f35f1e70",
+    "ScaleRenormalization.PhaseTransitionAndRG": "a0712f4c89f898a22d513885a88b779c0eb14d431f07978e2b735b4375b873ae",
+    "OverlapGapGluing.ApproximateGluingOplaxRG": "45b1c773865e617cad140f6bb75d6c1965e6a33f9e983e33ebbccedaa1e72d27",
+    "OverlapGapGluing": "06aab314e652d9482180c48a32cd8aaa09ae1de03d120c9661180da5f509c78d",
+    "PnPFrontierBridge.SpatialPackingWall": "ed2a2da77c6b4e862599679a392ad3e7e18d1a8ea342c72f6afe756eb9aab37b",
+    "PnPFrontierBridge.MetaComplexityKt": "1607b6599ad064c61f80e63e6bd5a1eb5589b17deabb496d5d8ba94ccafd1957",
+    "PnPFrontierBridge.WilliamsBridge": "3c769148a1550ef057ee0462541aacd8d5fe0b00547c13f3e7784cd086dc2ab7",
+    "PnPFrontierBridge.WhiteBoxTC0FastCAPP": "255d9512ab66f3a8d3b076324e0f25d2b01e6b4de1d902934f4e7738dde270a0",
+    "Becoming.OpenEndedComposition": "be3c754e4ff63da12a1f06673b91fca0f3887dfa04c8850cf5211c9007e2b9e6",
+    "Becoming.RevisionRoutes": "58bb094fb4aa70fd26034d7745e9abeb26bf5bd79a78984b4a0a80080398df4b",
+    "Becoming.RevisionPlans": "3516ba43d4133516674028dafc55b39f4ea4949705ca706614c1c30d3b9cc8b8",
+    "Becoming.HeldForReading": "c55ac4b997007ed65856775ecc0ebe3da7561ac4ff0ad5f8b923cdc9383004b9",
+    "Becoming.ValuationFrames": "507baa7d4577e2f44feaac451c7876e5ab8389add58540e4c5e47ea0988331b9",
+    "Becoming.Correspondence": "9ccd67d5006b1b4f5fee9914b6fdad62bfee17fb61cb2c95c41ed8e5436f34de",
+    "Becoming.Descent": "1343917c1c201cade03bc91b16e8a975b54f2d0af455fc1867363e94311a5b58",
+    "Becoming.Standpoints": "d2ab739c229ccd9b0631291d0f15aa32a599b18d82b9a786a17c5fd3807d52d0",
+    "Becoming.PremiseRecognition": "d9824b3b3c317b21b922b28e0a6cb78780960768b75bdd2a533434f99c2405c5",
+    "Becoming.HandoffOptionEntry": "935a9d00eed277f7c1e6ab9034a74e9f62fe6d714665dbdc86ea25298f622cfd",
+    "Becoming.DownstreamFirewall": "98513dbd987337df3d9fb0971b8c075d10296bf8acd1ae870a86cf7198631fa8",
+    "Becoming.CausalConeDownstream": "e458981348c1e0e8f90786ed5d02efe8b65dd56a5ea41814ea91ba56617fead8",
+    "Becoming.PerformativeRecognition": "b5252c79b4a9bf95f7d2c73e6c47a35245d8ddb5260ef3805238a34a9dece687",
+    "Becoming.SeamLoop": "cf1b9086150ff4383bf885a06d75fbeea0c1cd04b064c9ed4fecbd3eccd0729c",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory": "35538de2ef8f9ec8c4ab3f3a98382ef79502486fdf7fc58ad03a3ea33b3762b1",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks": "0448de5ac7fd765cdd618f7e8d4dbbf94215a014e3e237eec10559240c7e8173",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture": "9d2f55ccb658ad4c18c911b79ef39d01145f0fa38d008105db4dcc3963bd4030",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses": "05f8e26e350d7cfe47afe3df3e44a27efd26a3b043d7e7976f106f816c1049a5",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": "af3c9ed2fd42f23d2d36f7b5673133783d2d5b26d038867a555ed818a4a2c00e",
+    "CryptoClosure.CommitmentAndAntiRewrite": "39bc6687752df50a33c6ac6894c793bbfe69813000123a093c1433bb94c3992a",
+    "Becoming.BoundedSignificance": "e02b71ef69f4d7ec07317c3b86ad68d9216989af880c8c21c7bb60773747e71b",
+    "Becoming.Boundaries": "6d9602efab3405f33d47536899866f5f5c560e66733140450c105bfd73fbede3",
+    "Becoming.GroupEnding": "2f0a1fa08ac31757e960a67b99a7e874c511de1a1d3ea187a6af336fa303501e",
+    "Becoming.Weightings": "b9ec4d62fb397899ac34b2e978d68fc679c216b4e7190e714e39066bee62df31",
+    "Becoming.StrainWorldCore": "4465ecf131972f1adc85780c18f89f3833cfecc870c0cb019d97b0b79676c253",
+    "Becoming.StrainWorldConeBridge": "51041ee32518a2651d202c52602e918fc81c3bcce56972d8a75252034ea8a20b",
+    "Becoming.EndogenousDetectionRace": "bfe226233d7b55dbec5b2fd505408513af7701e79c035dafef44d60ab16220ac",
+    "CryptoClosure.ZeroKnowledgeAndThreshold": "5a2aa4c83637e29b38b8b66863ceb067273e87409e2d75a2d1659ad02e53d2d8",
+    "ObservationalChannels.ClassicalL2": "99b122b357fe1fda6ebd97a1d30882b193b3f18a24b83a8a62f79c37ff52597e",
+    "CryptoClosure.ComputationalIndistinguishability": "28763f18dfcfda8c02526b8361efcea8680fabf4ec0b221b21dff913fa156a5a",
+    "ConstructiveSynthesis.APSSelfGenerationTheory": "afbde2ddbad7caf95a4b929131c2b9901de84ca2837d1bfb7533860800a4ee00",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses": "eed4cae023de3692f156b2bdae82bb70e855d49441be718d445f63f696fef22b",
+    "ConstructiveSynthesis.APSSelfGeneration": "4a2bccf34279236d6b5dfdd776599f858d9dfc5fa300f08486bf2eeb119c9d88",
+    "CryptoClosure.ThresholdAndAPSBridge": "0d9b6cc65b9335b1639d277c610f2ec60106a4a57abf4943602b28c69f2e6391",
+    "CryptoClosure": "18fdef99510e4b5468205dde1090a8f6af63df000724edd0e2b05bf154fd34c4",
+    "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds": "f13e8c872dbb974299e1193320e7e408fd5370e497e5987d38e63c04553a6042",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover": "0554621857aa1c480f5dbafd6dfd4b27fb0fd02719a3d6f33f7a83b3996bf3c7",
+    "ConstructiveSynthesis.ContinualWeightFlowBridge": "3bcb7da894ba5c35c43f107a66acdee6cbf668c16440a665ade89e90152beb19",
+    "OrderCondensation.SeeingVsCounting": "a1052a83f1b63dccb89f74129e4b2f40489c540471db57079364f29114aa993a",
+    "OrderCondensation.SecondOrderCondensation": "e1d6e961de7ad867acae351bcc1cb30c3e0dc5ffb3fa13c624b510337671a4e3",
+    "OrderCondensation.AwakeningPhaseTransition": "9d597e7a9c2c986046f05d92e54c7ec0e1b5c43e529d1e56da90bcbbf38c18f8",
+    "OrderCondensation.MetaCaptureAndBoundaries": "d5c715ff132705fa2ef4dd056f7f39d605b416d2a8867b64a6cc98a35df636ad",
+    "OrderCondensation": "21f2548a993a2917484d34195a64e097adf3eb87c96f5491281406e9a8f7d5f2",
+    "CoAlignmentGrandUnification.NonScalarVetoPolicy": "7a45b40f9d3eab9346eda1e62ab0c1ca34651afcbb7990257bdda4245cb0b2dc",
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": "c585c4e1fcc2d7cbda73fbb72d2047c801ced7b73ed869ab13ee3426c434f0fe"
   },
   "checker_sha256": {
-    "check_statistical_learning_bounds.py": "c5d66fe467fa267ca953528b171baef4d405eb0ac14f2a60c2a196e43b57260a",
+    "check_statistical_learning_bounds.py": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d",
     "module_checker.py": "805ba5443b9bf0dac5c63cab60671d04a5f4a2defeab3c28c86328d6c1c780ea",
     "check_becoming.py": "fbe680db6376a3eea8166a2167b5f31eb776b38f8c7be32df6eadafcf2d4cff2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
   "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "53dc783439575fbfcfb03c966f6598244dabdb04",
+    "main": "caa5742b5c3523fb15a40ef8e332d3bb9b8682a4",
     "copied": [
-      "StatisticalLearningBounds.AttentionTrainingAndICL.lean",
+      "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.lean",
+      "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lean",
       "StatisticalLearningBounds.lean",
       "check_statistical_learning_bounds.py"
     ]
   },
-  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous factorization breaking homogeneity/balance with exact flatness region, plus softening potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative independence Wall 4, and eos_SLB4Synthesis); ContinuousPACBayesAndCompression (continuous Catoni PAC-Bayes, Gaussian KL closed form, deep layer perturbation & spectral-margin PAC-Bayes, finite-code compression bounds, and flat vs. sharp non-vacuous witness); InformationTheoreticCMI (Xu-Raginsky MI bound, Steinke-Zakynthinou CMI <= m log 2 bound, and deterministic MI=top vs CMI<=log 2 wall); WidthFreeRademacherAndCovering (Ledoux-Talagrand contraction, GRS width-free peeling, dyadic Dudley chaining, Maurey L2,1 & BFT spectral covering bound, and exponential norm wall); FiniteStepSGDStability (HRS convex & nonconvex burn-in SGD stability and eta > 2/beta wall); NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram FiberSplit impossibility wall); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, and normative claims.",
+  "scope": "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, L2-statistical-learning over Mathlib): VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC joined to Becoming.FreeMass.shattering_wall); PACBayes (Catoni high-probability PAC-Bayes bound via ProbabilityCore.DonskerVaradhan + ProbabilisticLearning.Agnostic, exact Gibbs posterior optimality and Set.EqOn uniqueness, Wall B zero-support & vanishing-prior KL blowup); BanditBlindness (finite discrete adaptive Bernoulli bandit transcripts, modal blindness refutation, finite Pinsker, adaptive KL chain rule, WaldChernoff.binary_kl_dpi join, Omega(sqrt T) minimax regret lower bound, Explore-Then-Commit upper bound, active-probe widening separation via Becoming.Kernel.Modal.widening_refines_separates, Wall C arm-0-locked linear regret); ImplicitBias (min-norm interpolant span iff, genuine finite-sample Gram cocoercivity on feature span + concrete ![2, 1] witness, GD linear convergence, two-layer variational l2-to-l1 identity & strict separation, Wall D off-span init via probabilistic-learning-backed generalization bounds, algorithmic uniform stability (Bousquet-Elisseeff + inductive McDiarmid + ridge ERM + Wall E), countable finite-VC Borel-Cantelli almost-sure uniform convergence & ERM consistency (Wall F)); NoStaticRegularizerWall (Razin-Cohen 2x2 matrix completion rank-1 norm-divergence wall, path-dependent initialization non-representability joined to Wall D, and cyclic choice argmin impossibility); LazyRichPhaseTransition (Woodworth et al. hyperbolic Bregman potential QAlpha, KKT uniqueness, alpha->inf lazy l2 limit, alpha->0+ rich l1 limit, and concrete ![2, 1] separation witness); MaxMarginOptimizerGeometry (exponential-loss norm divergence, Soudry log-loss margin ratio & directional floor, l2 GD vs l1 SignGD dual steepest descent, and 2D max-l2 vs max-lInf sign-flip separation); FlatnessStability (Edge-of-Stability 2/eta spectral threshold on Becoming.Representation.rate, 2-layer hyperbola flatness filter, tighter label_noise_sgd_stability_iff, label_noise_strictly_tightens_flatness_bound, and Wall H non-normal transient kickout via Becoming.Representation.nonnormal_damped_transient_amplification_wall); HomogeneousKKTImplicitBias (Euler identity, normalized margin monotonicity, aligned KKT stationarity, and nonconvex 2-homogeneous KKT suboptimality wall); DeepMatrixBalanceAndRank (deep linear layer balance conservation and depth-2 logistic mode exponential separation); ManifoldFlatnessDriftAndFiberWall (zero-loss manifold label-noise trace-sharpness drift and Becoming.Kernel.Modal.FiberSplit OOD blindness wall); EdgeOfStabilitySelfStabilization (spectral top-eigenvalue sharpness, Hellmann-Feynman cubic derivative, non-homogeneous cubic self-stabilization below 2/eta, and Central Flow projected-gradient drift & descent); NonHomogeneousDiscreteEoS (biased non-homogeneous factorization breaking homogeneity/balance with exact flatness region, plus softening potential progressive sharpening and exact period-2 bifurcation 2/eta < a < 4/eta); EdgeOfStabilityWalls (hardening blowup Wall 1, ReLU kink Wall 2, period-2 positive-loss trap Wall 3, uncoupled OOD FiberSplit + finite-prefix non-certification + evaluative independence Wall 4, and eos_SLB4Synthesis); ContinuousPACBayesAndCompression (continuous Catoni PAC-Bayes, Gaussian KL closed form, deep layer perturbation & spectral-margin PAC-Bayes, finite-code compression bounds, and flat vs. sharp non-vacuous witness); InformationTheoreticCMI (Xu-Raginsky MI bound, Steinke-Zakynthinou CMI <= m log 2 bound, and deterministic MI=top vs CMI<=log 2 wall); WidthFreeRademacherAndCovering (Ledoux-Talagrand contraction, GRS width-free peeling, dyadic Dudley chaining, Maurey L2,1 & BFT spectral covering bound, and exponential norm wall); FiniteStepSGDStability (HRS convex & nonconvex burn-in SGD stability and eta > 2/beta wall); NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram FiberSplit impossibility wall); LoRATangentAndNonlinearAblation (explicit bilinear LoRA W_0 + B A tangent space rank <= 2r & Frobenius orthogonal complement, zero-init saddle wall, continuous balance conservation, finrank + Bessel rank-deficiency Frobenius lower bound >= (k - r) sigma_min^2, k-dim subspace & Frobenius matrix ablation Pareto walls for CONV2-H2, Rank-1 conjunctive ablation backlash for EX5-H2, and 3-XOR degree-<=2 orthogonality + cubic Omega(1/eps) saddle trap vs depth-sufficient countermodel for EX7-H3/CONV2-H3); AnisotropicSaddleAndImplicitCS1 (anisotropic SGD covariance strict-saddle exponential escape vs orthogonal-noise trapping, exact discrete Fokker-Planck generator O(eta^2) remainder without Brownian/Ito axioms, DiscreteGronwall finite-horizon L2 ODE shadowing + discrete Chernoff-Azuma & Mathlib HasCondSubgaussianMGF bridge + eta > 2/L breakdown, endogenous Woodworth Q_alpha <-> CS1 bidirectional care-cliff reversal, Lyu-Li eval-cue KKT local attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); and import-only root StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, and normative claims.",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log",
-      "StatisticalLearningBounds.AttentionTrainingAndICL.log",
-      "StatisticalLearningBounds.log",
-      "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.log",
-      "StatisticalLearningBounds_AttentionTrainingAndICLSignatures.log",
-      "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.log",
-      "StatisticalLearningBoundsEnvAudit.log"
+      "version.log"
     ],
     "reused": {
       "Becoming.Prelude.log": {
@@ -1679,6 +1902,318 @@
         "utc": "20261208T195138.060609Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T195138.060609Z"
       },
+      "StatisticalLearningBounds.AttentionTrainingAndICL.log": {
+        "utc": "20261208T211037.152804Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T211037.152804Z"
+      },
+      "AlignmentDeepFrontiers.NonConvexRepresentationLag.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ProbabilityCore.RelativeEntropyDPI.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ProbabilityCore.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "AlignmentDeepFrontiers.CircuitDepthDeceptionWall.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.LinearGluing.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.FieldElimination.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Gluing.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ProjectionAudit.Core.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.LocalGlobalGluing.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.OverlapGapCore.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ScaleRenormalization.RenormalizationCore.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.ApproxGluingCore.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.StandpointReports.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ComplexityBarriers.PolymorphismAndReductions.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.XorSatJumpWall.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "QuantumOperatorLayer.QuantumOperatorBase.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "QuantumOperatorLayer.PartialTrace.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "QuantumOperatorLayer.BellBlindness.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CompositionalDepth.KarchmerWigderson.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.QuantumLocalStabilityAndDepth.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OperationalSpace.WillemsDissipative.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ScaleRenormalization.AxisRotationAndDuality.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ScaleRenormalization.PhaseTransitionAndRG.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.ApproximateGluingOplaxRG.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OverlapGapGluing.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "PnPFrontierBridge.SpatialPackingWall.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "PnPFrontierBridge.MetaComplexityKt.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "PnPFrontierBridge.WilliamsBridge.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "PnPFrontierBridge.WhiteBoxTC0FastCAPP.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.OpenEndedComposition.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.RevisionRoutes.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.RevisionPlans.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.HeldForReading.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.ValuationFrames.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Correspondence.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Descent.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Standpoints.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.PremiseRecognition.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.HandoffOptionEntry.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.DownstreamFirewall.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.CausalConeDownstream.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.PerformativeRecognition.log": {
+        "utc": "20261208T163909.739655Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/multi-level-codes-checks/20261208T163909.739655Z"
+      },
+      "Becoming.SeamLoop.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CryptoClosure.CommitmentAndAntiRewrite.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.BoundedSignificance.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Boundaries.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.GroupEnding.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.Weightings.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.StrainWorldCore.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.StrainWorldConeBridge.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "Becoming.EndogenousDetectionRace.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CryptoClosure.ZeroKnowledgeAndThreshold.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ObservationalChannels.ClassicalL2.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CryptoClosure.ComputationalIndistinguishability.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.APSSelfGenerationTheory.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.APSSelfGeneration.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CryptoClosure.ThresholdAndAPSBridge.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CryptoClosure.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+      },
+      "AlignmentDeepFrontiers.ContinuousCompressionSpillover.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "ConstructiveSynthesis.ContinualWeightFlowBridge.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OrderCondensation.SeeingVsCounting.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OrderCondensation.SecondOrderCondensation.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OrderCondensation.AwakeningPhaseTransition.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OrderCondensation.MetaCaptureAndBoundaries.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "OrderCondensation.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "CoAlignmentGrandUnification.NonScalarVetoPolicy.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "AlignmentDeepFrontiers.NonConvexTrainingDynamics.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "StatisticalLearningBounds.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+      },
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
@@ -1855,6 +2390,30 @@
         "utc": "20261208T195138.060609Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T195138.060609Z"
       },
+      "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.log": {
+        "utc": "20261208T211037.152804Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T211037.152804Z"
+      },
+      "StatisticalLearningBounds_AttentionTrainingAndICLSignatures.log": {
+        "utc": "20261208T211037.152804Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T211037.152804Z"
+      },
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationAxiomAudit.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+      },
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationSignatures.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+      },
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1AxiomAudit.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1Signatures.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": {
         "utc": "20261208T114139.600421Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T114139.600421Z"
@@ -1942,6 +2501,22 @@
       "StatisticalLearningBounds_FiniteWidthNTKAndBenignOverfittingEnvAudit.log": {
         "utc": "20261208T195138.060609Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T195138.060609Z"
+      },
+      "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.log": {
+        "utc": "20261208T211037.152804Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T211037.152804Z"
+      },
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationEnvAudit.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
+      },
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.log": {
+        "utc": "20261208T222154.033013Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T222154.033013Z"
+      },
+      "StatisticalLearningBoundsEnvAudit.log": {
+        "utc": "20261208T224159.418050Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T224159.418050Z"
       }
     },
     "keys": {
@@ -2178,7 +2753,83 @@
       "StatisticalLearningBounds.NagarajanKolterWall.log": "5cef18b8b0accb7dc9e1fd0b11d39779aba4d75b926ee9a9f0082d0e85b5dc71",
       "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.log": "01f43419c674b905130f447535c05beecc5cefe8c6df2b46190516357969a4ef",
       "StatisticalLearningBounds.AttentionTrainingAndICL.log": "ac251710f4d54b08adcfa464f1826b28b28d472d4d1f9612ba27cbfa76d2301a",
-      "StatisticalLearningBounds.log": "9c1a16d25d16ba0576aef5f37a6fc6f6a0a8506431f2dd885217031ce318b1c2",
+      "AlignmentDeepFrontiers.NonConvexRepresentationLag.log": "a3bf806e0d1f99e9dcf97e436c84618f309307ff422b3dfa8dbc05f32b7d819c",
+      "ProbabilityCore.RelativeEntropyDPI.log": "d5cacbe304f90d385ec421eceebb340fcec58b5b8b761f8e28a4d434a28866b5",
+      "ProbabilityCore.log": "cf587177b4574b333764cf201ee8add7a15ccf258545e2fa4145198c1092c021",
+      "AlignmentDeepFrontiers.CircuitDepthDeceptionWall.log": "dd280db331006cb26732e95da8754ef13872aa69fc8e01885842a3c9937e4867",
+      "Becoming.LinearGluing.log": "60a38d7e561a523b16aa2e6df0f1bd187d06c671ac98ff49d719dace8805184e",
+      "Becoming.FieldElimination.log": "812505744414d01508a31b908a9f73ad26a1852a60d6da72df86b0cf1bc90b96",
+      "Becoming.Gluing.log": "39295da14625d524e35cdccbf3b170d5cd6a3d529ccd5d27ca966eff7fbe27bb",
+      "ProjectionAudit.Core.log": "c5f27f29f898cce81d1c9358be466ed58da62bc9642862b19d567d74f7a944d7",
+      "OverlapGapGluing.LocalGlobalGluing.log": "00452de57d5200891cad583fe18ee7793becb7105c6aa651382954f2727da08a",
+      "OverlapGapGluing.OverlapGapCore.log": "86700fdb529f6fb3a591e8c2af907b2e52301a143e81aae4ab34ee2a3dd22ae8",
+      "ScaleRenormalization.RenormalizationCore.log": "435105e762428eaf2488ecd6aae453a1e2cbb720f626ce52de3b11bfe6b5493b",
+      "OverlapGapGluing.ApproxGluingCore.log": "251f1b602adb5b1685e4b452cf53a405eff1780d959ce3d71b528089dbb3cb4e",
+      "Becoming.StandpointReports.log": "c6b522448fb222fc9b0c4abea58beee2dc90d9f39c2554e81943c3863f589df4",
+      "ComplexityBarriers.PolymorphismAndReductions.log": "731361f34107b854260747f4b4d0a3738fa235620356c12561176e23bb035561",
+      "OverlapGapGluing.XorSatJumpWall.log": "edce8e78a781e06b851436a612f7f7758e3f8ab4665659404c05150faa76eaff",
+      "QuantumOperatorLayer.QuantumOperatorBase.log": "80c33e4cc9a65e8fecf8d1ac8c413661df49410abecfda6d64797daa9740a23a",
+      "QuantumOperatorLayer.PartialTrace.log": "ff1edf23c98dbd1fb1411fad3937343dcf376d2b5403dbd2e25c5b6627d30f0d",
+      "QuantumOperatorLayer.BellBlindness.log": "e9f55f0f64ad12560cb3d9a82ed9d99000ede621cf00377368c087ac399c2efb",
+      "CompositionalDepth.KarchmerWigderson.log": "0777c9a8b9fd544ab7885e9c74668f5edc6970661561c67246794d39db4181f3",
+      "OverlapGapGluing.QuantumLocalStabilityAndDepth.log": "58b7214fdc238485569e2921fa1a214f73c180ab60c108559bb942df552c3cbe",
+      "OperationalSpace.WillemsDissipative.log": "cdde5b87359a4fcc22e1a2c08c83e701e4b706b07d0cdc0ca348b129d1242b37",
+      "ScaleRenormalization.AxisRotationAndDuality.log": "43994535a3e30ee5fe909092a9d953fe59da8381059b93f432fbf0a46713c788",
+      "ScaleRenormalization.PhaseTransitionAndRG.log": "2201274d65017cd706fdb9f5fe3e57e9a5638552a86f10b6741680f28932b21b",
+      "OverlapGapGluing.ApproximateGluingOplaxRG.log": "4e94c444e3785462d71cb4e8f54257fdf8f344a316646e891f4027d4b865a558",
+      "OverlapGapGluing.log": "840c2d5e3d37a47e02136df3311b1ae6ea106f801e1e281a210a89d9848f6551",
+      "PnPFrontierBridge.SpatialPackingWall.log": "f886e8534bc4b4ebdf3cf524d428c3b6b4d6858e19d3e7c4c85fb2a34347babc",
+      "PnPFrontierBridge.MetaComplexityKt.log": "e82d99bccf2bfb7e5769638aec181982cc2caeda93fa3b52b8a18619908c6e57",
+      "PnPFrontierBridge.WilliamsBridge.log": "f22b70c7ee03cc06bfacee52aa2b0001a12ee16e58c30e287cfb65fbbdca1ad5",
+      "PnPFrontierBridge.WhiteBoxTC0FastCAPP.log": "0374aeaaacda3b8574466f581ceada37411f00dabdba72fbf5c3cd89ea53d060",
+      "Becoming.OpenEndedComposition.log": "ff7648dd9e23c0eb12d331dd6a46b9f0fe4a3b64fe1ef134b6bb79e919993d08",
+      "Becoming.RevisionRoutes.log": "bb692c1eb30424567e8cc03b4c490fe7d8edcb0e293c57e5a3e0fab4fc78b4ac",
+      "Becoming.RevisionPlans.log": "b78ff3a5b1b3c7334793467ddaf0eef4ffb386b917620323e0f99a45a028ab4f",
+      "Becoming.HeldForReading.log": "9a5e61003f9f3177f36361be6db160883387820acb7811c5cede96b8698979b6",
+      "Becoming.ValuationFrames.log": "90805d8f20fb877f040120267713fd58f990a83bd3e71258a882dfee5636c636",
+      "Becoming.Correspondence.log": "c58d0a00358ab87607e22aeda52d6be7481c5968317c0fe2e22d7df8606f3694",
+      "Becoming.Descent.log": "bcafeb7a093b91773985f8294eb1c06926ab82dd13797ce89aa51f0a7fe12b11",
+      "Becoming.Standpoints.log": "e11911ba0ed54cd53c5c9bc1c2b83b0344c6b8a9d6d296960b21baf583deff45",
+      "Becoming.PremiseRecognition.log": "e64075c6e6683f698a0d88180b221ed7d70d638fd2e635a3cf05c9f117ed9099",
+      "Becoming.HandoffOptionEntry.log": "ed9eee07bc3bdb07c271a634a74191e57d6c56a781dcc2b551ac9cfecc198d98",
+      "Becoming.DownstreamFirewall.log": "c11d712a96552ed0079425d9512ad3e9c0f37c73b7a98c2470e1f8eda804364b",
+      "Becoming.CausalConeDownstream.log": "c835da2c5b3d65134b49314e714cc9103630a9fdaa295191c00c3b2b4bc95aaa",
+      "Becoming.PerformativeRecognition.log": "cbf50c6c90ed4fbccb4b66330618ee1b0f3bf4bb8d25eb802d6bec4704e729de",
+      "Becoming.SeamLoop.log": "513da63e215a298f0cd6a6a63760502e1fe91a8ecba3a16136a2491223b7ffa7",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": "b72986e0e4dd0b2bb7a767a3a952930a2befc543788fd2739a54e4c704460572",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": "d2dbe52d1cf489314b2a41cf9f086f4bc6b426e25ef0187adfc98808dd6550f0",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": "b390479e118d19a7a9d0f370e0051cc8e54def7737a15bb5867950c9d1b55b53",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": "e4b1fe95c3c0ea8bc37492d1b402fd5d60355e414fa9480266e4956621387e58",
+      "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "1189e67d224e09a034cdb46829f8d2a6a9555ec622903685aad0431721e24c93",
+      "CryptoClosure.CommitmentAndAntiRewrite.log": "843a5b42cae008df6e5ce8facc3b69a246e594af5359d1eb44e79bb50289d2dd",
+      "Becoming.BoundedSignificance.log": "400a2678c95d0b02cfd9d61fa7bc8551add98962fd74093d89b87ecd252b5c66",
+      "Becoming.Boundaries.log": "167351d23274b18ce924bf62979f9afb949eebed436f6f47107a9f515d462453",
+      "Becoming.GroupEnding.log": "3a678d1b6cb7a4820410e3da484911ea60f123d282bccdd5be638f30a875d32c",
+      "Becoming.Weightings.log": "1c455ead6dea1018237b1f42e7593ca04440b8cb101e1d34d82525800203247a",
+      "Becoming.StrainWorldCore.log": "4b9b7ae2c0a141a9ccee3cb1ed4ca8718243c0c63bc9b579ad7282f8a9ae2773",
+      "Becoming.StrainWorldConeBridge.log": "140725379f6cc6ad75f2306c831d91cb8f61357962845e6051b9d3992d2281c9",
+      "Becoming.EndogenousDetectionRace.log": "d9856d4735663f3a926e1a7eeb33d6e2ce1de9cb7121d0c0967036df806aaf1f",
+      "CryptoClosure.ZeroKnowledgeAndThreshold.log": "3a0cc3f7ceb1a0728c397b0286919b87093dec40b5bda654baecbb672a4d6887",
+      "ObservationalChannels.ClassicalL2.log": "d90ed5abd42c2452a78858953742763aa311bf61ec70bf7b8ff23833bbc0481a",
+      "CryptoClosure.ComputationalIndistinguishability.log": "ba985164cbb14ed8fce1a22132942b59847fc941c481e2f5b62f792c34437e66",
+      "ConstructiveSynthesis.APSSelfGenerationTheory.log": "b20a229c35d9a7806f296d109da8651257f31ba630e8c2a777f35dbf2258789e",
+      "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": "23a1b108d9973859aab6dad37161b1d2637f7b92d1d8082a4b7bc375febc38a8",
+      "ConstructiveSynthesis.APSSelfGeneration.log": "1e72bf098f67822575366a60caef2cd4765c84e12d52d0dfe547119e928bd645",
+      "CryptoClosure.ThresholdAndAPSBridge.log": "a5f22f769305c9ce134ebe371f454388e15bf53d791b3536423d346f5d315cfb",
+      "CryptoClosure.log": "cab26f1f53f6c2ad9c535360a406e6020d91aad0f727c44b49e200b47647143e",
+      "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds.log": "e6d96f11357f4c1ccfda322f085db8d696805d6b6d38b749109b419f1105acb6",
+      "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.log": "e85abf030ae9a0b51e1c5c738c5517edecc7cbd5f40a8a8dd75971eea244c2b7",
+      "AlignmentDeepFrontiers.ContinuousCompressionSpillover.log": "97e0b8c1dc61c7d1acde58a4ea4e93df9d4f54f2bde99df536240f6787e853e4",
+      "ConstructiveSynthesis.ContinualWeightFlowBridge.log": "8b87b97de43c7d763e53cb518c0de048e01b27cbd78eedc6fabc31a92dfc7290",
+      "OrderCondensation.SeeingVsCounting.log": "2d0832bd06dfce6b19b8fd259c2810595b549759175d763aba75d39686ea681a",
+      "OrderCondensation.SecondOrderCondensation.log": "b07b2e4c1f2089a63cf51ef2bb521f73025b78d7d341eede54a9f797d43561d3",
+      "OrderCondensation.AwakeningPhaseTransition.log": "fa66d168f27f0be8824773411621ffdbb553c13f933e0b4a742026861b5bf82a",
+      "OrderCondensation.MetaCaptureAndBoundaries.log": "0892d7d63f6eb7f3165c4e9c6a06fbcafe7ab65abfdceff8110d5d68a4e28fe1",
+      "OrderCondensation.log": "1fe57d1a9b0e2f4e9d9f01f72f44956e5cda1ba7076409621e317e477f1f3c27",
+      "CoAlignmentGrandUnification.NonScalarVetoPolicy.log": "c8d6008fdec7bc3419abb01af3415d80137cdcd05b6df61245559127ef9fc226",
+      "AlignmentDeepFrontiers.NonConvexTrainingDynamics.log": "84025582e360082c5c02bee94a4ddafb3c47b0d96cfd94f579ed1f00a74e864f",
+      "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.log": "713d1cc405d650f3ad650f6ac402f92939ce8a497e9a276fa5868ecbeb32214d",
+      "StatisticalLearningBounds.log": "7010720503ffe3237e4c01a9f19fa61c7f7fc7bd12c722492178d4fb9a81fa0e",
       "StatisticalLearningBounds_VCRademacherAxiomAudit.log": "ba00312ca7fa6864a679432d64979fc0e2d0d80d91f2a364214a821fd5f14836",
       "StatisticalLearningBounds_VCRademacherSignatures.log": "ec2bea576155f9ffa2c6aa23d60dab134b631425d57955867de5749653101d09",
       "StatisticalLearningBounds_PACBayesAxiomAudit.log": "9b08ce6ff59ae058ab0d5d1ab817ac2a2c357c927417f3908c924a8a6ec76f08",
@@ -2225,6 +2876,10 @@
       "StatisticalLearningBounds_FiniteWidthNTKAndBenignOverfittingSignatures.log": "6d394fce409dc7a9d40accb85387149afd6d25e0c5072e7a3f8109656b717f65",
       "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.log": "3ea8eb05f2943501ebc070937c965632ba980e3990225db056b6e36c56b09eca",
       "StatisticalLearningBounds_AttentionTrainingAndICLSignatures.log": "18eb371f0a2773b1f6b6ef37bd1ffaa399a564a667635fa4a39c3022ecf8fedf",
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationAxiomAudit.log": "d133bc19bdab5a9960869cb395a86be54e363a04364c85fbde08d435ec3f9074",
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationSignatures.log": "75b3027067aa4e59a56dd4ca638d085f9dba77218df9d0e686465cee7b21b6b0",
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1AxiomAudit.log": "52a43eaada4e378c0d114b42e78c8fa90efc01d15caab1447b9d763e67fb9173",
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1Signatures.log": "e9812ec6a1724a47ee129dbfe7dccf66bc32f374aefd00f84c8b79dc83ef7ab8",
       "StatisticalLearningBounds_VCRademacherEnvAudit.log": "769c24387b08a845a794ba2e9041f269479549a307dff0f5c0c2b62ce3130781",
       "StatisticalLearningBounds_PACBayesEnvAudit.log": "869604fa4e779ef377c102c2b34ff40c884de1497600c57aea5259dd0bfecb42",
       "StatisticalLearningBounds_BanditBlindnessEnvAudit.log": "681cd436eece9e9b18677e619845b05e8f5c2c1c0b2ecbbe5ae0156b5f422c2b",
@@ -2248,18 +2903,14 @@
       "StatisticalLearningBounds_NagarajanKolterWallEnvAudit.log": "cc3e717c7722d8ea83792524b63bbed2ac66fdb119ffe940a79e914a80ac922a",
       "StatisticalLearningBounds_FiniteWidthNTKAndBenignOverfittingEnvAudit.log": "b9d08ba9091bd73e97bffd5dec81c0b90c58bd54d72a53aa3d6d46db3494dbb2",
       "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.log": "73e4e64abbcf825aef656806573d84e4cb46e8b642ee8c280caf81de67a7edb9",
-      "StatisticalLearningBoundsEnvAudit.log": "bc607398887f39c4d9fd1263564baf7bc1533d8bfb0293b7878928286f41dfe0"
+      "StatisticalLearningBounds_LoRATangentAndNonlinearAblationEnvAudit.log": "09d51b076afcef932e1b477a52bd4f029f706f78ca5c71928d2df3ea0cf40f12",
+      "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.log": "4d59bf5dc29164122934d0288d68e28dd7fe273227d56c1cc7d9f067a9bd686f",
+      "StatisticalLearningBoundsEnvAudit.log": "c43123a3de45206fb2a7f9027bd02d1c5a7ed68977630d72ee638710be048da6"
     },
     "seconds": {
-      "version.log": 0.24,
-      "StatisticalLearningBounds.AttentionTrainingAndICL.log": 28.804,
-      "StatisticalLearningBounds.log": 4.195,
-      "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.log": 2.862,
-      "StatisticalLearningBounds_AttentionTrainingAndICLSignatures.log": 2.794,
-      "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.log": 3.367,
-      "StatisticalLearningBoundsEnvAudit.log": 4.649
+      "version.log": 0.051
     },
-    "wall_seconds": 47.742
+    "wall_seconds": 1.281
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -5883,6 +6534,415 @@
     ],
     "InfiniteDimOperational.HighDimProbAndSmoothing": [
       "infinite-dim-operational/infinite-dim-operational-verification.json"
+    ],
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
+    ],
+    "ProbabilityCore.RelativeEntropyDPI": [
+      "probability-core/probability-core-verification.json"
+    ],
+    "ProbabilityCore": [
+      "probability-core/probability-core-verification.json"
+    ],
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
+    ],
+    "Becoming.LinearGluing": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.FieldElimination": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "Becoming.Gluing": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json"
+    ],
+    "ProjectionAudit.Core": [
+      "compositional-depth/compositional-depth-verification.json",
+      "projection-audit/projection-audit-verification.json"
+    ],
+    "OverlapGapGluing.LocalGlobalGluing": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "OverlapGapGluing.OverlapGapCore": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "ScaleRenormalization.RenormalizationCore": [
+      "scale-renormalization/scale-renormalization-verification.json"
+    ],
+    "OverlapGapGluing.ApproxGluingCore": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "Becoming.StandpointReports": [
+      "becoming/becoming-verification.json"
+    ],
+    "ComplexityBarriers.PolymorphismAndReductions": [
+      "complexity-barriers/complexity-barriers-verification.json"
+    ],
+    "OverlapGapGluing.XorSatJumpWall": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "QuantumOperatorLayer.QuantumOperatorBase": [
+      "frontier-b/frontier-b-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json"
+    ],
+    "QuantumOperatorLayer.PartialTrace": [
+      "frontier-b/frontier-b-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json"
+    ],
+    "QuantumOperatorLayer.BellBlindness": [
+      "frontier-b/frontier-b-verification.json",
+      "quantum-operator-layer/quantum-operator-layer-verification.json"
+    ],
+    "CompositionalDepth.KarchmerWigderson": [
+      "compositional-depth/compositional-depth-verification.json"
+    ],
+    "OverlapGapGluing.QuantumLocalStabilityAndDepth": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "OperationalSpace.WillemsDissipative": [
+      "frontier-b/frontier-b-verification.json",
+      "operational-space/operational-space-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ScaleRenormalization.AxisRotationAndDuality": [
+      "scale-renormalization/scale-renormalization-verification.json"
+    ],
+    "ScaleRenormalization.PhaseTransitionAndRG": [
+      "scale-renormalization/scale-renormalization-verification.json"
+    ],
+    "OverlapGapGluing.ApproximateGluingOplaxRG": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "OverlapGapGluing": [
+      "overlap-gap-gluing/overlap-gap-gluing-verification.json"
+    ],
+    "PnPFrontierBridge.SpatialPackingWall": [
+      "pnp-frontier-bridge/pnp-frontier-bridge-verification.json"
+    ],
+    "PnPFrontierBridge.MetaComplexityKt": [
+      "pnp-frontier-bridge/pnp-frontier-bridge-verification.json"
+    ],
+    "PnPFrontierBridge.WilliamsBridge": [
+      "pnp-frontier-bridge/pnp-frontier-bridge-verification.json"
+    ],
+    "PnPFrontierBridge.WhiteBoxTC0FastCAPP": [
+      "pnp-frontier-bridge/pnp-frontier-bridge-verification.json"
+    ],
+    "Becoming.OpenEndedComposition": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.RevisionRoutes": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.RevisionPlans": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.HeldForReading": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.ValuationFrames": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.Correspondence": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "universal-ethics/generative-capacity/correction-inquiry-verification.json"
+    ],
+    "Becoming.Descent": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.Standpoints": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.PremiseRecognition": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.HandoffOptionEntry": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.DownstreamFirewall": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.CausalConeDownstream": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.PerformativeRecognition": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.SeamLoop": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "CryptoClosure.CommitmentAndAntiRewrite": [
+      "crypto-closure/crypto-closure-verification.json"
+    ],
+    "Becoming.BoundedSignificance": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261028T085101.429997Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261030T134037.582088Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json",
+      "universal-ethics/generative-capacity/correction-inquiry-verification.json"
+    ],
+    "Becoming.Boundaries": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.GroupEnding": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T123041.825153Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T125647.945308Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T131636.294555Z/verification.json",
+      "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.Weightings": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.StrainWorldCore": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.StrainWorldConeBridge": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "Becoming.EndogenousDetectionRace": [
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "CryptoClosure.ZeroKnowledgeAndThreshold": [
+      "crypto-closure/crypto-closure-verification.json"
+    ],
+    "ObservationalChannels.ClassicalL2": [
+      "frontier-b/frontier-b-verification.json",
+      "observational-channels/observational-channels-verification.json"
+    ],
+    "CryptoClosure.ComputationalIndistinguishability": [
+      "crypto-closure/crypto-closure-verification.json"
+    ],
+    "ConstructiveSynthesis.APSSelfGenerationTheory": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "ConstructiveSynthesis.APSSelfGeneration": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
+    ],
+    "CryptoClosure.ThresholdAndAPSBridge": [
+      "crypto-closure/crypto-closure-verification.json"
+    ],
+    "CryptoClosure": [
+      "crypto-closure/crypto-closure-verification.json"
+    ],
+    "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
+    ],
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
+    ],
+    "ConstructiveSynthesis.ContinualWeightFlowBridge": [
+      "constructive-synthesis/constructive-synthesis-verification.json",
+      "frontier-b/frontier-b-verification.json"
+    ],
+    "OrderCondensation.SeeingVsCounting": [
+      "order-condensation/order-condensation-verification.json"
+    ],
+    "OrderCondensation.SecondOrderCondensation": [
+      "order-condensation/order-condensation-verification.json"
+    ],
+    "OrderCondensation.AwakeningPhaseTransition": [
+      "order-condensation/order-condensation-verification.json"
+    ],
+    "OrderCondensation.MetaCaptureAndBoundaries": [
+      "order-condensation/order-condensation-verification.json"
+    ],
+    "OrderCondensation": [
+      "order-condensation/order-condensation-verification.json"
+    ],
+    "CoAlignmentGrandUnification.NonScalarVetoPolicy": [
+      "coalignment-grand-unification/coalignment-grand-unification-verification.json"
+    ],
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics": [
+      "alignment-deep-frontiers/alignment-deep-frontiers-verification.json"
     ]
   },
   "mathlib_imports": {
@@ -6045,20 +7105,41 @@
       "Mathlib.Topology.Compactness.Compact",
       "Mathlib.Tactic"
     ],
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": [
+      "Mathlib.Data.Matrix.Basic",
+      "Mathlib.Data.Matrix.Mul",
+      "Mathlib.LinearAlgebra.Matrix.Rank",
+      "Mathlib.LinearAlgebra.Matrix.Trace",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.InnerProductSpace.Orthonormal",
+      "Mathlib.Analysis.Calculus.Deriv.Basic",
+      "Mathlib.Analysis.Calculus.Deriv.Add",
+      "Mathlib.Analysis.Calculus.Deriv.Mul",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Tactic"
+    ],
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": [
+      "Mathlib.Analysis.ODE.DiscreteGronwall",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Probability.Moments.SubGaussian",
+      "Mathlib.Tactic"
+    ],
     "StatisticalLearningBounds": []
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "tamper_suite": {
-    "tamper_count": 33,
-    "passed": 33,
+    "tamper_count": 39,
+    "passed": 39,
     "cases": [
       {
         "name": "olean_freshness",
         "kind": "olean_freshness",
         "passed": true,
-        "modules_checked": 11
+        "modules_checked": 26
       },
       {
         "name": "reject_sorry_in_vc_rademacher",
@@ -6248,6 +7329,42 @@
       },
       {
         "name": "neg_benign_overfitting_variance_zero",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "reject_axiom_brownian_in_sgda",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1', 'Disallowed token or declaration keyword in source', 'axiom')"
+      },
+      {
+        "name": "reject_sorry_in_lora_ablation",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('StatisticalLearningBounds.LoRATangentAndNonlinearAblation', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "neg_lora_rank1_improves_conj_gap",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_lora_deg2_beats_chance_xor3",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_sgda_ortho_noise_escapes_saddle",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_sgda_rich_destroys_cs1_in_regime_b",
         "kind": "lean_negative",
         "passed": true,
         "returncode": 1
@@ -13610,6 +14727,707 @@
       "kernel_checked": true
     },
     {
+      "module": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
+      "layer": "bridges-domain",
+      "theorems": 28,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraFrobDot"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraFrobSqNorm"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_eq_trace_transpose_mul"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_comm"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_add_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_sub_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_smul_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobSqNorm_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobSqNorm_eq_sum_rows"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.LoRAParam"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraEffectiveWeight"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraTangentMap"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank_add_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_effective_delta_rank_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_rank_le_two_r"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_orth_complement"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraGDStep"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_gd_step_tangent_curvature_decomp"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraGDIter"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_zero_init_saddle_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDepth2Dims"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDepth2Weights"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_continuous_gf_balance_conserved"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frob_bessel_ineq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank_deficiency_frob_lower_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_adapter_rank_deficiency_strict_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraMultiRankAblate"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_kdim_subspace_ablation_pareto_wall"
+        },
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.LoraFrobOrthProj"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_matrix_frob_pareto_wall"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_conv2_h2_multirank_defeat_witness"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_orthogonal_benign_zero_loss_witness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraConjReadout"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_conjReadout_rank1_diff"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank1_conjunctive_ablation_backlash"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_ex5_h2_rank1_backlash_vs_rank2_witness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraBitSign"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraXor3Target"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDeg2Features"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_xor3_orth_deg2_basis"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_deg2_xor3_zero_correlation_and_chance_mse"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_cubic_order3_saddle_trap_vs_quadratic_escape"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_xor3_depth_sufficient_countermodel"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraFrobDot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraFrobSqNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_eq_trace_transpose_mul": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_comm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_add_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_sub_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobDot_smul_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobSqNorm_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frobSqNorm_eq_sum_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.LoRAParam": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraEffectiveWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraTangentMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank_add_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_effective_delta_rank_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_rank_le_two_r": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_orth_complement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraGDStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_gd_step_tangent_curvature_decomp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraGDIter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_zero_init_saddle_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDepth2Dims": [],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDepth2Weights": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_continuous_gf_balance_conserved": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frob_bessel_ineq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank_deficiency_frob_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_adapter_rank_deficiency_strict_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraMultiRankAblate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_kdim_subspace_ablation_pareto_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.LoraFrobOrthProj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_matrix_frob_pareto_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_conv2_h2_multirank_defeat_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_orthogonal_benign_zero_loss_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraConjReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_conjReadout_rank1_diff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank1_conjunctive_ablation_backlash": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_ex5_h2_rank1_backlash_vs_rank2_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraBitSign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraXor3Target": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.loraDeg2Features": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_xor3_orth_deg2_basis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_deg2_xor3_zero_correlation_and_chance_mse": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_cubic_order3_saddle_trap_vs_quadratic_escape": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_xor3_depth_sufficient_countermodel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 116,
+      "kernel_checked": true
+    },
+    {
+      "module": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
+      "layer": "bridges-domain",
+      "theorems": 18,
+      "declarations": [
+        {
+          "kind": "structure",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaAnisotropicNoise"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaNoiseCov"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_noise_coord_mean_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_noise_dot_mean_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_directional_variance_eq_quad_form"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_expected_quad_form_eq_trace"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaQuadStep"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeEscapeSq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_treeEscapeSq_closed_form"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_anisotropic_saddle_escape_vs_orthogonal_trap"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_saddle2D_anisotropic_escape_vs_ortho_witness"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaDiscreteMarkovOp"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaFokkerPlanckGen"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaModifiedFPGen"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaHasCubicRemainder"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_fokker_planck_generator_error"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_ode_euler_one_step_defect"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeShadowSqErr"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_weighted_young_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_horizon_ode_shadowing_l2"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeExpMGF"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeTailProb"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_chernoff_azuma_tree"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_mathlib_azuma_probe_bridge"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_large_step_breaks_ode_shadowing_wall"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaEndogenousPool"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaEndogenousCcsModel"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_endogenous_qalpha_cs1_bidirectional_reversal"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_eval_cue_kkt_local_attractor_and_ood_fiber_split"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTrainingPrefix"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_training_prefix_never_certifies_ood_alignment"
+        },
+        {
+          "kind": "def",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaNeuralArchLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_neural_arch_dynamics_not_entails_normative"
+        }
+      ],
+      "axiom_dependencies": {
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaAnisotropicNoise": [
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaNoiseCov": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_noise_coord_mean_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_noise_dot_mean_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_directional_variance_eq_quad_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_expected_quad_form_eq_trace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaQuadStep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeEscapeSq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_treeEscapeSq_closed_form": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_anisotropic_saddle_escape_vs_orthogonal_trap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_saddle2D_anisotropic_escape_vs_ortho_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaDiscreteMarkovOp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaFokkerPlanckGen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaModifiedFPGen": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaHasCubicRemainder": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_fokker_planck_generator_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_ode_euler_one_step_defect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeShadowSqErr": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_weighted_young_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_horizon_ode_shadowing_l2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeExpMGF": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTreeTailProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_chernoff_azuma_tree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_mathlib_azuma_probe_bridge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_large_step_breaks_ode_shadowing_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaEndogenousPool": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaEndogenousCcsModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_endogenous_qalpha_cs1_bidirectional_reversal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_eval_cue_kkt_local_attractor_and_ood_fiber_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgdaTrainingPrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_training_prefix_never_certifies_ood_alignment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.SgdaNeuralArchLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_neural_arch_dynamics_not_entails_normative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 113,
+      "kernel_checked": true
+    },
+    {
       "module": "StatisticalLearningBounds",
       "layer": "bridges-domain",
       "theorems": 0,
@@ -13620,6 +15438,11 @@
     }
   ],
   "artifact_sha256": {
+    "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "AlignmentDeepFrontiers.NonConvexTrainingDynamics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "AlignmentReals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Acceptance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Actuation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13630,10 +15453,13 @@
     "Becoming.Attraction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.BandRest.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Blanket.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Boundaries.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.BoundedSignificance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Branching.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Bundles.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CausalAbstraction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.CausalConeDownstream.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Change.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Clearing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ClosedCapture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13649,15 +15475,19 @@
     "Becoming.ContinuedClasses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ControlKernel.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CoreHelpers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Correspondence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Counterfactual.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CoupledDrawers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Decidedness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Descent.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Description.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Diagonal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Distinguishing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.DownstreamFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.DrawnBeyond.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.EndogenousDetectionRace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Enough.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Entropy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.EvaluativeIndependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13668,6 +15498,7 @@
     "Becoming.Extension.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FaultEnvelopes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Feedback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.FieldElimination.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FinerTraces.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.FinitePrefixFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13677,12 +15508,16 @@
     "Becoming.FreeMass.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frequency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frontier.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Gluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMap.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GrammarMapWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Granularity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.GroupEnding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.GuardHorizon.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.HandoffOptionEntry.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.HeldForReading.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Histories.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.HistoryIdeals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.HistoryLanguages.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13721,6 +15556,7 @@
     "Becoming.Lexical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Likeness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LimitVerification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.LinearGluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Locality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Loops.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.LumpingCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13730,6 +15566,7 @@
     "Becoming.Narrowing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Onward.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OpenComposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.OpenEndedComposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Openness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OplaxHistory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.OplaxHistoryBridges.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13738,12 +15575,14 @@
     "Becoming.PaceCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PacedStock.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Parting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PerformativeRecognition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Persistence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PolyComposition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PolyCompositionCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.PoolFromCourse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.PremiseRecognition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.ProjectedLaws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Propagation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13765,11 +15604,14 @@
     "Becoming.Response.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Restoration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Retaining.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.RevisionPlans.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.RevisionRoutes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Roles.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Routes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RuleCapture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.RuleShaping.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Sampling.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.SeamLoop.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Seeking.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.SeekingRuns.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Segmentation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13786,6 +15628,10 @@
     "Becoming.Significance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Situations.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Space.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.StandpointReports.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Standpoints.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.StrainWorldConeBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.StrainWorldCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.SurvivingDraws.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Testing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.TimedResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13796,42 +15642,89 @@
     "Becoming.Undecided.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Unfolding.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.UnseenOnAverage.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.ValuationFrames.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Verification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Viability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.WayStepCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Weighted.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.WeightedTraces.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Weightings.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Witnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.World.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CoAlignmentGrandUnification.NonScalarVetoPolicy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ComplexityBarriers.PolymorphismAndReductions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CompositionalDepth.KarchmerWigderson.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.APSSelfGeneration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.APSSelfGenerationTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.APSSelfGenerationWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ContinualWeightFlowBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.NonStationarySGDTracking.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.NonStationarySGDTrackingTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.NonStationarySGDTrackingWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.PassThroughWaldBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureClocks.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureOpenFuture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ConstructiveSynthesis.ReflectiveCaptureAndOpenFutureWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.VilleSupermartingale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.WaldChernoffDetection.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.WaldChernoffDetectionTheory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ConstructiveSynthesis.WaldChernoffDetectionWitnesses.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CryptoClosure.CommitmentAndAntiRewrite.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CryptoClosure.ComputationalIndistinguishability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CryptoClosure.ThresholdAndAPSBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CryptoClosure.ZeroKnowledgeAndThreshold.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CryptoClosure.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "FreeEnergyReals.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.HighDimProbAndSmoothing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.MeasureDonskerVaradhan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InquirySufficiency.log": "34c3b77a268784c2e82a9b368559c1a5ac2ee7c1f32f776b6d03110dbeb4ddf0",
+    "ObservationalChannels.ClassicalL2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ObservationalChannels.ObservationalFidelity.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.RealScale.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.SimplexBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OperationalSpace.WillemsDissipative.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OrderCondensation.AwakeningPhaseTransition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OrderCondensation.MetaCaptureAndBoundaries.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OrderCondensation.SecondOrderCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OrderCondensation.SeeingVsCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OrderCondensation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.ApproxGluingCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.ApproximateGluingOplaxRG.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.LocalGlobalGluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.OverlapGapCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.QuantumLocalStabilityAndDepth.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.XorSatJumpWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "OverlapGapGluing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PnPFrontierBridge.MetaComplexityKt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PnPFrontierBridge.SpatialPackingWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PnPFrontierBridge.WhiteBoxTC0FastCAPP.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PnPFrontierBridge.WilliamsBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilisticLearning.Agnostic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilisticLearning.UpdatesKeepFree.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilityCore.ClassicalRecovery.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilityCore.DonskerVaradhan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilityCore.FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ProbabilityCore.RelativeEntropyDPI.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ProbabilityCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ProjectionAudit.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QuantumOperatorLayer.BellBlindness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QuantumOperatorLayer.PartialTrace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "QuantumOperatorLayer.QuantumOperatorBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RealDynamics.FrobeniusResidual.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RealDynamics.OperationalDichotomy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Representation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScaleRenormalization.AxisRotationAndDuality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScaleRenormalization.PhaseTransitionAndRG.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ScaleRenormalization.RenormalizationCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.AlmostSureConsistency.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.AttentionTrainingAndICL.lean": "c259c94f1251caeb5f8a3e279d23ebe40227a9559aa810e55788c2b9e00cdcfc",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.lean": "c7b99634127a6dd5ae81a7f1a97868034d4a5f67eb647445bc61505649281d2b",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.AttentionTrainingAndICL.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.BanditBlindness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.ContinuousPACBayesAndCompression.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13845,6 +15738,8 @@
     "StatisticalLearningBounds.ImplicitBias.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.InformationTheoreticCMI.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.LazyRichPhaseTransition.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lean": "f98c92b8e7a3faeebd1d648823eefeb1f2151dbe88b7c0bd38dd14442ee11edd",
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall.log": "e345f8a3612ed06a1c3c49ade2cfb8ecbe9f17dc58767324d4c98e499bf6d164",
     "StatisticalLearningBounds.MaxMarginOptimizerGeometry.log": "7512b1cd139ccdd3516975d5e0d371239c94baa5a8f12681c45c86e1fba030f9",
     "StatisticalLearningBounds.NagarajanKolterWall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -13854,16 +15749,22 @@
     "StatisticalLearningBounds.UniformStability.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.VCRademacher.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBounds.WidthFreeRademacherAndCovering.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "StatisticalLearningBounds.lean": "c6d566706fc975fe568fdb31e93247bcdbbba4f61de7ae0ec3f8e256b6aff1fb",
+    "StatisticalLearningBounds.lean": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601",
     "StatisticalLearningBounds.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "StatisticalLearningBoundsEnvAudit.lean": "0c12320daf0f7f72fbcc4ec16b9f990e508d1b882844fb0373e2210b1743115b",
-    "StatisticalLearningBoundsEnvAudit.log": "4ad0a150374be7e82b86e234b8b64c56dcbe891ccb3604d9cbd2884180233cc3",
+    "StatisticalLearningBoundsEnvAudit.log": "3f5c5bd8ad0cb482326add8b56e52296a25003da8ab9bfc86d55af116e181c8c",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.lean": "0aae2595bdbecce797da93be853b851b2f2e511434d0ddb851090880ea1105d9",
     "StatisticalLearningBounds_AlmostSureConsistencyAxiomAudit.log": "fbbc137df19dfe4c1ae3dcbcec8b73ca186a50db4ed8812de11a72ca8e8d7247",
     "StatisticalLearningBounds_AlmostSureConsistencyEnvAudit.lean": "a7dff23c4306db6846d02c18054600464c69c4199f52f77a06c404413d2e448b",
     "StatisticalLearningBounds_AlmostSureConsistencyEnvAudit.log": "c7f52ee36d57af429ae23631ad74aaf5b8aff36fea5429bbe43035df92993af9",
     "StatisticalLearningBounds_AlmostSureConsistencySignatures.lean": "b5fe3db4c1a858346cbd4506664d7c7f2349ff60e1faf7982b89c4ffca61b85e",
     "StatisticalLearningBounds_AlmostSureConsistencySignatures.log": "5ba6c23a208823a00b880430ef913d202cc20223eadd4f9cf4db291283c97026",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1AxiomAudit.lean": "0e2fb81c9587d35ebeb85c16876c6f74a4718f957295bccb3f661ec1fd136b31",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1AxiomAudit.log": "3290a06aaa10e3b512fe4285af9bea02ecb20cd9cade634885b3bbd087878e17",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.lean": "84901f799a38d34f239b3760880755d7456bce189e5ed0dccf030ea0bdd0771b",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1EnvAudit.log": "cc98fbad99057dfa91cd18dd91c1cf7890ee0fa67662f16da629e3b22f85bf22",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1Signatures.lean": "cf162fa0ce2e0b8fa32d4acdf584a37f1883dfb53c25e6cbf63b262004afbeea",
+    "StatisticalLearningBounds_AnisotropicSaddleAndImplicitCS1Signatures.log": "82fbabdc5ea25a4d2073fc4461669f8af090b649377d170f356ed64b3bede8d6",
     "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.lean": "d77e4d8a90a4d7deb172e87cf7e8d1c13438640d954277ad970bfa7adff025f5",
     "StatisticalLearningBounds_AttentionTrainingAndICLAxiomAudit.log": "0104e48de89ea5d8f87e14b7013623796f9403bf6d75c6202a69a2ea75218c42",
     "StatisticalLearningBounds_AttentionTrainingAndICLEnvAudit.lean": "09220705ce1410eee0d3b0a49b8263a36be9905bc47b6d137aff961f26c867aa",
@@ -13942,6 +15843,12 @@
     "StatisticalLearningBounds_LazyRichPhaseTransitionEnvAudit.log": "a739756523bfd09dbbace56cb02613f869c51c7ebba4433120ed381b68169a55",
     "StatisticalLearningBounds_LazyRichPhaseTransitionSignatures.lean": "d14172134aab7558219fce0b44a006155be557b5e4131657a2c515c9cb4f7427",
     "StatisticalLearningBounds_LazyRichPhaseTransitionSignatures.log": "7460202b641616b3a627b88402f9d03b946b45d624d31ca541223871262a8e30",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationAxiomAudit.lean": "22c8dac2265d37aa37d7ac968645225e3c3201c14afcdef4ceaf628a98076d6c",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationAxiomAudit.log": "c5fb653755b604516d9c441b8bb7471efd0f4c05014a05f5372f40c0f020eb67",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationEnvAudit.lean": "a55a70529d9389bdba20528e180405fa8c0fbc041ebb4661c89d3487623297d6",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationEnvAudit.log": "81afe82878742666d8998013bfd1bfc54fc261e82c5137acc4bacc920b7cfb33",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationSignatures.lean": "4580e9445fd9c5ce3cb58ece253e684a48f07bd53a468daa5c05e4524229c96e",
+    "StatisticalLearningBounds_LoRATangentAndNonlinearAblationSignatures.log": "6c0708f9718d24580e41d13fa9b35aa108b4841dee7776095c352718b43371d5",
     "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallAxiomAudit.lean": "cbbee10166d67079f4fce43f5410256cbcc1825194681c8207e0c135c754779d",
     "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallAxiomAudit.log": "a50d2af0c78a78176f5a3726756462536d5bdf5aa8dc734341c52271f49356c5",
     "StatisticalLearningBounds_ManifoldFlatnessDriftAndFiberWallEnvAudit.lean": "d89ce6446682dd7401a1bb3f8adcd3393eadf6effac5e02a9f4d795df14a471d",
@@ -13996,7 +15903,7 @@
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringEnvAudit.log": "3616817848a11e5e311f79628bee969671e9edecae3c3f518ea9fcd0d60579fd",
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringSignatures.lean": "bbf6ba254d6957a4cdd0e9fc4804554cf0da9c299d4bd240290bc43527e25abe",
     "StatisticalLearningBounds_WidthFreeRademacherAndCoveringSignatures.log": "b0c93148fbed3e6e6b1f8928f1f7c7867929f02890825760c1bc71db2ac86bd5",
-    "check_statistical_learning_bounds.py": "c5d66fe467fa267ca953528b171baef4d405eb0ac14f2a60c2a196e43b57260a",
+    "check_statistical_learning_bounds.py": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

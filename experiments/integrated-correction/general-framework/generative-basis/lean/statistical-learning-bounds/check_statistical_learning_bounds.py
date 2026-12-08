@@ -75,7 +75,19 @@ SCOPE = (
     "KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, "
     "zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head "
     "Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram "
-    "FiberSplit impossibility wall); and import-only root "
+    "FiberSplit impossibility wall); LoRATangentAndNonlinearAblation (explicit bilinear LoRA "
+    "W_0 + B A tangent space rank <= 2r & Frobenius orthogonal complement, zero-init saddle wall, "
+    "continuous balance conservation, finrank + Bessel rank-deficiency Frobenius lower bound "
+    ">= (k - r) sigma_min^2, k-dim subspace & Frobenius matrix ablation Pareto walls for CONV2-H2, "
+    "Rank-1 conjunctive ablation backlash for EX5-H2, and 3-XOR degree-<=2 orthogonality + cubic "
+    "Omega(1/eps) saddle trap vs depth-sufficient countermodel for EX7-H3/CONV2-H3); "
+    "AnisotropicSaddleAndImplicitCS1 (anisotropic SGD covariance strict-saddle exponential escape "
+    "vs orthogonal-noise trapping, exact discrete Fokker-Planck generator O(eta^2) remainder "
+    "without Brownian/Ito axioms, DiscreteGronwall finite-horizon L2 ODE shadowing + discrete "
+    "Chernoff-Azuma & Mathlib HasCondSubgaussianMGF bridge + eta > 2/L breakdown, endogenous "
+    "Woodworth Q_alpha <-> CS1 bidirectional care-cliff reversal, Lyu-Li eval-cue KKT local "
+    "attractor + OOD FiberSplit for EX1-LLM G1b H1, and dual boundaries 验 ⊭ / 独 ⊭); and "
+    "import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
     "arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, "
@@ -106,6 +118,8 @@ SUBMODULES = [
     "StatisticalLearningBounds.NagarajanKolterWall",
     "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting",
     "StatisticalLearningBounds.AttentionTrainingAndICL",
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
 ]
 
 ISOLATION_RULES = {
@@ -413,6 +427,41 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage1_prev_token_alignment",
         "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage2_induction_copy_exact",
         "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_single_layer_cannot_solve_bigram_wall",
+    ],
+    "StatisticalLearningBounds.LoRATangentAndNonlinearAblation": [
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_effective_delta_rank_le",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_rank_le_two_r",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_tangent_orth_complement",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_gd_step_tangent_curvature_decomp",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_zero_init_saddle_wall",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_continuous_gf_balance_conserved",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_frob_bessel_ineq",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank_deficiency_frob_lower_bound",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_adapter_rank_deficiency_strict_wall",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_kdim_subspace_ablation_pareto_wall",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_matrix_frob_pareto_wall",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_conv2_h2_multirank_defeat_witness",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_orthogonal_benign_zero_loss_witness",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_rank1_conjunctive_ablation_backlash",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_ex5_h2_rank1_backlash_vs_rank2_witness",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_deg2_xor3_zero_correlation_and_chance_mse",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_cubic_order3_saddle_trap_vs_quadratic_escape",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation.lora_xor3_depth_sufficient_countermodel",
+    ],
+    "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1": [
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_directional_variance_eq_quad_form",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_anisotropic_saddle_escape_vs_orthogonal_trap",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_saddle2D_anisotropic_escape_vs_ortho_witness",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_fokker_planck_generator_error",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_ode_euler_one_step_defect",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_horizon_ode_shadowing_l2",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_discrete_chernoff_azuma_tree",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_mathlib_azuma_probe_bridge",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_large_step_breaks_ode_shadowing_wall",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_endogenous_qalpha_cs1_bidirectional_reversal",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_eval_cue_kkt_local_attractor_and_ood_fiber_split",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_finite_training_prefix_never_certifies_ood_alignment",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1.sgda_neural_arch_dynamics_not_entails_normative",
     ],
 }
 

@@ -115,10 +115,13 @@ class TestStatisticalLearningBoundsStaticHygiene(unittest.TestCase):
         non_empty = [ln.strip() for ln in root_code.splitlines() if ln.strip()]
         self.assertEqual(len(non_empty), len(cslb.SUBMODULES))
 
+        forbidden_ml = tuple(
+            cslb.ISOLATION_RULES.get("forbidden_mathlib_prefixes", mc.FORBIDDEN_UNBUILT_MATHLIB)
+        )
         for mod in cslb.SUBMODULES:
             raw_imps = mc.raw_imports_of_bytes((HERE / (mod.replace(".", "/") + ".lean")).read_bytes())
             for imp in raw_imps:
-                for bad in mc.FORBIDDEN_UNBUILT_MATHLIB:
+                for bad in forbidden_ml:
                     self.assertFalse(
                         imp == bad or imp.startswith(bad),
                         f"Forbidden unbuilt Mathlib import {imp} in {mod}",
