@@ -789,3 +789,8 @@ roots = ["AlignmentDeepFrontiers"]
 name = "ExchangeLawRepresentation"
 srcDir = "exchange-law-representation"
 roots = ["ExchangeLawRepresentation"]
+
+[[lean_lib]]
+name = "TransitionGluingSplit"
+srcDir = "transition-gluing-split"
+roots = ["TransitionGluingSplit"]
