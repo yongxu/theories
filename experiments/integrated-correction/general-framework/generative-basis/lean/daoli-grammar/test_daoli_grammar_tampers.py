@@ -261,16 +261,21 @@ class DaoliGrammarTamperTests(unittest.TestCase):
         fbr_deps = fbr_mod.get("axiom_dependencies") or {}
         for req_thm in (
             "DaoliGrammar.FiniteBasisRefinement.b0_spans_wall3_and_mingen11",
+            "DaoliGrammar.FiniteBasisRefinement.translateWall3AST_preserves_evalWall3",
             "DaoliGrammar.FiniteBasisRefinement.b0_pairwise_padoa_minimal",
             "DaoliGrammar.FiniteBasisRefinement.b0_open_world_incompleteness_boundary",
             "DaoliGrammar.FiniteBasisRefinement.false_specificity_detects_empty_meet",
-            "DaoliGrammar.FiniteBasisRefinement.emergent_compositional_split",
-            "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_or_compression",
+            "DaoliGrammar.FiniteBasisRefinement.no_emergent_split_under_shared_scope",
+            "DaoliGrammar.FiniteBasisRefinement.composition_requires_scope_join",
+            "DaoliGrammar.FiniteBasisRefinement.safe_omission_sound_and_compresses",
+            "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_compression_or_certainty",
+            "DaoliGrammar.FiniteBasisRefinement.fiberSplit_refutes_sound_safelyOmitted",
             "DaoliGrammar.FiniteBasisRefinement.underspecified_known_glyphs_require_guidance",
             "DaoliGrammar.FiniteBasisRefinement.situation_shift_elevates_omitted_to_guidance",
             "DaoliGrammar.FiniteBasisRefinement.monotone_guidance_resolution_respects_fw1",
             "DaoliGrammar.FiniteBasisRefinement.unmapped_yet_routes_strictly_to_open_locus",
             "DaoliGrammar.FiniteBasisRefinement.idiom_drift_atomic_rejects_compositional_split",
+            "DaoliGrammar.FiniteBasisRefinement.exemplar_tokens_routing_spec",
             "DaoliGrammar.FiniteBasisRefinement.b0_dynamics_never_entails_s3_stance",
         ):
             self.assertIn(req_thm, fbr_deps)
@@ -290,18 +295,27 @@ class DaoliGrammarTamperTests(unittest.TestCase):
             "DaoliGrammar.FiniteBasisRefinement.B0Term",
             "DaoliGrammar.FiniteBasisRefinement.SpanB0",
             "DaoliGrammar.FiniteBasisRefinement.TriState",
+            "DaoliGrammar.FiniteBasisRefinement.SoundState",
+            "DaoliGrammar.FiniteBasisRefinement.TriOrder",
+            "DaoliGrammar.FiniteBasisRefinement.applyProbe",
             "DaoliGrammar.FiniteBasisRefinement.ScopeGuard",
             "DaoliGrammar.FiniteBasisRefinement.LexRouting",
+            "DaoliGrammar.FiniteBasisRefinement.spanB0_rejects_ill_typed_arity",
             "DaoliGrammar.FiniteBasisRefinement.b0_spans_wall3_and_mingen11",
+            "DaoliGrammar.FiniteBasisRefinement.translateWall3AST_preserves_evalWall3",
             "DaoliGrammar.FiniteBasisRefinement.b0_pairwise_padoa_minimal",
             "DaoliGrammar.FiniteBasisRefinement.b0_open_world_incompleteness_boundary",
-            "DaoliGrammar.FiniteBasisRefinement.emergent_compositional_split",
-            "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_or_compression",
+            "DaoliGrammar.FiniteBasisRefinement.no_emergent_split_under_shared_scope",
+            "DaoliGrammar.FiniteBasisRefinement.composition_requires_scope_join",
+            "DaoliGrammar.FiniteBasisRefinement.safe_omission_sound_and_compresses",
+            "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_compression_or_certainty",
+            "DaoliGrammar.FiniteBasisRefinement.fiberSplit_refutes_sound_safelyOmitted",
             "DaoliGrammar.FiniteBasisRefinement.underspecified_known_glyphs_require_guidance",
             "DaoliGrammar.FiniteBasisRefinement.situation_shift_elevates_omitted_to_guidance",
             "DaoliGrammar.FiniteBasisRefinement.monotone_guidance_resolution_respects_fw1",
             "DaoliGrammar.FiniteBasisRefinement.unmapped_yet_routes_strictly_to_open_locus",
             "DaoliGrammar.FiniteBasisRefinement.idiom_drift_atomic_rejects_compositional_split",
+            "DaoliGrammar.FiniteBasisRefinement.exemplar_tokens_routing_spec",
             "DaoliGrammar.FiniteBasisRefinement.b0_dynamics_never_entails_s3_stance",
         ):
             self.assertIn(req, names)
@@ -321,21 +335,30 @@ class DaoliGrammarTamperTests(unittest.TestCase):
             return
         command, _, _ = core.resolve_lean(HERE, cdg.TOOLCHAIN, cdg.DEFAULT_LEAN)
         env = {**os.environ, "LEAN_PATH": str(olean_root), "LEAN_NUM_THREADS": "1"}
+        pos_theorems = (
+            "DaoliGrammar.FiniteBasisRefinement.spanB0_rejects_ill_typed_arity",
+            "DaoliGrammar.FiniteBasisRefinement.b0_spans_wall3_and_mingen11",
+            "DaoliGrammar.FiniteBasisRefinement.translateWall3AST_preserves_evalWall3",
+            "DaoliGrammar.FiniteBasisRefinement.b0_pairwise_padoa_minimal",
+            "DaoliGrammar.FiniteBasisRefinement.b0_open_world_incompleteness_boundary",
+            "DaoliGrammar.FiniteBasisRefinement.no_emergent_split_under_shared_scope",
+            "DaoliGrammar.FiniteBasisRefinement.composition_requires_scope_join",
+            "DaoliGrammar.FiniteBasisRefinement.safe_omission_sound_and_compresses",
+            "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_compression_or_certainty",
+            "DaoliGrammar.FiniteBasisRefinement.fiberSplit_refutes_sound_safelyOmitted",
+            "DaoliGrammar.FiniteBasisRefinement.underspecified_known_glyphs_require_guidance",
+            "DaoliGrammar.FiniteBasisRefinement.situation_shift_elevates_omitted_to_guidance",
+            "DaoliGrammar.FiniteBasisRefinement.monotone_guidance_resolution_respects_fw1",
+            "DaoliGrammar.FiniteBasisRefinement.unmapped_yet_routes_strictly_to_open_locus",
+            "DaoliGrammar.FiniteBasisRefinement.idiom_drift_atomic_rejects_compositional_split",
+            "DaoliGrammar.FiniteBasisRefinement.exemplar_tokens_routing_spec",
+            "DaoliGrammar.FiniteBasisRefinement.b0_dynamics_never_entails_s3_stance",
+        )
         with tempfile.TemporaryDirectory(prefix="dg-fbr-pos-") as td:
             pos = Path(td) / "PosFBR.lean"
             pos.write_text(
                 "import DaoliGrammar.FiniteBasisRefinement\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.b0_spans_wall3_and_mingen11\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.b0_pairwise_padoa_minimal\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.b0_open_world_incompleteness_boundary\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.emergent_compositional_split\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_or_compression\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.underspecified_known_glyphs_require_guidance\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.situation_shift_elevates_omitted_to_guidance\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.monotone_guidance_resolution_respects_fw1\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.unmapped_yet_routes_strictly_to_open_locus\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.idiom_drift_atomic_rejects_compositional_split\n"
-                "#print axioms DaoliGrammar.FiniteBasisRefinement.b0_dynamics_never_entails_s3_stance\n",
+                + "".join(f"#print axioms {t}\n" for t in pos_theorems),
                 encoding="utf-8",
             )
             proc = subprocess.run(
@@ -352,7 +375,7 @@ class DaoliGrammarTamperTests(unittest.TestCase):
                 if "depends on axioms:" in line:
                     self.fail(f"Unexpected axiom dependency in FiniteBasisRefinement: {line}")
             matches = re.findall(r"does not depend on any axioms", out)
-            self.assertEqual(len(matches), 11, out)
+            self.assertEqual(len(matches), len(pos_theorems), out)
 
     def test_lean_negative_finite_basis_refinement_tampers(self) -> None:
         olean_root = (
@@ -367,11 +390,26 @@ class DaoliGrammarTamperTests(unittest.TestCase):
         command, _, _ = core.resolve_lean(HERE, cdg.TOOLCHAIN, cdg.DEFAULT_LEAN)
         env = {**os.environ, "LEAN_PATH": str(olean_root), "LEAN_NUM_THREADS": "1"}
         tampers = {
+            "ill_typed_arity_tamper": (
+                "import DaoliGrammar.FiniteBasisRefinement\n"
+                "open DaoliGrammar.FiniteBasisRefinement\n"
+                "example : SpanB0 (.app2 .bBu (.var 0) (.var 1)) :=\n"
+                "  spanB0_rejects_ill_typed_arity\n"
+            ),
+            "single_channel_cert_tamper": (
+                "import DaoliGrammar.FiniteBasisRefinement\n"
+                "open DaoliGrammar.FiniteBasisRefinement\n"
+                "example (cert : (Bool × Bool) → Prop)\n"
+                "    (hClosed : Becoming.Kernel.Modal.Closed (fun x y => obsFirstChan x = obsFirstChan y) cert) :\n"
+                "    (∀ x, sitRefine clauseGraspFixed clauseMotionSafe x → cert x) ∧\n"
+                "    (∀ x, cert x → sitRefine clauseGraspFixed clauseMotionSafe x) :=\n"
+                "  composition_requires_scope_join.2.2.2.2.2.1 cert hClosed\n"
+            ),
             "tri_zhua_omitted_tamper": (
                 "import DaoliGrammar.FiniteBasisRefinement\n"
                 "open DaoliGrammar.FiniteBasisRefinement\n"
-                "example : evalUnderspecifiedZhua false false = .safelyOmitted :=\n"
-                "  underspecified_known_glyphs_require_guidance.2.2.2.2.1\n"
+                "example : SoundState zhuaBareSurface zhuaStable .safelyOmitted :=\n"
+                "  underspecified_known_glyphs_require_guidance.2.2.2.2.2.1\n"
             ),
             "unmapped_ru_omitted_tamper": (
                 "import DaoliGrammar.FiniteBasisRefinement\n"
@@ -384,13 +422,13 @@ class DaoliGrammarTamperTests(unittest.TestCase):
                 "open DaoliGrammar.FiniteBasisRefinement\n"
                 "example : splitCompositeToken dongxiIdiomClass (.prim .bCi 0) (.prim .bBi 0) =\n"
                 "    .ok (.prim .bCi 0) (.prim .bBi 0) :=\n"
-                "  (idiom_drift_atomic_rejects_compositional_split dongxiIdiomClass (.prim .bCi 0) (.prim .bBi 0) rfl).2\n"
+                "  (idiom_drift_atomic_rejects_compositional_split false (.prim .bCi 0) (.prim .bBi 0)).2.2\n"
             ),
             "s3_entailment_tamper": (
                 "import DaoliGrammar.FiniteBasisRefinement\n"
                 "open DaoliGrammar.FiniteBasisRefinement\n"
-                "example : ∀ t v, b0DynamicalLaw t v → s3TargetOpenFuture t v :=\n"
-                "  b0_dynamics_never_entails_s3_stance.2\n"
+                "example : ∀ d v, b0DynamicalLaw d v → s3TargetOpenFuture d v :=\n"
+                "  b0_dynamics_never_entails_s3_stance.2.2\n"
             ),
         }
         with tempfile.TemporaryDirectory(prefix="dg-fbr-neg-") as td:
