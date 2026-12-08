@@ -11849,7 +11849,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "灵魂不朽、鬼神灵异或超自然感通（相分），此仅定域为扎根有限「元」、横向向其他「元」与外界余差（S.extResidual）敞开并能察盲及时转策的有限活应能力（见 BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability 与 plural_responsive_coupling_beats_residual_blind；此为模型内 Modal.Gfp 守序，守 验 ⊭ phn_finite_prefix_cannot_certify_open_viability，亦不推向〔生〕立向）。"
+      "residue": "灵魂不朽、鬼神灵异或超自然感通（相分），此仅定域为扎根有限「元」、横向向其他「元」并读取基质供需与外界余差（S.replenish - S.extResidual，phnHarmonicDraw）的有限活应能力：Lean 已证其维持模型内 Modal.Gfp 存续并胜过固定基质盲策略（substrate-blind，由 activeNeed + extResidual 共同决定，见 plural_responsive_coupling_preserves_open_viability 与 plural_responsive_coupling_beats_residual_blind），守 验 ⊭（phn_finite_prefix_cannot_certify_open_viability）且不推向〔生〕立向；而“仅随时间变化的外部残差本身即使残差响应成为严格必需”当前标为 unmapped_yet。"
     },
     {
       "char": "神",
@@ -11865,7 +11865,7 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "无方无体非定层且跨多源重标不变而永非任一局观或同读所尽之开展",
+      "def_expr": "无方无体非定层而永非任一局观或同读所尽之开展",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
@@ -11880,7 +11880,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "严禁解释为外部人格神、造物主宰或崇拜对象，亦不作 Lean 伦理权威或标识符；此纯取《周易·系辞》‘神无方而易无体’‘阴阳不测之谓神’之动力学义，Lean 严格证明部分仅限于非单一层级、跨多源重标不变（ambient_unfolding_reindexing_invariant）且任何有限局观或商读均不能穷尽（no_locus_quotient_exhausts_unfolding / no_monistic_apex_exhausts_unfolding）。【诚实未形式化边界】“神跨多元位点表现为无执宰之‘和’”系哲学诠释与论证桥接，当前标记为 argued / unmapped_yet（非 PROVED_REPO，Lean 中 AmbientUnfolding 与 RegenerativeSubstrate 并列而不互相蕴涵）；规范多元立向 愿 / 向〔生〕 跨 独 ⊭ 独立悬置，绝不从神推导出。"
+      "residue": "严禁解释为外部人格神、造物主宰或崇拜对象，亦不作 Lean 伦理权威或标识符；此纯取《周易·系辞》‘神无方而易无体’‘阴阳不测之谓神’之动力学义。在形式构造上，AmbientUnfolding 的展开族 family 本身不带任何局处索引 I（跨多源重标不变属构造定义）；Lean 严格证明部分在于：没有任何局处的有限阶段（ambient_unfolding_transcends_every_locus）、也没有任何把展开所区分的索引合并的商映射（no_locus_quotient_exhausts_unfolding / no_monistic_apex_exhausts_unfolding）能穷尽该展开——而非以定理形式证明‘神不占层’或非平凡‘重标不变性’。【诚实未形式化边界】“神跨多元位点表现为无执宰之‘和’”系哲学诠释与论证桥接，当前标记为 argued / unmapped_yet（非 PROVED_REPO，Lean 中 AmbientUnfolding 与 RegenerativeSubstrate 并列而不互相蕴涵）；规范多元立向 愿 / 向〔生〕 跨 独 ⊭ 独立悬置，绝不从神推导出。"
     }
   ],
   "native_kernel_bindings": [
