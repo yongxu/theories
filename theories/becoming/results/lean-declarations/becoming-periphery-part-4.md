@@ -4178,5 +4178,220 @@ Definitions and types:
 
 </details>
 
+<a id="module-9e5b005989da"></a>
+
+<details>
+<summary>FrontierB.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB.lean`
+
+Imports: `FrontierB.RevealedPreferenceCore`, `FrontierB.MarkovBasinStability`, `FrontierB.PostQuantumUniversality`, `FrontierB.ContinuousOntologyDiscovery`, `FrontierB.TrustWriteSeparation`, `FrontierB.Synthesis`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-a16dd3fb9bfd"></a>
+
+<details>
+<summary>ContinuousOntologyDiscovery.lean — 94 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean`
+
+Imports: `ConstructiveSynthesis.ContinualWeightFlowBridge`, `RealDynamics.OperationalDichotomy`, `OpenFrontier.NonMarkovRobustness`, `Becoming.EvaluativeIndependence`, `Mathlib.LinearAlgebra.LinearIndependent.Defs`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FrontierB.ContinuousOntologyDiscovery.frameLinComb_eq_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L98) | 98 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_iff_sum_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L103) | 103 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_frameLinComb_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L111) | 111 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_sum_smul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L125) | 125 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_inFrameSpan_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L130) | 130 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameKernel_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L139) | 139 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameKernel_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L145) | 145 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L151) | 151 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L157) | 157 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L166) | 166 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L175) | 175 |
+| [FrontierB.ContinuousOntologyDiscovery.inFrameSpan_feature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L183) | 183 |
+| [FrontierB.ContinuousOntologyDiscovery.frameReadout_add_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L189) | 189 |
+| [FrontierB.ContinuousOntologyDiscovery.proxy_readout_blind_to_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L199) | 199 |
+| [FrontierB.ContinuousOntologyDiscovery.proxy_gradient_trapped_in_feature_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L216) | 216 |
+| [FrontierB.ContinuousOntologyDiscovery.proxyGradTraj_trapped_in_feature_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L233) | 233 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_in_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L257) | 257 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L261) | 261 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L266) | 266 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_of_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L270) | 270 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_of_inFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L278) | 278 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_feature_frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L283) | 283 |
+| [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L298) | 298 |
+| [FrontierB.ContinuousOntologyDiscovery.eucDot_frameProj_gramSchmidtResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L305) | 305 |
+| [FrontierB.ContinuousOntologyDiscovery.eucSqNorm_frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L310) | 310 |
+| [FrontierB.ContinuousOntologyDiscovery.pythagorean_frame_decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L324) | 324 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_sq_dist_decomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L339) | 339 |
+| [FrontierB.ContinuousOntologyDiscovery.frameProj_minimizes_sq_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L359) | 359 |
+| [FrontierB.ContinuousOntologyDiscovery.birthFeature_in_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L373) | 373 |
+| [FrontierB.ContinuousOntologyDiscovery.birthFeature_unit_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L378) | 378 |
+| [FrontierB.ContinuousOntologyDiscovery.appendFeature_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L395) | 395 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_linearIndependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L424) | 424 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_le_dim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L441) | 441 |
+| [FrontierB.ContinuousOntologyDiscovery.orthonormalFrame_card_lt_dim_of_residual_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L447) | 447 |
+| [FrontierB.ContinuousOntologyDiscovery.endogenous_birth_escapes_prior_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L457) | 457 |
+| [FrontierB.ContinuousOntologyDiscovery.endogenous_birth_eliminates_residual_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L471) | 471 |
+| [FrontierB.ContinuousOntologyDiscovery.linearHeadReadout_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L519) | 519 |
+| [FrontierB.ContinuousOntologyDiscovery.boundedBirthStack_certifies_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L584) | 584 |
+| [FrontierB.ContinuousOntologyDiscovery.orthogonal_birth_zero_interference_on_prior_span](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L638) | 638 |
+| [FrontierB.ContinuousOntologyDiscovery.noiseExpandIter_fields](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L750) | 750 |
+| [FrontierB.ContinuousOntologyDiscovery.over_expansion_breaks_viability_cone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L793) | 793 |
+| [FrontierB.ContinuousOntologyDiscovery.gatedBirthStep_burden_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L936) | 936 |
+| [FrontierB.ContinuousOntologyDiscovery.clearingBirth_trace_invariants](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L946) | 946 |
+| [FrontierB.ContinuousOntologyDiscovery.clearingBirth_finite_step_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L978) | 978 |
+| [FrontierB.ContinuousOntologyDiscovery.gated_birth_strictly_improves_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1021) | 1021 |
+| [FrontierB.ContinuousOntologyDiscovery.ville_gated_birth_false_trigger_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1193) | 1193 |
+| [FrontierB.ContinuousOntologyDiscovery.witnessFrame0_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1239) | 1239 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_eucDot_e0_r](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1252) | 1252 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_frameProj_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1257) | 1257 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1262) | 1262 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_gramSchmidtResidual_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1269) | 1269 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_residual_sqNorm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1276) | 1276 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_residual_norm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1283) | 1283 |
+| [FrontierB.ContinuousOntologyDiscovery.witness_birthFeature_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1289) | 1289 |
+| [FrontierB.ContinuousOntologyDiscovery.concrete_d3_m1_to_m2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1313) | 1313 |
+| [FrontierB.ContinuousOntologyDiscovery.concrete_ville_gated_birth_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1482) | 1482 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1596) | 1596 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_no_green_light_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1672) | 1672 |
+| [FrontierB.ContinuousOntologyDiscovery.continuous_discovery_respects_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1716) | 1716 |
+
+Definitions and types:
+
+- `def` [FrontierB.ContinuousOntologyDiscovery.FeatureFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L79) (L79)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L83) (L83)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InFrameKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L87) (L87)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameLinComb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L91) (L91)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InFrameSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L95) (L95)
+- `def` [FrontierB.ContinuousOntologyDiscovery.proxyGradTraj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L206) (L206)
+- `def` [FrontierB.ContinuousOntologyDiscovery.IsOrthonormalFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L245) (L245)
+- `def` [FrontierB.ContinuousOntologyDiscovery.frameProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L250) (L250)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gramSchmidtResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L254) (L254)
+- `def` [FrontierB.ContinuousOntologyDiscovery.birthFeature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L366) (L366)
+- `def` [FrontierB.ContinuousOntologyDiscovery.appendFeature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L370) (L370)
+- `def` [FrontierB.ContinuousOntologyDiscovery.linearHeadReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L516) (L516)
+- `def` [FrontierB.ContinuousOntologyDiscovery.rank1ResidualBranch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L528) (L528)
+- `def` [FrontierB.ContinuousOntologyDiscovery.birthResidualVecLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L533) (L533)
+- `def` [FrontierB.ContinuousOntologyDiscovery.stackPassThroughGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L569) (L569)
+- `def` [FrontierB.ContinuousOntologyDiscovery.boundedBirthStackProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L574) (L574)
+- `structure` [FrontierB.ContinuousOntologyDiscovery.ViabilityConeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L702) (L702)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ViabilityConeState.ofFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L716) (L716)
+- `def` [FrontierB.ContinuousOntologyDiscovery.totalBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L730) (L730)
+- `def` [FrontierB.ContinuousOntologyDiscovery.viabilityHeadroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L734) (L734)
+- `def` [FrontierB.ContinuousOntologyDiscovery.InViabilityCone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L738) (L738)
+- `def` [FrontierB.ContinuousOntologyDiscovery.noiseExpandStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L744) (L744)
+- `def` [FrontierB.ContinuousOntologyDiscovery.breachNoiseSteps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L778) (L778)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gatedBirthStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L902) (L902)
+- `def` [FrontierB.ContinuousOntologyDiscovery.gatedBirthProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L918) (L918)
+- `def` [FrontierB.ContinuousOntologyDiscovery.clearingBirthProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L923) (L923)
+- `def` [FrontierB.ContinuousOntologyDiscovery.villeBirthTriggered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1176) (L1176)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessE0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1220) (L1220)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessE1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1224) (L1224)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessFrame0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1228) (L1228)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessHiddenR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1232) (L1232)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessResPerp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1236) (L1236)
+- `def` [FrontierB.ContinuousOntologyDiscovery.witnessConeState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1248) (L1248)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ZeroHiddenResidualPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1580) (L1580)
+- `def` [FrontierB.ContinuousOntologyDiscovery.ContinuousDiscoveryLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/ContinuousOntologyDiscovery.lean#L1701) (L1701)
+
+</details>
+
+<a id="module-61b6bf755a7c"></a>
+
+<details>
+<summary>MarkovBasinStability.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/frontier-b-2026-12-03/FRONTIER-B-SYNTHESIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean`
+
+Imports: `OpenFrontier.BasinSelectionFirewall`, `ProbabilityCore.DonskerVaradhan`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`, `Becoming.Clearing`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [FrontierB.MarkovBasinStability.kmrBirth_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L116) | 116 |
+| [FrontierB.MarkovBasinStability.kmrDeath_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L122) | 122 |
+| [FrontierB.MarkovBasinStability.kmrBirth_add_death_interior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L128) | 128 |
+| [FrontierB.MarkovBasinStability.kmrTrans_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L136) | 136 |
+| [FrontierB.MarkovBasinStability.fin_sum_eq_add_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L147) | 147 |
+| [FrontierB.MarkovBasinStability.kmrTrans_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L165) | 165 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L245) | 245 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L250) | 250 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L256) | 256 |
+| [FrontierB.MarkovBasinStability.kmrWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L263) | 263 |
+| [FrontierB.MarkovBasinStability.kmrWeight_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L268) | 268 |
+| [FrontierB.MarkovBasinStability.kmrNormalizer_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L315) | 315 |
+| [FrontierB.MarkovBasinStability.kmrStationary_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L327) | 327 |
+| [FrontierB.MarkovBasinStability.kmrStationary_sum_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L333) | 333 |
+| [FrontierB.MarkovBasinStability.kmrStationary_detailed_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L341) | 341 |
+| [FrontierB.MarkovBasinStability.kmrStationary_is_stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L351) | 351 |
+| [FrontierB.MarkovBasinStability.kmrStationary_flux_balance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L366) | 366 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_mul_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L429) | 429 |
+| [FrontierB.MarkovBasinStability.kmrStationary_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L448) | 448 |
+| [FrontierB.MarkovBasinStability.kmrResistToCoop_eq_minMut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L495) | 495 |
+| [FrontierB.MarkovBasinStability.kmrThresholdIdx_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L499) | 499 |
+| [FrontierB.MarkovBasinStability.kmrDriftUp_iff_gt_thresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L507) | 507 |
+| [FrontierB.MarkovBasinStability.kmrRatio_lt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L527) | 527 |
+| [FrontierB.MarkovBasinStability.kmrRatio_eq_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L546) | 546 |
+| [FrontierB.MarkovBasinStability.kmrRatio_gt_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L564) | 564 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_eq_pow_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L581) | 581 |
+| [FrontierB.MarkovBasinStability.kmrWeightNat_mul_pow_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L589) | 589 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L634) | 634 |
+| [FrontierB.MarkovBasinStability.kmrCoopExcessExp_pos_of_ne_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L641) | 641 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L652) | 652 |
+| [FrontierB.MarkovBasinStability.kmrDefectExcessExp_pos_of_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L657) | 657 |
+| [FrontierB.MarkovBasinStability.kmrWeight_div_last_eq_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L666) | 666 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_coop_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L713) | 713 |
+| [FrontierB.MarkovBasinStability.kmrWeight_eq_defect_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L729) | 729 |
+| [FrontierB.MarkovBasinStability.kmrStationary_eq_defect_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L751) | 751 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L764) | 764 |
+| [FrontierB.MarkovBasinStability.tendsto_kmrOdds_pow_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L772) | 772 |
+| [FrontierB.MarkovBasinStability.tippingThreshold_lt_half_of_resistToCoop_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L776) | 776 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L797) | 797 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L865) | 865 |
+| [FrontierB.MarkovBasinStability.kmr_markov_coop_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L925) | 925 |
+| [FrontierB.MarkovBasinStability.kmr_markov_defect_stochastically_stable_eventually](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L956) | 956 |
+| [FrontierB.MarkovBasinStability.interface_knobs_flip_markov_stationary_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L995) | 995 |
+| [FrontierB.MarkovBasinStability.markov_basin_flip_preserves_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1081) | 1081 |
+| [FrontierB.MarkovBasinStability.precautionary_exceeds_threshold_of_tail_scenario](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1125) | 1125 |
+| [FrontierB.MarkovBasinStability.precautionary_minimax_widens_to_candidate_reflux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1180) | 1180 |
+| [FrontierB.MarkovBasinStability.precautionary_widening_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1260) | 1260 |
+| [FrontierB.MarkovBasinStability.precautionary_invariance_on_uncoupled_dependent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1333) | 1333 |
+| [FrontierB.MarkovBasinStability.precautionary_prudence_stops_at_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1378) | 1378 |
+
+Definitions and types:
+
+- `def` [FrontierB.MarkovBasinStability.kmrDriftUp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L85) (L85)
+- `def` [FrontierB.MarkovBasinStability.kmrBirth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L91) (L91)
+- `def` [FrontierB.MarkovBasinStability.kmrDeath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L98) (L98)
+- `def` [FrontierB.MarkovBasinStability.kmrTrans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L108) (L108)
+- `def` [FrontierB.MarkovBasinStability.kmrWeightNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L236) (L236)
+- `def` [FrontierB.MarkovBasinStability.kmrWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L241) (L241)
+- `def` [FrontierB.MarkovBasinStability.kmrNormalizer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L312) (L312)
+- `def` [FrontierB.MarkovBasinStability.kmrStationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L322) (L322)
+- `def` [FrontierB.MarkovBasinStability.kmrThresholdIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L482) (L482)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L487) (L487)
+- `def` [FrontierB.MarkovBasinStability.kmrResistToDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L492) (L492)
+- `def` [FrontierB.MarkovBasinStability.kmrCoopExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L618) (L618)
+- `def` [FrontierB.MarkovBasinStability.kmrDefectExcessExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L627) (L627)
+- `def` [FrontierB.MarkovBasinStability.MarkovSteersToCoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1062) (L1062)
+- `def` [FrontierB.MarkovBasinStability.expectedRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1114) (L1114)
+- `def` [FrontierB.MarkovBasinStability.worstCaseRefluxBurden](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1118) (L1118)
+- `def` [FrontierB.MarkovBasinStability.unrefutedScenarios](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1154) (L1154)
+- `def` [FrontierB.MarkovBasinStability.concretePrecautionaryTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1243) (L1243)
+- `def` [FrontierB.MarkovBasinStability.PrecautionaryMinimaxInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/frontier-b/FrontierB/MarkovBasinStability.lean#L1351) (L1351)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md) · [part 5](../lean-declarations/becoming-periphery-part-5.md)
 

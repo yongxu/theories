@@ -338,7 +338,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "383f52323efe1e2bd04799f223cb1098b1088a67fe55a5f49d44360e41b149ca"
+      "sha256": "25a4498fdcd9cf8f5481064fda63c1c1290e814adfd3675fa040e122fb593edf"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/check_language_emergence_grounding.py",

@@ -46,22 +46,14 @@ open WorldModelLanguage.NeuralToLanguage
 
 /-! ## Part 0: Zero-Axiom `Nat` Helpers -/
 
-theorem nat_sub_le_right_one : ∀ {a b : Nat}, a + 1 ≤ b → a ≤ b - 1
-  | 0, _, _ => Nat.zero_le _
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, h => Nat.le_of_succ_le_succ h
+abbrev nat_sub_le_right_one {a b : Nat} (h : a + 1 ≤ b) : a ≤ b - 1 :=
+  Nat.le_sub_one_of_lt h
 
-theorem nat_sub_le_right_two : ∀ {a b : Nat}, a + 2 ≤ b → a ≤ b - 2
-  | _, _, h => nat_sub_le_right_one (nat_sub_le_right_one h)
+theorem nat_sub_le_right_two {a b : Nat} (h : a + 2 ≤ b) : a ≤ b - 2 :=
+  nat_sub_le_right_one (nat_sub_le_right_one h)
 
-theorem nat_le_of_sub_eq_zero_plus : ∀ {a k : Nat}, a ≤ k → a - k = 0
-  | 0, k, _ => Nat.zero_sub k
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | a + 1, k + 1, h => by
-    have hSub : a ≤ k := Nat.le_of_succ_le_succ h
-    change (a + 1) - (k + 1) = 0
-    rw [Nat.succ_sub_succ]
-    exact nat_le_of_sub_eq_zero_plus hSub
+abbrev nat_le_of_sub_eq_zero_plus {a k : Nat} (h : a ≤ k) : a - k = 0 :=
+  Becoming.sub_eq_zero_of_le h
 
 theorem not_four_le_one : ¬ (4 ≤ 1) :=
   fun h => Nat.not_succ_le_zero 2 (Nat.le_of_succ_le_succ h)

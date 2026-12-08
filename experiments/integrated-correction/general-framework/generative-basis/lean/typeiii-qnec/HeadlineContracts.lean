@@ -319,6 +319,121 @@ example : ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Comp
     TypeIIITraceVsArakiSummary M ι lam h0 τ k φk :=
   @TypeIIIQNEC.typeIII_trace_obstruction_vs_araki_survival
 
+/-! TypeIIIQNEC.RaychaudhuriCLPWBackreaction -/
+
+example : ∀ (area θ σSq R_kk T_kk : ℝ → ℝ) (G : ℝ), 0 < G → ∀ (lam : ℝ),
+    HasDerivAt area (θ lam * area lam) lam →
+    HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - R_kk lam) lam →
+    R_kk lam = 8 * Real.pi * G * T_kk lam →
+    let area4G' : ℝ → ℝ := fun x => θ x * area x / (4 * G)
+    HasDerivAt (fun y => area y / (4 * G)) (area4G' lam) lam ∧
+    HasDerivAt area4G'
+      ((area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) - 2 * Real.pi * area lam * T_kk lam)
+      lam :=
+  @TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv
+
+example : ∀ (area θ σSq R_kk T_kk : ℝ → ℝ) (G : ℝ), 0 < G →
+    ∀ {s : Set ℝ}, IsOpen s → ∀ {lam : ℝ}, lam ∈ s →
+    (∀ x ∈ s, HasDerivAt area (θ x * area x) x) →
+    HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - R_kk lam) lam →
+    R_kk lam = 8 * Real.pi * G * T_kk lam →
+    HasDerivAt (deriv (fun y => area y / (4 * G)))
+      ((area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) - 2 * Real.pi * area lam * T_kk lam)
+      lam :=
+  @TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv_on_open
+
+example : ∀ (area θ σSq R_kk T_kk sOut sOut' sOut'' : ℝ → ℝ) (G : ℝ), 0 < G →
+    ∀ (clockTerm cShift cShift' lam : ℝ),
+    HasDerivAt area (θ lam * area lam) lam →
+    HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - R_kk lam) lam →
+    R_kk lam = 8 * Real.pi * G * T_kk lam →
+    HasDerivAt sOut (sOut' lam) lam →
+    HasDerivAt sOut' (sOut'' lam) lam →
+    θ lam = 0 → 0 < area lam → 0 ≤ σSq lam →
+    0 ≤ 2 * Real.pi * area lam * T_kk lam - sOut'' lam →
+    let S_gen_II : ℝ → ℝ → ℝ :=
+      fun c x => typeIIRenormGenEntropy (area x) G (sOut x) clockTerm c
+    let S_gen_II' : ℝ → ℝ := fun x => θ x * area x / (4 * G) + sOut' x
+    let S_gen_II'' : ℝ :=
+      (area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) -
+        2 * Real.pi * area lam * T_kk lam + sOut'' lam
+    let S_rel'' : ℝ := 2 * Real.pi * area lam * T_kk lam - sOut'' lam
+    (∀ c : ℝ, HasDerivAt (S_gen_II c) (S_gen_II' lam) lam) ∧
+    (HasDerivAt S_gen_II' S_gen_II'' lam ∧
+      S_gen_II'' ≤ -S_rel'' - (area lam * σSq lam) / (4 * G) ∧
+      -S_rel'' - (area lam * σSq lam) / (4 * G) ≤ 0) ∧
+    (∀ x : ℝ, S_gen_II cShift' x - S_gen_II cShift x = cShift' - cShift) :=
+  @TypeIIIQNEC.raychaudhuri_clpw_stationary_focusing
+
+example : ∀ (area θ σSq R_kk T_kk sOut sOut' sOut'' : ℝ → ℝ) (G : ℝ), 0 < G →
+    ∀ (clockTerm cShift cShift' lam : ℝ),
+    (∀ x : ℝ, HasDerivAt area (θ x * area x) x) →
+    (∀ x : ℝ, HasDerivAt θ (-(1 / 2 : ℝ) * (θ x) ^ 2 - σSq x - R_kk x) x) →
+    (∀ x : ℝ, R_kk x = 8 * Real.pi * G * T_kk x) →
+    (∀ x : ℝ, (θ x) ^ 2 / 2 = σSq x) →
+    (∀ x : ℝ, HasDerivAt sOut (sOut' x) x) →
+    (∀ x : ℝ, HasDerivAt sOut' (sOut'' x) x) →
+    let area4G' : ℝ → ℝ := fun x => θ x * area x / (4 * G)
+    let T_kk_eff : ℝ → ℝ := fun x => area x * T_kk x
+    let S_gen_II : ℝ → ℝ → ℝ :=
+      fun c x => typeIIRenormGenEntropy (area x) G (sOut x) clockTerm c
+    (∀ c : ℝ, HasDerivAt (S_gen_II c) (area4G' lam + sOut' lam) lam) ∧
+    HasDerivAt (fun x : ℝ => area4G' x + sOut' x) (-2 * Real.pi * T_kk_eff lam + sOut'' lam) lam ∧
+    (0 ≤ 2 * Real.pi * T_kk_eff lam - sOut'' lam ↔
+      -2 * Real.pi * T_kk_eff lam + sOut'' lam ≤ 0) ∧
+    (∀ x : ℝ, S_gen_II cShift' x - S_gen_II cShift x = cShift' - cShift) ∧
+    (0 < G ∧ ∀ {s e : Type} [Fintype s] [DecidableEq s] [Fintype e] [DecidableEq e]
+      (U : Matrix (s × e) (s × e) ℂ) (hU : IsUnitary U)
+      (ρ : DensityState s) (ω : DensityState e),
+      SupportLe (partialTraceA_density
+        ((unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρ ω))).mat ω.mat →
+      bathEntropyFlow (partialTraceA_density
+        ((unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρ ω))) ω ≤
+        area (lam + 1) / (4 * G) - area lam / (4 * G) →
+      generalizedEntropy (area lam) G (vonNeumannEnt ρ) ≤
+        generalizedEntropy (area (lam + 1)) G
+          (vonNeumannEnt (partialTraceB_density
+            ((unitaryKrausChannel U hU.1).applyDensity (DensityState.kronecker ρ ω))))) :=
+  @TypeIIIQNEC.raychaudhuri_feeds_clpw_bridge
+
+example : ∀ (area θ σSq R_kk T_kk sOut sOut' sOut'' : ℝ → ℝ) (G : ℝ), 0 < G →
+    ∀ (clockTerm cShift lam : ℝ),
+    HasDerivAt area (θ lam * area lam) lam →
+    HasDerivAt θ (-(1 / 2 : ℝ) * (θ lam) ^ 2 - σSq lam - R_kk lam) lam →
+    R_kk lam = 8 * Real.pi * G * T_kk lam →
+    HasDerivAt sOut (sOut' lam) lam →
+    HasDerivAt sOut' (sOut'' lam) lam →
+    0 < area lam →
+    σSq lam < (θ lam) ^ 2 / 2 →
+    2 * Real.pi * area lam * T_kk lam <
+      (area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) →
+    let area4G' : ℝ → ℝ := fun x => θ x * area x / (4 * G)
+    let area4G'' : ℝ :=
+      (area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) - 2 * Real.pi * area lam * T_kk lam
+    let S_gen_II : ℝ → ℝ :=
+      fun x => typeIIRenormGenEntropy (area x) G (sOut x) clockTerm cShift
+    (0 < (area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) ∧
+      HasDerivAt area4G' area4G'' lam ∧
+      0 < area4G'') ∧
+    (HasDerivAt S_gen_II (area4G' lam + sOut' lam) lam ∧
+      HasDerivAt (fun x => area4G' x + sOut' x) (area4G'' + sOut'' lam) lam) ∧
+    (area4G'' + sOut'' lam ≤ 0 ↔
+      (area lam / (4 * G)) * ((θ lam) ^ 2 / 2 - σSq lam) ≤
+        2 * Real.pi * area lam * T_kk lam - sOut'' lam) :=
+  @TypeIIIQNEC.out_of_stationarity_expansion_breaks_area_concavity
+
+example : ∀ cShift : ℝ, OutOfStationarityWitnessSummary cShift :=
+  @TypeIIIQNEC.out_of_stationarity_expansion_witness
+
+example : ∀ cfg : RaychaudhuriCLPWConfig, SemiclassicalRaychaudhuriCLPWLaw cfg :=
+  @TypeIIIQNEC.semiclassicalRaychaudhuriCLPWLaw_holds
+
+example : NonPerturbativeBackreactionSpec →
+    ParamIndep SemiclassicalBackreactionWithNonPerturbative ∧
+    ¬ ∀ cfg s, SemiclassicalBackreactionWithNonPerturbative cfg s →
+      NonPerturbativeBackreactionCertified s :=
+  @TypeIIIQNEC.semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction
+
 /-! TypeIIIQNEC -/
 
 example : ∀ (cfg : TypeIIIQNECConfig), TypeIIIQNECLaw cfg :=

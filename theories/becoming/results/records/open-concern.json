@@ -344,7 +344,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/README.md",
       "role": "statement",
       "declarations": [],
-      "sha256": "9b9c02fbc5909b2b2e779d8e59e90c5a66b940a5b40e271bbc2c339dc6e1eee2"
+      "sha256": "4ba582790fd18268fb5fb36b9cd2d8134665022817660b954adfc7b3362bc409"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/PAPER-ATTACK.md",
@@ -417,7 +417,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/concern-emergence-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "de444d0404fa391dfb78fdedc74e77174c2245fb7757afa77ba179c816b3a089"
+      "sha256": "accf35d1b90aea588a647619abd33d33eaff6258192c344b09d6e39901107819"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/concern-emergence/test_concern_emergence_tampers.py",

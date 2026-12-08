@@ -5,6 +5,7 @@ import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
 import Becoming.Viability
 import WorldModelLanguage.MetaPolarity
+import WorldModelLanguage.NeuralToLanguage
 
 /-!
 # Transformer Attention Routing, Rank Collapse, & In-Context Learning (`WorldModelLanguage.AttentionRoutingICL`)
@@ -53,223 +54,95 @@ open WorldModelLanguage.MetaPolarity
 
 /-! ## Part 0: Zero-Axiom `Nat` & `Int` Helpers -/
 
-theorem nat_le_antisymm_local : ∀ {a b : Nat}, a ≤ b → b ≤ a → a = b
-  | 0, 0, _, _ => rfl
-  | _ + 1, 0, h, _ => absurd h (Nat.not_succ_le_zero _)
-  | 0, _ + 1, _, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, h1, h2 =>
-    congrArg Nat.succ (nat_le_antisymm_local (Nat.le_of_succ_le_succ h1) (Nat.le_of_succ_le_succ h2))
+abbrev nat_le_antisymm_local {a b : Nat} (h1 : a ≤ b) (h2 : b ≤ a) : a = b :=
+  Nat.le_antisymm h1 h2
 
-theorem nat_add_le_add_right_local {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a + c ≤ b + c
-  | 0 => h
-  | c + 1 => Nat.succ_le_succ (nat_add_le_add_right_local h c)
+abbrev nat_add_le_add_right_local {a b : Nat} (h : a ≤ b) (c : Nat) : a + c ≤ b + c :=
+  Nat.add_le_add_right h c
 
-theorem nat_add_le_add_local {a b c d : Nat} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
-  have h1 : a + c ≤ b + c := nat_add_le_add_right_local hab c
-  have h2 : c + b ≤ d + b := nat_add_le_add_right_local hcd b
-  rw [Nat.add_comm c b, Nat.add_comm d b] at h2
-  exact Nat.le_trans h1 h2
+abbrev nat_add_le_add_local {a b c d : Nat} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d :=
+  Nat.add_le_add hab hcd
 
-theorem nat_mul_le_mul_left_local (k : Nat) {a b : Nat} (h : a ≤ b) : k * a ≤ k * b := by
-  induction h with
-  | refl => exact Nat.le_refl _
-  | @step m _ ih =>
-    have hStep : k * m ≤ k * m + k := Nat.le_add_right (k * m) k
-    exact Nat.le_trans ih hStep
+abbrev nat_mul_le_mul_left_local (k : Nat) {a b : Nat} (h : a ≤ b) : k * a ≤ k * b :=
+  Nat.mul_le_mul_left k h
 
-theorem nat_mul_le_mul_right_local {a b : Nat} (h : a ≤ b) (k : Nat) : a * k ≤ b * k := by
-  rw [Nat.mul_comm a k, Nat.mul_comm b k]
-  exact nat_mul_le_mul_left_local k h
+abbrev nat_mul_le_mul_right_local {a b : Nat} (h : a ≤ b) (k : Nat) : a * k ≤ b * k :=
+  Nat.mul_le_mul_right k h
 
-theorem nat_one_le_mul_of_pos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 1 ≤ a * b := by
-  have h1 : 1 * 1 ≤ a * 1 := nat_mul_le_mul_right_local ha 1
-  have h2 : a * 1 ≤ a * b := nat_mul_le_mul_left_local a hb
-  exact Nat.le_trans h1 h2
+abbrev nat_one_le_mul_of_pos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 1 ≤ a * b :=
+  Nat.mul_pos ha hb
 
-theorem nat_mul_lt_mul_left_local {k : Nat} (hk : 0 < k) {a b : Nat} (hab : a < b) : k * a < k * b := by
-  have h1 : k * (a + 1) ≤ k * b := nat_mul_le_mul_left_local k hab
-  have hEq : k * (a + 1) = k * a + k := by
-    rw [Nat.mul_succ]
-  rw [hEq] at h1
-  have hStep : k * a + 1 ≤ k * a + k := by
-    have t := nat_add_le_add_right_local hk (k * a)
-    rw [Nat.add_comm 1 (k * a), Nat.add_comm k (k * a)] at t
-    exact t
-  exact Nat.le_trans hStep h1
+abbrev nat_mul_lt_mul_left_local {k : Nat} (hk : 0 < k) {a b : Nat} (hab : a < b) : k * a < k * b :=
+  Nat.mul_lt_mul_of_pos_left hab hk
 
-theorem nat_pow_pos_local {a : Nat} (ha : 0 < a) : ∀ k : Nat, 0 < a ^ k
-  | 0 => Nat.le_refl 1
-  | k + 1 => nat_one_le_mul_of_pos (nat_pow_pos_local ha k) ha
+abbrev nat_pow_pos_local {a : Nat} (ha : 0 < a) (k : Nat) : 0 < a ^ k :=
+  Nat.pow_pos ha
 
-theorem nat_le_of_not_lt_local : ∀ a b : Nat, Nat.ble (b + 1) a = false → a ≤ b
-  | 0, b, _ => Nat.zero_le b
-  | _ + 1, 0, h => Bool.noConfusion h
-  | a + 1, b + 1, h => Nat.succ_le_succ (nat_le_of_not_lt_local a b h)
+abbrev nat_le_of_not_lt_local (a b : Nat) (h : Nat.ble (b + 1) a = false) : a ≤ b :=
+  Becoming.CoreHelpers.natBlt_false_iff.mp h
 
-theorem nat_add_sub_cancel_pair : ∀ {a c : Nat}, c ≤ a → (a - c) + c = a
-  | a, 0, _ => rfl
-  | 0, _ + 1, h => absurd h (Nat.not_succ_le_zero _)
-  | a + 1, c + 1, h => by
-    have ih := nat_add_sub_cancel_pair (Nat.le_of_succ_le_succ h)
-    change ((a + 1) - (c + 1)) + (c + 1) = a + 1
-    rw [Nat.succ_sub_succ]
-    change (a - c) + (c + 1) = a + 1
-    rw [← Nat.add_assoc, ih]
+abbrev nat_add_sub_cancel_pair {a c : Nat} (h : c ≤ a) : (a - c) + c = a :=
+  Becoming.Naturals.sub_add_cancel h
 
-theorem int_nonneg_add : ∀ {x y : Int}, x.NonNeg → y.NonNeg → (x + y).NonNeg
-  | Int.ofNat m, Int.ofNat n, _, _ => Int.NonNeg.mk (m + n)
+abbrev int_nonneg_add {x y : Int} (hx : x.NonNeg) (hy : y.NonNeg) : (x + y).NonNeg :=
+  MetaPolarity.int_nonneg_add hx hy
 
-theorem int_nonneg_ofNat_mul (k : Nat) : ∀ {x : Int}, x.NonNeg → (Int.ofNat k * x).NonNeg
-  | Int.ofNat m, _ => Int.NonNeg.mk (k * m)
+abbrev int_nonneg_ofNat_mul (k : Nat) {x : Int} (hx : x.NonNeg) : (Int.ofNat k * x).NonNeg :=
+  NeuralToLanguage.int_nonneg_ofNat_mul k hx
 
-theorem int_le_refl_local (x : Int) : x ≤ x := by
-  change (x + -x).NonNeg
-  rw [int_add_right_neg]
-  exact Int.NonNeg.mk 0
+abbrev int_le_refl_local (x : Int) : x ≤ x :=
+  MetaPolarity.int_le_refl x
 
-theorem int_le_trans_local {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
-  change (b - a).NonNeg at hab
-  change (c - b).NonNeg at hbc
-  change (c - a).NonNeg
-  have hAdd : (b - a) + (c - b) = c - a := by
-    change (b + -a) + (c + -b) = c + -a
-    rw [int_add_comm b (-a), int_add_assoc (-a) b (c + -b), int_add_comm c (-b),
-      ← int_add_assoc b (-b) c, int_add_right_neg, int_zero_add, int_add_comm (-a) c]
-  rw [← hAdd]
-  exact int_nonneg_add hab hbc
+abbrev int_le_trans_local {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c :=
+  MetaPolarity.int_le_trans hab hbc
 
-theorem int_le_antisymm_local {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
-  change (b - a).NonNeg at h1
-  change (a - b).NonNeg at h2
-  rw [int_sub_eq_subNatNat] at h1 h2
-  have hL1 := subNatNat_nonneg_to_le h1
-  have hL2 := subNatNat_nonneg_to_le h2
-  have hSumEq : intNeg b + intPos a = intPos b + intNeg a :=
-    nat_le_antisymm_local hL1
-      (by rw [Nat.add_comm (intPos b) (intNeg a), Nat.add_comm (intNeg b) (intPos a)]; exact hL2)
-  have h0 : b - a = 0 := by
-    rw [int_sub_eq_subNatNat, hSumEq, subNatNat_of_ge (Nat.le_refl _), Nat.sub_self]
-    rfl
-  have hEq : a + (b - a) = b := by
-    change a + (b + -a) = b
-    rw [int_add_comm b (-a), ← int_add_assoc a (-a) b, int_add_right_neg, int_zero_add]
-  rw [h0, Int.add_zero] at hEq
-  exact hEq
+abbrev int_le_antisymm_local {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b :=
+  MetaPolarity.int_le_antisymm h1 h2
 
-theorem int_le_of_lt_local {a b : Int} (h : a < b) : a ≤ b := by
-  have h1 : a ≤ a + 1 := by
-    change ((a + 1) - a).NonNeg
-    have hEq : (a + 1) - a = 1 := by
-      change (a + 1) + -a = 1
-      rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, Int.add_zero]
-    rw [hEq]
-    exact Int.NonNeg.mk 1
-  exact int_le_trans_local h1 h
+abbrev int_le_of_lt_local {a b : Int} (h : a < b) : a ≤ b :=
+  NeuralToLanguage.int_le_of_lt h
 
-theorem int_lt_of_le_of_lt_local {a b c : Int} (hab : a ≤ b) (hbc : b < c) : a < c := by
-  have h1 : a + 1 ≤ b + 1 := by
-    change ((b + 1) - (a + 1)).NonNeg
-    have hEq : (b + 1) - (a + 1) = b - a := by
-      change (b + 1) + -(a + 1) = b + -a
-      have h10 : (1 : Int) + (-1 : Int) = 0 := rfl
-      rw [int_neg_add, int_add_comm (-a) (-1), int_add_assoc b 1 (-1 + -a),
-        ← int_add_assoc 1 (-1) (-a), h10, int_zero_add]
-    rw [hEq]
-    exact hab
-  exact int_le_trans_local h1 hbc
+abbrev int_lt_of_le_of_lt_local {a b c : Int} (hab : a ≤ b) (hbc : b < c) : a < c :=
+  NeuralToLanguage.int_lt_of_le_of_lt hab hbc
 
-theorem int_add_le_add_local {a b c d : Int} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
-  change (b - a).NonNeg at hab
-  change (d - c).NonNeg at hcd
-  change ((b + d) - (a + c)).NonNeg
-  have hEq : (b - a) + (d - c) = (b + d) - (a + c) := by
-    change (b + -a) + (d + -c) = (b + d) + -(a + c)
-    rw [int_neg_add, int_add_assoc b (-a) (d + -c), ← int_add_assoc (-a) d (-c),
-      int_add_comm (-a) d, int_add_assoc d (-a) (-c), ← int_add_assoc b d (-a + -c)]
-  rw [← hEq]
-  exact int_nonneg_add hab hcd
+abbrev int_add_le_add_local {a b c d : Int} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d :=
+  NeuralToLanguage.int_add_le_add hab hcd
 
-theorem int_add_le_add_right_local {a b : Int} (h : a ≤ b) (c : Int) : a + c ≤ b + c :=
-  int_add_le_add_local h (int_le_refl_local c)
+abbrev int_add_le_add_right_local {a b : Int} (h : a ≤ b) (c : Int) : a + c ≤ b + c :=
+  NeuralToLanguage.int_add_le_add_right h c
 
-theorem int_add_le_add_left_local {a b : Int} (h : a ≤ b) (c : Int) : c + a ≤ c + b :=
-  int_add_le_add_local (int_le_refl_local c) h
+abbrev int_add_le_add_left_local {a b : Int} (h : a ≤ b) (c : Int) : c + a ≤ c + b :=
+  NeuralToLanguage.int_add_le_add_left h c
 
-theorem int_neg_le_neg_local {a b : Int} (h : a ≤ b) : -b ≤ -a := by
-  change (-a - -b).NonNeg
-  have hEq : -a - -b = b - a := by
-    change -a + -(-b) = b + -a
-    rw [Int.neg_neg, int_add_comm]
-  rw [hEq]
-  exact h
+abbrev int_neg_le_neg_local {a b : Int} (h : a ≤ b) : -b ≤ -a :=
+  NeuralToLanguage.int_neg_le_neg h
 
 theorem int_sub_le_sub_local {a b c d : Int} (hab : a ≤ b) (hcd : c ≤ d) : a - d ≤ b - c :=
   int_add_le_add_local hab (int_neg_le_neg_local hcd)
 
-theorem int_sub_nonneg_of_le_local {a b : Int} (h : a ≤ b) : 0 ≤ b - a := by
-  have h0 : b - a - 0 = b - a := by
-    change b + -a + -(0 : Int) = b + -a
-    have hNeg0 : -(0 : Int) = 0 := rfl
-    rw [hNeg0, Int.add_zero]
-  change (b - a - 0).NonNeg
-  rw [h0]
-  exact h
+abbrev int_sub_nonneg_of_le_local {a b : Int} (h : a ≤ b) : 0 ≤ b - a :=
+  NeuralToLanguage.int_sub_nonneg_of_le h
 
-theorem int_mul_zero_local (x : Int) : x * 0 = 0 := by
-  rw [int_mul_comm]
-  cases x with
-  | ofNat n => change Int.ofNat (0 * n) = 0; rw [Nat.zero_mul]; rfl
-  | negSucc n => change Int.negOfNat (0 * (n + 1)) = 0; rw [Nat.zero_mul]; rfl
+abbrev int_mul_zero_local (x : Int) : x * 0 = 0 :=
+  Int.mul_zero x
 
-theorem int_mul_sub_local (x y z : Int) : x * (y - z) = x * y - x * z := by
-  change x * (y + -z) = x * y + -(x * z)
-  rw [int_mul_add, int_mul_comm x (-z), int_neg_mul, int_mul_comm z x]
+abbrev int_mul_sub_local (x y z : Int) : x * (y - z) = x * y - x * z :=
+  NeuralToLanguage.int_mul_sub x y z
 
 theorem int_sub_mul_local (x y z : Int) : (x - y) * z = x * z - y * z := by
   rw [int_mul_comm, int_mul_sub_local, int_mul_comm z x, int_mul_comm z y]
 
-theorem int_mul_neg_local (x y : Int) : x * (-y) = -(x * y) := by
-  rw [int_mul_comm, int_neg_mul, int_mul_comm]
+abbrev int_mul_neg_local (x y : Int) : x * (-y) = -(x * y) :=
+  NeuralToLanguage.int_mul_neg x y
 
-theorem int_mul_assoc_local (x y z : Int) : (x * y) * z = x * (y * z) := by
-  have hOfNat : ∀ (k m : Nat) (w : Int), (Int.ofNat k * Int.ofNat m) * w = Int.ofNat k * (Int.ofNat m * w) := by
-    intro k m w
-    have hProd : Int.ofNat k * Int.ofNat m = Int.ofNat (k * m) := rfl
-    rw [hProd, ← subNatNat_pos_neg w, int_ofNat_mul_subNatNat, int_ofNat_mul_subNatNat,
-      int_ofNat_mul_subNatNat, Becoming.mul_assoc_nat k m _, Becoming.mul_assoc_nat k m _]
-  cases x with
-  | ofNat k =>
-    cases y with
-    | ofNat m => exact hOfNat k m z
-    | negSucc m =>
-      have hNeg : Int.negSucc m = -(Int.ofNat (m + 1)) := rfl
-      rw [hNeg, int_mul_neg_local, int_neg_mul, hOfNat k (m + 1) z, int_neg_mul, int_mul_neg_local]
-  | negSucc k =>
-    have hNegK : Int.negSucc k = -(Int.ofNat (k + 1)) := rfl
-    rw [hNegK, int_neg_mul, int_neg_mul, int_neg_mul]
-    apply congrArg Neg.neg
-    cases y with
-    | ofNat m => exact hOfNat (k + 1) m z
-    | negSucc m =>
-      have hNegM : Int.negSucc m = -(Int.ofNat (m + 1)) := rfl
-      rw [hNegM, int_mul_neg_local, int_neg_mul, hOfNat (k + 1) (m + 1) z, int_neg_mul, int_mul_neg_local]
+abbrev int_mul_assoc_local (x y z : Int) : (x * y) * z = x * (y * z) :=
+  NeuralToLanguage.int_mul_assoc x y z
 
-theorem int_mul_le_mul_of_nonneg_left_local {a b c : Int} (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b := by
-  change (b - a).NonNeg at h
-  change (c - 0).NonNeg at hc
-  have hNeg0 : -(0 : Int) = 0 := rfl
-  have hc0 : c - 0 = c := by change c + -(0 : Int) = c; rw [hNeg0, Int.add_zero]
-  rw [hc0] at hc
-  cases c with
-  | negSucc _ => cases hc
-  | ofNat k =>
-    change (Int.ofNat k * b - Int.ofNat k * a).NonNeg
-    rw [← int_mul_sub_local]
-    exact int_nonneg_ofNat_mul k h
+abbrev int_mul_le_mul_of_nonneg_left_local {a b c : Int} (h : a ≤ b) (hc : 0 ≤ c) : c * a ≤ c * b :=
+  NeuralToLanguage.int_mul_le_mul_of_nonneg_left h hc
 
-theorem int_mul_le_mul_of_nonneg_right_local {a b c : Int} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c := by
-  rw [int_mul_comm a c, int_mul_comm b c]
-  exact int_mul_le_mul_of_nonneg_left_local h hc
+abbrev int_mul_le_mul_of_nonneg_right_local {a b c : Int} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c :=
+  NeuralToLanguage.int_mul_le_mul_of_nonneg_right h hc
 
 theorem int_ofNat_le_ofNat {a b : Nat} (h : a ≤ b) : Int.ofNat a ≤ Int.ofNat b :=
   intBle_to_le (nat_ble_eq_true_of_le h)
@@ -674,9 +547,8 @@ theorem sumFinInt_zero : ∀ k : Nat, sumFinInt (fun _ : Fin k => (0 : Int)) = 0
     rw [sumFinInt_zero m]
     rfl
 
-theorem nat_beq_refl_local : ∀ a : Nat, Nat.beq a a = true
-  | 0 => rfl
-  | n + 1 => nat_beq_refl_local n
+abbrev nat_beq_refl_local (a : Nat) : Nat.beq a a = true :=
+  Becoming.beq_self a
 
 theorem sumFinInt_single : ∀ {n : Nat} (i : Fin n) (v : Int),
     sumFinInt (fun j : Fin n => cond (Nat.beq i.val j.val) v 0) = v
