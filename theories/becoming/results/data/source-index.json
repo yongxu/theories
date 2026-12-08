@@ -15819,6 +15819,34 @@
         "theories/becoming/topics/START-HERE.md"
       ]
     },
+    "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md": {
+      "title": "Strategic Struggle, Coalition & Asymmetric Game Dynamics",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.md",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md"
+      ]
+    },
+    "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md": {
+      "title": "策略斗争、联盟博弈与不对称对抗动力学全图谱",
+      "local_links": [
+        "TESTS.md",
+        "THEWAY.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+        "experiments/strategic-struggle-dynamics-lab/PRE-REGISTRATION.md",
+        "experiments/strategic-struggle-dynamics-lab/RESULTS.md",
+        "theories/becoming/ALIGNMENT-FOUNDATION.zh.md",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md"
+      ]
+    },
     "theories/becoming/topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md": {
       "title": "Surface Compliance, Context-Gated Lids & Eval-Aware Revival (`NS-09 ↔ T2 ↔ RB1`)",
       "local_links": [

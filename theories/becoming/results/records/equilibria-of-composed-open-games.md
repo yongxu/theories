@@ -79,6 +79,8 @@ Deterministic open games with sequential and parallel composition, after Ghani, 
 - related, not a proved adapter: [joint-plan-composition](joint-plan-composition.md). Parts' plans zipped into a joint plan keep both guards where they are compatible; here parts' selections compose into a composite's where the later part's is uniform. A shared shape, no proof-term join.
 - related, not a proved adapter: [open-interface-composition-and-replacement](open-interface-composition-and-replacement.md). Port-split contract composition and hiding; no join by proof term with open games was found.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

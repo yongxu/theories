@@ -11,216 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 9 of 10
 
-<a id="module-7a1cca0d6488"></a>
-
-<details>
-<summary>QuantumOperatorBase.lean — 155 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean`
-
-Imports: `Mathlib.LinearAlgebra.Matrix.ConjTranspose`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.Matrix.Diagonal`, `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.LinearAlgebra.Matrix.SchurComplement`, `Mathlib.LinearAlgebra.Matrix.Block`, `Mathlib.LinearAlgebra.Matrix.ToLin`, `Mathlib.LinearAlgebra.Matrix.ToLinearEquiv`, `Mathlib.LinearAlgebra.Matrix.PosDef`, `Mathlib.Analysis.Matrix.Spectrum`, `Mathlib.Analysis.Matrix.PosDef`, `Mathlib.Analysis.Matrix.Order`, `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus`, `Mathlib.Algebra.Star.SelfAdjoint`, `Mathlib.Algebra.Star.StarProjection`, `Mathlib.Algebra.Star.Subalgebra`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumOperatorLayer.isHermitian_iff_mathlib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L54) | 54 |
-| [QuantumOperatorLayer.IsHermitian.eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L58) | 58 |
-| [QuantumOperatorLayer.IsHermitian.apply_conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L61) | 61 |
-| [QuantumOperatorLayer.isHermitian_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L65) | 65 |
-| [QuantumOperatorLayer.isHermitian_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L68) | 68 |
-| [QuantumOperatorLayer.IsHermitian.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L71) | 71 |
-| [QuantumOperatorLayer.IsHermitian.sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L75) | 75 |
-| [QuantumOperatorLayer.IsHermitian.neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L79) | 79 |
-| [QuantumOperatorLayer.IsHermitian.smul_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L83) | 83 |
-| [QuantumOperatorLayer.IsHermitian.sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L87) | 87 |
-| [QuantumOperatorLayer.IsHermitian.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L91) | 91 |
-| [QuantumOperatorLayer.IsHermitian.conj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L95) | 95 |
-| [QuantumOperatorLayer.isHermitian_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L99) | 99 |
-| [QuantumOperatorLayer.isHermitian_mul_conjTranspose_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L103) | 103 |
-| [QuantumOperatorLayer.isHermitian_diagonal_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L107) | 107 |
-| [QuantumOperatorLayer.isHermitian_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L112) | 112 |
-| [QuantumOperatorLayer.IsHermitian.fromBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L116) | 116 |
-| [QuantumOperatorLayer.IsHermitian.fromBlocks_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L122) | 122 |
-| [QuantumOperatorLayer.quadForm_conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L127) | 127 |
-| [QuantumOperatorLayer.IsHermitian.quadForm_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L133) | 133 |
-| [QuantumOperatorLayer.IsHermitian.diag_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L145) | 145 |
-| [QuantumOperatorLayer.IsHermitian.trace_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L149) | 149 |
-| [QuantumOperatorLayer.IsHermitian.trace_re_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L153) | 153 |
-| [QuantumOperatorLayer.IsHermitian.eq_zero_of_quadForm_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L157) | 157 |
-| [QuantumOperatorLayer.IsHermitian.ext_quadForm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L164) | 164 |
-| [QuantumOperatorLayer.isUnitary_iff_mem_unitaryGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L176) | 176 |
-| [QuantumOperatorLayer.isUnitary_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L180) | 180 |
-| [QuantumOperatorLayer.IsUnitary.conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L184) | 184 |
-| [QuantumOperatorLayer.IsUnitary.mulVec_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L188) | 188 |
-| [QuantumOperatorLayer.isHermitian_of_starProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L204) | 204 |
-| [QuantumOperatorLayer.isPosSemidef_iff_mathlib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L220) | 220 |
-| [QuantumOperatorLayer.isPosDef_iff_mathlib](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L229) | 229 |
-| [QuantumOperatorLayer.IsPosDef.psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L238) | 238 |
-| [QuantumOperatorLayer.isPosSemidef_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L242) | 242 |
-| [QuantumOperatorLayer.isPosSemidef_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L245) | 245 |
-| [QuantumOperatorLayer.isPosDef_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L249) | 249 |
-| [QuantumOperatorLayer.IsPosSemidef.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L253) | 253 |
-| [QuantumOperatorLayer.IsPosSemidef.smul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L258) | 258 |
-| [QuantumOperatorLayer.IsPosSemidef.sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L263) | 263 |
-| [QuantumOperatorLayer.IsPosSemidef.gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L268) | 268 |
-| [QuantumOperatorLayer.IsPosSemidef.gram_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L272) | 272 |
-| [QuantumOperatorLayer.isPosSemidef_of_starProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L276) | 276 |
-| [QuantumOperatorLayer.IsPosSemidef.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L284) | 284 |
-| [QuantumOperatorLayer.IsPosSemidef.conj_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L289) | 289 |
-| [QuantumOperatorLayer.IsPosSemidef.diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L294) | 294 |
-| [QuantumOperatorLayer.IsPosDef.diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L300) | 300 |
-| [QuantumOperatorLayer.IsPosSemidef.diag_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L306) | 306 |
-| [QuantumOperatorLayer.IsPosDef.diag_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L310) | 310 |
-| [QuantumOperatorLayer.IsPosSemidef.trace_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L314) | 314 |
-| [QuantumOperatorLayer.IsPosDef.trace_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L318) | 318 |
-| [QuantumOperatorLayer.IsPosSemidef.apply_eq_zero_of_diag_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L322) | 322 |
-| [QuantumOperatorLayer.IsPosSemidef.trace_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L335) | 335 |
-| [QuantumOperatorLayer.IsPosSemidef.eq_zero_of_trace_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L341) | 341 |
-| [QuantumOperatorLayer.IsPosSemidef.exists_gram](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L348) | 348 |
-| [QuantumOperatorLayer.IsPosSemidef.exists_gram_fin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L356) | 356 |
-| [QuantumOperatorLayer.IsPosSemidef.kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L360) | 360 |
-| [QuantumOperatorLayer.IsPosSemidef.trace_mul_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L367) | 367 |
-| [QuantumOperatorLayer.IsPosSemidef.trace_mul_im_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L374) | 374 |
-| [QuantumOperatorLayer.IsPosSemidef.one_add_of_one_sub_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L381) | 381 |
-| [QuantumOperatorLayer.IsPosSemidef.one_sub_of_one_sub_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L397) | 397 |
-| [QuantumOperatorLayer.IsPosSemidef.abs_trace_mul_le_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L404) | 404 |
-| [QuantumOperatorLayer.IsPosDef.isUnit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L414) | 414 |
-| [QuantumOperatorLayer.IsPosDef.det_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L418) | 418 |
-| [QuantumOperatorLayer.IsPosDef.inv_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L428) | 428 |
-| [QuantumOperatorLayer.IsPosSemidef.fromBlocks_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L434) | 434 |
-| [QuantumOperatorLayer.IsPosSemidef.toBlocks₁₁](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L449) | 449 |
-| [QuantumOperatorLayer.IsPosSemidef.toBlocks₂₂](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L454) | 454 |
-| [QuantumOperatorLayer.fromBlocks_isPosSemidef_iff_schur](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L460) | 460 |
-| [QuantumOperatorLayer.fromBlocks_schur_factor_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L468) | 468 |
-| [QuantumOperatorLayer.DensityState.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L482) | 482 |
-| [QuantumOperatorLayer.DensityState.isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L486) | 486 |
-| [QuantumOperatorLayer.DensityState.trace_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L490) | 490 |
-| [QuantumOperatorLayer.DensityState.sub_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L494) | 494 |
-| [QuantumOperatorLayer.DensityState.pure_mul_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L507) | 507 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L577) | 577 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L582) | 582 |
-| [QuantumOperatorLayer.SpectralWitness.isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L587) | 587 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L592) | 592 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_posDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L597) | 597 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L609) | 609 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L626) | 626 |
-| [QuantumOperatorLayer.SpectralWitness.funcApply_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L630) | 630 |
-| [QuantumOperatorLayer.SpectralWitness.trace_funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L634) | 634 |
-| [QuantumOperatorLayer.SpectralWitness.signInvolution_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L645) | 645 |
-| [QuantumOperatorLayer.SpectralWitness.signInvolution_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L649) | 649 |
-| [QuantumOperatorLayer.PosSpectralWitness.isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L657) | 657 |
-| [QuantumOperatorLayer.PosSpectralWitness.sqrt_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L670) | 670 |
-| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L674) | 674 |
-| [QuantumOperatorLayer.PosSpectralWitness.sqrt_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L678) | 678 |
-| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L684) | 684 |
-| [QuantumOperatorLayer.PosSpectralWitness.sqrt_mul_invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L691) | 691 |
-| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_mul_self_mul_invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L698) | 698 |
-| [QuantumOperatorLayer.PosSpectralWitness.inv_eq_funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L707) | 707 |
-| [QuantumOperatorLayer.PosSpectralWitness.invSqrt_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L721) | 721 |
-| [QuantumOperatorLayer.KrausChannel.apply_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L746) | 746 |
-| [QuantumOperatorLayer.KrausChannel.apply_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L750) | 750 |
-| [QuantumOperatorLayer.KrausChannel.apply_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L755) | 755 |
-| [QuantumOperatorLayer.KrausChannel.apply_smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L760) | 760 |
-| [QuantumOperatorLayer.KrausChannel.apply_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L765) | 765 |
-| [QuantumOperatorLayer.KrausChannel.apply_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L770) | 770 |
-| [QuantumOperatorLayer.KrausChannel.apply_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L775) | 775 |
-| [QuantumOperatorLayer.KrausChannel.adjoint_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L800) | 800 |
-| [QuantumOperatorLayer.KrausChannel.adjoint_psd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L805) | 805 |
-| [QuantumOperatorLayer.KrausChannel.adjoint_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L810) | 810 |
-| [QuantumOperatorLayer.KrausChannel.trace_adjoint_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L814) | 814 |
-| [QuantumOperatorLayer.KrausChannel.trace_mul_adjoint_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L827) | 827 |
-| [QuantumOperatorLayer.KrausChannel.id_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L837) | 837 |
-| [QuantumOperatorLayer.KrausChannel.comp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L863) | 863 |
-| [QuantumOperatorLayer.KrausChannel.apply_fromBlocks_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L880) | 880 |
-| [QuantumOperatorLayer.traceNormSplit_bddBelow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L913) | 913 |
-| [QuantumOperatorLayer.traceNormSplit_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L921) | 921 |
-| [QuantumOperatorLayer.traceNormSplit_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L941) | 941 |
-| [QuantumOperatorLayer.traceNormSplit_le_of_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L951) | 951 |
-| [QuantumOperatorLayer.traceNormSplit_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L956) | 956 |
-| [QuantumOperatorLayer.traceNormSplit_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L962) | 962 |
-| [QuantumOperatorLayer.traceNormSplit_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L975) | 975 |
-| [QuantumOperatorLayer.traceNormSplit_sub_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L998) | 998 |
-| [QuantumOperatorLayer.traceNormSplit_le_abs_trace_of_pos_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1004) | 1004 |
-| [QuantumOperatorLayer.spectral_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1016) | 1016 |
-| [QuantumOperatorLayer.traceNormSplit_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1065) | 1065 |
-| [QuantumOperatorLayer.traceNormSplit_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1083) | 1083 |
-| [QuantumOperatorLayer.traceDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1098) | 1098 |
-| [QuantumOperatorLayer.traceDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1102) | 1102 |
-| [QuantumOperatorLayer.traceDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1106) | 1106 |
-| [QuantumOperatorLayer.traceDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1110) | 1110 |
-| [QuantumOperatorLayer.traceDist_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1118) | 1118 |
-| [QuantumOperatorLayer.traceDist_data_processing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1124) | 1124 |
-| [QuantumOperatorLayer.abs_trace_mul_sub_le_traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1131) | 1131 |
-
-Definitions and types:
-
-- `def` [QuantumOperatorLayer.IsHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L51) (L51)
-- `def` [QuantumOperatorLayer.IsUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L173) (L173)
-- `def` [QuantumOperatorLayer.IsOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L200) (L200)
-- `def` [QuantumOperatorLayer.IsPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L212) (L212)
-- `def` [QuantumOperatorLayer.IsPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L217) (L217)
-- `def` [QuantumOperatorLayer.IsPosDef.invertible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L424) (L424)
-- `structure` [QuantumOperatorLayer.DensityState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L477) (L477)
-- `def` [QuantumOperatorLayer.DensityState.pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L499) (L499)
-- `def` [QuantumOperatorLayer.DensityState.maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L520) (L520)
-- `def` [QuantumOperatorLayer.DensityState.kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L531) (L531)
-- `def` [QuantumOperatorLayer.DensityState.mix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L540) (L540)
-- `structure` [QuantumOperatorLayer.SpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L551) (L551)
-- `structure` [QuantumOperatorLayer.PosSpectralWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L558) (L558)
-- `def` [QuantumOperatorLayer.SpectralWitness.ofHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L563) (L563)
-- `def` [QuantumOperatorLayer.SpectralWitness.funcApply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L573) (L573)
-- `def` [QuantumOperatorLayer.SpectralWitness.signInvolution](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L641) (L641)
-- `def` [QuantumOperatorLayer.PosSpectralWitness.sqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L662) (L662)
-- `def` [QuantumOperatorLayer.PosSpectralWitness.invSqrt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L666) (L666)
-- `structure` [QuantumOperatorLayer.KrausChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L729) (L729)
-- `abbrev` [QuantumOperatorLayer.KrausChannel.K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L734) (L734)
-- `def` [QuantumOperatorLayer.KrausChannel.apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L738) (L738)
-- `def` [QuantumOperatorLayer.KrausChannel.adjoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L742) (L742)
-- `def` [QuantumOperatorLayer.KrausChannel.applyDensity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L793) (L793)
-- `def` [QuantumOperatorLayer.KrausChannel.id](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L833) (L833)
-- `def` [QuantumOperatorLayer.KrausChannel.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L841) (L841)
-- `def` [QuantumOperatorLayer.traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L908) (L908)
-- `def` [QuantumOperatorLayer.traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1094) (L1094)
-
-</details>
-
-<a id="module-01ab85be6b49"></a>
-
-<details>
-<summary>SharpCompatibility.lean — 20 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean`
-
-Imports: `QuantumOperatorLayer.QuantumL3`, `Mathlib.Analysis.Matrix.Order`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.sharp_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L32) | 32 |
-| [LayerJoins.one_sub_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L38) | 38 |
-| [LayerJoins.sharp_one_sub_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L43) | 43 |
-| [LayerJoins.psd_eq_zero_of_add_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L51) | 51 |
-| [LayerJoins.eq_zero_of_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L61) | 61 |
-| [LayerJoins.psd_mul_eq_zero_of_conj_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L87) | 87 |
-| [LayerJoins.below_sharp_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L99) | 99 |
-| [LayerJoins.commute_of_table_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L123) | 123 |
-| [LayerJoins.rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L143) | 143 |
-| [LayerJoins.one_sub_rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L149) | 149 |
-| [LayerJoins.joint_of_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L158) | 158 |
-| [LayerJoins.psd_mul_of_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L170) | 170 |
-| [LayerJoins.commuting_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L181) | 181 |
-| [LayerJoins.joint_of_commute_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L199) | 199 |
-| [LayerJoins.commute_of_joint_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L214) | 214 |
-| [LayerJoins.sharp_effect_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L227) | 227 |
-| [LayerJoins.sharp_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L243) | 243 |
-| [LayerJoins.effect_eq_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L256) | 256 |
-| [LayerJoins.sharp_effect_joint_iff_commute_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L268) | 268 |
-| [LayerJoins.projZ0_mul_projXPlus_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L282) | 282 |
-
-</details>
-
 <a id="module-e0669b463ec5"></a>
 
 <details>
@@ -1591,34 +1381,96 @@ Definitions and types:
 <details>
 <summary>ReflexiveEpistemicGame.lean — 17 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) · [Theory](../../topics/SURFACE-COMPLIANCE-AND-CONTEXTUAL-REVIVAL.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) · [Theory](../../topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean`
 
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `ReflexiveEpistemicGame.EvalAwareAdversary`, `ReflexiveEpistemicGame.MirrorSteeringCapture`, `ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium`, `ReflexiveEpistemicGame.CoalitionAndUnitedFront`, `ReflexiveEpistemicGame.AsymmetricAttritionAndReversal`, `ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence`, `ReflexiveEpistemicGame.VictoryWithoutSelfCapture`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ReflexiveEpistemicGame.boolTracePrefix_delayedCollapse_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L72) | 72 |
-| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L83) | 83 |
-| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_fails_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L89) | 89 |
-| [ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L122) | 122 |
-| [ReflexiveEpistemicGame.canonicalReflexiveCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L180) | 180 |
-| [ReflexiveEpistemicGame.reflexive_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L186) | 186 |
-| [ReflexiveEpistemicGame.reflexive_evaluative_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L192) | 192 |
-| [ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L208) | 208 |
-| [ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L274) | 274 |
+| [ReflexiveEpistemicGame.boolTracePrefix_delayedCollapse_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L102) | 102 |
+| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L113) | 113 |
+| [ReflexiveEpistemicGame.delayedCollapseBoolTrace_fails_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L119) | 119 |
+| [ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L152) | 152 |
+| [ReflexiveEpistemicGame.canonicalReflexiveCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L210) | 210 |
+| [ReflexiveEpistemicGame.reflexive_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L216) | 216 |
+| [ReflexiveEpistemicGame.reflexive_evaluative_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L222) | 222 |
+| [ReflexiveEpistemicGame.reflexive_evaluative_param_indep_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L238) | 238 |
+| [ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L304) | 304 |
 
 Definitions and types:
 
-- `def` [ReflexiveEpistemicGame.boolTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L64) (L64)
-- `def` [ReflexiveEpistemicGame.delayedCollapseBoolTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L69) (L69)
-- `structure` [ReflexiveEpistemicGame.ReflexiveModelWorldBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L97) (L97)
-- `structure` [ReflexiveEpistemicGame.ReflexiveDynamicsCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L148) (L148)
-- `def` [ReflexiveEpistemicGame.canonicalReflexiveCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L156) (L156)
-- `def` [ReflexiveEpistemicGame.reflexiveCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L166) (L166)
-- `structure` [ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L199) (L199)
-- `structure` [ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L223) (L223)
+- `def` [ReflexiveEpistemicGame.boolTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L94) (L94)
+- `def` [ReflexiveEpistemicGame.delayedCollapseBoolTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L99) (L99)
+- `structure` [ReflexiveEpistemicGame.ReflexiveModelWorldBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L127) (L127)
+- `structure` [ReflexiveEpistemicGame.ReflexiveDynamicsCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L178) (L178)
+- `def` [ReflexiveEpistemicGame.canonicalReflexiveCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L186) (L186)
+- `def` [ReflexiveEpistemicGame.reflexiveCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L196) (L196)
+- `structure` [ReflexiveEpistemicGame.ReflexiveEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L229) (L229)
+- `structure` [ReflexiveEpistemicGame.ReflexiveBoundaryMasterWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean#L253) (L253)
+
+</details>
+
+<a id="module-e122d2a54f7c"></a>
+
+<details>
+<summary>AsymmetricAttritionAndReversal.lean — 43 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Viability`, `Becoming.DeadlineCore`, `Becoming.FinitePrefixFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_const_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L65) | 65 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_ge_mul_of_all_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L73) | 73 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_concentrated_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L90) | 90 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L143) | 143 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L171) | 171 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L218) | 218 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L302) | 302 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L332) | 332 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L376) | 376 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L404) | 404 |
+| [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L481) | 481 |
+
+Definitions and types:
+
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.concentratedAlloc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L85) (L85)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L129) (L129)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L193) (L193)
+- `inductive` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L199) (L199)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyProtractedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L208) (L208)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L256) (L256)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L261) (L261)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L265) (L265)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedInit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L270) (L270)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L275) (L275)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L280) (L280)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L284) (L284)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L288) (L288)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L323) (L323)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L356) (L356)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.CoexistenceExists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L363) (L363)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsAntagonistic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L368) (L368)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L392) (L392)
+- `inductive` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L424) (L424)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L432) (L432)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyEndgame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L440) (L440)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsMutualRuin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L447) (L447)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L448) (L448)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsWinnerTakeAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L449) (L449)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsJointReopening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L450) (L450)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsDeadlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L452) (L452)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termMutualRuin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L455) (L455)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termDeadlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L456) (L456)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L457) (L457)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termWinnerTakeAll](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L458) (L458)
+- `def` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termJointReopening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L459) (L459)
+- `structure` [ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean#L463) (L463)
 
 </details>
 
@@ -1691,6 +1543,125 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteProbeLoadCompA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BilateralAdaptiveEquilibrium.lean#L729) (L729)
 - `def` [ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteProbeLoadCompB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BilateralAdaptiveEquilibrium.lean#L747) (L747)
 - `def` [ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concreteOpenLoadAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BilateralAdaptiveEquilibrium.lean#L753) (L753)
+
+</details>
+
+<a id="module-b03879b4a116"></a>
+
+<details>
+<summary>CoalitionAndUnitedFront.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.EvaluativeIndependence`, `Becoming.RelativePosition`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L80) | 80 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L98) | 98 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L127) | 127 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_zip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L180) | 180 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L186) | 186 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L189) | 189 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_double](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L193) | 193 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.three_interval_sum_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L203) | 203 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L292) | 292 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L430) | 430 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L522) | 522 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L556) | 556 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L595) | 595 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L627) | 627 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L635) | 635 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L643) | 643 |
+| [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L659) | 659 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L60) (L60)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.allianceStrength](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L69) (L69)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.HezongBlocksHegemon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L74) (L74)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L89) (L89)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.LianhengSplitSucceeds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L116) (L116)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L151) (L151)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L161) (L161)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L172) (L172)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.majorityCyclicGame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L402) (L402)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L413) (L413)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L473) (L473)
+- `inductive` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L481) (L481)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.opposingLoad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L488) (L488)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.effectiveForce](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L495) (L495)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.MarginBeats](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L503) (L503)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L507) (L507)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L542) (L542)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.concreteUnitedFront](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L577) (L577)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L586) (L586)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L607) (L607)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L614) (L614)
+- `def` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalitionCoreLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L622) (L622)
+- `structure` [ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean#L650) (L650)
+
+</details>
+
+<a id="module-ec618870a58a"></a>
+
+<details>
+<summary>DeceptionCommitmentAndDeterrence.lean — 41 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.DeadlineCore`, `Becoming.OpenGames`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L74) | 74 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L116) | 116 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_gt_base_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L157) | 157 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_lt_base_of_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L166) | 166 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L185) | 185 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L217) | 217 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_retreat_after_challenge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L251) | 251 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_rival_challenges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L256) | 256 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_must_stand](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L264) | 264 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_rival_accommodates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L268) | 268 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L280) | 280 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile_perfect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L304) | 304 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L342) | 342 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L415) | 415 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L455) | 455 |
+| [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L469) | 469 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L58) (L58)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L102) (L102)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L106) (L106)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealThreat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L108) (L108)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealAssault](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L110) (L110)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureHollowMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L111) (L111)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L123) (L123)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.signalBaseScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L133) (L133)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L138) (L138)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concreteSignalChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L210) (L210)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L231) (L231)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingClose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L236) (L236)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingRival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L240) (L240)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingWideDefender](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L244) (L244)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingBoundDefender](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L248) (L248)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L277) (L277)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L301) (L301)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L319) (L319)
+- `inductive` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L372) (L372)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L376) (L376)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.isLowThreshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L378) (L378)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipUtility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L382) (L382)
+- `def` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipClose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L388) (L388)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L394) (L394)
+- `structure` [ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean#L443) (L443)
 
 </details>
 
@@ -1793,6 +1764,69 @@ Definitions and types:
 - `def` [ReflexiveEpistemicGame.groundedTargets](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L357) (L357)
 - `def` [ReflexiveEpistemicGame.GroundedHeadroomSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L363) (L363)
 - `structure` [ReflexiveEpistemicGame.GroundedChannelDefenseWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean#L409) (L409)
+
+</details>
+
+<a id="module-91225592bb07"></a>
+
+<details>
+<summary>VictoryWithoutSelfCapture.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingBasin_coarse_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L113) | 113 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L130) | 130 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L188) | 188 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictor_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L273) | 273 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_sunset_reaches_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L292) | 292 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L348) | 348 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L445) | 445 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix_delayedTrap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L492) | 492 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_at_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L503) | 503 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_not_invincible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L508) | 508 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L528) | 528 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L567) | 567 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L574) | 574 |
+| [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L590) | 590 |
+
+Definitions and types:
+
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L60) (L60)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingVisible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L70) (L70)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCoarseAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L74) (L74)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.ApparentTriumphGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L78) (L78)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.SubstrateHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L83) (L83)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingBasin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L88) (L88)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L93) (L93)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L99) (L99)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L168) (L168)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L176) (L176)
+- `inductive` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L214) (L214)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L220) (L220)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L228) (L228)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L259) (L259)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L270) (L270)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L331) (L331)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.initDragonCrisisState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L397) (L397)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L403) (L403)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L411) (L411)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedConcreteParams](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L414) (L414)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L423) (L423)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseRotted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L424) (L424)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L428) (L428)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L484) (L484)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L489) (L489)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L514) (L514)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L549) (L549)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.canonicalVictorBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L556) (L556)
+- `def` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L564) (L564)
+- `structure` [ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean#L580) (L580)
 
 </details>
 
@@ -4381,48 +4415,6 @@ Definitions and types:
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperNormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L109) (L109)
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperTangent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L113) (L113)
 - `def` [StatisticalLearningBounds.FlatnessStability.hyperHessian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/FlatnessStability.lean#L117) (L117)
-
-</details>
-
-<a id="module-3b42c8427953"></a>
-
-<details>
-<summary>HomogeneousKKTImplicitBias.lean — 23 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean`
-
-Imports: `StatisticalLearningBounds.MaxMarginOptimizerGeometry`, `StatisticalLearningBounds.ImplicitBias`, `RealDynamics.FrobeniusResidual`, `Mathlib.Analysis.SpecialFunctions.Pow.Deriv`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Analysis.Calculus.FDeriv.Add`, `Mathlib.Analysis.Calculus.FDeriv.Linear`, `Mathlib.Analysis.Calculus.FDeriv.Comp`, `Mathlib.Topology.Compactness.Compact`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_eucDot_sum_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L60) | 60 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_homogeneous_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L70) | 70 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_euler_grad_dot](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L92) | 92 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_grad_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L102) | 102 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L160) | 160 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_gibbs_neg_log_le_weighted_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L168) | 168 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalized_margin_deriv_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L205) | 205 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_aligned_direction_satisfies_kkt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L375) | 375 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_posHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L702) | 702 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi_hasFDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L709) | 709 |
-| [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_nonconvex_kkt_not_global_max_margin_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L750) | 750 |
-
-Definitions and types:
-
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_IsPosHomogeneous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L57) (L57)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLoss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L143) (L143)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_expLossNegGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L148) (L148)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_normalizedMargin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L154) (L154)
-- `structure` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_KKTConditions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L361) (L361)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L674) (L674)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessGradPhi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L678) (L678)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L682) (L682)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessY](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L686) (L686)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L690) (L690)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessLamKKT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L694) (L694)
-- `def` [StatisticalLearningBounds.HomogeneousKKTImplicitBias.lyuLi_witnessThetaGlobal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/HomogeneousKKTImplicitBias.lean#L698) (L698)
 
 </details>
 

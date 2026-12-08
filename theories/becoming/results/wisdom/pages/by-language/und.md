@@ -9,6 +9,14 @@
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
 | [chinese/daoist/zhuangzi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/mao/dialectics](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/mao/epistemology](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/mao/strategy](../by-system/chinese.md) | 2 | 2 | 2 |
+| [chinese/mao/united-front](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/warring-states/guiguzi](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/warring-states/zhanguoce](../by-system/chinese.md) | 1 | 1 | 1 |
+| [european/military/clausewitz](../by-system/european.md) | 2 | 2 | 2 |
+| [european/political/machiavelli](../by-system/european.md) | 1 | 1 | 1 |
 | [indigenous/inuit/nunavut](../by-system/indigenous.md) | 1 | 1 | 1 |
 | [indigenous/kichwa/sarayaku](../by-system/indigenous.md) | 1 | 1 | 1 |
 | [japanese/aesthetic/wabi-sabi](../by-system/japanese.md) | 1 | 1 | 1 |
@@ -30,7 +38,7 @@
 | [lineage/zhishan-intelligence-must-be-good](../by-system/lineage.md) | 75 | 75 | 0 |
 | [science/dynamics-physics-complexity](../by-system/science.md) | 31 | 31 | 0 |
 | [science/ecology-evolution](../by-system/science.md) | 33 | 33 | 0 |
-| [science/economics-politics-sociology](../by-system/science.md) | 26 | 26 | 1 |
+| [science/economics-politics-sociology](../by-system/science.md) | 26 | 26 | 3 |
 | [science/psychology-alignment-logic](../by-system/science.md) | 18 | 18 | 1 |
 | [science/systems-cybernetics](../by-system/science.md) | 36 | 36 | 1 |
 | [tradition/abrahamic-islamic](../by-system/tradition.md) | 32 | 32 | 0 |
@@ -48,6 +56,75 @@ Original withheld (copyright)
 - `s-indigenous-aupilaarjuq-wisdom` · independent line `s-indigenous-aupilaarjuq-wisdom` · [indigenous/inuit/nunavut](../by-system/indigenous.md)
 - Source: Mariano Aupilaarjuq, remarks on Inuit Qaujimajatuqangit, Aupilaarjuq’s remarks on reasoning, knowledge and living in harmony, quoted on p. 2 of Tagalik., Government of Nunavut, Department of Education (2000a), as quoted on p. 2 by Tagalik in the English edition; source language unverified
 - [evaluative-independence-universal](../evaluative-independence-universal.md) · **divergence** · second reader could not judge (Text withheld for copyright and no rendering supplied, so the saying cannot be read.) — The purpose for which knowledge is used.
+
+
+## [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md)
+
+Original text owed
+
+- `s-cx-econ-schelling-commitment` · independent line `s-cx-econ-schelling-commitment` · [science/economics-politics-sociology](../by-system/science.md)
+- Source: Thomas C. Schelling, The Strategy of Conflict (1960), the chapters on bargaining and on commitment, as recalled; locator unverified
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — a bargainer can gain by visibly giving up options
+
+Original text owed
+
+- `s-cx-econ-schmitt-friend-enemy-exception` · independent line `s-cx-econ-schmitt-friend-enemy-exception` · [science/economics-politics-sociology](../by-system/science.md)
+- Source: Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — friend-enemy reduction and sovereign state of exception
+
+Original text owed
+
+- `s-sd1-clausewitz-culminating-point` · independent line `s-sd1-clausewitz-culminating-point` · [european/military/clausewitz](../by-system/european.md)
+- Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book VII ch. 5 and ch. 22 (Culminating Point of Victory), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — relative strength reversing beyond the culminating point of attack and victory
+
+Original text owed
+
+- `s-sd1-guiguzi-baihe` · independent line `s-sd1-guiguzi-baihe` · [chinese/warring-states/guiguzi](../by-system/chinese.md)
+- Source: Guiguzi (《鬼谷子》), Baihe (捭阖第一) and Fanying (反应第二), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — opening and closing elicitation to read hidden state while concealing intent
+
+Original text owed
+
+- `s-sd1-machiavelli-virtu-fortuna` · independent line `s-sd1-machiavelli-virtu-fortuna` · [european/political/machiavelli](../by-system/european.md)
+- Source: Niccolò Machiavelli, The Prince (1513/1532) & Discourses on Livy, The Prince ch. 15, 18, 25; Discourses I.2, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — virtu dikes against fortuna, fox-and-lion, and mixed institutional checks
+
+Original text owed
+
+- `s-sd1-mao-concentrate-annihilate` · independent line `s-sd1-mao-concentrate-annihilate` · [chinese/mao/strategy](../by-system/chinese.md)
+- Source: Mao Zedong, Problems of Strategy in China's Revolutionary War (《中国革命战争的战略问题》, 1936) & On Protracted War (1938), Chapters on strategic defensive and battles of annihilation, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — concentrating local superiority against isolated parts to flip global weakness
+
+Original text owed
+
+- `s-sd1-mao-contradiction-antagonism` · independent line `s-sd1-mao-contradiction-antagonism` · [chinese/mao/dialectics](../by-system/chinese.md)
+- Source: Mao Zedong, On Contradiction (《矛盾论》, 1937), Section 6 (The Place of Antagonism in Contradiction), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — antagonistic vs. non-antagonistic contradiction transitions depending on conditions
+
+Original text owed
+
+- `s-sd1-mao-contradiction-principal` · independent line `s-sd1-mao-contradiction-principal` · [chinese/mao/dialectics](../by-system/chinese.md)
+- Source: Mao Zedong, On Contradiction (《矛盾论》, 1937), Section 4 (The Principal Contradiction and the Principal Aspect of a Contradiction), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — principal contradiction and reversal of principal/secondary aspects
+
+Original text owed
+
+- `s-sd1-mao-protracted-three-stages` · independent line `s-sd1-mao-protracted-three-stages` · [chinese/mao/strategy](../by-system/chinese.md)
+- Source: Mao Zedong, On Protracted War (《论持久战》, 1938), The Three Stages of Protracted War, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — defense -> stalemate -> counteroffensive reversing initial asymmetry while avoiding premature clash
+
+Original text owed
+
+- `s-sd1-mao-united-front-principle` · independent line `s-sd1-mao-united-front-principle` · [chinese/mao/united-front](../by-system/chinese.md)
+- Source: Mao Zedong, Current Problems of Tactics in the Anti-Japanese United Front & On Policy (1940), Principles of United Front tactics (争取中间势力; 有理、有利、有节), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — isolate principal enemy, win middle forces, struggle with reason, advantage, and restraint
+
+Original text owed
+
+- `s-sd1-zhanguoce-hezong-lianheng` · independent line `s-sd1-zhanguoce-hezong-lianheng` · [chinese/warring-states/zhanguoce](../by-system/chinese.md)
+- Source: Zhanguoce (《战国策》), Su Qin and Zhang Yi memorials (Qi, Chu, Qin strategies), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — Hezong vertical balancing coalition vs. Lianheng horizontal bilateral split and bribery
 
 
 ## [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md)
@@ -93,6 +170,21 @@ Original text owed
 - `s-fm1-zhuangzi-paoding-headroom` · independent line `s-fm1-zhuangzi-paoding-headroom` · [chinese/daoist/zhuangzi](../by-system/chinese.md)
 - Source: 《庄子·养生主》, 庖丁解牛 (not stored past heading in DS05.txt)
 - [w-aesthetic-mirror-and-learning](../w-aesthetic-mirror-and-learning.md) · **scope** · **checked** by a second reader — 游刃有余 (moving within open clearance)
+
+
+## [what-a-finite-history-refutes](../what-a-finite-history-refutes.md)
+
+Original text owed
+
+- `s-sd1-clausewitz-politics-friction` · independent line `s-sd1-clausewitz-politics-friction` · [european/military/clausewitz](../by-system/european.md)
+- Source: Carl von Clausewitz, On War (Vom Kriege, 1832), Book I ch. 1 §24 (politics) and ch. 7 (friction), recalled
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — war as continuation of politics, and execution friction / fog of war
+
+Original text owed
+
+- `s-sd1-mao-practice-loop` · independent line `s-sd1-mao-practice-loop` · [chinese/mao/epistemology](../by-system/chinese.md)
+- Source: Mao Zedong, On Practice (《实践论》, 1937), Concluding synthesis on practice, knowledge, re-practice, recalled
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — iterative practice-cognition-re-practice error correction loop
 
 
 ## [what-lasts-is-fed-from-within-through-a-loop](../what-lasts-is-fed-from-within-through-a-loop.md)
@@ -1758,11 +1850,6 @@ Original text owed
 
 Original text owed
 
-- `s-cx-econ-schelling-commitment` · independent line `s-cx-econ-schelling-commitment` · [science/economics-politics-sociology](../by-system/science.md)
-- Source: Thomas C. Schelling, The Strategy of Conflict (1960), the chapters on bargaining and on commitment, as recalled; locator unverified
-
-Original text owed
-
 - `s-cx-econ-schelling-critical-mass` · independent line `s-cx-econ-schelling-critical-mass` · [science/economics-politics-sociology](../by-system/science.md)
 - Source: Thomas C. Schelling, 'Hockey Helmets, Concealed Weapons, and Daylight Saving' (1973); Micromotives and Macrobehavior (1978), chapters 3 and 7, chapters as the record cites them; not checked against the text
 
@@ -1770,11 +1857,6 @@ Original text owed
 
 - `s-cx-econ-schelling-segregation` · independent line `s-cx-econ-schelling-segregation` · [science/economics-politics-sociology](../by-system/science.md)
 - Source: Thomas C. Schelling, 'Dynamic Models of Segregation' (1971), locator unverified
-
-Original text owed
-
-- `s-cx-econ-schmitt-friend-enemy-exception` · independent line `s-cx-econ-schmitt-friend-enemy-exception` · [science/economics-politics-sociology](../by-system/science.md)
-- Source: Carl Schmitt, The Concept of the Political (1932) and Political Theology (1922), friend-enemy criterion and state of exception; page unverified
 
 Original text owed
 

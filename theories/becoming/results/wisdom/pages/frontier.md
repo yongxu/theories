@@ -11,9 +11,9 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Relation | Links | Share |
 |---|---:|---:|
 | agreement | 46 | 4% |
-| scope | 211 | 20% |
+| scope | 224 | 20% |
 | situational | 17 | 2% |
-| divergence | 652 | 61% |
+| divergence | 674 | 61% |
 | contrary-reading | 9 | 1% |
 | no-counterpart | 128 | 12% |
 
@@ -21,18 +21,19 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 375 | 57.5% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 213 | 32.7% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 63 | 9.7% |
-| `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.2% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 379 | 56.2% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 225 | 33.4% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 69 | 10.2% |
+| `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.1% |
 
 ### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)
 
 | Triage subkind | Meaning | Links | Share of open-dyn |
 |---|---|---:|---:|
-| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 27.9% |
-| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 43.8% |
-| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 28.3% |
+| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 26.2% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 41.2% |
+| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 26.5% |
+| `untriaged` | Not yet triaged (`unmapped_yet`) | 18 | 6.1% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -60,9 +61,10 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 61 | 1 | 58 | 2 |
 | [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../../records/wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 27 | 0 | 27 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
-| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 20 | 0 | 20 | 0 |
+| [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 21 | 0 | 21 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 25 | 5 | 19 | 0 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
+| [strategic-struggle-coalition-and-asymmetric-games](../../records/strategic-struggle-coalition-and-asymmetric-games.md) | 27 | 11 | 16 | 0 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 12 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
@@ -81,7 +83,6 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [non-possessive-support](../../records/non-possessive-support.md) | 8 | 1 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
-| [conditional-laws-of-the-corpus](../../records/conditional-laws-of-the-corpus.md) | 9 | 3 | 6 | 0 |
 
 ## Regions of the laws' maps no saying is placed on
 

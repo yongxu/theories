@@ -59,6 +59,8 @@ Quantifies when coalitions can escape self-sealing capture attractors via verifi
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Uses Becoming.Unrestricted and ParamIndep in transition_firewall2_not_entails_l1 and transition_bridge_firewall2_not_entails.
 - **formal-reuse**: [societal-allostasis-and-guardian-free-probing](societal-allostasis-and-guardian-free-probing.md). Extends staged transition safety and reserve headroom analysis to coalition basin crossing.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
