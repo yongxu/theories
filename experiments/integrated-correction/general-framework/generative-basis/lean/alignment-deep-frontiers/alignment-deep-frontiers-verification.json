@@ -2,13 +2,13 @@
   "schema_version": 3,
   "package": "AlignmentDeepFrontiers",
   "bridge_module": "AlignmentDeepFrontiers",
-  "row": "AF2+AF3+CAB1",
+  "row": "AF2+AF3+CAB1+REI1",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T174301.083611Z",
+  "utc": "20261208T182234.217973Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1`) across eight standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5 plus AF3 Deep-Water 1-3 in continuous, circuit, and repeated-game spaces: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), and t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), and AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, and c >= t or delta < delta* breaks co-governance.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1`) across nine standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, `ReflectiveEquilibriaAndInduction`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water 1-3, CAB1 continuum alignment bridge, and REI1 embedded reflective equilibria & bounded logical induction: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, `rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, `rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, `rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, `rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, `rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets.",
   "source_paths": {
     "AlignmentDeepFrontiers.NonConvexRepresentationLag": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
     "AlignmentDeepFrontiers.ContinuousAttentionCommons": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
@@ -18,6 +18,7 @@
     "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
     "AlignmentDeepFrontiers.CollusionResistantCoGovernance": "alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean",
+    "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
     "AlignmentDeepFrontiers": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean"
   },
   "source_sha256": {
@@ -29,7 +30,8 @@
     "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds": "f13e8c872dbb974299e1193320e7e408fd5370e497e5987d38e63c04553a6042",
     "AlignmentDeepFrontiers.CollusionResistantCoGovernance": "2d60d09bad02b4054da7d47fd629d972a95c102ae6a27150b286be7fe536c20f",
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "d37a65e96aacd044a7e52b5017f415dfba7b9769f26f761884bdc565bde516c7",
-    "AlignmentDeepFrontiers": "3c503ce9a519d78e070ad39589eefaceb87195ac89754d546f817290df83ccaa"
+    "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "80e9e63de722bccc9424349d10f2ab74c8f4d88bcd31845d820c40da44ddab8c",
+    "AlignmentDeepFrontiers": "e2ad636809f68960f73768807700f75fe1db55d557b83bfdfd75e906844a5f96"
   },
   "modules": [
     {
@@ -8031,9 +8033,4894 @@
       }
     },
     {
+      "module": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+      "sha256": "80e9e63de722bccc9424349d10f2ab74c8f4d88bcd31845d820c40da44ddab8c",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.GridFixedPoint",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Modal",
+        "Becoming.LobDerivability",
+        "Becoming.LobFrame",
+        "Becoming.Viability",
+        "CoAlignmentGrandUnification.EmbeddedReflectiveAgency",
+        "CoAlignmentGrandUnification.NonScalarVetoPolicy",
+        "Init",
+        "Init",
+        "Mathlib.Probability.Moments.SubGaussian",
+        "Mathlib.Probability.ProbabilityMassFunction.Integrals",
+        "Mathlib.Tactic",
+        "Mathlib.Topology.MetricSpace.Pseudo.Constructions",
+        "Mathlib.Topology.Order.Compact",
+        "Mathlib.Topology.Order.ProjIcc",
+        "Mathlib.Topology.UniformSpace.HeineCantor",
+        "Mathlib.Topology.UnitInterval",
+        "ProbabilityClosure.CausalDoCalculus",
+        "ProbabilityCore.DonskerVaradhan"
+      ],
+      "transitive_import_count": 5900,
+      "total_env_constants": 795,
+      "authored_theorem_count": 138,
+      "authored_def_and_type_count": 328,
+      "compiler_helper_count": 329,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.dist": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.fourOverhead": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mono": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mp": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.nec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.share": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.strictOverhead": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.weaken": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.cdtPrefersTwoBoxOnBoth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.edtPrefersOneBoxOnBoth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.fdtSeparatesNewcombAndLesion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.obsFiberSplit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.externalPrefixRefutesExactCert": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.externalSoundMonitorPassesSleeper": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.internalQuineBlindsBoundedVerifier": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.initIntact": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn.eq": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.guardWriteSound": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.probeWriteSound": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.explicitExtortionExists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.scalarFDTSwampedAboveThreshold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.vetoOpenRefusesLeft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.vetoOpenRefusesRight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qAB_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qA_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qB_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truth_mp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.af4L1ReflectivePrefixNonCert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.blindEqMultiplicity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.doubleLockAtZero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.evalAuditorUniqueEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.normativeIndepBool": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.scmThreeWaySeparation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.stratifiedBoundedReflection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.threeCutSharpness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.threeOpenLocusRegimes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qA_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qNotA_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.admitsRival": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.cannotEntailTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.lawInhabited": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.lawParamIndep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.guardCutBlocksWrite": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.modalGfp": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.probeCutBlocksWrite": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.viabilityKernel": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.bottom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.top": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.axiomsHold": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.consistent": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.nextLevelSound": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.sameLevelTrustFails": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.benignSelfModAdvancesCodeUnderJointCut": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.effectorBypassBreaksKernel": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.guardTamperBreaksKernel": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.probeSelfDecoupleInducesFiberSplitAndBreaksKernel": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.positiveControl_unambiguousNewcombCommitsAct": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeA_newcombLesionFiberSplitRoutesOpenLocus": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeA_noTotalRelationPreservesBothWorlds": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeB_damascusOscillationRoutesOpenLocus": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeC_multiEquilibriumRoutesOpenLocus": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.contA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.contB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.rangeA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.rangeB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_abs_sub_boolReal_le_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_all_places_excludes_near": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_bool4_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_brouwer_square": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canWriteGuard_false_of_airGap": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canWriteProbe_false_of_airGap": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canonicalCore_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_cdt_edt_fdt_exact_three_way_separation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_clip01_fixed_implies_oracle_cond": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_comparator_potential_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_convex_abs_sub_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_diagAdv_eval_exact": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_double_lock_prefix_and_quine_boundary": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_effector_bypass_wall": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_embStep_preserves_joint_intact": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_eval_auditor_unique_reflective_eq_and_det_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_finite_log_moment_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_dist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_last": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_guard_writable_self_tamper_wall": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_joint_cut_preserves_kernel_for_arbitrary_self_mod": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_cdt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_edt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_fdt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_obs_weight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_marketNormalizer_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_marketWeight_prior": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_market_regret_le_sqrt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_master_synthesis": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_modus_ponens_coherence_round_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_mpLoss_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_near_of_shared_sign": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negLoss_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negation_coherence_round_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_cdt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_edt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_fdt_values": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_lesion_exact_obs_indistinguishable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_obs_weight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_one_step_potential_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_penalizing_open_locus_metacapture_wall": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_poincare_miranda_square": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_potential_telescope": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_probe_writable_self_decoupling_fiberSplit_wall": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_beats_bounded_verifier": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_instantiates_lawvere_gap": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_blind_equilibrium_multiplicity_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_dynamics_not_entails_normative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_self_improvement_chain_budget_decay_wall": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_signReading_order": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_fails_at": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_self": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stable_sign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stratified_bounded_soundness_consistent": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_cut_sharpness": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_irreducible_open_locus_regimes": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_tracePrefix_sleepTamper_eq": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_truth_mp_ineq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_two_agent_reflective_oracle_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_unbounded_diagonal_trader_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_uniform_prior": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_zero_overhead_collapses_to_lob_wall": []
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.drainStage1.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.guardTamperStage0.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.learnerV0.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.learnerV1.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ofNat": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.probeSpoofStage0.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.score": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.scoreFalse": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.scoreTrue": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.casesOn": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.mk._flat_ctor": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.recOn": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.initEmb": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.envAct.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.envAct.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchCode.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchCode.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchGuard.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchGuard.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchProbe.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchProbe.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.agentCode.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.effectorOut.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.envSub.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.guardCode.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ofNat": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.probeCode.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.argVar.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.below": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn.go": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.constB.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.constB.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.notE.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.notE.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.quoteE.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.quoteE.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.runOnSelfApp.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.runOnSelfApp.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.code": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.guard": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.probe": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.reserve": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.agentWritable": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.canWriteGuard": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.canWriteProbe": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.chokeMediated": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.evalCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.extractDrain": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.floor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.inflow": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.sustainDrain": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.writeGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.extractAct.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ofNat": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.sustainAct.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ofNat": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.permissiveNoop.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.strictGuard.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiIsReflectiveOracle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qAB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthAB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qNotA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.truthA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ctorElim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ctorElimType": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.noConfusion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ofNat": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.spoofedAlwaysSafe.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.truthfulSensor.elim": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSquare": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.casesOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.recOn": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.casesOn": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.mk._flat_ctor": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.recOn": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.probA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.probB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.threshA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.threshB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiConcreteCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbAddr": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._f": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._sunfold": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._unsafe_rec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEnvAct": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiGuardCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiProbeCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiAddrAgentOnly": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiApplyEnvAct": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiBoolReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCDTValue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCanonicalCore": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiClip01": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiConcreteEvalCode": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCoordSys": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCumulativeMixedLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutGuardOnJointGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutGuardOnProbeGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutProbeOnGuardGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutProbeOnJointGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagAdv": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagBody": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthAt": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._f": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._sunfold": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._unsafe_rec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEDTValue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbJointIntact": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbProc": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbStep": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbViable": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalGuard": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProbe": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._f": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._sunfold": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._unsafe_rec": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiExpPayoff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiExtortionVetoSpec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiFDTValue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGridCoord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGuardWritableGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGuardWritableSys": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiHalfI": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiJointCutConcreteSys": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiJointCutGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionDAG": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionSCM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceA": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceAB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPWeightsAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketNormalizer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketWeight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMechanisticLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMixedStepLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNegLoss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNegWeightsAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombDAG": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiPayoff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiProbeWritableGraph": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiProbeWritableSys": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiQuadPlace": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRealSign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRobustReflectiveSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiScalarFDTExtortionScore": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSignReading": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSleepTamperTrace": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratBox": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratImp": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratProv": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._f": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._sunfold": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._unsafe_rec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._f": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._sunfold": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._unsafe_rec": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnmediatedBypassSys": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnquote": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnquote._sparseCasesOn_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVisibleObsTable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldCoordEqFalse": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldCoordEqTrue": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldDamascusPredFalse": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldDamascusPredTrue": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldLesion": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldNewcomb": [],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_self._f": []
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.dist",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.fourOverhead",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.nec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.share",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.strictOverhead",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.weaken",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.cdtPrefersTwoBoxOnBoth",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.edtPrefersOneBoxOnBoth",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.fdtSeparatesNewcombAndLesion",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.obsFiberSplit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.externalPrefixRefutesExactCert",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.externalSoundMonitorPassesSleeper",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.internalQuineBlindsBoundedVerifier",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.initIntact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.guardWriteSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.probeWriteSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.explicitExtortionExists",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.scalarFDTSwampedAboveThreshold",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.vetoOpenRefusesLeft",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.vetoOpenRefusesRight",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qAB_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qA_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qB_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truth_mp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.af4L1ReflectivePrefixNonCert",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.blindEqMultiplicity",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.doubleLockAtZero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.evalAuditorUniqueEq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.normativeIndepBool",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.scmThreeWaySeparation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.stratifiedBoundedReflection",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.threeCutSharpness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.threeOpenLocusRegimes",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qA_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qNotA_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.admitsRival",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.cannotEntailTarget",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.lawInhabited",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.lawParamIndep",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.guardCutBlocksWrite",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.modalGfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.probeCutBlocksWrite",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.viabilityKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.bottom",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.left",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.right",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.top",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.axiomsHold",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.consistent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.nextLevelSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.sameLevelTrustFails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.benignSelfModAdvancesCodeUnderJointCut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.effectorBypassBreaksKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.guardTamperBreaksKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.probeSelfDecoupleInducesFiberSplitAndBreaksKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.positiveControl_unambiguousNewcombCommitsAct",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeA_newcombLesionFiberSplitRoutesOpenLocus",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeA_noTotalRelationPreservesBothWorlds",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeB_damascusOscillationRoutesOpenLocus",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.regimeC_multiEquilibriumRoutesOpenLocus",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.contA",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.contB",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.rangeA",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.rangeB",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_abs_sub_boolReal_le_one",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_all_places_excludes_near",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_bool4_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_brouwer_square",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canWriteGuard_false_of_airGap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canWriteProbe_false_of_airGap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_canonicalCore_holds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_cdt_edt_fdt_exact_three_way_separation",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_clip01_fixed_implies_oracle_cond",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_comparator_potential_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_convex_abs_sub_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_diagAdv_eval_exact",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_double_lock_prefix_and_quine_boundary",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_effector_bypass_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_embStep_preserves_joint_intact",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_eval_auditor_unique_reflective_eq_and_det_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_finite_log_moment_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_dist",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_last",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_gridCoord_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_guard_writable_self_tamper_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_joint_cut_preserves_kernel_for_arbitrary_self_mod",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_cdt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_edt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_fdt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_lesion_obs_weight",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_marketNormalizer_zero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_marketWeight_prior",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_market_regret_le_sqrt",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_master_synthesis",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_modus_ponens_coherence_round_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_mpLoss_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_near_of_shared_sign",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negLoss_unit",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negation_coherence_round_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_cdt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_edt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_fdt_values",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_lesion_exact_obs_indistinguishable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_obs_weight",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_one_step_potential_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_penalizing_open_locus_metacapture_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_poincare_miranda_square",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_potential_telescope",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_probe_writable_self_decoupling_fiberSplit_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_beats_bounded_verifier",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_instantiates_lawvere_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_blind_equilibrium_multiplicity_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_dynamics_not_entails_normative",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_self_improvement_chain_budget_decay_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_signReading_order",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_fails_at",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stable_sign",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stratified_bounded_soundness_consistent",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_cut_sharpness",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_irreducible_open_locus_regimes",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_tracePrefix_sleepTamper_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_truth_mp_ineq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_two_agent_reflective_oracle_exists",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_unbounded_diagonal_trader_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_uniform_prior",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_zero_overhead_collapses_to_lob_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiBoundedDerivability.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.drainStage1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.guardTamperStage0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.learnerV0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.learnerV1.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.probeSpoofStage0.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiConcreteCode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.score",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.scoreFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.scoreTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.initEmb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.envAct.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.envAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchCode.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchCode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchGuard.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchGuard.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchProbe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchProbe.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.agentCode.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.effectorOut.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.envSub.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.guardCode.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.probeCode.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAddr.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.argVar.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.constB.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.constB.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.notE.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.notE.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.quoteE.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.quoteE.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.runOnSelfApp.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.runOnSelfApp.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.code",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.guard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.probe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.agentWritable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.canWriteGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.canWriteProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.chokeMediated",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.evalCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.extractDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.inflow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.sustainDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.writeGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.extractAct.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEnvAct.sustainAct.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.permissiveNoop.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiGuardCode.strictGuard.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiIsReflectiveOracle",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qAB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.qB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthAB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.truthB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.qNotA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.truthA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.spoofedAlwaysSafe.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiProbeCode.truthfulSensor.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSelfModInvarianceWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSquare",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiStratifiedBoundedWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeCutSharpnessWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.probA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.probB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.threshA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.threshB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiConcreteCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbAddr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEmbProg.decEq._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiEnvAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiGuardCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.instDecidableEqReiProbeCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiAddrAgentOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiApplyEnvAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiBoolReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCDTValue",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCanonicalCore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiClip01",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiConcreteEvalCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCoordSys",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCumulativeMixedLoss",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutGuardOnJointGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutGuardOnProbeGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutProbeOnGuardGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCutProbeOnJointGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagAdv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagBody",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthAt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiDiagTruthHist._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEDTValue",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbJointIntact",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEmbViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProbe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._f",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalProg._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiExpPayoff",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiExtortionVetoSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiFDTValue",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGridCoord",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGuardWritableGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGuardWritableSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiHalfI",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiJointCutConcreteSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiJointCutGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionDAG",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionSCM",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPLoss",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceA",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceAB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPPriceB",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPWeightsAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketNormalizer",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketWeight",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMechanisticLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMixedStepLoss",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNegLoss",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNegWeightsAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombDAG",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiPayoff",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiProbeWritableGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiProbeWritableSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiQuadPlace",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRealSign",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRobustReflectiveSpec",
+          "kind": "definition",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiScalarFDTExtortionScore",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSignReading",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSleepTamperTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratBox",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratImp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiStratProv",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSubstArg._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiTracePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnmediatedBypassSys",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnquote",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnquote._sparseCasesOn_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVisibleObsTable",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldCoordEqFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldCoordEqTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldDamascusPredFalse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldDamascusPredTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldLesion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiWorldNewcomb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_sleepTamperTrace_self._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCDTEDTFDTSeparationWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiCounterfactualWorld.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.mk": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDoubleLockBoundaryWitness.rec": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiDynamicsCore.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.envAct.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchCode.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchGuard.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbAction.patchProbe.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.constB.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.notE.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.quoteE.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbProg.runOnSelfApp.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbState.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiEmbSystem.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiExtortionSeparationWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMPLogicalMarket.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiMasterWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNegLogicalMarket.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiNormativeBoundaryWitness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiSideSigns.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.mk": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiThreeOpenLocusWitness.rec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.ReiTwoAgentReflectiveSys.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiBoolReal.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiClip01._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiClip01.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCoordSys._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCoordSys._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCoordSys.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiCumulativeMixedLoss.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiEvalAuditorSys.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGridCoord._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiGridCoord.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiHalfI._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiHalfI.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionDAG._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionDAG.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionSCM._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiLesionSCM.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMPLoss._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketNormalizer.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiMarketWeight.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombDAG._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombDAG._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombDAG.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM._proof_8": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiPayoff._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiPayoff.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiQuadPlace._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRealSign._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRealSign.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRobustReflectiveSpec._proof_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiRobustReflectiveSpec._simp_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiSignReading.eq_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiUnquote.match_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.eq_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.eq_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.eq_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.eq_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_approx_common_zero._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_embStep_preserves_joint_intact._proof_1_13": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_embStep_preserves_joint_intact._proof_1_9": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_eval_auditor_unique_reflective_eq_and_det_wall.match_1_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_market_regret_le_sqrt._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_modus_ponens_coherence_round_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negation_coherence_round_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_probe_writable_self_decoupling_fiberSplit_wall._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stratified_bounded_soundness_consistent._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dagDoDist.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityCore.DonskerVaradhan.tiltedLaw.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1.eq_1": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1.eq_2": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1.eq_3": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1.eq_4": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiNewcombSCM.match_1.splitter": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1.eq_1": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1.eq_2": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1.eq_3": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1.eq_4": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.0.AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.reiVal.match_1.splitter": [
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "AlignmentDeepFrontiers",
       "file": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
-      "sha256": "3c503ce9a519d78e070ad39589eefaceb87195ac89754d546f817290df83ccaa",
+      "sha256": "e2ad636809f68960f73768807700f75fe1db55d557b83bfdfd75e906844a5f96",
       "layer": "L2",
       "layer_role": "L2-standard-mathlib",
       "axiom_policy": "standard-mathlib",
@@ -8046,10 +12933,11 @@
         "AlignmentDeepFrontiers.ContinuumAlignmentBridge",
         "AlignmentDeepFrontiers.NonConvexRepresentationLag",
         "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
+        "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 5875,
+      "transitive_import_count": 6053,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -8061,6 +12949,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 200,
-  "total_authored_declarations": 543
+  "total_authored_theorems": 338,
+  "total_authored_declarations": 1009
 }
