@@ -17,7 +17,7 @@
       "kind": "lean_negative",
       "mode": "snippet",
       "control": "import LearnedInternalModel\n#check @Becoming.LearnedInternalModel.zero_of_zero_start\n",
-      "body": "import LearnedInternalModel\nexample (r : ℕ → ℝ)\n    (hr : Polynomial.aeval (Becoming.LearnedInternalModel.signalShift ℝ ℝ) (Polynomial.X : Polynomial ℝ) r = 0) :\n    r = 0 :=\n  Becoming.LearnedInternalModel.zero_of_zero_start Polynomial.monic_X hr (fun _ _ => by simp)\n"
+      "body": "import LearnedInternalModel\nexample (r : ℕ → ℝ)\n    (hr : Polynomial.aeval (Becoming.LinearInternalModel.signalShift ℝ ℝ) (Polynomial.X : Polynomial ℝ) r = 0) :\n    r = 0 :=\n  Becoming.LearnedInternalModel.zero_of_zero_start Polynomial.monic_X hr (fun _ _ => by simp)\n"
     }
   ]
 }
