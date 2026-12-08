@@ -49,19 +49,19 @@ open _root_.Becoming.HandoffOptionEntry
 
 /-! ## Part 0: Zero-Axiom Natural Arithmetic Helpers -/
 
-theorem add_sub_cancel_right_nat (a b : Nat) : a + b - b = a :=
+abbrev add_sub_cancel_right_nat (a b : Nat) : a + b - b = a :=
   WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_right a b
 
-theorem add_sub_cancel_left_nat (a b : Nat) : a + b - a = b :=
+abbrev add_sub_cancel_left_nat (a b : Nat) : a + b - a = b :=
   WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left a b
 
-theorem sub_eq_zero_of_le_helper {a b : Nat} (h : a ≤ b) : a - b = 0 :=
+abbrev sub_eq_zero_of_le_helper {a b : Nat} (h : a ≤ b) : a - b = 0 :=
   WorldModelLanguage.MetaPolarity.sub_eq_zero_of_le_nat h
 
-theorem add_le_right_cancel {a b c : Nat} (h : a + c ≤ b + c) : a ≤ b :=
+abbrev add_le_right_cancel {a b c : Nat} (h : a + c ≤ b + c) : a ≤ b :=
   WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_right h
 
-theorem lt_of_add_left_lt {c a b : Nat} (h : c + a < c + b) : a < b :=
+abbrev lt_of_add_left_lt {c a b : Nat} (h : c + a < c + b) : a < b :=
   Nat.lt_of_add_lt_add_left h
 
 theorem distNat_succ_succ (a b : Nat) : distNat (a + 1) (b + 1) = distNat a b := by

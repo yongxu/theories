@@ -50,23 +50,17 @@ open WorldModelLanguage.NeuralToLanguage
 
 /-! ## Part 0: Zero-Axiom `Nat`, `Int`, and `sumIdx` Extensions -/
 
-theorem nat_beq_eq_true_of_eq {a b : Nat} (h : a = b) : Nat.beq a b = true := by
-  rw [h]
-  exact Becoming.beq_self b
+abbrev nat_beq_eq_true_of_eq {a b : Nat} (h : a = b) : Nat.beq a b = true :=
+  Becoming.CoreHelpers.natBeq_true_iff.mpr h
 
-theorem nat_eq_of_beq_eq_true : ∀ {a b : Nat}, Nat.beq a b = true → a = b
-  | 0, 0, _ => rfl
-  | _ + 1, 0, h => Bool.noConfusion h
-  | 0, _ + 1, h => Bool.noConfusion h
-  | _ + 1, _ + 1, h => congrArg Nat.succ (nat_eq_of_beq_eq_true h)
+abbrev nat_eq_of_beq_eq_true {a b : Nat} (h : Nat.beq a b = true) : a = b :=
+  Nat.eq_of_beq_eq_true h
 
-theorem nat_pow_pos {a : Nat} (ha : 0 < a) : ∀ t : Nat, 0 < a ^ t
-  | 0 => Nat.zero_lt_succ 0
-  | t + 1 => Nat.mul_pos (nat_pow_pos ha t) ha
+abbrev nat_pow_pos {a : Nat} (ha : 0 < a) (t : Nat) : 0 < a ^ t :=
+  Nat.pow_pos ha
 
-theorem nat_pow_le_pow_left {a b : Nat} (h : a ≤ b) : ∀ t : Nat, a ^ t ≤ b ^ t
-  | 0 => Nat.le_refl 1
-  | t + 1 => Nat.mul_le_mul (nat_pow_le_pow_left h t) h
+abbrev nat_pow_le_pow_left {a b : Nat} (h : a ≤ b) (t : Nat) : a ^ t ≤ b ^ t :=
+  Nat.pow_le_pow_left h t
 
 theorem nat_lt_of_mul_lt_mul_left {c a b : Nat} (h : c * a < c * b) : a < b := by
   cases Nat.lt_or_ge a b with
@@ -75,10 +69,8 @@ theorem nat_lt_of_mul_lt_mul_left {c a b : Nat} (h : c * a < c * b) : a < b := b
     have hMul : c * b ≤ c * a := Nat.mul_le_mul_left c hge
     exact absurd (Nat.lt_of_lt_of_le h hMul) (Nat.lt_irrefl _)
 
-theorem nat_lt_of_ble_eq_false : ∀ {a b : Nat}, Nat.ble a b = false → b < a
-  | 0, _, h => Bool.noConfusion h
-  | _ + 1, 0, _ => Nat.zero_lt_succ _
-  | _ + 1, _ + 1, h => Nat.succ_lt_succ (nat_lt_of_ble_eq_false h)
+abbrev nat_lt_of_ble_eq_false {a b : Nat} (h : Nat.ble a b = false) : b < a :=
+  (Becoming.CoreHelpers.natBle_false_iff a b).mp h
 
 /-- **Constructive `Nat` Bernoulli Inequality (`nat_bernoulli_pow`):**
 For every `x, t : Nat`, `1 + t * x ≤ (1 + x) ^ t`. -/
@@ -162,10 +154,8 @@ theorem nat_pow_shrinkage_crosses {q p A B : Nat} (hqp : q < p) (hB : 0 < B) :
 theorem int_zero_mul (x : Int) : 0 * x = 0 := by
   rw [int_mul_comm, int_mul_zero]
 
-theorem int_one_mul (x : Int) : 1 * x = x := by
-  cases x with
-  | ofNat n => change Int.ofNat (1 * n) = Int.ofNat n; rw [Nat.one_mul]
-  | negSucc n => change -(Int.ofNat (1 * (n + 1))) = Int.negSucc n; rw [Nat.one_mul]; rfl
+abbrev int_one_mul (x : Int) : 1 * x = x :=
+  Int.one_mul x
 
 theorem int_mul_one (x : Int) : x * 1 = x := by
   rw [int_mul_comm, int_one_mul]
@@ -327,12 +317,8 @@ theorem int_ofNat_lt_of_lt {a b : Nat} (h : a < b) : Int.ofNat a < Int.ofNat b :
   rw [Nat.zero_add, Nat.add_zero]
   exact subNatNat_nonneg_of_le h
 
-theorem int_ofNat_le_of_le {a b : Nat} (h : a ≤ b) : Int.ofNat a ≤ Int.ofNat b := by
-  change (Int.ofNat b - Int.ofNat a).NonNeg
-  rw [int_sub_eq_subNatNat]
-  dsimp only [intPos, intNeg]
-  rw [Nat.zero_add, Nat.add_zero]
-  exact subNatNat_nonneg_of_le h
+abbrev int_ofNat_le_of_le {a b : Nat} (h : a ≤ b) : Int.ofNat a ≤ Int.ofNat b :=
+  MetaPolarity.intBle_to_le (Nat.ble_eq_true_of_le h)
 
 theorem int_zero_lt_ofNat {n : Nat} (hn : 0 < n) : (0 : Int) < Int.ofNat n :=
   int_ofNat_lt_of_lt hn

@@ -40,14 +40,8 @@ open WorldModelLanguage.NeuralToLanguage
 
 /-! ## Part 0: Zero-Axiom `Int` & `Nat` Helpers -/
 
-theorem int_one_mul : ∀ a : Int, (1 : Int) * a = a
-  | Int.ofNat n => by
-    change Int.ofNat (1 * n) = Int.ofNat n
-    rw [Nat.one_mul]
-  | Int.negSucc k => by
-    change Int.negOfNat (1 * (k + 1)) = Int.negSucc k
-    rw [Nat.one_mul]
-    rfl
+abbrev int_one_mul (a : Int) : (1 : Int) * a = a :=
+  Int.one_mul a
 
 theorem int_neg_one_mul (a : Int) : (-1 : Int) * a = -a := by
   rw [int_neg_mul, int_one_mul]
@@ -144,48 +138,23 @@ theorem nat_pow2_succ (d : Nat) : 2 ^ d + 2 ^ d = 2 ^ (d + 1) := by
   change 2 ^ d + 2 ^ d = 2 ^ d * 2
   rw [Nat.mul_succ, Nat.mul_one]
 
-theorem list_length_append {α : Type} : ∀ (xs ys : List α), (xs ++ ys).length = xs.length + ys.length
-  | [], ys => (Nat.zero_add ys.length).symm
-  | _ :: xs, ys => by
-    change (xs ++ ys).length + 1 = (xs.length + 1) + ys.length
-    rw [list_length_append xs ys, Nat.add_assoc, Nat.add_comm ys.length 1, ← Nat.add_assoc]
+abbrev list_length_append {α : Type} (xs ys : List α) : (xs ++ ys).length = xs.length + ys.length :=
+  Becoming.ListTests.length_append xs ys
 
-theorem nat_add_le_add_right_c {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a + c ≤ b + c
-  | 0 => h
-  | c + 1 => Nat.succ_le_succ (nat_add_le_add_right_c h c)
+abbrev nat_add_le_add_right_c {a b : Nat} (h : a ≤ b) (c : Nat) : a + c ≤ b + c :=
+  Nat.add_le_add_right h c
 
-theorem nat_add_le_add_both {a b c d : Nat} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d := by
-  have h1 : a + c ≤ b + c := nat_add_le_add_right_c hab c
-  have h2 : c + b ≤ d + b := nat_add_le_add_right_c hcd b
-  rw [Nat.add_comm c b, Nat.add_comm d b] at h2
-  exact Nat.le_trans h1 h2
+abbrev nat_add_le_add_both {a b c d : Nat} (hab : a ≤ b) (hcd : c ≤ d) : a + c ≤ b + d :=
+  Nat.add_le_add hab hcd
 
-def natMax (a b : Nat) : Nat :=
-  cond (Nat.ble a b) b a
+abbrev natMax (a b : Nat) : Nat :=
+  Becoming.CoreHelpers.natMax a b
 
-theorem natMax_le_left (a b : Nat) : a ≤ natMax a b := by
-  unfold natMax
-  cases h : Nat.ble a b with
-  | true => exact nat_le_of_ble_eq_true a b h
-  | false => exact Nat.le_refl a
+abbrev natMax_le_left (a b : Nat) : a ≤ natMax a b :=
+  Becoming.CoreHelpers.le_natMax_left a b
 
-theorem natMax_le_right (a b : Nat) : b ≤ natMax a b := by
-  unfold natMax
-  cases h : Nat.ble a b with
-  | true => exact Nat.le_refl b
-  | false =>
-    cases hAB : Nat.ble b a with
-    | true => exact nat_le_of_ble_eq_true b a hAB
-    | false =>
-      have hNot : ¬ (a ≤ b) := fun hLe => by
-        have hT := nat_ble_eq_true_of_le hLe
-        rw [hT] at h
-        exact Bool.noConfusion h
-      have hNotBA : ¬ (b ≤ a) := fun hLe => by
-        have hT := nat_ble_eq_true_of_le hLe
-        rw [hT] at hAB
-        exact Bool.noConfusion hAB
-      exact absurd (Nat.le_total a b) (fun hTot => Or.elim hTot hNot hNotBA)
+abbrev natMax_le_right (a b : Nat) : b ≤ natMax a b :=
+  Becoming.CoreHelpers.le_natMax_right a b
 
 /-! ## Part A: Parity-$k$ Nonlinear Entanglement Wall & $O(\log k)$ `X元` Decomposition -/
 

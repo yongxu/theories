@@ -55,23 +55,9 @@ open WorldModelLanguage.MetaPolarity
 
 /-! ## Part 0: Zero-Axiom `Nat` Helpers -/
 
-theorem nat_mul_lt_mul_of_pos_right {a b c : Nat} (hLt : a < b) (hc : 0 < c) :
-    a * c < b * c := by
-  have hDiff : 1 ≤ b - a := by
-    cases Nat.le.dest hLt with
-    | intro k hk =>
-      rw [← hk]
-      have hSub : a + 1 + k - a = 1 + k := by
-        rw [Nat.add_assoc, nat_add_sub_cancel_left]
-      rw [hSub, Nat.add_comm 1 k]
-      exact Nat.le_add_left 1 k
-  have hAdd : a + (b - a) = b := by
-    rw [Nat.add_comm]
-    exact sub_add_cancel_nat (Nat.le_of_lt hLt)
-  have hPos : 0 < (b - a) * c := Nat.mul_pos hDiff hc
-  have hMul : a * c + (b - a) * c = b * c := by
-    rw [← nat_add_mul, hAdd]
-  exact Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right (n := a * c) hPos) (Nat.le_of_eq hMul)
+abbrev nat_mul_lt_mul_of_pos_right {a b c : Nat} (hLt : a < b) (hc : 0 < c) :
+    a * c < b * c :=
+  Nat.mul_lt_mul_of_pos_right hLt hc
 
 theorem nat_lt_of_mul_lt_mul_left {g a b : Nat} (hMul : g * a < g * b) :
     a < b := by
@@ -167,8 +153,8 @@ theorem natDivAux_le_of_mul_le (g : Nat) (hg : 1 ≤ g) :
       rw [Nat.add_comm 1 _]
       exact Nat.add_le_add_right ih 1
 
-theorem nat_eq_zero_of_le_zero : ∀ {n : Nat}, n ≤ 0 → n = 0
-  | 0, _ => rfl
+abbrev nat_eq_zero_of_le_zero {n : Nat} (h : n ≤ 0) : n = 0 :=
+  Nat.le_zero.mp h
 
 theorem nat_sub_sub_self {a b : Nat} (h : b ≤ a) : a - (a - b) = b := by
   have hSum : (a - b) + b = a := sub_add_cancel_nat h
@@ -176,34 +162,23 @@ theorem nat_sub_sub_self {a b : Nat} (h : b ≤ a) : a - (a - b) = b := by
   rw [nat_add_sub_cancel_left] at hEq
   exact hEq
 
-theorem nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a :=
+abbrev nat_sub_pos_of_lt {a b : Nat} (h : a < b) : 0 < b - a :=
   Becoming.Naturals.le_sub_of_add_le h
 
-def natMax (a b : Nat) : Nat :=
-  if Nat.ble a b then b else a
+abbrev natMax (a b : Nat) : Nat :=
+  Becoming.CoreHelpers.natMax a b
 
-theorem natMax_left (a b : Nat) : a ≤ natMax a b := by
-  unfold natMax
-  cases hBle : Nat.ble a b with
-  | true => exact nat_le_of_ble_eq_true a b hBle
-  | false => exact Nat.le_refl a
+abbrev natMax_left (a b : Nat) : a ≤ natMax a b :=
+  Becoming.CoreHelpers.le_natMax_left a b
 
-theorem natMax_right (a b : Nat) : b ≤ natMax a b := by
-  unfold natMax
-  cases hBle : Nat.ble a b with
-  | true => exact Nat.le_refl b
-  | false =>
-    cases Nat.le_total b a with
-    | inl h => exact h
-    | inr hLt =>
-      rw [nat_ble_eq_true_of_le hLt] at hBle
-      exact Bool.noConfusion hBle
+abbrev natMax_right (a b : Nat) : b ≤ natMax a b :=
+  Becoming.CoreHelpers.le_natMax_right a b
 
 theorem natMax_lt {a b m : Nat} (ha : a < m) (hb : b < m) : natMax a b < m := by
-  unfold natMax
-  cases Nat.ble a b with
-  | true => exact hb
-  | false => exact ha
+  unfold natMax Becoming.CoreHelpers.natMax
+  split
+  · exact hb
+  · exact ha
 
 theorem natDiv_le_of_mul_le {a b g : Nat} (hg : 0 < g) (h : g * a ≤ b) : a ≤ natDiv b g := by
   unfold natDiv
