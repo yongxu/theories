@@ -171,7 +171,7 @@ assert.equal(dagOut.ok, true, JSON.stringify({ ...dagOut, certificate: undefined
 assert.equal(dagOut.verdict, 'PROVED_DUAL_REFEREE_OK');
 assert.equal(dagOut.kernel?.ok, true);
 assert.equal(dagOut.entry, 'D');
-assert.equal(dagOut.goal_origin, 'elaborated-statement');
+assert.equal(dagOut.goal_origin, 'daoli-goal');
 assert.deepEqual([...dagOut.module_order].sort(), ['A', 'B', 'C', 'D']);
 assert.equal(dagOut.module_order[0], 'A');
 assert.equal(dagOut.module_order[dagOut.module_order.length - 1], 'D');
