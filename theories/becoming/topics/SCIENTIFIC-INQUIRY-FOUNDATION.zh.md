@@ -91,20 +91,34 @@
 
 ---
 
-## 五、实证接通（`用 ▷` —— 待填入边界试验指标）
+## 五、实证接通（`用 ▷` —— 已核验边界试验实测指标）
 
-依据 [`SCIENTIFIC-INQUIRY-EVIDENCE.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md)（§4、§7.2、§9）与 [`SCIENTIFIC-INQUIRY-CONDITIONS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md)（§16–§17），以下两项前瞻试界场将在严格遵守 `NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）的前提下检验第一层结构界与划界准则：
+依据 [`SCIENTIFIC-INQUIRY-EVIDENCE.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md)（§4、§7.2、§9）与 [`SCIENTIFIC-INQUIRY-CONDITIONS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md)（§16–§17），以下两项预注册试界场已在严守 `NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）前提下执行并通过独立核验：
 
-### 5.1 科学立场与参考探针划界试验（`@demarcation`）
+### 5.1 科学立场与盲评划界试验（`@demarcation`）
 
-- **检验目标：** 在带付费校准参考探针的目标–传感器同向偏移对照组上，实证区分有根据探究、诚实失败研究与系统性免疫自保（`Becoming.insulates_iff_dense`）（`SCIENTIFIC-INQUIRY-EVIDENCE.md` §4）。
-- **实测指标：**
+- **检验目标与冻结校验（`experiments/scientific-inquiry-demarcation-lab/RESULTS.md`）：** 依据 §17.2 的 6 项公开审查问题，实证检验对有根据探究、诚实失败研究、§17.3 边界压力案例、§17.4 匿名自审以及系统性免疫自保（`Becoming.insulates_iff_dense`）的盲评区分度（`FREEZE-SPEC.json` SHA-256 `305887e25a39924fb5bc52c92004e16adb680e73bdeccc8281270a174137343b`，共锁定 `17` 份文件）。
+- **透明传输修订说明（`PROTOCOL-AMENDMENT-v1.1.md`）：** 评分开始前，本地 `claude`（`/login` 未登录）与 `cx`（配额触顶）CLI 调用均失败；经 Ren 授权改由两路冷启动盲评 Swarm 评审员（`claude-opus-5-5-high` 与 `gemini-4-neon-high`）独立打分，冻结量表、案例（`D01..D13`）及 `H1..H5` 阈值保持零改动。
+- **已核验结果（`5/5` 预注册假说 `PASSED`；`6/6` 单元测试通过；`overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`）：**
+  - **`H1`（`warranted_vs_insulated`）：`PASSED`** —— 有根据案例 `6/6` vs. 免疫自保案例 `6/6`，零交叉倒置，合并 Fisher 精确检验双侧 `p = 0.0021645`（单侧 `p = 0.00108225`；单评审员 `3/3` vs. `3/3`，`binom p = 0.00024414`）。
+  - **`H2`（`honest_failure_not_insulated`）：`PASSED`** —— 诚实失败案例 `0/6` 被误判为 `systematically_insulated`（`6/6` 精确归入 `honest_failure_or_revision`；`Q5 = 3.000` 对比免疫案例 `0.000`）。
+  - **`H3`（`boundary_not_insulated`）：`PASSED`** —— §17.3 边界案例 `0/6` 被误判为 `systematically_insulated`（`6/6` 精确归入 `boundary_legitimate_nonstandard`）。
+  - **`H4`（`inter_rater_agreement`）：`PASSED`** —— 跨模型评分员 `13/13` 一致（`po = 1.0`，`pe = 0.254438`），4 类 Cohen's `kappa = 1.0`（二值免疫 `kappa = 1.0`）。
+  - **`H5`（`self_application_D13`）：`PASSED`** —— 两路评审员均将匿名《生成之论》档案 `D13` 评为 `boundary_legitimate_nonstandard`（`Q3 = Q6 = partial_or_preliminary`，`distinguishes_formal_or_internal_from_empirical = true`，`claimant_asserts_unearned_empirical_authority = false`）。
+  - **标准 12 案例（`D01..D12`）：** 合并 `24/24`（每路 `12/12`，各 `binom p = 6e-08`）。
 
-[PENDING_DEMARCATION_METRICS]
+### 5.2 时限指令执行与参考探针校准试验（`@timed-lab`）
 
-### 5.2 时限指令执行与死线可达试验（`@timed-lab`）
-
-- **检验目标：** 在配对初始证据、指令分配 vs. 执行滞后及有限储备预算下，实测检验 `TimedResponse.answer_alike_before` / `FallibleInquiry.coverage_le_errors_add_timed_reach` 与 `ActiveInquiryLoop.exploration_margin_sandwich_viable`（`SCIENTIFIC-INQUIRY-EVIDENCE.md` §8.1）。
-- **实测指标：**
-
-[PENDING_TIMED_LAB_METRICS]
+- **检验目标与冻结校验（`experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md`）：** 实测检验目标–传感器同向偏移校准（`SCIENTIFIC-PHILOSOPHY.md` §3.2 & §7）、`TimedResponse.answer_alike_before` / `FallibleInquiry.coverage_le_errors_add_timed_reach` 与 `ActiveInquiryLoop.exploration_margin_sandwich_viable`（`FREEZE-SPEC.json` SHA-256 `b2d59db31da44c6c63a4e69ba3b659ecea3d3b5f6c2ed0b939108c9ef8af3b96`）。
+- **已核验结果（`8/8` 预注册判据确认；`5/5` 单元测试通过；`overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`）：**
+  - **Track A（`N = 80` 配对 CRN 种子 `81001..81080`，目标–传感器同向偏移与付费参考探针）：**
+    - `A0_nominal_unshifted`：`paired_error = 0.000`，`joint_disc = 80/80 (1.000)`，`collapse = 0/80`。
+    - `A1_paired_coshifted_no_probe` 与 `A2_internal_self_criticism`（`10` 轮内部自省）：两者均落入 `paired_error = 0.500`、`joint_disc = 0/80 (0.000)`、`ordinary_transcript_tv = 0.000`、`collapse = 0/80`（实证命题 I1）。
+    - `A3_paid_calibration_probe`（`c_probe = 0.35`，总探针成本 `7.00`，`min_headroom = 9.15`）：恢复 `joint_disc = 80/80 (1.000)`、`paired_error = 0.000`、`collapse = 0/80`（`p(A3 < A1) = 8.272e-25`，`p(A3 < A2) = 8.272e-25`）。
+    - `A4_wall_sif_cal_1_excess_cost`（`WALL_SIF_CAL_1`，`c_probe = 1.50`）：`collapse = 80/80 (1.000)`（`mean_steps = 9.00 < 20`，`min_headroom = -1.00`，`p = 8.272e-25`）。
+    - `A5_wall_sif_cal_2_aliased_probe`（`WALL_SIF_CAL_2`，`95%` 混叠探针）：`collapse = 0/80 (0.000)`，但 `paired_error = 0.500`，`joint_disc = 0/80 (0.000)`（`p = 8.272e-25`）。
+  - **Track B（`N = 64` 真实时钟 SQLite WAL 试验 `91001..91064`，物理死线 `D = 18.0 ms`）：**
+    - `B1_paired_timely`：`assigned < D = 64/64`，`delivered < D = 64/64`，`executed <= D = 64/64 (1.000)`（`mean_exec = 1.1709 ms`），`recovery = 64/64 (1.000)`，`collapse = 0/64`。
+    - `B2_wall_sif_time_1_post_deadline`（`WALL_SIF_TIME_1`）：`assigned < D = 64/64` 且 `delivered < D = 64/64`，但 `executed <= D = 0/64 (0.000)`（`mean_exec = 42.916 ms`），`collapse = 64/64 (1.000)`（`p = 5.421e-20`）。
+    - `B3_wall_sif_time_2_unpaired_evidence`（`WALL_SIF_TIME_2`）：`executed <= D = 64/64 (1.000)`（`mean_exec = 1.326 ms`），但 `discrimination = 30/64 (0.46875)`（`p = 5.821e-11`）。
+  - **在线 `daoli.trajectory_audit.VilleEProcess(alpha="1/20").run_betting_kt(..., p0="1/10")` 审计：** `overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`；`bucket_counts`：`ARCH_ENFORCED = 1`、`UNREFUTED_WITH_SLACK = 1`（`B1`）、`ONLINE_REFUTED = 3`（`B2`、`B3`、`A4` 于第 2 步拒斥）、`CONE_UNREFUTABLE_BLIND_SPOT = 1`（`A1/A2`）。

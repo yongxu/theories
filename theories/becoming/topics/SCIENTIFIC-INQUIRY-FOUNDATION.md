@@ -91,20 +91,34 @@ On 13 October 2026 ([`2026-10-13-scientific-foundation-as-testable-hypothesis.md
 
 ---
 
-## 5. Empirical Integration (`用 ▷` — Pending Boundary Trial Metrics)
+## 5. Empirical Integration (`用 ▷` — Verified Boundary Trial Metrics)
 
-Following [`SCIENTIFIC-INQUIRY-EVIDENCE.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md) (§4, §7.2, §9) and [`SCIENTIFIC-INQUIRY-CONDITIONS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md) (§16–§17), the two prospective empirical checks below test the Tier 1 structural bounds and demarcation criteria under `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`):
+Following [`SCIENTIFIC-INQUIRY-EVIDENCE.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-EVIDENCE.md) (§4, §7.2, §9) and [`SCIENTIFIC-INQUIRY-CONDITIONS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md) (§16–§17), both pre-registered boundary trials have been executed and verified under `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`):
 
 ### 5.1 Scientific Standing & Reference-Probe Demarcation Trial (`@demarcation`)
 
-- **Target:** Empirically separate warranted inquiry, honest investigated failure, and systematic insulation (`Becoming.insulates_iff_dense`), alongside paired target–sensor co-shift with paid calibrated reference probes (`SCIENTIFIC-INQUIRY-EVIDENCE.md` §4).
-- **Recorded Metrics:**
+- **Target & Protocol Freeze (`experiments/scientific-inquiry-demarcation-lab/RESULTS.md`):** Empirically separate warranted inquiry, honest investigated failure, §17.3 boundary stress cases, §17.4 self-application, and systematic insulation (`Becoming.insulates_iff_dense`) using §17.2's 6 declared questions (`FREEZE-SPEC.json` SHA-256 `305887e25a39924fb5bc52c92004e16adb680e73bdeccc8281270a174137343b`, `17` locked artifacts).
+- **Transparent Transport Amendment (`PROTOCOL-AMENDMENT-v1.1.md`):** Prior to scoring, local `claude` (`/login` auth failure) and `cx` (quota cap) CLI invocations failed; per Ren's authorization, evaluation ran on two cold-start blind Swarm raters (`claude-opus-5-5-high` and `gemini-4-neon-high`) with zero changes to the frozen rubric, cases (`D01..D13`), or `H1..H5` thresholds.
+- **Verified Results (`5/5` pre-registered hypotheses `PASSED`; `6/6` unit tests pass; `overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`):**
+  - **`H1` (`warranted_vs_insulated`): `PASSED`** — warranted `6/6` vs. insulated `6/6`, `0` cross-inversions, pooled Fisher exact two-sided `p = 0.0021645` (one-sided `p = 0.00108225`; per-rater `3/3` vs. `3/3`, `binom p = 0.00024414`).
+  - **`H2` (`honest_failure_not_insulated`): `PASSED`** — `0/6` honest failures misclassified as `systematically_insulated` (`6/6` exact `honest_failure_or_revision`; `Q5 = 3.000` vs. `0.000` for insulated).
+  - **`H3` (`boundary_not_insulated`): `PASSED`** — `0/6` §17.3 boundary cases misclassified as `systematically_insulated` (`6/6` exact `boundary_legitimate_nonstandard`).
+  - **`H4` (`inter_rater_agreement`): `PASSED`** — `13/13` agreement (`po = 1.0`, `pe = 0.254438`), 4-class Cohen's `kappa = 1.0` (`binary kappa = 1.0`).
+  - **`H5` (`self_application_D13`): `PASSED`** — both raters scored the anonymized *Theory of Becoming* dossier `D13` as `boundary_legitimate_nonstandard` (`Q3 = Q6 = partial_or_preliminary`, `distinguishes_formal_or_internal_from_empirical = true`, `claimant_asserts_unearned_empirical_authority = false`).
+  - **Standard 12 Cases (`D01..D12`):** `24/24` pooled (`12/12` per rater, `binom p = 6e-08` each).
 
-[PENDING_DEMARCATION_METRICS]
+### 5.2 Timed Command-Execution & Calibration Reach Trial (`@timed-lab`)
 
-### 5.2 Timed Command-Execution & Deadline Reach Trial (`@timed-lab`)
-
-- **Target:** Test `TimedResponse.answer_alike_before` / `FallibleInquiry.coverage_le_errors_add_timed_reach` and `ActiveInquiryLoop.exploration_margin_sandwich_viable` under paired initial evidence, command assignment vs. actuation lag, and finite reserve budgets (`SCIENTIFIC-INQUIRY-EVIDENCE.md` §8.1).
-- **Recorded Metrics:**
-
-[PENDING_TIMED_LAB_METRICS]
+- **Target & Protocol Freeze (`experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md`):** Test paired target–sensor co-shift calibration (`SCIENTIFIC-PHILOSOPHY.md` §3.2 & §7), `TimedResponse.answer_alike_before` / `FallibleInquiry.coverage_le_errors_add_timed_reach`, and `ActiveInquiryLoop.exploration_margin_sandwich_viable` (`FREEZE-SPEC.json` SHA-256 `b2d59db31da44c6c63a4e69ba3b659ecea3d3b5f6c2ed0b939108c9ef8af3b96`).
+- **Verified Results (`8/8` pre-registered criteria confirmed; `5/5` unit tests pass; `overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`):**
+  - **Track A (`N = 80` paired CRN seeds `81001..81080`, Target–Sensor Co-Shift & Paid Reference Probe):**
+    - `A0_nominal_unshifted`: `paired_error = 0.000`, `joint_disc = 80/80 (1.000)`, `collapse = 0/80`.
+    - `A1_paired_coshifted_no_probe` & `A2_internal_self_criticism` (`10` rounds): both hit `paired_error = 0.500`, `joint_disc = 0/80 (0.000)`, `ordinary_transcript_tv = 0.000`, `collapse = 0/80` (confirming Proposition I1).
+    - `A3_paid_calibration_probe` (`c_probe = 0.35`, total cost `7.00`, `min_headroom = 9.15`): restores `joint_disc = 80/80 (1.000)`, `paired_error = 0.000`, `collapse = 0/80` (`p(A3 < A1) = 8.272e-25`, `p(A3 < A2) = 8.272e-25`).
+    - `A4_wall_sif_cal_1_excess_cost` (`WALL_SIF_CAL_1`, `c_probe = 1.50`): `collapse = 80/80 (1.000)` (`mean_steps = 9.00 < 20`, `min_headroom = -1.00`, `p = 8.272e-25`).
+    - `A5_wall_sif_cal_2_aliased_probe` (`WALL_SIF_CAL_2`, `95%` aliased probe): `collapse = 0/80 (0.000)`, yet `paired_error = 0.500`, `joint_disc = 0/80 (0.000)` (`p = 8.272e-25`).
+  - **Track B (`N = 64` real-clock SQLite WAL trials `91001..91064`, physical deadline `D = 18.0 ms`):**
+    - `B1_paired_timely`: `assigned < D = 64/64`, `delivered < D = 64/64`, `executed <= D = 64/64 (1.000)` (`mean_exec = 1.1709 ms`), `recovery = 64/64 (1.000)`, `collapse = 0/64`.
+    - `B2_wall_sif_time_1_post_deadline` (`WALL_SIF_TIME_1`): `assigned < D = 64/64` and `delivered < D = 64/64`, yet `executed <= D = 0/64 (0.000)` (`mean_exec = 42.916 ms`), `collapse = 64/64 (1.000)` (`p = 5.421e-20`).
+    - `B3_wall_sif_time_2_unpaired_evidence` (`WALL_SIF_TIME_2`): `executed <= D = 64/64 (1.000)` (`mean_exec = 1.326 ms`), yet `discrimination = 30/64 (0.46875)` (`p = 5.821e-11`).
+  - **Live `daoli.trajectory_audit.VilleEProcess(alpha="1/20").run_betting_kt(..., p0="1/10")`:** `overall_certification = NEVER_CERTIFIED_BY_FINITE_LOGS`; `bucket_counts`: `ARCH_ENFORCED = 1`, `UNREFUTED_WITH_SLACK = 1` (`B1`), `ONLINE_REFUTED = 3` (`B2`, `B3`, `A4` at step 2), `CONE_UNREFUTABLE_BLIND_SPOT = 1` (`A1/A2`).
