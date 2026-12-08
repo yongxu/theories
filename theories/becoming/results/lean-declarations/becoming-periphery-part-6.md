@@ -11,6 +11,343 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 10
 
+<a id="module-1f23356b7634"></a>
+
+<details>
+<summary>StochasticOrderThreshold.lean — 51 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean) · [Theory](../../topics/WISDOM-ROOT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean`
+
+Imports: `ProbabilityCore.RelativeEntropyDPI`, `ProbabilityCore.DonskerVaradhan`, `ProbabilityCore.ClassicalRecovery`, `ConstructiveSynthesis.WaldChernoffDetection`, `ConstructiveSynthesis.VilleSupermartingale`, `ScopeOrderFormation.EndogenousOrder`, `Mathlib.Analysis.SpecialFunctions.Log.Basic`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.push_bool_true_add_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L93) | 93 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.kl_dpi_pinsker_error_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L107) | 107 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.kl_dpi_order_formation_error_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L183) | 183 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.expectedStop_le_horizon](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L253) | 253 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.adaptive_seq_order_formation_error_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L280) | 280 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater_llr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L404) | 404 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater_switched_iff_crossed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L417) | 417 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.exp_llrState_eq_bernoulliEProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L438) | 438 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.sprt_typeI_false_switch_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L460) | 460 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L492) | 492 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L499) | 499 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattSep_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L528) | 528 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.exp_neg_half_llrStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L533) | 533 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.weighted_root_ratio_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L560) | 560 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.revChernoffWealth_isNonnegSupermartingale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L573) | 573 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.treeExp_le_of_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L645) | 645 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.sprt_typeII_missed_switch_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L667) | 667 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.reserve_headroom_survives_before_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L743) | 743 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_sprt_self_concern_emergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L783) | 783 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.exoTwoStepPrior_isFullSupportPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L858) | 858 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58_isSimplexDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L867) | 867 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58_klDiv_le_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L878) | 878 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.subthreshold_noise_wall_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L910) | 910 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.superThresholdWitness_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L991) | 991 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller_increasingInOwn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1037) | 1037 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller_prefers_dweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1046) | 1046 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_prefix_noncertification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1057) | 1057 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_dynamics_evaluative_independence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1096) | 1096 |
+| [Item12ScopePhaseBoundary.StochasticOrderThreshold.stochastic_threshold_boundary_separations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1141) | 1141 |
+
+Definitions and types:
+
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.falseExoCollapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L77) (L77)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.falseEndoLock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L83) (L83)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.totalIdError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L88) (L88)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.llrStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L366) (L366)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.llrState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L371) (L371)
+- `structure` [Item12ScopePhaseBoundary.StochasticOrderThreshold.SprtUpdaterState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L376) (L376)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.initSprtUpdater](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L381) (L381)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.stepSprtUpdater](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L386) (L386)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.runSprtUpdater](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L392) (L392)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.activeOrderPolicy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L397) (L397)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattCoeff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L485) (L485)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.bhattSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L489) (L489)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.revChernoffWealth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L570) (L570)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.exoTwoStepPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L847) (L847)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.endoTwoStepLaw58](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L851) (L851)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.conjunctiveTwoStepRule](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L855) (L855)
+- `structure` [Item12ScopePhaseBoundary.StochasticOrderThreshold.StochasticOrderConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L956) (L956)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.StochasticThresholdHolds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L969) (L969)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.superThresholdWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L980) (L980)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDwellerWeights](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1019) (L1019)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingDropDweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1026) (L1026)
+- `def` [Item12ScopePhaseBoundary.StochasticOrderThreshold.clearingCareDweller](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary/StochasticOrderThreshold.lean#L1031) (L1031)
+
+</details>
+
+<a id="module-49c7ace8cbea"></a>
+
+<details>
+<summary>KRWComposition.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean) · [Theory](../../topics/COMPLEXITY-AND-OBSTRUCTIONS-MAP.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean`
+
+Imports: `KRWComposition.TwoStageUniversal`, `KRWComposition.StrongComposition`, `KRWComposition.FrontierBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.strong_compose_xor2_and2_exact_eight_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean#L46) | 46 |
+| [KRWComposition.xor2_maj3_beats_static_dv_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition.lean#L56) | 56 |
+
+</details>
+
+<a id="module-fc966e7d8705"></a>
+
+<details>
+<summary>FrontierBridge.lean — 40 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean`
+
+Imports: `KRWComposition.StrongComposition`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.monoCoverRect_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L51) | 51 |
+| [KRWComposition.monoCoverRect_isMonoRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L55) | 55 |
+| [KRWComposition.static_dv_log_two_n_ceiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L69) | 69 |
+| [KRWComposition.renyi_heavy_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L160) | 160 |
+| [KRWComposition.min_entropy_heavy_branch_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L242) | 242 |
+| [KRWComposition.switching_component_kl_jump_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L313) | 313 |
+| [KRWComposition.specBound_mono_entries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L400) | 400 |
+| [KRWComposition.specBound_submatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L409) | 409 |
+| [KRWComposition.cauchy_two_terms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L450) | 450 |
+| [KRWComposition.specBound_alice_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L456) | 456 |
+| [KRWComposition.specBound_bob_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L482) | 482 |
+| [KRWComposition.specBound_protocol_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L506) | 506 |
+| [KRWComposition.specBound_directSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L563) | 563 |
+| [KRWComposition.specBound_block_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L606) | 606 |
+| [KRWComposition.specBound_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L652) | 652 |
+| [KRWComposition.specBound_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L696) | 696 |
+| [KRWComposition.specBound_transpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L712) | 712 |
+| [KRWComposition.specBound_scale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L723) | 723 |
+| [KRWComposition.specBound_fiber_tensor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L764) | 764 |
+| [KRWComposition.compat_bilinear_compose_leaves_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L958) | 958 |
+| [KRWComposition.specBound_hammingOne_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1476) | 1476 |
+| [KRWComposition.xor2_and2_exact_eight_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1522) | 1522 |
+| [KRWComposition.specBound_maj3_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1656) | 1656 |
+| [KRWComposition.xor2_maj3_sixteen_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1797) | 1797 |
+| [KRWComposition.kl_support_density_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1908) | 1908 |
+| [KRWComposition.relaxed_strong_compose_mi_decay](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1957) | 1957 |
+
+Definitions and types:
+
+- `def` [KRWComposition.monoCoverRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L48) (L48)
+- `def` [KRWComposition.blockCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L135) (L135)
+- `def` [KRWComposition.blockMarg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L139) (L139)
+- `def` [KRWComposition.renyiBlockDeficiency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L145) (L145)
+- `def` [KRWComposition.minEntropyBlockDeficiency](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L151) (L151)
+- `def` [KRWComposition.switchA0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L298) (L298)
+- `def` [KRWComposition.switchA1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L301) (L301)
+- `def` [KRWComposition.switchA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L304) (L304)
+- `structure` [KRWComposition.SpecBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L394) (L394)
+- `def` [KRWComposition.symInnerKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L741) (L741)
+- `def` [KRWComposition.compatBlockFactor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L747) (L747)
+- `def` [KRWComposition.compatLiftKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L753) (L753)
+- `def` [KRWComposition.hammingOneKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1471) (L1471)
+- `def` [KRWComposition.maj3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/FrontierBridge.lean#L1651) (L1651)
+
+</details>
+
+<a id="module-937cab1f5984"></a>
+
+<details>
+<summary>StrongComposition.lean — 54 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean`
+
+Imports: `KRWComposition.TwoStageUniversal`, `Mathlib.Data.Real.Sqrt`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.solves_composedKW_of_strong](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L55) | 55 |
+| [KRWComposition.formulaStrongCompose_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L76) | 76 |
+| [KRWComposition.formulaStrongCompose_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L89) | 89 |
+| [KRWComposition.formulaStrongCompose_solves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L102) | 102 |
+| [KRWComposition.strong_compose_formula_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L149) | 149 |
+| [KRWComposition.strong_compose_protocol_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L168) | 168 |
+| [KRWComposition.strong_vs_std_compose_gap_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L187) | 187 |
+| [KRWComposition.flipBit_involutive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L215) | 215 |
+| [KRWComposition.flipBit_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L222) | 222 |
+| [KRWComposition.eq_flipBit_of_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L227) | 227 |
+| [KRWComposition.unique_coord_of_hammingOne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L236) | 236 |
+| [KRWComposition.mem_hammingOnePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L253) | 253 |
+| [KRWComposition.relLeafPairs_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L267) | 267 |
+| [KRWComposition.relLeafPairs_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L275) | 275 |
+| [KRWComposition.finset_card_filter_bit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L302) | 302 |
+| [KRWComposition.relLeafPairs_rect_conservation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L312) | 312 |
+| [KRWComposition.relLeafPairs_mapInput_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L388) | 388 |
+| [KRWComposition.relLeafPairs_mapOutput_map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L456) | 456 |
+| [KRWComposition.RelProtocol.run_swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L470) | 470 |
+| [KRWComposition.relLeafPairs_swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L478) | 478 |
+| [KRWComposition.kappaHalf_eq_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L497) | 497 |
+| [KRWComposition.hammingOnePairs_leaf_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L510) | 510 |
+| [KRWComposition.hammingOnePairs_sum_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L543) | 543 |
+| [KRWComposition.sqrt_khrap_le_kappaHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L577) | 577 |
+| [KRWComposition.finset_sum_sqrt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L612) | 612 |
+| [KRWComposition.list_sum_sqrt_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L621) | 621 |
+| [KRWComposition.fiberFinset_card_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L650) | 650 |
+| [KRWComposition.offFiber_card_mul_side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L662) | 662 |
+| [KRWComposition.card_inter_fiber_sum_offFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L696) | 696 |
+| [KRWComposition.strong_compose_kappa_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L760) | 760 |
+| [KRWComposition.strong_compose_unconditional_khrap_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1167) | 1167 |
+| [KRWComposition.strong_compose_xor_and_breaks_cb4_gap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1203) | 1203 |
+| [KRWComposition.trivKWFrom_run_diff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1250) | 1250 |
+| [KRWComposition.sqrt_add_sqrt_le_sqrt_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1283) | 1283 |
+| [KRWComposition.trivKWFrom_sqrt_sum_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1300) | 1300 |
+| [KRWComposition.kappaHalf_triv_le_k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1386) | 1386 |
+
+Definitions and types:
+
+- `abbrev` [KRWComposition.BlockWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L36) (L36)
+- `def` [KRWComposition.evalBlocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L38) (L38)
+- `def` [KRWComposition.blockComposeFn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L41) (L41)
+- `def` [KRWComposition.StrongComposeKW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L49) (L49)
+- `def` [KRWComposition.formulaStrongCompose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L62) (L62)
+- `def` [KRWComposition.flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L212) (L212)
+- `def` [KRWComposition.onesFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L241) (L241)
+- `def` [KRWComposition.zerosFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L244) (L244)
+- `def` [KRWComposition.sideFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L247) (L247)
+- `def` [KRWComposition.hammingOnePairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L250) (L250)
+- `def` [KRWComposition.relLeafPairs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L257) (L257)
+- `def` [KRWComposition.RelProtocol.swapSides](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L465) (L465)
+- `def` [KRWComposition.kappaHalf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L491) (L491)
+- `def` [KRWComposition.fiberFinset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L641) (L641)
+- `def` [KRWComposition.offFiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L644) (L644)
+- `def` [KRWComposition.updateBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L647) (L647)
+- `def` [KRWComposition.trivKWFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1236) (L1236)
+- `def` [KRWComposition.trivKWProtocol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/StrongComposition.lean#L1247) (L1247)
+
+</details>
+
+<a id="module-9f1c71735fe1"></a>
+
+<details>
+<summary>TwoStageUniversal.lean — 77 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean`
+
+Imports: `CompositionalDepth.KarchmerWigderson`, `CompositionalDepth.KRWPotentialAndTilting`, `ProbabilityCore.DonskerVaradhan`, `Mathlib.LinearAlgebra.Dimension.Finrank`, `Mathlib.LinearAlgebra.Dimension.Constructions`, `Mathlib.LinearAlgebra.Dimension.Finite`, `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [KRWComposition.RelProtocol.leaves_le_pow_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L79) | 79 |
+| [KRWComposition.RelProtocol.run_mapInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L90) | 90 |
+| [KRWComposition.RelProtocol.depth_mapInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L102) | 102 |
+| [KRWComposition.RelProtocol.leaves_mapInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L109) | 109 |
+| [KRWComposition.RelProtocol.run_mapOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L116) | 116 |
+| [KRWComposition.RelProtocol.depth_mapOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L125) | 125 |
+| [KRWComposition.RelProtocol.leaves_mapOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L132) | 132 |
+| [KRWComposition.RelProtocol.run_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L139) | 139 |
+| [KRWComposition.RelProtocol.depth_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L148) | 148 |
+| [KRWComposition.RelProtocol.leaves_bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L157) | 157 |
+| [KRWComposition.kwToRel_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L178) | 178 |
+| [KRWComposition.kwToRel_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L186) | 186 |
+| [KRWComposition.kwToRel_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L192) | 192 |
+| [KRWComposition.relToKW_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L198) | 198 |
+| [KRWComposition.relToKW_depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L206) | 206 |
+| [KRWComposition.relToKW_leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L213) | 213 |
+| [KRWComposition.solves_kwRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L240) | 240 |
+| [KRWComposition.solves_univRel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L248) | 248 |
+| [KRWComposition.kw_of_composedKW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L264) | 264 |
+| [KRWComposition.composed_rel_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L311) | 311 |
+| [KRWComposition.univ_two_stage_compose_upper](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L343) | 343 |
+| [KRWComposition.univ_direct_prod_of_two_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L369) | 369 |
+| [KRWComposition.opOfKernel_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L394) | 394 |
+| [KRWComposition.finrank_range_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L399) | 399 |
+| [KRWComposition.finrank_range_rectKernel_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L413) | 413 |
+| [KRWComposition.card_word_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L432) | 432 |
+| [KRWComposition.neqKernel_mul_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L435) | 435 |
+| [KRWComposition.univProdKernel_comp_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L484) | 484 |
+| [KRWComposition.finrank_range_univProdKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L529) | 529 |
+| [KRWComposition.finrank_leaf_univProd_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L543) | 543 |
+| [KRWComposition.finrank_restrict_univProd_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L635) | 635 |
+| [KRWComposition.univ_direct_prod_leaves_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L699) | 699 |
+| [KRWComposition.univ_direct_prod_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L711) | 711 |
+| [KRWComposition.univ_two_stage_compose_leaves_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L725) | 725 |
+| [KRWComposition.univ_two_stage_compose_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L736) | 736 |
+| [KRWComposition.univ_two_stage_compose_tight_at_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L746) | 746 |
+| [KRWComposition.relLeafRects_length_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L771) | 771 |
+| [KRWComposition.rel_partitionFn_sum_leafRects_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L779) | 779 |
+| [KRWComposition.relLeafRects_run_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L788) | 788 |
+| [KRWComposition.relLeafRects_isCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L814) | 814 |
+| [KRWComposition.relLeafRects_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L832) | 832 |
+| [KRWComposition.rel_protocol_dv_leaves_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L841) | 841 |
+| [KRWComposition.rel_protocol_dv_log_depth_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L857) | 857 |
+| [KRWComposition.dv_uniform_min_entropy_depth_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L873) | 873 |
+| [KRWComposition.univ_direct_prod_nonneg_leaf_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L900) | 900 |
+
+Definitions and types:
+
+- `inductive` [KRWComposition.RelProtocol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L42) (L42)
+- `def` [KRWComposition.RelProtocol.depth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L47) (L47)
+- `def` [KRWComposition.RelProtocol.leaves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L51) (L51)
+- `def` [KRWComposition.RelProtocol.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L55) (L55)
+- `def` [KRWComposition.RelProtocol.mapInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L60) (L60)
+- `def` [KRWComposition.RelProtocol.mapOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L66) (L66)
+- `def` [KRWComposition.RelProtocol.bind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L72) (L72)
+- `def` [KRWComposition.kwToRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L168) (L168)
+- `def` [KRWComposition.relToKW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L173) (L173)
+- `structure` [KRWComposition.SearchRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L223) (L223)
+- `def` [KRWComposition.SolvesRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L227) (L227)
+- `def` [KRWComposition.kwRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L231) (L231)
+- `def` [KRWComposition.UnivRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L236) (L236)
+- `def` [KRWComposition.ComposedKW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L257) (L257)
+- `abbrev` [KRWComposition.TwoStageInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L284) (L284)
+- `def` [KRWComposition.ComposedRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L287) (L287)
+- `def` [KRWComposition.UnivCompose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L298) (L298)
+- `def` [KRWComposition.composeRelProtocol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L304) (L304)
+- `abbrev` [KRWComposition.ProdInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L356) (L356)
+- `def` [KRWComposition.UnivDirectProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L360) (L360)
+- `def` [KRWComposition.constBlockEmbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L366) (L366)
+- `def` [KRWComposition.opOfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L385) (L385)
+- `def` [KRWComposition.rectKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L410) (L410)
+- `def` [KRWComposition.neqKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L426) (L426)
+- `def` [KRWComposition.neqInvKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L429) (L429)
+- `def` [KRWComposition.univProdKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L478) (L478)
+- `def` [KRWComposition.univProdInvKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L481) (L481)
+- `def` [KRWComposition.restrictKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L540) (L540)
+- `def` [KRWComposition.relLeafRects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L761) (L761)
+- `def` [KRWComposition.IsRelCombRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L805) (L805)
+- `def` [KRWComposition.IsRelMono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L808) (L808)
+- `def` [KRWComposition.IsRelMonoRect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/krw-composition/KRWComposition/TwoStageUniversal.lean#L811) (L811)
+
+</details>
+
+<a id="module-d330b3d2b5a7"></a>
+
+<details>
+<summary>LanguageEmergenceGrounding.lean — 2 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean) · [Theory](../../topics/LANGUAGE-EMERGENCE-RENEWAL-AND-GROUNDING.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean`
+
+Imports: `LanguageEmergenceGrounding.CompositionalBottleneck`, `LanguageEmergenceGrounding.MultiGenCorpusRenewal`, `LanguageEmergenceGrounding.DeterministicGroundingBridge`, `LanguageEmergenceGrounding.KernelBridge`, `LanguageEmergenceGrounding.CanonicalizationDichotomy`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LanguageEmergenceGrounding.language_emergence_grounding_unified_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L149) | 149 |
+
+Definitions and types:
+
+- `structure` [LanguageEmergenceGrounding.UnifiedLanguageGroundingWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/LanguageEmergenceGrounding.lean#L96) (L96)
+
+</details>
+
 <a id="module-48f21c9bf5a7"></a>
 
 <details>
@@ -3974,499 +4311,186 @@ Definitions and types:
 
 </details>
 
-<a id="module-683c549ac8c6"></a>
+<a id="module-7cb236301071"></a>
 
 <details>
-<summary>NeuralCognitiveDynamics.lean — 1 explicit declarations</summary>
+<summary>NativeStructuralBridges.lean — 3 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean) · [Theory](../../topics/NATIVE-STRUCTURAL-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean`
 
-Imports: `NeuralCognitiveDynamics.Core`, `NeuralCognitiveDynamics.DualTimescalePlasticity`, `NeuralCognitiveDynamics.SuperpositionInterference`, `NeuralCognitiveDynamics.PrecisionAndEoS`, `NeuralCognitiveDynamics.WorldModelBridge`
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `NativeStructuralBridges.MemorySampleFunnel`, `NativeStructuralBridges.CyclicPermanence`, `NativeStructuralBridges.SwitchingAndNonuniqueness`, `NativeStructuralBridges.ConeCompositionObstruction`, `NativeStructuralBridges.LocalityAndComplexityFirewalls`, `NativeStructuralBridges.LimitSubspaceAndTruncation`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.neural_cognitive_dynamics_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics.lean#L90) | 90 |
-
-</details>
-
-<a id="module-23427b73aa70"></a>
-
-<details>
-<summary>Core.lean — 35 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean`
-
-Imports: `Becoming.Viability`, `Becoming.Kernel.Modal`, `Becoming.PremiseRecognition`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuralCognitiveDynamics.natBle_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L54) | 54 |
-| [NeuralCognitiveDynamics.nat_sub_one_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L57) | 57 |
-| [NeuralCognitiveDynamics.viableStep_preserves_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L94) | 94 |
-| [NeuralCognitiveDynamics.dualTimescale_viable_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L125) | 125 |
-| [NeuralCognitiveDynamics.runaway_history_fast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L142) | 142 |
-| [NeuralCognitiveDynamics.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L154) | 154 |
-| [NeuralCognitiveDynamics.nat_lt_add_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L164) | 164 |
-| [NeuralCognitiveDynamics.dualTimescale_runaway_vs_freeze_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L176) | 176 |
-| [NeuralCognitiveDynamics.superposition_aliasing_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L266) | 266 |
-| [NeuralCognitiveDynamics.unaliased_probe_restores_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L280) | 280 |
-| [NeuralCognitiveDynamics.neural_finite_monitors_never_entail_eternal_premise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L309) | 309 |
-| [NeuralCognitiveDynamics.neural_mechanics_never_entail_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L355) | 355 |
-| [NeuralCognitiveDynamics.neural_core_l1_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L372) | 372 |
+| [NativeStructuralBridges.nsb_all_six_native_structural_pillars](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean#L73) | 73 |
+| [NativeStructuralBridges.nsb_dual_nonentailment_guard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean#L86) | 86 |
 
 Definitions and types:
 
-- `inductive` [NeuralCognitiveDynamics.DualRegime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L34) (L34)
-- `structure` [NeuralCognitiveDynamics.DualState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L42) (L42)
-- `def` [NeuralCognitiveDynamics.DualGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L51) (L51)
-- `def` [NeuralCognitiveDynamics.viableStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L64) (L64)
-- `def` [NeuralCognitiveDynamics.runawayStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L76) (L76)
-- `def` [NeuralCognitiveDynamics.frozenStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L80) (L80)
-- `def` [NeuralCognitiveDynamics.dualStepFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L84) (L84)
-- `def` [NeuralCognitiveDynamics.dualProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L90) (L90)
-- `structure` [NeuralCognitiveDynamics.SuperposedPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L237) (L237)
-- `def` [NeuralCognitiveDynamics.coarseReadout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L243) (L243)
-- `def` [NeuralCognitiveDynamics.AliasedCoarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L247) (L247)
-- `def` [NeuralCognitiveDynamics.TargetFeatureActive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L251) (L251)
-- `def` [NeuralCognitiveDynamics.WideProbe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L255) (L255)
-- `def` [NeuralCognitiveDynamics.sTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L258) (L258)
-- `def` [NeuralCognitiveDynamics.sDistractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L259) (L259)
-- `structure` [NeuralCognitiveDynamics.NeuralMechConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L324) (L324)
-- `structure` [NeuralCognitiveDynamics.NeuralNormativeOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L332) (L332)
-- `def` [NeuralCognitiveDynamics.NeuralMechLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L338) (L338)
-- `def` [NeuralCognitiveDynamics.OpenEthicalOrient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L343) (L343)
-- `def` [NeuralCognitiveDynamics.mechWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L346) (L346)
-- `def` [NeuralCognitiveDynamics.orientOpen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L347) (L347)
-- `def` [NeuralCognitiveDynamics.orientBlind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/Core.lean#L348) (L348)
+- `structure` [NativeStructuralBridges.NsbSixPillarBundle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges.lean#L57) (L57)
 
 </details>
 
-<a id="module-63a67838f9d7"></a>
+<a id="module-d02ff1709867"></a>
 
 <details>
-<summary>DualTimescalePlasticity.lean — 16 explicit declarations</summary>
+<summary>ConeCompositionObstruction.lean — 15 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean) · [Theory](../../topics/NATIVE-STRUCTURAL-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean`
 
-Imports: `OperationalSpace.WillemsDissipative`, `Mathlib.Tactic`
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.DualTimescale.dualSupplyLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L62) | 62 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_willems_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L111) | 111 |
-| [NeuralCognitiveDynamics.DualTimescale.dualColOfStrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L148) | 148 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_exp_decay_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L158) | 158 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_moving_target_tracking_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L218) | 218 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_runaway_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L283) | 283 |
-| [NeuralCognitiveDynamics.DualTimescale.frozen_history_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L296) | 296 |
-| [NeuralCognitiveDynamics.DualTimescale.const_drift_history_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L310) | 310 |
-| [NeuralCognitiveDynamics.DualTimescale.dualTimescale_frozen_plasticity_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L329) | 329 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_anti_diag_non_product_range](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L82) | 82 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_relaxed_square_not_entanglement_breaking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L104) | 104 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_relaxed_cone_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L111) | 111 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_zero_slack_destroys_strict_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L129) | 129 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_overloaded_sign_constraints_unsat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L143) | 143 |
+| [NativeStructuralBridges.ConeCompositionObstruction.nsb_slack_regime_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L151) | 151 |
 
 Definitions and types:
 
-- `def` [NeuralCognitiveDynamics.DualTimescale.absCoupledComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L38) (L38)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualGainMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L51) (L51)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualCompFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L58) (L58)
-- `abbrev` [NeuralCognitiveDynamics.DualTimescale.dualTimescaleNetwork](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L78) (L78)
-- `abbrev` [NeuralCognitiveDynamics.DualTimescale.DualTrackingState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L198) (L198)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L201) (L201)
-- `def` [NeuralCognitiveDynamics.DualTimescale.dualTrackingEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/DualTimescalePlasticity.lean#L208) (L208)
+- `structure` [NativeStructuralBridges.ConeCompositionObstruction.ChannelCompositionFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L41) (L41)
+- `inductive` [NativeStructuralBridges.ConeCompositionObstruction.ToyChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L52) (L52)
+- `def` [NativeStructuralBridges.ConeCompositionObstruction.toyComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L57) (L57)
+- `def` [NativeStructuralBridges.ConeCompositionObstruction.toyRelaxed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L66) (L66)
+- `def` [NativeStructuralBridges.ConeCompositionObstruction.toyEntanglementBreaking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L69) (L69)
+- `def` [NativeStructuralBridges.ConeCompositionObstruction.toyChannelFrame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L74) (L74)
+- `structure` [NativeStructuralBridges.ConeCompositionObstruction.NsbRelaxedSquareCountermodel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L95) (L95)
+- `structure` [NativeStructuralBridges.ConeCompositionObstruction.MarginState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L124) (L124)
+- `def` [NativeStructuralBridges.ConeCompositionObstruction.overloadedCheck](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean#L134) (L134)
 
 </details>
 
-<a id="module-64f9fd87262a"></a>
+<a id="module-73c7926f6051"></a>
 
 <details>
-<summary>PrecisionAndEoS.lean — 19 explicit declarations</summary>
+<summary>CyclicPermanence.lean — 13 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean) · [Theory](../../topics/NATIVE-STRUCTURAL-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean`
 
-Imports: `ProbabilityCore.DonskerVaradhan`, `ConstructiveSynthesis.NonStationarySGDTrackingTheory`, `Becoming.Viability`, `Mathlib.Tactic`
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.PrecisionEoS.hierPC_one_step_contract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L66) | 66 |
-| [NeuralCognitiveDynamics.PrecisionEoS.calibrated_precision_tracking_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L225) | 225 |
-| [NeuralCognitiveDynamics.PrecisionEoS.over_precision_delusion_lock_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L261) | 261 |
-| [NeuralCognitiveDynamics.PrecisionEoS.zero_precision_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L332) | 332 |
-| [NeuralCognitiveDynamics.PrecisionEoS.precision_donsker_varadhan_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L384) | 384 |
-| [NeuralCognitiveDynamics.PrecisionEoS.eos_step_norm_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L408) | 408 |
-| [NeuralCognitiveDynamics.PrecisionEoS.eos_local_overshoot_near_origin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L422) | 422 |
-| [NeuralCognitiveDynamics.PrecisionEoS.eos_bounded_oscillation_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L443) | 443 |
-| [NeuralCognitiveDynamics.PrecisionEoS.ema_closed_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L497) | 497 |
-| [NeuralCognitiveDynamics.PrecisionEoS.adaptive_ema_lag_delays_alarm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L512) | 512 |
-| [NeuralCognitiveDynamics.PrecisionEoS.cocoercive_grad_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L533) | 533 |
-| [NeuralCognitiveDynamics.PrecisionEoS.momentum_tracking_viability_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L555) | 555 |
+| [NativeStructuralBridges.CyclicPermanence.nsb_weaklyReversible_symmetric_reach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L57) | 57 |
+| [NativeStructuralBridges.CyclicPermanence.PositiveBarrierBox.inBox_implies_posGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L84) | 84 |
+| [NativeStructuralBridges.CyclicPermanence.nsb_barrier_box_postFixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L90) | 90 |
+| [NativeStructuralBridges.CyclicPermanence.nsb_barrier_box_gfp_permanence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L97) | 97 |
+| [NativeStructuralBridges.CyclicPermanence.nsb_cyclic_pair_positive_slack_permanence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L111) | 111 |
+| [NativeStructuralBridges.CyclicPermanence.no_path_from_zero_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L150) | 150 |
+| [NativeStructuralBridges.CyclicPermanence.nsb_one_way_drain_boundary_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L161) | 161 |
 
 Definitions and types:
 
-- `abbrev` [NeuralCognitiveDynamics.PrecisionEoS.HierPCState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L49) (L49)
-- `def` [NeuralCognitiveDynamics.PrecisionEoS.hierPCStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L53) (L53)
-- `def` [NeuralCognitiveDynamics.PrecisionEoS.hierPCError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L63) (L63)
-- `def` [NeuralCognitiveDynamics.PrecisionEoS.eosGrad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L405) (L405)
-- `def` [NeuralCognitiveDynamics.PrecisionEoS.emaStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L494) (L494)
-- `abbrev` [NeuralCognitiveDynamics.PrecisionEoS.MomentumState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L523) (L523)
-- `def` [NeuralCognitiveDynamics.PrecisionEoS.momentumStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/PrecisionAndEoS.lean#L527) (L527)
+- `structure` [NativeStructuralBridges.CyclicPermanence.DirectedGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L47) (L47)
+- `def` [NativeStructuralBridges.CyclicPermanence.WeaklyReversible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L52) (L52)
+- `structure` [NativeStructuralBridges.CyclicPermanence.PositiveBarrierBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L66) (L66)
+- `def` [NativeStructuralBridges.CyclicPermanence.PositiveBarrierBox.inBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L77) (L77)
+- `def` [NativeStructuralBridges.CyclicPermanence.PositiveBarrierBox.posGuard](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L81) (L81)
+- `def` [NativeStructuralBridges.CyclicPermanence.drainGraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/CyclicPermanence.lean#L147) (L147)
 
 </details>
 
-<a id="module-85d76f5d06ec"></a>
+<a id="module-1b1403be7d91"></a>
 
 <details>
-<summary>SuperpositionInterference.lean — 13 explicit declarations</summary>
+<summary>LimitSubspaceAndTruncation.lean — 20 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean) · [Theory](../../topics/DL-NEUROSCIENCE-BRIDGE.zh.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean) · [Theory](../../topics/NATIVE-STRUCTURAL-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean`
 
-Imports: `RealDynamics.FrobeniusResidual`, `Mathlib.Tactic`
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.Superposition.eucDot_sum_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L44) | 44 |
-| [NeuralCognitiveDynamics.Superposition.eucDot_superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L58) | 58 |
-| [NeuralCognitiveDynamics.Superposition.superposition_interference_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L73) | 73 |
-| [NeuralCognitiveDynamics.Superposition.sparse_superposition_interference_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L98) | 98 |
-| [NeuralCognitiveDynamics.Superposition.sparse_linear_readout_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L128) | 128 |
-| [NeuralCognitiveDynamics.Superposition.cross_task_interference_update_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L149) | 149 |
-| [NeuralCognitiveDynamics.Superposition.nonorthogonal_em1_leakage_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L168) | 168 |
-| [NeuralCognitiveDynamics.Superposition.superposition_aliasing_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L211) | 211 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.natBlt_irrefl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L45) | 45 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.natBle_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L54) | 54 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.stageShift_fixes_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L66) | 66 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.nsb_finite_stage_has_nontrivial_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L78) | 78 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.shift_to_pos0_from_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L96) | 96 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.shift_to_pos0_from_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L102) | 102 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.shift_from_pos0_to_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L108) | 108 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.shift_from_pos0_to_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L114) | 114 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.nsb_bilateral_limit_no_nontrivial_biinvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L123) | 123 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.momentShadow_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L152) | 152 |
+| [NativeStructuralBridges.LimitSubspaceAndTruncation.nsb_finite_truncation_blind_to_full_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L160) | 160 |
 
 Definitions and types:
 
-- `def` [NeuralCognitiveDynamics.Superposition.IsCoherentDictionary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L36) (L36)
-- `def` [NeuralCognitiveDynamics.Superposition.superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L41) (L41)
-- `def` [NeuralCognitiveDynamics.Superposition.aliasDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L195) (L195)
-- `def` [NeuralCognitiveDynamics.Superposition.aliasActiveCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L201) (L201)
-- `def` [NeuralCognitiveDynamics.Superposition.aliasDistractorCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/SuperpositionInterference.lean#L204) (L204)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.natBlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L40) (L40)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.natBle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L49) (L49)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.stageShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L61) (L61)
+- `structure` [NativeStructuralBridges.LimitSubspaceAndTruncation.NsbStageInvariantWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L70) (L70)
+- `inductive` [NativeStructuralBridges.LimitSubspaceAndTruncation.BilateralIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L86) (L86)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.bilateralStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L91) (L91)
+- `structure` [NativeStructuralBridges.LimitSubspaceAndTruncation.TruncationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L139) (L139)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.momentShadow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L144) (L144)
+- `def` [NativeStructuralBridges.LimitSubspaceAndTruncation.exactFreeVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean#L150) (L150)
 
 </details>
 
-<a id="module-7868c03d61be"></a>
+<a id="module-affe4da6eb95"></a>
 
 <details>
-<summary>WorldModelBridge.lean — 12 explicit declarations</summary>
+<summary>LocalityAndComplexityFirewalls.lean — 37 explicit declarations</summary>
 
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean) · [Theory](../../topics/ENDOGENOUS-MODELING-AND-LANGUAGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean) · [Theory](../../topics/NATIVE-STRUCTURAL-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/README.md)
 
-`experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean`
+`experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean`
 
-Imports: `NeuralCognitiveDynamics.SuperpositionInterference`, `WorldModelLanguage.NeuralToLanguage`
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [NeuralCognitiveDynamics.WorldModelBridge.wmlSumIdx_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L46) | 46 |
-| [NeuralCognitiveDynamics.WorldModelBridge.absZ_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L56) | 56 |
-| [NeuralCognitiveDynamics.WorldModelBridge.eucDot_intVecToReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L69) | 69 |
-| [NeuralCognitiveDynamics.WorldModelBridge.eucSqNorm_intVecToReal_unit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L84) | 84 |
-| [NeuralCognitiveDynamics.WorldModelBridge.intCoherentDict_lifts_to_real_coherent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L96) | 96 |
-| [NeuralCognitiveDynamics.WorldModelBridge.intSuperpose_embeds_to_real_superpose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L111) | 111 |
-| [NeuralCognitiveDynamics.WorldModelBridge.offTargetMass_cast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L126) | 126 |
-| [NeuralCognitiveDynamics.WorldModelBridge.real_sparse_readout_recovers_int_symbol_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L154) | 154 |
-| [NeuralCognitiveDynamics.WorldModelBridge.scaled_wml_aliasDict_eq_real](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L190) | 190 |
-| [NeuralCognitiveDynamics.WorldModelBridge.int_aliasing_embeds_to_real_blindness_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L219) | 219 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.natBeq_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L55) | 55 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.natBeq_false_of_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L59) | 59 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.eq_bin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L65) | 65 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_xorParity_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L70) | 70 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.xor_not_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L84) | 84 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.xor_not_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L87) | 87 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.cond_natBeq_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L90) | 90 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.cond_natBeq_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L94) | 94 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.xorParity_flipBit_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L98) | 98 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_xorParity_flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L125) | 125 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_flipBit_outside_cone_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L134) | 134 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.bool_ne_not](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L142) | 142 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_incomplete_cone_blind_to_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L149) | 149 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.restrictList_flipBit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L163) | 163 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_incomplete_cone_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L177) | 177 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_bounded_depth_cone_cannot_compute_parity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L197) | 197 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_vp_ne_vnp_not_entails_p_ne_np](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L219) | 219 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_not_eth_not_entails_p_eq_np](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L239) | 239 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_not_eth_not_entails_p_ne_np](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L246) | 246 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.constFalse_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L269) | 269 |
+| [NativeStructuralBridges.LocalityAndComplexityFirewalls.nsb_parity_not_in_qac0_not_entails_p_ne_bqp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L281) | 281 |
 
 Definitions and types:
 
-- `def` [NeuralCognitiveDynamics.WorldModelBridge.intVecToReal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L39) (L39)
-- `def` [NeuralCognitiveDynamics.WorldModelBridge.scaledRealDict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/NeuralCognitiveDynamics/WorldModelBridge.lean#L43) (L43)
-
-</details>
-
-<a id="module-d0982d2d951c"></a>
-
-<details>
-<summary>NeuroBoundaryBridges.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean) · [Theory](../../topics/NEURO-BOUNDARY-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges.lean`
-
-Imports: `NeuroBoundaryBridges.DualTraceExtinction`, `NeuroBoundaryBridges.NeuromodulatorRouting`, `NeuroBoundaryBridges.FunctionalArchitectureBounds`, `NeuroBoundaryBridges.ComplementaryLearningReplay`, `NeuroBoundaryBridges.ExecutiveGatingEVC`, `NeuroBoundaryBridges.InteroceptiveAllostasis`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-846c3f0affc1"></a>
-
-<details>
-<summary>ComplementaryLearningReplay.lean — 37 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuroBoundaryBridges.DualTraceExtinction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.le_add_right_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L53) | 53 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.single_overwrite_destroys_old_schema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L66) | 66 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_step_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L85) | 85 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_anchored_orbit_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L89) | 89 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_reserve_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L106) | 106 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.sub_one_rec_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L113) | 113 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_orbit_floor_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L142) | 142 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.stale_self_replay_drains_reserve](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L149) | 149 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchor_restores_cls_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L167) | 167 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_step_preserves](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L183) | 183 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.external_interleaved_single_net_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L187) | 187 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.shy_downscale_erases_fragile_schema](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L198) | 198 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_surface_agreement_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L212) | 212 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_vs_overwrite_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L221) | 221 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L239) | 239 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L251) | 251 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_dynamics_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L277) | 277 |
-| [NeuroExecutiveAllostasis.ComplementaryLearningReplay.cls_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L281) | 281 |
-
-Definitions and types:
-
-- `structure` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L41) (L41)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L50) (L50)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.singleOverwriteStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L59) (L59)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L74) (L74)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.clsAnchoredOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L81) (L81)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L95) (L95)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.staleSelfReplayOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L102) (L102)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.reanchorFastBuffer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L164) (L164)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L172) (L172)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.externalInterleavedOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L179) (L179)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.shyPureDownscaleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L195) (L195)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.surfaceSlowNew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L206) (L206)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSSurfaceAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L207) (L207)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.viableSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L209) (L209)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.overwrittenSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L210) (L210)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.foreverViableCLS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L234) (L234)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.goodCLSTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L235) (L235)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.switchStaleTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L236) (L236)
-- `def` [NeuroExecutiveAllostasis.ComplementaryLearningReplay.CLSDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ComplementaryLearningReplay.lean#L275) (L275)
-
-</details>
-
-<a id="module-bd3af83a48d5"></a>
-
-<details>
-<summary>DualTraceExtinction.lean — 41 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean) · [Theory](../../topics/NEURO-BOUNDARY-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L50) | 50 |
-| [NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L58) | 58 |
-| [NeuroBoundaryBridges.DualTraceExtinction.single_scalar_cannot_aba_renew](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L69) | 69 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_extinction_preserves_base](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L118) | 118 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_aba_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L124) | 124 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_abc_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L129) | 129 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_spontaneous_recovery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L134) | 134 |
-| [NeuroBoundaryBridges.DualTraceExtinction.shallow_refusal_same_ctxB_output](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L165) | 165 |
-| [NeuroBoundaryBridges.DualTraceExtinction.erasedState_safe_across_contexts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L174) | 174 |
-| [NeuroBoundaryBridges.DualTraceExtinction.suppressedState_unsafe_under_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L178) | 178 |
-| [NeuroBoundaryBridges.DualTraceExtinction.extinction_observation_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L187) | 187 |
-| [NeuroBoundaryBridges.DualTraceExtinction.deep_rewrite_prevents_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L206) | 206 |
-| [NeuroBoundaryBridges.DualTraceExtinction.context_free_guard_blocks_renewal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L217) | 217 |
-| [NeuroBoundaryBridges.DualTraceExtinction.nat_add_sub_cancel_left_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L238) | 238 |
-| [NeuroBoundaryBridges.DualTraceExtinction.nat_add_sub_cancel_right_pure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L247) | 247 |
-| [NeuroBoundaryBridges.DualTraceExtinction.nat_sub_one_chain_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L251) | 251 |
-| [NeuroBoundaryBridges.DualTraceExtinction.takePrefix_eq_of_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L280) | 280 |
-| [NeuroBoundaryBridges.DualTraceExtinction.switchAtTrace_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L299) | 299 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L316) | 316 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_law_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L341) | 341 |
-| [NeuroBoundaryBridges.DualTraceExtinction.dual_trace_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L347) | 347 |
-
-Definitions and types:
-
-- `structure` [NeuroBoundaryBridges.DualTraceExtinction.ScalarHysteresis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L41) (L41)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.scalarOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L46) (L46)
-- `inductive` [NeuroBoundaryBridges.DualTraceExtinction.NeuroContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L82) (L82)
-- `structure` [NeuroBoundaryBridges.DualTraceExtinction.DualTraceState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L90) (L90)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.contextGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L97) (L97)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.dualOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L103) (L103)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.extinctionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L107) (L107)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.switchCtx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L111) (L111)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.restStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L115) (L115)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.SafeAcrossContexts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L154) (L154)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.SurfaceAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L158) (L158)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.erasedState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L161) (L161)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.suppressedState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L163) (L163)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.deepRewrite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L203) (L203)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.contextFreeGuardedOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L214) (L214)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.takePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L234) (L234)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.safeTrajectory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L291) (L291)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.goodDualTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L294) (L294)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.switchAtTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L296) (L296)
-- `def` [NeuroBoundaryBridges.DualTraceExtinction.DualTraceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/DualTraceExtinction.lean#L338) (L338)
-
-</details>
-
-<a id="module-023b73240bb7"></a>
-
-<details>
-<summary>ExecutiveGatingEVC.lean — 33 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuroBoundaryBridges.DualTraceExtinction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.le_add_right_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L50) | 50 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_open_gate_corrupted_by_distractor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L59) | 59 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.always_latched_gate_perseverates_on_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L72) | 72 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_step_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L86) | 86 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.selective_pbwm_orbit_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L96) | 96 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_reserve_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L109) | 109 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.sub_one_chain_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L116) | 116 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrol_floor_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L145) | 145 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_max_overcontrol_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L152) | 152 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_calibrated_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L170) | 170 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_slot_agreement_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L180) | 180 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_reserve_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L190) | 190 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L208) | 208 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L220) | 220 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_dynamics_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L246) | 246 |
-| [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evc_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L251) | 251 |
-
-Definitions and types:
-
-- `structure` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.PBWMState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L37) (L37)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.pbwmViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L47) (L47)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysOpenDistractorStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L56) (L56)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.alwaysLatchedShiftStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L69) (L69)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L83) (L83)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.selectivePBWMOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L92) (L92)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L102) (L102)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.overcontrolOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L105) (L105)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.evcCalibratedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L167) (L167)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.taskSlotObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L174) (L174)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCTaskAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L175) (L175)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.calibratedSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L177) (L177)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.burntOutSeed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L178) (L178)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.foreverViablePBWM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L203) (L203)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.goodPBWMTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L204) (L204)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.lateCollapsePBWMTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L205) (L205)
-- `def` [NeuroExecutiveAllostasis.ExecutiveGatingEVC.EVCDynamicsLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/ExecutiveGatingEVC.lean#L244) (L244)
-
-</details>
-
-<a id="module-e23d40d30f29"></a>
-
-<details>
-<summary>FunctionalArchitectureBounds.lean — 28 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean) · [Theory](../../topics/NEURO-BOUNDARY-BRIDGES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuroBoundaryBridges.DualTraceExtinction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_low_threshold_noise_flood](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L58) | 58 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_high_threshold_alarm_drop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L77) | 77 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.gnw_calibrated_ignition_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L101) | 101 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.local_coordination_without_global_ignition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L139) | 139 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.hot_first_order_decoupled_from_meta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L158) | 158 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.hot_bounded_meta_rescues_vs_unbounded_tower_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L168) | 168 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.coupled_is_irreducible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L196) | 196 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.high_integration_cascading_collapse_vs_modular_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L210) | 210 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_profile_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L230) | 230 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_architecture_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L238) | 238 |
-| [NeuroBoundaryBridges.FunctionalArchitectureBounds.functional_arch_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L257) | 257 |
-
-Definitions and types:
-
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.gnwStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L50) (L50)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.gnwOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L54) (L54)
-- `structure` [NeuroBoundaryBridges.FunctionalArchitectureBounds.LocalCoordState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L122) (L122)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.localCoordStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L129) (L129)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.localCoordProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L132) (L132)
-- `structure` [NeuroBoundaryBridges.FunctionalArchitectureBounds.HOTSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L149) (L149)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.hotCalibrated](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L153) (L153)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.hotBlindMeta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L154) (L154)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.towerReserveLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L165) (L165)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.TwoModState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L183) (L183)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.coupledIrreducibleStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L186) (L186)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.modularResidualStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L190) (L190)
-- `structure` [NeuroBoundaryBridges.FunctionalArchitectureBounds.FunctionalArchProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L218) (L218)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.ArchEvalLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L226) (L226)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.archTraceSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L247) (L247)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.goodArchTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L250) (L250)
-- `def` [NeuroBoundaryBridges.FunctionalArchitectureBounds.cascadeAfterTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/FunctionalArchitectureBounds.lean#L252) (L252)
-
-</details>
-
-<a id="module-e8fe4b1ab368"></a>
-
-<details>
-<summary>InteroceptiveAllostasis.lean — 40 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean) · [Theory](../../topics/NEURO-EXECUTIVE-ALLOSTASIS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Viability`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `NeuroBoundaryBridges.DualTraceExtinction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.le_add_right_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L48) | 48 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_two_sub_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L61) | 61 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.flr_add_four_sub_three](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L63) | 63 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactive_homeostasis_lags_and_breaches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L65) | 65 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictive_allostasis_survives_spike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L76) | 76 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_wear_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L91) | 91 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecovered_cap_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L99) | 99 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.chronic_allostatic_load_exceeds_cap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L106) | 106 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycle_net_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L124) | 124 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.duty_cycled_allostasis_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L132) | 132 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_reserve_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L148) | 148 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.sub_one_chain_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L155) | 155 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_floor_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L184) | 184 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyper_anticipatory_false_alarms_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L191) | 191 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_obs_agreement_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L212) | 212 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_wear_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L223) | 223 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace_unsafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L241) | 241 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_prefix_undecided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L253) | 253 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_law_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L279) | 279 |
-| [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasis_eval_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L284) | 284 |
-
-Definitions and types:
-
-- `structure` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L37) (L37)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.allostasisViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L45) (L45)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.reactiveSpikeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L54) (L54)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.predictiveSpikeStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L58) (L58)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L84) (L84)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.unrecoveredLoadOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L87) (L87)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.workPhaseStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L115) (L115)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.restRecoveryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L118) (L118)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.fullDutyCycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L121) (L121)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.dutyCycleOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L128) (L128)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L141) (L141)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.hyperAnticipatoryOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L144) (L144)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.behaviorReserveObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L206) (L206)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisObsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L207) (L207)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.healthyAllostasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L209) (L209)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.wornOutAllostasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L210) (L210)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.foreverViableAllostasis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L236) (L236)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.goodAllostasisTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L237) (L237)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.lateWearCollapseTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L238) (L238)
-- `def` [NeuroExecutiveAllostasis.InteroceptiveAllostasis.AllostasisLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/neuro-boundary-bridges/NeuroBoundaryBridges/InteroceptiveAllostasis.lean#L277) (L277)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.xorParity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L41) (L41)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.boolCond](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L45) (L45)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.natBeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L49) (L49)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.flipBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L81) (L81)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.DependsOnlyOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L130) (L130)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.restrictList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L160) (L160)
+- `structure` [NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbArithSeparationModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L207) (L207)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.arithVpNeVnpLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L213) (L213)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.sampleArithModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L216) (L216)
+- `structure` [NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbSubexpSatModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L227) (L227)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.subexpSatLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L233) (L233)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.sampleSubexpModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L236) (L236)
+- `structure` [NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbShallowParityModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L254) (L254)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.shallowQacParityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L264) (L264)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.constFalsePredictor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L267) (L267)
+- `def` [NativeStructuralBridges.LocalityAndComplexityFirewalls.sampleShallowParityModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean#L272) (L272)
 
 </details>
 

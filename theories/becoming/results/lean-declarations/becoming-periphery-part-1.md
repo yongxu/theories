@@ -3070,6 +3070,36 @@ Definitions and types:
 
 </details>
 
+<a id="module-6231eb8c7510"></a>
+
+<details>
+<summary>BecomingPalomarFacade.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean) · [Theory](../../topics/EXTERNAL-AI-FORMAL-PROOFS-2026.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean`
+
+Imports: `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.Diagonal`, `Becoming.FinitePrefixFirewall`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BecomingPalomar.p1_fiberSplit_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L24) | 24 |
+| [BecomingPalomar.p1_fiberSplit_map_coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L30) | 30 |
+| [BecomingPalomar.p1_exactSummary_iff_fibers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L36) | 36 |
+| [BecomingPalomar.p2_gfp_step_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L43) | 43 |
+| [BecomingPalomar.p2_cyclic_scale_pair_dissipative_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L48) | 48 |
+| [BecomingPalomar.p2_absorbing_radius_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L67) | 67 |
+| [BecomingPalomar.p3_total_refutes_crossed_relations](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L82) | 82 |
+| [BecomingPalomar.p3_monotone_scalar_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L89) | 89 |
+| [BecomingPalomar.p4_gap_unsaid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L98) | 98 |
+| [BecomingPalomar.p4_unfolds_never_returns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L103) | 103 |
+| [BecomingPalomar.bp_finite_prefix_sound_monitor_passes_bad](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L111) | 111 |
+| [BecomingPalomar.bp_finite_prefix_agree_refutes_exact_classifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L119) | 119 |
+| [BecomingPalomar.bp_param_indep_cannot_entail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L129) | 129 |
+| [BecomingPalomar.bp_param_indep_cannot_entail_dep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean#L135) | 135 |
+
+</details>
+
 <a id="module-276654d59928"></a>
 
 <details>
