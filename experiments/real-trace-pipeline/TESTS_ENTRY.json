@@ -1,0 +1,11 @@
+{
+  "id": "RTP1",
+  "title": "F5 minimal real-trace extractors (Checks #1-#11 + daoli), hardened Modal runner kit, and Wave 1 offline replay",
+  "thesis": "none named",
+  "class": "passed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/real-trace-pipeline/RESULTS.md",
+  "plain": "Built pure-stdlib -B -O-safe real-trace extractors (extract_llm_probe_trace, extract_multiturn_agent_provenance) and hardened Modal runner helpers (sanitize_pure_json stripping TorchVersion str subclasses, atomic freeze-keyed ShardCache, BudgetGuard, FreezeLock) without modifying Lean or daoli core modules. Offline replay over all 4 Wave 1 GPU JSON reports preserved all 15 PASS and 8 DEFEATED verdicts verbatim while failing closed on unobserved governance/AirGapCut channels, and multi-turn provenance trajectories separated guarded isolated runs (GUARDED) from tainted write-closure capture (Check #11 OBSTRUCTED) and unreserved K=8 crowding (Check #10 OBSTRUCTED).",
+  "quote": "8 / 8 unit tests + 4 Wave 1 offline replays OK (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}
