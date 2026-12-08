@@ -15,9 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-08",
-   "english": "0cfa8156073d79983f665b8bb8ef7bb153b6adedb9b19620ac9101b37e2bacba",
-   "chinese": "2fb382e572afa202ff2e85e544cc1d774151ba48f9f3fa501826fd8feb284aff",
-   "english_commit": "3ccb69ce36"
+   "english": "76fda4f8bb9ec92e5c643788ae1e432f3320688641f8e013ca830d2e3f904127",
+   "chinese": "7fe040af81c946cdf46013ebb3d582603e7ec789c07fb67c7d8436a453e2f158",
+   "english_commit": "d74716289a"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
