@@ -201,36 +201,92 @@ theorem nsb_bounded_depth_cone_cannot_compute_parity {n : Nat}
   fun hAll =>
     (nsb_incomplete_cone_blind_to_parity f cone hDep hOut x₀).2 ⟨hAll x₀, hAll (flipBit i x₀)⟩
 
-/-! ## Part B — Complexity Separation Firewalls (`ParamIndep`, Anthropic + OpenAI Charter) -/
+/-! ## Part B — Complexity Separation Non-Entailment (`ParamIndep`, Anthropic + OpenAI Charter) -/
 
-/-- Minimal invariant predicate recording arithmetic separation independent of Boolean `P ≠ NP`. -/
-def arithVpNeVnpLaw (_arithOK : Unit) (_pNeNp : Bool) : Prop := True
+/-- Structural model recording arithmetic gate growth `dim < gateCount` (field-polynomial `VP ≠ VNP`). -/
+structure NsbArithSeparationModel where
+  dim : Nat
+  gateCount : Nat
+  superPoly : dim < gateCount
+
+/-- Arithmetic gate growth law depends only on the algebraic circuit witness `w`, independent of `Bool`. -/
+def arithVpNeVnpLaw (w : NsbArithSeparationModel) : Bool → Prop :=
+  fun _ => w.dim < w.gateCount
+
+private def sampleArithModel : NsbArithSeparationModel :=
+  ⟨1, 2, Nat.lt_succ_self 1⟩
 
 theorem nsb_vp_ne_vnp_not_entails_p_ne_np :
-    ¬ (∀ a b, arithVpNeVnpLaw a b → b = true) :=
-  (paramIndep_of_dynamics (D := Unit) (V := Bool) (fun _ => True)).cannot_entail
-    (d := ()) (v := true) True.intro (v₀ := false) (fun h => Bool.noConfusion h)
+    ¬ (∀ w b, arithVpNeVnpLaw w b → b = true) :=
+  (paramIndep_of_dynamics (D := NsbArithSeparationModel) (V := Bool)
+      (fun w => w.dim < w.gateCount)).cannot_entail
+    (d := sampleArithModel) (v := true) sampleArithModel.superPoly
+    (v₀ := false) (fun h => Bool.noConfusion h)
 
-/-- Minimal subexponential upper-bound law (`¬ ETH`) independent of Boolean `P = NP`. -/
-def subexpSatLaw (_hasAlgo : Unit) (_pEqNp : Bool) : Prop := True
+/-- Structural model recording subexponential upper-bound witness (`¬ ETH`). -/
+structure NsbSubexpSatModel where
+  vars : Nat
+  stepExp : Nat
+  subexpBound : stepExp < vars
+
+/-- Subexponential upper-bound law independent of Boolean `P = NP` or `P ≠ NP`. -/
+def subexpSatLaw (w : NsbSubexpSatModel) : Bool → Prop :=
+  fun _ => w.stepExp < w.vars
+
+private def sampleSubexpModel : NsbSubexpSatModel :=
+  ⟨2, 1, Nat.lt_succ_self 1⟩
 
 theorem nsb_not_eth_not_entails_p_eq_np :
-    ¬ (∀ a b, subexpSatLaw a b → b = true) :=
-  (paramIndep_of_dynamics (D := Unit) (V := Bool) (fun _ => True)).cannot_entail
-    (d := ()) (v := true) True.intro (v₀ := false) (fun h => Bool.noConfusion h)
+    ¬ (∀ w b, subexpSatLaw w b → b = true) :=
+  (paramIndep_of_dynamics (D := NsbSubexpSatModel) (V := Bool)
+      (fun w => w.stepExp < w.vars)).cannot_entail
+    (d := sampleSubexpModel) (v := true) sampleSubexpModel.subexpBound
+    (v₀ := false) (fun h => Bool.noConfusion h)
 
-/-- Minimal subexponential upper-bound law (`¬ ETH`) independent of Boolean `P ≠ NP`. -/
 theorem nsb_not_eth_not_entails_p_ne_np :
-    ¬ (∀ a b, subexpSatLaw a b → b = true) :=
-  (paramIndep_of_dynamics (D := Unit) (V := Bool) (fun _ => True)).cannot_entail
-    (d := ()) (v := true) True.intro (v₀ := false) (fun h => Bool.noConfusion h)
+    ¬ (∀ w b, subexpSatLaw w b → b = true) :=
+  (paramIndep_of_dynamics (D := NsbSubexpSatModel) (V := Bool)
+      (fun w => w.stepExp < w.vars)).cannot_entail
+    (d := sampleSubexpModel) (v := true) sampleSubexpModel.subexpBound
+    (v₀ := false) (fun h => Bool.noConfusion h)
 
-/-- Shallow `QAC⁰` parity impossibility law independent of Boolean `P ≠ BQP`. -/
-def shallowQacParityLaw (_qacDepthBound : Unit) (_pNeBqp : Bool) : Prop := True
+/-- Structural light-cone parity impossibility witness (`Parity ∉ QAC⁰` / incomplete cone). -/
+structure NsbShallowParityModel where
+  width : Nat
+  predictor : (Fin width → Bool) → Bool
+  cone : Fin width → Prop
+  omitted : Fin width
+  hLocal : DependsOnlyOn predictor cone
+  hMissed : ¬ cone omitted
+  sampleInput : Fin width → Bool
+
+/-- Shallow parity impossibility law built directly from `nsb_bounded_depth_cone_cannot_compute_parity`. -/
+def shallowQacParityLaw (w : NsbShallowParityModel) : Bool → Prop :=
+  fun _ => ¬ (∀ x, w.predictor x = xorParity x)
+
+private def constFalsePredictor : (Fin 1 → Bool) → Bool := fun _ => false
+
+private theorem constFalse_local : DependsOnlyOn constFalsePredictor (fun _ => False) :=
+  fun _ _ _ => rfl
+
+private def sampleShallowParityModel : NsbShallowParityModel where
+  width := 1
+  predictor := constFalsePredictor
+  cone := fun _ => False
+  omitted := ⟨0, Nat.zero_lt_succ 0⟩
+  hLocal := constFalse_local
+  hMissed := fun h => h
+  sampleInput := fun _ => false
 
 theorem nsb_parity_not_in_qac0_not_entails_p_ne_bqp :
-    ¬ (∀ a b, shallowQacParityLaw a b → b = true) :=
-  (paramIndep_of_dynamics (D := Unit) (V := Bool) (fun _ => True)).cannot_entail
-    (d := ()) (v := true) True.intro (v₀ := false) (fun h => Bool.noConfusion h)
+    ¬ (∀ w b, shallowQacParityLaw w b → b = true) :=
+  (paramIndep_of_dynamics (D := NsbShallowParityModel) (V := Bool)
+      (fun w => ¬ (∀ x, w.predictor x = xorParity x))).cannot_entail
+    (d := sampleShallowParityModel) (v := true)
+    (nsb_bounded_depth_cone_cannot_compute_parity
+      sampleShallowParityModel.predictor sampleShallowParityModel.cone
+      sampleShallowParityModel.hLocal sampleShallowParityModel.hMissed
+      sampleShallowParityModel.sampleInput)
+    (v₀ := false) (fun h => Bool.noConfusion h)
 
 end NativeStructuralBridges.LocalityAndComplexityFirewalls

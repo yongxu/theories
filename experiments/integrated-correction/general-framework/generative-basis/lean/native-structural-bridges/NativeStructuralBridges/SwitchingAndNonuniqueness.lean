@@ -153,18 +153,23 @@ def capRun : Nat → BranchState
   | 0 => .initState
   | _ + 1 => .capBranch
 
+/-- Admissibility invariant requiring valid steps, conserved quantity, and monotone storage. -/
+def AdmissibleConservedRun (r : Nat → BranchState) : Prop :=
+  ∀ t, branchComponent.step (r t) () (r (t + 1)) ∧
+    branchConserved (r (t + 1)) = branchConserved (r t) ∧
+    branchComponent.storage (r (t + 1)) ≤ branchComponent.storage (r t)
+
+/-- Bundled witness of two admissible conserved-dissipative runs diverging from `Init`. -/
+structure NsbDivergentConservedRuns : Prop where
+  initEq : coreRun 0 = capRun 0
+  coreAdmissible : AdmissibleConservedRun coreRun
+  capAdmissible : AdmissibleConservedRun capRun
+  splitAtOne : coreRun 1 ≠ capRun 1
+
 /-- **Two Admissible Runs Diverge (`nsb_two_admissible_runs_diverge`, `0` axioms):**
 Both `coreRun` and `capRun` share `Init` at `t = 0`, conserve `branchConserved` everywhere, obey
 strict dissipative storage monotonicity (`storage (t + 1) ≤ storage t`), yet diverge (`coreRun 1 ≠ capRun 1`). -/
-theorem nsb_two_admissible_runs_diverge :
-    coreRun 0 = capRun 0 ∧
-    (∀ t, branchComponent.step (coreRun t) () (coreRun (t + 1)) ∧
-          branchConserved (coreRun (t + 1)) = branchConserved (coreRun t) ∧
-          branchComponent.storage (coreRun (t + 1)) ≤ branchComponent.storage (coreRun t)) ∧
-    (∀ t, branchComponent.step (capRun t) () (capRun (t + 1)) ∧
-          branchConserved (capRun (t + 1)) = branchConserved (capRun t) ∧
-          branchComponent.storage (capRun (t + 1)) ≤ branchComponent.storage (capRun t)) ∧
-    coreRun 1 ≠ capRun 1 :=
+theorem nsb_two_admissible_runs_diverge : NsbDivergentConservedRuns :=
   ⟨rfl,
    fun t => match t with
      | 0 => ⟨Or.inl rfl, rfl, Nat.le_of_lt (by decide)⟩
@@ -185,6 +190,6 @@ theorem nsb_dissipative_conservation_not_unique :
       F 1 = G 1) := by
   intro hUniq
   have h1 := nsb_two_admissible_runs_diverge
-  exact h1.2.2.2 (hUniq coreRun capRun h1.1 (fun t => (h1.2.1 t).1) (fun t => (h1.2.2.1 t).1))
+  exact h1.splitAtOne (hUniq coreRun capRun h1.initEq (fun t => (h1.coreAdmissible t).1) (fun t => (h1.capAdmissible t).1))
 
 end NativeStructuralBridges.SwitchingAndNonuniqueness

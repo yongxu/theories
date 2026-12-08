@@ -18,8 +18,8 @@ Rather than importing incompatible upstream `Mathlib` / Lean `v4.33`–`v4.34` p
    - `nsb_xorParity_flipBit`, `nsb_incomplete_cone_blind_to_parity`, `nsb_incomplete_cone_fiber_split`, `nsb_bounded_depth_cone_cannot_compute_parity`, `nsb_vp_ne_vnp_not_entails_p_ne_np`, `nsb_not_eth_not_entails_p_eq_np`, `nsb_not_eth_not_entails_p_ne_np`, `nsb_parity_not_in_qac0_not_entails_p_ne_bqp`.
 6. [`NativeStructuralBridges/LimitSubspaceAndTruncation.lean`](NativeStructuralBridges/LimitSubspaceAndTruncation.lean) *(Anthropic `ISP` + OpenAI Family 298 mechanisms)*
    - `nsb_finite_stage_has_nontrivial_invariant`, `nsb_bilateral_limit_no_nontrivial_biinvariant`, `nsb_finite_truncation_blind_to_full_invariant`.
-7. [`NativeStructuralBridges.lean`](NativeStructuralBridges.lean) *(Root unified bundle + dual firewall)*
-   - `nsb_all_six_native_structural_pillars`, `nsb_dual_firewall_guard`.
+7. [`NativeStructuralBridges.lean`](NativeStructuralBridges.lean) *(Root unified bundle + dual guard)*
+   - `nsb_all_six_native_structural_pillars`, `nsb_dual_nonentailment_guard`.
 
 ## Rule 2 Scope & Epistemic Boundaries (`L1-discrete`, `验 ⊭`, `独 ⊭`)
 

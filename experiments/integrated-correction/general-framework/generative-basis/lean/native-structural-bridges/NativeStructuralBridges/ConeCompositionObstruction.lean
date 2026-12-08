@@ -91,16 +91,19 @@ theorem nsb_anti_diag_non_product_range :
     try (rw [huF, hvT] at hFT; exact Bool.noConfusion hFT)
     try (rw [huF, hvF] at hFF; exact Bool.noConfusion hFF)
 
+/-- Countermodel bundling a relaxed generator whose self-square leaves entanglement breaking. -/
+structure NsbRelaxedSquareCountermodel (Θ : ToyChannel) : Prop where
+  thetaRelaxed : toyChannelFrame.IsRelaxed Θ
+  squareRelaxed : toyChannelFrame.IsRelaxed (toyChannelFrame.comp Θ Θ)
+  thetaEntBreak : toyChannelFrame.IsEntanglementBreaking Θ
+  squareNotEntBreak : ¬ toyChannelFrame.IsEntanglementBreaking (toyChannelFrame.comp Θ Θ)
+
 /-- **Relaxed Self-Composition Obstruction (`nsb_relaxed_square_not_entanglement_breaking`, `0` axioms):**
 In `toyChannelFrame`, `Θ := .relaxedGenerator` satisfies both `IsRelaxed Θ` and
 `IsRelaxed (Θ ∘ Θ)` as well as `IsEntanglementBreaking Θ`, yet `¬ IsEntanglementBreaking (Θ ∘ Θ)`. -/
 theorem nsb_relaxed_square_not_entanglement_breaking :
-    ∃ Θ : ToyChannel,
-      toyChannelFrame.IsRelaxed Θ ∧
-      toyChannelFrame.IsRelaxed (toyChannelFrame.comp Θ Θ) ∧
-      toyChannelFrame.IsEntanglementBreaking Θ ∧
-      ¬ toyChannelFrame.IsEntanglementBreaking (toyChannelFrame.comp Θ Θ) :=
-  ⟨.relaxedGenerator, True.intro, True.intro, True.intro, fun h => h⟩
+    ∃ Θ : ToyChannel, NsbRelaxedSquareCountermodel Θ :=
+  ⟨.relaxedGenerator, ⟨True.intro, True.intro, True.intro, fun h => h⟩⟩
 
 /-- **Outer Relaxation Cone Splits Against Entanglement-Breaking (`nsb_relaxed_cone_fiber_split`, `0` axioms):**
 Grouping maps by their `IsRelaxed` boolean tag merges `ebMap` with `entangledSquare`, yielding a
@@ -108,7 +111,7 @@ constructive `FiberSplit` for `IsEntanglementBreaking` and refuting every `IsRel
 theorem nsb_relaxed_cone_fiber_split :
     FiberSplit (fun (_ : ToyChannel) => true) toyChannelFrame.IsEntanglementBreaking ∧
     ∀ cert : ToyChannel → Prop,
-      Closed (fun (_x _y : ToyChannel) => (true : Bool) = true) cert →
+      Closed (fun (_ _ : ToyChannel) => (true : Bool) = true) cert →
       ¬ ((∀ x, toyChannelFrame.IsEntanglementBreaking x → cert x) ∧
          (∀ x, cert x → toyChannelFrame.IsEntanglementBreaking x)) :=
   have hSplit : FiberSplit (fun (_ : ToyChannel) => true) toyChannelFrame.IsEntanglementBreaking :=
@@ -146,7 +149,7 @@ theorem nsb_overloaded_sign_constraints_unsat :
 Comparing satisfiable 2-pattern load against overloaded 3-pattern load under the constant scalar
 dimension tag `1` yields a `FiberSplit` for joint satisfiability. -/
 theorem nsb_slack_regime_fiber_split :
-    FiberSplit (fun (_hasSlack : Bool) => (1 : Nat))
+    FiberSplit (fun (_ : Bool) => (1 : Nat))
       (fun hasSlack => if hasSlack then (∃ w : Bool, w = true) else (∃ w : Bool, ∀ c : Fin 3, overloadedCheck c w = true)) :=
   ⟨true, false, rfl, ⟨true, rfl⟩, fun ⟨w, hAll⟩ =>
     match nsb_overloaded_sign_constraints_unsat w with

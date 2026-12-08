@@ -112,6 +112,15 @@ theorem nsb_insufficient_horizon_cannot_reach_target {X : Type v} {U : Type w} {
     Nat.not_lt_of_ge
       (nsb_memory_sample_horizon_lower_bound D x u hRun stepCap T target hCap hReach) hShort
 
+/-- Bundled structural consequences of finite-memory quotient splitting (`0` axioms). -/
+structure NsbMemoryQuotientObstruction
+    {S : Type u} {Q : Type v} {W : Type w} {V : Type z}
+    (mem : S → Q) (Target : S → Prop) (val : S → V)
+    (reads : W → V → Prop) (pred : Q → W) (s₁ s₂ : S) (cert : S → Prop) : Prop where
+  split : FiberSplit mem Target
+  noExactCert : ¬ ((∀ s, Target s → cert s) ∧ (∀ s, cert s → Target s))
+  noBothRight : ¬ (reads (pred (mem s₁)) (val s₁) ∧ reads (pred (mem s₂)) (val s₂))
+
 /-- **Noiseless Memory-Quotient Fiber Split (`nsb_noiseless_memory_quotient_fiber_split`, `0` axioms):**
 Even with an exact observation map `obs : S → O`, whenever a persistent-memory summary `mem : S → Q`
 identifies two states `s₁, s₂` that split `Target` and `val`, (1) `FiberSplit mem Target`,
@@ -125,9 +134,7 @@ theorem nsb_noiseless_memory_quotient_fiber_split
     {s₁ s₂ : S} (hMemEq : mem s₁ = mem s₂)
     (hYes : Target s₁) (hNo : ¬ Target s₂) (hDiff : val s₁ ≠ val s₂)
     (cert : S → Prop) (hClosed : Closed (fun x y => mem x = mem y) cert) :
-    FiberSplit mem Target ∧
-    ¬ ((∀ s, Target s → cert s) ∧ (∀ s, cert s → Target s)) ∧
-    ¬ (reads (pred (mem s₁)) (val s₁) ∧ reads (pred (mem s₂)) (val s₂)) :=
+    NsbMemoryQuotientObstruction mem Target val reads pred s₁ s₂ cert :=
   ⟨⟨s₁, s₂, hMemEq, hYes, hNo⟩,
    fiberSplit_refutes_closed_cert ⟨s₁, s₂, hMemEq, hYes, hNo⟩ cert hClosed,
    Becoming.FinitePrefixFirewall.prefix_split_not_both_right hOne pred hMemEq hDiff⟩

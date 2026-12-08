@@ -60,9 +60,7 @@ theorem nsb_noiseless_memory_quotient_fiber_split
     {s₁ s₂ : S} (hMemEq : mem s₁ = mem s₂)
     (hYes : Target s₁) (hNo : ¬ Target s₂) (hDiff : val s₁ ≠ val s₂)
     (cert : S → Prop) (hClosed : Closed (fun x y => mem x = mem y) cert) :
-    FiberSplit mem Target ∧
-    ¬ ((∀ s, Target s → cert s) ∧ (∀ s, cert s → Target s)) ∧
-    ¬ (reads (pred (mem s₁)) (val s₁) ∧ reads (pred (mem s₂)) (val s₂)) := by sorry
+    NsbMemoryQuotientObstruction mem Target val reads pred s₁ s₂ cert := by sorry
 
 /-! ## II. Weak Reversibility & Cyclic Viability Boxes (Family 149) -/
 
@@ -118,16 +116,12 @@ theorem nsb_dissipative_conservation_not_unique :
 /-! ## IV. Cone Squaring & Overloaded Thresholds (Families 272 & 222) -/
 
 theorem nsb_relaxed_square_not_entanglement_breaking :
-    ∃ Θ : ToyChannel,
-      toyChannelFrame.IsRelaxed Θ ∧
-      toyChannelFrame.IsRelaxed (toyChannelFrame.comp Θ Θ) ∧
-      toyChannelFrame.IsEntanglementBreaking Θ ∧
-      ¬ toyChannelFrame.IsEntanglementBreaking (toyChannelFrame.comp Θ Θ) := by sorry
+    ∃ Θ : ToyChannel, NsbRelaxedSquareCountermodel Θ := by sorry
 
 theorem nsb_relaxed_cone_fiber_split :
     FiberSplit (fun (_ : ToyChannel) => true) toyChannelFrame.IsEntanglementBreaking ∧
     ∀ cert : ToyChannel → Prop,
-      Closed (fun (_x _y : ToyChannel) => (true : Bool) = true) cert →
+      Closed (fun (_ _ : ToyChannel) => (true : Bool) = true) cert →
       ¬ ((∀ x, toyChannelFrame.IsEntanglementBreaking x → cert x) ∧
          (∀ x, cert x → toyChannelFrame.IsEntanglementBreaking x)) := by sorry
 
@@ -148,10 +142,10 @@ theorem nsb_bounded_depth_cone_cannot_compute_parity {n : Nat}
     ¬ (∀ x, f x = xorParity x) := by sorry
 
 theorem nsb_vp_ne_vnp_not_entails_p_ne_np :
-    ¬ (∀ a b, arithVpNeVnpLaw a b → b = true) := by sorry
+    ¬ (∀ w b, arithVpNeVnpLaw w b → b = true) := by sorry
 
 theorem nsb_parity_not_in_qac0_not_entails_p_ne_bqp :
-    ¬ (∀ a b, shallowQacParityLaw a b → b = true) := by sorry
+    ¬ (∀ w b, shallowQacParityLaw w b → b = true) := by sorry
 
 /-! ## VI. Infinite-Limit Collapse & Truncation Gap (ISP + Family 298) -/
 
@@ -171,21 +165,9 @@ theorem nsb_finite_truncation_blind_to_full_invariant (m g : Nat) (hg : 1 ≤ g)
 
 /-! ## VII. Root Headline Bundle & Dual Firewall -/
 
-theorem nsb_all_six_native_structural_pillars :
-    (¬ (10 ≤ bitStreamComponent.storage (2 * 3)) ∧
-     ∃ (mem : Fin 3 → Bool) (Target : Fin 3 → Prop), FiberSplit mem Target) ∧
-    (¬ WeaklyReversible drainGraph) ∧
-    (¬ HasPastFutureSwitching coupledCocycleSys ∧ coreRun 1 ≠ capRun 1) ∧
-    (∃ Θ : ToyChannel,
-      toyChannelFrame.IsRelaxed Θ ∧
-      toyChannelFrame.IsRelaxed (toyChannelFrame.comp Θ Θ) ∧
-      ¬ toyChannelFrame.IsEntanglementBreaking (toyChannelFrame.comp Θ Θ)) ∧
-    (∀ w : Bool, ∃ c : Fin 3, overloadedCheck c w = false) ∧
-    (¬ (∀ a b, arithVpNeVnpLaw a b → b = true) ∧
-     ∀ S : BilateralIdx → Prop, (∃ z₀, S z₀) →
-       (∀ z, S z → S (bilateralStep z)) → (∀ z, S (bilateralStep z) → S z) → ∀ z, S z) := by sorry
+theorem nsb_all_six_native_structural_pillars : NsbSixPillarBundle := by sorry
 
-theorem nsb_dual_firewall_guard
+theorem nsb_dual_nonentailment_guard
     {U : Type} {Agree : U → U → Prop} {TailProp : U → Prop} {u₁ u₂ : U}
     (hAgree : Agree u₁ u₂) (hYes : TailProp u₁) (hNo : ¬ TailProp u₂)
     (cert : U → Prop) (hClosed : Closed Agree cert)

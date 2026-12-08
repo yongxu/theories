@@ -66,14 +66,18 @@ def stageShift (n k : Nat) : Nat :=
 theorem stageShift_fixes_top (n : Nat) : stageShift n n = n :=
   congrArg (fun b => match b with | true => n + 1 | false => n) (natBlt_irrefl n)
 
+/-- Witness of a non-empty proper forward-invariant subset inside finite stage `0..n`. -/
+structure NsbStageInvariantWitness (n : Nat) : Prop where
+  subset : Nat → Prop
+  hasMember : ∃ k, k ≤ n ∧ subset k
+  avoidsMember : ∃ k, k ≤ n ∧ ¬ subset k
+  forwardInv : ∀ k, subset k → subset (stageShift n k)
+
 /-- **Every Finite Stage Has a Non-Empty Proper Invariant Subset (`nsb_finite_stage_has_nontrivial_invariant`, `0` axioms):**
 Inside finite window `0..n` for `n ≥ 1`, singleton `{ n }` is non-empty, avoids `0 ≤ n`,
 and is forward-invariant under `stageShift n`. -/
 theorem nsb_finite_stage_has_nontrivial_invariant (n : Nat) (hn : 1 ≤ n) :
-    ∃ S : Nat → Prop,
-      (∃ k, k ≤ n ∧ S k) ∧
-      (∃ k, k ≤ n ∧ ¬ S k) ∧
-      (∀ k, S k → S (stageShift n k)) :=
+    NsbStageInvariantWitness n :=
   ⟨fun k => k = n,
    ⟨n, Nat.le_refl n, rfl⟩,
    ⟨0, Nat.zero_le n, fun h => Nat.ne_of_lt hn h⟩,

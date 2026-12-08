@@ -53,34 +53,37 @@ open NativeStructuralBridges.ConeCompositionObstruction
 open NativeStructuralBridges.LocalityAndComplexityFirewalls
 open NativeStructuralBridges.LimitSubspaceAndTruncation
 
+/-- Structured certificate aggregating all six constructive `0`-axiom bridge witnesses (`0` axioms). -/
+structure NsbSixPillarBundle : Prop where
+  memoryFunnel : ¬ (10 ≤ bitStreamComponent.storage (2 * 3)) ∧
+    ∃ (mem : Fin 3 → Bool) (Target : Fin 3 → Prop), FiberSplit mem Target
+  drainCollapse : ¬ WeaklyReversible drainGraph
+  switchingBlocked : ¬ HasPastFutureSwitching coupledCocycleSys
+  branchDivergence : coreRun 1 ≠ capRun 1
+  coneSquareSplit : ∃ Θ : ToyChannel, NsbRelaxedSquareCountermodel Θ
+  overloadedUnsat : ∀ w : Bool, ∃ c : Fin 3, overloadedCheck c w = false
+  arithNonEntails : ¬ (∀ w b, arithVpNeVnpLaw w b → b = true)
+  limitNoBiinv : ∀ S : BilateralIdx → Prop, (∃ z₀, S z₀) →
+    (∀ z, S z → S (bilateralStep z)) → (∀ z, S (bilateralStep z) → S z) → ∀ z, S z
+
 /-- **Unified Six-Pillar Native Witness (`nsb_all_six_native_structural_pillars`, `0` axioms):**
 Simultaneously certifies all six constructive bridge witnesses across `MemorySampleFunnel`,
 `CyclicPermanence`, `SwitchingAndNonuniqueness`, `ConeCompositionObstruction`,
 `LocalityAndComplexityFirewalls`, and `LimitSubspaceAndTruncation`. -/
-theorem nsb_all_six_native_structural_pillars :
-    (¬ (10 ≤ bitStreamComponent.storage (2 * 3)) ∧
-     ∃ (mem : Fin 3 → Bool) (Target : Fin 3 → Prop), FiberSplit mem Target) ∧
-    (¬ WeaklyReversible drainGraph) ∧
-    (¬ HasPastFutureSwitching coupledCocycleSys ∧ coreRun 1 ≠ capRun 1) ∧
-    (∃ Θ : ToyChannel,
-      toyChannelFrame.IsRelaxed Θ ∧
-      toyChannelFrame.IsRelaxed (toyChannelFrame.comp Θ Θ) ∧
-      ¬ toyChannelFrame.IsEntanglementBreaking (toyChannelFrame.comp Θ Θ)) ∧
-    (∀ w : Bool, ∃ c : Fin 3, overloadedCheck c w = false) ∧
-    (¬ (∀ a b, arithVpNeVnpLaw a b → b = true) ∧
-     ∀ S : BilateralIdx → Prop, (∃ z₀, S z₀) →
-       (∀ z, S z → S (bilateralStep z)) → (∀ z, S (bilateralStep z) → S z) → ∀ z, S z) :=
+theorem nsb_all_six_native_structural_pillars : NsbSixPillarBundle :=
   ⟨nsb_finite_bit_memory_witness,
    nsb_one_way_drain_boundary_collapse.1,
-   ⟨nsb_coupled_cocycle_refutes_switching, nsb_two_admissible_runs_diverge.2.2.2⟩,
-   ⟨.relaxedGenerator, True.intro, True.intro, fun h => h⟩,
+   nsb_coupled_cocycle_refutes_switching,
+   nsb_two_admissible_runs_diverge.splitAtOne,
+   nsb_relaxed_square_not_entanglement_breaking,
    nsb_overloaded_sign_constraints_unsat,
-   ⟨nsb_vp_ne_vnp_not_entails_p_ne_np, nsb_bilateral_limit_no_nontrivial_biinvariant⟩⟩
+   nsb_vp_ne_vnp_not_entails_p_ne_np,
+   nsb_bilateral_limit_no_nontrivial_biinvariant⟩
 
-/-- **Dual Epistemic & Normative Firewall Guard (`nsb_dual_firewall_guard`, `0` axioms):**
-Bundles the finite-prefix indistinguishability firewall (`FinitePrefixFirewall`) and pure-dynamics
-normative non-entailment firewall (`ParamIndep`). -/
-theorem nsb_dual_firewall_guard
+/-- **Dual Epistemic & Normative Non-Entailment Guard (`nsb_dual_nonentailment_guard`, `0` axioms):**
+Bundles the finite-prefix indistinguishability bound (`FinitePrefixFirewall`) and pure-dynamics
+normative non-entailment (`ParamIndep`). -/
+theorem nsb_dual_nonentailment_guard
     {U : Type} {Agree : U → U → Prop} {TailProp : U → Prop} {u₁ u₂ : U}
     (hAgree : Agree u₁ u₂) (hYes : TailProp u₁) (hNo : ¬ TailProp u₂)
     (cert : U → Prop) (hClosed : Closed Agree cert)
