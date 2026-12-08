@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "study": "SW2 Track 4: Low-Dimensional QG Calibration Lab (2+1D CS/BTZ, 1+1D GUE/JT SFF+Page Curve, Interacting 1+1D XXZ QNEC)",
+  "epistemic_note": "Frozen BEFORE writing or running final sweeps per Rule 2. All defeated predictions MUST be preserved verbatim in RESULTS.json and RESULTS.md without retroactive threshold softening.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameters": {
+    "seed": 20261208,
+    "cs_one_body_4gm": [0.0, 0.1, 0.25, 0.45, 0.75],
+    "cs_btz_r_over_l": [0.0, 0.2, 0.5, 1.0],
+    "cs_g_values": [0.05, 0.1, 0.25],
+    "cs_two_body_4gm": 0.22,
+    "cs_two_body_rapidities": [0.0, 0.5, 1.0, 1.5, 2.0, 2.5],
+    "gue_dims": [8, 16, 32],
+    "gue_ensembles": {"8": 40, "16": 30, "32": 20},
+    "gue_page_dims": [16, 32],
+    "xxz_lengths": [6, 8, 10],
+    "xxz_deltas": [0.0, 0.5, 1.0, 2.0],
+    "xxz_J": 1.0,
+    "xxz_wavepacket_theta": 0.35,
+    "xxz_wavepacket_sigma": 1.2,
+    "xxz_qnec_h_scales": [1, 2],
+    "xxz_qnec_tol": 1e-4
+  },
+  "predictions": [
+    {
+      "id": "P_LD_1",
+      "pillar": "cs_1body_and_btz_holonomy_calibration",
+      "claim": "In 2+1D SU(2)/SL(2,R) Chern-Simons gravity, 1-particle conical defect spinor holonomies U_spin(M) = exp(-i*pi*(1 - 4*G*M)*(n . sigma)) match Tr(U_spin) = 2*cos(pi*(1 - 4*G*M)) within 1e-12 across 4*G*M in {0.0, 0.1, 0.25, 0.45, 0.75}; hyperbolic BTZ holonomies U_BTZ(r_+/l) match Tr(U_BTZ) = 2*cosh(2*pi*r_+/l) within 1e-12 across r_+/l in {0.0, 0.2, 0.5, 1.0}, and reconstructed horizon entropy S_BTZ = (l/(4*G))*arccosh(0.5*Tr(U_BTZ)) matches the finite-capacity 1/(4*G) area law 2*pi*r_+/(4*G) within 1e-12 across G in {0.05, 0.1, 0.25}.",
+      "success_criterion": "max_1body_trace_err <= 1e-12 and max_btz_trace_err <= 1e-12 and max_btz_entropy_err <= 1e-12",
+      "defeater": "Any 1-body spinor holonomy trace error > 1e-12, any BTZ hyperbolic trace error > 1e-12, or any 1/(4G) horizon entropy mismatch > 1e-12."
+    },
+    {
+      "id": "P_LD_2",
+      "pillar": "cs_2body_nonadditivity_and_gott_threshold",
+      "claim": "Two boosted equal-mass particles (4*G*m_1 = 4*G*m_2 = 0.22) in Lorentzian SL(2,R) Chern-Simons gravity preserve Abelian mass additivity (|M_eff - (m_1 + m_2)| / (m_1 + m_2) <= 0.05) and remain in the elliptic particle sector (0.5*|Tr(U_tot)| < 1.0) across relative rapidities xi in {0.0, 0.5, 1.0, 1.5, 2.0, 2.5}.",
+      "success_criterion": "max_rel_mass_shift <= 0.05 and max_abs_half_trace < 1.0 across all xi in {0.0, 0.5, 1.0, 1.5, 2.0, 2.5}",
+      "defeater": "Non-Abelian SL(2,R) holonomy composition ([U_1, U_2] != 0) induces a Gott/Deser-Jackiw-'t Hooft super-additive mass shift > 5% and crosses |Tr(U_tot)| > 2 into the hyperbolic sector at large xi (expected honest defeat of naive Abelian additivity)."
+    },
+    {
+      "id": "P_LD_3",
+      "pillar": "gue_jt_sff_slope_dip_ramp_plateau",
+      "claim": "Exact Hermitian Jacobi diagonalization of ensemble-averaged GUE matrices (D in {8, 16, 32} with N_ens = {40, 30, 20}) reproduces the non-perturbative slope -> dip -> ramp -> plateau spectral form factor g(t) = <|Z(it)|^2>/D^2: for every D, g(t) dips strictly below the plateau (g_dip < 0.75 / D), ramps upward to a late-time plateau (t in [3*D, 6*D]) within 25% of 1/D (0.75/D <= g_plateau <= 1.25/D), and exceeds the semiclassical disconnected Bessel decay |J_1(2t)/t|^2 by at least 10x at late times.",
+      "success_criterion": "For all D in {8, 16, 32}: g_dip < 0.75/D and 0.75/D <= g_plateau <= 1.25/D and g_plateau > 10.0 * g_disconnected_late",
+      "defeater": "Absence of a sub-plateau dip, ramp/plateau failing to settle within 25% of 1/D, or late-time SFF failing to exceed 10x the semiclassical disconnected decay."
+    },
+    {
+      "id": "P_LD_4",
+      "pillar": "gue_haar_bipartite_page_curve",
+      "claim": "Mid-spectrum eigenstates of GUE ensembles at D = 2^n (n in {4, 5}, D in {16, 32}) follow the unitary bipartite Page curve across subsystem cuts k in {0, ..., n}: ensemble-averaged S(k) matches Page's exact formula S_Page(2^k, 2^(n-k)) within 0.05 nats at every cut, obeys pure-state symmetry |S(k) - S(n-k)| <= 1e-10, returns to S(n) <= 1e-10, and displays a half-cut Page deficit ln(2^(n//2)) - S(n//2) >= 0.12 nats below naive maximal/Hawking growth.",
+      "success_criterion": "For n in {4, 5}: max_page_formula_err <= 0.05 and max_symmetry_err <= 1e-10 and s_full <= 1e-10 and half_cut_deficit >= 0.12",
+      "defeater": "Any cut deviating from S_Page by > 0.05 nats, cut symmetry breaking > 1e-10, non-zero full-system entropy > 1e-10, or half-cut Page deficit < 0.12 nats."
+    },
+    {
+      "id": "P_LD_5",
+      "pillar": "xxz_mutual_info_chord_metric_critical_vs_gapped",
+      "claim": "In the exact S_z = 0 sector ground state of the 1+1D PBC XXZ spin chain (L in {6, 8, 10}), the emergent mutual-information distance d_MI(i, j) = -ln(min(1, I(i:j)/(2*ln(2)))) correlates strongly with the CFT log-chord distance ln(1 + (L/pi)*sin(pi*|i-j|/L)) at L = 10 (corr_log_chord >= 0.85) across both the critical Luttinger-liquid regime (Delta in {0.0, 0.5, 1.0}) and the gapped Neel phase (Delta = 2.0).",
+      "success_criterion": "At L = 10: corr_log_chord >= 0.85 for all Delta in {0.0, 0.5, 1.0, 2.0}",
+      "defeater": "Staggered 2*k_F oscillations in critical Delta or long-range Neel cat-state mutual information in gapped Delta = 2.0 degrades corr_log_chord below 0.85 at L = 10."
+    },
+    {
+      "id": "P_LD_6",
+      "pillar": "xxz_spatial_qnec_uv_vs_mesoscopic_interacting",
+      "claim": "On a localized right-moving chiral wavepacket state of the interacting 1+1D PBC XXZ chain (L in {8, 10}, Delta in {0.0, 0.5, 1.0}) using the exact Bethe-ansatz spinon velocity v_s(Delta) = (pi/2)*sqrt(1 - Delta^2)/arccos(Delta) (v_s(1) = pi/2), coarse-graining the spatial second difference Delta_h^2 S(x) <= 2*pi*<T_++>_h(x) from UV h = 1 to mesoscopic h = 2 reduces the maximum QNEC residual and satisfies max_resid_fejer(h=2) <= 1e-4 at L = 10 across all critical Delta in {0.0, 0.5, 1.0}.",
+      "success_criterion": "At L = 10 for all Delta in {0.0, 0.5, 1.0}: max_resid_fejer(h=2) <= 1e-4 and max_resid_fejer(h=1) > max_resid_fejer(h=2)",
+      "defeater": "Finite-size L = 10 wrap-around or interacting spinon dispersion nonlinearity leaves max_resid_fejer(h=2) > 1e-4 or prevents residual reduction from h = 1 to h = 2."
+    },
+    {
+      "id": "P_LD_7",
+      "pillar": "xxz_spacetime_null_ray_qnec_and_gapped_breakdown",
+      "claim": "Evaluating the true spacetime null-ray second difference Delta_null^2 S(x, 0) = (S(A(x+1), -1/v_s) - 2*S(A(x), 0) + S(A(x-1), +1/v_s)) / 4 along the counter-propagating null ray v = x + v_s(Delta)*t = const on L = 10 satisfies Fejer-smeared QNEC (max_null_resid_fejer <= 1e-4) across both critical interactions (Delta in {0.0, 0.5, 1.0}) and the gapped Neel phase (Delta = 2.0, using v_s = pi/2).",
+      "success_criterion": "At L = 10 for all Delta in {0.0, 0.5, 1.0, 2.0}: max_null_resid_fejer <= 1e-4",
+      "defeater": "Finite-L lattice dispersion curvature or breakdown of the gapless Luttinger lightcone in the gapped phase Delta = 2.0 causes max_null_resid_fejer > 1e-4."
+    }
+  ]
+}

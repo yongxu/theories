@@ -14734,6 +14734,7 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/ONE-PAGE.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.md",
         "theories/becoming/review/README.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.md",
@@ -14808,6 +14809,7 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/ONE-PAGE.zh.md",
         "theories/becoming/chapters/08-METHOD.md",
+        "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.zh.md",
         "theories/becoming/review/README.zh.md",
         "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md",
         "theories/becoming/topics/ALIGNMENT-FRONTIERS.zh.md",
@@ -15329,6 +15331,7 @@
         "theories/becoming/LIVING-LENSES.md",
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
       ]
     },
@@ -15355,6 +15358,7 @@
         "theories/becoming/LIVING-LENSES.zh.md",
         "theories/becoming/topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.zh.md",
         "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
         "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
@@ -15653,6 +15657,58 @@
         "experiments/narrow-gates-lab/gate_b2_noisy_bgkt_lab.py",
         "experiments/quantum-shallow-advantage-lab/run_bgk_lab.py",
         "experiments/quantum-shallow-advantage-lab/test_bgk_lab.py"
+      ]
+    },
+    "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md": {
+      "title": "Strong Wall 2 Relational Quantum Gravity Dynamics (`SW2` · `MultiObserverQRFGluing`)",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CausalSuperpositionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/LowDimNonPerturbativeCalibration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalBackreactionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SingularityUVPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/sw2-lowdim-qg-calibration-lab/RESULTS.md",
+        "experiments/sw2-lowdim-qg-calibration-lab/preregistered_predictions.json",
+        "experiments/sw2-relational-qg-dynamics-lab/RESULTS.md",
+        "experiments/sw2-relational-qg-dynamics-lab/preregistered_predictions.json",
+        "theories/becoming/KERNEL.md",
+        "theories/becoming/LIVING-LENSES.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.md"
+      ]
+    },
+    "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.zh.md": {
+      "title": "强 Wall 2 代数—关系量子引力动力学（`SW2` · `MultiObserverQRFGluing`）",
+      "local_links": [
+        "README.md",
+        "TESTS.md",
+        "THEWAY.md",
+        "_process/BECOMING-WORKBOARD.md",
+        "_process/DIRECTION.md",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/CausalSuperpositionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/LowDimNonPerturbativeCalibration.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/RelationalBackreactionDynamics.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/MultiObserverQRFGluing/SingularityUVPhaseTransition.lean",
+        "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
+        "experiments/sw2-lowdim-qg-calibration-lab/RESULTS.md",
+        "experiments/sw2-lowdim-qg-calibration-lab/preregistered_predictions.json",
+        "experiments/sw2-relational-qg-dynamics-lab/RESULTS.md",
+        "experiments/sw2-relational-qg-dynamics-lab/preregistered_predictions.json",
+        "theories/becoming/KERNEL.zh.md",
+        "theories/becoming/LIVING-LENSES.zh.md",
+        "theories/becoming/topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.zh.md",
+        "theories/becoming/topics/MULTI-OBSERVER-QRF-GLUING.zh.md",
+        "theories/becoming/topics/RELATIONAL-QG-DYNAMICS-WALL2.md",
+        "theories/becoming/topics/WALL2-QUANTUM-GRAVITY-NOGO.zh.md"
       ]
     },
     "theories/becoming/topics/REMAINING-FORMAL-CLOSURES.md": {
