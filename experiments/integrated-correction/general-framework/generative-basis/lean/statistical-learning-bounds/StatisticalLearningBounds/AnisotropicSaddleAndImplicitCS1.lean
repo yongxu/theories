@@ -19,7 +19,7 @@ import Mathlib.Tactic
 /-!
 # Anisotropic SGD Saddle Escape, Discrete Fokker–Planck, ODE Shadowing & Endogenous Implicit-Bias ↔ `CS1` (`StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1`)
 
-Row `SLB6` (`order: 333`), Layer `L2` (`bridges-domain`, rank 6; Mathlib standard axioms
+Row `SLB6` (`order: 338`), Layer `L2` (`bridges-domain`, rank 6; Mathlib standard axioms
 `{Classical.choice, Quot.sound, propext}` ONLY; zero custom axioms, zero `sorry`, zero `private` /
 `lemma` / `class` / unnamed `instance`).
 
