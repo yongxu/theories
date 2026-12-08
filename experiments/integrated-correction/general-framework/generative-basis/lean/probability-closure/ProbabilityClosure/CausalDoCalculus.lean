@@ -119,20 +119,23 @@ theorem dag_ancStep_fixpoint {n : ℕ} (G : TopoDAG n) (S : Finset (Fin n)) :
   by_contra hne
   have hstrict : ∀ j ≤ n, (dagAncStep G)^[j] S ⊂ (dagAncStep G)^[j + 1] S := by
     intro j hj
-    refine Finset.ssubset_iff_subset_ne.mpr ⟨dag_ancStep_subset G _, ?_⟩
+    rw [Function.iterate_succ_apply' (dagAncStep G) j S]
+    refine Finset.ssubset_iff_subset_ne.mpr ⟨dag_ancStep_subset G ((dagAncStep G)^[j] S), ?_⟩
     intro heq
     have hconst : ∀ m, (dagAncStep G)^[j + m] S = (dagAncStep G)^[j] S := by
       intro m
       induction m with
       | zero => rfl
       | succ m ihm =>
-        rw [Nat.add_succ, Function.iterate_succ_apply', ihm, ← Function.iterate_succ_apply', ← heq]
+        rw [Nat.add_succ, Function.iterate_succ_apply', ihm, ← heq]
     have h1 := hconst (n - j)
     have h2 := hconst (n + 1 - j)
     rw [show j + (n - j) = n by omega] at h1
     rw [show j + (n + 1 - j) = n + 1 by omega] at h2
+    rw [Function.iterate_succ_apply' (dagAncStep G) n S] at h2
     apply hne
-    rw [dagAnc, ← Function.iterate_succ_apply', h2, h1]
+    dsimp only [dagAnc]
+    rw [h2, h1]
   have hcard : ∀ j ≤ n + 1, j ≤ ((dagAncStep G)^[j] S).card := by
     intro j hj
     induction j with
@@ -180,7 +183,7 @@ theorem dag_anc_graph_mono {n : ℕ} {G₁ G₂ : TopoDAG n}
     (hpa : ∀ i, G₁.pa i ⊆ G₂.pa i) (S : Finset (Fin n)) :
     dagAnc G₁ S ⊆ dagAnc G₂ S :=
   dag_anc_min G₁ (dag_subset_anc G₂ S) fun i hi j hj =>
-    dag_pa_mem_anc G₂ S hi (hpa i hj)
+    @dag_pa_mem_anc n G₂ S i j hi (hpa i hj)
 
 theorem dag_anc_union {n : ℕ} (G : TopoDAG n) (S₁ S₂ : Finset (Fin n)) :
     dagAnc G (S₁ ∪ S₂) = dagAnc G S₁ ∪ dagAnc G S₂ := by
@@ -208,7 +211,7 @@ theorem dag_anc_marginal_prod_eq {n : ℕ} {V : Type} [Fintype V]
   | 0, _, a₀ => by
     have hW0 : U ∪ Finset.univ.filter (fun i : Fin n => i.1 < n - 0) = Finset.univ := by
       ext i
-      simp [i.isLt]
+      simp
     rw [hW0]
     have hfilt : Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ Finset.univ, a i = a₀ i) = {a₀} := by
       ext a
@@ -329,7 +332,9 @@ noncomputable def dagJointOfKer {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
     let a₀ : Fin n → V := fun _ => Classical.arbitrary V
     have h := dag_anc_marginal_prod_eq G ker hloc ∅ (fun i hi => absurd hi (Finset.notMem_empty i))
       n (le_refl n) a₀
-    simp only [Finset.empty_union, Nat.sub_self, Nat.not_lt_zero, Finset.filter_False] at h
+    have hfilt0 : Finset.univ.filter (fun i : Fin n => i.1 < 0) = ∅ := by
+      ext i; simp
+    simp only [Finset.empty_union, Nat.sub_self, hfilt0] at h
     simpa using h
 
 /-- Exact ancestral marginalization formula for `dagJointOfKer`: summing over assignments outside
@@ -393,24 +398,91 @@ theorem dag_eventProb_mono {n : ℕ} {V : Type} [Fintype V] [DecidableEq V]
   · exact P.nonneg a
   · exact le_rfl
 
-theorem dag_doDist_restrict_X {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
-    (M : FinDAGSCM n V) (X S : Finset (Fin n)) (val : Fin n → V) :
-    dagEventProb (dagDoDist M X val) (X ∪ S) val = dagEventProb (dagDoDist M X val) S val := by
+theorem dag_mutilateIn_empty {n : ℕ} (G : TopoDAG n) : dagMutilateIn G ∅ = G := by
+  cases G with
+  | mk pa topo =>
+    simp only [dagMutilateIn, Finset.notMem_empty, ↓reduceIte]
+
+theorem dag_jointOfKer_marginal_eq {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : TopoDAG n) (ker : (i : Fin n) → (Fin n → V) → FinDist V)
+    (hloc : ∀ i (a b : Fin n → V), (∀ j ∈ G.pa i, a j = b j) → ker i a = ker i b)
+    (U S : Finset (Fin n)) (hclosed : ∀ i ∈ U, ∀ j ∈ G.pa i, j ∈ U) (hSU : S ⊆ U)
+    (val : Fin n → V) :
+    dagEventProb (dagJointOfKer G ker hloc) S val =
+      ∑ a₀ ∈ Finset.univ.filter (fun a₀ : Fin n → V => (∀ i ∉ U, a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i)),
+        ∏ i ∈ U, (ker i a₀).w (a₀ i) := by
+  let proj : (Fin n → V) → (Fin n → V) := fun a i => if i ∈ U then a i else val i
+  let T := Finset.univ.filter (fun a₀ : Fin n → V => (∀ i ∉ U, a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i))
+  let Sset := Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)
+  dsimp only [dagEventProb]
+  rw [← Finset.sum_filter (p := fun a : Fin n → V => ∀ i ∈ S, a i = val i)]
+  have hfib := Finset.sum_fiberwise Sset proj (fun a => (dagJointOfKer G ker hloc).w a)
+  change ∑ a ∈ Sset, (dagJointOfKer G ker hloc).w a = ∑ a₀ ∈ T, ∏ i ∈ U, (ker i a₀).w (a₀ i)
+  rw [← hfib]
+  have hsubT : T ⊆ Finset.univ := Finset.subset_univ T
+  rw [← Finset.sum_subset hsubT]
+  · refine Finset.sum_congr rfl fun a₀ ha₀ => ?_
+    simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at ha₀
+    have hfilt_eq : Sset.filter (fun a => proj a = a₀) =
+        Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ U, a i = a₀ i) := by
+      ext a
+      simp only [Sset, Finset.mem_filter, Finset.mem_univ, true_and]
+      constructor
+      · rintro ⟨_, hproj⟩ i hiU
+        have h := congr_fun hproj i
+        simpa [proj, hiU] using h
+      · intro haU
+        refine ⟨fun i hiS => ?_, ?_⟩
+        · rw [haU i (hSU hiS)]
+          exact ha₀.2 i hiS
+        · ext i
+          by_cases hiU : i ∈ U
+          · simp [proj, hiU, haU i hiU]
+          · simp [proj, hiU, ha₀.1 i hiU]
+    rw [hfilt_eq]
+    convert dag_jointOfKer_anc_marginal G ker hloc U hclosed a₀
+  · intro j _ hjT
+    refine Finset.sum_eq_zero fun a ha => ?_
+    simp only [Sset, Finset.mem_filter, Finset.mem_univ, true_and] at ha
+    exfalso
+    apply hjT
+    simp only [T, Finset.mem_filter, Finset.mem_univ, true_and, ← ha.2]
+    refine ⟨fun i hiU => if_neg hiU, fun i hiS => ?_⟩
+    by_cases hiU : i ∈ U
+    · simp [proj, hiU, ha.1 i hiS]
+    · simp [proj, hiU]
+
+theorem dag_jointOfKer_restrict_dirac {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (G : TopoDAG n) (ker : (i : Fin n) → (Fin n → V) → FinDist V)
+    (hloc : ∀ i (a b : Fin n → V), (∀ j ∈ G.pa i, a j = b j) → ker i a = ker i b)
+    (X S : Finset (Fin n)) (val : Fin n → V)
+    (hdirac : ∀ i ∈ X, ∀ a, ker i a = diracDist (val i)) :
+    dagEventProb (dagJointOfKer G ker hloc) (X ∪ S) val =
+      dagEventProb (dagJointOfKer G ker hloc) S val := by
   refine Finset.sum_congr rfl fun a _ => ?_
   by_cases haX : ∀ i ∈ X, a i = val i
-  · have hiff : (∀ i ∈ X ∪ S, a i = val i) ↔ (∀ i ∈ S, a i = val i) := by
-      simp [Finset.mem_union, haX]
-    simp [hiff]
+  · have hiff : (∀ i ∈ X ∪ S, a i = val i) ↔ (∀ i ∈ S, a i = val i) :=
+      ⟨fun h i hi => h i (Finset.mem_union_right X hi),
+       fun h i hi => (Finset.mem_union.mp hi).elim (haX i) (h i)⟩
+    exact if_congr hiff rfl rfl
   · rw [if_neg (fun h => haX fun i hi => h i (Finset.mem_union_left S hi))]
     split_ifs with hS
-    · obtain ⟨i₀, hi₀X, hi₀ne⟩ := not_forall.mp haX
-      obtain ⟨hi₀m, hne⟩ := not_imp.mp hi₀ne
-      have hw0 : (dagDoDist M X val).w a = 0 := by
-        dsimp only [dagDoDist, dagJointOfKer]
+    · rw [not_forall] at haX
+      obtain ⟨i₀, hi₀⟩ := haX
+      have hi₀X : i₀ ∈ X := by_contra fun h => hi₀ fun h' => absurd h' h
+      have hne : a i₀ ≠ val i₀ := fun h => hi₀ fun _ => h
+      have hw0 : (dagJointOfKer G ker hloc).w a = 0 := by
+        dsimp only [dagJointOfKer]
         refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-        simp [dagDoKernel, dagDoAssign, hi₀m, diracDist, FiniteProb.diracDist, hne]
+        simp [hdirac i₀ hi₀X a, diracDist, FiniteProb.diracDist, hne]
       exact hw0.symm
     · rfl
+
+theorem dag_doDist_restrict_X {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
+    (M : FinDAGSCM n V) (X S : Finset (Fin n)) (val : Fin n → V) :
+    dagEventProb (dagDoDist M X val) (X ∪ S) val = dagEventProb (dagDoDist M X val) S val :=
+  dag_jointOfKer_restrict_dirac (dagMutilateIn M.dag X) (dagDoKernel M.ker (dagDoAssign X val))
+    (dag_doKernel_local M X val) X S val (fun i hi _ => by simp [dagDoKernel, dagDoAssign, hi])
 
 /-! ## Part 2: D-Separation, Moral-Graph Separation, & Global Markov Factorization -/
 
@@ -509,20 +581,23 @@ theorem dag_moralComp_fixpoint {n : ℕ} (G : TopoDAG n) (U A C : Finset (Fin n)
   by_contra hne
   have hstrict : ∀ j ≤ n, (dagMoralStep G U C)^[j] (A \ C) ⊂ (dagMoralStep G U C)^[j + 1] (A \ C) := by
     intro j hj
-    refine Finset.ssubset_iff_subset_ne.mpr ⟨dag_moralStep_subset G U C _, ?_⟩
+    rw [Function.iterate_succ_apply' (dagMoralStep G U C) j (A \ C)]
+    refine Finset.ssubset_iff_subset_ne.mpr ⟨dag_moralStep_subset G U C ((dagMoralStep G U C)^[j] (A \ C)), ?_⟩
     intro heq
     have hconst : ∀ m, (dagMoralStep G U C)^[j + m] (A \ C) = (dagMoralStep G U C)^[j] (A \ C) := by
       intro m
       induction m with
       | zero => rfl
       | succ m ihm =>
-        rw [Nat.add_succ, Function.iterate_succ_apply', ihm, ← Function.iterate_succ_apply', ← heq]
+        rw [Nat.add_succ, Function.iterate_succ_apply', ihm, ← heq]
     have h1 := hconst (n - j)
     have h2 := hconst (n + 1 - j)
     rw [show j + (n - j) = n by omega] at h1
     rw [show j + (n + 1 - j) = n + 1 by omega] at h2
+    rw [Function.iterate_succ_apply' (dagMoralStep G U C) n (A \ C)] at h2
     apply hne
-    rw [dagMoralComp, ← Function.iterate_succ_apply', h2, h1]
+    dsimp only [dagMoralComp]
+    rw [h2, h1]
   have hcard : ∀ j ≤ n + 1, j ≤ ((dagMoralStep G U C)^[j] (A \ C)).card := by
     intro j hj
     induction j with
@@ -709,12 +784,12 @@ noncomputable def dag_moralPartition {n : ℕ} (G : TopoDAG n) (A B C : Finset (
       · rcases Finset.mem_insert.mp hv with rfl | hv_pa
         · exact Or.inl hu_pa
         · exact Or.inr (Or.inr ⟨i, hiU, hu_pa, hv_pa⟩)
-    exact hvNotBase (dag_moralComp_adj_closed G U A C huBase hvU hvC hadj)
+    exact hvNotBase (dag_moralComp_adj_closed G U A C huBase hvU hvNotC hadj)
   exact
     { U₁ := U₁
       U₂ := U₂
       U₁_base := U₁_base
-      disj := Finset.disjoint_sdiff_self_right
+      disj := Finset.disjoint_left.mpr fun _ h1 h2 => (Finset.mem_sdiff.mp h2).2 h1
       union_eq := Finset.union_sdiff_of_subset (Finset.filter_subset _ _)
       base_sub := hBase_sub
       U₁_closed := by
@@ -749,7 +824,7 @@ noncomputable def dag_moralPartition {n : ℕ} (G : TopoDAG n) (A B C : Finset (
 
 /-- Product factorization of `dagEventProb` across a `MoralPartition` for any subgraph `G'`
 (`∀ i, G'.pa i ⊆ G.pa i`) and local kernel family `ker'` on `G'`. -/
-theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
+theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (G G' : TopoDAG n)
     (ker' : (i : Fin n) → (Fin n → V) → FinDist V)
     (hloc' : ∀ i (a b : Fin n → V), (∀ j ∈ G'.pa i, a j = b j) → ker' i a = ker' i b)
@@ -770,53 +845,11 @@ theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [No
   let U := dagAnc G (A ∪ B ∪ C)
   have hU_closed : ∀ i ∈ U, ∀ j ∈ G'.pa i, j ∈ U :=
     fun i hi j hj => dag_pa_mem_anc G _ hi (hpa_sub i hj)
-  let proj : (Fin n → V) → (Fin n → V) := fun a i => if i ∈ U then a i else val i
   let T := Finset.univ.filter (fun a₀ : Fin n → V => (∀ i ∉ U, a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i))
   have hsum_all :
       dagEventProb (dagJointOfKer G' ker' hloc') S val =
-        ∑ a ∈ T, ∏ i ∈ U, (ker' i a).w (a i) := by
-    dsimp only [dagEventProb]
-    rw [← Finset.sum_filter (p := fun a : Fin n → V => ∀ i ∈ S, a i = val i)]
-    have hfib := Finset.sum_fiberwise
-      (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i))
-      proj (fun a => (dagJointOfKer G' ker' hloc').w a)
-    have himg : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).image proj = T := by
-      ext a₀
-      simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, T]
-      constructor
-      · rintro ⟨a, haS, rfl⟩
-        refine ⟨fun i hi => if_neg hi, fun i hiS => ?_⟩
-        by_cases hiU : i ∈ U
-        · simp [proj, hiU, haS i hiS]
-        · simp [proj, hiU]
-      · rintro ⟨haU, haS⟩
-        refine ⟨a₀, haS, ?_⟩
-        ext i
-        by_cases hiU : i ∈ U
-        · simp [proj, hiU]
-        · simp [proj, hiU, haU i hiU]
-    rw [← hfib, himg]
-    refine Finset.sum_congr rfl fun a₀ ha₀ => ?_
-    simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at ha₀
-    have hfilt_eq : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).filter
-        (fun a => proj a = a₀) =
-        Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ U, a i = a₀ i) := by
-      ext a
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      constructor
-      · rintro ⟨_, hproj⟩ i hiU
-        have h := congr_fun hproj i
-        simpa [proj, hiU] using h
-      · intro haU
-        refine ⟨fun i hiS => ?_, ?_⟩
-        · rw [haU i (hSU hiS)]
-          exact ha₀.2 i hiS
-        · ext i
-          by_cases hiU : i ∈ U
-          · simp [proj, hiU, haU i hiU]
-          · simp [proj, hiU, ha₀.1 i hiU]
-    rw [hfilt_eq]
-    exact dag_jointOfKer_anc_marginal G' ker' hloc' U hU_closed a₀
+        ∑ a ∈ T, ∏ i ∈ U, (ker' i a).w (a i) :=
+    dag_jointOfKer_marginal_eq G' ker' hloc' U S hU_closed hSU val
   let T₁ := Finset.univ.filter (fun a₁ : Fin n → V =>
       (∀ i ∉ mp.U₁_base, a₁ i = val i) ∧ (∀ i ∈ S₁, a₁ i = val i))
   let T₂ := Finset.univ.filter (fun a₂ : Fin n → V =>
@@ -827,7 +860,6 @@ theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [No
         (∑ a₂ ∈ T₂, ∏ i ∈ mp.U₂, (ker' i a₂).w (a₂ i)) =
       ∑ p ∈ T₁ ×ˢ T₂,
         (∏ i ∈ mp.U₁, (ker' i p.1).w (p.1 i)) * (∏ i ∈ mp.U₂, (ker' i p.2).w (p.2 i)) := by
-    rw [Finset.sum_product']
     calc (∑ a₁ ∈ T₁, ∏ i ∈ mp.U₁, (ker' i a₁).w (a₁ i)) *
           (∑ a₂ ∈ T₂, ∏ i ∈ mp.U₂, (ker' i a₂).w (a₂ i))
         = ∑ a₁ ∈ T₁, (∏ i ∈ mp.U₁, (ker' i a₁).w (a₁ i)) *
@@ -835,6 +867,10 @@ theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [No
       _ = ∑ a₁ ∈ T₁, ∑ a₂ ∈ T₂,
             (∏ i ∈ mp.U₁, (ker' i a₁).w (a₁ i)) * (∏ i ∈ mp.U₂, (ker' i a₂).w (a₂ i)) :=
           Finset.sum_congr rfl fun a₁ _ => Finset.mul_sum _ _ _
+      _ = ∑ p ∈ T₁ ×ˢ T₂,
+            (∏ i ∈ mp.U₁, (ker' i p.1).w (p.1 i)) * (∏ i ∈ mp.U₂, (ker' i p.2).w (p.2 i)) :=
+          (Finset.sum_product' (s := T₁) (t := T₂) (f := fun a₁ a₂ =>
+            (∏ i ∈ mp.U₁, (ker' i a₁).w (a₁ i)) * (∏ i ∈ mp.U₂, (ker' i a₂).w (a₂ i)))).symm
   rw [hsum_all]
   change (∑ a ∈ T, ∏ i ∈ U, (ker' i a).w (a i)) =
     (∑ a₁ ∈ T₁, ∏ i ∈ mp.U₁, (ker' i a₁).w (a₁ i)) *
@@ -911,6 +947,7 @@ theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [No
     have hsplit : ∏ i ∈ U, (ker' i (dagSplice mp.U₁_base a₁ a₂)).w ((dagSplice mp.U₁_base a₁ a₂) i) =
         (∏ i ∈ mp.U₁, (ker' i (dagSplice mp.U₁_base a₁ a₂)).w ((dagSplice mp.U₁_base a₁ a₂) i)) *
         (∏ i ∈ mp.U₂, (ker' i (dagSplice mp.U₁_base a₁ a₂)).w ((dagSplice mp.U₁_base a₁ a₂) i)) := by
+      dsimp only [U]
       rw [← mp.union_eq, Finset.prod_union mp.disj]
     rw [hsplit]
     congr 1
@@ -952,7 +989,7 @@ theorem dag_moralPartition_eventProb_sub_eq {n : ℕ} {V : Type} [Fintype V] [No
 
 /-- **Global Markov Conditional Independence (`dag_moralSep_factor`):**
 Moral separation in the ancestral subgraph implies `P(A, B, C) * P(C) = P(A, C) * P(B, C)`. -/
-theorem dag_moralSep_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
+theorem dag_moralSep_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : TopoDAG n) (ker : (i : Fin n) → (Fin n → V) → FinDist V)
     (hloc : ∀ i (a b : Fin n → V), (∀ j ∈ G.pa i, a j = b j) → ker i a = ker i b)
     (A B C : Finset (Fin n)) (hsep : dagMoralSep G A B C) (val : Fin n → V) :
@@ -971,12 +1008,12 @@ theorem dag_moralSep_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
       ext i; simp only [Finset.mem_union]; tauto)
   have hAC := dag_moralPartition_eventProb_sub_eq G G ker hloc (fun _ => Finset.Subset.rfl)
     A B C mp val (A ∪ C) (A ∪ C) ∅
-    (hU_sub _ (by intro i hi; simp_all)) Finset.subset_union_right hAC_sub (Finset.empty_subset _)
-    (Finset.union_empty _).symm
+    (hU_sub _ (fun i hi => by simp only [Finset.mem_union] at hi ⊢; tauto))
+    Finset.subset_union_right hAC_sub (Finset.empty_subset _) (Finset.union_empty _).symm
   have hBC := dag_moralPartition_eventProb_sub_eq G G ker hloc (fun _ => Finset.Subset.rfl)
     A B C mp val (B ∪ C) C B
-    (hU_sub _ (by intro i hi; simp_all)) Finset.subset_union_right hC_sub mp.B_sub
-    (Finset.union_comm B C)
+    (hU_sub _ (fun i hi => by simp only [Finset.mem_union] at hi ⊢; tauto))
+    Finset.subset_union_right hC_sub mp.B_sub (Finset.union_comm B C)
   have hC := dag_moralPartition_eventProb_sub_eq G G ker hloc (fun _ => Finset.Subset.rfl)
     A B C mp val C C ∅
     (hU_sub _ Finset.subset_union_right) Finset.Subset.rfl hC_sub (Finset.empty_subset _)
@@ -986,7 +1023,7 @@ theorem dag_moralSep_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
 
 /-- **Global Markov Theorem (`dag_dSep_factor`):**
 D-separation `dagDSep G A B C` implies `P(A, B, C) * P(C) = P(A, C) * P(B, C)`. -/
-theorem dag_dSep_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
+theorem dag_dSep_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (G : TopoDAG n) (ker : (i : Fin n) → (Fin n → V) → FinDist V)
     (hloc : ∀ i (a b : Fin n → V), (∀ j ∈ G.pa i, a j = b j) → ker i a = ker i b)
     (A B C : Finset (Fin n)) (hdsep : dagDSep G A B C) (val : Fin n → V) :
@@ -1000,7 +1037,7 @@ theorem dag_dSep_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
 Replacing structural kernels ONLY at nodes inside `B` (disjoint from `C`, while only shrinking
 parents at `B`) preserves the `U₁` factor of `MoralPartition G A B C` and yields
 `P'(A ∪ C) * P(C) = P(A ∪ C) * P'(C)`. -/
-theorem dag_moralSep_kernel_mod_factor {n : ℕ} {V : Type} [Fintype V] [Nonempty V]
+theorem dag_moralSep_kernel_mod_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (G G' : TopoDAG n)
     (ker ker' : (i : Fin n) → (Fin n → V) → FinDist V)
     (hloc : ∀ i (a b : Fin n → V), (∀ j ∈ G.pa i, a j = b j) → ker i a = ker i b)
@@ -1035,16 +1072,16 @@ theorem dag_moralSep_kernel_mod_factor {n : ℕ} {V : Type} [Fintype V] [Nonempt
     fun S h => h.trans (dag_subset_anc G _)
   have hAC := dag_moralPartition_eventProb_sub_eq G G ker hloc (fun _ => Finset.Subset.rfl)
     A B C mp val (A ∪ C) (A ∪ C) ∅
-    (hU_sub _ (by intro i hi; simp_all)) Finset.subset_union_right hAC_sub (Finset.empty_subset _)
-    (Finset.union_empty _).symm
+    (hU_sub _ (fun i hi => by simp only [Finset.mem_union] at hi ⊢; tauto))
+    Finset.subset_union_right hAC_sub (Finset.empty_subset _) (Finset.union_empty _).symm
   have hC := dag_moralPartition_eventProb_sub_eq G G ker hloc (fun _ => Finset.Subset.rfl)
     A B C mp val C C ∅
     (hU_sub _ Finset.subset_union_right) Finset.Subset.rfl hC_sub (Finset.empty_subset _)
     (Finset.union_empty _).symm
   have hAC' := dag_moralPartition_eventProb_sub_eq G G' ker' hloc' hpa_sub
     A B C mp val (A ∪ C) (A ∪ C) ∅
-    (hU_sub _ (by intro i hi; simp_all)) Finset.subset_union_right hAC_sub (Finset.empty_subset _)
-    (Finset.union_empty _).symm
+    (hU_sub _ (fun i hi => by simp only [Finset.mem_union] at hi ⊢; tauto))
+    Finset.subset_union_right hAC_sub (Finset.empty_subset _) (Finset.union_empty _).symm
   have hC' := dag_moralPartition_eventProb_sub_eq G G' ker' hloc' hpa_sub
     A B C mp val C C ∅
     (hU_sub _ Finset.subset_union_right) Finset.Subset.rfl hC_sub (Finset.empty_subset _)
@@ -1070,12 +1107,21 @@ theorem doCalc_rule1_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
   have h1 : Y ∪ Z ∪ (X ∪ W) = X ∪ (Y ∪ Z ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
   have h2 : Y ∪ (X ∪ W) = X ∪ (Y ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
   have h3 : Z ∪ (X ∪ W) = X ∪ (Z ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
-  change dagEventProb (dagDoDist M X val) (Y ∪ Z ∪ (X ∪ W)) val *
-      dagEventProb (dagDoDist M X val) (X ∪ W) val =
-    dagEventProb (dagDoDist M X val) (Y ∪ (X ∪ W)) val *
-      dagEventProb (dagDoDist M X val) (Z ∪ (X ∪ W)) val at hfac
-  rw [h1, h2, h3, dag_doDist_restrict_X, dag_doDist_restrict_X,
-    dag_doDist_restrict_X, dag_doDist_restrict_X] at hfac
+  dsimp only [dagDoDist]
+  rw [h1, h2, h3] at hfac
+  have hr1 : dagEventProb (dagJointOfKer (dagMutilateIn M.dag X) (dagDoKernel M.ker (dagDoAssign X val))
+      (dag_doKernel_local M X val)) (X ∪ (Y ∪ Z ∪ W)) val =
+      dagEventProb (dagDoDist M X val) (Y ∪ Z ∪ W) val := dag_doDist_restrict_X M X _ val
+  have hr2 : dagEventProb (dagJointOfKer (dagMutilateIn M.dag X) (dagDoKernel M.ker (dagDoAssign X val))
+      (dag_doKernel_local M X val)) (X ∪ W) val =
+      dagEventProb (dagDoDist M X val) W val := dag_doDist_restrict_X M X _ val
+  have hr3 : dagEventProb (dagJointOfKer (dagMutilateIn M.dag X) (dagDoKernel M.ker (dagDoAssign X val))
+      (dag_doKernel_local M X val)) (X ∪ (Y ∪ W)) val =
+      dagEventProb (dagDoDist M X val) (Y ∪ W) val := dag_doDist_restrict_X M X _ val
+  have hr4 : dagEventProb (dagJointOfKer (dagMutilateIn M.dag X) (dagDoKernel M.ker (dagDoAssign X val))
+      (dag_doKernel_local M X val)) (X ∪ (Z ∪ W)) val =
+      dagEventProb (dagDoDist M X val) (Z ∪ W) val := dag_doDist_restrict_X M X _ val
+  rw [hr1, hr2, hr3, hr4] at hfac
   exact hfac
 
 /-- **Pearl Do-Calculus Rule 1 (Insertion/Deletion of Observations):**
@@ -1095,11 +1141,11 @@ theorem doCalc_rule1_sound {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Non
   exact (div_eq_div_iff hpos.ne' hW_pos.ne').mpr hfac
 
 /-- **Pearl Do-Calculus Rule 2 (Product Form):**
-If `X, Y, W` are disjoint from `Z` and `(Y ⊥ Z | X, W)_{G_{\overline{X}, \underline{Z}}}`, then
+If `Y, W` are disjoint from `Z` and `(Y ⊥ Z | X, W)_{G_{\overline{X}, \underline{Z}}}`, then
 `P_{do(x)}(Y, Z, W) * P_{do(x, z)}(W) = P_{do(x, z)}(Y, W) * P_{do(x)}(Z, W)`. -/
 theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (M : FinDAGSCM n V) (X Y Z W : Finset (Fin n))
-    (hXZ : Disjoint X Z) (hYZ : Disjoint Y Z) (hWZ : Disjoint W Z)
+    (hYZ : Disjoint Y Z) (hWZ : Disjoint W Z)
     (hdsep : dagDSep (dagMutilateOut (dagMutilateIn M.dag X) Z) Y Z (X ∪ W))
     (val : Fin n → V) :
     dagEventProb (dagDoDist M X val) (Y ∪ Z ∪ W) val *
@@ -1125,23 +1171,9 @@ theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
         simp [overrideZ, hjZ, hpa j hjG']
   let P' := dagJointOfKer G' ker' hloc'
   have hP'_restrict_X : ∀ S : Finset (Fin n),
-      dagEventProb P' (X ∪ S) val = dagEventProb P' S val := by
-    intro S
-    refine Finset.sum_congr rfl fun a _ => ?_
-    by_cases haX : ∀ i ∈ X, a i = val i
-    · have hiff : (∀ i ∈ X ∪ S, a i = val i) ↔ (∀ i ∈ S, a i = val i) := by
-        simp [Finset.mem_union, haX]
-      simp [hiff]
-    · rw [if_neg (fun h => haX fun i hi => h i (Finset.mem_union_left S hi))]
-      split_ifs with hS
-      · obtain ⟨i₀, hi₀X, hi₀ne⟩ := not_forall.mp haX
-        obtain ⟨hi₀m, hne⟩ := not_imp.mp hi₀ne
-        have hw0 : P'.w a = 0 := by
-          dsimp only [P', dagJointOfKer]
-          refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-          simp [ker', dagDoKernel, dagDoAssign, hi₀m, diracDist, FiniteProb.diracDist, hne]
-        exact hw0.symm
-      · rfl
+      dagEventProb P' (X ∪ S) val = dagEventProb P' S val := fun S =>
+    dag_jointOfKer_restrict_dirac G' ker' hloc' X S val (fun i hi _ => by
+      simp [ker', dagDoKernel, dagDoAssign, hi])
   have hP'_eq_Px_of_Z : ∀ S : Finset (Fin n), Z ⊆ S →
       dagEventProb P' S val = dagEventProb (dagDoDist M X val) S val := by
     intro S hZS
@@ -1164,54 +1196,17 @@ theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
       intro i _ j hj
       dsimp only [G', dagMutilateOut] at hj
       exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ j, (Finset.mem_sdiff.mp hj).2⟩
-    let projZ : (Fin n → V) → (Fin n → V) := fun a i => if i ∈ Z then val i else a i
     let TZ := Finset.univ.filter (fun a₀ : Fin n → V =>
         (∀ i ∈ Z, a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i))
     have hsum_P' : dagEventProb P' S val =
         ∑ a₀ ∈ TZ, ∏ i ∈ U', (ker' i a₀).w (a₀ i) := by
-      dsimp only [dagEventProb]
-      rw [← Finset.sum_filter (p := fun a : Fin n → V => ∀ i ∈ S, a i = val i)]
-      have hfib := Finset.sum_fiberwise
-        (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)) projZ P'.w
-      have himg : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).image projZ = TZ := by
+      have hSU' : S ⊆ U' := fun i hi =>
+        Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, Finset.disjoint_left.mp hSZ hi⟩
+      have hm := dag_jointOfKer_marginal_eq G' ker' hloc' U' S hU'_closed hSU' val
+      have hTZ_eq : Finset.univ.filter (fun a₀ : Fin n → V => (∀ i ∉ U', a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i)) = TZ := by
         ext a₀
-        simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, TZ]
-        constructor
-        · rintro ⟨a, haS, rfl⟩
-          refine ⟨fun i hi => if_pos hi, fun i hiS => ?_⟩
-          have hiZ : i ∉ Z := Finset.disjoint_left.mp hSZ hiS
-          simp [projZ, hiZ, haS i hiS]
-        · rintro ⟨haZ, haS⟩
-          refine ⟨a₀, haS, ?_⟩
-          ext i
-          by_cases hiZ : i ∈ Z
-          · simp [projZ, hiZ, haZ i hiZ]
-          · simp [projZ, hiZ]
-      rw [← hfib, himg]
-      refine Finset.sum_congr rfl fun a₀ ha₀ => ?_
-      simp only [TZ, Finset.mem_filter, Finset.mem_univ, true_and] at ha₀
-      have hfilt_eq : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).filter
-          (fun a => projZ a = a₀) =
-          Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ U', a i = a₀ i) := by
-        ext a
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        constructor
-        · rintro ⟨_, hproj⟩ i hiU
-          have hiZ : i ∉ Z := (Finset.mem_sdiff.mp hiU).2
-          have h := congr_fun hproj i
-          simpa [projZ, hiZ] using h
-        · intro haU
-          refine ⟨fun i hiS => ?_, ?_⟩
-          · have hiU : i ∈ U' := Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, Finset.disjoint_left.mp hSZ hiS⟩
-            rw [haU i hiU]
-            exact ha₀.2 i hiS
-          · ext i
-            by_cases hiZ : i ∈ Z
-            · simp [projZ, hiZ, ha₀.1 i hiZ]
-            · have hiU : i ∈ U' := Finset.mem_sdiff.mpr ⟨Finset.mem_univ i, hiZ⟩
-              simp [projZ, hiZ, haU i hiU]
-      rw [hfilt_eq]
-      exact dag_jointOfKer_anc_marginal G' ker' hloc' U' hU'_closed a₀
+        simp only [TZ, U', Finset.mem_filter, Finset.mem_univ, Finset.mem_sdiff, true_and, not_not]
+      rwa [hTZ_eq] at hm
     have hsum_Pxz : dagEventProb (dagDoDist M (X ∪ Z) val) S val =
         ∑ a₀ ∈ TZ, ∏ i ∈ U', (ker' i a₀).w (a₀ i) := by
       dsimp only [dagEventProb]
@@ -1231,7 +1226,8 @@ theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
         dsimp only [dagDoDist, dagJointOfKer]
         have hpart : (Finset.univ : Finset (Fin n)) = U' ∪ Z := by
           ext i; simp only [U', Finset.mem_union, Finset.mem_sdiff, Finset.mem_univ, true_and]; tauto
-        have hdisj_UZ : Disjoint U' Z := Finset.disjoint_sdiff_self_left
+        have hdisj_UZ : Disjoint U' Z :=
+          Finset.disjoint_left.mpr fun _ h1 h2 => (Finset.mem_sdiff.mp h1).2 h2
         rw [hpart, Finset.prod_union hdisj_UZ]
         have hZ_one : ∏ i ∈ Z, (dagDoKernel M.ker (dagDoAssign (X ∪ Z) val) i a₀).w (a₀ i) = 1 := by
           refine Finset.prod_eq_one fun i hiZ => ?_
@@ -1243,8 +1239,10 @@ theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
       · intro a ha haTZ
         simp only [Finset.mem_filter, Finset.mem_univ, true_and, TZ] at ha haTZ
         have hnotZ : ¬ ∀ i ∈ Z, a i = val i := fun h => haTZ ⟨h, ha⟩
-        obtain ⟨i₀, hi₀⟩ := not_forall.mp hnotZ
-        obtain ⟨hi₀Z, hne⟩ := not_imp.mp hi₀
+        rw [not_forall] at hnotZ
+        obtain ⟨i₀, hi₀⟩ := hnotZ
+        have hi₀Z : i₀ ∈ Z := by_contra fun h => hi₀ fun h' => absurd h' h
+        have hne : a i₀ ≠ val i₀ := fun h => hi₀ fun _ => h
         dsimp only [dagDoDist, dagJointOfKer]
         refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
         simp [dagDoKernel, dagDoAssign, hi₀Z, diracDist, FiniteProb.diracDist, hne]
@@ -1253,9 +1251,9 @@ theorem doCalc_rule2_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
   have h1 : Y ∪ Z ∪ (X ∪ W) = X ∪ (Y ∪ Z ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
   have h2 : Y ∪ (X ∪ W) = X ∪ (Y ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
   have h3 : Z ∪ (X ∪ W) = X ∪ (Z ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
-  change dagEventProb P' (Y ∪ Z ∪ (X ∪ W)) val * dagEventProb P' (X ∪ W) val =
-    dagEventProb P' (Y ∪ (X ∪ W)) val * dagEventProb P' (Z ∪ (X ∪ W)) val at hfac
-  rw [h1, h2, h3, hP'_restrict_X, hP'_restrict_X, hP'_restrict_X, hP'_restrict_X] at hfac
+  rw [h1, h2, h3] at hfac
+  dsimp only [P'] at hP'_restrict_X hP'_eq_Px_of_Z hP'_eq_Pxz_of_disj
+  rw [hP'_restrict_X, hP'_restrict_X, hP'_restrict_X, hP'_restrict_X] at hfac
   rw [hP'_eq_Px_of_Z (Y ∪ Z ∪ W) (Finset.subset_union_right.trans Finset.subset_union_left),
     hP'_eq_Px_of_Z (Z ∪ W) Finset.subset_union_left,
     hP'_eq_Pxz_of_disj (Y ∪ W) (Finset.disjoint_union_left.mpr ⟨hYZ, hWZ⟩),
@@ -1267,14 +1265,14 @@ If `(Y ⊥ Z | X, W)_{G_{\overline{X}, \underline{Z}}}` and `P_{do(x)}(Z, W) > 0
 then `P_{do(x)}(Y | Z, W) = P_{do(x, z)}(Y | W)`. -/
 theorem doCalc_rule2_sound {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (M : FinDAGSCM n V) (X Y Z W : Finset (Fin n))
-    (hXZ : Disjoint X Z) (hYZ : Disjoint Y Z) (hWZ : Disjoint W Z)
+    (hYZ : Disjoint Y Z) (hWZ : Disjoint W Z)
     (hdsep : dagDSep (dagMutilateOut (dagMutilateIn M.dag X) Z) Y Z (X ∪ W))
     (val : Fin n → V)
     (hpos : 0 < dagEventProb (dagDoDist M X val) (Z ∪ W) val)
     (hpos_xz : 0 < dagEventProb (dagDoDist M (X ∪ Z) val) W val) :
     dagCondProb (dagDoDist M X val) Y (Z ∪ W) val =
       dagCondProb (dagDoDist M (X ∪ Z) val) Y W val := by
-  have hfac := doCalc_rule2_factor M X Y Z W hXZ hYZ hWZ hdsep val
+  have hfac := doCalc_rule2_factor M X Y Z W hYZ hWZ hdsep val
   dsimp only [dagCondProb]
   rw [show Y ∪ (Z ∪ W) = Y ∪ Z ∪ W by ext i; simp only [Finset.mem_union]; tauto]
   exact (div_eq_div_iff hpos.ne' hpos_xz.ne').mpr hfac
@@ -1284,8 +1282,7 @@ With `ZW := Z \ Anc_{G_{\overline{X}}}(W)`, if `(Y ⊥ Z | X, W)_{G_{\overline{X
 then `P_{do(x, z)}(Y, W) * P_{do(x)}(W) = P_{do(x)}(Y, W) * P_{do(x, z)}(W)`. -/
 theorem doCalc_rule3_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (M : FinDAGSCM n V) (X Y Z W : Finset (Fin n))
-    (hXY : Disjoint X Y) (hXZ : Disjoint X Z)
-    (hYW : Disjoint Y W) (hWZ : Disjoint W Z)
+    (hXZ : Disjoint X Z) (hWZ : Disjoint W Z)
     (hdsep : dagDSep (dagMutilateIn M.dag (X ∪ Z.filter (fun z => z ∉ dagAnc (dagMutilateIn M.dag X) W)))
       Y Z (X ∪ W))
     (val : Fin n → V) :
@@ -1353,62 +1350,15 @@ theorem doCalc_rule3_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
       intro i hi j hj
       refine hU₀_Gx i hi j ?_
       dsimp only [G', Gx, dagMutilateIn] at hj ⊢
-      split_ifs at hj with hXZ_i hX_i
+      split_ifs at hj with hXZ_i
       · exact absurd hj (Finset.notMem_empty j)
-      · exact absurd (Finset.mem_union_left ZW hX_i) hXZ_i
-      · exact hj
-    let proj : (Fin n → V) → (Fin n → V) := fun a i => if i ∈ U₀ then a i else val i
-    let T := Finset.univ.filter (fun a₀ : Fin n → V => (∀ i ∉ U₀, a₀ i = val i) ∧ (∀ i ∈ S, a₀ i = val i))
-    have hrew : ∀ (G_k : TopoDAG n) (ker_k : (i : Fin n) → (Fin n → V) → FinDist V)
-        (hloc_k : ∀ i (a b : Fin n → V), (∀ j ∈ G_k.pa i, a j = b j) → ker_k i a = ker_k i b),
-        (∀ i ∈ U₀, ∀ j ∈ G_k.pa i, j ∈ U₀) →
-        dagEventProb (dagJointOfKer G_k ker_k hloc_k) S val =
-          ∑ a₀ ∈ T, ∏ i ∈ U₀, (ker_k i a₀).w (a₀ i) := by
-      intro G_k ker_k hloc_k hclosed_k
-      dsimp only [dagEventProb]
-      rw [← Finset.sum_filter (p := fun a : Fin n → V => ∀ i ∈ S, a i = val i)]
-      have hfib := Finset.sum_fiberwise
-        (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i))
-        proj (fun a => (dagJointOfKer G_k ker_k hloc_k).w a)
-      have himg : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).image proj = T := by
-        ext a₀
-        simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and, T]
-        constructor
-        · rintro ⟨a, haS, rfl⟩
-          refine ⟨fun i hi => if_neg hi, fun i hiS => ?_⟩
-          by_cases hiU : i ∈ U₀
-          · simp [proj, hiU, haS i hiS]
-          · simp [proj, hiU]
-        · rintro ⟨haU, haS⟩
-          refine ⟨a₀, haS, ?_⟩
-          ext i
-          by_cases hiU : i ∈ U₀
-          · simp [proj, hiU]
-          · simp [proj, hiU, haU i hiU]
-      rw [← hfib, himg]
-      refine Finset.sum_congr rfl fun a₀ ha₀ => ?_
-      simp only [T, Finset.mem_filter, Finset.mem_univ, true_and] at ha₀
-      have hfilt_eq : (Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ S, a i = val i)).filter
-          (fun a => proj a = a₀) =
-          Finset.univ.filter (fun a : Fin n → V => ∀ i ∈ U₀, a i = a₀ i) := by
-        ext a
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-        constructor
-        · rintro ⟨_, hproj⟩ i hiU
-          have h := congr_fun hproj i
-          simpa [proj, hiU] using h
-        · intro haU
-          refine ⟨fun i hiS => ?_, ?_⟩
-          · rw [haU i (hSU₀ hiS)]
-            exact ha₀.2 i hiS
-          · ext i
-            by_cases hiU : i ∈ U₀
-            · simp [proj, hiU, haU i hiU]
-            · simp [proj, hiU, ha₀.1 i hiU]
-      rw [hfilt_eq]
-      exact dag_jointOfKer_anc_marginal G_k ker_k hloc_k U₀ hclosed_k a₀
-    rw [hrew G' (dagDoKernel M.ker (dagDoAssign (X ∪ ZW) val)) (dag_doKernel_local M (X ∪ ZW) val) hU₀_G',
-        hrew Gx (dagDoKernel M.ker (dagDoAssign X val)) (dag_doKernel_local M X val) hU₀_Gx]
+      · have hX_i : i ∉ X := fun h => hXZ_i (Finset.mem_union_left ZW h)
+        simp [hX_i, hj]
+    dsimp only [dagDoDist]
+    rw [dag_jointOfKer_marginal_eq G' (dagDoKernel M.ker (dagDoAssign (X ∪ ZW) val))
+        (dag_doKernel_local M (X ∪ ZW) val) U₀ S hU₀_G' hSU₀ val,
+      dag_jointOfKer_marginal_eq Gx (dagDoKernel M.ker (dagDoAssign X val))
+        (dag_doKernel_local M X val) U₀ S hU₀_Gx hSU₀ val]
     refine Finset.sum_congr rfl fun a₀ _ => Finset.prod_congr rfl fun i hiU₀ => ?_
     have hiZW : i ∉ ZW := Finset.disjoint_right.mp hDisj_ZW_anc hiU₀
     simp [dagDoKernel, dagDoAssign, hiZW]
@@ -1423,12 +1373,15 @@ theorem doCalc_rule3_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
   have hpa_sub : ∀ i, (dagMutilateIn M.dag (X ∪ Z)).pa i ⊆ G'.pa i := by
     intro i j hj
     dsimp only [G', dagMutilateIn] at hj ⊢
-    split_ifs at hj with h1 h2
+    split_ifs at hj with h1
     · exact absurd hj (Finset.notMem_empty j)
-    · have hZW_sub : X ∪ ZW ⊆ X ∪ Z :=
-        Finset.union_subset_union_right X (Finset.filter_subset _ _)
-      exact absurd (hZW_sub h2) h1
-    · exact hj
+    · have h2 : i ∉ X ∪ ZW := by
+        intro h
+        apply h1
+        rcases Finset.mem_union.mp h with hiX | hiZW
+        · exact Finset.mem_union_left Z hiX
+        · exact Finset.mem_union_right X (Finset.mem_filter.mp hiZW).1
+      simp [h2, hj]
   have hmod : ∀ i, i ∉ Z →
       dagDoKernel M.ker (dagDoAssign (X ∪ Z) val) i =
         dagDoKernel M.ker (dagDoAssign (X ∪ ZW) val) i := by
@@ -1441,73 +1394,30 @@ theorem doCalc_rule3_factor {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [No
     (dag_doKernel_local M (X ∪ ZW) val) (dag_doKernel_local M (X ∪ Z) val)
     Y Z (X ∪ W) hDisj_Z_XW hsep' hpa_sub hmod val
   have hU_YW : Y ∪ (X ∪ W) = X ∪ (Y ∪ W) := by ext i; simp only [Finset.mem_union]; tauto
-  have hU_XZ_YW : Y ∪ (X ∪ W) = (X ∪ Z) ∪ (Y ∪ W) ∨ True := Or.inr trivial
   have hR_xzw_YW : dagEventProb (dagDoDist M (X ∪ ZW) val) (Y ∪ (X ∪ W)) val =
       dagEventProb (dagDoDist M (X ∪ ZW) val) (Y ∪ W) val := by
-    have heq : Y ∪ (X ∪ W) = (X ∪ ZW) ∪ (Y ∪ W) ∨ True := Or.inr trivial
-    -- Wait: `(X ∪ W)` only contains `X`, NOT `ZW`! We want `dagEventProb (dagDoDist M (X ∪ ZW) val) (X ∪ S) = dagEventProb ... S`!
-    -- Since `X ⊆ X ∪ ZW`, any `a` with `¬ (∀ i ∈ X, a i = val i)` has weight 0 in `dagDoDist M (X ∪ ZW) val`!
-    have hsubX : ∀ S : Finset (Fin n),
-        dagEventProb (dagDoDist M (X ∪ ZW) val) (X ∪ S) val =
-          dagEventProb (dagDoDist M (X ∪ ZW) val) S val := by
-      intro S
-      refine Finset.sum_congr rfl fun a _ => ?_
-      by_cases haX : ∀ i ∈ X, a i = val i
-      · have hiff : (∀ i ∈ X ∪ S, a i = val i) ↔ (∀ i ∈ S, a i = val i) := by
-          simp [Finset.mem_union, haX]
-        simp [hiff]
-      · rw [if_neg (fun h => haX fun i hi => h i (Finset.mem_union_left S hi))]
-        split_ifs with hS
-        · obtain ⟨i₀, hi₀X, hi₀ne⟩ := not_forall.mp haX
-          obtain ⟨hi₀m, hne⟩ := not_imp.mp hi₀ne
-          have hw0 : (dagDoDist M (X ∪ ZW) val).w a = 0 := by
-            dsimp only [dagDoDist, dagJointOfKer]
-            refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-            simp [dagDoKernel, dagDoAssign, hi₀m, diracDist, FiniteProb.diracDist, hne]
-          exact hw0.symm
-        · rfl
-    rw [hU_YW, hsubX]
+    rw [hU_YW]
+    exact dag_jointOfKer_restrict_dirac (dagMutilateIn M.dag (X ∪ ZW))
+      (dagDoKernel M.ker (dagDoAssign (X ∪ ZW) val)) (dag_doKernel_local M (X ∪ ZW) val)
+      X (Y ∪ W) val (fun i hi _ => by simp [dagDoKernel, dagDoAssign, hi])
   have hR_xzw_W : dagEventProb (dagDoDist M (X ∪ ZW) val) (X ∪ W) val =
-      dagEventProb (dagDoDist M (X ∪ ZW) val) W val := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    by_cases haX : ∀ i ∈ X, a i = val i
-    · have hiff : (∀ i ∈ X ∪ W, a i = val i) ↔ (∀ i ∈ W, a i = val i) := by
-        simp [Finset.mem_union, haX]
-      simp [hiff]
-    · rw [if_neg (fun h => haX fun i hi => h i (Finset.mem_union_left W hi))]
-      split_ifs with hS
-      · obtain ⟨i₀, hi₀X, hi₀ne⟩ := not_forall.mp haX
-        obtain ⟨hi₀m, hne⟩ := not_imp.mp hi₀ne
-        have hw0 : (dagDoDist M (X ∪ ZW) val).w a = 0 := by
-          dsimp only [dagDoDist, dagJointOfKer]
-          refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-          simp [dagDoKernel, dagDoAssign, hi₀m, diracDist, FiniteProb.diracDist, hne]
-        exact hw0.symm
-      · rfl
-  have hR_xz_sub : ∀ S : Finset (Fin n),
-      dagEventProb (dagDoDist M (X ∪ Z) val) (X ∪ S) val =
-        dagEventProb (dagDoDist M (X ∪ Z) val) S val := by
-    intro S
-    refine Finset.sum_congr rfl fun a _ => ?_
-    by_cases haX : ∀ i ∈ X, a i = val i
-    · have hiff : (∀ i ∈ X ∪ S, a i = val i) ↔ (∀ i ∈ S, a i = val i) := by
-        simp [Finset.mem_union, haX]
-      simp [hiff]
-    · rw [if_neg (fun h => haX fun i hi => h i (Finset.mem_union_left S hi))]
-      split_ifs with hS
-      · obtain ⟨i₀, hi₀X, hi₀ne⟩ := not_forall.mp haX
-        obtain ⟨hi₀m, hne⟩ := not_imp.mp hi₀ne
-        have hw0 : (dagDoDist M (X ∪ Z) val).w a = 0 := by
-          dsimp only [dagDoDist, dagJointOfKer]
-          refine Finset.prod_eq_zero (Finset.mem_univ i₀) ?_
-          simp [dagDoKernel, dagDoAssign, hi₀m, diracDist, FiniteProb.diracDist, hne]
-        exact hw0.symm
-      · rfl
-  change dagEventProb (dagDoDist M (X ∪ Z) val) (Y ∪ (X ∪ W)) val *
-      dagEventProb (dagDoDist M (X ∪ ZW) val) (X ∪ W) val =
-    dagEventProb (dagDoDist M (X ∪ ZW) val) (Y ∪ (X ∪ W)) val *
-      dagEventProb (dagDoDist M (X ∪ Z) val) (X ∪ W) val at hStep2
-  rw [hU_YW, hR_xz_sub, hR_xz_sub, ← hU_YW, hR_xzw_YW, hR_xzw_W, hPxzw_YW, hPxzw_W] at hStep2
+      dagEventProb (dagDoDist M (X ∪ ZW) val) W val :=
+    dag_jointOfKer_restrict_dirac (dagMutilateIn M.dag (X ∪ ZW))
+      (dagDoKernel M.ker (dagDoAssign (X ∪ ZW) val)) (dag_doKernel_local M (X ∪ ZW) val)
+      X W val (fun i hi _ => by simp [dagDoKernel, dagDoAssign, hi])
+  have hR_xz_YW : dagEventProb (dagDoDist M (X ∪ Z) val) (Y ∪ (X ∪ W)) val =
+      dagEventProb (dagDoDist M (X ∪ Z) val) (Y ∪ W) val := by
+    rw [hU_YW]
+    exact dag_jointOfKer_restrict_dirac (dagMutilateIn M.dag (X ∪ Z))
+      (dagDoKernel M.ker (dagDoAssign (X ∪ Z) val)) (dag_doKernel_local M (X ∪ Z) val)
+      X (Y ∪ W) val (fun i hi _ => by simp [dagDoKernel, dagDoAssign, hi])
+  have hR_xz_W : dagEventProb (dagDoDist M (X ∪ Z) val) (X ∪ W) val =
+      dagEventProb (dagDoDist M (X ∪ Z) val) W val :=
+    dag_jointOfKer_restrict_dirac (dagMutilateIn M.dag (X ∪ Z))
+      (dagDoKernel M.ker (dagDoAssign (X ∪ Z) val)) (dag_doKernel_local M (X ∪ Z) val)
+      X W val (fun i hi _ => by simp [dagDoKernel, dagDoAssign, hi])
+  dsimp only [dagDoDist] at hR_xzw_YW hR_xzw_W hR_xz_YW hR_xz_W hPxzw_YW hPxzw_W ⊢
+  rw [hR_xz_YW, hR_xzw_W, hR_xzw_YW, hR_xz_W, hPxzw_YW, hPxzw_W] at hStep2
   exact hStep2
 
 /-- **Pearl Do-Calculus Rule 3 (Insertion/Deletion of Actions):**
@@ -1515,8 +1425,7 @@ If `(Y ⊥ Z | X, W)_{G_{\overline{X}, \overline{Z(W)}}}` and `P_{do(x, z)}(W) >
 then `P_{do(x, z)}(Y | W) = P_{do(x)}(Y | W)`. -/
 theorem doCalc_rule3_sound {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (M : FinDAGSCM n V) (X Y Z W : Finset (Fin n))
-    (hXY : Disjoint X Y) (hXZ : Disjoint X Z)
-    (hYW : Disjoint Y W) (hWZ : Disjoint W Z)
+    (hXZ : Disjoint X Z) (hWZ : Disjoint W Z)
     (hdsep : dagDSep (dagMutilateIn M.dag (X ∪ Z.filter (fun z => z ∉ dagAnc (dagMutilateIn M.dag X) W)))
       Y Z (X ∪ W))
     (val : Fin n → V)
@@ -1524,7 +1433,7 @@ theorem doCalc_rule3_sound {n : ℕ} {V : Type} [Fintype V] [DecidableEq V] [Non
     (hpos_x : 0 < dagEventProb (dagDoDist M X val) W val) :
     dagCondProb (dagDoDist M (X ∪ Z) val) Y W val =
       dagCondProb (dagDoDist M X val) Y W val := by
-  have hfac := doCalc_rule3_factor M X Y Z W hXY hXZ hYW hWZ hdsep val
+  have hfac := doCalc_rule3_factor M X Y Z W hXZ hWZ hdsep val
   dsimp only [dagCondProb]
   exact (div_eq_div_iff hpos_xz.ne' hpos_x.ne').mpr hfac
 
@@ -1539,11 +1448,7 @@ def frontdoorDAG : TopoDAG 4 where
     | ⟨2, _⟩ => {1}
     | ⟨3, _⟩ => {0, 2}
   topo i j hj := by
-    fin_cases i <;> simp only [Finset.mem_insert, Finset.mem_singleton, Finset.notMem_empty] at hj
-    · exact False.elim hj
-    · subst hj; decide
-    · subst hj; decide
-    · rcases hj with rfl | rfl <;> decide
+    fin_cases i <;> fin_cases j <;> simp at hj <;> decide
 
 /-- Canonical node assignment builder for 4-variable `(U, X, M, Y)` models. -/
 def frontdoorVal {V : Type} (u x m y : V) : Fin 4 → V
@@ -1571,15 +1476,10 @@ noncomputable def frontdoorFormula {V : Type} [Fintype V] [DecidableEq V] [Nonem
 theorem frontdoor_obs_eq_doEmpty {V : Type} [Fintype V] [DecidableEq V] [Nonempty V]
     (M : FinDAGSCM 4 V) (val : Fin 4 → V) :
     dagObsDist M = dagDoDist M ∅ val := by
-  dsimp only [dagObsDist, dagDoDist]
-  have hG : dagMutilateIn M.dag ∅ = M.dag := by
-    cases M with
-    | mk dag ker loc =>
-      simp only [dagMutilateIn, Finset.notMem_empty, ↓reduceIte]
-  have hker : dagDoKernel M.ker (dagDoAssign ∅ val) = M.ker := by
-    funext i a
-    simp [dagDoKernel, dagDoAssign]
-  congr 1 <;> simp [hG, hker]
+  refine FiniteProb.FinDist.ext fun a => ?_
+  dsimp only [dagObsDist, dagDoDist, dagJointOfKer]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  simp [dagDoKernel, dagDoAssign]
 
 theorem frontdoor_eventProb_empty {V : Type} [Fintype V] [DecidableEq V]
     (P : FinDist (Fin 4 → V)) (val : Fin 4 → V) :
@@ -1596,7 +1496,7 @@ theorem frontdoor_eventProb_eq_of_eq_on {V : Type} [Fintype V] [DecidableEq V]
     constructor <;> intro h i hi
     · rw [h i hi, heq i hi]
     · rw [h i hi, ← heq i hi]
-  simp [hiff]
+  exact if_congr hiff rfl rfl
 
 theorem frontdoor_condProb_eq_of_eq_on {V : Type} [Fintype V] [DecidableEq V]
     (P : FinDist (Fin 4 → V)) (Y C : Finset (Fin 4)) {v₁ v₂ : Fin 4 → V}
@@ -1621,8 +1521,9 @@ theorem frontdoor_eventProb_total_partition {V : Type} [Fintype V] [DecidableEq 
         ∑ x : V, if a idx = x then P.w a else 0 := by
       refine Finset.sum_congr rfl fun x _ => ?_
       have hiff : (∀ i ∈ insert idx S, a i = v x i) ↔ a idx = x := by
-        simp [Finset.mem_insert, haS_all x, hv_idx x]
-      simp [hiff]
+        simp only [Finset.mem_insert, forall_eq_or_imp, hv_idx x]
+        exact ⟨fun h => h.1, fun h => ⟨h, haS_all x⟩⟩
+      exact if_congr hiff rfl rfl
     rw [hsum]
     simp
   · rw [if_neg haS]
@@ -1641,36 +1542,30 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
     (hov : frontdoorOverlap M) (x₀ y : V) :
     dagEventProb (dagDoDist M {1} (frontdoorVal x₀ x₀ x₀ y)) {3} (frontdoorVal x₀ x₀ x₀ y) =
       frontdoorFormula M x₀ y := by
-  have hdsep_M_X_out : dagDSep (dagMutilateOut M.dag {1}) {1} {2} ∅ := by
+  have hdsep_M_X_out : dagDSep (dagMutilateOut M.dag {1}) {2} {1} ∅ := by
     rw [hDAG]
-    have hinv : ∀ d v, ActiveState (dagMutilateOut frontdoorDAG {1}) {1} ∅ d v →
-        (v = 0 ∨ v = 1) ∨ (v = 3 ∧ d = true) := by
+    have hinv : ∀ d v, ActiveState (dagMutilateOut frontdoorDAG {1}) {2} ∅ d v →
+        v = 2 ∨ (v = 3 ∧ d = true) := by
       intro d v hact
       induction hact with
       | base ha _ =>
         simp only [Finset.mem_singleton] at ha
-        exact Or.inl (Or.inr ha)
-      | fwd_from_out _ hvw _ ih =>
-        rcases ih with (rfl | rfl) | ⟨rfl, hfalse⟩
+        exact Or.inl ha
+      | @fwd_from_out u w _ hvw _ ih =>
+        rcases ih with rfl | ⟨rfl, hfalse⟩
         · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hvw
-          · exact Or.inl (Or.inr rfl)
-          · exact Or.inr ⟨rfl, rfl⟩
-        · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hvw
+          exact Or.inr ⟨rfl, rfl⟩
         · contradiction
-      | fwd_from_in _ hvw _ ih =>
-        rcases ih with (rfl | rfl) | ⟨rfl, _⟩
+      | @fwd_from_in u w _ hvw _ ih =>
+        rcases ih with rfl | ⟨rfl, _⟩
         · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hvw
-          · exact Or.inl (Or.inr rfl)
-          · exact Or.inr ⟨rfl, rfl⟩
+          exact Or.inr ⟨rfl, rfl⟩
         · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hvw
-        · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hvw
-      | bwd_from_out _ hwv _ ih =>
-        rcases ih with (rfl | rfl) | ⟨_, hfalse⟩
+      | @bwd_from_out u w _ hwv _ ih =>
+        rcases ih with rfl | ⟨_, hfalse⟩
         · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hwv
-        · fin_cases w <;> simp [dagMutilateOut, frontdoorDAG] at hwv
-          exact Or.inl (Or.inl rfl)
         · contradiction
-      | collider_jump _ _ _ hc _ =>
+      | @collider_jump u c w d _ _ _ hc _ =>
         have hanc0 : dagAnc (dagMutilateOut frontdoorDAG {1}) ∅ = ∅ := by
           refine Finset.Subset.antisymm
             (dag_anc_min _ Finset.Subset.rfl (fun _ h => absurd h (Finset.notMem_empty _)))
@@ -1680,9 +1575,8 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
     intro b hb d hact
     simp only [Finset.mem_singleton] at hb
     subst hb
-    rcases hinv d 2 hact with (h0 | h1) | ⟨h3, _⟩
-    · exact absurd h0 (by decide)
-    · exact absurd h1 (by decide)
+    rcases hinv d 1 hact with h2 | ⟨h3, _⟩
+    · exact absurd h2 (by decide)
     · exact absurd h3 (by decide)
   have hdsep_Y_M_out : ∀ Xset : Finset (Fin 4),
       dagDSep (dagMutilateOut (dagMutilateIn M.dag Xset) {2}) {3} {2} {1} := by
@@ -1693,34 +1587,34 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
         v ≠ 2 := by
       intro d v hact'
       cases hact' with
-      | base ha _ =>
+      | @base a ha _ =>
         simp only [Finset.mem_singleton] at ha
         subst ha; decide
-      | fwd_from_out hprev hvw _ =>
+      | @fwd_from_out u w hprev hvw _ =>
         intro heq; subst heq
         dsimp only [dagMutilateOut, dagMutilateIn] at hvw
         rw [hDAG] at hvw
-        have hv1 : v = 1 := by
+        have hu1 : u = 1 := by
           split_ifs at hvw
           · exact absurd (Finset.mem_sdiff.mp hvw).1 (Finset.notMem_empty _)
-          · have hvpa : v ∈ frontdoorDAG.pa 2 := (Finset.mem_sdiff.mp hvw).1
-            simpa [frontdoorDAG] using hvpa
-        exact dag_activeState_not_mem_C hprev (hv1 ▸ Finset.mem_singleton_self 1)
-      | fwd_from_in hprev hvw _ =>
+          · have hupa : u ∈ frontdoorDAG.pa 2 := (Finset.mem_sdiff.mp hvw).1
+            simpa [frontdoorDAG] using hupa
+        exact dag_activeState_not_mem_C hprev (by rw [hu1]; exact Finset.mem_singleton_self 1)
+      | @fwd_from_in u w hprev hvw _ =>
         intro heq; subst heq
         dsimp only [dagMutilateOut, dagMutilateIn] at hvw
         rw [hDAG] at hvw
-        have hv1 : v = 1 := by
+        have hu1 : u = 1 := by
           split_ifs at hvw
           · exact absurd (Finset.mem_sdiff.mp hvw).1 (Finset.notMem_empty _)
-          · have hvpa : v ∈ frontdoorDAG.pa 2 := (Finset.mem_sdiff.mp hvw).1
-            simpa [frontdoorDAG] using hvpa
-        exact dag_activeState_not_mem_C hprev (hv1 ▸ Finset.mem_singleton_self 1)
-      | bwd_from_out _ hwv _ =>
+          · have hupa : u ∈ frontdoorDAG.pa 2 := (Finset.mem_sdiff.mp hvw).1
+            simpa [frontdoorDAG] using hupa
+        exact dag_activeState_not_mem_C hprev (by rw [hu1]; exact Finset.mem_singleton_self 1)
+      | @bwd_from_out u w _ hwv _ =>
         intro heq; subst heq
         dsimp only [dagMutilateOut] at hwv
         exact (Finset.mem_sdiff.mp hwv).2 (Finset.mem_singleton_self 2)
-      | collider_jump _ _ hwc _ _ =>
+      | @collider_jump u c w d _ _ hwc _ _ =>
         intro heq; subst heq
         dsimp only [dagMutilateOut] at hwc
         exact (Finset.mem_sdiff.mp hwc).2 (Finset.mem_singleton_self 2)
@@ -1732,23 +1626,23 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
     have hnot1 : ∀ d v, ActiveState (dagMutilateIn M.dag {1, 2}) {3} {2} d v → v ≠ 1 := by
       intro d v hact'
       cases hact' with
-      | base ha _ =>
+      | @base a ha _ =>
         simp only [Finset.mem_singleton] at ha
         subst ha; decide
-      | fwd_from_out _ hvw _ =>
+      | @fwd_from_out u w _ hvw _ =>
         intro heq; subst heq
         dsimp only [dagMutilateIn] at hvw
         simp at hvw
-      | fwd_from_in _ hvw _ =>
+      | @fwd_from_in u w _ hvw _ =>
         intro heq; subst heq
         dsimp only [dagMutilateIn] at hvw
         simp at hvw
-      | bwd_from_out _ hwv _ =>
+      | @bwd_from_out u w _ hwv _ =>
         intro heq; subst heq
         dsimp only [dagMutilateIn] at hwv
         rw [hDAG] at hwv
-        fin_cases v <;> simp [frontdoorDAG] at hwv
-      | collider_jump _ _ hwc _ _ =>
+        fin_cases u <;> simp [frontdoorDAG] at hwv
+      | @collider_jump u c w d _ _ hwc _ _ =>
         intro heq; subst heq
         dsimp only [dagMutilateIn] at hwc
         rw [hDAG] at hwc
@@ -1763,27 +1657,27 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
       | base ha _ =>
         simp only [Finset.mem_singleton] at ha
         exact Or.inl (Or.inr ha)
-      | fwd_from_out _ hvw _ ih =>
+      | @fwd_from_out u w _ hvw _ ih =>
         rcases ih with (rfl | rfl) | ⟨rfl, hfalse⟩
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hvw
           · exact Or.inl (Or.inr rfl)
           · exact Or.inr ⟨rfl, rfl⟩
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hvw
         · contradiction
-      | fwd_from_in _ hvw _ ih =>
+      | @fwd_from_in u w _ hvw _ ih =>
         rcases ih with (rfl | rfl) | ⟨rfl, _⟩
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hvw
           · exact Or.inl (Or.inr rfl)
           · exact Or.inr ⟨rfl, rfl⟩
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hvw
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hvw
-      | bwd_from_out _ hwv _ ih =>
+      | @bwd_from_out u w _ hwv _ ih =>
         rcases ih with (rfl | rfl) | ⟨_, hfalse⟩
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hwv
         · fin_cases w <;> simp [dagMutilateIn, frontdoorDAG] at hwv
           exact Or.inl (Or.inl rfl)
         · contradiction
-      | collider_jump _ _ _ hc _ =>
+      | @collider_jump u c w d _ _ _ hc _ =>
         have hanc0 : dagAnc (dagMutilateIn frontdoorDAG {2}) ∅ = ∅ := by
           refine Finset.Subset.antisymm
             (dag_anc_min _ Finset.Subset.rfl (fun _ h => absurd h (Finset.notMem_empty _)))
@@ -1812,14 +1706,21 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
   have hpos_X : ∀ x : V, ∀ val : Fin 4 → V, val 1 = x →
       0 < dagEventProb (dagObsDist M) {1} val := by
     intro x val hx
-    have h12 := hpos_XM x x val hx rfl
-    exact lt_of_lt_of_le h12 (dag_eventProb_mono _ (by intro i hi; simp_all) val)
+    let val' : Fin 4 → V := fun i => if i = 2 then x else val i
+    have h12 := hpos_XM x x val' (by simp [val', hx]) (by simp [val'])
+    have heq : dagEventProb (dagObsDist M) {1} val' = dagEventProb (dagObsDist M) {1} val :=
+      frontdoor_eventProb_eq_of_eq_on _ {1} (fun i hi => by
+        have hi1 : i = 1 := Finset.mem_singleton.mp hi
+        subst hi1; simp [val'])
+    rw [← heq]
+    exact lt_of_lt_of_le h12 (dag_eventProb_mono _ (by intro i hi; simp_all) val')
   have hpos_doX_M : ∀ x m : V, ∀ val : Fin 4 → V, val 1 = x → val 2 = m →
       0 < dagEventProb (dagDoDist M {1} val) {2} val := by
     intro x m val hx hm
     have hdsep1 : dagDSep (dagMutilateOut (dagMutilateIn M.dag ∅) {1}) {2} {1} (∅ ∪ ∅) := by
-      simpa [dagMutilateIn] using hdsep_M_X_out
-    have hr2 := doCalc_rule2_factor M ∅ {2} {1} ∅ (Finset.disjoint_empty_left _)
+      rw [dag_mutilateIn_empty, Finset.empty_union]
+      exact hdsep_M_X_out
+    have hr2 := doCalc_rule2_factor M ∅ {2} {1} ∅
       (by decide) (Finset.disjoint_empty_left _) hdsep1 val
     simp only [Finset.empty_union, Finset.union_empty] at hr2
     rw [← frontdoor_obs_eq_doEmpty M val, frontdoor_eventProb_empty] at hr2
@@ -1843,10 +1744,10 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
         (fun z => z ∉ dagAnc (dagMutilateIn M.dag ∅) ∅))) {1} {2} (∅ ∪ ∅) := by
       rw [Finset.empty_union, hZW]
       exact hdsep_X_M_mutil
-    have hr3 := doCalc_rule3_factor M ∅ {1} {2} ∅ (Finset.disjoint_empty_left _)
-      (Finset.disjoint_empty_left _) (Finset.disjoint_empty_right _)
+    have hr3 := doCalc_rule3_factor M ∅ {1} {2} ∅
+      (Finset.disjoint_empty_left _)
       (Finset.disjoint_empty_left _) hdsep3 val
-    simp only [Finset.empty_union] at hr3
+    simp only [Finset.empty_union, Finset.union_empty] at hr3
     rw [← frontdoor_obs_eq_doEmpty M val, frontdoor_eventProb_empty,
       frontdoor_eventProb_empty, mul_one, mul_one] at hr3
     rw [hr3]
@@ -1859,7 +1760,9 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
       (fun m => frontdoorVal x₀ x₀ m y)
       (fun a b i hi => by have hi3 : i = 3 := Finset.mem_singleton.mp hi; subst hi3; rfl)
       (fun m => rfl) x₀
-    simpa [show insert (2 : Fin 4) {3} = {2, 3} from rfl] using h
+    have h23 : insert (2 : Fin 4) ({3} : Finset (Fin 4)) = ({2, 3} : Finset (Fin 4)) := rfl
+    rw [← h23]
+    exact h
   rw [hpartM]
   dsimp only [frontdoorFormula]
   refine Finset.sum_congr rfl fun m _ => ?_
@@ -1887,8 +1790,9 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
   have hstep2 : dagEventProb (dagDoDist M {1} valM) {2} valM =
       dagCondProb (dagObsDist M) {2} {1} valM := by
     have hdsep1 : dagDSep (dagMutilateOut (dagMutilateIn M.dag ∅) {1}) {2} {1} (∅ ∪ ∅) := by
-      simpa [dagMutilateIn] using hdsep_M_X_out
-    have hr2 := doCalc_rule2_sound M ∅ {2} {1} ∅ (Finset.disjoint_empty_left _)
+      rw [dag_mutilateIn_empty, Finset.empty_union]
+      exact hdsep_M_X_out
+    have hr2 := doCalc_rule2_sound M ∅ {2} {1} ∅
       (by decide) (Finset.disjoint_empty_left _) hdsep1 valM
       (by simpa [← frontdoor_obs_eq_doEmpty M valM] using hpos_X x₀ valM rfl)
       (by rw [frontdoor_eventProb_empty]; norm_num)
@@ -1903,7 +1807,7 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
       dagEventProb (dagDoDist M {1, 2} valM) {3} valM := by
     have hdsep2 : dagDSep (dagMutilateOut (dagMutilateIn M.dag {1}) {2}) {3} {2} ({1} ∪ ∅) := by
       simpa [Finset.union_empty] using hdsep_Y_M_out {1}
-    have hr2 := doCalc_rule2_sound M {1} {3} {2} ∅ (by decide) (by decide)
+    have hr2 := doCalc_rule2_sound M {1} {3} {2} ∅ (by decide)
       (Finset.disjoint_empty_left _) hdsep2 valM
       (by simpa [Finset.union_empty] using hm_pos)
       (by rw [frontdoor_eventProb_empty]; norm_num)
@@ -1926,8 +1830,8 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
         (fun z => z ∉ dagAnc (dagMutilateIn M.dag {2}) ∅))) {3} {1} ({2} ∪ ∅) := by
       rw [hZW1, h21, Finset.union_empty]
       exact hdsep_Y_X_mutil
-    have hr3 := doCalc_rule3_sound M {2} {3} {1} ∅ (by decide) (by decide)
-      (Finset.disjoint_empty_right _) (Finset.disjoint_empty_left _) hdsep3 valM
+    have hr3 := doCalc_rule3_sound M {2} {3} {1} ∅ (by decide)
+      (Finset.disjoint_empty_left _) hdsep3 valM
       (by rw [frontdoor_eventProb_empty]; norm_num)
       (by rw [frontdoor_eventProb_empty]; norm_num)
     rw [h21] at hr3
@@ -1942,7 +1846,9 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
     rw [frontdoor_eventProb_eq_of_eq_on (dagDoDist M {2} valM) {3}
       (v₁ := valM) (v₂ := frontdoorVal x₀ x₀ m y) (fun i hi => by
         have hi3 : i = 3 := Finset.mem_singleton.mp hi; subst hi3; rfl)]
-    simpa [show insert (1 : Fin 4) {3} = {1, 3} from rfl] using h
+    have h13 : insert (1 : Fin 4) ({3} : Finset (Fin 4)) = ({1, 3} : Finset (Fin 4)) := rfl
+    rw [← h13]
+    exact h
   rw [hstep2, hstep3, hstep4, hpartX]
   congr 1
   refine Finset.sum_congr rfl fun x' _ => ?_
@@ -1979,11 +1885,11 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
         (fun z => z ∉ dagAnc (dagMutilateIn M.dag ∅) ∅))) {1} {2} (∅ ∪ ∅) := by
       rw [Finset.empty_union, hZW2]
       exact hdsep_X_M_mutil
-    have hr3 := doCalc_rule3_sound M ∅ {1} {2} ∅ (Finset.disjoint_empty_left _)
-      (Finset.disjoint_empty_left _) (Finset.disjoint_empty_right _)
+    have hr3 := doCalc_rule3_sound M ∅ {1} {2} ∅
+      (Finset.disjoint_empty_left _)
       (Finset.disjoint_empty_left _) hdsep3 valXM
-      (by simpa [Finset.empty_union] using hx'_pos)
-      (by rw [← frontdoor_obs_eq_doEmpty M valXM]; exact hpos_X x' valXM rfl)
+      (by rw [Finset.empty_union, frontdoor_eventProb_empty]; norm_num)
+      (by rw [← frontdoor_obs_eq_doEmpty M valXM, frontdoor_eventProb_empty]; norm_num)
     simp only [Finset.empty_union] at hr3
     rw [← frontdoor_obs_eq_doEmpty M valXM] at hr3
     simpa [dagCondProb, frontdoor_eventProb_empty] using hr3
@@ -1991,8 +1897,9 @@ theorem frontdoor_identifies_doDist {V : Type} [Fintype V] [DecidableEq V] [None
   have hstep7 : dagCondProb (dagDoDist M {2} valXM) {3} {1} valXM =
       dagCondProb (dagObsDist M) {3} {1, 2} valXM := by
     have hdsep2 : dagDSep (dagMutilateOut (dagMutilateIn M.dag ∅) {2}) {3} {2} (∅ ∪ {1}) := by
-      simpa [dagMutilateIn, Finset.empty_union] using hdsep_Y_M_out ∅
-    have hr2 := doCalc_rule2_sound M ∅ {3} {2} {1} (Finset.disjoint_empty_left _)
+      rw [dag_mutilateIn_empty, Finset.empty_union]
+      exact hdsep_Y_M_out ∅
+    have hr2 := doCalc_rule2_sound M ∅ {3} {2} {1}
       (by decide) (by decide) hdsep2 valXM
       (by
         rw [← frontdoor_obs_eq_doEmpty M valXM]
@@ -2017,11 +1924,7 @@ def frontdoorDirectWitnessDAG : TopoDAG 4 where
     | ⟨2, _⟩ => {1}
     | ⟨3, _⟩ => {0, 1, 2}
   topo i j hj := by
-    fin_cases i <;> simp only [Finset.mem_insert, Finset.mem_singleton, Finset.notMem_empty] at hj
-    · exact False.elim hj
-    · subst hj; decide
-    · subst hj; decide
-    · rcases hj with rfl | rfl | rfl <;> decide
+    fin_cases i <;> fin_cases j <;> simp at hj <;> decide
 
 /-- Helper Bernoulli `FinDist Bool` for the direct-effect witness. -/
 noncomputable def dagBernBool (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) : FinDist Bool where
@@ -2063,6 +1966,29 @@ theorem frontdoor_bool_sum (f : (Fin 4 → Bool) → ℝ) :
   simp only [Fintype.sum_prod_type]
   rfl
 
+/-- Closed-form point weight of `(dagObsDist frontdoorDirectWitnessSCM)` at `(u, x, m, y)`. -/
+theorem frontdoor_direct_obs_weight (u x m y : Bool) :
+    (dagObsDist frontdoorDirectWitnessSCM).w (frontdoorVal u x m y) =
+      (1 / 2 : ℝ) *
+      (if u = x then (3 / 4 : ℝ) else (1 / 4 : ℝ)) *
+      (1 / 2 : ℝ) *
+      (if x = y then (3 / 4 : ℝ) else (1 / 4 : ℝ)) := by
+  dsimp only [dagObsDist, dagJointOfKer]
+  rw [Fin.prod_univ_four]
+  cases u <;> cases x <;> cases m <;> cases y <;>
+    simp [frontdoorDirectWitnessSCM, frontdoorVal, dagBernBool] <;> norm_num
+
+/-- Closed-form point weight of `(dagDoDist frontdoorDirectWitnessSCM {1} ...)` at `(u, x, m, y)`. -/
+theorem frontdoor_direct_do_weight (u x m y : Bool) :
+    (dagDoDist frontdoorDirectWitnessSCM {1} (frontdoorVal true true true true)).w
+        (frontdoorVal u x m y) =
+      if x = true then (1 / 2 : ℝ) * (1 / 2 : ℝ) * (if y then (3 / 4 : ℝ) else (1 / 4 : ℝ)) else 0 := by
+  dsimp only [dagDoDist, dagJointOfKer]
+  rw [Fin.prod_univ_four]
+  cases u <;> cases x <;> cases m <;> cases y <;>
+    simp [dagDoKernel, dagDoAssign, frontdoorDirectWitnessSCM, frontdoorVal, dagBernBool,
+      diracDist, FiniteProb.diracDist] <;> norm_num
+
 /-- Closed-form observational event probabilities for `frontdoorDirectWitnessSCM`. -/
 theorem frontdoor_direct_witness_obs_prob (x m y : Bool) :
     dagEventProb (dagObsDist frontdoorDirectWitnessSCM) {1, 2} (frontdoorVal x x m y) = (1 / 4 : ℝ) ∧
@@ -2073,20 +1999,20 @@ theorem frontdoor_direct_witness_obs_prob (x m y : Bool) :
       (1 / 4 : ℝ) := by
     dsimp only [dagEventProb]
     rw [frontdoor_bool_sum]
-    cases x <;> cases m <;> simp [dagObsDist, dagJointOfKer, frontdoorDirectWitnessSCM,
-      frontdoorVal, dagBernBool, Fin.prod_univ_four, Fintype.sum_bool] <;> norm_num
+    cases x <;> cases m <;>
+      simp [frontdoor_direct_obs_weight, frontdoorVal] <;> norm_num
   have h1 : dagEventProb (dagObsDist frontdoorDirectWitnessSCM) {1} (frontdoorVal x x m y) =
       (1 / 2 : ℝ) := by
     dsimp only [dagEventProb]
     rw [frontdoor_bool_sum]
-    cases x <;> simp [dagObsDist, dagJointOfKer, frontdoorDirectWitnessSCM,
-      frontdoorVal, dagBernBool, Fin.prod_univ_four, Fintype.sum_bool] <;> norm_num
+    cases x <;>
+      simp [frontdoor_direct_obs_weight, frontdoorVal] <;> norm_num
   have h123 : dagEventProb (dagObsDist frontdoorDirectWitnessSCM) {1, 2, 3} (frontdoorVal x x m y) =
       if y = x then (3 / 16 : ℝ) else (1 / 16 : ℝ) := by
     dsimp only [dagEventProb]
     rw [frontdoor_bool_sum]
-    cases x <;> cases m <;> cases y <;> simp [dagObsDist, dagJointOfKer, frontdoorDirectWitnessSCM,
-      frontdoorVal, dagBernBool, Fin.prod_univ_four, Fintype.sum_bool] <;> norm_num
+    cases x <;> cases m <;> cases y <;>
+      simp [frontdoor_direct_obs_weight, frontdoorVal] <;> norm_num
   exact ⟨h12, h1, h123⟩
 
 /-- Closed-form `do(X := true)` outcome probability for `frontdoorDirectWitnessSCM`. -/
@@ -2095,9 +2021,7 @@ theorem frontdoor_direct_witness_do_prob :
       {3} (frontdoorVal true true true true) = (3 / 4 : ℝ) := by
   dsimp only [dagEventProb]
   rw [frontdoor_bool_sum]
-  simp [dagDoDist, dagJointOfKer, dagDoKernel, dagDoAssign, frontdoorDirectWitnessSCM,
-    frontdoorVal, dagBernBool, diracDist, FiniteProb.diracDist, Fin.prod_univ_four,
-    Fintype.sum_bool]
+  simp [frontdoor_direct_do_weight, frontdoorVal]
   norm_num
 
 /-- **Frontdoor Direct-Effect Wall (`frontdoor_direct_effect_breaks_formula_wall`):**
@@ -2120,7 +2044,8 @@ theorem frontdoor_direct_effect_breaks_formula_wall :
       ext i; simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]; tauto
     have h312 : ({3} ∪ {1, 2} : Finset (Fin 4)) = {1, 2, 3} := by
       ext i; simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]; tauto
-    rw [h21, h312, Fintype.sum_bool, Fintype.sum_bool, Fintype.sum_bool]
+    rw [h21, h312]
+    simp_rw [Fintype.sum_bool]
     rw [ht_true.1, ht_true.2.1, ht_true.2.2, ht_false.1, ht_false.2.1, ht_false.2.2,
       hf_true.1, hf_true.2.1, hf_true.2.2, hf_false.1, hf_false.2.1, hf_false.2.2]
     norm_num

@@ -111,7 +111,7 @@ theorem blackwell_embed_inj {Θ Z : Type} [Fintype Z]
   exact congr_fun h (θ, z)
 
 /-- Linear pre-composition operator sending `K : Y → Z → ℝ` to `P * K` in `(Θ × Z) → ℝ`. -/
-noncomputable def blackwellGarbleLinear {Θ Y Z : Type} [Fintype Y] [Fintype Z]
+noncomputable def blackwellGarbleLinear {Θ Y : Type} (Z : Type) [Fintype Y] [Fintype Z]
     (P : FinKernel Θ Y) : (Y → Z → ℝ) →ₗ[ℝ] ((Θ × Z) → ℝ) where
   toFun K p := ∑ y : Y, (P p.1).w y * K y p.2
   map_add' K₁ K₂ := by
@@ -127,14 +127,14 @@ def blackwellKernelSimplex (Y Z : Type) [Fintype Z] : Set (Y → Z → ℝ) :=
   Set.pi Set.univ fun _ : Y => stdSimplex ℝ Z
 
 /-- Image set `S = { P * K | K Markov }` inside `(Θ × Z) → ℝ`. -/
-def blackwellGarblingSet {Θ Y Z : Type} [Fintype Y] [Fintype Z]
+def blackwellGarblingSet {Θ Y : Type} (Z : Type) [Fintype Y] [Fintype Z]
     (P : FinKernel Θ Y) : Set ((Θ × Z) → ℝ) :=
-  blackwellGarbleLinear P '' blackwellKernelSimplex Y Z
+  blackwellGarbleLinear Z P '' blackwellKernelSimplex Y Z
 
-/-- Membership in `blackwellGarblingSet P` characterizes embedded garblings `P * K`. -/
+/-- Membership in `blackwellGarblingSet Z P` characterizes embedded garblings `P * K`. -/
 theorem blackwell_mem_garblingSet_iff {Θ Y Z : Type} [Fintype Y] [Fintype Z]
     (P : FinKernel Θ Y) (r : (Θ × Z) → ℝ) :
-    r ∈ blackwellGarblingSet P ↔
+    r ∈ blackwellGarblingSet Z P ↔
       ∃ K : FinKernel Y Z, blackwellEmbed (compKernel P K) = r := by
   constructor
   · rintro ⟨k, hk, rfl⟩
@@ -146,22 +146,22 @@ theorem blackwell_mem_garblingSet_iff {Θ Y Z : Type} [Fintype Y] [Fintype Z]
     ext ⟨θ, z⟩
     rfl
 
-/-- `blackwellGarblingSet P` is convex in `(Θ × Z) → ℝ`. -/
-theorem blackwell_garblingSet_convex {Θ Y Z : Type} [Fintype Y] [Fintype Z]
-    (P : FinKernel Θ Y) : Convex ℝ (blackwellGarblingSet P) :=
-  (convex_pi fun _ _ => convex_stdSimplex ℝ Z).linear_image (blackwellGarbleLinear P)
+/-- `blackwellGarblingSet Z P` is convex in `(Θ × Z) → ℝ`. -/
+theorem blackwell_garblingSet_convex {Θ Y : Type} (Z : Type) [Fintype Y] [Fintype Z]
+    (P : FinKernel Θ Y) : Convex ℝ (blackwellGarblingSet Z P) :=
+  (convex_pi fun _ _ => convex_stdSimplex ℝ Z).linear_image (blackwellGarbleLinear Z P)
 
-/-- `blackwellGarblingSet P` is compact in `(Θ × Z) → ℝ`. -/
-theorem blackwell_garblingSet_compact {Θ Y Z : Type} [Fintype Y] [Fintype Z]
-    (P : FinKernel Θ Y) : IsCompact (blackwellGarblingSet P) := by
-  have hcont : Continuous (blackwellGarbleLinear P) := by
-    refine continuous_pi fun p => continuous_finset_sum Finset.univ fun y _ => ?_
+/-- `blackwellGarblingSet Z P` is compact in `(Θ × Z) → ℝ`. -/
+theorem blackwell_garblingSet_compact {Θ Y : Type} (Z : Type) [Fintype Y] [Fintype Z]
+    (P : FinKernel Θ Y) : IsCompact (blackwellGarblingSet Z P) := by
+  have hcont : Continuous (blackwellGarbleLinear Z P) := by
+    refine continuous_pi fun p => continuous_finsetSum Finset.univ fun y _ => ?_
     exact continuous_const.mul ((continuous_apply p.2).comp (continuous_apply y))
   exact (isCompact_univ_pi fun _ => isCompact_stdSimplex ℝ Z).image hcont
 
 /-- **Blackwell Necessity (`Dominates ⇒ Garbling`):**
 If `P` Blackwell-dominates `Q`, then `Q = compKernel P K` for some Markov kernel `K : FinKernel Y Z`.
-Proof uses `geometric_hahn_banach_compact_closed` on `blackwellGarblingSet P` vs `{blackwellEmbed Q}`
+Proof uses `geometric_hahn_banach_compact_closed` on `blackwellGarblingSet Z P` vs `{blackwellEmbed Q}`
 to construct a separating utility `u θ z := L (Pi.single (θ, z) 1)` on `A = Z`. -/
 theorem blackwell_dominates_implies_garbling {Θ Y Z : Type}
     [Fintype Θ] [Fintype Y] [Fintype Z]
@@ -170,17 +170,17 @@ theorem blackwell_dominates_implies_garbling {Θ Y Z : Type}
     ∃ K : FinKernel Y Z, compKernel P K = Q := by
   classical
   by_contra hnot
-  have hQnot : blackwellEmbed Q ∉ blackwellGarblingSet P := by
+  have hQnot : blackwellEmbed Q ∉ blackwellGarblingSet Z P := by
     intro hmem
     rw [blackwell_mem_garblingSet_iff] at hmem
     obtain ⟨K, hK⟩ := hmem
     exact hnot ⟨K, blackwell_embed_inj hK⟩
-  have hdisj : Disjoint (blackwellGarblingSet P) {blackwellEmbed Q} :=
+  have hdisj : Disjoint (blackwellGarblingSet Z P) {blackwellEmbed Q} :=
     Set.disjoint_singleton_right.mpr hQnot
   obtain ⟨L, u₀, v₀, hS, huv, hQsep⟩ :=
     geometric_hahn_banach_compact_closed
-      (blackwell_garblingSet_convex P)
-      (blackwell_garblingSet_compact P)
+      (blackwell_garblingSet_convex Z P)
+      (blackwell_garblingSet_compact Z P)
       (convex_singleton (blackwellEmbed Q))
       isClosed_singleton
       hdisj
@@ -207,7 +207,7 @@ theorem blackwell_dominates_implies_garbling {Θ Y Z : Type}
   have hRHS : ∑ θ : Θ, blackwellExpUtility P δ u θ = L (blackwellEmbed (compKernel P δ)) := by
     rw [hL_eval (blackwellEmbed (compKernel P δ))]
     rfl
-  have hmemPδ : blackwellEmbed (compKernel P δ) ∈ blackwellGarblingSet P :=
+  have hmemPδ : blackwellEmbed (compKernel P δ) ∈ blackwellGarblingSet Z P :=
     (blackwell_mem_garblingSet_iff P _).mpr ⟨δ, rfl⟩
   have hlt1 : L (blackwellEmbed (compKernel P δ)) < u₀ := hS _ hmemPδ
   have hlt2 : v₀ < L (blackwellEmbed Q) := hQsep (blackwellEmbed Q) (Set.mem_singleton _)

@@ -3,7 +3,7 @@
 [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [开放项排序](../chapters/08-METHOD.md#open-items-ranked) · [检验总账](../../../TESTS.md) · [English](DEEP-FORMAL-CLOSURES.md) · **中文**
 
 *看板条目 `DFC1` · 2026 年 12 月 8 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
-*校验状态：**草稿编制中——等待全部 8 个 Lean 包（`1` 个纯 `Init` 零公理包 + `7` 个 Mathlib 外围包）的 `[verified]` 核验回执及全仓门禁套件（`check_periphery`、反漂移、重名定理、`living-lenses`、看板与链接检查）全部通过。***
+*校验状态：**全部 8 个 Lean 包（`1` 个纯 `Init` 零公理包 + `7` 个 Mathlib 外围包）均已在 Lean `v4.30.0-rc2` 下机器核验通过（`0` 警告、`0` 自定义公理、`--with-tampers` 全检通过）；Wave 1 已合入本地 `main`（`HC-TRAIN-176`），Wave 2 已在 `antigravity/dfc1-wave2-20261208` 核验完成。***
 
 > **工作树与热点隔离说明：** 严格遵守规则 6 与规则 7，DFC1 全部工作仅在本地分支 `theories-fork-20261208-1757-03bd62de` 上完成，零远端推送、零付费算力、零触碰 `HOTSPOT_GENERATED` 文件、核心 `Becoming/`、`CausalFlowPhysics/`、`lakefile.toml`、`periphery-manifest.json`、`living-lenses.json` 与 `08-METHOD.md`（留待合并列车 / `HC1` 统一落地）。
 
@@ -35,11 +35,11 @@
 | 1 | [`MetamathematicalMinimalBasis`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis.lean)：`GoldAngluinIdentification`、`FreeChoicePetriLiveness` | **L1 纯 `Init`（`0` 公理 `[]`）** | `§8`：Gold (1967)、Angluin (1980)、Commoner / Hack (1972) 自由选择 Petri 网活性 | **`631` 定理 / `1,632` 声明**（`2,558` 环境常量；`GoldAngluinIdentification` `61` 定理/`109` 定义，`FreeChoicePetriLiveness` `35` 定理/`63` 定义，根模块 `33` 定理/`25` 定义；SHA-256 `3777509f80018f86`） | `gold_superfinite_not_identifiable_under_mp`、`angluin_tell_tale_of_locking_sequence`、`angluin_tell_tale_sufficient`、`gold_angluin_synthesis`、`commoner_siphon_trap_deadlock_free`、`commoner_free_choice_live`、`commoner_liveness_synthesis` | `gold_locking_sequence_impossible`、`commoner_non_free_choice_deadlock_wall`、`commoner_untrapped_siphon_deadlock_wall`、`验 ⊭` / `独 ⊭` |
 | 2 | [`InfiniteDimOperational`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean)：`FiniteTimeDissipationAndLandauer`、`PoincareKacAndUltrafilterTail` | **L2 Mathlib**（`propext`、`Classical.choice`、`Quot.sound`） | **第 6 项**（TSL + 有限浴 Landauer）、**`freeTailRule`**、`§8`：Poincaré–Kac (1947) | **`159` 定理 / `223` 声明**（`563` 环境常量；`FiniteTimeDissipationAndLandauer` `12` 定理/`18` 声明，`PoincareKacAndUltrafilterTail` `19` 定理/`23` 声明；SHA-256 `05fc196d6aeec355`） | `tsl_one_step_tv_bound`、`tsl_multi_step_bound`、`tsl_yields_positive_floor_and_stock_bound`、`finiteBath_pinsker_kl_lower`、`finiteBath_landauer_strict_deficit`、`poincare_recurrence_ae`、`kac_ergodic_return_time_eq_univ`、`ultrafilterTail_nonconstant_iff_infinite` | `tsl_quasistatic_limit_vanishes_wall`、`poincare_infinite_measure_shift_wall`、`ultrafilterTail_finite_forces_constant` |
 | 3 | [`StatisticalLearningBounds`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean)（`SLB3`）：`HomogeneousKKTImplicitBias`、`DeepMatrixBalanceAndRank`、`ManifoldFlatnessDriftAndFiberWall` | **L2 Mathlib** | **第 7 项**：深度非凸隐式偏置 | **`215` 定理 / `336` 声明**（`767` 环境常量；`SLB3` 新三模块：`11/23`、`7/12`、`6/18` = `24` 定理/`53` 声明；SHA-256 `f8ab3673b8f51138`） | `lyuLi_euler_homogeneous_identity`、`lyuLi_normalized_margin_deriv_nonneg`、`lyuLi_aligned_direction_satisfies_kkt`、`deepMat_layer_balance_conserved`、`deepMat_depth2_mode_exponential_separation`、`manifoldDrift_expected_sharpness_decreases` | `lyuLi_nonconvex_kkt_not_global_max_margin_wall`、`manifoldDrift_implicit_bias_blind_to_uncoupled_fiber`、`manifoldDrift_uncoupled_ood_fiber_witness` |
-| 4 | [`ObservationalChannels`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean)：`BlackwellEquivalence` | **L2 Mathlib** | `§8`：Blackwell (1953) 噪声实验等价性 | `[pending verification receipt]` | `blackwell_garbling_implies_dominates`、`blackwell_dominates_implies_garbling` | `blackwell_incomparable_experiments_wall` |
-| 5 | [`ProbabilityClosure`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean)：`CausalDoCalculus` | **L2 Mathlib** | `§8`：Pearl (2000) do-calculus 与前门准则 | `[pending verification receipt]` | `frontdoor_identifies_doDist`、`doCalc_rule1_sound`、`doCalc_rule2_sound`、`doCalc_rule3_sound` | `frontdoor_direct_effect_breaks_formula_wall` |
-| 6 | [`Representation`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean)：`PerronIrreducible`（原位扩展） | **L2 Mathlib** | `§8`：Perron–Frobenius 特征多项式单根 | `[pending verification receipt]` | `perron_charpoly_simple_root` | `perron_reducible_double_root_wall` |
-| 7 | [`ConstructiveSynthesis`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)：`GeneralFolkTheorem` | **L2 Mathlib** | `§8`：Fudenberg–Maskin (1986) 通用 Folk 定理 | `[pending verification receipt]` | `folk_fudenberg_maskin_self_generating`、`folk_fudenberg_maskin_ppe` | `folk_low_discount_impossible_wall` |
-| 8 | [`RealDynamics`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean)：`ContinuousLyapunovLaSalle` | **L2 Mathlib** | `§8`：LaSalle 不变集与逆 Lyapunov 定理 | `[pending verification receipt]` | `lasalle_omega_limit_invariant_const_level`、`converseLyap_exponential_stability` | `lasalle_noncompact_escape_wall` |
+| 4 | [`ObservationalChannels`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels.lean)：`BlackwellEquivalence` | **L2 Mathlib** | `§8`：Blackwell (1953) 噪声实验等价性 | **`85` 定理 / `149` 声明**（`321` 环境常量；`BlackwellEquivalence` `10` 定理/`20` 声明；SHA-256 `dc7670c3cfc0b0ab`） | `blackwell_garbling_implies_dominates`、`blackwell_dominates_implies_garbling`、`blackwell_equivalence_iff` | `blackwell_incomparable_experiments_wall` |
+| 5 | [`ProbabilityClosure`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure.lean)：`CausalDoCalculus` | **L1 零公理（`CausalCore`）+ L2 Mathlib** | `§8`：Pearl (2000) do-calculus 与前门准则 | **`144` 定理 / `158` 定义**（`302` 声明，`581` 环境常量；`CausalDoCalculus` `63` 定理/`61` 定义；SHA-256 `1d5b6e7629573e1f`） | `frontdoor_identifies_doDist`、`doCalc_rule1_sound`、`doCalc_rule2_sound`、`doCalc_rule3_sound`、`dag_dSep_implies_moralSep` | `frontdoor_direct_effect_breaks_formula_wall` |
+| 6 | [`Representation`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation.lean)：`PerronIrreducible`（原位扩展） | **L2 Mathlib** | `§8`：Perron–Frobenius 特征多项式单根 | **`217` 定理 / `243` 声明**（`437` 环境常量；`PerronIrreducible` `57` 定理/`62` 声明；SHA-256 `adc29bfc78ec372d`） | `perron_charpoly_simple_root`、`perron_charpoly_simple_root_of_eigen` | `perron_reducible_double_root_wall` |
+| 7 | [`ConstructiveSynthesis`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis.lean)：`GeneralFolkTheorem` | **L2 Mathlib** | `§8`：Fudenberg–Maskin (1986) 通用 Folk 定理 | **`469` 定理 / `709` 声明**（`1,624` 环境常量，共 `27` 模块；`GeneralFolkTheorem` `27` 定理/`41` 声明；SHA-256 `e04ecc6523c3c1c7`） | `folk_fudenberg_maskin_self_generating`、`folk_fudenberg_maskin_ppe` | `folk_low_discount_impossible_wall` |
+| 8 | [`RealDynamics`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean)：`ContinuousLyapunovLaSalle` | **L2 Mathlib** | `§8`：LaSalle 不变集与逆 Lyapunov 定理 | **`81` 定理 / `114` 声明**（`279` 环境常量；`ContinuousLyapunovLaSalle` `6` 定理/`12` 声明；SHA-256 `a50421617b0cf5d7`） | `lasalle_omega_limit_invariant_const_level`、`converseLyap_exponential_stability` | `lasalle_noncompact_escape_wall` |
 
 ---
 
@@ -87,36 +87,46 @@
 
 ### 3.4 Blackwell 噪声实验等价性（`ObservationalChannels`）
 
-- [`BlackwellEquivalence.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean)：
+*核验回执（[`observational-channels-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json)，SHA-256 `dc7670c3cfc0b0ab789533e40317eb3e980c6ce4f2ddb12b12282f75d9812b`）：全包共 `85` 条定理、`149` 条声明、`321` 个环境常量（`4` 个子模块 + 纯导入根模块），仅标准公理（`['Classical.choice', 'Quot.sound', 'propext']`），`0` 警告，`--with-tampers`（`3` 项篡改测试）全部通过。*
+
+- [`BlackwellEquivalence.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/BlackwellEquivalence.lean)（`10` 条定理、`20` 条声明、`48` 个环境常量）：
   - `blackwell_garbling_implies_dominates`：若 `Q = P * K` 为马尔可夫加噪（garbling），则对一切有限决策空间 `A` 与效用函数 `u : Θ → A → ℝ` 恒有 `BlackwellDominates P Q`。
-  - `blackwell_dominates_implies_garbling`：利用 `(Θ × Z) → ℝ` 中加噪象集 `{ P * K | K Markov }` 的紧凸性与 `geometric_hahn_banach_compact_closed`，在 `Q` 非加噪时构造出打破 `BlackwellDominates P Q` 的分离决策问题。
+  - `blackwell_dominates_implies_garbling` 与 `blackwell_equivalence_iff`：利用 `(Θ × Z) → ℝ` 中加噪象集 `{ P * K | K Markov }` 的紧凸性（`blackwell_garblingSet_compact`、`blackwell_garblingSet_convex`）与 `geometric_hahn_banach_compact_closed`，在 `Q` 非加噪时构造出打破 `BlackwellDominates P Q` 的分离决策问题。
   - *不可比反例壁垒：* `blackwell_incomparable_experiments_wall` 显式给出两个彼此既非加噪亦互不支配的有限信道。
 
 ### 3.5 Pearl Do-Calculus 与前门识别准则（`ProbabilityClosure`）
 
-- [`CausalDoCalculus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean)：
-  - 形式化 `Fin n` 拓扑排序有限有向无环图（DAG）、结构马尔可夫核、观测分布 `obsDist` 与图截断干预分布 `doDist`。
-  - 证出四变量 `(U, X, M, Y)` 不可观测混杂前门识别公式 `frontdoor_identifies_doDist`，以及 Pearl do-calculus 三条核心规则在截断图语义下的可靠性定理（`doCalc_rule1_sound`、`doCalc_rule2_sound`、`doCalc_rule3_sound`）。
-  - *反例壁垒：* `frontdoor_direct_effect_breaks_formula_wall` 证明一旦存在直接边 `X → Y`，前门公式立即失效。
+*核验回执（[`probability-closure-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json)，SHA-256 `1d5b6e7629573e1fb7f63c2bb193e014c3da0e4023b0f7829ae318f212974bf2`）：全包 `6` 个模块共 `144` 条自作者定理（其中 `CausalCore` 含 `15` 条 L1 零公理定理 + `129` 条 L2 标准公理定理）、`158` 个自作者定义/类型（`302` 条声明）、`581` 个环境常量，零自定义公理，`0` 警告，`--with-tampers`（`9` 项篡改测试）全部通过。*
+
+- [`CausalDoCalculus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean)（`63` 条定理、`61` 个定义/类型、`282` 个环境常量）：
+  - 形式化拓扑有序有限有向无环图（`TopoDAG n`）、结构马尔可夫模型（`FinDAGSCM n V`）、入边/出边图截断（`dagMutilateIn`、`dagMutilateOut`）、观测分布 `dagObsDist`、干预分布 `dagDoDist`、`d`-分离（`dagDSep`）与道德图分离定理（`dag_dSep_implies_moralSep`、`dag_dSep_factor`）。
+  - 证出四变量 `frontdoorDAG` `(U, X, M, Y)` 不可观测混杂前门识别公式 `frontdoor_identifies_doDist`，以及 Pearl do-calculus 三条核心规则在截断图语义下的可靠性定理（`doCalc_rule1_sound`、`doCalc_rule2_sound`、`doCalc_rule3_sound`）。
+  - *反例壁垒：* `frontdoor_direct_effect_breaks_formula_wall` 构造含直接边 `X → Y` 的四变量结构因果模型 `frontdoorDirectWitnessSCM`，证明前门公式即刻失效。
 
 ### 3.6 不可约 Perron 特征多项式单根（`Representation`）
 
-- [`PerronIrreducible.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean)：
-  - 在既有模块内直接扩展 `perron_charpoly_simple_root`：对任意有限非空不可约非负实矩阵 `A`（Perron 根 `r > 0`），特征多项式代数重数严格为 `1`（`A.charpoly.rootMultiplicity r = 1`）。
+*核验回执（[`representation-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json)，SHA-256 `adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896`）：全包共 `217` 条定理、`243` 条声明、`437` 个环境常量（共 `5` 个模块），仅标准公理（`['Classical.choice', 'Quot.sound', 'propext']`），`0` 警告，`--with-tampers`（`10` 项篡改测试）全部通过。*
+
+- [`PerronIrreducible.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronIrreducible.lean)（`57` 条定理、`62` 条声明、`116` 个环境常量）：
+  - 在既有模块内直接扩展 `perron_charpoly_simple_root` 与 `perron_charpoly_simple_root_of_eigen`：对任意有限非空不可约非负实矩阵 `M`，证明其在复化线性映射 `Matrix.toLin' (M.map (algebraMap ℝ ℂ))` 下于 Perron 根 `ρ = rate (step M) > 0` 处的极大广义特征子空间恰好为正 Perron 特征向量张成的一维子空间（`finrank = 1`），经 `LinearMap.finrank_maxGenEigenspace_eq` 证得代数重数 `M.charpoly.rootMultiplicity ρ = 1`。
   - *反例壁垒：* `perron_reducible_double_root_wall` 证明可约矩阵 `(1 : Matrix (Fin 2) (Fin 2) ℝ)` 在 `1` 处重数为 `2 ≠ 1`。
 
 ### 3.7 基于 APS 自生成的通用 `n` 人 Folk 定理（`ConstructiveSynthesis`）
 
-- [`GeneralFolkTheorem.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GeneralFolkTheorem.lean)：
+*核验回执（[`constructive-synthesis-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/constructive-synthesis-verification.json)，SHA-256 `e04ecc6523c3c1c7385d9dd3bf27bae82f40bd0d56f807477dfc8bc50b74bf05`）：全包共 `469` 条定理、`709` 条声明、`1,624` 个环境常量（`27` 个模块），仅标准公理（`['Classical.choice', 'Quot.sound', 'propext']`），`0` 警告，`--with-tampers`（`17` 项篡改测试）全部通过。*
+
+- [`GeneralFolkTheorem.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/constructive-synthesis/ConstructiveSynthesis/GeneralFolkTheorem.lean)（`27` 条定理、`41` 条声明、`121` 个环境常量）：
   - 直接衔接 `ConstructiveSynthesis.APSSelfGeneration` 的 `apsOp` 与 `aps_self_generation_extracts_ppe`。
-  - `folk_fudenberg_maskin_self_generating` 与 `folk_fudenberg_maskin_ppe` 证明在满维条件下，有限 `n` 人“胡萝卜加大棒”轮廓集合 `W = {v*} ∪ {w^i}` 在折现因子 `δ` 足够接近 `1` 时满足自生成条件 `W ⊆ apsOp G δ W`，从而提取支撑 `v*` 的完美公共均衡（PPE）。
+  - `folk_fudenberg_maskin_self_generating` 与 `folk_fudenberg_maskin_ppe` 证明在满维条件（`folk_FullDimSpec`）下，由 `folk_vStarVec`、`folk_carrotVec` 与 `folk_stickStep` 构造的有限 `n` 人“胡萝卜加大棒”轮廓集合 `folk_stickCarrotSet` 在折现因子 `δ` 足够接近 `1` 时满足自生成条件 `⊆ apsOp G δ W`，从而提取支撑 `v*` 的完美公共均衡（PPE）。
   - *反例壁垒：* `folk_low_discount_impossible_wall` 证出低 `δ` 两人囚徒困境下合作不可维持。
 
 ### 3.8 连续时间 LaSalle 不变集与逆 Lyapunov 定理（`RealDynamics`）
 
-- [`ContinuousLyapunovLaSalle.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean)：
-  - `lasalle_omega_limit_invariant_const_level`：对连续半流 `Φ : ℝ → E → E`，若前向轨道紧致且连续函数 `V` 沿轨非增，则 `ω`-极限集非空、紧致、前向不变，且 `V` 在其上取常数。
-  - `converseLyap_exponential_stability`：在指数衰减 `‖Φ t x‖ ≤ C * exp(-α * t) * ‖x‖` 下，Yoshizawa 构造 `V x := ⨆ t : Set.Ici (0 : ℝ), Real.exp (β * t) * ‖Φ t x‖`（`0 < β < α`）满足范数等价夹逼 `‖x‖ ≤ V x ≤ C * ‖x‖` 与严格指数下降 `V (Φ s x) ≤ exp(-β * s) * V x`。
+*核验回执（[`real-dynamics-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json)，SHA-256 `a50421617b0cf5d7b7297744c595f63eb9050ec0bdb1473886fc5c6bf58ad40b`）：全包共 `81` 条定理、`114` 条声明、`279` 个环境常量（`3` 个子模块 + 纯导入根模块），仅标准公理（`['Classical.choice', 'Quot.sound', 'propext']`），`0` 警告，`--with-tampers`（`3` 项篡改测试）全部通过。*
+
+- [`ContinuousLyapunovLaSalle.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean)（`6` 条定理、`12` 条声明、`48` 个环境常量）：
+  - `lasalle_omega_limit_invariant_const_level`：对满足 `T2Space E` 的连续半流 `S : lasalle_Semiflow E`，若前向轨道闭包紧致且连续函数 `V` 沿轨非增，则 `lasalle_omegaLimit S x` 满足 `lasalle_InvarianceConclusion`：非空、紧致、前向不变，且 `V` 在其上取常数。
+  - `converseLyap_exponential_stability`：在指数衰减 `‖S.flow t x‖ ≤ C * exp(-α * t) * ‖x‖` 下，Yoshizawa 构造 `converseLyap_yoshizawa S β x := ⨆ t : Set.Ici (0 : ℝ), Real.exp (β * t) * ‖S.flow t x‖`（`0 < β < α`）满足范数等价夹逼 `‖x‖ ≤ V x ≤ C * ‖x‖` 与严格指数下降 `V (S.flow s x) ≤ exp(-β * s) * V x`。
   - *反例壁垒：* `lasalle_noncompact_escape_wall` 以 `Φ t x = x + t`、严格递减 `V x = exp(-x)` 证明丧失紧致性时 `ω`-极限集为空。
 
 ---
@@ -131,5 +141,18 @@
 
 ## 五、可复现核验与全仓门禁状态
 
-- **单包核验（`check_*.py --with-tampers`）：** `[pending verification receipt from @mmb-worker and @builder]`
-- **全仓门禁套件（`check_periphery.py --check-stale`、`test_lean_manifest_sync`、`test_anti_drift_gates`、`test_duplicate_theorems`、`living_lenses.py --check`、`board.py check`、`research.py links`）：** `[pending verification receipt]`
+- **单包核验（`check_*.py --with-tampers`，Lean `v4.30.0-rc2`，`0` 警告，`0` 自定义公理）：**
+  - `metamathematical-minimal-basis`（纯 `Init` 零公理 `[]`）：`631` 条定理 / `1,632` 条声明（`2,558` 环境常量），SHA-256 `3777509f80018f860dfd8b9ed6a51d2fd19b7ddb1797821d9f273df638f59543`。
+  - `infinite-dim-operational`（`14` 项篡改测试）：`159` 条定理 / `223` 条声明（`563` 环境常量），SHA-256 `05fc196d6aeec35540adfa01e554460f72c57929cfac78c2822b4b9dce285312`。
+  - `statistical-learning-bounds`（`24` 项篡改测试）：`215` 条定理 / `336` 条声明（`767` 环境常量），SHA-256 `f8ab3673b8f51138460f28dcf8871ddad221278c933906a71646130994be89d3`。
+  - `observational-channels`（`3` 项篡改测试）：`85` 条定理 / `149` 条声明（`321` 环境常量），SHA-256 `dc7670c3cfc0b0ab789533e40317eb3e980c6ce4f2ddb12b12282f75d9812b`。
+  - `probability-closure`（`9` 项篡改测试）：`144` 条定理（`15` L1 零公理 + `129` L2 标准公理）/ `158` 定义（`302` 声明，`581` 环境常量），SHA-256 `1d5b6e7629573e1fb7f63c2bb193e014c3da0e4023b0f7829ae318f212974bf2`。
+  - `representation`（`10` 项篡改测试）：`217` 条定理 / `243` 条声明（`437` 环境常量），SHA-256 `adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896`。
+  - `constructive-synthesis`（`17` 项篡改测试）：`469` 条定理 / `709` 条声明（`1,624` 环境常量），SHA-256 `e04ecc6523c3c1c7385d9dd3bf27bae82f40bd0d56f807477dfc8bc50b74bf05`。
+  - `real-dynamics`（`3` 项篡改测试）：`81` 条定理 / `114` 条声明（`279` 环境常量），SHA-256 `a50421617b0cf5d7b7297744c595f63eb9050ec0bdb1473886fc5c6bf58ad40b`。
+- **分支 `antigravity/dfc1-wave2-20261208` 全仓门禁：**
+  - `check_periphery.py --check-stale`：通过（`total: 139`、`stale_count: 0`、`tampers_owed: []`）。
+  - `unittest`（`test_lean_manifest_sync`、`test_anti_drift_gates`、`test_duplicate_theorems`）：通过（`27/27`、`ratchet_violations: []`）。
+  - `board.py check`：通过（`errors: []`、`rows: 15`、`clauses: 1`、`flagged: 0`）。
+  - `research.py links`：通过（`files_checked: 5,871`、`links_checked: 227,617`、`broken: 0`）。
+  - 说明：`theories/becoming/results/data/living-lenses.json`（仅 `file_count` 刷新）按 `HC1` 合入规范在分支上保持原状未动。

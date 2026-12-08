@@ -829,13 +829,13 @@ theorem perron_charpoly_simple_root (h : M.IsIrreducible) :
   have hAeig : A *ᵥ vC = (ρ : ℂ) • vC := by
     ext i
     have hi := congrFun he i
-    simp only [A, vC, Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.smul_apply, smul_eq_mul]
+    simp only [vC, Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.smul_apply, smul_eq_mul]
     exact_mod_cast hi
   have hlin (m : ℕ) :
-      ((A.toLin' - (ρ : ℂ) • (1 : Module.End ℂ (ι → ℂ))) ^ m) =
-        ((A - (ρ : ℂ) • 1) ^ m).toLin' := by
+      ((Matrix.toLin' A - (ρ : ℂ) • (1 : Module.End ℂ (ι → ℂ))) ^ m) =
+        Matrix.toLin' ((A - (ρ : ℂ) • 1) ^ m) := by
     rw [Matrix.toLin'_pow, map_sub, map_smul, Matrix.toLin'_one, ← Module.End.one_eq_id]
-  have hmax : (A.toLin').maxGenEigenspace (ρ : ℂ) = Submodule.span ℂ {vC} := by
+  have hmax : Module.End.maxGenEigenspace (Matrix.toLin' A) (ρ : ℂ) = Submodule.span ℂ {vC} := by
     apply le_antisymm
     · intro u hu
       obtain ⟨m, hm⟩ := (Module.End.mem_maxGenEigenspace _ _ _).mp hu
@@ -846,21 +846,22 @@ theorem perron_charpoly_simple_root (h : M.IsIrreducible) :
       refine (Module.End.mem_maxGenEigenspace _ _ _).mpr ⟨1, ?_⟩
       rw [hlin 1, Matrix.toLin'_apply, pow_one, Matrix.sub_mulVec, Matrix.smul_mulVec,
         Matrix.one_mulVec, hAeig, sub_self]
-  have hdim : Module.finrank ℂ ((A.toLin').maxGenEigenspace (ρ : ℂ)) = 1 := by
+  have hdim : Module.finrank ℂ (Module.End.maxGenEigenspace (Matrix.toLin' A) (ρ : ℂ)) = 1 := by
     rw [hmax, finrank_span_singleton hvC_ne]
   have hmap : A = M.map (algebraMap ℝ ℂ) := by
     ext i j
     rfl
   rw [Polynomial.eq_rootMultiplicity_map (algebraMap ℝ ℂ).injective ρ,
     ← Matrix.charpoly_map, ← hmap, ← Matrix.charpoly_toLin',
-    ← LinearMap.finrank_maxGenEigenspace_eq, hdim]
+    ← LinearMap.finrank_maxGenEigenspace_eq, Complex.coe_algebraMap]
+  exact hdim
 
 /-- Variant of `perron_charpoly_simple_root` taking any positive right eigenvector of `M`
 (whose eigenvalue is forced to equal `rate (step M) > 0`). -/
 theorem perron_charpoly_simple_root_of_eigen (h : M.IsIrreducible) {r : ℝ} {v : ι → ℝ}
     (hv : ∀ i, 0 < v i) (he : M *ᵥ v = r • v) :
     0 < r ∧ M.charpoly.rootMultiplicity r = 1 := by
-  have hr : r = ρ := rate_eq_of_eigen h.nonneg hv he
+  have hr : r = ρ := (rate_eq_of_eigen h.nonneg hv he).symm
   rw [hr]
   exact ⟨(irreducible_perron h).1, perron_charpoly_simple_root h⟩
 

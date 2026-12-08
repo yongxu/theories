@@ -122,7 +122,7 @@ theorem lasalle_omega_limit_invariant_const_level {E : Type*} [TopologicalSpace 
     have hsub2 : S.flow s '' lasalle_tailOrbit S x (max 0 T) ⊆ lasalle_tailOrbit S x T := by
       rintro z ⟨w, ⟨t, ht, rfl⟩, rfl⟩
       have ht0 : 0 ≤ t := le_trans (le_max_left _ _) ht
-      refine ⟨s + t, ?_, (S.flow_add s t x hs ht0).symm⟩
+      refine ⟨s + t, ?_, S.flow_add s t x hs ht0⟩
       have hmax : max 0 T ≤ max 0 (max 0 T) := le_max_right _ _
       linarith [hmax.trans ht]
     exact (closure_mono hsub2) (hsub1 himg)
@@ -220,9 +220,9 @@ theorem converseLyap_exponential_stability {E : Type*} [SeminormedAddCommGroup E
     rw [S.flow_zero, mul_zero, Real.exp_zero, mul_one] at h0
     exact le_trans (norm_nonneg x) h0
   have hLower : ‖x‖ ≤ V x := by
-    have h0 : Real.exp (β * (⟨0, le_rfl⟩ : Set.Ici (0 : ℝ)).1) *
-        ‖S.flow (⟨0, le_rfl⟩ : Set.Ici (0 : ℝ)).1 x‖ ≤ V x :=
-      le_ciSup (hBdd x) ⟨0, le_rfl⟩
+    have h0 : Real.exp (β * (⟨0, Set.self_mem_Ici⟩ : Set.Ici (0 : ℝ)).1) *
+        ‖S.flow (⟨0, Set.self_mem_Ici⟩ : Set.Ici (0 : ℝ)).1 x‖ ≤ V x :=
+      le_ciSup (hBdd x) ⟨0, Set.self_mem_Ici⟩
     simpa [S.flow_zero] using h0
   have hUpper : V x ≤ C * ‖x‖ := by
     refine ciSup_le fun t => ?_
