@@ -300,7 +300,7 @@ class TestFrontierBSemanticTampers(unittest.TestCase):
         self._assert_clean_semantic_rejection(
             "FrontierB.PostQuantumUniversality",
             "FrontierB.PostQuantumUniversality.quantum_tsirelson_bound",
-            "open FrontierB.PostQuantumUniversality OperationalSpace QuantumOperatorLayer.QuantumL3 QuantumOperatorLayer in\n"
+            "open FrontierB.PostQuantumUniversality OperationalSpace OperationalSpace.Models.QuantumL3 QuantumOperatorLayer in\n"
             "example : (quantumBipartiteComposite (Fin 2) (Fin 2)).chshValue\n"
             "    (involutionEffect chshA₀ chshA₀_involution)\n"
             "    (involutionEffect chshA₁ chshA₁_involution)\n"
