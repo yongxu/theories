@@ -23,34 +23,46 @@ CONTRACTS = HERE / 'HeadlineContracts.lean'
 PACKAGE = 'OverlapGapGluing'
 SCOPE = (
     'Formal Lean 4 verification of the overlap-gap / local-global gluing unification (Row OGP1) '
-    'across two zero-axiom Init+Becoming L1 cores (OverlapGapGluing.LocalGlobalGluing, '
-    'OverlapGapGluing.OverlapGapCore) and three standard-Mathlib L2/root modules (XorSatJumpWall, '
-    'QuantumLocalStabilityAndDepth, OverlapGapGluing). Proved: a parity context net glues or a '
-    'listed selection contradicts, and a contradiction forbids every global section, with the '
-    'm-1 mixture ceiling against indexed readings; on the L x L Manhattan grid two depth-T cones '
-    'meet only if their sources are within 2T; a solver moving at most delta bits per step cannot '
-    'cross an overlap band wider than delta (discrete intermediate value), bounded light-cone '
-    'solvers are step stable and trapped, and the two-island XOR-SAT family traps every '
-    'delta < n stable solver; bounded-cone rounded quantum readouts are trapped on the same '
-    'family; De Morgan parity formulas of depth d force n*n <= 2^d; and all of these are joined in '
-    'ThreeLayerUnification. Limitations and failure walls: the overlap gap is not hardness, '
-    'since gaussianJumpSolver is valid at every step of the same family by one n-bit jump, and '
-    'OGP does not entail P != NP (schema-level parameter wall); a finite-prefix hardware or '
-    'landscape observation never certifies an eternally unshattered island structure (Rule 2 '
-    'finite-prefix wall, sound monitors pass late shattering); the dynamics-only OGPLaw entails '
-    'no evaluative continuation condition (Becoming.Unrestricted) and no target failing at a '
-    'counter-parameter; and that an actual algorithm, circuit, or QAOA run meets the step-'
-    'stability or cone premise is a Rule 2 recognition, never a theorem of this package.'
+    'plus approximate gluing, Oplax RG error propagation, and dynamic plaquette holonomy across '
+    'three zero-axiom Init+Becoming L1 cores (OverlapGapGluing.LocalGlobalGluing, '
+    'OverlapGapGluing.OverlapGapCore, OverlapGapGluing.ApproxGluingCore) and four standard-Mathlib '
+    'L2/root modules (XorSatJumpWall, QuantumLocalStabilityAndDepth, ApproximateGluingOplaxRG, '
+    'OverlapGapGluing). Proved: a parity context net glues or a listed selection contradicts, and '
+    'a contradiction forbids every global section, with the m-1 mixture ceiling against indexed '
+    'readings; approximate gluing defect counts characterize exact sections (netDefect = 0), '
+    'disjoint contradiction blocks force linear defect lower bounds, the 3-context odd cycle '
+    'separates slack=0 from slack=1, monotone defect breaches induce unique CutAt turnaround '
+    'horizons, corner gauge flips preserve 4-cycle plaquette holonomy while single-edge toggles '
+    'flip it, and 3-edge/single-observer marginals exhibit FiberSplit blindness; at L2, the '
+    'multi-step Oplax RG envelope separates irrelevant contraction (0 <= alpha < 1 uniform ceiling, '
+    'ContractiveTube viability, and block-spin RG mass-gap stability) from marginal (alpha = 1) '
+    'and supercritical (alpha > 1) blowup, bounds multi-observer QRF frame-transport error and '
+    'loop holonomy underneath PF1, and proves KRW5 Door 1 3-term log conservation, linear walk '
+    'defect envelopes, zero-marginal stealth FiberSplit, and hollow (2,2) (S1) violation; on the '
+    'L x L Manhattan grid two depth-T cones meet only if within 2T, step-stable and bounded-cone '
+    'quantum solvers hit every wider overlap gap, and two-island XOR-SAT traps delta < n stable '
+    'solvers while gaussianJumpSolver succeeds everywhere. Limitations and failure walls: the '
+    'overlap gap is not hardness (OGP does not entail P != NP); fixed-UV block-spin stability '
+    'never certifies 4D continuum Yang-Mills mass gap (a -> 0); finite-prefix logs never certify '
+    'eternally unshattered islands or eternally bounded Oplax RG defects (Rule 2 finite-prefix '
+    'wall); descriptive laws entail neither Becoming.Unrestricted nor external targets; and '
+    'empirical premise satisfaction is a Rule 2 recognition, not proved here.'
 )
 
-L1_MODULES = frozenset({'OverlapGapGluing.LocalGlobalGluing', 'OverlapGapGluing.OverlapGapCore'})
+L1_MODULES = frozenset({
+    'OverlapGapGluing.LocalGlobalGluing',
+    'OverlapGapGluing.OverlapGapCore',
+    'OverlapGapGluing.ApproxGluingCore',
+})
 L1_FLAGS = ('-DgenInjectivity=false', '-DgenSizeOfSpec=false')
-# Topological build order: both L1 cores first, then the Mathlib layers, then the root.
+# Topological build order: all three L1 cores first, then the Mathlib layers, then the root.
 EXPECTED = (
     'OverlapGapGluing.LocalGlobalGluing',
     'OverlapGapGluing.OverlapGapCore',
+    'OverlapGapGluing.ApproxGluingCore',
     'OverlapGapGluing.XorSatJumpWall',
     'OverlapGapGluing.QuantumLocalStabilityAndDepth',
+    'OverlapGapGluing.ApproximateGluingOplaxRG',
     'OverlapGapGluing',
 )
 STANDARD_AXIOMS = frozenset({'Classical.choice', 'Quot.sound', 'propext'})
@@ -130,10 +142,39 @@ HEADLINE_THEOREMS = (
     'OverlapGapGluing.ogp_evaluative_non_entails',
     'OverlapGapGluing.ogp_cannot_entail_target',
     'OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np',
+    'OverlapGapGluing.ogp_three_layer_and_oplax_rg_unification',
+    # ApproxGluingCore (L1)
+    'OverlapGapGluing.ApproxGluingCore.approxGluing_zero_defect_iff_allowed',
+    'OverlapGapGluing.ApproxGluingCore.approxGluing_disjoint_contradiction_blocks_lower',
+    'OverlapGapGluing.ApproxGluingCore.approxGluing_exact_vs_slack_one_separation',
+    'OverlapGapGluing.ApproxGluingCore.approxGluing_cutAt_horizon',
+    'OverlapGapGluing.ApproxGluingCore.approxRG_zero_defect_eq_exactLifting',
+    'OverlapGapGluing.ApproxGluingCore.plaquetteHolonomy_gauge_corner_invariant',
+    'OverlapGapGluing.ApproxGluingCore.plaquetteHolonomy_toggle_edge_flips',
+    'OverlapGapGluing.ApproxGluingCore.plaquetteWalk_marginal_blind_to_holonomy',
+    'OverlapGapGluing.ApproxGluingCore.qrfCore_single_observer_marginal_fiber_split',
+    # ApproximateGluingOplaxRG (L2)
+    'OverlapGapGluing.ApproximateGluingOplaxRG.oplaxRG_multistep_envelope',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.oplaxRG_irrelevant_uniform_ceiling',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.oplaxRG_irrelevant_tendsto_fixed_point',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.oplaxRG_marginal_linear_accumulation_breaks_cap',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.oplaxRG_relevant_supercritical_blowup',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.blockSpinGap_uniform_positive_stability',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.blockSpinGap_fixed_uv_cannot_certify_continuum',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.qrfGluing_chain_error_bound',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.krw5Door1_three_term_conservation',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.krw5Door1_holonomy_walk_linear_envelope',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.krw5Door1_zero_marginal_stealth_and_hollow_s1_break',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.approxGluing_finite_prefix_wall',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.approxGluing_evaluative_not_entails',
+    'OverlapGapGluing.ApproximateGluingOplaxRG.approxGluing_cannot_entail_target',
 )
 MANDATORY_TAMPERS = frozenset('''
     stable_local_ogp_wall xorsat_unstable_jump_bypass physical_2d_lightcone_linear_wall
     finite_prefix_shattering_wall evaluative_non_entails ogp_not_entails_p_ne_np
+    approx_odd_cycle_zero_defect_wall marginal_oplax_rg_bounded_wall
+    krw5_marginal_certifies_flat_plaquette_wall approx_finite_prefix_eternal_wall
+    approx_evaluative_non_entails
     lexical_injection forbidden_imports source_hygiene unused_variable_warning
     unreferenced_axiom_leak l1_axiom_leak unused_kernel_premise
     environment_attribute environment_extern environment_implemented_by
@@ -380,7 +421,7 @@ def audit_environment(build, context, modules, _extra):
     return audited
 
 
-def verify_contracts(build, context, path, expected):
+def extract_contract_names(path, expected):
     code = scan_source(path)
     examples = re.split(r'^example\s*:\s*', code, flags=re.M)
     require(
@@ -396,6 +437,11 @@ def verify_contracts(build, context, path, expected):
         require(match is not None, 'expected a direct theorem reference in contract')
         names.append(match[1])
     require(sorted(names) == sorted(expected), f'headline contract coverage mismatch: {sorted(names)} vs {sorted(expected)}')
+    return names
+
+
+def verify_contracts(build, context, path, expected):
+    names = extract_contract_names(path, expected)
     clean(lean(context, build, path))
     return names
 
@@ -550,9 +596,38 @@ def run_check_only():
     print(json.dumps({'mode': 'check-only', 'status': 'passed', 'counts': saved['counts']}, indent=2))
 
 
+def run_static_only():
+    frozen = frozen_evidence()
+    check_frozen(frozen)
+    require(len(SCOPE.strip()) >= 80, 'SCOPE too short')
+    for mod in EXPECTED:
+        src = HERE / relative(mod)
+        require(src.is_file(), f'missing module source: {src}')
+        scan_source(src, module_name=mod)
+    contracts = extract_contract_names(CONTRACTS, HEADLINE_THEOREMS)
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import test_overlap_gap_gluing_tampers as tamper_suite
+    static_results = tamper_suite.run_static_tests()
+    bad = {k: v for k, v in static_results.items() if v != 'passed'}
+    require(not bad, f'failed static tamper controls: {bad}')
+    print(json.dumps({
+        'mode': 'static-only',
+        'status': 'passed',
+        'modules': len(EXPECTED),
+        'l1_modules': sorted(L1_MODULES),
+        'headline_contracts': len(contracts),
+        'static_tampers': static_results,
+    }, indent=2))
+
+
 def main():
     check_only = '--check-only' in sys.argv[1:]
+    static_only = '--static-only' in sys.argv[1:]
     with_tampers = '--with-tampers' in sys.argv[1:]
+    if static_only:
+        run_static_only()
+        return
     if check_only:
         run_check_only()
         return
