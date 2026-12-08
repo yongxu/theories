@@ -23,7 +23,7 @@
 | **P1 · 观与盲** | 切象生盲：凡立有限之界，必截界外之因 | 商映射失明 (`FiberSplit`)、聚合吞少数、自指回写污染、`验 ⊭`（时间前缀）与 `独 ⊭`（立场参数）双界 | 信念窗精化 (`PartialObsSynthesis`)、写回空气隙 (`AirGapCut`)、不可预测私有高代价探针 | `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `OperationalSpace`, `CrossScaleUnification` |
 | **P2 · 存与耗** | 立界维续与闭环竞时：生在`同`与`乱`之间，跟崩塌时钟赛跑 | 闭门抽干（凡定额耗散不得闭久）、余裕穿底创伤 (`乱`)、零余量僵死 (`同`)、滞后越过 `CutAt` 死线 | 最大守卫核 (`Modal.Gfp`)、四墙包络 (`FourWallEnvelope`)、DPI=零供给对耗散、随时审计 (`Ville`)、有界余量摆渡、`AG EF` 可撤回开放未来 | `Becoming.Viability`, `Becoming.Kernel.DissipativeOpen`, `Becoming.DeadlineCore`, `OperationalSpace`, `ProbabilityCore` |
 | **P3 · 合与阻** | 跨界和生（和而不流）：交错语境否证单标量，局域皆安而合体可危 | 交叉语境破单标量 (`total_refutes_crossed_relations`)、多环/奇偶/音差阻挫 (`2^p ≠ 3^q`)、并发抽干、OGP 步稳阻障 | 无守门人自生协作 (`APS`)、异质共语 (`CoLanguage`)、双向不介入互镜、复调协同 (`和而不流`) | `Becoming.Kernel.Enriched`, `Becoming.Kernel.FiniteCounting`, `Becoming.LinearGluing`, `QuantumOperatorLayer`, `CrossScaleUnification` |
-| **P4 · 展与开** | 生生无尽（灵 → 神）：任何完备图谱必留对角未言之缝，残差敞开方得升维 | Lawvere/Löb 自指不完备 (`gap_unsaid`)、静态二值图谱陷阱、固定词表/维度的涌现失明、封闭自产幻境 (`metaSeal`) | `OPEN_LOCUS` 三值敞开监督、世界残差触发新符号诞生 (`metaGuan`)、载体分裂/合并/升维 (`Unfolds`) | `Becoming.Kernel.Diagonal`, `Becoming.Kernel.PredicateIteration`, `Becoming.OpenOntology`, `OpenOntology`, `OpenCarrierEmergence` |
+| **P4 · 展与开** | 多元敞开（元立异 · 灵通外 · 神无方）：任何完备图谱必留对角未言之缝，残差敞开方得升维 | Lawvere/Löb 自指不完备 (`gap_unsaid`)、静态二值图谱陷阱、固定词表/维度的涌现失明、封闭自产幻境 (`metaSeal`) | `OPEN_LOCUS` 三值敞开监督、世界残差触发新符号诞生 (`metaGuan`)、载体分裂/合并/升维 (`Unfolds`) | `Becoming.Kernel.Diagonal`, `Becoming.Kernel.PredicateIteration`, `Becoming.OpenOntology`, `OpenOntology`, `OpenCarrierEmergence` |
 
 - **关于 `二不推（验 ⊭ / 独 ⊭）` 的准确位置：** 在数学公理上，[`FinitePrefixFirewall`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean)（`验 ⊭`）与 [`ParamIndep.cannot_entail`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)（`独 ⊭`）皆是 **`P1` 观与盲（`Closed.cannot_entail`）** 在“时间前缀纤维”与“评价参数纤维”上的两条直接推论——让优化器失明的同一个几何盲区，在时间轴上给出科学谦卑，在价值轴上给出伦理谦卑；在认识论与规范护栏上，这两条推论被置顶为最高大门，守卫 [`THEWAY.md`](../../THEWAY.md) 的自由立向。
 
@@ -37,7 +37,7 @@
 | `WISDOM-KERNEL` Slots `K1–K12` | 保留机器 ID 零破坏；呈现上直接按 `P1` (`K1,K9`)、`P2` (`K2,K3,K6,K7,K10,K11`)、`P3` (`K4,K8,K12`)、`P4` (`K5,K12`) 归入四柱投影窗 |
 | 3 Thematic Continents (`TERMINOLOGY.md` §1) | 由开放情境棱镜 (`纬轴`: `L-align` .. `L-harmony-society`) 优雅替代；旧链接 `ENDOGENOUS-MODELING-AND-LANGUAGE` 保留作 `L-language-cognition` 主读物 |
 | 2D Skeleton (`三域 · 二不推 · 公`) | 保留为唯一**认识论护栏轴**（管核验分界与 `⊭` 禁令），不再与动力学四柱混为一谈 |
-| `4×2` Eight-Glyph Matrix & `ONE-PAGE` 4 Modes / `T1–T8` | 四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；八字（物↔子·动↔生·位↔命·灵↔神）作为 `P2/P4` 动力学纵轴的汉语直观展开 |
+| `4×2` Eight-Glyph Matrix & `ONE-PAGE` 4 Modes / `T1–T8` | 四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；原强配 `4×2`（`灵↔神`）已升格为三层具身双极塔（`物↔子 · 动↔生 · 位↔命`）× 多元和谐三元（`元 · 灵 · 神`：`元`立多元异源、`灵`通他元与外境残差、`神`无方无体为跨尺度互协）× 外悬多元立向（`愿`：`stances : I → ExternalStance`） |
 | `ALIGNMENT-FOUNDATION` 9 Questions | 完整保留在对齐专属棱镜 `L-align` 内作为 AI 安全问诊入口，不作为全仓通用本体分类 |
 | 20-Link Landing Table (`README`) & `CANONICAL-MAP` (already archived) | 人类导航统一收束为“三扇门”（真实困境切入 → 一动四柱主干 → 开放活棱镜） |
 
@@ -105,7 +105,7 @@
 
 ## 5. 净减法账本与反膨胀准入门槛
 
-- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **47** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
+- **当前实扫现状（`EXACT_LEAN=0`）：** `periphery-manifest.json` 共有 **46** 个 `fan-in = 0` 叶子（其中历史汇总壳 `archived-capstone` 共 **4** 个：`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)；保留历史与 SHA-256 验凭不强删，但移出数学脊梁视野）。
 - **重复原语棘轮基线（非 Becoming 核心 `.lean` 声明数，只许降不许升）：** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`。由 `test_living_lenses.py` 强制锁定，随 `WM7`/`KD1`/后续折叠逐步消零。
 - **Rule 2 未知保留区（`unmapped_yet`）：** 当前 `0` 域。未来未归类探索先诚实静置在此，不乱并、不静默删除。
 - **新建工作“三问准入门槛”（新增包前必须先答一问）：** *(a) 把四柱中某一柱削得更尖？* *(b) 带来现有棱镜没有的不可约载体与真实辨认眼？* *(c) 拿非自造的外部真实反例撞破现有假设？* —— 三者皆非，直接并入既有棱镜或向下折叠进 [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean)。

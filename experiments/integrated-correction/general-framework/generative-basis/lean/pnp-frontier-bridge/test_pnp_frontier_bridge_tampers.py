@@ -123,6 +123,40 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
         self.assertTrue(src_path.exists())
         checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
 
+    def test_05d_whitebox_seam_and_depth3_module_registered_and_scanned(self) -> None:
+        mods = [spec["mod"] for spec in checker.MODULE_SPECS]
+        self.assertIn("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0", mods)
+        self.assertLess(
+            mods.index("PnPFrontierBridge.SuperlinearWireTC0FastCAPP"),
+            mods.index("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0"),
+        )
+        self.assertLess(
+            mods.index("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0"),
+            mods.index("PnPFrontierBridge"),
+        )
+        spec = next(s for s in checker.MODULE_SPECS if s["mod"] == "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0")
+        self.assertEqual(spec["layer"], "L2")
+        for expected_thm in (
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_is_deobfuscation_exact_eval",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_internalized_union_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_exact_depth2_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_ltf_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_route1b_two_stage_saving_positive",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_depth3_and_fourier_not_entails_general_tc0",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_not_entails_unconditional_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_not_entails_general_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap2_nqp_lower_bound_never_entails_np_lower_bound",
+        ):
+            self.assertIn(expected_thm, spec["expected"])
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.exists())
+        checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
+
     def test_05c_superlinear_wire_tc0_module_registered_and_scanned(self) -> None:
         mods = [spec["mod"] for spec in checker.MODULE_SPECS]
         self.assertIn("PnPFrontierBridge.SuperlinearWireTC0FastCAPP", mods)
@@ -144,6 +178,40 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton",
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank",
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0",
+        ):
+            self.assertIn(expected_thm, spec["expected"])
+        src_path = checker.LEAN_ROOT / spec["rel"]
+        self.assertTrue(src_path.exists())
+        checker.scan_source(src_path, checker.PHASE_FORBIDDEN_IMPORTS)
+
+    def test_05d_whitebox_seam_and_depth3_module_registered_and_scanned(self) -> None:
+        mods = [spec["mod"] for spec in checker.MODULE_SPECS]
+        self.assertIn("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0", mods)
+        self.assertLess(
+            mods.index("PnPFrontierBridge.SuperlinearWireTC0FastCAPP"),
+            mods.index("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0"),
+        )
+        self.assertLess(
+            mods.index("PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0"),
+            mods.index("PnPFrontierBridge"),
+        )
+        spec = next(s for s in checker.MODULE_SPECS if s["mod"] == "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0")
+        self.assertEqual(spec["layer"], "L2")
+        for expected_thm in (
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_is_deobfuscation_exact_eval",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_internalized_union_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_exact_depth2_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_ltf_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_route1b_two_stage_saving_positive",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_depth3_and_fourier_not_entails_general_tc0",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_not_entails_unconditional_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_not_entails_general_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap2_nqp_lower_bound_never_entails_np_lower_bound",
         ):
             self.assertIn(expected_thm, spec["expected"])
         src_path = checker.LEAN_ROOT / spec["rel"]
@@ -196,6 +264,21 @@ class TestPnPFrontierBridgeTampers(unittest.TestCase):
                     allowed_compiler=checker.STANDARD_AXIOMS,
                     forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
                     expected_theorems=frozenset({"stub", "wall_1b2_low_rank_forced_full_rank"}),
+                )
+
+    @unittest.skipIf(STATIC_ONLY or os.environ.get("EXACT_LEAN") == "0", "Skipped in static-only / EXACT_LEAN=0 mode")
+    def test_09_rejects_missing_whitebox_seam_theorem_via_kernel(self) -> None:
+        with tempfile.TemporaryDirectory(dir=str(HERE)) as td:
+            p = Path(td) / "MissingSeam.lean"
+            p.write_text("theorem stub : True := trivial\n", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, r"Expected theorems missing.*depth3_is_collapse_exact_depth2_equiv"):
+                checker.compile_and_audit_module(
+                    p,
+                    "MissingSeam",
+                    allowed_authored=checker.STANDARD_AXIOMS,
+                    allowed_compiler=checker.STANDARD_AXIOMS,
+                    forbidden_imports=checker.PHASE_FORBIDDEN_IMPORTS,
+                    expected_theorems=frozenset({"stub", "depth3_is_collapse_exact_depth2_equiv"}),
                 )
 
 

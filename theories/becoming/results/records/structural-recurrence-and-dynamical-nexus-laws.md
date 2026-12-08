@@ -50,14 +50,14 @@ Canonical source: [StructuralRecurrence.lean](../../../../experiments/integrated
 <a id="next--下一步"></a>
 ## Next
 
-L2/Mathlib real-valued quantitative margins and risk-sensitive recurrence live in StructuralRecurrenceDynamics and BipolarOpenTowerContinuous; online human-AI interactive loop validation remains open.
+L2/Mathlib real-valued quantitative margins and risk-sensitive recurrence live in StructuralRecurrenceDynamics and BipolarOpenTowerContinuous; plural harmonic coexistence and layer-free ambient unfolding live in BipolarOpenTower.PluralNexus (PHN1); online human-AI interactive loop validation remains open.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
 <a id="correspondence--对应"></a>
 ### Correspondence
 
-Provides the zero-axiom kernel foundation for the 4-pair eight-character Common Ground bridge (物↔子 · 动↔生 · 位↔命 · 灵↔神), external 愿 (向〔生〕), five evaluative pairs, the two-wall to BipolarOpenTower four-wall cone specialization, and daoli.full_picture_audit / daoli.nexus_online runtime diagnostics.
+Provides the zero-axiom kernel foundation for the embodied 3-pair Common Ground bridge (物↔子 · 动↔生 · 位↔命), five evaluative pairs, the two-wall to BipolarOpenTower four-wall cone specialization, and daoli.full_picture_audit / daoli.nexus_online runtime diagnostics. PHN1 (2026-12-08) retired the Dec 7 4x2 fourth-row pairing of 灵 and 神: plural-harmonic triad (元 · 灵 · 神) and plural external 愿 (PluralStances) now live in bipolar-open-tower-four-layer-and-four-wall-cone (BipolarOpenTower.PluralNexus).
 
 <a id="dependencies--依赖"></a>
 ### Dependencies
@@ -87,6 +87,7 @@ Aliases: `StructuralRecurrence.FullPictureBridge.bipolar_renewal_necessary_not_s
 - 2026-12-07 (Row NX1): Added Schema-2 record for StructuralRecurrence including the 4x2 dynamical matrix's Four Structural Laws from Lean sources and verified receipt. AI-written.
 - 2026-12-07 (Row NX2): Welded Bipolar Persistence directly onto the GenerativeViability two-wall feasibility cone with six zero-axiom iff mother theorems in FullPictureBridge. AI-written.
 - 2026-12-07 (Row NX5): Connected StructuralRecurrence two-wall feasibility directly into BipolarOpenTower.FourWallEnvelope as its exact zero-lag / zero-pooled slice (6 zero-axiom bridge theorems, 147 total authored theorems) and wired four-wall online monitor/intervene CLI loops. AI-written.
+- 2026-12-08 (Row PHN1): Updated correspondence note for historical traceability: retired the Dec 7 4x2 fourth-row pairing of 灵 and 神 in favor of 3 embodied bipolar pairs (物↔子 · 动↔生 · 位↔命) x plural-harmonic triad (元 · 灵 · 神) x plural external 愿 in BipolarOpenTower.PluralNexus (Lean proofs in StructuralRecurrence untouched). AI-written.
 
 </details>
 

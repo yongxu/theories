@@ -972,7 +972,7 @@
       ]
     },
     "tier_lattice": {
-      "dependency_rule": "Tier A (虚 / Zero-Dynamics) -> Tier B0 (不可约动基) -> Tier B1 (通用过程) -> Tier C (分域公理根)",
+      "dependency_rule": "Tier A (域无关结构算子 / Zero-Dynamics) -> Tier B0 (不可约动基) -> Tier B1 (通用过程) -> Tier C (分域公理根)",
       "tier_a": {
         "criterion": "Zero-Dynamics Pure-Logic Test (∀ {α : Type u}, 0 steps, 0 measures, 0 value axioms; G0-G4 + FW2-isolated G5).",
         "legacy_30_roots_in_tier_ab": [
@@ -1082,7 +1082,7 @@
       "title": "Eliminate live unsplit 当 across lexical_substrate & benchmark_50",
       "actions": [
         {
-          "target": "lexical_substrate.pure_grammar",
+          "target": "lexical_substrate.structural_relators",
           "before": "乃之以为于从其亦在故既由然虽至当",
           "after": "乃之以为于从其亦在故既由然虽至"
         },
@@ -2867,7 +2867,7 @@
     "tamper_vectors": [
       {
         "id": "TMP-01",
-        "description": "Same-slot confusion clique: bare unsplit 当 in pure_grammar S1",
+        "description": "Same-slot confusion clique: bare unsplit 当 in structural_relators S1",
         "expected_rejected": true,
         "expected_error": "COMPILE_ERROR:HOMOGRAPH_AMBIGUITY / FW2_DANG_LEAK"
       },

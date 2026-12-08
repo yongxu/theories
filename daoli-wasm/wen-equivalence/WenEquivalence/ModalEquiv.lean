@@ -229,6 +229,117 @@ theorem gfp_congr {S : Type u} {F G : (S → Prop) → (S → Prop)}
   ⟨fun ⟨K, hP, hK⟩ => ⟨K, (postFixed_congr hFG K).mp hP, hK⟩,
    fun ⟨K, hP, hK⟩ => ⟨K, (postFixed_congr hFG K).mpr hP, hK⟩⟩
 
+theorem dor_iff_or (A B : Prop) : DOr A B ↔ A ∨ B :=
+  ⟨fun h => match h with | DOr.inl a => Or.inl a | DOr.inr b => Or.inr b,
+   fun h => Or.elim h DOr.inl DOr.inr⟩
+
+theorem mem_iff_listToLean {α : Type u} (x : α) (l : DaoliKernelExport.List.{u} α) :
+    DaoliKernelExport.Mem.{u} α x l ↔ x ∈ listToLean l := by
+  constructor
+  · intro h
+    induction h with
+    | head _ => exact _root_.List.Mem.head _
+    | tail b _ _ ih => exact _root_.List.Mem.tail b ih
+  · intro h
+    induction l with
+    | nil => cases h
+    | cons y ys ih =>
+      cases h with
+      | head _ => exact DaoliKernelExport.Mem.head ys
+      | tail _ h' => exact DaoliKernelExport.Mem.tail y ys (ih h')
+
+theorem mem_iff_leanToList {α : Type u} (x : α) (l : _root_.List α) :
+    DaoliKernelExport.Mem.{u} α x (leanToList l) ↔ x ∈ l := by
+  constructor
+  · intro h
+    induction l with
+    | nil => cases h
+    | cons y ys ih =>
+      cases h with
+      | head _ => exact _root_.List.Mem.head _
+      | tail _ _ h' => exact _root_.List.Mem.tail _ (ih h')
+  · intro h
+    induction h with
+    | head _ => exact DaoliKernelExport.Mem.head _
+    | tail b _ ih => exact DaoliKernelExport.Mem.tail b _ ih
+
+def decOfDecidable {P : Prop} : Decidable P → Dec P
+  | isTrue h => Dec.isTrue h
+  | isFalse h => Dec.isFalse (fun hp => False.elim (h hp))
+
+def decidableOfDec {P : Prop} : Dec P → Decidable P
+  | Dec.isTrue h => isTrue h
+  | Dec.isFalse h => isFalse (fun hp => (nomatch h hp))
+
+def decDeqOfDecEq {S : Type v} (decEq : DecidableEq S) (a b : S) : Dec (DEq.{(v + 1)} S a b) :=
+  match decEq a b with
+  | isTrue h => Dec.isTrue ((deq_iff_eq a b).mpr h)
+  | isFalse h => Dec.isFalse (fun hd => False.elim (h ((deq_iff_eq a b).mp hd)))
+
+def decEqOfDecDeq {S : Type v} (d : ∀ a b : S, Dec (DEq.{(v + 1)} S a b)) : DecidableEq S :=
+  fun a b => match d a b with
+  | Dec.isTrue h => isTrue ((deq_iff_eq a b).mp h)
+  | Dec.isFalse h => isFalse (fun he => nomatch h ((deq_iff_eq a b).mpr he))
+
+theorem quotRel_iff {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop) (k k' : Q) :
+    DaoliKernelExport.quotRel.{u, v} S Q q R k k' ↔ Becoming.Kernel.Modal.quotRel q R k k' := by
+  unfold DaoliKernelExport.quotRel Becoming.Kernel.Modal.quotRel
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨s, hs⟩
+    rcases (dexists_iff_exists _).mp hs with ⟨t, ht⟩
+    have ⟨hq1, rest⟩ := (dand_iff_and _ _).mp ht
+    have ⟨hr, hq2⟩ := (dand_iff_and _ _).mp rest
+    exact ⟨s, t, (deq_iff_eq _ _).mp hq1, hr, (deq_iff_eq _ _).mp hq2⟩
+  · intro ⟨s, t, hq1, hr, hq2⟩
+    exact DaoliKernelExport.Exists.mk s (DaoliKernelExport.Exists.mk t
+      ((dand_iff_and _ _).mpr ⟨(deq_iff_eq _ _).mpr hq1, (dand_iff_and _ _).mpr ⟨hr, (deq_iff_eq _ _).mpr hq2⟩⟩))
+
+theorem seqRel_iff {S : Type u} (R₁ R₂ : S → S → Prop) (x z : S) :
+    DaoliKernelExport.seqRel.{u} S R₁ R₂ x z ↔ Becoming.Kernel.Modal.seqRel R₁ R₂ x z := by
+  unfold DaoliKernelExport.seqRel Becoming.Kernel.Modal.seqRel
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨y, hy⟩
+    exact ⟨y, (dand_iff_and _ _).mp hy⟩
+  · intro ⟨y, h1, h2⟩
+    exact DaoliKernelExport.Exists.mk y ((dand_iff_and _ _).mpr ⟨h1, h2⟩)
+
+theorem fiberSplit_iff {S₁ : Type u} {S₂ : Type v} (q : S₁ → S₂) (P : S₁ → Prop) :
+    DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ q P ↔ Becoming.Kernel.Modal.FiberSplit q P := by
+  unfold DaoliKernelExport.FiberSplit Becoming.Kernel.Modal.FiberSplit
+  constructor
+  · intro h
+    rcases (dexists_iff_exists _).mp h with ⟨x, hx⟩
+    rcases (dexists_iff_exists _).mp hx with ⟨y, hy⟩
+    have ⟨hq, rest⟩ := (dand_iff_and _ _).mp hy
+    have ⟨hPx, hNy⟩ := (dand_iff_and _ _).mp rest
+    exact ⟨x, y, (deq_iff_eq _ _).mp hq, hPx, (dnot_iff_not _).mp hNy⟩
+  · intro ⟨x, y, hq, hPx, hNy⟩
+    exact DaoliKernelExport.Exists.mk x (DaoliKernelExport.Exists.mk y
+      ((dand_iff_and _ _).mpr ⟨(deq_iff_eq _ _).mpr hq, (dand_iff_and _ _).mpr ⟨hPx, (dnot_iff_not _).mpr hNy⟩⟩))
+
+theorem box_congr {S : Type u} {R₁ R₂ : S → S → Prop}
+    (hR : ∀ a b, R₁ a b ↔ R₂ a b) (K : S → Prop) (z : S) :
+    Becoming.Kernel.Modal.Box R₁ K z ↔ Becoming.Kernel.Modal.Box R₂ K z :=
+  ⟨fun h y r => h y ((hR z y).mpr r), fun h y r => h y ((hR z y).mp r)⟩
+
+theorem closed_congr {S : Type u} {R₁ R₂ : S → S → Prop}
+    (hR : ∀ a b, R₁ a b ↔ R₂ a b) (P : S → Prop) :
+    Becoming.Kernel.Modal.Closed R₁ P ↔ Becoming.Kernel.Modal.Closed R₂ P :=
+  ⟨fun h x hx y r => h x hx y ((hR x y).mpr r), fun h x hx y r => h x hx y ((hR x y).mp r)⟩
+
+theorem preFixed_congr {S : Type u} {F G : (S → Prop) → (S → Prop)}
+    (hFG : ∀ K z, F K z ↔ G K z) (K : S → Prop) :
+    Becoming.Kernel.Modal.PreFixed F K ↔ Becoming.Kernel.Modal.PreFixed G K :=
+  ⟨fun h z hz => h z ((hFG K z).mpr hz), fun h z hz => h z ((hFG K z).mp hz)⟩
+
+theorem lfp_congr {S : Type u} {F G : (S → Prop) → (S → Prop)}
+    (hFG : ∀ K z, F K z ↔ G K z) (z : S) :
+    Becoming.Kernel.Modal.Lfp F z ↔ Becoming.Kernel.Modal.Lfp G z :=
+  ⟨fun h K hP => h K ((preFixed_congr hFG K).mpr hP),
+   fun h K hP => h K ((preFixed_congr hFG K).mp hP)⟩
+
 -- Section 1: Box & Closed (8/8)
 
 def box_mono_wen_stmt : Prop :=
@@ -1231,10 +1342,12 @@ theorem box_not_diamond_not_equiv :
       DaoliKernelExport.Diamond.{u} S R (fun y => P y → DFalse) z ↔
       Becoming.Kernel.Modal.Diamond R (fun y => ¬ P y) z := by
     intro S R P z
-    rw [diamond_iff]
     constructor
-    · intro ⟨y, hr, hn⟩; exact ⟨y, hr, (dnot_iff_not _).mp hn⟩
-    · intro ⟨y, hr, hn⟩; exact ⟨y, hr, (dnot_iff_not _).mpr hn⟩
+    · intro h
+      have ⟨y, hr, hn⟩ := (diamond_iff R (fun y => P y → DFalse) z).mp h
+      exact ⟨y, hr, (dnot_iff_not _).mp hn⟩
+    · intro ⟨y, hr, hn⟩
+      exact (diamond_iff R (fun y => P y → DFalse) z).mpr ⟨y, hr, (dnot_iff_not _).mpr hn⟩
   constructor
   · intro h S R P z hB hD
     exact nomatch (h S R P z hB ((dBridge S R P z).mpr hD))
@@ -1427,19 +1540,1094 @@ theorem lfp_box_nonrecurrent_equiv :
         rw [ht']
         exact hR))
 
--- Axiom audit across witnesses and structural ↔ proofs
-#print axioms agree_refutes_closed_cert_equiv
+-- Section 6 & remaining 27 Modal Equivalence Theorems (bringing coverage to 75/75 = 100%)
+
+-- 49. widening_pair_breaks_agree
+def widening_pair_breaks_agree_wen_stmt : Prop :=
+  ∀ (U : Type u) (AgreeWide : U → U → Prop) (PropU : U → Prop) (u₁ u₂ : U),
+    PropU u₁ → (PropU u₂ → DFalse) → DaoliKernelExport.Closed.{u} U AgreeWide PropU →
+    AgreeWide u₁ u₂ → DFalse
+
+def widening_pair_breaks_agree_becoming_stmt : Prop :=
+  ∀ (U : Type u) (AgreeWide : U → U → Prop) (PropU : U → Prop) (u₁ u₂ : U),
+    PropU u₁ → ¬ PropU u₂ → Becoming.Kernel.Modal.Closed AgreeWide PropU → ¬ AgreeWide u₁ u₂
+
+theorem widening_pair_breaks_agree_wen_witness : widening_pair_breaks_agree_wen_stmt.{u} :=
+  @DaoliKernelExport.widening_pair_breaks_agree.{u}
+theorem widening_pair_breaks_agree_becoming_witness : widening_pair_breaks_agree_becoming_stmt.{u} :=
+  fun U AgreeWide PropU u₁ u₂ hYes hNo hClosed =>
+    @Becoming.Kernel.Modal.widening_pair_breaks_agree.{u} U AgreeWide PropU u₁ u₂ hYes hNo hClosed
+theorem widening_pair_breaks_agree_equiv :
+    widening_pair_breaks_agree_wen_stmt.{u} ↔ widening_pair_breaks_agree_becoming_stmt.{u} := by
+  constructor
+  · intro h U AgreeWide PropU u₁ u₂ hYes hNo hClosed
+    exact (dnot_iff_not _).mp (h U AgreeWide PropU u₁ u₂ hYes ((dnot_iff_not _).mpr hNo) hClosed)
+  · intro h U AgreeWide PropU u₁ u₂ hYes hNo hClosed
+    exact (dnot_iff_not _).mpr (h U AgreeWide PropU u₁ u₂ hYes ((dnot_iff_not _).mp hNo) hClosed)
+
+-- 50. widening_refines_separates
+def widening_refines_separates_wen_stmt : Prop :=
+  ∀ (U : Type u) (AgreeCoarse AgreeWide : U → U → Prop) (PropU : U → Prop),
+    (∀ x y, AgreeWide x y → AgreeCoarse x y) →
+    ∀ (u₁ u₂ : U), AgreeCoarse u₁ u₂ → PropU u₁ → (PropU u₂ → DFalse) →
+    DaoliKernelExport.Exists.{u + 1} (U → Prop)
+      (fun cert => DAnd (DaoliKernelExport.Closed.{u} U AgreeWide cert)
+                        (∀ z, DAnd (cert z → PropU z) (PropU z → cert z))) →
+    DAnd (∀ cert : U → Prop, DaoliKernelExport.Closed.{u} U AgreeCoarse cert → DaoliKernelExport.Closed.{u} U AgreeWide cert)
+         (DAnd (DaoliKernelExport.Exists.{u + 1} (U → Prop)
+                  (fun cert => DAnd (DaoliKernelExport.Closed.{u} U AgreeCoarse cert)
+                                    (∀ z, DAnd (cert z → PropU z) (PropU z → cert z))) → DFalse)
+               (DAnd (AgreeWide u₁ u₂ → DFalse)
+                     (DaoliKernelExport.Exists.{u + 1} U (fun x =>
+                        DaoliKernelExport.Exists.{u + 1} U (fun y =>
+                          DAnd (AgreeCoarse x y) (AgreeWide x y → DFalse))))))
+
+def widening_refines_separates_becoming_stmt : Prop :=
+  ∀ (U : Type u) (AgreeCoarse AgreeWide : U → U → Prop) (PropU : U → Prop),
+    (∀ x y, AgreeWide x y → AgreeCoarse x y) →
+    ∀ (u₁ u₂ : U), AgreeCoarse u₁ u₂ → PropU u₁ → ¬ PropU u₂ →
+    (∃ cert : U → Prop, Becoming.Kernel.Modal.Closed AgreeWide cert ∧ ∀ z, cert z ↔ PropU z) →
+    (∀ cert : U → Prop, Becoming.Kernel.Modal.Closed AgreeCoarse cert → Becoming.Kernel.Modal.Closed AgreeWide cert) ∧
+    (¬ ∃ cert : U → Prop, Becoming.Kernel.Modal.Closed AgreeCoarse cert ∧ ∀ z, cert z ↔ PropU z) ∧
+    (¬ AgreeWide u₁ u₂) ∧
+    (∃ x y, AgreeCoarse x y ∧ ¬ AgreeWide x y)
+
+theorem widening_refines_separates_wen_witness : widening_refines_separates_wen_stmt.{u} :=
+  @DaoliKernelExport.widening_refines_separates.{u}
+theorem widening_refines_separates_becoming_witness : widening_refines_separates_becoming_stmt.{u} :=
+  fun U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes hNo hWide =>
+    @Becoming.Kernel.Modal.widening_refines_separates.{u} U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes hNo hWide
+theorem widening_refines_separates_equiv :
+    widening_refines_separates_wen_stmt.{u} ↔ widening_refines_separates_becoming_stmt.{u} := by
+  have certEx : ∀ {U : Type u} (A : U → U → Prop) (P : U → Prop),
+      DaoliKernelExport.Exists.{u + 1} (U → Prop)
+        (fun c => DAnd (DaoliKernelExport.Closed.{u} U A c) (∀ z, DAnd (c z → P z) (P z → c z))) ↔
+      ∃ c : U → Prop, Becoming.Kernel.Modal.Closed A c ∧ ∀ z, c z ↔ P z := by
+    intro U A P
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨c, hc⟩
+      have ⟨hC, hE⟩ := (dand_iff_and _ _).mp hc
+      exact ⟨c, hC, fun z => dand_to_iff (hE z)⟩
+    · intro ⟨c, hC, hE⟩
+      exact DaoliKernelExport.Exists.mk c ((dand_iff_and _ _).mpr ⟨hC, fun z => iff_to_dand (hE z)⟩)
+  constructor
+  · intro h U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes hNo hWide
+    have raw := h U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes ((dnot_iff_not _).mpr hNo) ((certEx _ _).mpr hWide)
+    have ⟨r1, r234⟩ := (dand_iff_and _ _).mp raw
+    have ⟨r2, r34⟩ := (dand_iff_and _ _).mp r234
+    have ⟨r3, r4⟩ := (dand_iff_and _ _).mp r34
+    refine ⟨r1, fun hex => DFalse.rec (fun _ => False) (r2 ((certEx _ _).mpr hex)), (dnot_iff_not _).mp r3, ?_⟩
+    rcases (dexists_iff_exists _).mp r4 with ⟨x, hx⟩
+    rcases (dexists_iff_exists _).mp hx with ⟨y, hy⟩
+    have ⟨ha, hna⟩ := (dand_iff_and _ _).mp hy
+    exact ⟨x, y, ha, (dnot_iff_not _).mp hna⟩
+  · intro h U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes hNo hWide
+    have ⟨r1, r2, r3, r4⟩ := h U AgreeCoarse AgreeWide PropU hRef u₁ u₂ hCoarse hYes ((dnot_iff_not _).mp hNo) ((certEx _ _).mp hWide)
+    refine (dand_iff_and _ _).mpr ⟨r1, (dand_iff_and _ _).mpr ⟨fun hex => False.elim (r2 ((certEx _ _).mp hex)),
+      (dand_iff_and _ _).mpr ⟨(dnot_iff_not _).mpr r3, ?_⟩⟩⟩
+    rcases r4 with ⟨x, y, ha, hna⟩
+    exact DaoliKernelExport.Exists.mk x (DaoliKernelExport.Exists.mk y ((dand_iff_and _ _).mpr ⟨ha, (dnot_iff_not _).mpr hna⟩))
+
+-- 51. realized_judge_exact
+def realized_judge_exact_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (W : Type w) (V : Type x)
+    (reads : W → V → Prop) (same : V → V → Prop),
+    (∀ y a b, reads y a → same a b → reads y b) →
+    ∀ (D : S → Prop) (q : S → Q) (f : S → V) (pick : Q → W),
+    (∀ s, D s → DaoliKernelExport.Exists.{u + 1} S (fun t => DAnd (D t) (DAnd (DEq.{(v + 1)} Q (q t) (q s)) (reads (pick (q s)) (f t))))) →
+    (∀ s t, D s → D t → DEq.{(v + 1)} Q (q s) (q t) → same (f s) (f t)) →
+    ∀ s, D s → reads (pick (q s)) (f s)
+
+def realized_judge_exact_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (W : Type w) (V : Type x)
+    (reads : W → V → Prop) (same : V → V → Prop),
+    (∀ y a b, reads y a → same a b → reads y b) →
+    ∀ (D : S → Prop) (q : S → Q) (f : S → V) (pick : Q → W),
+    (∀ s, D s → ∃ t, D t ∧ q t = q s ∧ reads (pick (q s)) (f t)) →
+    (∀ s t, D s → D t → q s = q t → same (f s) (f t)) →
+    ∀ s, D s → reads (pick (q s)) (f s)
+
+theorem realized_judge_exact_wen_witness : realized_judge_exact_wen_stmt.{u, v, w, x} :=
+  @DaoliKernelExport.realized_judge_exact.{u, v, w, x}
+theorem realized_judge_exact_becoming_witness : realized_judge_exact_becoming_stmt.{u, v, w, x} :=
+  fun S Q W V reads same hResp D q f pick hPick hAlike =>
+    @Becoming.Kernel.Modal.realized_judge_exact.{u, v, w, x} S Q W V reads same hResp D q f pick hPick hAlike
+theorem realized_judge_exact_equiv :
+    realized_judge_exact_wen_stmt.{u, v, w, x} ↔ realized_judge_exact_becoming_stmt.{u, v, w, x} := by
+  have pickBridge : ∀ {S : Type u} {Q : Type v} {W : Type w} {V : Type x}
+      (reads : W → V → Prop) (D : S → Prop) (q : S → Q) (f : S → V) (pick : Q → W) (s : S),
+      DaoliKernelExport.Exists.{u + 1} S (fun t => DAnd (D t) (DAnd (DEq.{(v + 1)} Q (q t) (q s)) (reads (pick (q s)) (f t)))) ↔
+      ∃ t, D t ∧ q t = q s ∧ reads (pick (q s)) (f t) := by
+    intro S Q W V reads D q f pick s
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨t, ht⟩
+      have ⟨hDt, rest⟩ := (dand_iff_and _ _).mp ht
+      have ⟨hq, hr⟩ := (dand_iff_and _ _).mp rest
+      exact ⟨t, hDt, (deq_iff_eq _ _).mp hq, hr⟩
+    · intro ⟨t, hDt, hq, hr⟩
+      exact DaoliKernelExport.Exists.mk t ((dand_iff_and _ _).mpr ⟨hDt, (dand_iff_and _ _).mpr ⟨(deq_iff_eq _ _).mpr hq, hr⟩⟩)
+  constructor
+  · intro h S Q W V reads same hResp D q f pick hPick hAlike
+    exact h S Q W V reads same hResp D q f pick
+      (fun s hs => (pickBridge reads D q f pick s).mpr (hPick s hs))
+      (fun s t hs ht hq => hAlike s t hs ht ((deq_iff_eq _ _).mp hq))
+  · intro h S Q W V reads same hResp D q f pick hPick hAlike
+    exact h S Q W V reads same hResp D q f pick
+      (fun s hs => (pickBridge reads D q f pick s).mp (hPick s hs))
+      (fun s t hs ht hq => hAlike s t hs ht ((deq_iff_eq _ _).mpr hq))
+
+-- 52. reads_off_iff_fibers
+def reads_off_iff_fibers_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (q : S → Q) (P : S → Prop),
+    DAnd (DaoliKernelExport.Exists.{v + 1} (Q → Prop) (fun d => ∀ s, DAnd (P s → d (q s)) (d (q s) → P s)) →
+            ∀ s t, DEq.{(v + 1)} Q (q s) (q t) → DAnd (P s → P t) (P t → P s))
+         ((∀ s t, DEq.{(v + 1)} Q (q s) (q t) → DAnd (P s → P t) (P t → P s)) →
+            DaoliKernelExport.Exists.{v + 1} (Q → Prop) (fun d => ∀ s, DAnd (P s → d (q s)) (d (q s) → P s)))
+
+def reads_off_iff_fibers_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (q : S → Q) (P : S → Prop),
+    (∃ d : Q → Prop, ∀ s, P s ↔ d (q s)) ↔ ∀ s t, q s = q t → (P s ↔ P t)
+
+theorem reads_off_iff_fibers_wen_witness : reads_off_iff_fibers_wen_stmt.{u, v} :=
+  @DaoliKernelExport.reads_off_iff_fibers.{u, v}
+theorem reads_off_iff_fibers_becoming_witness : reads_off_iff_fibers_becoming_stmt.{u, v} :=
+  fun S Q q P => @Becoming.Kernel.Modal.reads_off_iff_fibers.{u, v} S Q q P
+theorem reads_off_iff_fibers_equiv :
+    reads_off_iff_fibers_wen_stmt.{u, v} ↔ reads_off_iff_fibers_becoming_stmt.{u, v} := by
+  have exBridge : ∀ {S : Type u} {Q : Type v} (q : S → Q) (P : S → Prop),
+      DaoliKernelExport.Exists.{v + 1} (Q → Prop) (fun d => ∀ s, DAnd (P s → d (q s)) (d (q s) → P s)) ↔
+      ∃ d : Q → Prop, ∀ s, P s ↔ d (q s) := by
+    intro S Q q P
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨d, hd⟩
+      exact ⟨d, fun s => dand_to_iff (hd s)⟩
+    · intro ⟨d, hd⟩
+      exact DaoliKernelExport.Exists.mk d (fun s => iff_to_dand (hd s))
+  constructor
+  · intro h S Q q P
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S Q q P)
+    exact ⟨fun hex s t hq => dand_to_iff (h1 ((exBridge q P).mpr hex) s t ((deq_iff_eq _ _).mpr hq)),
+           fun hf => (exBridge q P).mp (h2 fun s t hq => iff_to_dand (hf s t ((deq_iff_eq _ _).mp hq)))⟩
+  · intro h S Q q P
+    have ⟨h1, h2⟩ := h S Q q P
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hex s t hq => iff_to_dand (h1 ((exBridge q P).mp hex) s t ((deq_iff_eq _ _).mp hq)),
+       fun hf => (exBridge q P).mpr (h2 fun s t hq => dand_to_iff (hf s t ((deq_iff_eq _ _).mpr hq)))⟩
+
+-- 53. quotRel_functional_iff
+def quotRel_functional_iff_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (q : S → Q) (R : S → S → Prop),
+    DAnd ((∀ k y z, DaoliKernelExport.quotRel.{u, v} S Q q R k y →
+                    DaoliKernelExport.quotRel.{u, v} S Q q R k z → DEq.{(v + 1)} Q y z) →
+            ∀ s s', DEq.{(v + 1)} Q (q s) (q s') → ∀ t t', R s t → R s' t' → DEq.{(v + 1)} Q (q t) (q t'))
+         ((∀ s s', DEq.{(v + 1)} Q (q s) (q s') → ∀ t t', R s t → R s' t' → DEq.{(v + 1)} Q (q t) (q t')) →
+            ∀ k y z, DaoliKernelExport.quotRel.{u, v} S Q q R k y →
+                     DaoliKernelExport.quotRel.{u, v} S Q q R k z → DEq.{(v + 1)} Q y z)
+
+def quotRel_functional_iff_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (q : S → Q) (R : S → S → Prop),
+    (∀ k y z, Becoming.Kernel.Modal.quotRel q R k y → Becoming.Kernel.Modal.quotRel q R k z → y = z) ↔
+    ∀ s s', q s = q s' → ∀ t t', R s t → R s' t' → q t = q t'
+
+theorem quotRel_functional_iff_wen_witness : quotRel_functional_iff_wen_stmt.{u, v} :=
+  @DaoliKernelExport.quotRel_functional_iff.{u, v}
+theorem quotRel_functional_iff_becoming_witness : quotRel_functional_iff_becoming_stmt.{u, v} :=
+  fun S Q q R => @Becoming.Kernel.Modal.quotRel_functional_iff.{u, v} S Q q R
+theorem quotRel_functional_iff_equiv :
+    quotRel_functional_iff_wen_stmt.{u, v} ↔ quotRel_functional_iff_becoming_stmt.{u, v} := by
+  have fnBridge : ∀ {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop),
+      (∀ k y z, DaoliKernelExport.quotRel.{u, v} S Q q R k y →
+                DaoliKernelExport.quotRel.{u, v} S Q q R k z → DEq.{(v + 1)} Q y z) ↔
+      (∀ k y z, Becoming.Kernel.Modal.quotRel q R k y → Becoming.Kernel.Modal.quotRel q R k z → y = z) := by
+    intro S Q q R
+    exact ⟨fun h k y z h1 h2 => (deq_iff_eq _ _).mp (h k y z ((quotRel_iff q R k y).mpr h1) ((quotRel_iff q R k z).mpr h2)),
+           fun h k y z h1 h2 => (deq_iff_eq _ _).mpr (h k y z ((quotRel_iff q R k y).mp h1) ((quotRel_iff q R k z).mp h2))⟩
+  have fibBridge : ∀ {S : Type u} {Q : Type v} (q : S → Q) (R : S → S → Prop),
+      (∀ s s', DEq.{(v + 1)} Q (q s) (q s') → ∀ t t', R s t → R s' t' → DEq.{(v + 1)} Q (q t) (q t')) ↔
+      (∀ s s', q s = q s' → ∀ t t', R s t → R s' t' → q t = q t') := by
+    intro S Q q R
+    exact ⟨fun h s s' hq t t' r1 r2 => (deq_iff_eq _ _).mp (h s s' ((deq_iff_eq _ _).mpr hq) t t' r1 r2),
+           fun h s s' hq t t' r1 r2 => (deq_iff_eq _ _).mpr (h s s' ((deq_iff_eq _ _).mp hq) t t' r1 r2)⟩
+  constructor
+  · intro h S Q q R
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S Q q R)
+    exact ⟨fun hf => (fibBridge q R).mp (h1 ((fnBridge q R).mpr hf)),
+           fun hf => (fnBridge q R).mp (h2 ((fibBridge q R).mpr hf))⟩
+  · intro h S Q q R
+    have ⟨h1, h2⟩ := h S Q q R
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hf => (fibBridge q R).mpr (h1 ((fnBridge q R).mp hf)),
+       fun hf => (fnBridge q R).mpr (h2 ((fibBridge q R).mp hf))⟩
+
+-- 54. realized_quotient_exists_iff
+def realized_quotient_exists_iff_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (A : Type w) (next : S → A → S) (q : S → Q) (sectionMap : Q → S),
+    (∀ k, DEq.{(v + 1)} Q (q (sectionMap k)) k) →
+    DAnd (DaoliKernelExport.Exists.{(max v w) + 1} (Q → A → Q)
+            (fun red => ∀ s a, DEq.{(v + 1)} Q (q (next s a)) (red (q s) a)) →
+            ∀ s t, DEq.{(v + 1)} Q (q s) (q t) → ∀ a, DEq.{(v + 1)} Q (q (next s a)) (q (next t a)))
+         ((∀ s t, DEq.{(v + 1)} Q (q s) (q t) → ∀ a, DEq.{(v + 1)} Q (q (next s a)) (q (next t a))) →
+            DaoliKernelExport.Exists.{(max v w) + 1} (Q → A → Q)
+              (fun red => ∀ s a, DEq.{(v + 1)} Q (q (next s a)) (red (q s) a)))
+
+def realized_quotient_exists_iff_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q : Type v) (A : Type w) (next : S → A → S) (q : S → Q) (sectionMap : Q → S),
+    (∀ k, q (sectionMap k) = k) →
+    ((∃ red : Q → A → Q, ∀ s a, q (next s a) = red (q s) a) ↔
+     ∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a))
+
+theorem realized_quotient_exists_iff_wen_witness : realized_quotient_exists_iff_wen_stmt.{u, v, w} :=
+  @DaoliKernelExport.realized_quotient_exists_iff.{u, v, w}
+theorem realized_quotient_exists_iff_becoming_witness : realized_quotient_exists_iff_becoming_stmt.{u, v, w} :=
+  fun S Q A next q sectionMap hBack =>
+    @Becoming.Kernel.Modal.realized_quotient_exists_iff.{u, v, w} S Q A next q sectionMap hBack
+theorem realized_quotient_exists_iff_equiv :
+    realized_quotient_exists_iff_wen_stmt.{u, v, w} ↔ realized_quotient_exists_iff_becoming_stmt.{u, v, w} := by
+  have exBridge : ∀ {S : Type u} {Q : Type v} {A : Type w} (next : S → A → S) (q : S → Q),
+      DaoliKernelExport.Exists.{(max v w) + 1} (Q → A → Q)
+        (fun red => ∀ s a, DEq.{(v + 1)} Q (q (next s a)) (red (q s) a)) ↔
+      ∃ red : Q → A → Q, ∀ s a, q (next s a) = red (q s) a := by
+    intro S Q A next q
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨red, hred⟩
+      exact ⟨red, fun s a => (deq_iff_eq _ _).mp (hred s a)⟩
+    · intro ⟨red, hred⟩
+      exact DaoliKernelExport.Exists.mk red (fun s a => (deq_iff_eq _ _).mpr (hred s a))
+  have fibBridge : ∀ {S : Type u} {Q : Type v} {A : Type w} (next : S → A → S) (q : S → Q),
+      (∀ s t, DEq.{(v + 1)} Q (q s) (q t) → ∀ a, DEq.{(v + 1)} Q (q (next s a)) (q (next t a))) ↔
+      (∀ s t, q s = q t → ∀ a, q (next s a) = q (next t a)) := by
+    intro S Q A next q
+    exact ⟨fun h s t hq a => (deq_iff_eq _ _).mp (h s t ((deq_iff_eq _ _).mpr hq) a),
+           fun h s t hq a => (deq_iff_eq _ _).mpr (h s t ((deq_iff_eq _ _).mp hq) a)⟩
+  constructor
+  · intro h S Q A next q sectionMap hBack
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S Q A next q sectionMap (fun k => (deq_iff_eq _ _).mpr (hBack k)))
+    exact ⟨fun hex => (fibBridge next q).mp (h1 ((exBridge next q).mpr hex)),
+           fun hf => (exBridge next q).mp (h2 ((fibBridge next q).mpr hf))⟩
+  · intro h S Q A next q sectionMap hBack
+    have ⟨h1, h2⟩ := h S Q A next q sectionMap (fun k => (deq_iff_eq _ _).mp (hBack k))
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hex => (fibBridge next q).mpr (h1 ((exBridge next q).mp hex)),
+       fun hf => (exBridge next q).mpr (h2 ((fibBridge next q).mp hf))⟩
+
+-- 55. ParamIndep.admits_rival
+def ParamIndep_admits_rival_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V law →
+    ∀ (Target : V → Prop) (d : D) (v : V), law d v →
+    ∀ (v₀ : V), (Target v₀ → DFalse) → DAnd (law d v₀) (Target v₀ → DFalse)
+
+def ParamIndep_admits_rival_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep law →
+    ∀ (Target : V → Prop) (d : D) (v : V), law d v →
+    ∀ (v₀ : V), ¬ Target v₀ → law d v₀ ∧ ¬ Target v₀
+
+theorem ParamIndep_admits_rival_wen_witness : ParamIndep_admits_rival_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.admits_rival.{u, v}
+theorem ParamIndep_admits_rival_becoming_witness : ParamIndep_admits_rival_becoming_stmt.{u, v} :=
+  fun D V law ind Target d v holds v₀ fails =>
+    @Becoming.Kernel.Modal.ParamIndep.admits_rival.{u, v} D V law ind Target d v holds v₀ fails
+theorem ParamIndep_admits_rival_equiv :
+    ParamIndep_admits_rival_wen_stmt.{u, v} ↔ ParamIndep_admits_rival_becoming_stmt.{u, v} := by
+  constructor
+  · intro h D V law ind Target d v holds v₀ fails
+    have ⟨hl, hn⟩ := (dand_iff_and _ _).mp (h D V law ind Target d v holds v₀ ((dnot_iff_not _).mpr fails))
+    exact ⟨hl, (dnot_iff_not _).mp hn⟩
+  · intro h D V law ind Target d v holds v₀ fails
+    have ⟨hl, hn⟩ := h D V law ind Target d v holds v₀ ((dnot_iff_not _).mp fails)
+    exact (dand_iff_and _ _).mpr ⟨hl, (dnot_iff_not _).mpr hn⟩
+
+-- 56. ParamIndep.not_entails_dep
+def ParamIndep_not_entails_dep_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V law →
+    ∀ (Target : D → V → Prop), (∀ d v, law d v → Target d v) →
+    ∀ (d : D) (v₀ : V), (Target d v₀ → DFalse) → ∀ (v : V), law d v → DFalse
+
+def ParamIndep_not_entails_dep_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep law →
+    ∀ (Target : D → V → Prop), (∀ d v, law d v → Target d v) →
+    ∀ (d : D) (v₀ : V), ¬ Target d v₀ → ∀ (v : V), ¬ law d v
+
+theorem ParamIndep_not_entails_dep_wen_witness : ParamIndep_not_entails_dep_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.not_entails_dep.{u, v}
+theorem ParamIndep_not_entails_dep_becoming_witness : ParamIndep_not_entails_dep_becoming_stmt.{u, v} :=
+  fun D V law ind Target entails d v₀ fails v =>
+    @Becoming.Kernel.Modal.ParamIndep.not_entails_dep.{u, v} D V law ind Target entails d v₀ fails v
+theorem ParamIndep_not_entails_dep_equiv :
+    ParamIndep_not_entails_dep_wen_stmt.{u, v} ↔ ParamIndep_not_entails_dep_becoming_stmt.{u, v} := by
+  constructor
+  · intro h D V law ind Target entails d v₀ fails v
+    exact (dnot_iff_not _).mp (h D V law ind Target entails d v₀ ((dnot_iff_not _).mpr fails) v)
+  · intro h D V law ind Target entails d v₀ fails v
+    exact (dnot_iff_not _).mpr (h D V law ind Target entails d v₀ ((dnot_iff_not _).mp fails) v)
+
+-- 57. ParamIndep.cannot_entail_dep
+def ParamIndep_cannot_entail_dep_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V law →
+    ∀ (Target : D → V → Prop) (d : D) (v : V), law d v →
+    ∀ (v₀ : V), (Target d v₀ → DFalse) → (∀ d' v', law d' v' → Target d' v') → DFalse
+
+def ParamIndep_cannot_entail_dep_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep law →
+    ∀ (Target : D → V → Prop) (d : D) (v : V), law d v →
+    ∀ (v₀ : V), ¬ Target d v₀ → ¬ (∀ d' v', law d' v' → Target d' v')
+
+theorem ParamIndep_cannot_entail_dep_wen_witness : ParamIndep_cannot_entail_dep_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.cannot_entail_dep.{u, v}
+theorem ParamIndep_cannot_entail_dep_becoming_witness : ParamIndep_cannot_entail_dep_becoming_stmt.{u, v} :=
+  fun D V law ind Target d v holds v₀ fails =>
+    @Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep.{u, v} D V law ind Target d v holds v₀ fails
+theorem ParamIndep_cannot_entail_dep_equiv :
+    ParamIndep_cannot_entail_dep_wen_stmt.{u, v} ↔ ParamIndep_cannot_entail_dep_becoming_stmt.{u, v} := by
+  constructor
+  · intro h D V law ind Target d v holds v₀ fails
+    exact (dnot_iff_not _).mp (h D V law ind Target d v holds v₀ ((dnot_iff_not _).mpr fails))
+  · intro h D V law ind Target d v holds v₀ fails
+    exact (dnot_iff_not _).mpr (h D V law ind Target d v holds v₀ ((dnot_iff_not _).mp fails))
+
+-- 58. ParamIndep.entails_iff_universal_at_dep
+def ParamIndep_entails_iff_universal_at_dep_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V law →
+    ∀ (Target : D → V → Prop) (d : D) (v : V), law d v →
+    DAnd ((∀ v', law d v' → Target d v') → ∀ v', Target d v')
+         ((∀ v', Target d v') → ∀ v', law d v' → Target d v')
+
+def ParamIndep_entails_iff_universal_at_dep_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (law : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep law →
+    ∀ (Target : D → V → Prop) (d : D) (v : V), law d v →
+    ((∀ v', law d v' → Target d v') ↔ ∀ v', Target d v')
+
+theorem ParamIndep_entails_iff_universal_at_dep_wen_witness :
+    ParamIndep_entails_iff_universal_at_dep_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.entails_iff_universal_at_dep.{u, v}
+theorem ParamIndep_entails_iff_universal_at_dep_becoming_witness :
+    ParamIndep_entails_iff_universal_at_dep_becoming_stmt.{u, v} :=
+  fun D V law ind Target d v holds =>
+    @Becoming.Kernel.Modal.ParamIndep.entails_iff_universal_at_dep.{u, v} D V law ind Target d v holds
+theorem ParamIndep_entails_iff_universal_at_dep_equiv :
+    ParamIndep_entails_iff_universal_at_dep_wen_stmt.{u, v} ↔
+      ParamIndep_entails_iff_universal_at_dep_becoming_stmt.{u, v} := by
+  constructor
+  · intro h D V law ind Target d v holds
+    exact dand_to_iff (h D V law ind Target d v holds)
+  · intro h D V law ind Target d v holds
+    exact iff_to_dand (h D V law ind Target d v holds)
+
+-- 59. ParamIndep.not_strictly_weaker
+def ParamIndep_not_strictly_weaker_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (help : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V help →
+    ∀ (Target premise : V → Prop) (d : D), (∀ v, premise v → help d v → Target v) →
+    ∀ (v₀ : V), help d v₀ →
+    DaoliKernelExport.Exists.{v + 1} V (fun v => DAnd (premise v) (Target v → DFalse)) → DFalse
+
+def ParamIndep_not_strictly_weaker_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (help : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep help →
+    ∀ (Target premise : V → Prop) (d : D), (∀ v, premise v → help d v → Target v) →
+    ∀ (v₀ : V), help d v₀ → ¬ ∃ v, premise v ∧ ¬ Target v
+
+theorem ParamIndep_not_strictly_weaker_wen_witness : ParamIndep_not_strictly_weaker_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.not_strictly_weaker.{u, v}
+theorem ParamIndep_not_strictly_weaker_becoming_witness : ParamIndep_not_strictly_weaker_becoming_stmt.{u, v} :=
+  fun D V help ind Target premise d entails v₀ holds =>
+    @Becoming.Kernel.Modal.ParamIndep.not_strictly_weaker.{u, v} D V help ind Target premise d entails v₀ holds
+theorem ParamIndep_not_strictly_weaker_equiv :
+    ParamIndep_not_strictly_weaker_wen_stmt.{u, v} ↔ ParamIndep_not_strictly_weaker_becoming_stmt.{u, v} := by
+  have exBridge : ∀ {V : Type v} (Target premise : V → Prop),
+      DaoliKernelExport.Exists.{v + 1} V (fun v => DAnd (premise v) (Target v → DFalse)) ↔
+      ∃ v, premise v ∧ ¬ Target v := by
+    intro V Target premise
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨v, hv⟩
+      have ⟨hp, hn⟩ := (dand_iff_and _ _).mp hv
+      exact ⟨v, hp, (dnot_iff_not _).mp hn⟩
+    · intro ⟨v, hp, hn⟩
+      exact DaoliKernelExport.Exists.mk v ((dand_iff_and _ _).mpr ⟨hp, (dnot_iff_not _).mpr hn⟩)
+  constructor
+  · intro h D V help ind Target premise d entails v₀ holds hex
+    exact False.elim (DFalse.rec (fun _ => False) (h D V help ind Target premise d entails v₀ holds ((exBridge Target premise).mpr hex)))
+  · intro h D V help ind Target premise d entails v₀ holds hex
+    exact False.elim (h D V help ind Target premise d entails v₀ holds ((exBridge Target premise).mp hex))
+
+-- 60. ParamIndep.iff_of_weaker
+def ParamIndep_iff_of_weaker_wen_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (help : D → V → Prop),
+    DaoliKernelExport.ParamIndep.{u, v} D V help →
+    ∀ (Target premise : V → Prop) (d : D), (∀ v, premise v → help d v → Target v) →
+    ∀ (v₀ : V), help d v₀ → (∀ v, Target v → premise v) → ∀ v : V,
+    DAnd (premise v → Target v) (Target v → premise v)
+
+def ParamIndep_iff_of_weaker_becoming_stmt : Prop :=
+  ∀ (D : Type u) (V : Type v) (help : D → V → Prop),
+    Becoming.Kernel.Modal.ParamIndep help →
+    ∀ (Target premise : V → Prop) (d : D), (∀ v, premise v → help d v → Target v) →
+    ∀ (v₀ : V), help d v₀ → (∀ v, Target v → premise v) → ∀ v : V,
+    premise v ↔ Target v
+
+theorem ParamIndep_iff_of_weaker_wen_witness : ParamIndep_iff_of_weaker_wen_stmt.{u, v} :=
+  @DaoliKernelExport.ParamIndep.iff_of_weaker.{u, v}
+theorem ParamIndep_iff_of_weaker_becoming_witness : ParamIndep_iff_of_weaker_becoming_stmt.{u, v} :=
+  fun D V help ind Target premise d entails v₀ holds weaker v =>
+    @Becoming.Kernel.Modal.ParamIndep.iff_of_weaker.{u, v} D V help ind Target premise d entails v₀ holds weaker v
+theorem ParamIndep_iff_of_weaker_equiv :
+    ParamIndep_iff_of_weaker_wen_stmt.{u, v} ↔ ParamIndep_iff_of_weaker_becoming_stmt.{u, v} := by
+  constructor
+  · intro h D V help ind Target premise d entails v₀ holds weaker v
+    exact dand_to_iff (h D V help ind Target premise d entails v₀ holds weaker v)
+  · intro h D V help ind Target premise d entails v₀ holds weaker v
+    exact iff_to_dand (h D V help ind Target premise d entails v₀ holds weaker v)
+
+-- 61. gfp_step_viability_iff_cert
+def gfp_step_viability_iff_cert_wen_stmt : Prop :=
+  ∀ (S : Type u) (A : Type v) (P : DaoliKernelExport.Process.{u, v} S A) (guard : S → Prop) (s : S),
+    DAnd (DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) guard) s →
+            DaoliKernelExport.Exists.{u + 1} (S → Prop) (fun K =>
+              DAnd (K s) (DAnd (∀ x, K x → guard x) (∀ x a y, DaoliKernelExport.Process.step.{u, v} S A P x a y → K x → K y))))
+         (DaoliKernelExport.Exists.{u + 1} (S → Prop) (fun K =>
+              DAnd (K s) (DAnd (∀ x, K x → guard x) (∀ x a y, DaoliKernelExport.Process.step.{u, v} S A P x a y → K x → K y))) →
+            DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A P) guard) s)
+
+def gfp_step_viability_iff_cert_becoming_stmt : Prop :=
+  ∀ (S : Type u) (A : Type v) (P : Generative.Process S A) (guard : S → Prop) (s : S),
+    Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s ↔
+    ∃ K : S → Prop, K s ∧ (∀ x, K x → guard x) ∧ (∀ x a y, P.step x a y → K x → K y)
+
+theorem gfp_step_viability_iff_cert_wen_witness : gfp_step_viability_iff_cert_wen_stmt.{u, v} :=
+  @DaoliKernelExport.gfp_step_viability_iff_cert.{u, v}
+theorem gfp_step_viability_iff_cert_becoming_witness : gfp_step_viability_iff_cert_becoming_stmt.{u, v} :=
+  fun S A P guard s => @Becoming.Kernel.Modal.gfp_step_viability_iff_cert.{u, v} S A P guard s
+theorem gfp_step_viability_iff_cert_equiv :
+    gfp_step_viability_iff_cert_wen_stmt.{u, v} ↔ gfp_step_viability_iff_cert_becoming_stmt.{u, v} := by
+  have gfpBridge : ∀ {S : Type u} {A : Type v} (P : Generative.Process S A) (guard : S → Prop) (s : S),
+      DaoliKernelExport.Gfp.{u} S (DaoliKernelExport.guardBoxOp.{u} S (DaoliKernelExport.procStepRel.{u, v} S A (leanToProc P)) guard) s ↔
+      Becoming.Kernel.Modal.Gfp (Becoming.Kernel.Modal.guardBoxOp (Becoming.Kernel.Modal.procStepRel P) guard) s := by
+    intro S A P guard s
+    refine Iff.trans (gfp_iff _ s) (gfp_congr ?_ s)
+    intro K z
+    constructor
+    · intro h
+      have ⟨hg, hb⟩ := (guardBoxOp_iff _ _ _ _).mp h
+      exact ⟨hg, fun y hy => hb y ((procStepRel_iff P z y).mpr hy)⟩
+    · intro ⟨hg, hb⟩
+      exact (guardBoxOp_iff _ _ _ _).mpr ⟨hg, fun y hy => hb y ((procStepRel_iff P z y).mp hy)⟩
+  have certBridge : ∀ {S : Type u} {A : Type v} (P : Generative.Process S A) (guard : S → Prop) (s : S),
+      DaoliKernelExport.Exists.{u + 1} (S → Prop) (fun K =>
+        DAnd (K s) (DAnd (∀ x, K x → guard x) (∀ x a y, DaoliKernelExport.Process.step.{u, v} S A (leanToProc P) x a y → K x → K y))) ↔
+      ∃ K : S → Prop, K s ∧ (∀ x, K x → guard x) ∧ (∀ x a y, P.step x a y → K x → K y) := by
+    intro S A P guard s
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨K, hK⟩
+      have ⟨hs, rest⟩ := (dand_iff_and _ _).mp hK
+      have ⟨hw, hi⟩ := (dand_iff_and _ _).mp rest
+      exact ⟨K, hs, hw, hi⟩
+    · intro ⟨K, hs, hw, hi⟩
+      exact DaoliKernelExport.Exists.mk K ((dand_iff_and _ _).mpr ⟨hs, (dand_iff_and _ _).mpr ⟨hw, hi⟩⟩)
+  constructor
+  · intro h S A P guard s
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S A (leanToProc P) guard s)
+    exact ⟨fun hg => (certBridge P guard s).mp (h1 ((gfpBridge P guard s).mpr hg)),
+           fun hc => (gfpBridge P guard s).mp (h2 ((certBridge P guard s).mpr hc))⟩
+  · intro h S A P
+    cases P with
+    | mk stepFn =>
+      intro guard s
+      have ⟨h1, h2⟩ := h S A ⟨stepFn⟩ guard s
+      exact (dand_iff_and _ _).mpr
+        ⟨fun hg => (certBridge ⟨stepFn⟩ guard s).mpr (h1 ((gfpBridge ⟨stepFn⟩ guard s).mp hg)),
+         fun hc => (gfpBridge ⟨stepFn⟩ guard s).mpr (h2 ((certBridge ⟨stepFn⟩ guard s).mp hc))⟩
+
+-- 62. closed_not_entails_of_respecting
+def closed_not_entails_of_respecting_wen_stmt : Prop :=
+  ∀ (U : Type u) (R : U → U → Prop) (P Target : U → Prop),
+    DaoliKernelExport.Closed.{u} U R P → (∀ z, P z → Target z) →
+    ∀ (a b : U), R a b → (Target b → DFalse) → P a → DFalse
+
+def closed_not_entails_of_respecting_becoming_stmt : Prop :=
+  ∀ (U : Type u) (R : U → U → Prop) (P Target : U → Prop),
+    Becoming.Kernel.Modal.Closed R P → (∀ z, P z → Target z) →
+    ∀ (a b : U), R a b → ¬ Target b → ¬ P a
+
+theorem closed_not_entails_of_respecting_wen_witness : closed_not_entails_of_respecting_wen_stmt.{u} :=
+  @DaoliKernelExport.closed_not_entails_of_respecting.{u}
+theorem closed_not_entails_of_respecting_becoming_witness : closed_not_entails_of_respecting_becoming_stmt.{u} :=
+  fun U R P Target hClosed hEntails a b hRel hFails =>
+    @Becoming.Kernel.Modal.closed_not_entails_of_respecting.{u} U R P Target hClosed hEntails a b hRel hFails
+theorem closed_not_entails_of_respecting_equiv :
+    closed_not_entails_of_respecting_wen_stmt.{u} ↔ closed_not_entails_of_respecting_becoming_stmt.{u} := by
+  constructor
+  · intro h U R P Target hClosed hEntails a b hRel hFails
+    exact (dnot_iff_not _).mp (h U R P Target hClosed hEntails a b hRel ((dnot_iff_not _).mpr hFails))
+  · intro h U R P Target hClosed hEntails a b hRel hFails
+    exact (dnot_iff_not _).mpr (h U R P Target hClosed hEntails a b hRel ((dnot_iff_not _).mp hFails))
+
+-- 63. diamond_mono_rel
+def diamond_mono_rel_wen_stmt : Prop :=
+  ∀ (S : Type u) (R R' : S → S → Prop), (∀ x y, R x y → R' x y) →
+    ∀ (P : S → Prop) (x : S), DaoliKernelExport.Diamond.{u} S R P x → DaoliKernelExport.Diamond.{u} S R' P x
+
+def diamond_mono_rel_becoming_stmt : Prop :=
+  ∀ (S : Type u) (R R' : S → S → Prop), (∀ x y, R x y → R' x y) →
+    ∀ (P : S → Prop) (x : S), Becoming.Kernel.Modal.Diamond R P x → Becoming.Kernel.Modal.Diamond R' P x
+
+theorem diamond_mono_rel_wen_witness : diamond_mono_rel_wen_stmt.{u} :=
+  @DaoliKernelExport.diamond_mono_rel.{u}
+theorem diamond_mono_rel_becoming_witness : diamond_mono_rel_becoming_stmt.{u} :=
+  fun S R R' hSub P x hDia => @Becoming.Kernel.Modal.diamond_mono_rel.{u} S R R' hSub P x hDia
+theorem diamond_mono_rel_equiv :
+    diamond_mono_rel_wen_stmt.{u} ↔ diamond_mono_rel_becoming_stmt.{u} := by
+  constructor
+  · intro h S R R' hSub P x hDia
+    exact (diamond_iff R' P x).mp (h S R R' hSub P x ((diamond_iff R P x).mpr hDia))
+  · intro h S R R' hSub P x hDia
+    exact (diamond_iff R' P x).mpr (h S R R' hSub P x ((diamond_iff R P x).mp hDia))
+
+-- 64. lfp_mono
+def lfp_mono_wen_stmt : Prop :=
+  ∀ (S : Type u) (F G : (S → Prop) → (S → Prop)), (∀ P x, F P x → G P x) →
+    ∀ x, DaoliKernelExport.Lfp.{u} S F x → DaoliKernelExport.Lfp.{u} S G x
+
+def lfp_mono_becoming_stmt : Prop :=
+  ∀ (S : Type u) (F G : (S → Prop) → (S → Prop)), (∀ P x, F P x → G P x) →
+    ∀ x, Becoming.Kernel.Modal.Lfp F x → Becoming.Kernel.Modal.Lfp G x
+
+theorem lfp_mono_wen_witness : lfp_mono_wen_stmt.{u} := @DaoliKernelExport.lfp_mono.{u}
+theorem lfp_mono_becoming_witness : lfp_mono_becoming_stmt.{u} :=
+  fun S F G hLe => @Becoming.Kernel.Modal.lfp_mono.{u} S F G hLe
+theorem lfp_mono_equiv : lfp_mono_wen_stmt.{u} ↔ lfp_mono_becoming_stmt.{u} := Iff.rfl
+
+-- 65. lfp_force_not_gfp_avoid
+def lfp_force_not_gfp_avoid_wen_stmt : Prop :=
+  ∀ (S : Type u) (R : S → S → Prop) (Q : S → Prop) (x : S),
+    DaoliKernelExport.Lfp.{u} S (fun K z => DOr (Q z) (DaoliKernelExport.Box.{u} S R K z)) x →
+    DaoliKernelExport.Gfp.{u} S (fun K z => DAnd (Q z → DFalse) (DaoliKernelExport.Diamond.{u} S R K z)) x → DFalse
+
+def lfp_force_not_gfp_avoid_becoming_stmt : Prop :=
+  ∀ (S : Type u) (R : S → S → Prop) (Q : S → Prop) (x : S),
+    Becoming.Kernel.Modal.Lfp (fun K z => Q z ∨ Becoming.Kernel.Modal.Box R K z) x →
+    ¬ Becoming.Kernel.Modal.Gfp (fun K z => ¬ Q z ∧ Becoming.Kernel.Modal.Diamond R K z) x
+
+theorem lfp_force_not_gfp_avoid_wen_witness : lfp_force_not_gfp_avoid_wen_stmt.{u} :=
+  @DaoliKernelExport.lfp_force_not_gfp_avoid.{u}
+theorem lfp_force_not_gfp_avoid_becoming_witness : lfp_force_not_gfp_avoid_becoming_stmt.{u} :=
+  fun S R Q x hForce => @Becoming.Kernel.Modal.lfp_force_not_gfp_avoid.{u} S R Q x hForce
+theorem lfp_force_not_gfp_avoid_equiv :
+    lfp_force_not_gfp_avoid_wen_stmt.{u} ↔ lfp_force_not_gfp_avoid_becoming_stmt.{u} := by
+  have lfpBridge : ∀ {S : Type u} (R : S → S → Prop) (Q : S → Prop) (x : S),
+      DaoliKernelExport.Lfp.{u} S (fun K z => DOr (Q z) (DaoliKernelExport.Box.{u} S R K z)) x ↔
+      Becoming.Kernel.Modal.Lfp (fun K z => Q z ∨ Becoming.Kernel.Modal.Box R K z) x := by
+    intro S R Q x
+    exact Iff.trans (lfp_iff _ x) (lfp_congr (fun K z => dor_iff_or _ _) x)
+  have gfpBridge : ∀ {S : Type u} (R : S → S → Prop) (Q : S → Prop) (x : S),
+      DaoliKernelExport.Gfp.{u} S (fun K z => DAnd (Q z → DFalse) (DaoliKernelExport.Diamond.{u} S R K z)) x ↔
+      Becoming.Kernel.Modal.Gfp (fun K z => ¬ Q z ∧ Becoming.Kernel.Modal.Diamond R K z) x := by
+    intro S R Q x
+    refine Iff.trans (gfp_iff _ x) (gfp_congr (fun K z => ?_) x)
+    exact Iff.trans (dand_iff_and _ _) ⟨fun ⟨h1, h2⟩ => ⟨(dnot_iff_not _).mp h1, (diamond_iff R K z).mp h2⟩,
+      fun ⟨h1, h2⟩ => ⟨(dnot_iff_not _).mpr h1, (diamond_iff R K z).mpr h2⟩⟩
+  constructor
+  · intro h S R Q x hForce hAvoid
+    exact False.elim (DFalse.rec (fun _ => False) (h S R Q x ((lfpBridge R Q x).mpr hForce) ((gfpBridge R Q x).mpr hAvoid)))
+  · intro h S R Q x hForce hAvoid
+    exact False.elim (h S R Q x ((lfpBridge R Q x).mp hForce) ((gfpBridge R Q x).mp hAvoid))
+
+-- 66. not_not_relClosure_of_le
+def not_not_relClosure_of_le_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q : S → S → Prop) (g : DNat → S) (N : DNat),
+    (∀ t : DNat, DaoliKernelExport.Le N t → (Q (g t) (g (DNat.succ t)) → DFalse) → DFalse) →
+    ∀ t : DNat, DaoliKernelExport.Le N t → (DaoliKernelExport.relClosure.{u} S Q (g N) (g t) → DFalse) → DFalse
+
+def not_not_relClosure_of_le_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q : S → S → Prop) (g : Nat → S) (N : Nat),
+    (∀ t : Nat, N ≤ t → ¬¬ Q (g t) (g (t + 1))) →
+    ∀ {t : Nat}, N ≤ t → ¬¬ Becoming.Kernel.Modal.relClosure Q (g N) (g t)
+
+theorem not_not_relClosure_of_le_wen_witness : not_not_relClosure_of_le_wen_stmt.{u} :=
+  @DaoliKernelExport.not_not_relClosure_of_le.{u}
+theorem not_not_relClosure_of_le_becoming_witness : not_not_relClosure_of_le_becoming_stmt.{u} :=
+  fun S Q g N hStill t hLe => @Becoming.Kernel.Modal.not_not_relClosure_of_le.{u} S Q g N hStill t hLe
+theorem not_not_relClosure_of_le_equiv :
+    not_not_relClosure_of_le_wen_stmt.{u} ↔ not_not_relClosure_of_le_becoming_stmt.{u} := by
+  constructor
+  · intro h S Q g N hStill t hLe hNo
+    have hN : natOfDn (dnOfNat N) = N := natOfDn_dnOfNat N
+    have ht : natOfDn (dnOfNat t) = t := natOfDn_dnOfNat t
+    have hNo' : DaoliKernelExport.relClosure.{u} S Q (g (natOfDn (dnOfNat N))) (g (natOfDn (dnOfNat t))) → DFalse := by
+      intro hCl
+      apply False.elim; apply hNo
+      have hCl' : Becoming.Kernel.Modal.relClosure Q (g (natOfDn (dnOfNat N))) (g (natOfDn (dnOfNat t))) := hCl
+      rw [hN, ht] at hCl'; exact hCl'
+    have raw := h S Q (fun n => g (natOfDn n)) (dnOfNat N) (fun u hu hStep => False.elim (by
+      have hu' := natLe_of_dnatLe hu
+      rw [hN] at hu'
+      exact hStill (natOfDn u) hu' fun hQ => DFalse.rec (fun _ => False) (hStep hQ)))
+      (dnOfNat t) (dnatLe_of_natLe hLe) hNo'
+    exact DFalse.rec (fun _ => False) raw
+  · intro h S Q g N hStill t hLe hNo
+    have hN : dnOfNat (natOfDn N) = N := dnOfNat_natOfDn N
+    have ht : dnOfNat (natOfDn t) = t := dnOfNat_natOfDn t
+    apply False.elim
+    refine @h S Q (fun n => g (dnOfNat n)) (natOfDn N) (fun u hu hStep => ?_) (natOfDn t) (natLe_of_dnatLe hLe) (fun hCl => ?_)
+    · have hu' : DaoliKernelExport.Le N (dnOfNat u) := by
+        have ld := dnatLe_of_natLe hu
+        rw [hN] at ld
+        exact ld
+      exact DFalse.rec (fun _ => False) (hStill (dnOfNat u) hu' fun hQ => False.elim (hStep hQ))
+    · apply DFalse.rec (fun _ => False) (hNo ?_)
+      have hCl' : DaoliKernelExport.relClosure.{u} S Q (g (dnOfNat (natOfDn N))) (g (dnOfNat (natOfDn t))) := hCl
+      rw [hN, ht] at hCl'; exact hCl'
+
+-- 67. lfp_box_closure_nonrecurrent
+def lfp_box_closure_nonrecurrent_wen_stmt : Prop :=
+  ∀ (S : Type u) (Q F : S → S → Prop) (g : DNat → S) (T : DNat),
+    (∀ t : DNat, DaoliKernelExport.Le T t → (Q (g t) (g (DNat.succ t)) → DFalse) → DFalse) →
+    DaoliKernelExport.Lfp.{u} S
+      (DaoliKernelExport.Box.{u} S (DaoliKernelExport.seqRel.{u} S (DaoliKernelExport.relClosure.{u} S Q) F)) (g T) →
+    (∀ N : DNat, DaoliKernelExport.Le T N →
+      (DaoliKernelExport.Exists.{1} DNat (fun t => DAnd (DaoliKernelExport.Le N t) (F (g t) (g (DNat.succ t)))) → DFalse) → DFalse) →
+    DFalse
+
+def lfp_box_closure_nonrecurrent_becoming_stmt : Prop :=
+  ∀ (S : Type u) (Q F : S → S → Prop) (g : Nat → S) (T : Nat),
+    (∀ t : Nat, T ≤ t → ¬¬ Q (g t) (g (t + 1))) →
+    Becoming.Kernel.Modal.Lfp (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F)) (g T) →
+    ¬ ∀ N : Nat, T ≤ N → ¬¬ ∃ t : Nat, N ≤ t ∧ F (g t) (g (t + 1))
+
+theorem lfp_box_closure_nonrecurrent_wen_witness : lfp_box_closure_nonrecurrent_wen_stmt.{u} :=
+  @DaoliKernelExport.lfp_box_closure_nonrecurrent.{u}
+theorem lfp_box_closure_nonrecurrent_becoming_witness : lfp_box_closure_nonrecurrent_becoming_stmt.{u} :=
+  fun S Q F g T hStill hLfp => @Becoming.Kernel.Modal.lfp_box_closure_nonrecurrent.{u} S Q F g T hStill hLfp
+theorem lfp_box_closure_nonrecurrent_equiv :
+    lfp_box_closure_nonrecurrent_wen_stmt.{u} ↔ lfp_box_closure_nonrecurrent_becoming_stmt.{u} := by
+  have lfpSeqBridge : ∀ {S : Type u} (Q F : S → S → Prop) (z : S),
+      DaoliKernelExport.Lfp.{u} S
+        (DaoliKernelExport.Box.{u} S (DaoliKernelExport.seqRel.{u} S (DaoliKernelExport.relClosure.{u} S Q) F)) z ↔
+      Becoming.Kernel.Modal.Lfp (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F)) z := by
+    intro S Q F z
+    exact Iff.trans (lfp_iff _ z) (lfp_congr (fun K w => box_congr (fun a b => seqRel_iff (Becoming.Kernel.Modal.relClosure Q) F a b) K w) z)
+  constructor
+  · intro h S Q F g T hStill hLfp hRec
+    have hT : natOfDn (dnOfNat T) = T := natOfDn_dnOfNat T
+    have hL' : Becoming.Kernel.Modal.Lfp
+        (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F))
+        (g (natOfDn (dnOfNat T))) := by
+      rw [hT]; exact hLfp
+    have raw := h S Q F (fun n => g (natOfDn n)) (dnOfNat T)
+      (fun u hu hStep => False.elim (by
+        have hu' := natLe_of_dnatLe hu
+        rw [hT] at hu'
+        exact hStill (natOfDn u) hu' fun hQ => DFalse.rec (fun _ => False) (hStep hQ)))
+      ((lfpSeqBridge Q F _).mpr hL')
+      (fun N hTN hNo => False.elim (by
+        have hTN' := natLe_of_dnatLe hTN
+        rw [hT] at hTN'
+        refine hRec (natOfDn N) hTN' fun ⟨t, hNt, hF⟩ => DFalse.rec (fun _ => False) (hNo (DaoliKernelExport.Exists.mk (dnOfNat t)
+          ((dand_iff_and _ _).mpr ⟨by
+            have ld := dnatLe_of_natLe hNt
+            rw [dnOfNat_natOfDn] at ld
+            exact ld, by
+            have ht : natOfDn (dnOfNat t) = t := natOfDn_dnOfNat t
+            change F (g (natOfDn (dnOfNat t))) (g (natOfDn (dnOfNat t) + 1))
+            rw [ht]; exact hF⟩)))))
+    exact DFalse.rec (fun _ => False) raw
+  · intro h S Q F g T hStill hLfp hRec
+    have hT : dnOfNat (natOfDn T) = T := dnOfNat_natOfDn T
+    have hL' : Becoming.Kernel.Modal.Lfp
+        (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F))
+        (g (dnOfNat (natOfDn T))) := by
+      have hL0 := (lfpSeqBridge Q F (g T)).mp hLfp
+      rw [hT]; exact hL0
+    apply False.elim
+    refine h S Q F (fun n => g (dnOfNat n)) (natOfDn T)
+      (fun u hu hQ => DFalse.rec (fun _ => False) (hStill (dnOfNat u) (by
+        have ld := dnatLe_of_natLe hu
+        rw [hT] at ld
+        exact ld) fun hStep => False.elim (hQ hStep)))
+      hL'
+      (fun N hTN hNo => ?_)
+    have hDLe : DaoliKernelExport.Le T (dnOfNat N) := by
+      have ld := dnatLe_of_natLe hTN
+      rw [hT] at ld
+      exact ld
+    exact DFalse.rec (fun _ => False) (hRec (dnOfNat N) hDLe fun hex => False.elim (by
+      apply hNo
+      rcases (dexists_iff_exists _).mp hex with ⟨t, ht⟩
+      have ⟨hNt, hF⟩ := (dand_iff_and _ _).mp ht
+      refine ⟨natOfDn t, ?_, ?_⟩
+      · have ln := natLe_of_dnatLe hNt
+        rw [natOfDn_dnOfNat] at ln
+        exact ln
+      · have ht' : dnOfNat (natOfDn t) = t := dnOfNat_natOfDn t
+        change F (g (dnOfNat (natOfDn t))) (g (DNat.succ (dnOfNat (natOfDn t))))
+        rw [ht']; exact hF))
+
+-- 68. not_closed_of_fiberSplit
+def not_closed_of_fiberSplit_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P →
+    DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse
+
+def not_closed_of_fiberSplit_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    Becoming.Kernel.Modal.FiberSplit proj P →
+    ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P
+
+theorem not_closed_of_fiberSplit_wen_witness : not_closed_of_fiberSplit_wen_stmt.{u, v} :=
+  @DaoliKernelExport.not_closed_of_fiberSplit.{u, v}
+theorem not_closed_of_fiberSplit_becoming_witness : not_closed_of_fiberSplit_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P hSplit => @Becoming.Kernel.Modal.not_closed_of_fiberSplit.{u, v} S₁ S₂ proj P hSplit
+theorem not_closed_of_fiberSplit_equiv :
+    not_closed_of_fiberSplit_wen_stmt.{u, v} ↔ not_closed_of_fiberSplit_becoming_stmt.{u, v} := by
+  have clBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P ↔
+      Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P :=
+    fun proj P => closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) P
+  constructor
+  · intro h S₁ S₂ proj P hSplit hClosed
+    exact False.elim (DFalse.rec (fun _ => False) (h S₁ S₂ proj P ((fiberSplit_iff proj P).mpr hSplit) ((clBridge proj P).mpr hClosed)))
+  · intro h S₁ S₂ proj P hSplit hClosed
+    exact False.elim (h S₁ S₂ proj P ((fiberSplit_iff proj P).mp hSplit) ((clBridge proj P).mp hClosed))
+
+-- 69. closed_not_fiberSplit
+def closed_not_fiberSplit_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P →
+    DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse
+
+def closed_not_fiberSplit_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P →
+    ¬ Becoming.Kernel.Modal.FiberSplit proj P
+
+theorem closed_not_fiberSplit_wen_witness : closed_not_fiberSplit_wen_stmt.{u, v} :=
+  @DaoliKernelExport.closed_not_fiberSplit.{u, v}
+theorem closed_not_fiberSplit_becoming_witness : closed_not_fiberSplit_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P hClosed => @Becoming.Kernel.Modal.closed_not_fiberSplit.{u, v} S₁ S₂ proj P hClosed
+theorem closed_not_fiberSplit_equiv :
+    closed_not_fiberSplit_wen_stmt.{u, v} ↔ closed_not_fiberSplit_becoming_stmt.{u, v} := by
+  have clBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P ↔
+      Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P :=
+    fun proj P => closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) P
+  constructor
+  · intro h S₁ S₂ proj P hClosed hSplit
+    exact False.elim (DFalse.rec (fun _ => False) (h S₁ S₂ proj P ((clBridge proj P).mpr hClosed) ((fiberSplit_iff proj P).mpr hSplit)))
+  · intro h S₁ S₂ proj P hClosed hSplit
+    exact False.elim (h S₁ S₂ proj P ((clBridge proj P).mp hClosed) ((fiberSplit_iff proj P).mp hSplit))
+
+-- 70. closed_iff_not_fiberSplit
+def closed_iff_not_fiberSplit_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    (∀ s, Dec (P s)) →
+    DAnd (DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P →
+            DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse)
+         ((DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) →
+            DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P)
+
+def closed_iff_not_fiberSplit_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop) [∀ s, Decidable (P s)],
+    Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P ↔
+    ¬ Becoming.Kernel.Modal.FiberSplit proj P
+
+theorem closed_iff_not_fiberSplit_wen_witness : closed_iff_not_fiberSplit_wen_stmt.{u, v} :=
+  @DaoliKernelExport.closed_iff_not_fiberSplit.{u, v}
+theorem closed_iff_not_fiberSplit_becoming_witness : closed_iff_not_fiberSplit_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P decP => @Becoming.Kernel.Modal.closed_iff_not_fiberSplit.{u, v} S₁ S₂ proj P decP
+theorem closed_iff_not_fiberSplit_equiv :
+    closed_iff_not_fiberSplit_wen_stmt.{u, v} ↔ closed_iff_not_fiberSplit_becoming_stmt.{u, v} := by
+  have clBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P ↔
+      Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P :=
+    fun proj P => closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) P
+  have nfBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      (DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) ↔ ¬ Becoming.Kernel.Modal.FiberSplit proj P :=
+    fun proj P => ⟨fun h hs => DFalse.rec (fun _ => False) (h ((fiberSplit_iff proj P).mpr hs)),
+      fun h hs => False.elim (h ((fiberSplit_iff proj P).mp hs))⟩
+  constructor
+  · intro h S₁ S₂ proj P decP
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S₁ S₂ proj P (fun s => decOfDecidable (decP s)))
+    exact ⟨fun hc => (nfBridge proj P).mp (h1 ((clBridge proj P).mpr hc)),
+           fun hn => (clBridge proj P).mp (h2 ((nfBridge proj P).mpr hn))⟩
+  · intro h S₁ S₂ proj P decP
+    have ⟨h1, h2⟩ := @h S₁ S₂ proj P (fun s => decidableOfDec (decP s))
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hc => (nfBridge proj P).mpr (h1 ((clBridge proj P).mp hc)),
+       fun hn => (clBridge proj P).mpr (h2 ((nfBridge proj P).mp hn))⟩
+
+-- 71. not_closed_iff_not_not_fiberSplit
+def not_closed_iff_not_not_fiberSplit_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    (∀ s, Dec (P s)) →
+    DAnd ((DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse) →
+            (DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) → DFalse)
+         (((DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) → DFalse) →
+            DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse)
+
+def not_closed_iff_not_not_fiberSplit_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop) [∀ s, Decidable (P s)],
+    ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P ↔
+    ¬¬ Becoming.Kernel.Modal.FiberSplit proj P
+
+theorem not_closed_iff_not_not_fiberSplit_wen_witness : not_closed_iff_not_not_fiberSplit_wen_stmt.{u, v} :=
+  @DaoliKernelExport.not_closed_iff_not_not_fiberSplit.{u, v}
+theorem not_closed_iff_not_not_fiberSplit_becoming_witness : not_closed_iff_not_not_fiberSplit_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P decP => @Becoming.Kernel.Modal.not_closed_iff_not_not_fiberSplit.{u, v} S₁ S₂ proj P decP
+theorem not_closed_iff_not_not_fiberSplit_equiv :
+    not_closed_iff_not_not_fiberSplit_wen_stmt.{u, v} ↔ not_closed_iff_not_not_fiberSplit_becoming_stmt.{u, v} := by
+  have ncBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      (DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse) ↔
+      ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P := by
+    intro S₁ S₂ proj P
+    have clB := closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) P
+    exact ⟨fun h hc => DFalse.rec (fun _ => False) (h (clB.mpr hc)), fun h hc => False.elim (h (clB.mp hc))⟩
+  have nnfBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      ((DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) → DFalse) ↔
+      ¬¬ Becoming.Kernel.Modal.FiberSplit proj P := by
+    intro S₁ S₂ proj P
+    have nfB : (DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P → DFalse) ↔ ¬ Becoming.Kernel.Modal.FiberSplit proj P :=
+      ⟨fun h hs => DFalse.rec (fun _ => False) (h ((fiberSplit_iff proj P).mpr hs)),
+       fun h hs => False.elim (h ((fiberSplit_iff proj P).mp hs))⟩
+    exact ⟨fun h hn => DFalse.rec (fun _ => False) (h (nfB.mpr hn)), fun h hn => False.elim (h (nfB.mp hn))⟩
+  constructor
+  · intro h S₁ S₂ proj P decP
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h S₁ S₂ proj P (fun s => decOfDecidable (decP s)))
+    exact ⟨fun hnc => (nnfBridge proj P).mp (h1 ((ncBridge proj P).mpr hnc)),
+           fun hnn => (ncBridge proj P).mp (h2 ((nnfBridge proj P).mpr hnn))⟩
+  · intro h S₁ S₂ proj P decP
+    have ⟨h1, h2⟩ := @h S₁ S₂ proj P (fun s => decidableOfDec (decP s))
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hnc => (nnfBridge proj P).mpr (h1 ((ncBridge proj P).mp hnc)),
+       fun hnn => (ncBridge proj P).mpr (h2 ((nnfBridge proj P).mp hnn))⟩
+
+-- 72. fiberSplit_iff_not_closed
+def fiberSplit_iff_not_closed_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    (∀ s, Dec (P s)) → (∀ a b : S₂, Dec (DEq.{(v + 1)} S₂ a b)) →
+    ∀ (all : DaoliKernelExport.List.{u} S₁), (∀ s, DaoliKernelExport.Mem.{u} S₁ s all) →
+    DAnd (DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P →
+            DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse)
+         ((DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse) →
+            DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P)
+
+def fiberSplit_iff_not_closed_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop)
+    [∀ s, Decidable (P s)] [DecidableEq S₂] {all : _root_.List S₁}, (∀ s, s ∈ all) →
+    (Becoming.Kernel.Modal.FiberSplit proj P ↔
+     ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P)
+
+theorem fiberSplit_iff_not_closed_wen_witness : fiberSplit_iff_not_closed_wen_stmt.{u, v} :=
+  @DaoliKernelExport.fiberSplit_iff_not_closed.{u, v}
+theorem fiberSplit_iff_not_closed_becoming_witness : fiberSplit_iff_not_closed_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P decP decEq all hAll =>
+    @Becoming.Kernel.Modal.fiberSplit_iff_not_closed.{u, v} S₁ S₂ proj P decP decEq all hAll
+theorem fiberSplit_iff_not_closed_equiv :
+    fiberSplit_iff_not_closed_wen_stmt.{u, v} ↔ fiberSplit_iff_not_closed_becoming_stmt.{u, v} := by
+  have ncBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      (DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) P → DFalse) ↔
+      ¬ Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) P := by
+    intro S₁ S₂ proj P
+    have clB := closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) P
+    exact ⟨fun h hc => DFalse.rec (fun _ => False) (h (clB.mpr hc)), fun h hc => False.elim (h (clB.mp hc))⟩
+  constructor
+  · intro h S₁ S₂ proj P decP decEq all hAll
+    have ⟨h1, h2⟩ := (dand_iff_and _ _).mp
+      (h S₁ S₂ proj P (fun s => decOfDecidable (decP s)) (decDeqOfDecEq decEq) (leanToList all)
+        (fun s => (mem_iff_leanToList s all).mpr (hAll s)))
+    exact ⟨fun hs => (ncBridge proj P).mp (h1 ((fiberSplit_iff proj P).mpr hs)),
+           fun hnc => (fiberSplit_iff proj P).mp (h2 ((ncBridge proj P).mpr hnc))⟩
+  · intro h S₁ S₂ proj P decP decEq all hAll
+    have ⟨h1, h2⟩ := @h S₁ S₂ proj P (fun s => decidableOfDec (decP s)) (decEqOfDecDeq decEq) (listToLean all)
+      (fun s => (mem_iff_listToLean s all).mp (hAll s))
+    exact (dand_iff_and _ _).mpr
+      ⟨fun hs => (ncBridge proj P).mpr (h1 ((fiberSplit_iff proj P).mp hs)),
+       fun hnc => (fiberSplit_iff proj P).mpr (h2 ((ncBridge proj P).mp hnc))⟩
+
+-- 73. fiberSplit_map_coarsen
+def fiberSplit_map_coarsen_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (Q₁ : Type v) (Q₂ : Type w) (q₁ : S₁ → Q₁) (q₂ : S₁ → Q₂) (P : S₁ → Prop),
+    (∀ s t, DEq.{(v + 1)} Q₁ (q₁ s) (q₁ t) → DEq.{(w + 1)} Q₂ (q₂ s) (q₂ t)) →
+    DaoliKernelExport.FiberSplit.{u, v} S₁ Q₁ q₁ P → DaoliKernelExport.FiberSplit.{u, w} S₁ Q₂ q₂ P
+
+def fiberSplit_map_coarsen_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (Q₁ : Type v) (Q₂ : Type w) (q₁ : S₁ → Q₁) (q₂ : S₁ → Q₂) (P : S₁ → Prop),
+    (∀ s t, q₁ s = q₁ t → q₂ s = q₂ t) →
+    Becoming.Kernel.Modal.FiberSplit q₁ P → Becoming.Kernel.Modal.FiberSplit q₂ P
+
+theorem fiberSplit_map_coarsen_wen_witness : fiberSplit_map_coarsen_wen_stmt.{u, v, w} :=
+  @DaoliKernelExport.fiberSplit_map_coarsen.{u, v, w}
+theorem fiberSplit_map_coarsen_becoming_witness : fiberSplit_map_coarsen_becoming_stmt.{u, v, w} :=
+  fun S₁ Q₁ Q₂ q₁ q₂ P hFactor hSplit =>
+    @Becoming.Kernel.Modal.fiberSplit_map_coarsen.{u, v, w} S₁ Q₁ Q₂ q₁ q₂ P hFactor hSplit
+theorem fiberSplit_map_coarsen_equiv :
+    fiberSplit_map_coarsen_wen_stmt.{u, v, w} ↔ fiberSplit_map_coarsen_becoming_stmt.{u, v, w} := by
+  constructor
+  · intro h S₁ Q₁ Q₂ q₁ q₂ P hFactor hSplit
+    exact (fiberSplit_iff q₂ P).mp (h S₁ Q₁ Q₂ q₁ q₂ P
+      (fun s t hq => (deq_iff_eq _ _).mpr (hFactor s t ((deq_iff_eq _ _).mp hq)))
+      ((fiberSplit_iff q₁ P).mpr hSplit))
+  · intro h S₁ Q₁ Q₂ q₁ q₂ P hFactor hSplit
+    exact (fiberSplit_iff q₂ P).mpr (h S₁ Q₁ Q₂ q₁ q₂ P
+      (fun s t hq => (deq_iff_eq _ _).mp (hFactor s t ((deq_iff_eq _ _).mpr hq)))
+      ((fiberSplit_iff q₁ P).mp hSplit))
+
+-- 74. fiberSplit_refutes_reads_off
+def fiberSplit_refutes_reads_off_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P →
+    DaoliKernelExport.Exists.{v + 1} (S₂ → Prop) (fun d => ∀ s, DAnd (P s → d (proj s)) (d (proj s) → P s)) → DFalse
+
+def fiberSplit_refutes_reads_off_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    Becoming.Kernel.Modal.FiberSplit proj P → ¬ ∃ d : S₂ → Prop, ∀ s, P s ↔ d (proj s)
+
+theorem fiberSplit_refutes_reads_off_wen_witness : fiberSplit_refutes_reads_off_wen_stmt.{u, v} :=
+  @DaoliKernelExport.fiberSplit_refutes_reads_off.{u, v}
+theorem fiberSplit_refutes_reads_off_becoming_witness : fiberSplit_refutes_reads_off_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P hSplit => @Becoming.Kernel.Modal.fiberSplit_refutes_reads_off.{u, v} S₁ S₂ proj P hSplit
+theorem fiberSplit_refutes_reads_off_equiv :
+    fiberSplit_refutes_reads_off_wen_stmt.{u, v} ↔ fiberSplit_refutes_reads_off_becoming_stmt.{u, v} := by
+  have exBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (P : S₁ → Prop),
+      DaoliKernelExport.Exists.{v + 1} (S₂ → Prop) (fun d => ∀ s, DAnd (P s → d (proj s)) (d (proj s) → P s)) ↔
+      ∃ d : S₂ → Prop, ∀ s, P s ↔ d (proj s) := by
+    intro S₁ S₂ proj P
+    constructor
+    · intro h
+      rcases (dexists_iff_exists _).mp h with ⟨d, hd⟩
+      exact ⟨d, fun s => dand_to_iff (hd s)⟩
+    · intro ⟨d, hd⟩
+      exact DaoliKernelExport.Exists.mk d (fun s => iff_to_dand (hd s))
+  constructor
+  · intro h S₁ S₂ proj P hSplit hRead
+    exact False.elim (DFalse.rec (fun _ => False) (h S₁ S₂ proj P ((fiberSplit_iff proj P).mpr hSplit) ((exBridge proj P).mpr hRead)))
+  · intro h S₁ S₂ proj P hSplit hRead
+    exact False.elim (h S₁ S₂ proj P ((fiberSplit_iff proj P).mp hSplit) ((exBridge proj P).mp hRead))
+
+-- 75. fiberSplit_refutes_closed_cert
+def fiberSplit_refutes_closed_cert_wen_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    DaoliKernelExport.FiberSplit.{u, v} S₁ S₂ proj P →
+    ∀ (cert : S₁ → Prop),
+    DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) cert →
+    DAnd (∀ s, P s → cert s) (∀ s, cert s → P s) → DFalse
+
+def fiberSplit_refutes_closed_cert_becoming_stmt : Prop :=
+  ∀ (S₁ : Type u) (S₂ : Type v) (proj : S₁ → S₂) (P : S₁ → Prop),
+    Becoming.Kernel.Modal.FiberSplit proj P →
+    ∀ (cert : S₁ → Prop),
+    Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) cert →
+    ¬ ((∀ s, P s → cert s) ∧ (∀ s, cert s → P s))
+
+theorem fiberSplit_refutes_closed_cert_wen_witness : fiberSplit_refutes_closed_cert_wen_stmt.{u, v} :=
+  @DaoliKernelExport.fiberSplit_refutes_closed_cert.{u, v}
+theorem fiberSplit_refutes_closed_cert_becoming_witness : fiberSplit_refutes_closed_cert_becoming_stmt.{u, v} :=
+  fun S₁ S₂ proj P hSplit cert hClosed =>
+    @Becoming.Kernel.Modal.fiberSplit_refutes_closed_cert.{u, v} S₁ S₂ proj P hSplit cert hClosed
+theorem fiberSplit_refutes_closed_cert_equiv :
+    fiberSplit_refutes_closed_cert_wen_stmt.{u, v} ↔ fiberSplit_refutes_closed_cert_becoming_stmt.{u, v} := by
+  have clBridge : ∀ {S₁ : Type u} {S₂ : Type v} (proj : S₁ → S₂) (cert : S₁ → Prop),
+      DaoliKernelExport.Closed.{u} S₁ (fun x y => DEq.{(v + 1)} S₂ (proj x) (proj y)) cert ↔
+      Becoming.Kernel.Modal.Closed (fun x y => proj x = proj y) cert :=
+    fun proj cert => closed_congr (fun x y => deq_iff_eq (proj x) (proj y)) cert
+  constructor
+  · intro h S₁ S₂ proj P hSplit cert hClosed hAg
+    exact False.elim (DFalse.rec (fun _ => False) (h S₁ S₂ proj P ((fiberSplit_iff proj P).mpr hSplit) cert ((clBridge proj cert).mpr hClosed) ((dand_iff_and _ _).mpr hAg)))
+  · intro h S₁ S₂ proj P hSplit cert hClosed hAg
+    exact False.elim (h S₁ S₂ proj P ((fiberSplit_iff proj P).mp hSplit) cert ((clBridge proj cert).mp hClosed) ((dand_iff_and _ _).mp hAg))
+
+-- Axiom audit across all 75 structural ↔ equivalences and witnesses
+#print axioms box_mono_equiv
+#print axioms box_antitone_rel_equiv
+#print axioms closed_iff_respects_equiv
+#print axioms closed_antitone_rel_equiv
 #print axioms closed_iff_process_invariant_equiv
+#print axioms respecting_reads_alike_equiv
+#print axioms Closed_not_entails_equiv
+#print axioms Closed_cannot_entail_equiv
+#print axioms factorizing_cert_iff_closed_equiv
+#print axioms agree_refutes_closed_cert_equiv
+#print axioms widening_preserves_closed_equiv
+#print axioms widening_pair_breaks_agree_equiv
+#print axioms widening_refines_separates_equiv
+#print axioms merged_reads_alike_equiv
+#print axioms judge_alike_on_equiv
+#print axioms merged_refutes_judge_equiv
+#print axioms realized_judge_exact_equiv
+#print axioms fiberDecode_exact_iff_equiv
+#print axioms reads_off_iff_fibers_equiv
+#print axioms quotRel_functional_iff_equiv
 #print axioms exactSummary_iff_fibers_equiv
+#print axioms exactSummary_iff_closed_fibers_equiv
+#print axioms realized_quotient_exists_iff_equiv
 #print axioms paramIndep_iff_closed_equiv
+#print axioms paramIndep_of_dynamics_equiv
+#print axioms ParamIndep_admits_rival_equiv
 #print axioms ParamIndep_not_entails_equiv
-#print axioms gfp_step_viability_equiv
+#print axioms ParamIndep_not_entails_dep_equiv
+#print axioms ParamIndep_cannot_entail_equiv
+#print axioms ParamIndep_cannot_entail_dep_equiv
+#print axioms ParamIndep_entails_iff_universal_equiv
+#print axioms ParamIndep_entails_iff_universal_at_dep_equiv
+#print axioms ParamIndep_implies_target_equiv
+#print axioms ParamIndep_not_strictly_weaker_equiv
+#print axioms ParamIndep_iff_of_weaker_equiv
+#print axioms gfp_greatest_equiv
+#print axioms gfp_postfixed_equiv
+#print axioms gfp_prefixed_equiv
+#print axioms gfp_fixed_equiv
+#print axioms gfp_mono_equiv
+#print axioms guardBoxOp_mono_equiv
+#print axioms postFixed_guardBoxOp_iff_equiv
+#print axioms soundFor_iff_postFixed_equiv
+#print axioms SoundFor_within_best_equiv
 #print axioms best_soundFor_equiv
+#print axioms SoundFor_refuses_blurred_equiv
+#print axioms postFixed_trace_preserved_equiv
+#print axioms gfp_step_viability_equiv
+#print axioms gfp_step_viability_iff_cert_equiv
+#print axioms closed_iff_postFixed_equiv
+#print axioms closed_not_entails_of_respecting_equiv
+#print axioms diamond_mono_equiv
+#print axioms diamond_mono_rel_equiv
+#print axioms box_not_diamond_not_equiv
+#print axioms lfp_least_equiv
+#print axioms lfp_prefixed_equiv
+#print axioms lfp_postfixed_equiv
+#print axioms lfp_fixed_equiv
+#print axioms lfp_mono_equiv
 #print axioms lfp_box_not_gfp_diamond_equiv
+#print axioms lfp_force_not_gfp_avoid_equiv
+#print axioms relClosure_refl_equiv
+#print axioms relClosure_step_equiv
+#print axioms relClosure_trans_equiv
+#print axioms not_not_relClosure_of_le_equiv
 #print axioms lfp_box_nonrecurrent_equiv
+#print axioms lfp_box_closure_nonrecurrent_equiv
+#print axioms not_closed_of_fiberSplit_equiv
+#print axioms closed_not_fiberSplit_equiv
+#print axioms closed_iff_not_fiberSplit_equiv
+#print axioms not_closed_iff_not_not_fiberSplit_equiv
+#print axioms fiberSplit_iff_not_closed_equiv
+#print axioms fiberSplit_map_coarsen_equiv
+#print axioms fiberSplit_refutes_reads_off_equiv
+#print axioms fiberSplit_refutes_closed_cert_equiv
 #print axioms gfp_step_viability_wen_witness
 #print axioms gfp_step_viability_becoming_witness
 #print axioms lfp_box_nonrecurrent_wen_witness
 #print axioms lfp_box_nonrecurrent_becoming_witness
+#print axioms fiberSplit_iff_not_closed_wen_witness
+#print axioms fiberSplit_iff_not_closed_becoming_witness
 
 end WenEquivalence.Modal

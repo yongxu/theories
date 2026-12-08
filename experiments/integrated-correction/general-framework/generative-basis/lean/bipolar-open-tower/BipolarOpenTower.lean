@@ -2,6 +2,7 @@ import BipolarOpenTower.Core
 import BipolarOpenTower.GroupSliceDegeneration
 import BipolarOpenTower.ApproximateSeatInvariance
 import BipolarOpenTower.FourWallUnifiedCone
+import BipolarOpenTower.PluralHarmonicNexus
 
 /-!
 # BipolarOpenTower — Root Barrel (`L1-L3-constructive`, `0` axioms)
@@ -28,6 +29,13 @@ zero `propext`, zero `Classical.choice`, zero `Quot.sound`) unifying:
   `Becoming.Kernel.DissipativeOpen.Network.pooled_le` into the mother biconditional
   `unified_four_wall_headroom_iff`, eternal `Modal.Gfp` certification, and four surgical
   single-wall breach witnesses.
+- `BipolarOpenTower.PluralHarmonicNexus`: ambient diagonal unfolding (`AmbientUnfolding`, `神`)
+  transcending every indexed locus (`PluralLoci I`, `元`), irreducible plurality vs. monistic
+  collapse (`monistic_collapse_creates_fiber_split`, `monistic_collapse_breaks_plural_viability`),
+  three-way separation (`乱` solipsistic drain vs. `同` collusive uniformity vs. `和` plural
+  responsive coupling `灵` preserving `Modal.Gfp`), and plural external stances (`PluralStances I`)
+  across `独 ⊭` with conditional non-drain (`plural_nexus_leaves_each_stance_open`,
+  `harmonic_coexistence_refutes_one_way_drain`).
 
 What is not proved and outside this package (`AGENTS.md` Rule 2 limitations): empirical satisfaction
 of tower, group-slice, `VSimulation`, or four-wall premises on physical, biological, or neural-network

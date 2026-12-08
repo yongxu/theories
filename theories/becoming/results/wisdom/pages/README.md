@@ -68,9 +68,10 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
 | [Institutional dynamics M1-M5: power splitting, reflexive beliefs, hormesis, observer load, and cycles](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 |
+| [Strategic struggle: coalition cores, asymmetric attrition, deceptive signaling, Schelling commitment, and victory without self-capture](strategic-struggle-coalition-and-asymmetric-games.md) | 25 | 3 | 12 | 27 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 |
-| [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 15 | 5 | 13 | 20 |
+| [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 16 | 5 | 14 | 21 |
 | [Selection through the couplings](selection-through-couplings.md) | 14 | 6 | 9 | 14 |
 | [Where a run turns](where-a-run-turns.md) | 14 | 4 | 14 | 19 |
 | [Where seeking rests: more than now never does, above all others never for two](seeking-boundary.md) | 13 | 5 | 9 | 14 |
@@ -96,6 +97,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
 | [Non-possessive support (L1-L3)](non-possessive-support.md) | 7 | 4 | 6 | 8 |
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
+| [What a finite history refutes](what-a-finite-history-refutes.md) | 7 | 4 | 6 | 7 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 |
 | [Generalization through a lumping](generalization-through-lumping.md) | 7 | 3 | 6 | 11 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 |
@@ -154,7 +156,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Support passed on by later gainers](support-passed-on.md) | 3 | 2 | 2 | 3 |
 | [Thresholds of waiting](thresholds-of-waiting.md) | 3 | 2 | 3 | 3 |
 | [Valuing what is left at the horizon](valuing-what-is-left-at-the-horizon.md) | 3 | 2 | 2 | 3 |
-| [What a finite history refutes](what-a-finite-history-refutes.md) | 3 | 2 | 3 | 3 |
 | [Where a move is formed](where-a-move-is-formed.md) | 3 | 2 | 2 | 3 |
 | [A rise past the inflow is drawn from beyond](a-rise-past-the-inflow-is-drawn-from-beyond.md) | 3 | 1 | 3 | 3 |
 | [Coming to be and ceasing to be keep pace](coming-and-ceasing-keep-pace.md) | 3 | 1 | 3 | 3 |
@@ -198,6 +199,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Supported finite correction and protective handoff](market-supported-finite-transition.md) | 2 | 1 | 2 | 2 |
 | [Not going out of a region](not-going-out-of-a-region.md) | 2 | 1 | 2 | 2 |
 | [Pending-task applicability and supported continuation](pending-task-context-applicability.md) | 2 | 1 | 2 | 2 |
+| [Reflexive epistemic games: eval-aware adversaries, mirror steering capture, AirGapCut defense, and bilateral equilibria](reflexive-epistemic-game-eval-aware-mirror-steering.md) | 2 | 1 | 1 | 2 |
 | [Tasks and what performs them](tasks-and-what-performs-them.md) | 2 | 1 | 3 | 5 |
 | [The updater line: development, memory, replacement and margins of a learning network](the-updater-line.md) | 2 | 1 | 2 | 2 |
 | [What an optimum does beyond what couples in](what-an-optimum-does-beyond-what-couples-in.md) | 2 | 1 | 1 | 2 |
@@ -279,6 +281,7 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [The step index read off the relata's own courses](the-step-index-from-own-courses.md) | 1 | 1 | 1 | 1 |
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
+| [Necessary relations for a timely response](timely-response-necessity.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
 | [What a course keeps reachable](what-a-course-keeps-reachable.md) | 1 | 1 | 1 | 1 |
 | [What a finite stretch verifies, and what none can refute](what-a-finite-stretch-verifies.md) | 1 | 1 | 1 | 1 |

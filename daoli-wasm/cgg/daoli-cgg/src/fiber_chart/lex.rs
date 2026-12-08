@@ -761,7 +761,7 @@ pub const CHANG_SAFE_WORDS: &[&str] = &[
     "常见", "常用", "常驻", "常态",
 ];
 
-pub const NORMATIVE_COMPOUNDS: &[&str] = &["应当", "应该", "必须", "当@应", "常@纲", "愿", "勿", "应"];
+pub const NORMATIVE_COMPOUNDS: &[&str] = &["应当", "应该", "必须", "当@应", "常@纲", "愿", "勿", "应", "为了", "应为"];
 
 pub const IDIOM_DRIFT_WORDS: &[(&str, &str)] = &[
     ("东西", "domain_entity_carrier"),
@@ -1025,6 +1025,33 @@ fn static_fw2_floor(token: &str, context_school: Option<&str>) -> Option<LexToke
         }
     }
     if NORMATIVE_COMPOUNDS.contains(&token) {
+        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+        return Some(LexTokenMeta {
+            glyph: String::from(token),
+            cat: LexCategory::ModalDeontic,
+            operator_kind: op_kind,
+            cgg_kind,
+            combinator: comb,
+            stratum: Stratum::S3,
+            offer_id: Some(1),
+            offer_tag: Some(format!("fw2:{token}")),
+            forbid_lean_anchors: true,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("normative_compound")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: None,
+        });
+    }
+    if NORMATIVE_COMPOUNDS.contains(&token) && !token.contains('@') && token.chars().count() > 1 {
         let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
         return Some(LexTokenMeta {
             glyph: String::from(token),
@@ -1965,6 +1992,33 @@ fn lookup_safe_compound(token: &str) -> Option<LexTokenMeta> {
             provenance: None,
         });
     }
+    if NORMATIVE_COMPOUNDS.contains(&token) && !token.contains('@') && token.chars().count() > 1 {
+        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+        return Some(LexTokenMeta {
+            glyph: String::from(token),
+            cat: LexCategory::ModalDeontic,
+            operator_kind: op_kind,
+            cgg_kind,
+            combinator: comb,
+            stratum: Stratum::S3,
+            offer_id: Some(1),
+            offer_tag: Some(format!("fw2:{token}")),
+            forbid_lean_anchors: true,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("normative_compound")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: None,
+        });
+    }
     None
 }
 
@@ -2019,9 +2073,42 @@ fn lookup_split_tag(token: &str) -> Option<LexTokenMeta> {
     if let Some((base, tag)) = token.split_once('@') {
         if let Some(mut base_meta) = lookup_static(base, Some(tag)) {
             base_meta.glyph = String::from(token);
-            base_meta.sense_tag = Some(String::from(tag));
+            if (base == "为" && matches!(tag, "愿" | "作"))
+                || (base == "在" && matches!(tag, "境" | "存"))
+            {
+                base_meta.sense_tag = Some(String::from(token));
+            } else {
+                base_meta.sense_tag = Some(String::from(tag));
+            }
             return Some(base_meta);
         }
+    }
+    if NORMATIVE_COMPOUNDS.contains(&token) && !token.contains('@') && token.chars().count() > 1 {
+        let (op_kind, cgg_kind, comb) = op_and_comb_for_cat(LexCategory::ModalDeontic);
+        return Some(LexTokenMeta {
+            glyph: String::from(token),
+            cat: LexCategory::ModalDeontic,
+            operator_kind: op_kind,
+            cgg_kind,
+            combinator: comb,
+            stratum: Stratum::S3,
+            offer_id: Some(1),
+            offer_tag: Some(format!("fw2:{token}")),
+            forbid_lean_anchors: true,
+            idiom_drift: false,
+            idiom_coord: None,
+            triggers_projected: false,
+            is_fw1_monitor: false,
+            is_eternal_claim: false,
+            is_unmapped: false,
+            unmapped_parts: Vec::new(),
+            exact_rat: None,
+            cmp_op: None,
+            sense_tag: Some(String::from("normative_compound")),
+            neutral_verb_ops: false,
+            role_frame: None,
+            provenance: None,
+        });
     }
     None
 }
@@ -2234,6 +2321,8 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
         .or_else(|| compact.map(|c| c.forbid_lean_anchors))
         .unwrap_or(false);
 
+    let mut custom_offer_tag: Option<String> = None;
+    let mut custom_sense_tag: Option<String> = context_school.map(String::from);
     if let Some(school) = context_school {
         if token == "生" && school.eq_ignore_ascii_case("shengsheng") {
             stratum = Stratum::S3;
@@ -2246,6 +2335,48 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
             cat = LexCategory::DoIntervene;
         } else if token == "循" && (school.eq_ignore_ascii_case("legalist") || school == "法家") {
             cat = LexCategory::Observe;
+        } else if token == "为"
+            && (school == "愿"
+                || school.eq_ignore_ascii_case("purpose")
+                || school.eq_ignore_ascii_case("normative_purpose")
+                || school.eq_ignore_ascii_case("fw2"))
+        {
+            cat = LexCategory::ModalDeontic;
+            stratum = Stratum::S3;
+            forbid_lean_anchors = true;
+            custom_offer_tag = Some(String::from("fw2:为@愿"));
+            custom_sense_tag = Some(String::from("为@愿"));
+        } else if token == "为"
+            && (school == "作"
+                || school.eq_ignore_ascii_case("act")
+                || school.eq_ignore_ascii_case("copula_act")
+                || school.eq_ignore_ascii_case("copula"))
+        {
+            cat = LexCategory::Copula;
+            stratum = Stratum::S1;
+            forbid_lean_anchors = false;
+            custom_sense_tag = Some(String::from("为@作"));
+        } else if token == "在"
+            && (school == "境"
+                || school == "处"
+                || school.eq_ignore_ascii_case("loc")
+                || school.eq_ignore_ascii_case("locus")
+                || school.eq_ignore_ascii_case("located_at")
+                || school.eq_ignore_ascii_case("particle_loc"))
+        {
+            cat = LexCategory::ParticleLoc;
+            stratum = Stratum::S1;
+            forbid_lean_anchors = false;
+            custom_sense_tag = Some(String::from("在@境"));
+        } else if token == "在"
+            && (school == "存"
+                || school.eq_ignore_ascii_case("exists")
+                || school.eq_ignore_ascii_case("verb"))
+        {
+            cat = LexCategory::VerbAction;
+            stratum = Stratum::S1;
+            forbid_lean_anchors = false;
+            custom_sense_tag = Some(String::from("在@存"));
         }
     }
 
@@ -2265,7 +2396,11 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
         combinator: comb,
         stratum,
         offer_id: if stratum == Stratum::S3 { Some(1) } else { None },
-        offer_tag: if stratum == Stratum::S3 { Some(format!("fw2:{token}")) } else { None },
+        offer_tag: if stratum == Stratum::S3 {
+            Some(custom_offer_tag.unwrap_or_else(|| format!("fw2:{token}")))
+        } else {
+            None
+        },
         forbid_lean_anchors,
         idiom_drift: false,
         idiom_coord: None,
@@ -2280,7 +2415,7 @@ pub fn lookup_static(token: &str, context_school: Option<&str>) -> Option<LexTok
         },
         exact_rat: None,
         cmp_op: None,
-        sense_tag: context_school.map(String::from),
+        sense_tag: custom_sense_tag,
         neutral_verb_ops: token == "抓",
         role_frame: None,
         provenance: None,
@@ -3231,6 +3366,7 @@ pub fn tokenize_clause_lattice(
             let tok = substr_chars(clause, &offsets, i, j);
             let is_known_multi = DANG_SAFE_WORDS.contains(&tok)
                 || CHANG_SAFE_WORDS.contains(&tok)
+                || NORMATIVE_COMPOUNDS.contains(&tok)
                 || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
                 || is_guard1_neutral(tok)
                 || COMPARE_CARRIERS.contains(&tok)
@@ -3255,6 +3391,7 @@ pub fn tokenize_clause_lattice(
                 exact_multi_spans.push((i, j));
                 if DANG_SAFE_WORDS.contains(&tok)
                     || CHANG_SAFE_WORDS.contains(&tok)
+                    || NORMATIVE_COMPOUNDS.contains(&tok)
                     || IDIOM_DRIFT_WORDS.iter().any(|(w, _)| *w == tok)
                     || is_guard1_neutral(tok)
                     || COMPARE_CARRIERS.contains(&tok)

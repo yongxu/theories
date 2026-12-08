@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Negative tamper suite for `AlignmentDeepFrontiers` (`Row AF2`, >= 14 strict rejection tests)."""
+"""Negative tamper suite for `AlignmentDeepFrontiers` (`Rows AF2 + AF3`, >= 15 strict rejection tests)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -136,6 +136,19 @@ class TestAlignmentDeepFrontiersTampers(unittest.TestCase):
                 '/- sorry /- axiom -/ -/\n-- native_decide\ndef ok : String := "sorry axiom"\n',
             )
             checker.scan_source(p, checker.FORBIDDEN_IMPORTS)
+
+    def test_15_rejects_missing_af3_expected_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "AlignmentDeepFrontiers.NonConvexTrainingDynamics"
+        ]
+        files.append((
+            "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+            "namespace AlignmentDeepFrontiers.NonConvexTrainingDynamics\ntheorem nctd_only_one : True := trivial\nend AlignmentDeepFrontiers.NonConvexTrainingDynamics\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
 
 
 if __name__ == "__main__":

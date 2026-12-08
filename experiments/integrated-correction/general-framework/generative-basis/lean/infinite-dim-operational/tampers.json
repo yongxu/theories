@@ -9,6 +9,10 @@
         "InfiniteDimOperational.MeasureDonskerVaradhan",
         "InfiniteDimOperational.InfiniteDimNoBroadcasting",
         "InfiniteDimOperational.ExergyWillemsBridge",
+        "InfiniteDimOperational.FiniteTimeDissipationAndLandauer",
+        "InfiniteDimOperational.PoincareKacAndUltrafilterTail",
+        "InfiniteDimOperational.HighDimProbAndSmoothing",
+        "InfiniteDimOperational.CompactGroupHaarAndPolar",
         "InfiniteDimOperational"
       ]
     },
@@ -114,9 +118,33 @@
       "expect_error": "Disallowed axiom"
     },
     {
+      "name": "scan_rejects_sorry_in_high_dim_prob",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.HighDimProbAndSmoothing",
+      "source_rel": "InfiniteDimOperational/HighDimProbAndSmoothing.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem badProbSorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "scan_rejects_private_decl_in_compact_haar_polar",
+      "kind": "source_mutation",
+      "module": "InfiniteDimOperational.CompactGroupHaarAndPolar",
+      "source_rel": "InfiniteDimOperational/CompactGroupHaarAndPolar.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\nprivate theorem hiddenHaarLeak : True := trivial\n"
+      },
+      "expect_error": "Private declarations disallowed"
+    },
+    {
       "name": "positive_all_four_pillars_and_walls",
       "kind": "lean_positive",
-      "body": "import InfiniteDimOperational\n#check @InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation\n#check @InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi\n#check @InfiniteDimOperational.signedMeasure_finite_simplex_recovery\n#check @InfiniteDimOperational.positive_functional_norm_eq_apply_one\n#check @InfiniteDimOperational.cstar_norm_le_baseSeminorm\n#check @InfiniteDimOperational.cstar_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.cstar_effect_diff_le_baseDist\n#check @InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.measure_dv_gap_eq_kl\n#check @InfiniteDimOperational.measure_dv_gibbs_attained\n#check @InfiniteDimOperational.measure_riskSensitive_mono_theta\n#check @InfiniteDimOperational.measure_klDiv_eq_iSup_bounded\n#check @InfiniteDimOperational.measure_klDiv_markovKernel_dpi\n#check @InfiniteDimOperational.measure_dv_recovers_finite\n#check @InfiniteDimOperational.pureState_baseDist_eq\n#check @InfiniteDimOperational.pure_marginal_factorization\n#check @InfiniteDimOperational.infinite_dim_no_broadcasting\n#check @InfiniteDimOperational.orthogonal_broadcasting_of_product_states\n#check @InfiniteDimOperational.l2Nat_infinite_dim\n#check @InfiniteDimOperational.l2Nat_no_broadcasting_witness\n#check @InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness\n#check @InfiniteDimOperational.exergyStoresToCyclicNetwork\n#check @InfiniteDimOperational.klExergy_willems_dissipative\n#check @InfiniteDimOperational.ift_tilted_kl_and_tail\n#check @InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall\n#check @InfiniteDimOperational.singular_measure_kl_top_wall\n#check @InfiniteDimOperational.landauer_reversible_erasure_wall\n#check @InfiniteDimOperational.dense_halving_no_fixed_quantum_wall\n"
+      "body": "import InfiniteDimOperational\n#check @InfiniteDimOperational.signedMeasure_baseSeminorm_eq_totalVariation\n#check @InfiniteDimOperational.signedMeasure_markovKernel_tv_dpi\n#check @InfiniteDimOperational.signedMeasure_finite_simplex_recovery\n#check @InfiniteDimOperational.positive_functional_norm_eq_apply_one\n#check @InfiniteDimOperational.cstar_norm_le_baseSeminorm\n#check @InfiniteDimOperational.cstar_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.cstar_effect_diff_le_baseDist\n#check @InfiniteDimOperational.boundedOpL2_unital_positive_baseDist_dpi\n#check @InfiniteDimOperational.measure_dv_gap_eq_kl\n#check @InfiniteDimOperational.measure_dv_gibbs_attained\n#check @InfiniteDimOperational.measure_riskSensitive_mono_theta\n#check @InfiniteDimOperational.measure_klDiv_eq_iSup_bounded\n#check @InfiniteDimOperational.measure_klDiv_markovKernel_dpi\n#check @InfiniteDimOperational.measure_dv_recovers_finite\n#check @InfiniteDimOperational.pureState_baseDist_eq\n#check @InfiniteDimOperational.pure_marginal_factorization\n#check @InfiniteDimOperational.infinite_dim_no_broadcasting\n#check @InfiniteDimOperational.orthogonal_broadcasting_of_product_states\n#check @InfiniteDimOperational.l2Nat_infinite_dim\n#check @InfiniteDimOperational.l2Nat_no_broadcasting_witness\n#check @InfiniteDimOperational.l2Nat_orthogonal_broadcasting_witness\n#check @InfiniteDimOperational.exergyStoresToCyclicNetwork\n#check @InfiniteDimOperational.klExergy_willems_dissipative\n#check @InfiniteDimOperational.ift_tilted_kl_and_tail\n#check @InfiniteDimOperational.nonpositive_trace_preserving_expansion_wall\n#check @InfiniteDimOperational.singular_measure_kl_top_wall\n#check @InfiniteDimOperational.landauer_reversible_erasure_wall\n#check @InfiniteDimOperational.dense_halving_no_fixed_quantum_wall\n#check @InfiniteDimOperational.hoeffding_indep_sum_upper_tail\n#check @InfiniteDimOperational.hoeffding_sample_mean_two_sided_tail\n#check @InfiniteDimOperational.mcdiarmid_heterogeneous_tail_le\n#check @InfiniteDimOperational.gaussianSmooth_c2_error_le\n#check @InfiniteDimOperational.berryEsseen_gaussian_smoothing_le\n#check @InfiniteDimOperational.lindeberg_gaussian_smooth_error_le\n#check @InfiniteDimOperational.exp_I_mul_taylor_min_bound\n#check @InfiniteDimOperational.charFun_taylor_truncation_le\n#check @InfiniteDimOperational.fourier_bandlimit_truncation_le\n#check @InfiniteDimOperational.prob_finitePrefix_nonCertification_wall\n#check @InfiniteDimOperational.prob_concentration_paramIndep_wall\n#check @InfiniteDimOperational.compactHaarProb_isMulRightInvariant\n#check @InfiniteDimOperational.compactHaarProb_isInvInvariant\n#check @InfiniteDimOperational.u1_character_orthogonality\n#check @InfiniteDimOperational.peterWeyl_inequiv_irrep_matrixCoeff_ortho\n#check @InfiniteDimOperational.peterWeyl_schur_irrep_matrixCoeff_ortho\n#check @InfiniteDimOperational.peterWeyl_bessel_character_bound\n#check @InfiniteDimOperational.su2_wilson_plaquette_center_vanishes\n#check @InfiniteDimOperational.unbounded_symm_le_adjoint_and_closable\n#check @InfiniteDimOperational.unbounded_closed_coercive_closed_range\n#check @InfiniteDimOperational.tomitaPolar_involution_conjugates_delta\n#check @InfiniteDimOperational.thermalQubitTomitaPolarWitness\n#check @InfiniteDimOperational.afModular_tower_coherent_flow\n#check @InfiniteDimOperational.connesCocycle_trans\n#check @InfiniteDimOperational.uhf_qubit_modular_connes_witness\n#check @InfiniteDimOperational.haar_finitePrefix_nonCertification_wall\n#check @InfiniteDimOperational.modular_polar_paramIndep_wall\n"
     },
     {
       "name": "neg_nonpositive_map_not_bounded_by_two",
@@ -145,6 +173,20 @@
       "mode": "snippet",
       "control": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : ∀ t : Nat, 0 < (1 / 2 : ℝ) ^ t - (1 / 2 : ℝ) ^ (t + 1) :=\n  dense_halving_no_fixed_quantum_wall.2.2.1\n",
       "body": "import InfiniteDimOperational.ExergyWillemsBridge\nopen InfiniteDimOperational\nexample : ∃ s : ℝ, 0 < s ∧ ∀ t : Nat, s ≤ (1 / 2 : ℝ) ^ t - (1 / 2 : ℝ) ^ (t + 1) :=\n  ⟨1 / 100, by norm_num, fun t => by\n    have h := dense_halving_no_fixed_quantum_wall.2.1 t\n    linarith⟩\n"
+    },
+    {
+      "name": "neg_prob_finitePrefix_cert_not_sound_and_complete",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.HighDimProbAndSmoothing\nopen InfiniteDimOperational\nexample : ∃ u₁ u₂ : EmpiricalConcentrationTrace, u₁.tailConverges ∧ ¬ u₂.tailConverges := by\n  obtain ⟨u₁, u₂, _, h1, h2, _⟩ := prob_finitePrefix_nonCertification_wall 4\n  exact ⟨u₁, u₂, h1, h2⟩\n",
+      "body": "import InfiniteDimOperational.HighDimProbAndSmoothing\nopen InfiniteDimOperational\nexample : False := by\n  obtain ⟨u₁, u₂, _, _, _, hWall⟩ := prob_finitePrefix_nonCertification_wall 4\n  exact (hWall (fun _ => True) (fun _ _ _ _ => trivial)).2.2 ⟨fun _ _ => trivial, fun u _ => trivial⟩\n"
+    },
+    {
+      "name": "neg_modular_paramIndep_cannot_entail_split_target",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import InfiniteDimOperational.CompactGroupHaarAndPolar\nopen InfiniteDimOperational\nexample : Becoming.Kernel.Modal.ParamIndep (ModularHaarLaw Unit Bool (fun _ => True)) :=\n  (modular_polar_paramIndep_wall (fun (_ : Unit) => True) (fun _ b => b = true) (d := ()) (v := true) (v₀ := false) trivial (by simp)).1\n",
+      "body": "import InfiniteDimOperational.CompactGroupHaarAndPolar\nopen InfiniteDimOperational\nexample : ∀ x y, ModularHaarLaw Unit Bool (fun _ => True) x y → y = true := by\n  intro x y _\n  rfl\n"
     }
   ]
 }

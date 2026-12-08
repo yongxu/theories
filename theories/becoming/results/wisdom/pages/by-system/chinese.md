@@ -28,15 +28,21 @@
 | chinese/historiography/hanshu | 3 | 3 | 4 |
 | chinese/historiography/shiji | 3 | 3 | 3 |
 | chinese/historiography/zuo-zhuan | 8 | 9 | 9 |
+| chinese/legalist/hanfeizi | 4 | 4 | 4 |
 | chinese/literary-thought/gong-zizhen | 3 | 3 | 3 |
 | chinese/literary-thought/li-zhi | 2 | 2 | 2 |
 | chinese/literary/lu-xun | 1 | 1 | 1 |
+| chinese/mao/dialectics | 2 | 2 | 2 |
+| chinese/mao/epistemology | 1 | 1 | 1 |
+| chinese/mao/strategy | 2 | 2 | 2 |
+| chinese/mao/united-front | 1 | 1 | 1 |
 | chinese/medicine/nanjing | 2 | 2 | 3 |
 | chinese/medicine/neijing | 8 | 9 | 13 |
 | chinese/medicine/shanghan | 2 | 2 | 2 |
 | chinese/military/sima-fa | 1 | 1 | 2 |
-| chinese/military/sunzi | 3 | 4 | 4 |
-| chinese/military/wuzi | 1 | 1 | 1 |
+| chinese/military/simafa | 2 | 2 | 2 |
+| chinese/military/sunzi | 11 | 13 | 16 |
+| chinese/military/wuzi | 2 | 2 | 2 |
 | chinese/modern/relational-ethics | 1 | 1 | 1 |
 | chinese/neo-confucian/zhu-xi | 1 | 1 | 3 |
 | chinese/nurturing-life/zihuazi | 1 | 1 | 1 |
@@ -61,6 +67,8 @@
 | chinese/statecraft/zhou | 1 | 1 | 2 |
 | chinese/syncretic/huainanzi | 1 | 2 | 2 |
 | chinese/syncretic/lushi-chunqiu | 4 | 4 | 5 |
+| chinese/warring-states/guiguzi | 1 | 1 | 1 |
+| chinese/warring-states/zhanguoce | 1 | 1 | 1 |
 | chinese/yijing/image-commentary | 1 | 1 | 1 |
 | chinese/yijing/yizhuan | 1 | 1 | 1 |
 | chinese/yijing/zhouyi | 1 | 1 | 1 |
@@ -446,6 +454,33 @@ Original text owed
 - [a-response-common-over-a-reading](../a-response-common-over-a-reading.md) · **scope** · not read by a second reader — Zichan defends meeting a present need under a public code.
 
 
+## chinese/legalist/hanfeizi
+
+<span lang="lzh-Hant">人主者，以刑德制臣者也，今君人者釋其刑德而使臣用之，則君反制於臣矣。</span>
+
+- `s-sd1-hanfei-erbing-tiger` · independent line `s-sd1-hanfei-erbing-tiger` · [lzh](../by-language/lzh.md)
+- Source: 韓非子, 二柄第七 (FA1-S-H07:1)
+- [reflexive-epistemic-game-eval-aware-mirror-steering](../reflexive-epistemic-game-eval-aware-mirror-steering.md) · **scope** · not read by a second reader — 人主者，以刑德制臣者也，今君人者釋其刑德而使臣用之，則君反制於臣矣。
+
+<span lang="lzh-Hant">去好去惡，羣臣見素。</span>
+
+- `s-sd1-hanfei-quhao-que` · independent line `s-sd1-hanfei-quhao-que` · [lzh](../by-language/lzh.md)
+- Source: 韓非子, 二柄第七 (FA1-S-H07:3)
+- [reflexive-epistemic-game-eval-aware-mirror-steering](../reflexive-epistemic-game-eval-aware-mirror-steering.md) · **divergence** · not read by a second reader — 去好去惡，羣臣見素。
+
+<span lang="lzh-Hant">是以聖人不期脩古，不法常可，論世之事，因爲之備。</span>
+
+- `s-sd1-hanfei-wudu-nonstationary` · independent line `s-sd1-hanfei-wudu-nonstationary` · [lzh](../by-language/lzh.md)
+- Source: 韓非子, 五蠹第四十九 (FA1-S-H49:1)
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — 是以聖人不期脩古，不法常可，論世之事，因爲之備。
+
+<span lang="lzh-Hant">無參驗而必之者，愚也；弗能必而據之者，誣也。</span>
+
+- `s-sd1-hanfei-xianxue-canyan` · independent line `s-sd1-hanfei-xianxue-canyan` · [lzh](../by-language/lzh.md)
+- Source: 韓非子, 顯學第五十 (FA1-S-H50:1)
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — 無參驗而必之者，愚也；弗能必而據之者，誣也。
+
+
 ## chinese/literary-thought/gong-zizhen
 
 <span lang="lzh-Hant">予購三百盆，皆病者，無完者</span>
@@ -489,6 +524,54 @@ Original text owed
 - `s-chinese-forgiveness-sought` · independent line `s-chinese-forgiveness-sought` · [cmn](../by-language/cmn.md)
 - Source: 魯迅《野草·風箏》, Narrator imagining his younger brother’s answer, Chinese Wikisource, 野草·風箏, simplified-script display
 - [w-repair](../w-repair.md) · **divergence** · **checked** by a second reader — The narrator seeks forgiveness for destroying his brother’s kite.
+
+
+## chinese/mao/dialectics
+
+Original text owed
+
+- `s-sd1-mao-contradiction-antagonism` · independent line `s-sd1-mao-contradiction-antagonism` · [und](../by-language/und.md)
+- Source: Mao Zedong, On Contradiction (《矛盾论》, 1937), Section 6 (The Place of Antagonism in Contradiction), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — antagonistic vs. non-antagonistic contradiction transitions depending on conditions
+
+Original text owed
+
+- `s-sd1-mao-contradiction-principal` · independent line `s-sd1-mao-contradiction-principal` · [und](../by-language/und.md)
+- Source: Mao Zedong, On Contradiction (《矛盾论》, 1937), Section 4 (The Principal Contradiction and the Principal Aspect of a Contradiction), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — principal contradiction and reversal of principal/secondary aspects
+
+
+## chinese/mao/epistemology
+
+Original text owed
+
+- `s-sd1-mao-practice-loop` · independent line `s-sd1-mao-practice-loop` · [und](../by-language/und.md)
+- Source: Mao Zedong, On Practice (《实践论》, 1937), Concluding synthesis on practice, knowledge, re-practice, recalled
+- [what-a-finite-history-refutes](../what-a-finite-history-refutes.md) · **divergence** · not read by a second reader — iterative practice-cognition-re-practice error correction loop
+
+
+## chinese/mao/strategy
+
+Original text owed
+
+- `s-sd1-mao-concentrate-annihilate` · independent line `s-sd1-mao-concentrate-annihilate` · [und](../by-language/und.md)
+- Source: Mao Zedong, Problems of Strategy in China's Revolutionary War (《中国革命战争的战略问题》, 1936) & On Protracted War (1938), Chapters on strategic defensive and battles of annihilation, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — concentrating local superiority against isolated parts to flip global weakness
+
+Original text owed
+
+- `s-sd1-mao-protracted-three-stages` · independent line `s-sd1-mao-protracted-three-stages` · [und](../by-language/und.md)
+- Source: Mao Zedong, On Protracted War (《论持久战》, 1938), The Three Stages of Protracted War, recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — defense -> stalemate -> counteroffensive reversing initial asymmetry while avoiding premature clash
+
+
+## chinese/mao/united-front
+
+Original text owed
+
+- `s-sd1-mao-united-front-principle` · independent line `s-sd1-mao-united-front-principle` · [und](../by-language/und.md)
+- Source: Mao Zedong, Current Problems of Tactics in the Anti-Japanese United Front & On Policy (1940), Principles of United Front tactics (争取中间势力; 有理、有利、有节), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — isolate principal enemy, win middle forces, struggle with reason, advantage, and restraint
 
 
 ## chinese/medicine/nanjing
@@ -593,6 +676,21 @@ Original text owed
 - [reserve-defers-ending](../reserve-defers-ending.md) · **divergence** · not read by a second reader — The Sima fa says that even a large state falls if it loves war and even a peaceful realm is endangered if it forgets war.
 
 
+## chinese/military/simafa
+
+<span lang="lzh-Hant">故國雖大，好戰必亡；天下雖安，忘戰必危。</span>
+
+- `s-sd1-simafa-haozhan-wangzhan` · independent line `s-sd1-simafa-haozhan-wangzhan` · [lzh](../by-language/lzh.md)
+- Source: 司馬法, 仁本 (BI1-S-SM:3)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 故國雖大，好戰必亡；天下雖安，忘戰必危。
+
+<span lang="lzh-Hant">古者，國容不入軍，軍容不入國。軍容入國則民德廢，國容入軍則民德弱。</span>
+
+- `s-sd1-simafa-junrong-guorong` · independent line `s-sd1-simafa-junrong-guorong` · [lzh](../by-language/lzh.md)
+- Source: 司馬法, 天子之義 (BI1-S-SM:25)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 古者，國容不入軍，軍容不入國。軍容入國則民德廢，國容入軍則民德弱。
+
+
 ## chinese/military/sunzi
 
 <span lang="lzh-Hant">知彼知己，勝乃不殆；知天知地，勝乃可全。</span>
@@ -605,19 +703,76 @@ Original text owed
 
 - `s-chinese-sunzi-intact` · independent line `s-chinese-sunzi-intact` · [lzh](../by-language/lzh.md)
 - Source: 孫子兵法, 謀攻第三, opening (BI1-S-SZ:16)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 全國為上，破國次之；全軍為上，破軍次之
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **scope** · not read by a second reader — Preserving a whole while attaining a fixed political end.
 
 <span lang="lzh-Hant">知彼知己，百戰不殆</span>
 
 - `s-chinese-sunzi-self-and-other` · independent line `s-chinese-sunzi-conditions` · [lzh](../by-language/lzh.md)
 - Source: 孫子兵法, 謀攻第三, conclusion (BI1-S-SZ:23)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 知彼知己，百戰不殆
 - [what-pooled-coupling-reaches](../what-pooled-coupling-reaches.md) · **scope** · not read by a second reader — What a second source of information can distinguish.
 
 <span lang="lzh-Hant">不戰而屈人之兵，善之善者也。</span>
 
 - `s-chinese-sunzi-without-fighting` · independent line `s-chinese-sunzi-without-fighting` · [lzh](../by-language/lzh.md)
 - Source: 孫子兵法, 謀攻第三 (BI1-S-SZ:16)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 不戰而屈人之兵，善之善者也。
 - [widening-as-what-every-positive-weighting-ranks](../widening-as-what-every-positive-weighting-ranks.md) · **scope** · not read by a second reader — The gain in what survives when submission is secured without battle.
+
+<span lang="lzh-Hant">兵之勝，避實而擊虛。</span>
+
+- `s-sd1-sunzi-bishi-jixu` · independent line `s-sd1-sunzi-bishi-jixu` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 虛實第六 (BI1-S-SZ:48)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 兵之勝，避實而擊虛。
+
+<span lang="lzh-Hant">非利不動，非得不用，非危不戰。</span>
+
+- `s-sd1-sunzi-feili-budong` · independent line `s-sd1-sunzi-feili-budong` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 火攻第十二 (BI1-S-SZ:92)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 非利不動，非得不用，非危不戰。
+
+<span lang="lzh-Hant">兵者，詭道也。故能而示之不能，用而示之不用，近而示之遠，遠而示之近。</span>
+
+- `s-sd1-sunzi-guidao` · independent line `s-sd1-sunzi-guidao` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 始計第一 (BI1-S-SZ:4)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — 兵者，詭道也。故能而示之不能，用而示之不用，近而示之遠，遠而示之近。
+
+<span lang="lzh-Hant">凡戰者，以正合，以奇勝。</span>
+
+- `s-sd1-sunzi-qizheng` · independent line `s-sd1-sunzi-qizheng` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 兵勢第五 (BI1-S-SZ:34)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 凡戰者，以正合，以奇勝。
+
+<span lang="lzh-Hant">投之亡地然後存，陷之死地然後生。</span>
+
+- `s-sd1-sunzi-sidi-commitment` · independent line `s-sd1-sunzi-sidi-commitment` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 九地第十一 (BI1-S-SZ:86)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 投之亡地然後存，陷之死地然後生。
+
+<span lang="lzh-Hant">亡國不可以復存，死者不可以復生。</span>
+
+- `s-sd1-sunzi-wangguo-irreversible` · independent line `s-sd1-sunzi-wangguo-irreversible` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 火攻第十二 (BI1-S-SZ:92)
+- [timely-response-necessity](../timely-response-necessity.md) · **scope** · not read by a second reader — 亡國不可以復存，死者不可以復生。
+
+<span lang="lzh-Hant">無所不備，則無所不寡。</span>
+
+- `s-sd1-sunzi-wusuo-bubei` · independent line `s-sd1-sunzi-wusuo-bubei` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 虛實第六 (BI1-S-SZ:45)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — 無所不備，則無所不寡。
+
+<span lang="lzh-Hant">勝兵先勝而後求戰，敗兵先戰而後求勝。</span>
+
+- `s-sd1-sunzi-xiansheng` · independent line `s-sd1-sunzi-xiansheng` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 軍形第四 (BI1-S-SZ:29)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 勝兵先勝而後求戰，敗兵先戰而後求勝。
+
+<span lang="lzh-Hant">我專為一，敵分為十，是以十攻其一也，則我衆而敵寡。</span>
+
+- `s-sd1-sunzi-xushi-concentrate` · independent line `s-sd1-sunzi-wusuo-bubei` · [lzh](../by-language/lzh.md)
+- Source: 孫子兵法, 虛實第六 (BI1-S-SZ:45)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — 我專為一，敵分為十，是以十攻其一也，則我衆而敵寡。
 
 
 ## chinese/military/wuzi
@@ -627,6 +782,12 @@ Original text owed
 - `s-chinese-wuzi-unrivalled-ruler` · independent line `s-chinese-wuzi-unrivalled-ruler` · [lzh](../by-language/lzh.md)
 - Source: 吳子, 圖國第一, Wu Qi recounting King Zhuang’s reply (BI1-S-WZ:11)
 - [w-judging-together](../w-judging-together.md) · **divergence** · **checked** by a second reader — Now that I lack talent and none of my ministers can match me, Chu is in danger. With a list holding exactly the members and each one's coupling decided, a council whose members couple alike whatever the king couples alike has exactly the king's selections (Web.pooled_iff_member), a consequence; that the state is therefore in danger the law neither proves nor denies.
+
+<span lang="lzh-Hant">是以數勝得天下者稀，以亡者眾。</span>
+
+- `s-sd1-wuzi-shusheng-wang` · independent line `s-sd1-wuzi-shusheng-wang` · [lzh](../by-language/lzh.md)
+- Source: 吳子, 圖國第一 (BI1-S-WZ:7)
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — 是以數勝得天下者稀，以亡者眾。
 
 
 ## chinese/modern/relational-ethics
@@ -1003,6 +1164,24 @@ Original text owed
 - `s-chinese-lushi-spring-nests` · independent line `s-chinese-lushi-spring-nests` · [lzh](../by-language/lzh.md)
 - Source: 呂氏春秋, 孟春紀, 孟春, opening month, Chinese Wikisource, 呂氏春秋, received Chinese transcription
 - [consumption-ends-with-feeders](../consumption-ends-with-feeders.md) · **divergence** · not read by a second reader — The Lüshi chunqiu's first-month ordinance forbids disturbing nests and taking young animals or eggs.
+
+
+## chinese/warring-states/guiguzi
+
+Original text owed
+
+- `s-sd1-guiguzi-baihe` · independent line `s-sd1-guiguzi-baihe` · [und](../by-language/und.md)
+- Source: Guiguzi (《鬼谷子》), Baihe (捭阖第一) and Fanying (反应第二), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **divergence** · not read by a second reader — opening and closing elicitation to read hidden state while concealing intent
+
+
+## chinese/warring-states/zhanguoce
+
+Original text owed
+
+- `s-sd1-zhanguoce-hezong-lianheng` · independent line `s-sd1-zhanguoce-hezong-lianheng` · [und](../by-language/und.md)
+- Source: Zhanguoce (《战国策》), Su Qin and Zhang Yi memorials (Qi, Chu, Qin strategies), recalled
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — Hezong vertical balancing coalition vs. Lianheng horizontal bilateral split and bribery
 
 
 ## chinese/yijing/image-commentary

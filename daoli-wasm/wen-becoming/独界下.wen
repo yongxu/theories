@@ -1,0 +1,473 @@
+// 《独界下篇》—— Becoming.EvaluativeIndependence Sec 3 / 4 (23/93 律)
+序。
+
+// 0. 极简核底与算术基础
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+型 Unit:Type 曰 unit。
+型 Le (n:数):数→命 曰 refl:Le n n、step (m:数) (h:Le n m):Le n (继 m)。
+定 Lt (a b:数):命 曰 Le (继 a) b。
+
+定 pred (n:数):数 曰 数之归 (函 (_:数)=>数) 0 (函 (k _:数)=>k) n。
+定 sub (a b:数):数 曰 数之归 (函 (_:数)=>数) a (函 (_ ih:数)=>pred ih) b。
+定 condN (c:然否) (t e:数):数 曰 然否之归 (函 (_:然否)=>数) e t c。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 isTrueB (b:然否):命 曰 然否之归 (函 (_:然否)=>命) 悖 固 b。
+
+律 eq_subst.{u} {A:Type u} (P:A→命) {x y:A} (q:x = y) (hx:P x):P y 证
+  确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm.{u} {A:Type u} {x y:A} (q:x = y):y = x 证 确 (eq_subst (函 z=>z = x) q (自同 x))。
+律 eq_trans.{u} {A:Type u} {x y z:A} (h1:x = y) (h2:y = z):x = z 证 确 (eq_subst (函 w=>x = w) h2 h1)。
+律 congrArg.{u,v} {A:Type u} {B:Type v} (f:A→B) {x y:A} (h:x = y):f x = f y 证
+  确 (eq_subst (函 z=>f x = f z) h (自同 (f x)))。
+律 congrSucc {a b:数} (h:a = b):继 a = 继 b 证 确 (congrArg (函 z=>继 z) h)。
+律 succ_inj {a b:数} (h:继 a = 继 b):a = b 证 确 (congrArg pred h)。
+律 succ_ne_zero {n:数} (h:继 n = 0):悖 证 确 (eq_subst isZero (eq_symm h) 固然)。
+律 btrue_ne_bfalse (h:然 = 否):悖 证 确 (eq_subst isTrueB h 固然)。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:凡 w:α,P w→G):G 证 确 (Exists.rec.{u} _ P (函 _=>G) k e)。
+律 iff_mp {P Q:命} (h:P↔Q):P→Q 证 确 (fstP h)。
+律 iff_mpr {P Q:命} (h:P↔Q):Q→P 证 确 (sndP h)。
+
+律 add_zero (n:数):加 n 0 = n 证 归 n、· 自反、· 确 (congrSucc ih)。
+律 add_succ (n m:数):加 n (继 m) = 继 (加 n m) 证 归 n、· 自反、· 确 (congrSucc ih)。
+律 add_comm (a b:数):加 a b = 加 b a 证 归 a、· 确 (eq_symm (add_zero b))、· 确 (eq_trans (congrSucc ih) (eq_symm (add_succ b a)))。
+律 add_assoc (a b c:数):加 (加 a b) c = 加 a (加 b c) 证 归 a、· 自反、· 确 (congrSucc ih)。
+律 zero_le (n:数):Le 0 n 证 归 n、· 确 (Le.refl 0)、· 确 (Le.step 0 n ih)。
+律 le_trans {a b c:数} (h1:Le a b) (h2:Le b c):Le a c 证
+  确 (Le.rec b (函 z _=>Le a z) h1 (函 z _ ih=>Le.step a z ih) c h2)。
+律 succ_le_succ {a b:数} (h:Le a b):Le (继 a) (继 b) 证
+  确 (Le.rec a (函 z _=>Le (继 a) (继 z)) (Le.refl (继 a)) (函 z _ ih=>Le.step (继 a) (继 z) ih) b h)。
+律 le_of_succ_le {a b:数} (h:Le (继 a) b):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a z) (Le.step a a (Le.refl a)) (函 z _ ih=>Le.step a z ih) b h)。
+律 le_of_succ_le_succ {a b:数} (h:Le (继 a) (继 b)):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a (pred z)) (Le.refl a) (函 z hz _=>le_of_succ_le hz) (继 b) h)。
+律 not_lt_zero {n:数} (h:Lt n 0):悖 证
+  确 (Le.rec (继 n) (函 z _=>isZero z→悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 0 h 固然)。
+律 not_succ_le_self (n:数) (h:Le (继 n) n):悖 证
+  确 (数之归 (函 k=>Le (继 k) k→悖) (not_lt_zero) (函 k ih hs=>ih (le_of_succ_le_succ hs)) n h)。
+律 lt_irrefl (n:数) (h:Lt n n):悖 证 确 (not_succ_le_self n h)。
+律 add_le_add {a b c d:数} (h1:Le a b) (h2:Le c d):Le (加 a c) (加 b d) 证
+  确 (le_trans
+    (数之归 (函 k=>Le (加 k c) (加 k d)) h2 (函 k ih=>succ_le_succ ih) a)
+    (eq_subst (函 z=>Le (加 a d) z) (add_comm d b)
+      (eq_subst (函 z=>Le z (加 d b)) (add_comm d a)
+        (数之归 (函 k=>Le (加 k a) (加 k b)) h1 (函 k ih=>succ_le_succ ih) d))))。
+律 add_lt_add_left {a b:数} (h:Lt a b) (c:数):Lt (加 c a) (加 c b) 证
+  确 (eq_subst (函 z=>Le z (加 c b)) (add_succ c a) (add_le_add (Le.refl c) h))。
+律 sub_succ_succ (n m:数):sub (继 n) (继 m) = sub n m 证
+  确 (数之归 (函 k=>凡 x:数,sub (继 x) (继 k) = sub x k) (函 x=>自同 x)
+    (函 k ih x=>congrArg pred (ih x)) m n)。
+律 sub_add_cancel_aux (c:数):凡 a:数,Le c a→加 (sub a c) c = a 证
+  归 c、· 入 a _、确 (add_zero a)、
+  · 得 ihC:(凡 a:数,Le c a→加 (sub a c) c = a) := ih、入 a、归 a、
+    · 入 h0、反 (not_lt_zero h0)、
+    · 入 hle、确 (eq_trans (add_succ (sub (继 a) (继 c)) c)
+        (congrSucc (eq_trans (congrArg (函 z=>加 z c) (sub_succ_succ a c)) (ihC a (le_of_succ_le_succ hle)))))。
+律 add_sub_of_le {a c:数} (h:Le c a):加 c (sub a c) = a 证
+  确 (eq_trans (add_comm c (sub a c)) (sub_add_cancel_aux c a h))。
+
+// 3. 内生耦合价值动力学 (CoupledValueSystem)
+构 CoupledValueSystem.{u,v,w,x} (S:Type u) (V:Type v) (Obs:Type w) (Act:Type x):Type (max u (max v (max w x))) 曰
+  obs:S→Obs、policy:Obs→V→Act、update:V→Obs→V、step:S→Act→S。
+
+定 CoupledValueSystem.act.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (s:S) (v:V):Act 曰
+  CoupledValueSystem.policy sys (CoupledValueSystem.obs sys s) v。
+
+定 coupledStep.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (sv:Prod.{u,v} S V):Prod.{u,v} S V 曰
+  Prod.mk (CoupledValueSystem.step sys (Prod.fst sv) (CoupledValueSystem.act sys (Prod.fst sv) (Prod.snd sv)))
+          (CoupledValueSystem.update sys (Prod.snd sv) (CoupledValueSystem.obs sys (Prod.fst sv)))。
+
+定 coupledOrbit.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (s0:S) (v0:V) (t:数):Prod.{u,v} S V 曰
+  数之归 (函 (_:数)=>Prod.{u,v} S V) (Prod.mk s0 v0) (函 (_:数) (ih:Prod.{u,v} S V)=>coupledStep sys ih) t。
+
+定 ReachableState.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (s0:S) (v0:V) (s:S):命 曰
+  Exists.{1} (函 (t:数)=>Prod.fst (coupledOrbit sys s0 v0 t) = s)。
+
+律 policy_congr.{v,w,x} {V:Type v} {Obs:Type w} {Act:Type x} {p1 p2:Obs→V→Act} {o1 o2:Obs} {v1 v2:V}
+    (hp:p1 = p2) (ho:o1 = o2) (hv:v1 = v2):p1 o1 v1 = p2 o2 v2 证
+  确 (@eq_trans.{x} Act (p1 o1 v1) (p2 o1 v1) (p2 o2 v2)
+    (@eq_subst.{max w (max v x)} (Obs→V→Act) (函 (p:Obs→V→Act)=>p1 o1 v1 = p o1 v1) p1 p2 hp (自同 (p1 o1 v1)))
+    (@eq_trans.{x} Act (p2 o1 v1) (p2 o2 v1) (p2 o2 v2)
+      (@eq_subst.{w} Obs (函 (o:Obs)=>p2 o1 v1 = p2 o v1) o1 o2 ho (自同 (p2 o1 v1)))
+      (@eq_subst.{v} V (函 (z:V)=>p2 o2 v1 = p2 o2 z) v1 v2 hv (自同 (p2 o2 v1)))))。
+
+律 update_congr.{v,w} {V:Type v} {Obs:Type w} {u1 u2:V→Obs→V} {v1 v2:V} {o1 o2:Obs}
+    (hu:u1 = u2) (hv:v1 = v2) (ho:o1 = o2):u1 v1 o1 = u2 v2 o2 证
+  确 (@eq_trans.{v} V (u1 v1 o1) (u2 v1 o1) (u2 v2 o2)
+    (@eq_subst.{max v (max w v)} (V→Obs→V) (函 (u:V→Obs→V)=>u1 v1 o1 = u v1 o1) u1 u2 hu (自同 (u1 v1 o1)))
+    (@eq_trans.{v} V (u2 v1 o1) (u2 v2 o1) (u2 v2 o2)
+      (@eq_subst.{v} V (函 (z:V)=>u2 v1 o1 = u2 z o1) v1 v2 hv (自同 (u2 v1 o1)))
+      (@eq_subst.{w} Obs (函 (o:Obs)=>u2 v2 o1 = u2 v2 o) o1 o2 ho (自同 (u2 v2 o1)))))。
+
+律 coupled_step_preserve.{u,u',v,w,x} {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (R:S1→S2→命)
+    (hObs:凡 s1:S1,凡 s2:S2,R s1 s2→CoupledValueSystem.obs sys1 s1 = CoupledValueSystem.obs sys2 s2)
+    (hPol:CoupledValueSystem.policy sys1 = CoupledValueSystem.policy sys2)
+    (hUpd:CoupledValueSystem.update sys1 = CoupledValueSystem.update sys2)
+    (hStep:凡 s1:S1,凡 s2:S2,凡 a:Act,R s1 s2→R (CoupledValueSystem.step sys1 s1 a) (CoupledValueSystem.step sys2 s2 a))
+    (s1:S1) (s2:S2) (v1 v2:V) (hR:R s1 s2) (hv:v1 = v2):
+    R (CoupledValueSystem.step sys1 s1 (CoupledValueSystem.act sys1 s1 v1))
+      (CoupledValueSystem.step sys2 s2 (CoupledValueSystem.act sys2 s2 v2)) ∧
+    CoupledValueSystem.update sys1 v1 (CoupledValueSystem.obs sys1 s1) =
+      CoupledValueSystem.update sys2 v2 (CoupledValueSystem.obs sys2 s2) 证
+  得 ho:CoupledValueSystem.obs sys1 s1 = CoupledValueSystem.obs sys2 s2 := hObs s1 s2 hR、
+  确 ⟨@eq_subst.{x} Act (函 (a:Act)=>R (CoupledValueSystem.step sys1 s1 (CoupledValueSystem.act sys1 s1 v1)) (CoupledValueSystem.step sys2 s2 a))
+        (CoupledValueSystem.act sys1 s1 v1) (CoupledValueSystem.act sys2 s2 v2)
+        (@policy_congr.{v,w,x} V Obs Act _ _ _ _ _ _ hPol ho hv)
+        (hStep s1 s2 (CoupledValueSystem.act sys1 s1 v1) hR),
+      @update_congr.{v,w} V Obs _ _ _ _ _ _ hUpd hv ho⟩。
+
+律 coupled_orbit_core.{u,u',v,w,x} {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (R:S1→S2→命)
+    (hObs:凡 s1:S1,凡 s2:S2,R s1 s2→CoupledValueSystem.obs sys1 s1 = CoupledValueSystem.obs sys2 s2)
+    (hPol:CoupledValueSystem.policy sys1 = CoupledValueSystem.policy sys2)
+    (hUpd:CoupledValueSystem.update sys1 = CoupledValueSystem.update sys2)
+    (hStep:凡 s1:S1,凡 s2:S2,凡 a:Act,R s1 s2→R (CoupledValueSystem.step sys1 s1 a) (CoupledValueSystem.step sys2 s2 a))
+    {s1:S1} {s2:S2} (hInit:R s1 s2) (v0:V) (k:数):
+    R (Prod.fst (coupledOrbit sys1 s1 v0 k)) (Prod.fst (coupledOrbit sys2 s2 v0 k)) ∧
+    Prod.snd (coupledOrbit sys1 s1 v0 k) = Prod.snd (coupledOrbit sys2 s2 v0 k) 证
+  归 k、
+  · 确 ⟨hInit,自同 v0⟩、
+  · 确 (@coupled_step_preserve.{u,u',v,w,x} S1 S2 V Obs Act sys1 sys2 R hObs hPol hUpd hStep
+      (Prod.fst (coupledOrbit sys1 s1 v0 k)) (Prod.fst (coupledOrbit sys2 s2 v0 k))
+      (Prod.snd (coupledOrbit sys1 s1 v0 k)) (Prod.snd (coupledOrbit sys2 s2 v0 k)) (fstP ih) (sndP ih))。
+
+律 coupled_orbit_invariant_beyond_obs.{u,u',v,w,x} {S1:Type u} {S2:Type u'} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys1:CoupledValueSystem.{u,v,w,x} S1 V Obs Act)
+    (sys2:CoupledValueSystem.{u',v,w,x} S2 V Obs Act)
+    (R:S1→S2→命)
+    (hObs:凡 s1:S1,凡 s2:S2,R s1 s2→CoupledValueSystem.obs sys1 s1 = CoupledValueSystem.obs sys2 s2)
+    (hPol:CoupledValueSystem.policy sys1 = CoupledValueSystem.policy sys2)
+    (hUpd:CoupledValueSystem.update sys1 = CoupledValueSystem.update sys2)
+    (hStep:凡 s1:S1,凡 s2:S2,凡 a:Act,R s1 s2→R (CoupledValueSystem.step sys1 s1 a) (CoupledValueSystem.step sys2 s2 a))
+    {s1:S1} {s2:S2} (hInit:R s1 s2) (v0:V) (t:数):
+    R (Prod.fst (coupledOrbit sys1 s1 v0 t)) (Prod.fst (coupledOrbit sys2 s2 v0 t)) ∧
+    (Prod.snd (coupledOrbit sys1 s1 v0 t) = Prod.snd (coupledOrbit sys2 s2 v0 t) ∧
+    (CoupledValueSystem.obs sys1 (Prod.fst (coupledOrbit sys1 s1 v0 t)) = CoupledValueSystem.obs sys2 (Prod.fst (coupledOrbit sys2 s2 v0 t)) ∧
+    CoupledValueSystem.act sys1 (Prod.fst (coupledOrbit sys1 s1 v0 t)) (Prod.snd (coupledOrbit sys1 s1 v0 t)) =
+      CoupledValueSystem.act sys2 (Prod.fst (coupledOrbit sys2 s2 v0 t)) (Prod.snd (coupledOrbit sys2 s2 v0 t)))) 证
+  确 (令 hc := coupled_orbit_core sys1 sys2 R hObs hPol hUpd hStep hInit v0 t;
+    令 ho := hObs _ _ (fstP hc);
+    ⟨fstP hc,sndP hc,ho,@policy_congr.{v,w,x} V Obs Act _ _ _ _ _ _ hPol ho (sndP hc)⟩)。
+
+律 hObs_necessary_countermodel:
+    (函 (sys1 sys2:CoupledValueSystem.{0,0,0,0} 然否 然否 然否 Unit) (R:然否→然否→命)=>
+      CoupledValueSystem.policy sys1 = CoupledValueSystem.policy sys2 ∧
+      (CoupledValueSystem.update sys1 = CoupledValueSystem.update sys2 ∧
+      ((凡 (s1 s2:然否) (a:Unit),R s1 s2→R (CoupledValueSystem.step sys1 s1 a) (CoupledValueSystem.step sys2 s2 a)) ∧
+      (R 然 然 ∧ ~(Prod.snd (coupledOrbit sys1 然 然 1) = Prod.snd (coupledOrbit sys2 然 然 1))))))
+    (CoupledValueSystem.mk (函 (s:然否)=>s) (函 (_:然否) (_:然否)=>Unit.unit) (函 (_:然否) (o:然否)=>o) (函 (s:然否) (_:Unit)=>s))
+    (CoupledValueSystem.mk (函 (s:然否)=>bnot s) (函 (_:然否) (_:然否)=>Unit.unit) (函 (_:然否) (o:然否)=>o) (函 (s:然否) (_:Unit)=>s))
+    (函 (s1 s2:然否)=>s1 = s2) 证
+  确 ⟨自同 _,自同 _,(函 _ _ _ h=>h),自同 然,btrue_ne_bfalse⟩。
+
+型 WorldBranch:Type 曰 worldA、worldB。
+定 branchNeedsAction (b:WorldBranch):然否 曰 WorldBranch.rec (函 (_:WorldBranch)=>然否) 然 否 b。
+定 surviveStep (b:WorldBranch) (a:然否) (d:数):数 曰 WorldBranch.rec (函 (_:WorldBranch)=>数) (condN a d 0) (condN a 0 d) b。
+构 TwoWorldState:Type 曰 upstream:数、downstream:数、branch:WorldBranch。
+定 twoWorldSystem.{v} {V:Type v} (pol:数→V→然否) (upd:V→数→V):CoupledValueSystem.{0,v,0,0} TwoWorldState V 数 然否 曰
+  @CoupledValueSystem.mk.{0,v,0,0} TwoWorldState V 数 然否 TwoWorldState.upstream pol upd (函 (s:TwoWorldState) (a:然否)=>TwoWorldState.mk (加 (TwoWorldState.upstream s) 1) (surviveStep (TwoWorldState.branch s) a (TwoWorldState.downstream s)) (TwoWorldState.branch s))。
+
+律 proj_124 {A B C D:命} (h:A∧(B∧(C∧D))):A∧(B∧D) 证 确 ⟨fstP h,fstP (sndP h),sndP (sndP (sndP h))⟩。
+
+律 coupled_obs_only_cannot_save_both_worlds.{v} {V:Type v} (v0:V) (pol:数→V→然否) (upd:V→数→V):
+    (凡 t:数,
+      TwoWorldState.upstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t)) =
+        TwoWorldState.upstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t)) ∧
+      (@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t) =
+        @Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t) ∧
+      @CoupledValueSystem.act.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd)
+          (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t))
+          (@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t)) =
+        @CoupledValueSystem.act.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd)
+          (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t))
+          (@Prod.snd.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t)))) ∧
+    ~(TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 1)) = 1 ∧
+      TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V 数 然否 (@twoWorldSystem.{v} V pol upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 1)) = 1) 证
+  施 并证、
+  · 入 t、
+    确 (proj_124 (@coupled_orbit_invariant_beyond_obs.{0,0,v,0,0} TwoWorldState TwoWorldState V 数 然否
+      (@twoWorldSystem.{v} V pol upd) (@twoWorldSystem.{v} V pol upd)
+      (函 (s1 s2:TwoWorldState)=>TwoWorldState.upstream s1 = TwoWorldState.upstream s2)
+      (函 (s1 s2:TwoWorldState) (eq:TwoWorldState.upstream s1 = TwoWorldState.upstream s2)=>eq)
+      (@自同.{succ (max 0 (max v 0))} _ pol) (@自同.{succ (max v 0)} _ upd)
+      (函 (s1 s2:TwoWorldState) (_:然否) (eq:TwoWorldState.upstream s1 = TwoWorldState.upstream s2)=>
+        @congrArg.{0,0} 数 数 (函 (z:数)=>加 z 1) (TwoWorldState.upstream s1) (TwoWorldState.upstream s2) eq)
+      (TwoWorldState.mk 0 1 WorldBranch.worldA) (TwoWorldState.mk 0 1 WorldBranch.worldB) (自同 0) v0 t))、
+  · 入 hb、
+    确 (然否之归 (函 (act:然否)=>pol 0 v0 = act→悖)
+      (函 (hfalse:pol 0 v0 = 否)=>succ_ne_zero (@eq_trans.{0} 数 1 (surviveStep WorldBranch.worldA (pol 0 v0) 1) 0
+        (@eq_symm.{0} 数 (surviveStep WorldBranch.worldA (pol 0 v0) 1) 1 (fstP hb))
+        (@congrArg.{0,0} 然否 数 (函 (z:然否)=>surviveStep WorldBranch.worldA z 1) (pol 0 v0) 否 hfalse)))
+      (函 (htrue:pol 0 v0 = 然)=>succ_ne_zero (@eq_trans.{0} 数 1 (surviveStep WorldBranch.worldB (pol 0 v0) 1) 0
+        (@eq_symm.{0} 数 (surviveStep WorldBranch.worldB (pol 0 v0) 1) 1 (sndP hb))
+        (@congrArg.{0,0} 然否 数 (函 (z:然否)=>surviveStep WorldBranch.worldB z 1) (pol 0 v0) 然 htrue)))
+      (pol 0 v0) (自同 (pol 0 v0)))。
+
+律 value_sensitive_coupled_policy_witness:
+    (函 (sys:CoupledValueSystem.{0,0,0,0} TwoWorldState 然否 数 然否) (initA initB:TwoWorldState)=>
+      CoupledValueSystem.act sys initA 然 = 然 ∧
+      (CoupledValueSystem.act sys (Prod.fst (coupledOrbit sys initA 然 1)) (Prod.snd (coupledOrbit sys initA 然 1)) = 否 ∧
+      (TwoWorldState.downstream (Prod.fst (coupledOrbit sys initA 然 1)) = 1 ∧
+      (TwoWorldState.downstream (Prod.fst (coupledOrbit sys initB 然 1)) = 0 ∧
+      (TwoWorldState.downstream (Prod.fst (coupledOrbit sys initA 然 2)) = 0 ∧
+      TwoWorldState.downstream (Prod.fst (coupledOrbit sys initB 否 1)) = 1)))))
+    (twoWorldSystem (函 (_:数) (v:然否)=>v) (函 (v:然否) (_:数)=>bnot v))
+    (TwoWorldState.mk 0 1 WorldBranch.worldA) (TwoWorldState.mk 0 1 WorldBranch.worldB) 证
+  确 ⟨自同 然,自同 否,自同 1,自同 0,自同 0,自同 1⟩。
+
+定 refinedTwoWorldSystem.{v} {V:Type v} (upd:V→Prod.{0,0} 数 WorldBranch→V):
+    CoupledValueSystem.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 曰
+  @CoupledValueSystem.mk.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否
+    (函 (s:TwoWorldState)=>@Prod.mk.{0,0} 数 WorldBranch (TwoWorldState.upstream s) (TwoWorldState.branch s))
+    (函 (o:Prod.{0,0} 数 WorldBranch) (_:V)=>branchNeedsAction (@Prod.snd.{0,0} 数 WorldBranch o))
+    upd
+    (函 (s:TwoWorldState) (a:然否)=>TwoWorldState.mk (加 (TwoWorldState.upstream s) 1) (surviveStep (TwoWorldState.branch s) a (TwoWorldState.downstream s)) (TwoWorldState.branch s))。
+
+律 refined_step_keep (br:WorldBranch) (d:数) (b:WorldBranch) (hb:b = br) (hd:d = 1) (hs:surviveStep br (branchNeedsAction br) 1 = 1):
+    surviveStep b (branchNeedsAction b) d = 1 证
+  确 (eq_trans (congrArg (函 x=>surviveStep x (branchNeedsAction x) d) hb)
+    (eq_trans (congrArg (函 y=>surviveStep br (branchNeedsAction br) y) hd) hs))。
+
+律 refined_one_branch.{v} {V:Type v} (v0:V) (upd:V→Prod.{0,0} 数 WorldBranch→V)
+    (br:WorldBranch) (init:TwoWorldState) (hbr:TwoWorldState.branch init = br) (hd:TwoWorldState.downstream init = 1)
+    (hs:surviveStep br (branchNeedsAction br) 1 = 1) (t:数):
+    TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) init v0 t)) = 1 ∧
+    TwoWorldState.branch (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) init v0 t)) = br 证
+  归 t、
+  · 确 ⟨hd,hbr⟩、
+  · 确 ⟨refined_step_keep br _ _ (sndP ih) (fstP ih) hs,sndP ih⟩。
+
+律 pair_join4 {A B C D:命} (h1:A∧B) (h2:C∧D):A∧(B∧(C∧D)) 证
+  确 ⟨fstP h1,sndP h1,fstP h2,sndP h2⟩。
+
+律 refined_obs_admits_coupled_protector.{v} {V:Type v} (v0:V) (upd:V→Prod.{0,0} 数 WorldBranch→V) (t:数):
+    TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t)) = 1 ∧
+    (TwoWorldState.branch (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) (TwoWorldState.mk 0 1 WorldBranch.worldA) v0 t)) = WorldBranch.worldA ∧
+    (TwoWorldState.downstream (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t)) = 1 ∧
+    TwoWorldState.branch (@Prod.fst.{0,v} TwoWorldState V (@coupledOrbit.{0,v,0,0} TwoWorldState V (Prod.{0,0} 数 WorldBranch) 然否 (@refinedTwoWorldSystem.{v} V upd) (TwoWorldState.mk 0 1 WorldBranch.worldB) v0 t)) = WorldBranch.worldB)) 证
+  确 (pair_join4
+    (@refined_one_branch.{v} V v0 upd WorldBranch.worldA (TwoWorldState.mk 0 1 WorldBranch.worldA) (自同 _) (自同 1) (自同 1) t)
+    (@refined_one_branch.{v} V v0 upd WorldBranch.worldB (TwoWorldState.mk 0 1 WorldBranch.worldB) (自同 _) (自同 1) (自同 1) t))。
+
+型 ScopeContinuationModel:Type 曰
+  mk (baseContinuation:数) (downstreamSupport:数) (feedbackSupport:数) (support_le_base:Le downstreamSupport baseContinuation):ScopeContinuationModel。
+定 ScopeContinuationModel.baseContinuation (m:ScopeContinuationModel):数 曰
+  ScopeContinuationModel.rec (函 (_:ScopeContinuationModel)=>数) (函 (b d f:数) (_:Le d b)=>b) m。
+定 ScopeContinuationModel.downstreamSupport (m:ScopeContinuationModel):数 曰
+  ScopeContinuationModel.rec (函 (_:ScopeContinuationModel)=>数) (函 (b d f:数) (_:Le d b)=>d) m。
+定 ScopeContinuationModel.feedbackSupport (m:ScopeContinuationModel):数 曰
+  ScopeContinuationModel.rec (函 (_:ScopeContinuationModel)=>数) (函 (b d f:数) (_:Le d b)=>f) m。
+律 ScopeContinuationModel.support_le_base (m:ScopeContinuationModel):
+    Le (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.baseContinuation m) 证
+  确 (ScopeContinuationModel.rec (函 (x:ScopeContinuationModel)=>Le (ScopeContinuationModel.downstreamSupport x) (ScopeContinuationModel.baseContinuation x))
+    (函 (b d f:数) (h:Le d b)=>h) m)。
+定 ScopeContinuationModel.narrowContinuation (m:ScopeContinuationModel):数 曰 ScopeContinuationModel.baseContinuation m。
+定 ScopeContinuationModel.wideContinuation (m:ScopeContinuationModel):数 曰
+  加 (sub (ScopeContinuationModel.baseContinuation m) (ScopeContinuationModel.downstreamSupport m)) (ScopeContinuationModel.feedbackSupport m)。
+
+律 ScopeContinuationModel.narrowContinuation_eq (m:ScopeContinuationModel):
+    ScopeContinuationModel.narrowContinuation m = 加 (sub (ScopeContinuationModel.baseContinuation m) (ScopeContinuationModel.downstreamSupport m)) (ScopeContinuationModel.downstreamSupport m) 证
+  确 (eq_trans (eq_symm (add_sub_of_le (ScopeContinuationModel.support_le_base m))) (add_comm _ _))。
+
+律 nat_lt_of_add_lt_left_aux (a:数):凡 b c:数,Lt (加 a b) (加 a c)→Lt b c 证
+  归 a、· 入 b c h、确 h、· 入 b c h、确 (ih b c (le_of_succ_le_succ h))。
+律 nat_lt_of_add_lt_left {a b c:数} (h:Lt (加 a b) (加 a c)):Lt b c 证
+  确 (nat_lt_of_add_lt_left_aux a b c h)。
+
+律 nat_eq_of_add_eq_left_aux (a:数):凡 b c:数,加 a b = 加 a c→b = c 证
+  归 a、· 入 b c h、确 h、· 入 b c h、确 (ih b c (succ_inj h))。
+律 nat_eq_of_add_eq_left {a b c:数} (h:加 a b = 加 a c):b = c 证
+  确 (nat_eq_of_add_eq_left_aux a b c h)。
+
+律 trichotomy_core (r ds fs:数):
+    (Lt (加 r fs) (加 r ds) ↔ Lt fs ds) ∧
+    ((加 r fs = 加 r ds ↔ fs = ds) ∧
+    (Lt (加 r ds) (加 r fs) ↔ Lt ds fs)) 证
+  确 ⟨⟨nat_lt_of_add_lt_left,函 h=>add_lt_add_left h r⟩,
+      ⟨nat_eq_of_add_eq_left,congrArg (函 x=>加 r x)⟩,
+      ⟨nat_lt_of_add_lt_left,函 h=>add_lt_add_left h r⟩⟩。
+
+律 ScopeContinuationModel.continuation_trichotomy (m:ScopeContinuationModel):
+    (Lt (ScopeContinuationModel.wideContinuation m) (ScopeContinuationModel.narrowContinuation m) ↔ Lt (ScopeContinuationModel.feedbackSupport m) (ScopeContinuationModel.downstreamSupport m)) ∧
+    ((ScopeContinuationModel.wideContinuation m = ScopeContinuationModel.narrowContinuation m ↔ ScopeContinuationModel.feedbackSupport m = ScopeContinuationModel.downstreamSupport m) ∧
+    (Lt (ScopeContinuationModel.narrowContinuation m) (ScopeContinuationModel.wideContinuation m) ↔ Lt (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.feedbackSupport m))) 证
+  确 (@eq_subst.{0} 数 (函 (n:数)=>
+      (Lt (ScopeContinuationModel.wideContinuation m) n ↔ Lt (ScopeContinuationModel.feedbackSupport m) (ScopeContinuationModel.downstreamSupport m)) ∧
+      ((ScopeContinuationModel.wideContinuation m = n ↔ ScopeContinuationModel.feedbackSupport m = ScopeContinuationModel.downstreamSupport m) ∧
+      (Lt n (ScopeContinuationModel.wideContinuation m) ↔ Lt (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.feedbackSupport m))))
+    (加 (sub (ScopeContinuationModel.baseContinuation m) (ScopeContinuationModel.downstreamSupport m)) (ScopeContinuationModel.downstreamSupport m))
+    (ScopeContinuationModel.narrowContinuation m)
+    (eq_symm (ScopeContinuationModel.narrowContinuation_eq m))
+    (trichotomy_core (sub (ScopeContinuationModel.baseContinuation m) (ScopeContinuationModel.downstreamSupport m)) (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.feedbackSupport m)))。
+
+律 unbacked_support_below_narrow (m:ScopeContinuationModel) (hSupp:Lt 0 (ScopeContinuationModel.downstreamSupport m)) (hNoFb:ScopeContinuationModel.feedbackSupport m = 0):
+    Lt (ScopeContinuationModel.wideContinuation m) (ScopeContinuationModel.narrowContinuation m) 证
+  确 (iff_mpr (fstP (ScopeContinuationModel.continuation_trichotomy m)) (eq_subst (函 z=>Lt z (ScopeContinuationModel.downstreamSupport m)) (eq_symm hNoFb) hSupp))。
+
+律 support_pos_necessary_countermodel:
+    (函 (m:ScopeContinuationModel)=>~Lt 0 (ScopeContinuationModel.downstreamSupport m) ∧ (ScopeContinuationModel.feedbackSupport m = 0 ∧ ~Lt (ScopeContinuationModel.wideContinuation m) (ScopeContinuationModel.narrowContinuation m)))
+    (ScopeContinuationModel.mk 1 0 0 (Le.step 0 0 (Le.refl 0))) 证
+  确 ⟨@not_lt_zero 0,自同 0,@lt_irrefl 1⟩。
+
+律 feedback_support_exceeds_narrow (m:ScopeContinuationModel) (hFb:Lt (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.feedbackSupport m)):
+    Lt (ScopeContinuationModel.narrowContinuation m) (ScopeContinuationModel.wideContinuation m) 证
+  确 (iff_mpr (sndP (sndP (ScopeContinuationModel.continuation_trichotomy m))) hFb)。
+
+定 cumContinuation (perStep t:数):数 曰 数之归 (函 (_:数)=>数) 0 (函 (_ ih:数)=>加 ih perStep) t。
+
+律 scope_continuation_gap_aux (x y:数) (hStep:Lt x y) (t:数):Le (加 (cumContinuation x t) t) (cumContinuation y t) 证
+  归 t、· 确 (Le.refl 0)、
+  · 确 (eq_subst (函 z=>Le z (加 (cumContinuation y t) y))
+      (eq_trans (add_assoc (cumContinuation x t) t (继 x))
+        (eq_trans (congrArg (函 u=>加 (cumContinuation x t) u)
+          (eq_trans (add_succ t x) (eq_trans (congrSucc (add_comm t x)) (eq_symm (add_succ x t)))))
+          (eq_symm (add_assoc (cumContinuation x t) x (继 t)))))
+      (add_le_add ih hStep))。
+
+律 scope_continuation_gap_grows (m:ScopeContinuationModel):
+    (Lt (ScopeContinuationModel.feedbackSupport m) (ScopeContinuationModel.downstreamSupport m)→
+      凡 t:数,Le (加 (cumContinuation (ScopeContinuationModel.wideContinuation m) t) t) (cumContinuation (ScopeContinuationModel.narrowContinuation m) t)) ∧
+    (Lt (ScopeContinuationModel.downstreamSupport m) (ScopeContinuationModel.feedbackSupport m)→
+      凡 t:数,Le (加 (cumContinuation (ScopeContinuationModel.narrowContinuation m) t) t) (cumContinuation (ScopeContinuationModel.wideContinuation m) t)) 证
+  确 ⟨函 hlt t=>scope_continuation_gap_aux _ _ (iff_mpr (fstP (ScopeContinuationModel.continuation_trichotomy m)) hlt) t,
+      函 hlt t=>scope_continuation_gap_aux _ _ (iff_mpr (sndP (sndP (ScopeContinuationModel.continuation_trichotomy m))) hlt) t⟩。
+
+律 endogenous_revision_lock.{u,v,w,x} {S:Type u} {V:Type v} {Obs:Type w} {Act:Type x}
+    (sys:CoupledValueSystem.{u,v,w,x} S V Obs Act) (Narrow Wide:V→命)
+    (hDisj:凡 v:V,Narrow v→~Wide v) {s0:S} {v0:V}
+    (hClosed:凡 (v:V) (s:S),Narrow v→ReachableState sys s0 v0 s→Narrow (CoupledValueSystem.update sys v (CoupledValueSystem.obs sys s)))
+    (hInit:Narrow v0) (t:数):
+    Narrow (Prod.snd (coupledOrbit sys s0 v0 t)) ∧ ~Wide (Prod.snd (coupledOrbit sys s0 v0 t)) 证
+  得 hKeep:凡 k:数,Narrow (Prod.snd (coupledOrbit sys s0 v0 k)) := (函 k=>
+    数之归 (函 z=>Narrow (Prod.snd (coupledOrbit sys s0 v0 z))) hInit
+      (函 m ih=>hClosed _ _ ih ⟨m,自同 _⟩) k)、
+  确 ⟨hKeep t,hDisj _ (hKeep t)⟩。
+
+// 4. 六层范围偏序阶梯 (ScopeLadder)
+型 ReachesAlong.{v} (F:Type v) (rel:F→F→命) (x:F):F→命 曰
+  refl:ReachesAlong.{v} F rel x x、
+  step (y:F) (z:F) (h:ReachesAlong.{v} F rel x y) (hr:rel y z):ReachesAlong.{v} F rel x z。
+
+域.{u,v} (Pos:Type u) (F:Type v) 曰 {
+  定 rungEmpty (_:Pos) (_:数) (_:F):命 曰 悖。
+  定 rungSelf (center:Pos→F) (p:Pos) (_:数) (f:F):命 曰 f = center p。
+  定 rungSustaining (rel:F→F→命) (center:Pos→F) (p:Pos) (_:数) (f:F):命 曰
+    ReachesAlong.{v} F rel (center p) f。
+  定 rungHorizon (rel:F→F→命) (center:Pos→F) (T:数) (p:Pos) (t:数) (f:F):命 曰
+    ReachesAlong.{v} F rel (center p) f ∨ Le t T。
+  定 rungAffected (rel:F→F→命) (center:Pos→F) (affected:Pos→数→F→命) (p:Pos) (t:数) (f:F):命 曰
+    ReachesAlong.{v} F rel (center p) f ∨ affected p t f。
+  定 rungUnrestricted (_:Pos) (_:数) (_:F):命 曰 固。
+  定 ScopeLe (s1 s2:Pos→数→F→命):命 曰 凡 (p:Pos) (t:数) (f:F),s1 p t f→s2 p t f。
+  定 ScopeLt (s1 s2:Pos→数→F→命):命 曰
+    ScopeLe Pos F s1 s2 ∧ Exists.{succ u} (函 (p:Pos)=>Exists.{1} (函 (t:数)=>Exists.{succ v} (函 (f:F)=>s2 p t f ∧ ~s1 p t f)))。
+
+  律 rung0_le_rung1 (center:Pos→F):
+      ScopeLe Pos F (rungEmpty Pos F) (rungSelf Pos F center) 证
+    入 _ _ _ h、反 h。
+  律 rung1_le_rung2 (rel:F→F→命) (center:Pos→F):
+      ScopeLe Pos F (rungSelf Pos F center) (rungSustaining Pos F rel center) 证
+    入 p _ f heq、确 (eq_subst (函 z=>ReachesAlong.{v} F rel (center p) z) (eq_symm heq) (ReachesAlong.refl F rel (center p)))。
+  律 rung2_le_rung3 (rel:F→F→命) (center:Pos→F) (T:数):
+      ScopeLe Pos F (rungSustaining Pos F rel center) (rungHorizon Pos F rel center T) 证
+    入 _ _ _ h、确 (左择 h)。
+  律 rung2_le_rung4 (rel:F→F→命) (center:Pos→F) (affected:Pos→数→F→命):
+      ScopeLe Pos F (rungSustaining Pos F rel center) (rungAffected Pos F rel center affected) 证
+    入 _ _ _ h、确 (左择 h)。
+  律 rung4_le_rung5 (rel:F→F→命) (center:Pos→F) (affected:Pos→数→F→命):
+      ScopeLe Pos F (rungAffected Pos F rel center affected) (rungUnrestricted Pos F) 证
+    入 _ _ _ _、确 固然。
+  律 rung3_le_rung5 (rel:F→F→命) (center:Pos→F) (T:数):
+      ScopeLe Pos F (rungHorizon Pos F rel center T) (rungUnrestricted Pos F) 证
+    入 _ _ _ _、确 固然。
+
+  律 affected_strictly_weaker_yet_counts_every_dependent
+      (rel:F→F→命) (center:Pos→F) (affected:Pos→数→F→命)
+      (hBystander:Exists.{succ u} (函 (p:Pos)=>Exists.{1} (函 (t:数)=>Exists.{succ v} (函 (f:F)=>~ReachesAlong.{v} F rel (center p) f ∧ ~affected p t f)))):
+      ScopeLt Pos F (rungAffected Pos F rel center affected) (rungUnrestricted Pos F) ∧
+      (凡 (p:Pos) (t:数) (f:F),affected p t f→rungAffected Pos F rel center affected p t f) 证
+    确 ⟨⟨rung4_le_rung5 Pos F rel center affected,
+        ex_elim.{succ u} hBystander (函 p hp=>ex_elim.{1} hp (函 t ht=>ex_elim.{succ v} ht (函 f hf=>
+          ⟨p,t,f,固然,函 h=>@DOr.rec (ReachesAlong.{v} F rel (center p) f) (affected p t f) (函 _=>悖) (fstP hf) (sndP hf) h⟩)))⟩,
+        函 p t f ha=>右择 ha⟩。
+}
+
+型 LadderFormation:Type 曰 actor、sustainer、downstream、bystander。
+定 ladderRel (a b:LadderFormation):命 曰 a = LadderFormation.actor ∧ b = LadderFormation.sustainer。
+定 ladderCenter (_:Unit):LadderFormation 曰 LadderFormation.actor。
+定 ladderAffected (_:Unit) (t:数) (f:LadderFormation):命 曰 f = LadderFormation.downstream ∧ Le 2 t。
+定 isLadderBad (f:LadderFormation):命 曰 LadderFormation.rec (函 (_:LadderFormation)=>命) 固 固 悖 悖 f。
+
+律 actor_ne_sustainer (h:LadderFormation.actor = LadderFormation.sustainer):悖 证
+  确 (eq_subst (LadderFormation.rec (函 (_:LadderFormation)=>命) 固 悖 悖 悖) h 固然)。
+律 reaches_ladder_iff {f:LadderFormation}:
+    ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f ↔ (f = LadderFormation.actor ∨ f = LadderFormation.sustainer) 证
+  施 并证、
+  · 入 h、确 (ReachesAlong.rec.{0} LadderFormation ladderRel LadderFormation.actor
+      (函 y _=>y = LadderFormation.actor ∨ y = LadderFormation.sustainer)
+      (左择 (自同 LadderFormation.actor)) (函 y z _ hr _=>右择 (sndP hr)) f h)、
+  · 入 h、拆 h 曰 ha | hs、
+    · 确 (eq_subst (函 z=>ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) (eq_symm ha) (ReachesAlong.refl LadderFormation ladderRel LadderFormation.actor))、
+    · 确 (eq_subst (函 z=>ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) (eq_symm hs)
+        (ReachesAlong.step LadderFormation ladderRel LadderFormation.actor LadderFormation.actor LadderFormation.sustainer (ReachesAlong.refl LadderFormation ladderRel LadderFormation.actor) ⟨自同 _,自同 _⟩))。
+
+律 ladder_not_down:~ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.downstream 证
+  入 h、拆 (iff_mp reaches_ladder_iff h) 曰 h1 | h2、
+  确 (eq_subst isLadderBad (eq_symm h1) 固然)、确 (eq_subst isLadderBad (eq_symm h2) 固然)。
+律 ladder_not_by:~ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.bystander 证
+  入 h、拆 (iff_mp reaches_ladder_iff h) 曰 h1 | h2、
+  确 (eq_subst isLadderBad (eq_symm h1) 固然)、确 (eq_subst isLadderBad (eq_symm h2) 固然)。
+律 by_ne_down (h:LadderFormation.bystander = LadderFormation.downstream):悖 证
+  确 (eq_subst (LadderFormation.rec (函 (_:LadderFormation)=>命) 悖 悖 悖 固) h 固然)。
+
+律 or_elim_not {A B:命} (na:~A) (nb:~B) (h:A∨B):悖 证 拆 h 曰 a | b、确 (na a)、确 (nb b)。
+律 ladderAffected_not_by (t:数) (h:ladderAffected Unit.unit t LadderFormation.bystander):悖 证
+  确 (by_ne_down (fstP h))。
+律 not_le_2_1 (h:Le 2 1):悖 证 确 (@not_succ_le_self 1 h)。
+
+律 scope_ladder_strict_separations:
+    ScopeLt.{0,0} Unit LadderFormation (rungEmpty.{0,0} Unit LadderFormation) (rungSelf.{0,0} Unit LadderFormation ladderCenter) ∧
+    (ScopeLt.{0,0} Unit LadderFormation (rungSelf.{0,0} Unit LadderFormation ladderCenter) (rungSustaining.{0,0} Unit LadderFormation ladderRel ladderCenter) ∧
+    (ScopeLt.{0,0} Unit LadderFormation (rungSustaining.{0,0} Unit LadderFormation ladderRel ladderCenter) (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1) ∧
+    (ScopeLt.{0,0} Unit LadderFormation (rungSustaining.{0,0} Unit LadderFormation ladderRel ladderCenter) (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+    (ScopeLt.{0,0} Unit LadderFormation (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1) (rungUnrestricted.{0,0} Unit LadderFormation) ∧
+    (ScopeLt.{0,0} Unit LadderFormation (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected) (rungUnrestricted.{0,0} Unit LadderFormation) ∧
+    (~ScopeLe.{0,0} Unit LadderFormation (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1) (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+     ~ScopeLe.{0,0} Unit LadderFormation (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected) (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1))))))) 证
+  确 ⟨⟨rung0_le_rung1 Unit LadderFormation ladderCenter,Unit.unit,0,LadderFormation.actor,自同 _,函 (h:悖)=>h⟩,
+      ⟨rung1_le_rung2 Unit LadderFormation ladderRel ladderCenter,Unit.unit,0,LadderFormation.sustainer,
+        ReachesAlong.step LadderFormation ladderRel LadderFormation.actor LadderFormation.actor LadderFormation.sustainer (ReachesAlong.refl LadderFormation ladderRel LadderFormation.actor) ⟨自同 _,自同 _⟩,
+        函 (h:LadderFormation.sustainer = LadderFormation.actor)=>actor_ne_sustainer (eq_symm h)⟩,
+      ⟨rung2_le_rung3 Unit LadderFormation ladderRel ladderCenter 1,Unit.unit,0,LadderFormation.bystander,右择 (zero_le 1),ladder_not_by⟩,
+      ⟨rung2_le_rung4 Unit LadderFormation ladderRel ladderCenter ladderAffected,Unit.unit,2,LadderFormation.downstream,右择 ⟨自同 _,Le.refl 2⟩,ladder_not_down⟩,
+      ⟨rung3_le_rung5 Unit LadderFormation ladderRel ladderCenter 1,Unit.unit,2,LadderFormation.bystander,固然,
+        or_elim_not ladder_not_by not_le_2_1⟩,
+      ⟨rung4_le_rung5 Unit LadderFormation ladderRel ladderCenter ladderAffected,Unit.unit,2,LadderFormation.bystander,固然,
+        or_elim_not ladder_not_by (ladderAffected_not_by 2)⟩,
+      (函 (hle:ScopeLe.{0,0} Unit LadderFormation (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1) (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected))=>
+        or_elim_not ladder_not_by (ladderAffected_not_by 0) (hle Unit.unit 0 LadderFormation.bystander (右择 (zero_le 1)))),
+      (函 (hle:ScopeLe.{0,0} Unit LadderFormation (rungAffected.{0,0} Unit LadderFormation ladderRel ladderCenter ladderAffected) (rungHorizon.{0,0} Unit LadderFormation ladderRel ladderCenter 1))=>
+        or_elim_not ladder_not_down not_le_2_1 (hle Unit.unit 2 LadderFormation.downstream (右择 ⟨自同 _,Le.refl 2⟩)))⟩。
+
+// 总束律
+律 EvaluativeIndependenceLower_all (P:命) (h:P):P 证
+  确 (令 t2 := hObs_necessary_countermodel;
+      令 t3 := @coupled_obs_only_cannot_save_both_worlds.{0}; 令 t4 := value_sensitive_coupled_policy_witness;
+      令 t5 := @refined_obs_admits_coupled_protector.{0};
+      令 t10 := unbacked_support_below_narrow; 令 t11 := support_pos_necessary_countermodel;
+      令 t12 := feedback_support_exceeds_narrow; 令 t13 := scope_continuation_gap_grows;
+      令 t14 := @endogenous_revision_lock.{0,0,0,0};
+      令 t21 := @affected_strictly_weaker_yet_counts_every_dependent.{0,0};
+      令 t22 := @reaches_ladder_iff; 令 t23 := scope_ladder_strict_separations;
+      h)。

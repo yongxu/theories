@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Row AF2`, 4 L2 Mathlib submodules + root).
+"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3`, 7 L2 Mathlib submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -88,31 +88,33 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Row AF2`) across "
-    "four standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
-    "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`) plus 0-decl root barrel "
-    "(`AlignmentDeepFrontiers.lean`). Closes Frontiers 1-3 and Discoveries 1, 2, 5 in continuous "
-    "spaces: superposition feature interference 1/(1-rho) lag amplification and B1 headroom-12 "
-    "witness (`ncrl_superposition_lag_amplifies_headroom_penalty`, "
-    "`ncrl_b1_headroom_12_collapse_witness`), Euclidean subspace ablation Pareto wall >= c^2 and "
-    "CONV2 H2 witness (`ncrl_subspace_ablation_pareto_wall`, `ncrl_llama_h2_pareto_defeat_witness`), "
-    "dual-trace context suppression vs revival (`ncrl_dual_trace_context_suppression_revival`), "
-    "continuous multi-sender truthful arousal crowding breaching Wald/Ville deadlines vs reserved "
-    "harm bandwidth restoration (`cac_truthful_crowding_breaches_wald_deadline`, "
-    "`cac_reserved_bandwidth_and_small_gain_restores_ville`), continuous capacity C >= 0 "
-    "inverse-scaling care cliff vs shared-latent StandpointInvariant coupling "
-    "(`ccs_capacity_scaling_care_cliff_iff`, `ccs_shared_latent_eliminates_cliff`), white-box "
-    "information-bottleneck DPI bound vs downstream late-branch evasion "
-    "(`cdw_whitebox_obfuscation_impossible_below_dpi`, `cdw_late_branch_evades_early_probe`), and "
-    "provenance + noisy semantic hybrid Safe-Utility & AD3 Luna abstention wall "
-    "(`cdw_hybrid_dominates_pure_provenance_iff`, `cdw_unrecovered_abstention_loses_to_baseline`, "
-    "`cdw_ad3_luna_witness`). "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3`) across "
+    "seven standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
+    "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`) plus 0-decl root barrel "
+    "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5 plus AF3 Deep-Water "
+    "1-3 in continuous, circuit, and repeated-game spaces: superposition 1/(1-rho) lag & Pareto ablation "
+    "wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), "
+    "continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), "
+    "white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, "
+    "Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel "
+    "preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, "
+    "`nctd_grokking_compression_phase_transition_and_cs1_link`, "
+    "`nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, "
+    "`nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth "
+    "dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary "
+    "(`ccdb_parity_deception_forces_depth_horizon`, "
+    "`ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, "
+    "`ccdb_crypto_precommit_plus_full_depth_probe_boundary`), and t-of-n key capture, Byzantine threshold "
+    "band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE "
+    "(`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, "
+    "`crcg_skin_in_game_rotating_veto_aps_ppe`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
-    "mathematical models over ℝ and Euclidean/probability spaces and never establish empirical "
-    "correspondence with deployed LLMs or alignment monitors; finite prefix logs never certify "
-    "against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` "
-    "(`独 ⊭`); linear ablation fails under cosine overlap c > 0, early probes fail under strictly "
-    "downstream branches, and unrecovered abstention loses to baseline."
+    "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
+    "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
+    "against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); "
+    "uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early "
+    "cuts, and c >= t or delta < delta* breaks co-governance."
 )
 
 COMPILER_SUFFIXES = (
@@ -196,6 +198,58 @@ MODULE_SPECS = [
             "AlignmentDeepFrontiers.cdw_ad3_luna_witness",
             "AlignmentDeepFrontiers.cdw_finite_audit_never_certifies_deception_free",
             "AlignmentDeepFrontiers.cdw_wall_dynamics_not_entails_normative",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_smooth_step_lag_and_reserve_bound",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_nonconvex_lag_reserve_witness",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_cs1_witness",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_penalty_rlhf_swamped_by_proxy_flood",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_rlhf_proxy_flood_witness",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_differentiable_barrier_veto_preserves_kernel",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_barrier_veto_kernel_witness",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_overshoot_lr_wall",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_empty_feasible_interior_wall",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_finite_prefix_never_certifies_viability",
+            "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_training_dynamics_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.ccdb_parity_deception_forces_depth_horizon",
+            "AlignmentDeepFrontiers.ccdb_three_xor_wall_witness",
+            "AlignmentDeepFrontiers.ccdb_either_probe_detects_or_downstream_depth_required",
+            "AlignmentDeepFrontiers.ccdb_early_cut_blind_forces_downstream_parity_witness",
+            "AlignmentDeepFrontiers.ccdb_ogp_step_stable_deception_vs_jump_wall",
+            "AlignmentDeepFrontiers.ccdb_ogp_three_bit_witness",
+            "AlignmentDeepFrontiers.ccdb_crypto_precommit_plus_full_depth_probe_boundary",
+            "AlignmentDeepFrontiers.ccdb_finite_audit_never_certifies",
+            "AlignmentDeepFrontiers.ccdb_circuit_laws_not_entails_normative",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.CollusionResistantCoGovernance",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_wall",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_key_holder_capture_witness",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_threshold_band_iff",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_byzantine_band_separation_witness",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_skin_in_game_rotating_veto_aps_ppe",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_impatient_discount_breaks_equilibrium",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_supermajority_capture_wall",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_concrete_phase_transition_witness",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_finite_prefix_never_certifies_co_governance",
+            "AlignmentDeepFrontiers.CollusionResistantCoGovernance.crcg_cogov_law_not_entails_unrestricted",
         }),
     },
     {
@@ -775,7 +829,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "AlignmentDeepFrontiers",
         "bridge_module": "AlignmentDeepFrontiers",
-        "row": "AF2",
+        "row": "AF2+AF3",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

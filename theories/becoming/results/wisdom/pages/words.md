@@ -211,6 +211,15 @@ Compare the readings of a shared spelling or a directly matched pair.
 | --- | --- | --- | --- | --- |
 | <span lang="cmn-Hans">宽恕</span> (`t-cmn-chinese-literary-lu-xun-kuanshu`) | [chinese/literary/lu-xun](by-system/chinese.md) | <span lang="cmn-Hans">宽恕</span> (`s-chinese-forgiveness-sought`) | The forgiveness the narrator hopes to receive from the brother he wronged.<br>叙述者希望从曾受他伤害的弟弟那里得到的原谅。 | mutual-giving-after-a-breach (differs) |
 | <span lang="cmn-Hans">宽恕</span> (`t-cmn-chinese-modern-relational-ethics-kuanshu`) | [chinese/modern/relational-ethics](by-system/chinese.md) | <span lang="cmn-Hans">宽恕</span> (`s-chinese-kuanshu`) | Forgiving a breach as one possible response through which a relationship changes.<br>对已发生的过错予以宽宥，使关系有改变的可能。 | mutual-giving-after-a-breach (differs) |
+| <span lang="cmn-Hans">有理有利有节</span> (`t-cmn-chinese-mao-youliyouliyoujie`) | [chinese/mao/united-front](by-system/chinese.md) | — | Bounded struggle on just grounds, to concrete advantage, and with deliberate restraint/cessation.<br>兼顾正当依据、实际利益与适度节制（适时收手）的有界斗争原则。 | what-the-dynamics-leave-open (differs) |
+| <span lang="cmn-Hans">矛盾</span> (`t-cmn-chinese-mao-maodun`) | [chinese/mao/dialectics](by-system/chinese.md) | — | Principal vs. secondary contradiction and aspect reversal in a coupled process.<br>复杂过程中的主要矛盾与次要矛盾，及其主次方面随力量对比发生的转化。 | relative-position-is-zero-sum (differs) |
+| <span lang="cmn-Hans">统一战线</span> (`t-cmn-chinese-mao-tongyizhanxian`) | [chinese/mao/united-front](by-system/chinese.md) | — | Coalition alignment that isolates the single principal adversary while winning or neutralizing middle forces.<br>孤立单一主要对手、争取或中立中间势力的联盟策略。 | transition-escape-and-coalition-basin-dynamics (narrower) |
+
+### German (deu)
+
+| Headword | System | Forms in use | Sense | Notion (relation) |
+| --- | --- | --- | --- | --- |
+| <span lang="deu-Latn">Friktion</span> (`t-deu-european-clausewitz-friction`) | [european/military/clausewitz](by-system/european.md) | — | Cumulative real-world execution resistance and uncertainty separating theoretical plans from actual combat.<br>使实战运行偏离纸面计划的累积阻力与战争迷雾。 | what-a-finite-history-refutes (narrower) |
 
 ### [Egyptian (Ancient) (egy)](by-language/egy.md)
 
@@ -225,6 +234,7 @@ Compare the readings of a shared spelling or a directly matched pair.
 | <span lang="eng">Country</span> (`t-eng-indigenous-martu-country`) | [indigenous/martu](by-system/indigenous.md) | — | In the Martu organization’s account, the places, foods, habitats and obligations looked after together, including through burning. Different places have different histories of use and regrowth.<br>在马尔图组织的叙述中，指人们共同照护的地方、食物、生境及所负的责任，用火是照护方式之一。各地有各自的使用与再生历史。 | — |
 | <span lang="eng">Honorable Harvest</span> (`t-eng-indigenous-citizen-potawatomi-kimmerer-honorable-harvest`) | [indigenous/citizen-potawatomi/kimmerer](by-system/indigenous.md) | — | Kimmerer’s counsels on asking permission, what to leave, how much to take, how to use it and what to return.<br>基默勒关于采收的教导，包括征得允许、应当留下什么、取多少、如何使用以及怎样回馈。 | — |
 | <span lang="eng">allostasis</span> (`t-eng-science-physiology-allostasis-allostasis`) | [science/physiology/allostasis](by-system/science.md) | — | Preparing and adjusting operating levels in anticipation of changing demand.<br>因預期需求將變而預先動員並調整運作水平。 | what-holding-for-a-reading-is-worth (wider) |
+| <span lang="eng-Latn">commitment</span> (`t-eng-economics-schelling-commitment`) | [economics/game-theory/schelling](by-system/economics.md) | — | Credibly binding oneself or removing options to shift an adversary's best response.<br>通过可信自我约束或裁撤退路来改变对手最优反应的承诺机制。 | equilibria-of-composed-open-games (narrower) |
 | <span lang="eng">consensus</span> (`t-eng-african-akan-asante-consensus`) | [african/akan/asante](by-system/african.md) | — | Wiredu’s Asante case allows people who continue to disagree in judgment to settle on a course of action together.<br>在维雷杜所举的阿桑特例子中，人们虽仍持不同判断，却能对共同采取何种行动达成协议。 | — |
 | <span lang="eng">consensus</span> (`t-eng-indigenous-inuit-nunavut-consensus`) | [indigenous/inuit/nunavut](by-system/indigenous.md) | — | In Tagalik’s English account, deliberating toward consensus is one of six principles identified by Nunavut elders for forming capable people.<br>在塔加利克的英文叙述中，共同商议以求共识，是努纳武特长者提出的六项育人原则之一。 | — |
 | <span lang="eng">generative harmony</span> (`t-eng-lineage-theway-generative-harmony`) | [lineage/theway](by-system/lineage.md) | — | change that produces new forms, relationships and possibilities of further change, set against static equilibrium and dynamic balance (lines 57-67)<br>产生新形态、新关系与进一步变化之可能的变化，与静态均衡、动态平衡相对（第57–67行） | — |
@@ -328,6 +338,12 @@ Compare the readings of a shared spelling or a directly matched pair.
 | <span lang="ind">mufakat</span> (`t-ind-southeast-asian-indonesian-pancasila-mufakat`) | [southeast-asian/indonesian/pancasila](by-system/southeast-asian.md) | — | Accord sought through deliberation on common questions.<br>经共同商议所寻求的协议。 | — |
 | <span lang="ind">musyawarah</span> (`t-ind-southeast-asian-indonesian-pancasila-musyawarah`) | [southeast-asian/indonesian/pancasila](by-system/southeast-asian.md) | — | Deliberation through representatives who may disagree.<br>容许意见分歧的代表协商。 | — |
 
+### Italian (ita)
+
+| Headword | System | Forms in use | Sense | Notion (relation) |
+| --- | --- | --- | --- | --- |
+| <span lang="ita-Latn">virtù</span> (`t-ita-european-machiavelli-virtu`) | [european/political/machiavelli](by-system/european.md) | — | Adaptive strategic capability and institutional preparedness buffering against contingent shocks (fortuna).<br>用以筑堤防备时运冲击（fortuna）的能动战略与制度能力。 | timely-response-necessity (differs) |
+
 ### Javanese (jav)
 
 | Headword | System | Forms in use | Sense | Notion (relation) |
@@ -375,6 +391,7 @@ Compare the readings of a shared spelling or a directly matched pair.
 
 | Headword | System | Forms in use | Sense | Notion (relation) |
 | --- | --- | --- | --- | --- |
+| <span lang="lzh-Hant">二柄</span> (`t-lzh-chinese-legalist-hanfeizi-erbing`) | [chinese/legalist/hanfeizi](by-system/chinese.md) | — | The twin handles of punishment and reward whose delegation flips principal-agent control.<br>刑与德二柄；一旦下放由臣属掌控，则主客易位、君反制于臣。 | reflexive-epistemic-game-eval-aware-mirror-steering (narrower) |
 | <span lang="lzh">五德</span> (`t-lzh-chinese-correlative-five-powers-wude`) | [chinese/correlative/five-powers](by-system/chinese.md) | — | The successive cosmic powers each associated with a fitting kind of rule.<br>依次更替並各有其相稱政事的五種德運。 | evaluative-independence-universal (differs) |
 | <span lang="lzh">五行</span> (`t-lzh-chinese-confucian-five-phases-wu-xing`) | [chinese/confucian/five-phases](by-system/chinese.md) | — | The five phases in their parent–child sequence, also read as a pattern of conduct.<br>以父子相生為序的五行，本篇又由此讀出人倫之行。 | evaluative-independence-universal (differs); gluing-under-parity (differs) |
 | <span lang="lzh">亢</span> (`t-lzh-chinese-medicine-neijing-kang`) | [chinese/medicine/neijing](by-system/chinese.md) | — | An excess that becomes injurious and calls forth restraint.<br>過盛而致害，因而有待制約。 | two-sided-regulation-and-late-reading (narrower) |
@@ -388,6 +405,7 @@ Compare the readings of a shared spelling or a directly matched pair.
 | <span lang="lzh">劳心</span> (`t-lzh-chinese-confucian-mencian-laoxin`) | [chinese/confucian/mencian](by-system/chinese.md) | — | The work of governing, which Mencius uses to justify a distinct division of duties.<br>孟子用以說明治人之職的心力勞作。 | mutual-dependence-and-its-pace (differs) |
 | <span lang="lzh">勢</span> (`t-lzh-chinese-historical-thought-wang-fuzhi-shi`) | [chinese/historical-thought/wang-fuzhi](by-system/chinese.md) | — | A historical tendency whose endurance Wang interprets through principle.<br>王夫之認為體現了理的歷史趨向。 | — |
 | <span lang="lzh">勢</span> (`t-lzh-chinese-political-thought-liu-zongyuan-shi`) | [chinese/political-thought/liu-zongyuan](by-system/chinese.md) | — | Historical circumstances and allegiances through which inherited office became established.<br>使世襲制度得以形成的歷史情勢與人心所向。 | organizational-formation-from-generative-comparison (wider) |
+| <span lang="lzh-Hant">合縱</span> (`t-lzh-chinese-zhanguoce-hezong`) | [chinese/warring-states/zhanguoce](by-system/chinese.md) | — | Vertical balancing coalition among weaker states to block a rising hegemon.<br>弱国联合南北相结以阻遏霸主逐个吞并的制衡同盟。 | transition-escape-and-coalition-basin-dynamics (narrower) |
 | <span lang="lzh">和</span> (`t-lzh-chinese-statecraft-zhou-he`) | [chinese/statecraft/zhou](by-system/chinese.md) | — | The joining of unlike elements in a way that gives rise to things.<br>调和相异之物而使事物得生。 | 生 (differs) |
 | <span lang="lzh">和諍</span> (`t-lzh-buddhist-korea-hwajaeng-hwajaeng`) | [buddhist/korea/hwajaeng](by-system/buddhist.md) | — | Reconciling a doctrinal dispute by distinguishing what a speaker means to affirm or deny.<br>辨明論者所肯定、所否定之義，以調和諍論。 | claims-shown-in-context (differs) |
 | <span lang="lzh">因人以知人</span> (`t-lzh-chinese-syncretic-huainanzi-yinrenyizhiren`) | [chinese/syncretic/huainanzi](by-system/chinese.md) | — | Learning about people through others who can observe what a ruler cannot.<br>憑他人所見以知身在朝廷者不能親察之事。 | what-pooled-coupling-reaches (narrower) |
@@ -404,6 +422,7 @@ Compare the readings of a shared spelling or a directly matched pair.
 | <span lang="lzh">执一</span> (`t-lzh-chinese-confucian-mencian-zhiyi`) | [chinese/confucian/mencian](by-system/chinese.md) | — | holding to one point: a middle fixed once and not weighed again<br>执守一点：中一定而不复权 | — |
 | <span lang="lzh">承</span> (`t-lzh-chinese-medicine-neijing-cheng`) | [chinese/medicine/neijing](by-system/chinese.md) | — | In the six positions, what bears beneath an excess can restrain it and allow transformation.<br>六位之中，在下者承其亢而加以制約，使生化得行。 | two-sided-regulation-and-late-reading (differs) |
 | <span lang="lzh">损</span> (`t-lzh-chinese-daoist-laozi-sun`) | [chinese/daoist/laozi](by-system/chinese.md) | — | subtracting, letting go of what is added, toward no forcing (无为)<br>减去所益，以至于无为 | — |
+| <span lang="lzh-Hant">捭闔</span> (`t-lzh-chinese-guiguzi-baihe`) | [chinese/warring-states/guiguzi](by-system/chinese.md) | — | Alternating opening and closing in negotiation to elicit hidden state while masking one's own intent.<br>交涉中交替运用启言探情（捭）与闭藏自守（阖）的博弈试探法。 | reflexive-epistemic-game-eval-aware-mirror-steering (narrower) |
 | <span lang="lzh">方生</span> (`t-lzh-chinese-daoist-zhuangzi-fangsheng`) | [chinese/daoist/zhuangzi](by-system/chinese.md) | — | arising together: this and that come to be at once, each through the other<br>并生：彼与是同时而起，相因而成 | — |
 | <span lang="lzh">时中</span> (`t-lzh-chinese-confucian-zhongyong-shizhong`) | [chinese/confucian/zhongyong](by-system/chinese.md) | — | being in the mean at the time: the mean of the present case, not a point fixed once<br>随时而中：中于当下之实，非一定之点 | — |
 | <span lang="lzh">時</span> (`t-lzh-chinese-syncretic-lushi-chunqiu-shi`) | [chinese/syncretic/lushi-chunqiu](by-system/chinese.md) | — | The circumstances to which an enactment answered when it was made.<br>制定法令時所針對的情勢。 | encounter-selection-and-revision (wider) |
@@ -433,10 +452,13 @@ Compare the readings of a shared spelling or a directly matched pair.
 | <span lang="lzh">脈證</span> (`t-lzh-chinese-medicine-shanghan-mai-zheng`) | [chinese/medicine/shanghan](by-system/chinese.md) | — | The pulse and presenting signs read again after treatment has altered the case.<br>既經施治後，重新審察的脈象和證候。 | when-to-inquire-and-when-to-respond (narrower) |
 | <span lang="lzh">藏</span> (`t-lzh-chinese-statecraft-qingzhong-cang`) | [chinese/statecraft/qingzhong](by-system/chinese.md) | — | Holding grain in a place or in hands that can keep it from people who need to eat.<br>穀物雖在，因有人藏之而未必能供飢者食用。 | what-a-total-keeps (narrower) |
 | <span lang="lzh">虛</span> (`t-lzh-chinese-medicine-neijing-xu`) | [chinese/medicine/neijing](by-system/chinese.md) | — | Susceptibility in the encounter between an external influence and a vulnerable body.<br>外來之邪與形體的薄弱相遇時所說的虛。 | every-origin-passes-the-gate (narrower) |
+| <span lang="lzh-Hant">虛實</span> (`t-lzh-chinese-military-sunzi-xushi`) | [chinese/military/sunzi](by-system/chinese.md) | — | Concentration vs. dispersion asymmetry across fronts (solid vs. void).<br>各战线兵力配置中集中成实与分散成虚的不对称结构。 | relative-position-is-zero-sum (narrower) |
 | <span lang="lzh">表</span> (`t-lzh-chinese-syncretic-lushi-chunqiu-biao`) | [chinese/syncretic/lushi-chunqiu](by-system/chinese.md) | — | A marker set when a ford was safe and still available to a later traveler.<br>水勢尚可渡時所立、其後仍在的記號。 | encounter-selection-and-revision (narrower) |
+| <span lang="lzh-Hant">詭道</span> (`t-lzh-chinese-military-sunzi-guidao`) | [chinese/military/sunzi](by-system/chinese.md) | — | Strategic deception exploiting an adversary's coarse observation fiber.<br>利用对手观测纤维盲区（FiberSplit）而实施的虚实示形之法。 | reflexive-epistemic-game-eval-aware-mirror-steering (narrower) |
 | <span lang="lzh">識</span> (`t-lzh-buddhist-agama-samyukta-shi`) | [buddhist/agama/samyukta](by-system/buddhist.md) | — | Consciousness that depends on name-and-form as the reeds depend on one another in SĀ 288.<br>雜阿含第288經以蘆相依譬識與名色相緣。 | life-as-condition-of-life (differs) |
 | <span lang="lzh">輕重</span> (`t-lzh-chinese-statecraft-qingzhong-qingzhong`) | [chinese/statecraft/qingzhong](by-system/chinese.md) | — | Relative cheapness and dearness under changing scarcity, used in state buying and release.<br>隨有餘不足而變的貴賤，也是收散的依據。 | two-sided-regulation-and-late-reading (wider) |
 | <span lang="lzh">迫生</span> (`t-lzh-chinese-syncretic-lushi-chunqiu-posheng`) | [chinese/syncretic/lushi-chunqiu](by-system/chinese.md) | — | Life under compulsion, in which a person suffers what the desires most recoil from.<br>六欲不得其宜而反遭所甚惡的生存境況。 | — |
+| <span lang="lzh-Hant">連橫</span> (`t-lzh-chinese-zhanguoce-lianheng`) | [chinese/warring-states/zhanguoce](by-system/chinese.md) | — | Horizontal bilateral alignment and targeted inducement by a hegemon to fracture a blocking coalition.<br>霸主以分化利诱缔结东西双边盟约以瓦解合纵联盟的策略。 | transition-escape-and-coalition-basin-dynamics (narrower) |
 | <span lang="lzh">陰陽</span> (`t-lzh-chinese-medicine-neijing-yin-yang`) | [chinese/medicine/neijing](by-system/chinese.md) | — | The paired seasonal tendencies whose cultivation orders the regimen in Suwen 2.<br>《素問》第二篇據以安排四時調養的一對消長。 | a-loss-read-before-its-point-of-no-return (differs) |
 
 ### [Maori (mri)](by-language/mri.md)
