@@ -259,6 +259,262 @@ Definitions and types:
 
 </details>
 
+<a id="module-47b261a4fb7c"></a>
+
+<details>
+<summary>TransitionGluingSplit.lean — 5 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `TransitionGluingSplit.GluingSplit`, `TransitionGluingSplit.IrreversibleMonoid`, `TransitionGluingSplit.UnattainedOptimum`, `TransitionGluingSplit.AntisymmetricProbe`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionGluingSplit.gluing_finite_prefix_non_certification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean#L57) | 57 |
+| [TransitionGluingSplit.fin4_finite_prefix_non_certification_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean#L76) | 76 |
+| [TransitionGluingSplit.gluing_external_stance_unentailed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean#L96) | 96 |
+| [TransitionGluingSplit.fin4_stance_openness_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean#L104) | 104 |
+
+Definitions and types:
+
+- `inductive` [TransitionGluingSplit.ExternalStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean#L88) (L88)
+
+</details>
+
+<a id="module-5394609b659b"></a>
+
+<details>
+<summary>AntisymmetricProbe.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Enriched`, `Becoming.Kernel.FiniteCounting`, `TransitionGluingSplit.IrreversibleMonoid`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionGluingSplit.AntisymmetricProbe.paired_probe_abelian_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L96) | 96 |
+| [TransitionGluingSplit.AntisymmetricProbe.paired_probe_commutator_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L126) | 126 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3Mul_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L165) | 165 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3One_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L169) | 169 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3Mul_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L170) | 170 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3Mul_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L171) | 171 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3Inv_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L172) | 172 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3_mat2_paired_probe_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L259) | 259 |
+| [TransitionGluingSplit.AntisymmetricProbe.coarse_rigidity_coexists_with_local_sensitivity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L295) | 295 |
+| [TransitionGluingSplit.AntisymmetricProbe.s3_coarse_rigid_local_sensitive_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L446) | 446 |
+| [TransitionGluingSplit.AntisymmetricProbe.codim_one_wall_unavoidable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L477) | 477 |
+| [TransitionGluingSplit.AntisymmetricProbe.badStepOf_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L532) | 532 |
+| [TransitionGluingSplit.AntisymmetricProbe.avoid_sparse_locus_of_card_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L548) | 548 |
+| [TransitionGluingSplit.AntisymmetricProbe.OffLocusPath3.trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L585) | 585 |
+| [TransitionGluingSplit.AntisymmetricProbe.intStepUp_eq_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L602) | 602 |
+| [TransitionGluingSplit.AntisymmetricProbe.intStepDown_add_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L612) | 612 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterUp_ofNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L630) | 630 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterDown_negSucc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L634) | 634 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterDown_ofNat_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L638) | 638 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterDown_ofNat_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L642) | 642 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterDown_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L648) | 648 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterUp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L655) | 655 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterUp_negSucc_to_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L662) | 662 |
+| [TransitionGluingSplit.AntisymmetricProbe.intIterUp_negSucc_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L666) | 666 |
+| [TransitionGluingSplit.AntisymmetricProbe.int_diff_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L673) | 673 |
+| [TransitionGluingSplit.AntisymmetricProbe.walkX_off_locus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L711) | 711 |
+| [TransitionGluingSplit.AntisymmetricProbe.walkY_off_locus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L732) | 732 |
+| [TransitionGluingSplit.AntisymmetricProbe.walkZ_off_locus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L753) | 753 |
+| [TransitionGluingSplit.AntisymmetricProbe.codim_three_explicit_detour](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L777) | 777 |
+| [TransitionGluingSplit.AntisymmetricProbe.not_mem_cons_triple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L866) | 866 |
+| [TransitionGluingSplit.AntisymmetricProbe.codim_three_box_avoidance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L872) | 872 |
+
+Definitions and types:
+
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.InvolutionMonoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L59) (L59)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.AbelianTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L71) (L71)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.LinearHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L82) (L82)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.commPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L90) (L90)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.QuadCommInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L115) (L115)
+- `inductive` [TransitionGluingSplit.AntisymmetricProbe.S3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L150) (L150)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3Mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L153) (L153)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3Inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L162) (L162)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3Monoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L174) (L174)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.z2Add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L186) (L186)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.z2Abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L191) (L191)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3Sgn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L202) (L202)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3SgnHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L206) (L206)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.Mat2Int](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L213) (L213)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.mat2Mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L219) (L219)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.mat2TrSq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L226) (L226)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3Rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L231) (L231)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3TrSqDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L241) (L241)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3QuadInvariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L244) (L244)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.CoarseSensitiveSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L273) (L273)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.CoarseRigid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L281) (L281)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.LocallySensitive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L285) (L285)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.s3CoarseSensitiveWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L324) (L324)
+- `structure` [TransitionGluingSplit.AntisymmetricProbe.SignedWall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L465) (L465)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.findBadStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L491) (L491)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.findAvoidingAlt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L509) (L509)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.badStepOf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L526) (L526)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.Locus3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L570) (L570)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.GridStep3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L574) (L574)
+- `inductive` [TransitionGluingSplit.AntisymmetricProbe.OffLocusPath3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L580) (L580)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.intStepUp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L592) (L592)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.intStepDown](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L597) (L597)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.intIterUp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L622) (L622)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.intIterDown](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L626) (L626)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.decEqInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L697) (L697)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.decEqBoolTriple](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L849) (L849)
+- `def` [TransitionGluingSplit.AntisymmetricProbe.box2x2x2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean#L862) (L862)
+
+</details>
+
+<a id="module-dcae35a1139e"></a>
+
+<details>
+<summary>GluingSplit.lean — 31 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.RelSpan`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionGluingSplit.GluingSplit.stateBijection_zero_point_merging](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L58) | 58 |
+| [TransitionGluingSplit.GluingSplit.stateBijection_preserves_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L63) | 63 |
+| [TransitionGluingSplit.GluingSplit.gluing_compatible_certifies_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L107) | 107 |
+| [TransitionGluingSplit.GluingSplit.trace_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L143) | 143 |
+| [TransitionGluingSplit.GluingSplit.gluing_obstruction_forces_dissipative_debt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L152) | 152 |
+| [TransitionGluingSplit.GluingSplit.map_length_univ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L196) | 196 |
+| [TransitionGluingSplit.GluingSplit.gluing_obstruction_pooled_debt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L205) | 205 |
+| [TransitionGluingSplit.GluingSplit.gluing_obstruction_breaks_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L235) | 235 |
+| [TransitionGluingSplit.GluingSplit.state_bijection_blinds_state_readouts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L278) | 278 |
+| [TransitionGluingSplit.GluingSplit.fin4Swap13_invol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L329) | 329 |
+| [TransitionGluingSplit.GluingSplit.fin4Compat_diss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L362) | 362 |
+| [TransitionGluingSplit.GluingSplit.fin4Twisted_diss](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L377) | 377 |
+| [TransitionGluingSplit.GluingSplit.fin4_gluing_split_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L441) | 441 |
+
+Definitions and types:
+
+- `abbrev` [TransitionGluingSplit.GluingSplit.StateBijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L54) (L54)
+- `structure` [TransitionGluingSplit.GluingSplit.TransitionAtlas](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L73) (L73)
+- `structure` [TransitionGluingSplit.GluingSplit.GluedOpenSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L82) (L82)
+- `structure` [TransitionGluingSplit.GluingSplit.GluingCompatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L97) (L97)
+- `structure` [TransitionGluingSplit.GluingSplit.HasGluingObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L127) (L127)
+- `structure` [TransitionGluingSplit.GluingSplit.StateBijectivePair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L252) (L252)
+- `def` [TransitionGluingSplit.GluingSplit.GluedViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L262) (L262)
+- `inductive` [TransitionGluingSplit.GluingSplit.ChartState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L307) (L307)
+- `def` [TransitionGluingSplit.GluingSplit.fin4Storage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L316) (L316)
+- `def` [TransitionGluingSplit.GluingSplit.fin4Swap13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L323) (L323)
+- `def` [TransitionGluingSplit.GluingSplit.fin4StateBijection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L336) (L336)
+- `def` [TransitionGluingSplit.GluingSplit.fin4InChart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L343) (L343)
+- `def` [TransitionGluingSplit.GluingSplit.fin4CompatNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L348) (L348)
+- `def` [TransitionGluingSplit.GluingSplit.fin4TwistedNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L356) (L356)
+- `def` [TransitionGluingSplit.GluingSplit.fin4TwistedSeamDebt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L371) (L371)
+- `abbrev` [TransitionGluingSplit.GluingSplit.fin4CompatibleSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L386) (L386)
+- `abbrev` [TransitionGluingSplit.GluingSplit.fin4ObstructedSys](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L407) (L407)
+- `def` [TransitionGluingSplit.GluingSplit.stateLevelProfile](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean#L432) (L432)
+
+</details>
+
+<a id="module-3f61ba664275"></a>
+
+<details>
+<summary>IrreversibleMonoid.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionGluingSplit.IrreversibleMonoid.obstructed_persists_under_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L93) | 93 |
+| [TransitionGluingSplit.IrreversibleMonoid.obstructed_no_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L100) | 100 |
+| [TransitionGluingSplit.IrreversibleMonoid.reversible_slice_is_group_submonoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L111) | 111 |
+| [TransitionGluingSplit.IrreversibleMonoid.reversible_zero_defect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L135) | 135 |
+| [TransitionGluingSplit.IrreversibleMonoid.stabilization_masks_embodied_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L193) | 193 |
+| [TransitionGluingSplit.IrreversibleMonoid.z4Add_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L248) | 248 |
+| [TransitionGluingSplit.IrreversibleMonoid.z4Add_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L263) | 263 |
+| [TransitionGluingSplit.IrreversibleMonoid.z4Add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L269) | 269 |
+| [TransitionGluingSplit.IrreversibleMonoid.nat_diff_eq_of_cross](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L304) | 304 |
+| [TransitionGluingSplit.IrreversibleMonoid.fin4StabDefect_respects](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L354) | 354 |
+| [TransitionGluingSplit.IrreversibleMonoid.fin4StabEq_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L358) | 358 |
+| [TransitionGluingSplit.IrreversibleMonoid.fin4Defect_stabilization_illusion_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L398) | 398 |
+
+Definitions and types:
+
+- `structure` [TransitionGluingSplit.IrreversibleMonoid.PosScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L52) (L52)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.natPosScale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L59) (L59)
+- `structure` [TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L69) (L69)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid.Obstructed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L82) (L82)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.CommDefectMonoid.Reversible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L87) (L87)
+- `structure` [TransitionGluingSplit.IrreversibleMonoid.StabilizationExtension](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L148) (L148)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.PaddedStabEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L166) (L166)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.EmbodiedClear](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L172) (L172)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.StabilizationMasked](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L178) (L178)
+- `inductive` [TransitionGluingSplit.IrreversibleMonoid.Z4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L222) (L222)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.z4Add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L229) (L229)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.z4Neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L242) (L242)
+- `abbrev` [TransitionGluingSplit.IrreversibleMonoid.Fin4Defect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L274) (L274)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.fin4DefectComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L276) (L276)
+- `abbrev` [TransitionGluingSplit.IrreversibleMonoid.fin4DefectMonoid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L280) (L280)
+- `abbrev` [TransitionGluingSplit.IrreversibleMonoid.Fin4Stabilized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L293) (L293)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.fin4StabComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L295) (L295)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.fin4StabEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L298) (L298)
+- `def` [TransitionGluingSplit.IrreversibleMonoid.fin4StabDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L301) (L301)
+- `abbrev` [TransitionGluingSplit.IrreversibleMonoid.fin4Stabilization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean#L376) (L376)
+
+</details>
+
+<a id="module-a09e90271303"></a>
+
+<details>
+<summary>UnattainedOptimum.lean — 25 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.FiniteCounting`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [TransitionGluingSplit.UnattainedOptimum.natOrderedScale_zeroSumSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L61) | 61 |
+| [TransitionGluingSplit.UnattainedOptimum.sum_eq_zero_of_all_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L84) | 84 |
+| [TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect_eq_zero_of_zeroDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L93) | 93 |
+| [TransitionGluingSplit.UnattainedOptimum.all_zero_of_sum_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L99) | 99 |
+| [TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect_zero_iff_zeroDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L110) | 110 |
+| [TransitionGluingSplit.UnattainedOptimum.pos_sum_of_exists_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L118) | 118 |
+| [TransitionGluingSplit.UnattainedOptimum.unattained_optimum_positive_residual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L134) | 134 |
+| [TransitionGluingSplit.UnattainedOptimum.exists_listMinBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L148) | 148 |
+| [TransitionGluingSplit.UnattainedOptimum.closed_finite_minimum_positive_residual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L178) | 178 |
+| [TransitionGluingSplit.UnattainedOptimum.positive_slack_forces_strict_margin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L208) | 208 |
+| [TransitionGluingSplit.UnattainedOptimum.nat_positive_slack_lt_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L225) | 225 |
+| [TransitionGluingSplit.UnattainedOptimum.squeeze_forces_headroom_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L234) | 234 |
+| [TransitionGluingSplit.UnattainedOptimum.monotone_squeeze_reaches_breach_aux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L248) | 248 |
+| [TransitionGluingSplit.UnattainedOptimum.monotone_squeeze_reaches_breach](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L284) | 284 |
+| [TransitionGluingSplit.UnattainedOptimum.tri_no_zero_defect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L323) | 323 |
+| [TransitionGluingSplit.UnattainedOptimum.triangle_frustrated_gluing_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L346) | 346 |
+
+Definitions and types:
+
+- `def` [TransitionGluingSplit.UnattainedOptimum.ZeroSumSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L57) (L57)
+- `structure` [TransitionGluingSplit.UnattainedOptimum.DefectDecomposition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L69) (L69)
+- `def` [TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.totalDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L74) (L74)
+- `def` [TransitionGluingSplit.UnattainedOptimum.DefectDecomposition.ZeroDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L79) (L79)
+- `inductive` [TransitionGluingSplit.UnattainedOptimum.TriEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L297) (L297)
+- `def` [TransitionGluingSplit.UnattainedOptimum.boolEqNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L303) (L303)
+- `def` [TransitionGluingSplit.UnattainedOptimum.triLocalDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L311) (L311)
+- `abbrev` [TransitionGluingSplit.UnattainedOptimum.triDefectDecomp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L318) (L318)
+- `def` [TransitionGluingSplit.UnattainedOptimum.allTriStates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean#L334) (L334)
+
+</details>
+
 <a id="module-4c17755d545e"></a>
 
 <details>
