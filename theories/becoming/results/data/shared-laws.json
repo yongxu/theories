@@ -67,9 +67,9 @@
   ]
  },
  "counts": {
-  "laws": 5874,
+  "laws": 5875,
   "no_declarations": 10,
-  "outside": 1001,
+  "outside": 1002,
   "grammar": 1384,
   "balance, represented": 693,
   "anchor, not reached": 211,
@@ -11362,6 +11362,45 @@
      "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
      "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
      "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+    ],
+    "outside": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
     ]
    }
   ],
