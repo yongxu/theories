@@ -21,11 +21,13 @@ import StatisticalLearningBounds.FiniteStepSGDStability
 import StatisticalLearningBounds.NagarajanKolterWall
 import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting
 import StatisticalLearningBounds.AttentionTrainingAndICL
+import StatisticalLearningBounds.LoRATangentAndNonlinearAblation
+import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 + Row SLB6 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -105,4 +107,17 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 impo
   `Becoming.Kernel.Modal.FiberSplit` blindness wall, and two-layer causal induction-head Stage-1
   previous-token alignment, Stage-2 exact bigram copy convergence, and 1-layer bigram `FiberSplit`
   impossibility wall).
+- `StatisticalLearningBounds.LoRATangentAndNonlinearAblation` (explicit bilinear LoRA `W_0 + B A`
+  tangent space `rank ≤ 2r` & Frobenius orthogonal complement, exact GD curvature decomposition,
+  zero-init saddle wall, continuous layer balance conservation, `finrank` + Bessel rank-deficiency
+  Frobenius lower bound `≥ (k - r) σ_min²`, `k`-dim subspace & Frobenius matrix ablation Pareto
+  walls for `CONV2-H2`, Rank-1 conjunctive ablation backlash for `EX5-H2`, and 3-XOR degree-≤2
+  orthogonality + cubic `Ω(1/ε)` trap vs. depth-sufficient countermodel for `EX7-H3`/`CONV2-H3`).
+- `StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1` (anisotropic SGD noise covariance
+  `Σ` strict-saddle exponential escape vs. orthogonal-noise trapping wall, exact discrete
+  Fokker–Planck generator `O(η²)` remainder without Brownian/Itô axioms, `MeanValue` Euler defect
+  + `DiscreteGronwall` finite-horizon `L²` ODE shadowing, state-dependent discrete Chernoff–Azuma
+  & Mathlib `HasCondSubgaussianMGF` bridge, `η > 2/L` shadowing breakdown, endogenous Woodworth
+  `Q_α` ↔ `CS1` bidirectional care-cliff reversal, Lyu–Li eval-cue KKT local attractor + `FiberSplit`
+  for `EX1-LLM G1b H1`, and dual boundaries `验 ⊭` / `独 ⊭`).
 -/

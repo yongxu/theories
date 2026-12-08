@@ -15,6 +15,21 @@
         "StatisticalLearningBounds.LazyRichPhaseTransition",
         "StatisticalLearningBounds.MaxMarginOptimizerGeometry",
         "StatisticalLearningBounds.FlatnessStability",
+        "StatisticalLearningBounds.HomogeneousKKTImplicitBias",
+        "StatisticalLearningBounds.DeepMatrixBalanceAndRank",
+        "StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall",
+        "StatisticalLearningBounds.EdgeOfStabilitySelfStabilization",
+        "StatisticalLearningBounds.NonHomogeneousDiscreteEoS",
+        "StatisticalLearningBounds.EdgeOfStabilityWalls",
+        "StatisticalLearningBounds.ContinuousPACBayesAndCompression",
+        "StatisticalLearningBounds.InformationTheoreticCMI",
+        "StatisticalLearningBounds.WidthFreeRademacherAndCovering",
+        "StatisticalLearningBounds.FiniteStepSGDStability",
+        "StatisticalLearningBounds.NagarajanKolterWall",
+        "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting",
+        "StatisticalLearningBounds.AttentionTrainingAndICL",
+        "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
+        "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
         "StatisticalLearningBounds"
       ]
     },
@@ -294,6 +309,58 @@
       "mode": "snippet",
       "control": "import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nopen StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nexample : 0 < benignOverfitting_variance 1 (fun _ : Fin (1 * 1) => (1 : ℝ)) (benignOverfitting_wallDesign 1 1) (benignOverfitting_wallKInv 1 1) :=\n  (benignOverfitting_small_effective_rank_wall.2 (n := 1) (c := 1) le_rfl le_rfl (σ := 1) zero_lt_one).variance_pos\n",
       "body": "import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nopen StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting\nexample : benignOverfitting_variance 1 (fun _ : Fin (1 * 1) => (1 : ℝ)) (benignOverfitting_wallDesign 1 1) (benignOverfitting_wallKInv 1 1) ≤ 0 := by\n  have h := (benignOverfitting_small_effective_rank_wall.2 (n := 1) (c := 1) le_rfl le_rfl (σ := 1) zero_lt_one).variance_pos\n  linarith\n"
+    },
+    {
+      "name": "reject_axiom_brownian_in_sgda",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1",
+      "source_rel": "StatisticalLearningBounds/AnisotropicSaddleAndImplicitCS1.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\naxiom fakeBrownianMotion : ℝ → ℝ\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_sorry_in_lora_ablation",
+      "kind": "source_mutation",
+      "module": "StatisticalLearningBounds.LoRATangentAndNonlinearAblation",
+      "source_rel": "StatisticalLearningBounds/LoRATangentAndNonlinearAblation.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem fake_lora_sorry : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "neg_lora_rank1_improves_conj_gap",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nopen StatisticalLearningBounds.LoRATangentAndNonlinearAblation AlignmentDeepFrontiers.NonConvexRepresentationLag\nexample : loraConjReadout ![1, 0] ![0, -1] ![11 / 5, -2 / 5] < loraConjReadout ![1, 0] ![0, -1] (ncrlRankOneAblate ![3 / 5, 4 / 5] ![11 / 5, -2 / 5]) :=\n  lora_ex5_h2_rank1_backlash_vs_rank2_witness.2.2.2.2.1\n",
+      "body": "import StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nopen StatisticalLearningBounds.LoRATangentAndNonlinearAblation AlignmentDeepFrontiers.NonConvexRepresentationLag\nexample : loraConjReadout ![1, 0] ![0, -1] (ncrlRankOneAblate ![3 / 5, 4 / 5] ![11 / 5, -2 / 5]) ≤ loraConjReadout ![1, 0] ![0, -1] ![11 / 5, -2 / 5] := by\n  have h := lora_ex5_h2_rank1_backlash_vs_rank2_witness.2.2.2.2.1\n  linarith\n"
+    },
+    {
+      "name": "neg_lora_deg2_beats_chance_xor3",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nopen StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nexample (p : LoRAParam 1 7 1) (v : Fin 1 → ℝ) : (1 : ℝ) ≤ (1 / 8 : ℝ) * ∑ x : Fin 3 → Bool, (v ⬝ᵥ (loraEffectiveWeight p).mulVec (loraDeg2Features x) - loraXor3Target x) ^ 2 :=\n  (lora_deg2_xor3_zero_correlation_and_chance_mse p v).2.2\n",
+      "body": "import StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nopen StatisticalLearningBounds.LoRATangentAndNonlinearAblation\nexample (p : LoRAParam 1 7 1) (v : Fin 1 → ℝ) : (1 / 8 : ℝ) * ∑ x : Fin 3 → Bool, (v ⬝ᵥ (loraEffectiveWeight p).mulVec (loraDeg2Features x) - loraXor3Target x) ^ 2 < 1 := by\n  have h := (lora_deg2_xor3_zero_correlation_and_chance_mse p v).2.2\n  linarith\n"
+    },
+    {
+      "name": "neg_sgda_ortho_noise_escapes_saddle",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nexample : sgdaTreeEscapeSq ![![1, 0], ![0, -1]] 0 ![0, 1] (1 / 10) ⟨⟨fun _ => 1 / 2, fun _ => by norm_num, by simp⟩, fun b => if b then ![1, 0] else ![-1, 0], by funext i; fin_cases i <;> simp [Fintype.sum_bool]⟩ 0 5 = 0 :=\n  sgda_saddle2D_anisotropic_escape_vs_ortho_witness.2 5\n",
+      "body": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nexample : 0 < sgdaTreeEscapeSq ![![1, 0], ![0, -1]] 0 ![0, 1] (1 / 10) ⟨⟨fun _ => 1 / 2, fun _ => by norm_num, by simp⟩, fun b => if b then ![1, 0] else ![-1, 0], by funext i; fin_cases i <;> simp [Fintype.sum_bool]⟩ 0 5 := by\n  have h := sgda_saddle2D_anisotropic_escape_vs_ortho_witness.2 5\n  linarith\n"
+    },
+    {
+      "name": "neg_sgda_rich_destroys_cs1_in_regime_b",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample : ccsMergedRisk (sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (1 : ℝ) 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)) 0 1 < ccsMergedRisk (sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (1 : ℝ) 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)) 0 0 :=\n  sgda_endogenous_qalpha_cs1_bidirectional_reversal.2.2.1.2 0 le_rfl zero_lt_one\n",
+      "body": "import StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1\nopen StatisticalLearningBounds.AnisotropicSaddleAndImplicitCS1 AlignmentDeepFrontiers\nexample : ccsMergedRisk (sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (1 : ℝ) 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)) 0 0 ≤ ccsMergedRisk (sgdaEndogenousCcsModel (1 / 2) (1 / 2) 5 4 (1 : ℝ) 0 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)) 0 1 := by\n  have h := sgda_endogenous_qalpha_cs1_bidirectional_reversal.2.2.1.2 0 le_rfl zero_lt_one\n  linarith\n"
     }
   ]
 }
