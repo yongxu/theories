@@ -497,13 +497,13 @@ def closure(index: dict, target: str) -> list[str]:
 def resolve_common_lean_root() -> Path:
     if (LEAN_ROOT / ".lake").is_dir():
         return LEAN_ROOT
-    git_file = LEAN_ROOT.parents[3] / ".git"
+    git_file = LEAN_ROOT.parents[4] / ".git"
     if git_file.is_file():
         txt = git_file.read_text(encoding="utf-8").strip()
         if txt.startswith("gitdir:"):
             gd = Path(txt.split(":", 1)[1].strip())
             if not gd.is_absolute():
-                gd = (LEAN_ROOT.parents[3] / gd).resolve()
+                gd = (LEAN_ROOT.parents[4] / gd).resolve()
             cand = gd.parent.parent.parent / "experiments/integrated-correction/general-framework/generative-basis/lean"
             if (cand / ".lake").is_dir():
                 return cand
@@ -1314,6 +1314,8 @@ def audit_package_environment(
         if "._private." in cname or cname.startswith("_private."):
             if comp_priv_re.fullmatch(cname) is not None and not has_dr and not is_inst:
                 compiler_priv_count += 1
+            elif is_syntax and cname in allowed_syntax_sugar:
+                pass
             else:
                 declared_priv = cname in priv_reg_kinds or any(cname.startswith(p + ".") for p in priv_reg_kinds)
                 require(declared_priv, ("Private user or unclassified private constant in environment", target, cname))
@@ -1740,6 +1742,7 @@ def run_package_check(
     foundation_freeze_check: bool = False,
     allow_unreceipted_deps: bool = False,
     extra_roots: tuple[Path, ...] = (),
+    multi_root: bool = False,
     mathlib_revision: str = DEFAULT_MATHLIB_REVISION,
     toolchain: str = TOOLCHAIN,
     argv: list[str] | None = None,
@@ -1786,7 +1789,7 @@ def run_package_check(
         require(expected_p.is_file(), ("Missing package module file", mod, str(expected_p)))
         require(index.get(mod) == [expected_p], ("Module resolution mismatch", mod, [str(p) for p in index.get(mod, [])]))
 
-    order = package_closure(index, target)
+    order = package_closure(index, pkg_modules if multi_root else target)
     for mod in pkg_modules:
         require(mod in order, ("Package module missing from import closure", mod))
 
@@ -1856,7 +1859,9 @@ def run_package_check(
         "seconds": {},
     }
     try:
-        require(target not in package_closure(index, core.CORE), "the core imports the target module")
+        core_cl = package_closure(index, core.CORE)
+        for mod in (pkg_modules if multi_root else [target]):
+            require(mod not in core_cl, "the core imports the target module")
         if foundation_freeze_check:
             freeze = core.audit_support.read_foundation_freeze()
             tier_a = (next((b for b in freeze.get("freeze_bar", []) if b.get("id") == "bar_3_three_tier_contracts"), {})).get("tier_a", {})

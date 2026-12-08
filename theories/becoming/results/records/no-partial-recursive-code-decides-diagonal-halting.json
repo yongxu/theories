@@ -246,21 +246,9 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
-      "role": "receipt",
-      "sha256": "f3f5e2697f203684fd4f87f651e6dcd17217047d2d959b880f4e80cd286ac639",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "906854689b3becfa98079b48c59ade8540b2fd1973fa5a359d6564b9ee22f74d",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
-      "role": "receipt",
-      "sha256": "1c4ac4f4b12f24b42966abf4e3f202c54daa987a00241fc740a7d363c178395d",
+      "sha256": "f0d92902871df36fb7d57f7ce989751e2744524d1bfd09b54656adfefc2bb687",
       "declarations": []
     }
   ],
@@ -288,7 +276,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovHalting.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-halting-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "sha256_pointer": "/source_sha256/KolmogorovHalting",
       "success_pointer": "/status",
       "success_value": "passed"
@@ -302,7 +290,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/KolmogorovPairing.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "sha256_pointer": "/source_sha256/KolmogorovPairing",
       "success_pointer": "/status",
       "success_value": "passed"

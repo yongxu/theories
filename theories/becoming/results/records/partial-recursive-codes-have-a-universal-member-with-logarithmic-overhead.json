@@ -211,7 +211,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "906854689b3becfa98079b48c59ade8540b2fd1973fa5a359d6564b9ee22f74d",
+      "sha256": "f0d92902871df36fb7d57f7ce989751e2744524d1bfd09b54656adfefc2bb687",
       "declarations": []
     }
   ],

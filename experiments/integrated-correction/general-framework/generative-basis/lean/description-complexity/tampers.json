@@ -1,0 +1,62 @@
+{
+  "target": "KolmogorovCodes",
+  "cases": [
+    {
+      "name": "reject_sorry_in_kolmogorov_codes",
+      "kind": "source_mutation",
+      "module": "KolmogorovCodes",
+      "source_rel": "KolmogorovCodes.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_unequal_words_equal",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import KolmogorovCodes\n#check @KolmogorovCodes.word_inj_of_le\n",
+      "body": "import KolmogorovCodes\nexample : (0 : ℕ) = 1 ∧ (1 : ℕ) = 0 :=\n  KolmogorovCodes.word_inj_of_le (e := 0) (w := 1) (e' := 1) (w' := 0) (by decide) (by decide)\n"
+    },
+    {
+      "name": "reject_sorry_in_kolmogorov_pairing",
+      "kind": "source_mutation",
+      "module": "KolmogorovPairing",
+      "source_rel": "KolmogorovPairing.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_chaitin_without_room_bound",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import KolmogorovPairing\n#check @KolmogorovPairing.chaitin_K_word''\n",
+      "body": "import KolmogorovPairing\nexample {U s n : ℕ} (hU : Becoming.DescriptionComplexity.Universal KolmogorovCodes.codeRun U Becoming.DescriptionPairing.word'')\n    (sound : ∀ t x, Becoming.DescriptionComplexity.Computes KolmogorovCodes.codeRun s t x → t < KolmogorovCodes.K hU x)\n    (x : ℕ) : ¬ Becoming.DescriptionComplexity.Computes KolmogorovCodes.codeRun s n x :=\n  KolmogorovPairing.chaitin_K_word'' hU sound (by decide) x\n"
+    },
+    {
+      "name": "reject_sorry_in_kolmogorov_halting",
+      "kind": "source_mutation",
+      "module": "KolmogorovHalting",
+      "source_rel": "KolmogorovHalting.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_universal_halting_decidable",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import KolmogorovHalting\n#check @KolmogorovHalting.halts_iff_dom\n",
+      "body": "import KolmogorovHalting\nexample (e x : ℕ) : Becoming.HaltingGap.Halts KolmogorovCodes.codeRun e x :=\n  (KolmogorovHalting.halts_iff_dom e x).mpr (by decide)\n"
+    }
+  ]
+}

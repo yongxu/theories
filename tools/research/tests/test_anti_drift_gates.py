@@ -370,11 +370,8 @@ GRANDFATHERED_ADMISSION_CARD_MODULES: frozenset[str] = frozenset({
     "InterconnectedBecoming",
     "InterfaceBits",
     "KolmogorovCodes",
-    "KolmogorovHalting",
-    "KolmogorovPairing",
     "LightweightRuntimeTheory",  # Pre-SK1 frozen PP7 v2 standalone receipt folded by HC-TRAIN-21 (SHA-pinned)
     "MovingFeatureCone",
-    "ProbabilisticLearning.UpdatesKeepFree",
     "ScopeOrderFormation",  # Pre-SK1 Wave-B sealed FPC7 receipt landed by HC-TRAIN-23
     "SocietalAllostasis",
     "StructuralBasis",  # Pre-SK1 sealed NDB1 receipt landed by HC-TRAIN-26 (SHA-pinned)

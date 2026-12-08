@@ -1,4 +1,5 @@
 {
+  "target": "SlowingDown",
   "cases": [
     {
       "name": "reject_sorry_in_slowing_down",
@@ -18,6 +19,25 @@
       "mode": "snippet",
       "control": "import SlowingDown\n#check @Becoming.SlowingDown.stationary_variance\n",
       "body": "import SlowingDown\nopen MeasureTheory in\nexample {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {Y E : Ω → ℝ}\n    (hY : MemLp Y 2 μ) (hE : MemLp E 2 μ)\n    (h : ProbabilityTheory.IndepFun Y E μ)\n    (hs : Var[Becoming.SlowingDown.step 1 Y E; μ] = Var[Y; μ]) :\n    Var[Y; μ] = Becoming.SlowingDown.stationaryVariance 1 Var[E; μ] :=\n  Becoming.SlowingDown.stationary_variance 1 hY hE h (by norm_num) hs\n"
+    },
+    {
+      "name": "reject_sorry_in_fold_bifurcation",
+      "kind": "source_mutation",
+      "module": "FoldBifurcation",
+      "source_rel": "FoldBifurcation.lean",
+      "check": "scan",
+      "mutation": {
+        "op": "append",
+        "text": "\ntheorem _tamper_bad : False := by sorry\n"
+      },
+      "expect_error": "Disallowed token"
+    },
+    {
+      "name": "reject_rest_past_fold",
+      "kind": "lean_negative",
+      "mode": "snippet",
+      "control": "import FoldBifurcation\n#check @Becoming.FoldBifurcation.fold_no_rest\n",
+      "body": "import FoldBifurcation\nexample : Becoming.SlowingDown.foldStep 1 (-1) 0 = 0 := by\n  rw [Becoming.FoldBifurcation.foldStep_eq]\n  norm_num\n"
     }
   ]
 }

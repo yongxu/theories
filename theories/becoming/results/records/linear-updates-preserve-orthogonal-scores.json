@@ -122,9 +122,9 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json",
       "role": "receipt",
-      "sha256": "54afa935a1072a3d568c16f2c12dc3d83e7cc621eae62cd7eb6cc625e851f340"
+      "sha256": "9f1737d7537ed0ea9584ccf6dfbf1d691cbd609c80405aa99b48310ab91d3c01"
     },
     {
       "path": "theories/becoming/chapters/07-SIGNIFICANCE.md",
@@ -135,7 +135,7 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/UpdatesKeepFree.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/updates-keep-free-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json",
       "sha256_pointer": "/source_sha256/ProbabilisticLearning.UpdatesKeepFree",
       "success_pointer": "/status",
       "success_value": "passed"

@@ -141,9 +141,9 @@
       "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json",
       "role": "receipt",
-      "sha256": "ce5da9ff427bb7d208315cb2eb1597c358de52dc1b793ba8f34925b91a8de154"
+      "sha256": "9f1737d7537ed0ea9584ccf6dfbf1d691cbd609c80405aa99b48310ab91d3c01"
     },
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
@@ -168,7 +168,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/ProbabilisticLearning/Agnostic.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/agnostic-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/probabilistic-learning/probabilistic-learning-verification.json",
       "sha256_pointer": "/source_sha256/ProbabilisticLearning.Agnostic",
       "success_pointer": "/status",
       "success_value": "passed"

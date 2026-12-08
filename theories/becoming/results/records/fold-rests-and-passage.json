@@ -167,16 +167,16 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
       "role": "receipt",
-      "sha256": "99ca7a95fce0678bc0dc34742ef99bde3228a52caea31368e627aa39ece3836c",
+      "sha256": "ba768a6834effb045855e56247de1dccd1ca85dc5cc83f73841fe8f4b259aa73",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/FoldBifurcation.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/fold-bifurcation-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/warning/slowing-down-verification.json",
       "sha256_pointer": "/source_sha256/FoldBifurcation",
       "success_pointer": "/status",
       "success_value": "passed"

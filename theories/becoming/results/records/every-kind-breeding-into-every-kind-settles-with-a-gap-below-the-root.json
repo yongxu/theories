@@ -286,21 +286,9 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
-      "role": "receipt",
-      "sha256": "67a85fe49d255b9806602f52f69d70d49ecbc16f691ec273c09baedd12e519ed",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
-      "role": "receipt",
-      "sha256": "cdb8fb65f693ea2b0756d8723dac3c17dc2a46f839fad524598f981037386f83",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "d1cde74576afda3c4776945f5eecb01b0b3125d01f4b75dbfe406e1737e720a9",
+      "sha256": "12b1531053c54fea4d6d14e4eff8b0c3e620484c42073b5dabe7f1e564f442c6",
       "declarations": []
     },
     {
@@ -338,14 +326,14 @@
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/PerronGap.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-gap-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "sha256_pointer": "/source_sha256/Representation.PerronGap",
       "success_pointer": "/status",
       "success_value": "passed"
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/Representation/Perron.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/perron-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "sha256_pointer": "/source_sha256/Representation.Perron",
       "success_pointer": "/status",
       "success_value": "passed"
