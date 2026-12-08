@@ -647,12 +647,27 @@ fn wen6_w2_domain_poly_and_anon_ctor_in_goal() {
     let (nested_bundle, _) = decode_dcert(&nested_bytes, &mut KernelBudget::default()).unwrap();
     assert!(nested_bundle.root_id >= 40);
 
-    // Domain universe parameter `u` must not leak out of scoped `域.{u} ... 曰 { ... }`
-    let leak_u = encode_goal_bundle(
-        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 (函 x=>自同)。",
+    // Domain universe/binder isolation & WEN8 auto-universe rule:
+    // - No-`.{...}` `律 outer (A:Type u)` auto-generalizes `u` cleanly in WEN8.
+    // - Explicit universe list `律 outer.{v} (A:Type u)` or leaked scoped binder `(x:S)` must STILL reject!
+    let auto_u_ok = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 自同。",
+    )
+    .expect("no-.{...} declaration should auto-generalize u in WEN8");
+    let (auto_u_bundle, _) = decode_dcert(&auto_u_ok, &mut KernelBudget::default()).unwrap();
+    assert!(auto_u_bundle.root_id >= 40);
+
+    let leak_u_explicit = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer.{v} (A:Type u):A=A 证 确 (函 x=>自同)。",
     )
     .unwrap_err();
-    assert_eq!(leak_u.code, "E-ELAB-UNKNOWN-IDENT");
+    assert_eq!(leak_u_explicit.code, "E-ELAB-UNKNOWN-IDENT");
+
+    let leak_binder = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer2 (x:S):x=x 证 确 自同。",
+    )
+    .unwrap_err();
+    assert_eq!(leak_binder.code, "E-ELAB-UNKNOWN-IDENT");
 }
 
 #[test]
@@ -812,4 +827,78 @@ import base;
     .unwrap_err();
     assert_eq!(err, KernelError::CertRootGoalMismatch);
     assert_eq!(err.code(), "E-CERT-ROOT-MISMATCH");
+}
+
+#[test]
+fn wen8_goal_b0_implicit_universes_and_graph() {
+    use daoli_goal::{encode_goal_graph, USER_ID_FLOOR};
+    use std::collections::BTreeMap;
+
+    // 1. Implicit universes + `境`/`凡`/`或`/`则`/`而`(Prop ∧ & Type Prod)/`不` + unsplit `不透明`/`不通`/`而且`
+    let src = r#"
+序。
+构 Prod {X : Type u} {Y : Type v} : Type (max u v) 曰 fst : X、snd : Y。
+境 (A : Type u) (B : Type v) (不通 : A 则 命) (而且 : A 则 B 则 命) 曰 {
+  不透明 定 虚态 (a : A) : 命 曰 不 (不通 a)。
+  定 护态 (a : A) (b : B) : 命 曰 不 (不通 a) 而 (而且 a b 或 不 (不通 a))。
+  定 配对 (a : A) (b : B) : A 而 B 曰 ⟨a, b⟩。
+  律 护律 (a : A) (b : B) (h : 护态 a b) : 护态 a b 证 { 确 h };
+}
+"#;
+    let bytes = encode_goal_bundle(src).expect("WEN8 B0 single-module goal bundle");
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= USER_ID_FLOOR);
+
+    // 2. Multi-module goal graph using `境` + implicit universes + `则`/`而`/`不`
+    let mut mods = BTreeMap::new();
+    mods.insert(
+        "Core".to_string(),
+        "序。\n境 (S : Type u) (P : S 则 命) 曰 { 定 守 (x : S) : 命 曰 P x 而 不 (P x)。 }".to_string(),
+    );
+    mods.insert(
+        "Main".to_string(),
+        "引 Core;\n律 终守 (S : Type u) (P : S 则 命) (x : S) (h : 守 S P x) : 守 S P x 证 { 确 h };"
+            .to_string(),
+    );
+    let gbytes = encode_goal_graph("Main", &mods).expect("WEN8 B0 multi-module goal graph");
+    let (gbundle, _) = decode_dcert(&gbytes, &mut KernelBudget::default()).unwrap();
+    assert!(gbundle.root_id >= USER_ID_FLOOR);
+
+    // 3. Negative: bare `当` rejected & explicit `.{v}` with unbound `u` rejected
+    let dang_err = encode_goal_bundle("序。\n律 禁当 (P : 命) : 当 证 { 自反 };").unwrap_err();
+    assert_eq!(dang_err.code, "E-ELAB-SYNTAX");
+    assert!(dang_err.detail.contains("unsplit"));
+
+    let explicit_u_err =
+        encode_goal_bundle("序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };").unwrap_err();
+    assert_eq!(explicit_u_err.code, "E-ELAB-UNKNOWN-IDENT");
+}
+
+#[test]
+fn wen8_goal_showcase_essays_compile() {
+    use daoli_goal::{encode_goal_graph, USER_ID_FLOOR};
+    use std::collections::BTreeMap;
+
+    let suxu = include_str!("../../../wen-core/素序.wen");
+    let essays = [
+        ("验界简篇", include_str!("../../../wen-ideal/篇章/验界简篇.wen")),
+        ("观盲简篇", include_str!("../../../wen-ideal/篇章/观盲简篇.wen")),
+        ("存耗简篇", include_str!("../../../wen-ideal/篇章/存耗简篇.wen")),
+        ("合阻简篇", include_str!("../../../wen-ideal/篇章/合阻简篇.wen")),
+        ("展开简篇", include_str!("../../../wen-ideal/篇章/展开简篇.wen")),
+    ];
+    let mut errs = Vec::new();
+    for (name, src) in essays {
+        let mut mods = BTreeMap::new();
+        mods.insert(String::from("素序"), String::from(suxu));
+        mods.insert(String::from(name), String::from(src));
+        match encode_goal_graph(name, &mods) {
+            Ok(gbytes) => {
+                let (gbundle, _) = decode_dcert(&gbytes, &mut KernelBudget::default()).unwrap();
+                assert!(gbundle.root_id >= USER_ID_FLOOR, "{} root_id", name);
+            }
+            Err(e) => errs.push(format!("{}: {} ({})", name, e.code, e.detail)),
+        }
+    }
+    assert!(errs.is_empty(), "daoli-goal failures: {:?}", errs);
 }

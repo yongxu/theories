@@ -94,12 +94,50 @@ pub struct ImportSeed {
     pub next_id_floor: ConstId,
 }
 
+/// Structured guidance slot emitted for unresolved `_` / `缺` / `如` holes (`E-OPEN-LOCUS`).
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct GuidanceLocus {
+    pub tag: &'static str,
+    pub code: &'static str,
+    pub locus: String,
+    pub expected_type: String,
+    pub probe_hint: String,
+}
+
+/// Structured `(定 | 略 | 缺)` omission & guidance summary (outside `.dcert` TCB).
+#[derive(Clone, Debug, Default, Eq, PartialEq)]
+pub struct OmissionReport {
+    pub preserved_count: usize,
+    pub safely_omitted_count: usize,
+    pub omitted_universe_params: usize,
+    pub omitted_implicit_binders: usize,
+    pub scope_binders: usize,
+    pub needs_guidance: Vec<GuidanceLocus>,
+}
+
+impl OmissionReport {
+    pub fn recompute_total(&mut self) {
+        self.safely_omitted_count =
+            self.omitted_universe_params + self.omitted_implicit_binders + self.scope_binders;
+    }
+
+    pub fn merge(&mut self, other: &OmissionReport) {
+        self.preserved_count += other.preserved_count;
+        self.omitted_universe_params += other.omitted_universe_params;
+        self.omitted_implicit_binders += other.omitted_implicit_binders;
+        self.scope_binders += other.scope_binders;
+        self.needs_guidance.extend(other.needs_guidance.iter().cloned());
+        self.recompute_total();
+    }
+}
+
 /// Result of elaborating one module (root optional for library modules).
 pub struct ModuleElab {
     pub state: ElabState,
     pub root_id: Option<ConstId>,
     pub decls: Vec<DeclInput>,
     pub tc: TcRegistry,
+    pub omission_report: OmissionReport,
 }
 
 pub struct ElabContext<'a> {
@@ -108,6 +146,10 @@ pub struct ElabContext<'a> {
     pub eff_param_names: Vec<String>,
     pub tc: TcRegistry,
     pub tc_pending: Vec<PendingInst>,
+    pub hole_metas: Vec<(u32, Option<String>)>,
+    pub open_loci: Vec<GuidanceLocus>,
+    pub omitted_universe_uses: usize,
+    pub omitted_implicit_uses: usize,
 }
 
 impl<'a> ElabContext<'a> {
@@ -122,7 +164,92 @@ impl<'a> ElabContext<'a> {
             eff_param_names,
             tc: TcRegistry::default(),
             tc_pending: Vec::new(),
+            hole_metas: Vec::new(),
+            open_loci: Vec::new(),
+            omitted_universe_uses: 0,
+            omitted_implicit_uses: 0,
         }
+    }
+
+    pub fn collect_open_loci(&self, root: &ETerm) -> Vec<GuidanceLocus> {
+        let z = eterm_zonk(&self.state.metas, root);
+        let mut live_metas = BTreeSet::new();
+        fn collect_metas(t: &ETerm, out: &mut BTreeSet<u32>) {
+            match t {
+                ETerm::Meta(id, _) => {
+                    out.insert(*id);
+                }
+                ETerm::Pi { dom, cod, .. } | ETerm::Lam { dom, body: cod, .. } => {
+                    collect_metas(dom, out);
+                    collect_metas(cod, out);
+                }
+                ETerm::App(f, a) => {
+                    collect_metas(f, out);
+                    collect_metas(a, out);
+                }
+                ETerm::Let { dom, val, body } => {
+                    collect_metas(dom, out);
+                    collect_metas(val, out);
+                    collect_metas(body, out);
+                }
+                ETerm::Sort(_) | ETerm::Var(_) | ETerm::Const(..) => {}
+            }
+        }
+        collect_metas(&z, &mut live_metas);
+
+        let mut seen = BTreeSet::new();
+        let mut out = Vec::new();
+        for (mid, label) in &self.hole_metas {
+            if !seen.insert(*mid) {
+                continue;
+            }
+            let Some(entry) = self.state.metas.get(*mid as usize) else {
+                continue;
+            };
+            if entry.solution.is_some() {
+                continue;
+            }
+            if !live_metas.contains(mid) && !live_metas.is_empty() {
+                continue;
+            }
+            let ty_z = eterm_zonk(&self.state.metas, &entry.ty);
+            let expected_type = format_eterm_brief(&self.state.env, &entry.ctx, &ty_z, 0);
+            let locus = label.clone().unwrap_or_else(|| String::from("_"));
+            out.push(GuidanceLocus {
+                tag: "缺",
+                code: "E-OPEN-LOCUS",
+                locus,
+                expected_type,
+                probe_hint: String::from("探: 补充定态假设或提供显式证项"),
+            });
+        }
+        out
+    }
+
+    pub fn collect_all_unsolved_holes(&self) -> Vec<GuidanceLocus> {
+        let mut seen = BTreeSet::new();
+        let mut out = Vec::new();
+        for (mid, label) in &self.hole_metas {
+            if !seen.insert(*mid) {
+                continue;
+            }
+            let Some(entry) = self.state.metas.get(*mid as usize) else {
+                continue;
+            };
+            if entry.solution.is_some() {
+                continue;
+            }
+            let ty_z = eterm_zonk(&self.state.metas, &entry.ty);
+            let expected_type = format_eterm_brief(&self.state.env, &entry.ctx, &ty_z, 0);
+            out.push(GuidanceLocus {
+                tag: "缺",
+                code: "E-OPEN-LOCUS",
+                locus: label.clone().unwrap_or_else(|| String::from("_")),
+                expected_type,
+                probe_hint: String::from("探: 补充定态假设或提供显式证项"),
+            });
+        }
+        out
     }
 
     /// Resolve every deferred `类` instance argument whose goal type is fully known.
@@ -1390,10 +1517,13 @@ impl<'a> ElabContext<'a> {
                 let (ty, eff) = self.infer_eterm_type(ctx, &probe, depth + 1)?;
                 Ok((t, ty, eff))
             }
-            SExpr::Hole(_) => {
+            SExpr::Hole(label) => {
                 let u = self.fresh_level_meta();
                 let ty = self.state.fresh_meta(ctx, ETerm::Sort(u), TaintEffect::clean_s1());
                 let m = self.state.fresh_meta(ctx, ty.clone(), TaintEffect::clean_s1());
+                if let ETerm::Meta(mid, _) = &m {
+                    self.hole_metas.push((*mid, label.clone()));
+                }
                 Ok((m, ty, TaintEffect::clean_s1()))
             }
             SExpr::AnonCtor(items) => self.infer_anon_ctor(ctx, items, depth + 1),
@@ -1462,9 +1592,14 @@ impl<'a> ElabContext<'a> {
                         }
                         out
                     }
-                    None => (0..decl.level_params)
-                        .map(|_| self.fresh_level_meta())
-                        .collect(),
+                    None => {
+                        if decl.level_params > 0 {
+                            self.omitted_universe_uses += decl.level_params as usize;
+                        }
+                        (0..decl.level_params)
+                            .map(|_| self.fresh_level_meta())
+                            .collect()
+                    }
                 };
                 let effs_vec = match effs {
                     Some(es) => {
@@ -1512,6 +1647,7 @@ impl<'a> ElabContext<'a> {
                             .take_while(|k| **k == BinderKind::Implicit)
                             .count();
                         let to_insert = total_leading_imp.saturating_sub(keep_implicits);
+                        self.omitted_implicit_uses += to_insert;
                         for _ in 0..to_insert {
                             let norm_ty = eterm_whnf(self.state, ctx, &cur_ty, depth + 1)?;
                             let ETerm::Pi {
@@ -1543,6 +1679,7 @@ impl<'a> ElabContext<'a> {
                         } = norm_ty
                         {
                             let inst_m = self.state.fresh_meta(ctx, *dom, dom_eff.clone());
+                            self.omitted_implicit_uses += 1;
                             if let ETerm::Meta(mid, _) = &inst_m {
                                 self.tc_pending.push(PendingInst {
                                     meta_id: *mid,
@@ -1785,16 +1922,40 @@ impl<'a> ElabContext<'a> {
                 Ok((eq_app, ETerm::prop(), l_eff.join(&r_eff)?))
             }
             SExpr::And(lhs, rhs) => {
+                let (l_t, l_ty, l_eff) = self.infer(ctx, lhs, depth + 1)?;
+                let l_ty_n = eterm_whnf(self.state, ctx, &l_ty, depth + 1)?;
+                if let ETerm::Sort(Level::Succ(ref u)) = l_ty_n {
+                    if let Some((prod_id, _)) = self.find_prod_ctor() {
+                        let (r_t, r_ty, r_eff) = self.infer(ctx, rhs, depth + 1)?;
+                        let r_ty_n = eterm_whnf(self.state, ctx, &r_ty, depth + 1)?;
+                        if let ETerm::Sort(Level::Succ(ref v)) = r_ty_n {
+                            let prod_decl = self.state.env.get(prod_id).unwrap();
+                            let lvls: Box<[Level]> = if prod_decl.level_params == 2 {
+                                vec![(**u).clone(), (**v).clone()].into_boxed_slice()
+                            } else {
+                                Box::new([])
+                            };
+                            let res_sort =
+                                ETerm::Sort(Level::Succ(Box::new(Level::Max((*u).clone(), (*v).clone()))));
+                            return Ok((
+                                mk_eterm_apps(
+                                    ETerm::Const(prod_id, lvls, Box::new([])),
+                                    vec![l_t, r_t],
+                                ),
+                                res_sort,
+                                l_eff.join(&r_eff)?,
+                            ));
+                        }
+                        return Err(ElabError::TypeMismatch(format!(
+                            "right side of `而`/`∧` after Type must also be Type, got {:?}",
+                            r_ty_n
+                        )));
+                    }
+                }
+                self.unify_with_levels(ctx, &l_ty_n, &ETerm::prop(), depth + 1)?;
                 let and_id = self
                     .find_binary_prop_ind(1, &[2])
                     .ok_or_else(|| ElabError::UnknownIdent(String::from("DAnd not in scope")))?;
-                let (l_t, l_eff) = self.check(
-                    ctx,
-                    lhs,
-                    &ETerm::prop(),
-                    &TaintEffect::s3(BTreeSet::new()),
-                    depth + 1,
-                )?;
                 let (r_t, r_eff) = self.check(
                     ctx,
                     rhs,
@@ -1964,10 +2125,13 @@ impl<'a> ElabContext<'a> {
                 )?;
                 return Ok((term, eff));
             }
-            (SExpr::Hole(_), _) => {
+            (SExpr::Hole(label), _) => {
                 let m = self
                     .state
                     .fresh_meta(ctx, norm_exp.clone(), allowed_eff.clone());
+                if let ETerm::Meta(mid, _) = &m {
+                    self.hole_metas.push((*mid, label.clone()));
+                }
                 return Ok((m, TaintEffect::clean_s1()));
             }
             (SExpr::AnonCtor(items), _) => {
@@ -2173,9 +2337,14 @@ impl<'a> ElabContext<'a> {
                 }
                 out
             }
-            None => (0..decl.level_params)
-                .map(|_| self.fresh_level_meta())
-                .collect(),
+            None => {
+                if decl.level_params > 0 {
+                    self.omitted_universe_uses += decl.level_params as usize;
+                }
+                (0..decl.level_params)
+                    .map(|_| self.fresh_level_meta())
+                    .collect()
+            }
         };
         let effs_vec = match effs {
             Some(es) => {
@@ -2331,6 +2500,7 @@ impl<'a> ElabContext<'a> {
                     break;
                 };
                 let arg_m = self.state.fresh_meta(ctx, *dom, dom_eff.clone());
+                self.omitted_implicit_uses += 1;
                 cur_term = ETerm::app(cur_term, arg_m.clone());
                 cur_ty = eterm_subst_top(&cod, &arg_m);
                 cur_eff = cur_eff.join(&dom_eff)?.join(&latent_eff)?;
@@ -2395,6 +2565,7 @@ impl<'a> ElabContext<'a> {
             })
             .unwrap_or(0);
         let to_insert = rem_imp.saturating_sub(keep_implicits);
+        self.omitted_implicit_uses += to_insert;
         for _ in 0..to_insert {
             let norm_ty = eterm_whnf(self.state, ctx, &cur_ty, depth + 1)?;
             let ETerm::Pi {
@@ -2877,24 +3048,38 @@ pub fn elaborate_module_ext(
     seed_root_id: Option<ConstId>,
     imports: Option<&ImportSeed>,
 ) -> Result<ModuleElab, ElabError> {
+    elaborate_module_ext_detailed(module, seed_env, seed_root_id, imports).map_err(|(e, _)| e)
+}
+
+/// Detailed version of [`elaborate_module_ext`] that also preserves the structured
+/// `OmissionReport` (including `E-OPEN-LOCUS` `needs_guidance` on unresolved holes).
+pub fn elaborate_module_ext_detailed(
+    module: &SModule,
+    seed_env: Option<&Env>,
+    seed_root_id: Option<ConstId>,
+    imports: Option<&ImportSeed>,
+) -> Result<ModuleElab, (ElabError, OmissionReport)> {
     let mut state = ElabState::new();
     let mut decl_inputs: Vec<DeclInput> = Vec::new();
     let mut last_value_id: Option<ConstId> = None;
     let mut tc = TcRegistry::default();
+    let mut report = OmissionReport::default();
 
     if let Some(env) = seed_env {
         // Seed vocabulary from caller-supplied goal bundle!
-        seed_from_env(&mut state, env, &mut decl_inputs)?;
+        seed_from_env(&mut state, env, &mut decl_inputs).map_err(|e| (e, report.clone()))?;
     }
     if let Some(seed) = imports {
-        apply_import_seed(&mut state, seed, &mut decl_inputs)?;
+        apply_import_seed(&mut state, seed, &mut decl_inputs).map_err(|e| (e, report.clone()))?;
         tc.merge(&seed.tc);
     }
 
     let mut initial_shadowed: BTreeSet<String> = state.name_to_id.keys().cloned().collect();
     initial_shadowed.extend(state.offers.keys().cloned());
     initial_shadowed.extend(state.readings.keys().cloned());
-    let expanded = expand_m53_decls(&module.decls, &initial_shadowed)?;
+    let (expanded, expand_report) =
+        expand_m53_decls(&module.decls, &initial_shadowed).map_err(|e| (e, report.clone()))?;
+    report.merge(&expand_report);
     let last_decl = expanded.last().cloned();
 
     for decl in &expanded {
@@ -2903,15 +3088,19 @@ pub fn elaborate_module_ext(
             SDecl::Domain { .. } | SDecl::EndDomain => {}
             SDecl::Import { module: mname, .. } => {
                 if imports.is_none() {
-                    return Err(ElabError::UnknownModule(format!(
-                        "module '{}' imported outside compile_module_graph (no module map supplied)",
-                        mname
-                    )));
+                    return Err((
+                        ElabError::UnknownModule(format!(
+                            "module '{}' imported outside compile_module_graph (no module map supplied)",
+                            mname
+                        )),
+                        report,
+                    ));
                 }
                 // Already seeded (topologically, taint-checked) by `module_graph`.
             }
             SDecl::Struct { .. } => {
-                elab_struct_projections(&mut state, &mut decl_inputs, &mut tc, decl)?;
+                elab_struct_projections(&mut state, &mut decl_inputs, &mut tc, decl)
+                    .map_err(|e| (e, report.clone()))?;
             }
             SDecl::Instance {
                 name,
@@ -2919,10 +3108,11 @@ pub fn elaborate_module_ext(
                 inst_premises,
                 ..
             } => {
-                register_instance(&state, &mut tc, name, params.len(), inst_premises)?;
+                register_instance(&state, &mut tc, name, params.len(), inst_premises)
+                    .map_err(|e| (e, report.clone()))?;
             }
             SDecl::Prelude => {
-                install_prelude(&mut state, &mut decl_inputs)?;
+                install_prelude(&mut state, &mut decl_inputs).map_err(|e| (e, report.clone()))?;
             }
             SDecl::Offer {
                 id,
@@ -2931,15 +3121,19 @@ pub fn elaborate_module_ext(
                 has_lean_anchors,
             } => {
                 if *has_lean_anchors {
-                    return Err(ElabError::OfferLeanAnchor(format!(
-                        "offer '{}' attempted to declare lean_anchor",
-                        name
-                    )));
+                    return Err((
+                        ElabError::OfferLeanAnchor(format!(
+                            "offer '{}' attempted to declare lean_anchor",
+                            name
+                        )),
+                        report,
+                    ));
                 }
                 state
                     .env
                     .metadata
-                    .register_offer(*id, name.clone(), summary.clone(), *has_lean_anchors)?;
+                    .register_offer(*id, name.clone(), summary.clone(), *has_lean_anchors)
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
                 state.offers.insert(name.clone(), (*id, summary.clone()));
             }
             SDecl::Reading { id, name, summary } => {
@@ -2959,7 +3153,7 @@ pub fn elaborate_module_ext(
                 ctors,
             } => {
                 if state.name_to_id.contains_key(name) {
-                    return Err(ElabError::DuplicateDecl(name.clone()));
+                    return Err((ElabError::DuplicateDecl(name.clone()), report));
                 }
                 let ind_id = state.alloc_id();
                 let mut ctor_ids = Vec::with_capacity(ctors.len());
@@ -2971,24 +3165,29 @@ pub fn elaborate_module_ext(
                 let mut ectx =
                     ElabContext::new(&mut state, level_params.clone(), eff_params.clone());
                 let decl_eff = match declared_eff {
-                    Some(se) => ectx.elab_eff(se)?,
+                    Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
                     None => TaintEffect::clean_s1(),
                 };
-                decl_eff.forbid_reading_u()?;
+                decl_eff.forbid_reading_u().map_err(|e| (ElabError::from(e), report.clone()))?;
 
                 // Elaborate parameter binders + inductive type signature
                 let mut p_ctx: Vec<LocalBinder> = Vec::new();
                 let mut p_terms: Vec<(SBinder, ETerm, TaintEffect)> = Vec::new();
                 for pb in params {
                     let dom_expr = pb.ty.as_ref().ok_or_else(|| {
-                        ElabError::TypeMismatch(format!(
-                            "inductive parameter '{}' requires a type",
-                            pb.name
-                        ))
+                        (
+                            ElabError::TypeMismatch(format!(
+                                "inductive parameter '{}' requires a type",
+                                pb.name
+                            )),
+                            report.clone(),
+                        )
                     })?;
-                    let (dom_t, _, _) = ectx.infer_sort(&mut p_ctx, dom_expr, 0)?;
+                    let (dom_t, _, _) = ectx
+                        .infer_sort(&mut p_ctx, dom_expr, 0)
+                        .map_err(|e| (e, report.clone()))?;
                     let dom_eff = match &pb.dom_eff {
-                        Some(se) => ectx.elab_eff(se)?,
+                        Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
                         None => TaintEffect::clean_s1(),
                     };
                     p_ctx.push(LocalBinder {
@@ -3000,7 +3199,9 @@ pub fn elaborate_module_ext(
                     });
                     p_terms.push((pb.clone(), dom_t, dom_eff));
                 }
-                let (mut ind_ty_et, _, _) = ectx.infer_sort(&mut p_ctx, ty, 0)?;
+                let (mut ind_ty_et, _, _) = ectx
+                    .infer_sort(&mut p_ctx, ty, 0)
+                    .map_err(|e| (e, report.clone()))?;
                 for (pb, dom_t, dom_eff) in p_terms.iter().rev() {
                     ind_ty_et = ETerm::Pi {
                         role: pb.role,
@@ -3010,7 +3211,7 @@ pub fn elaborate_module_ext(
                         cod: Box::new(ind_ty_et),
                     };
                 }
-                let ind_ty = ectx.finalize_eterm(&ind_ty_et)?;
+                let ind_ty = ectx.finalize_eterm(&ind_ty_et).map_err(|e| (e, report.clone()))?;
 
                 // Register temporary inductive placeholder so constructors can mention `name`!
                 // Wait: we can't call Env::add_decl yet, so we temporarily evaluate constructor types
@@ -3038,10 +3239,13 @@ pub fn elaborate_module_ext(
                     let mut field_terms = Vec::new();
                     for fb in &sc.fields {
                         let dom_expr = fb.ty.as_ref().ok_or_else(|| {
-                            ElabError::TypeMismatch(format!(
-                                "constructor field '{}' requires a type",
-                                fb.name
-                            ))
+                            (
+                                ElabError::TypeMismatch(format!(
+                                    "constructor field '{}' requires a type",
+                                    fb.name
+                                )),
+                                report.clone(),
+                            )
                         })?;
                         let (dom_t, _, _) = infer_sort_with_self(
                             &mut ectx,
@@ -3049,9 +3253,9 @@ pub fn elaborate_module_ext(
                             dom_expr,
                             Some((name, ind_id, &ind_ty_eterm, level_params.len() as u32, eff_params.len() as u32)),
                             0,
-                        )?;
+                        ).map_err(|e| (e, report.clone()))?;
                         let dom_eff = match &fb.dom_eff {
-                            Some(se) => ectx.elab_eff(se)?,
+                            Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
                             None => TaintEffect::clean_s1(),
                         };
                         c_ctx.push(LocalBinder {
@@ -3071,7 +3275,7 @@ pub fn elaborate_module_ext(
                             ret_expr,
                             Some((name, ind_id, &ind_ty_eterm, level_params.len() as u32, eff_params.len() as u32)),
                             0,
-                        )?;
+                        ).map_err(|e| (e, report.clone()))?;
                         rt
                     } else {
                         // Default: `Ind.{u...}@{e...} param_0 ... param_{np-1}`
@@ -3114,7 +3318,7 @@ pub fn elaborate_module_ext(
                         };
                     }
 
-                    let cty = ectx.finalize_eterm(&cty_et)?;
+                    let cty = ectx.finalize_eterm(&cty_et).map_err(|e| (e, report.clone()))?;
                     let full_cname = if sc.name.contains('.') {
                         sc.name.clone()
                     } else {
@@ -3129,6 +3333,10 @@ pub fn elaborate_module_ext(
                         ty: cty,
                     });
                 }
+
+                report.omitted_universe_params += ectx.omitted_universe_uses;
+                report.omitted_implicit_binders += ectx.omitted_implicit_uses;
+                report.recompute_total();
 
                 let ind_input = DeclInput::Inductive(InductiveInput {
                     id: ind_id,
@@ -3146,7 +3354,10 @@ pub fn elaborate_module_ext(
                 });
 
                 let mut kbudget = state.budget.clone();
-                state.env.add_decl(ind_input.clone(), &mut kbudget)?;
+                state
+                    .env
+                    .add_decl(ind_input.clone(), &mut kbudget)
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
                 state.budget = kbudget;
                 decl_inputs.push(ind_input);
 
@@ -3196,14 +3407,17 @@ pub fn elaborate_module_ext(
                 is_thm,
             } => {
                 if *totality == Totality::Partial {
-                    return Err(ElabError::PartialInLogical(format!(
-                        "partial declaration '{}' cannot enter logical environment",
-                        name
-                    )));
+                    return Err((
+                        ElabError::PartialInLogical(format!(
+                            "partial declaration '{}' cannot enter logical environment",
+                            name
+                        )),
+                        report,
+                    ));
                 }
                 // Allow overriding/defining the goal root if seed_root_id is supplied and name matches!
                 let decl_id = if state.name_to_id.contains_key(name) {
-                    return Err(ElabError::DuplicateDecl(name.clone()));
+                    return Err((ElabError::DuplicateDecl(name.clone()), report));
                 } else if let Some(srid) = seed_root_id {
                     if seed_env.is_some() && last_decl.as_ref() == Some(decl) {
                         srid
@@ -3218,32 +3432,44 @@ pub fn elaborate_module_ext(
                     ElabContext::new(&mut state, level_params.clone(), eff_params.clone());
                 ectx.tc = core::mem::take(&mut tc);
                 let decl_eff = match declared_eff {
-                    Some(se) => ectx.elab_eff(se)?,
+                    Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
                     None => TaintEffect::clean_s1(),
                 };
-                decl_eff.forbid_reading_u()?;
+                decl_eff
+                    .forbid_reading_u()
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
 
                 // Build parameter telescope
                 let mut p_ctx: Vec<LocalBinder> = Vec::new();
                 let mut p_terms: Vec<(SBinder, ETerm, TaintEffect)> = Vec::new();
                 for pb in params {
                     let dom_expr = pb.ty.as_ref().ok_or_else(|| {
-                        ElabError::TypeMismatch(format!(
-                            "parameter '{}' requires a type",
-                            pb.name
-                        ))
+                        (
+                            ElabError::TypeMismatch(format!(
+                                "parameter '{}' requires a type",
+                                pb.name
+                            )),
+                            report.clone(),
+                        )
                     })?;
-                    let (dom_t, _, dom_eff_inf) = ectx.infer_sort(&mut p_ctx, dom_expr, 0)?;
+                    let (dom_t, _, dom_eff_inf) = ectx
+                        .infer_sort(&mut p_ctx, dom_expr, 0)
+                        .map_err(|e| (e, report.clone()))?;
                     if !dom_eff_inf.le_taint(&decl_eff) {
-                        return Err(ElabError::TaintDrop(String::from(
-                            "parameter domain taint exceeds declaration effect",
-                        )));
+                        return Err((
+                            ElabError::TaintDrop(String::from(
+                                "parameter domain taint exceeds declaration effect",
+                            )),
+                            report,
+                        ));
                     }
                     let dom_eff = match &pb.dom_eff {
-                        Some(se) => ectx.elab_eff(se)?,
+                        Some(se) => ectx.elab_eff(se).map_err(|e| (e, report.clone()))?,
                         None => TaintEffect::clean_s1(),
                     };
-                    dom_eff.forbid_reading_u()?;
+                    dom_eff
+                        .forbid_reading_u()
+                        .map_err(|e| (ElabError::from(e), report.clone()))?;
                     p_ctx.push(LocalBinder {
                         name: pb.name.clone(),
                         role: pb.role,
@@ -3254,26 +3480,50 @@ pub fn elaborate_module_ext(
                     p_terms.push((pb.clone(), dom_t, dom_eff));
                 }
 
-                let (ret_ty_et, _, ret_eff) = ectx.infer_sort(&mut p_ctx, ty, 0)?;
+                let (ret_ty_et, _, ret_eff) = ectx
+                    .infer_sort(&mut p_ctx, ty, 0)
+                    .map_err(|e| (e, report.clone()))?;
                 if !ret_eff.le_taint(&decl_eff) {
-                    return Err(ElabError::TaintDrop(String::from(
-                        "return type taint exceeds declaration effect",
-                    )));
+                    return Err((
+                        ElabError::TaintDrop(String::from(
+                            "return type taint exceeds declaration effect",
+                        )),
+                        report,
+                    ));
                 }
 
-                let (mut body_et, body_eff) =
-                    ectx.check(&mut p_ctx, val, &ret_ty_et, &decl_eff, 0)?;
-                ectx.resolve_pending_instances()?;
+                let (mut body_et, body_eff) = match ectx.check(&mut p_ctx, val, &ret_ty_et, &decl_eff, 0) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        let loci = if !ectx.open_loci.is_empty() {
+                            core::mem::take(&mut ectx.open_loci)
+                        } else {
+                            ectx.collect_all_unsolved_holes()
+                        };
+                        if !loci.is_empty() {
+                            report.needs_guidance.extend(loci);
+                        }
+                        return Err((e, report));
+                    }
+                };
+                ectx.resolve_pending_instances()
+                    .map_err(|e| (e, report.clone()))?;
                 if !ectx.tc_pending.is_empty() {
-                    return Err(ElabError::InstanceNotFound(format!(
-                        "unresolved 类 instance argument in '{}' (class parameters not determined)",
-                        name
-                    )));
+                    return Err((
+                        ElabError::InstanceNotFound(format!(
+                            "unresolved 类 instance argument in '{}' (class parameters not determined)",
+                            name
+                        )),
+                        report,
+                    ));
                 }
                 if !body_eff.le_taint(&decl_eff) {
-                    return Err(ElabError::TaintDrop(String::from(
-                        "body taint exceeds declaration effect",
-                    )));
+                    return Err((
+                        ElabError::TaintDrop(String::from(
+                            "body taint exceeds declaration effect",
+                        )),
+                        report,
+                    ));
                 }
 
                 // Wrap parameter binders around both type and body
@@ -3282,7 +3532,9 @@ pub fn elaborate_module_ext(
                 for (pb, dom_t, dom_eff) in p_terms.iter().rev() {
                     let outer_cap = ectx.compute_outer_capture(&[], &body_et).unwrap_or_else(|_| TaintEffect::clean_s1());
                     let _ = outer_cap;
-                    let lat = cap_acc.join(dom_eff)?;
+                    let lat = cap_acc
+                        .join(dom_eff)
+                        .map_err(|e| (ElabError::from(e), report.clone()))?;
                     full_ty_et = ETerm::Pi {
                         role: pb.role,
                         dom_eff: dom_eff.clone(),
@@ -3314,12 +3566,18 @@ pub fn elaborate_module_ext(
                     for idx in (0..p_terms.len()).rev() {
                         let (pb, dom_t, dom_eff) = &p_terms[idx];
                         let outer_ctx = &p_ctx[..idx];
-                        let outer_cap = ectx.compute_outer_capture(outer_ctx, &rebuilt_body)?;
+                        let outer_cap = ectx
+                            .compute_outer_capture(outer_ctx, &rebuilt_body)
+                            .map_err(|e| (e, report.clone()))?;
                         let (_, b_eff) = {
                             let mut tmp_ctx = p_ctx[..=idx].to_vec();
-                            ectx.infer_eterm_type(&mut tmp_ctx, &rebuilt_body, 0)?
+                            ectx.infer_eterm_type(&mut tmp_ctx, &rebuilt_body, 0)
+                                .map_err(|e| (e, report.clone()))?
                         };
-                        let cap = outer_cap.join(&b_eff)?.join(&decl_eff)?;
+                        let cap = outer_cap
+                            .join(&b_eff)
+                            .and_then(|x| x.join(&decl_eff))
+                            .map_err(|e| (ElabError::from(e), report.clone()))?;
                         rebuilt_ty = ETerm::Pi {
                             role: pb.role,
                             dom_eff: dom_eff.clone(),
@@ -3339,8 +3597,25 @@ pub fn elaborate_module_ext(
                     body_et_fixed = rebuilt_body;
                 }
 
-                let final_ty = ectx.finalize_eterm(&full_ty_et_fixed)?;
-                let final_val = ectx.finalize_eterm(&body_et_fixed)?;
+                let body_loci = ectx.collect_open_loci(&body_et_fixed);
+                if !body_loci.is_empty() {
+                    let msg = format!(
+                        "E-OPEN-LOCUS: unresolved hole `{}` expects `{}`",
+                        body_loci[0].locus, body_loci[0].expected_type
+                    );
+                    report.needs_guidance.extend(body_loci);
+                    return Err((ElabError::TacticFailed(msg), report));
+                }
+
+                let final_ty = ectx
+                    .finalize_eterm(&full_ty_et_fixed)
+                    .map_err(|e| (e, report.clone()))?;
+                let final_val = ectx
+                    .finalize_eterm(&body_et_fixed)
+                    .map_err(|e| (e, report.clone()))?;
+                report.omitted_universe_params += ectx.omitted_universe_uses;
+                report.omitted_implicit_binders += ectx.omitted_implicit_uses;
+                report.recompute_total();
                 tc = core::mem::take(&mut ectx.tc);
 
                 let decl_input = if *is_thm {
@@ -3371,7 +3646,10 @@ pub fn elaborate_module_ext(
                 };
 
                 let mut kbudget = state.budget.clone();
-                state.env.add_decl(decl_input.clone(), &mut kbudget)?;
+                state
+                    .env
+                    .add_decl(decl_input.clone(), &mut kbudget)
+                    .map_err(|e| (ElabError::from(e), report.clone()))?;
                 state.budget = kbudget;
                 decl_inputs.push(decl_input);
 
@@ -3390,26 +3668,187 @@ pub fn elaborate_module_ext(
         }
     }
 
+    report.recompute_total();
     Ok(ModuleElab {
         state,
         root_id: last_value_id,
         decls: decl_inputs,
         tc,
+        omission_report: report,
     })
 }
 
-/// Desugar `域` contextual domains, implicit `其` carriers, `构`/`类` -> `Inductive` +
-/// projection marker, and `例` -> `Def` + registration marker.
+/// Desugar `域`/`境` contextual domains, implicit `其` carriers, `构`/`类` -> `Inductive` +
+/// projection marker, and `例` -> `Def` + registration marker, plus auto-generalize free
+/// universe identifiers in headers/binders and count omission metrics.
 fn expand_m53_decls(
     decls: &[SDecl],
     initial_shadowed: &BTreeSet<String>,
-) -> Result<Vec<SDecl>, ElabError> {
+) -> Result<(Vec<SDecl>, OmissionReport), ElabError> {
     let mut out = Vec::with_capacity(decls.len());
     let mut active_domains: Vec<SBinder> = Vec::new();
     let mut active_lps: Vec<String> = Vec::new();
     let mut shadowed: BTreeSet<String> = initial_shadowed.clone();
-    expand_m53_into(decls, &mut active_domains, &mut active_lps, &mut shadowed, &mut out)?;
-    Ok(out)
+    let mut report = OmissionReport::default();
+    expand_m53_into(
+        decls,
+        &mut active_domains,
+        &mut active_lps,
+        &mut shadowed,
+        &mut out,
+        &mut report,
+    )?;
+    report.recompute_total();
+    Ok((out, report))
+}
+
+fn collect_free_slevel_params_in_level(sl: &SLevel, bound: &[String], out: &mut Vec<String>) {
+    match sl {
+        SLevel::Param(p) => {
+            if !bound.contains(p) && !out.contains(p) {
+                out.push(p.clone());
+            }
+        }
+        SLevel::Succ(inner) => collect_free_slevel_params_in_level(inner, bound, out),
+        SLevel::Max(a, b) | SLevel::IMax(a, b) => {
+            collect_free_slevel_params_in_level(a, bound, out);
+            collect_free_slevel_params_in_level(b, bound, out);
+        }
+        SLevel::Zero | SLevel::Num(_) => {}
+    }
+}
+
+fn collect_free_slevel_params_in_expr(e: &SExpr, bound: &[String], out: &mut Vec<String>) {
+    match e {
+        SExpr::Sort(sl) => collect_free_slevel_params_in_level(sl, bound, out),
+        SExpr::Ident { levels, .. } => {
+            if let Some(ls) = levels {
+                for l in ls {
+                    collect_free_slevel_params_in_level(l, bound, out);
+                }
+            }
+        }
+        SExpr::NatLit(_) | SExpr::Hole(_) | SExpr::By(_) => {}
+        SExpr::AnonCtor(items) => {
+            for it in items {
+                collect_free_slevel_params_in_expr(it, bound, out);
+            }
+        }
+        SExpr::Pi { binder, cod, .. } => {
+            if let Some(t) = &binder.ty {
+                collect_free_slevel_params_in_expr(t, bound, out);
+            }
+            collect_free_slevel_params_in_expr(cod, bound, out);
+        }
+        SExpr::Lam { binder, body, .. } => {
+            if let Some(t) = &binder.ty {
+                collect_free_slevel_params_in_expr(t, bound, out);
+            }
+            collect_free_slevel_params_in_expr(body, bound, out);
+        }
+        SExpr::Let { ty, val, body, .. } => {
+            if let Some(t) = ty {
+                collect_free_slevel_params_in_expr(t, bound, out);
+            }
+            collect_free_slevel_params_in_expr(val, bound, out);
+            collect_free_slevel_params_in_expr(body, bound, out);
+        }
+        SExpr::App(a, b)
+        | SExpr::Eq(a, b)
+        | SExpr::And(a, b)
+        | SExpr::Or(a, b)
+        | SExpr::Iff(a, b)
+        | SExpr::Asc(a, b) => {
+            collect_free_slevel_params_in_expr(a, bound, out);
+            collect_free_slevel_params_in_expr(b, bound, out);
+        }
+        SExpr::Not(a) => collect_free_slevel_params_in_expr(a, bound, out),
+        SExpr::UnifyCheck { lhs, rhs, body } => {
+            collect_free_slevel_params_in_expr(lhs, bound, out);
+            collect_free_slevel_params_in_expr(rhs, bound, out);
+            collect_free_slevel_params_in_expr(body, bound, out);
+        }
+    }
+}
+
+fn collect_free_slevel_params_from_parts(
+    bound: &[String],
+    params: &[SBinder],
+    extra_exprs: &[&SExpr],
+    fields: Option<&[SBinder]>,
+    ctors: Option<&[SCtor]>,
+) -> Vec<String> {
+    let mut out = Vec::new();
+    for p in params {
+        if let Some(t) = &p.ty {
+            collect_free_slevel_params_in_expr(t, bound, &mut out);
+        }
+    }
+    for e in extra_exprs {
+        collect_free_slevel_params_in_expr(e, bound, &mut out);
+    }
+    if let Some(fs) = fields {
+        for f in fs {
+            if let Some(t) = &f.ty {
+                collect_free_slevel_params_in_expr(t, bound, &mut out);
+            }
+        }
+    }
+    if let Some(cs) = ctors {
+        for c in cs {
+            for f in &c.fields {
+                if let Some(t) = &f.ty {
+                    collect_free_slevel_params_in_expr(t, bound, &mut out);
+                }
+            }
+            if let Some(r) = &c.ret {
+                collect_free_slevel_params_in_expr(r, bound, &mut out);
+            }
+        }
+    }
+    out
+}
+
+fn format_eterm_brief(env: &Env, ctx: &[LocalBinder], t: &ETerm, depth: usize) -> String {
+    if depth > 6 {
+        return String::from("...");
+    }
+    match t {
+        ETerm::Sort(Level::Zero) => String::from("Prop"),
+        ETerm::Sort(Level::Succ(l)) if matches!(**l, Level::Zero) => String::from("Type"),
+        ETerm::Sort(_) => String::from("Sort _"),
+        ETerm::Var(i) => ctx
+            .len()
+            .checked_sub(1 + *i as usize)
+            .and_then(|idx| ctx.get(idx))
+            .map(|b| b.name.clone())
+            .unwrap_or_else(|| format!("v{}", i)),
+        ETerm::Const(cid, ..) => env
+            .get(*cid)
+            .map(|d| d.name.clone())
+            .unwrap_or_else(|| format!("#{}", cid)),
+        ETerm::Meta(id, _) => format!("?m{}", id),
+        ETerm::App(f, a) => format!(
+            "({} {})",
+            format_eterm_brief(env, ctx, f, depth + 1),
+            format_eterm_brief(env, ctx, a, depth + 1)
+        ),
+        ETerm::Pi { dom, cod, .. } => format!(
+            "{} -> {}",
+            format_eterm_brief(env, ctx, dom, depth + 1),
+            format_eterm_brief(env, ctx, cod, depth + 1)
+        ),
+        ETerm::Lam { dom, body, .. } => format!(
+            "fun (_ : {}) => {}",
+            format_eterm_brief(env, ctx, dom, depth + 1),
+            format_eterm_brief(env, ctx, body, depth + 1)
+        ),
+        ETerm::Let { val, body, .. } => format!(
+            "let _ := {}; {}",
+            format_eterm_brief(env, ctx, val, depth + 1),
+            format_eterm_brief(env, ctx, body, depth + 1)
+        ),
+    }
 }
 
 fn expand_m53_into(
@@ -3418,6 +3857,7 @@ fn expand_m53_into(
     active_lps: &mut Vec<String>,
     shadowed: &mut BTreeSet<String>,
     out: &mut Vec<SDecl>,
+    report: &mut OmissionReport,
 ) -> Result<(), ElabError> {
     let shadow_name = |active: &mut Vec<SBinder>, shad: &mut BTreeSet<String>, n: &str| {
         active.retain(|b| b.name != n);
@@ -3455,6 +3895,24 @@ fn expand_m53_into(
                         active_lps.push(lp.clone());
                     }
                 }
+                let auto_dlps = if level_params.is_empty() {
+                    collect_free_slevel_params_from_parts(
+                        active_lps,
+                        binders,
+                        &[],
+                        None,
+                        None,
+                    )
+                } else {
+                    Vec::new()
+                };
+                report.preserved_count += level_params.len();
+                report.omitted_universe_params += auto_dlps.len();
+                for lp in auto_dlps {
+                    if !active_lps.contains(&lp) {
+                        active_lps.push(lp);
+                    }
+                }
                 for b in binders {
                     if shadowed.contains(&b.name) {
                         continue;
@@ -3466,7 +3924,7 @@ fn expand_m53_into(
                     }
                 }
                 if let Some(inner) = body {
-                    expand_m53_into(inner, active_domains, active_lps, shadowed, out)?;
+                    expand_m53_into(inner, active_domains, active_lps, shadowed, out, report)?;
                     let (mut restored_doms, restored_lps) = saved_state.unwrap();
                     restored_doms.retain(|b| !shadowed.contains(&b.name));
                     *active_domains = restored_doms;
@@ -3499,7 +3957,7 @@ fn expand_m53_into(
                     None,
                     Some(ctors),
                 );
-                let combined_lps = collect_decl_domain_lps(
+                let mut combined_lps = collect_decl_domain_lps(
                     active_lps,
                     level_params,
                     &dom_prefix,
@@ -3508,6 +3966,22 @@ fn expand_m53_into(
                     None,
                     Some(ctors),
                 );
+                let auto_lps = if level_params.is_empty() {
+                    collect_free_slevel_params_from_parts(
+                        &combined_lps,
+                        params,
+                        &[ty],
+                        None,
+                        Some(ctors),
+                    )
+                } else {
+                    Vec::new()
+                };
+                report.preserved_count +=
+                    1 + level_params.len() + params.iter().filter(|b| b.kind == BinderKind::Explicit).count();
+                report.omitted_universe_params += auto_lps.len();
+                report.scope_binders += dom_prefix.len();
+                combined_lps.extend(auto_lps);
                 let mut new_params = dom_prefix;
                 new_params.extend(params.iter().cloned());
                 out.push(SDecl::Inductive {
@@ -3582,7 +4056,7 @@ fn expand_m53_into(
                     Some(fields),
                     None,
                 );
-                let combined_lps = collect_decl_domain_lps(
+                let mut combined_lps = collect_decl_domain_lps(
                     active_lps,
                     level_params,
                     &dom_prefix,
@@ -3591,6 +4065,22 @@ fn expand_m53_into(
                     Some(fields),
                     None,
                 );
+                let auto_lps = if level_params.is_empty() {
+                    collect_free_slevel_params_from_parts(
+                        &combined_lps,
+                        params,
+                        &extra,
+                        Some(fields),
+                        None,
+                    )
+                } else {
+                    Vec::new()
+                };
+                report.preserved_count +=
+                    1 + level_params.len() + params.iter().filter(|b| b.kind == BinderKind::Explicit).count();
+                report.omitted_universe_params += auto_lps.len();
+                report.scope_binders += dom_prefix.len();
+                combined_lps.extend(auto_lps);
                 let mut new_params = Vec::new();
                 if needs_qi {
                     new_params.push(SBinder {
@@ -3657,7 +4147,7 @@ fn expand_m53_into(
                     None,
                     None,
                 );
-                let combined_lps = collect_decl_domain_lps(
+                let mut combined_lps = collect_decl_domain_lps(
                     active_lps,
                     level_params,
                     &dom_prefix,
@@ -3666,6 +4156,22 @@ fn expand_m53_into(
                     None,
                     None,
                 );
+                let auto_lps = if level_params.is_empty() {
+                    collect_free_slevel_params_from_parts(
+                        &combined_lps,
+                        params,
+                        &[ty],
+                        None,
+                        None,
+                    )
+                } else {
+                    Vec::new()
+                };
+                report.preserved_count +=
+                    1 + level_params.len() + params.iter().filter(|b| b.kind == BinderKind::Explicit).count();
+                report.omitted_universe_params += auto_lps.len();
+                report.scope_binders += dom_prefix.len();
+                combined_lps.extend(auto_lps);
                 let mut new_params = dom_prefix;
                 new_params.extend(params.iter().cloned());
                 out.push(SDecl::Def {
@@ -3700,7 +4206,7 @@ fn expand_m53_into(
                     None,
                     None,
                 );
-                let combined_lps = collect_decl_domain_lps(
+                let mut combined_lps = collect_decl_domain_lps(
                     active_lps,
                     level_params,
                     &dom_prefix,
@@ -3709,6 +4215,22 @@ fn expand_m53_into(
                     None,
                     None,
                 );
+                let auto_lps = if level_params.is_empty() {
+                    collect_free_slevel_params_from_parts(
+                        &combined_lps,
+                        params,
+                        &[ty],
+                        None,
+                        None,
+                    )
+                } else {
+                    Vec::new()
+                };
+                report.preserved_count +=
+                    1 + level_params.len() + params.iter().filter(|b| b.kind == BinderKind::Explicit).count();
+                report.omitted_universe_params += auto_lps.len();
+                report.scope_binders += dom_prefix.len();
+                combined_lps.extend(auto_lps);
                 let dom_len = dom_prefix.len();
                 let mut new_params = dom_prefix;
                 new_params.extend(params.iter().cloned());

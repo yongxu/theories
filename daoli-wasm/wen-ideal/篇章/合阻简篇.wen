@@ -1,0 +1,61 @@
+引 素序;
+
+-- 合阻简篇（WEN8 Zero-Noise Showcase: Becoming.Kernel.Enriched Anti-Scalarity & Monotone Collapse）
+-- 无显式宇宙下标、无重复导引；以 `境`/`凡`/`或`/`而`/`不`/`则` 与 `推`/`化` 表述合阻反全序定理。
+
+境 {D : Type u} {C : Type v} 曰 {
+  定 TotalPreorder (le : D 则 D 则 命) : 命 曰
+    凡 (x y : D), le x y 或 le y x。
+
+  定 SafeOrder (ok : D 则 命) (le : D 则 D 则 命) : 命 曰
+    凡 (x y : D), ok y 则 le x y 则 ok x。
+
+  定 ContextDominates (ok : C 则 D 则 命) (x y : D) : 命 曰
+    凡 (c : C), ok c y 则 ok c x。
+
+  定 NestedProfiles (ok : C 则 D 则 命) : 命 曰
+    凡 (x y : D), ContextDominates ok x y 或 ContextDominates ok y x。
+
+  定 UpwardClosed (U : D 则 命) (le : D 则 D 则 命) : 命 曰
+    凡 (x y : D), U x 则 le x y 则 U y。
+
+  律 total_refutes_crossed_relations (ok : C 则 D 则 命) (le : D 则 D 则 命)
+      (ht : TotalPreorder le) (c1 c2 : C) (x y : D)
+      (hs1 : SafeOrder (ok c1) le) (hs2 : SafeOrder (ok c2) le)
+      (h1x : ok c1 x) (h1y : 不 (ok c1 y))
+      (h2y : ok c2 y) (h2x : 不 (ok c2 x)) : False 证 {
+    确 @DOr.rec (le x y) (le y x) (函 _ => False) (函 h => h2x (hs2 x y h2y h)) (函 h => h1y (hs1 y x h1x h)) (ht x y);
+  };
+
+  律 total_safe_nested_forward (ok : C 则 D 则 命) (le : D 则 D 则 命)
+      (ht : TotalPreorder le) (hs : 凡 (c : C), SafeOrder (ok c) le) :
+      NestedProfiles ok 证 {
+    入 x y;
+    确 @DOr.rec (le x y) (le y x)
+      (函 _ => ContextDominates ok x y 或 ContextDominates ok y x)
+      (函 h => DOr.inl (函 c hy => hs c x y hy h))
+      (函 h => DOr.inr (函 c hx => hs c y x hx h))
+      (ht x y);
+  };
+
+  律 upwardClosed_antitone_collapse (le : D 则 D 则 命) (U : D 则 命)
+      (hu : UpwardClosed U le) (x y : D) (hx : U x) (hle : le x y) : U y 证 {
+    确 hu x y hx hle;
+  };
+}
+
+律 Gluing_ideal_all {D : Type u} {C : Type v}
+    (ok : C 则 D 则 命) (le : D 则 D 则 命) (U : D 则 命)
+    (c1 c2 : C) (x y : D) :
+    (TotalPreorder le 则 SafeOrder (ok c1) le 则 SafeOrder (ok c2) le 则
+      ok c1 x 则 不 (ok c1 y) 则 ok c2 y 则 不 (ok c2 x) 则 False)
+    而 ((TotalPreorder le 则 (凡 (c : C), SafeOrder (ok c) le) 则 NestedProfiles ok)
+    而 (UpwardClosed U le 则 U x 则 le x y 则 U y)) 证 {
+  立;
+  入 ht hs1 hs2 h1x h1y h2y h2x;
+  确 total_refutes_crossed_relations ok le ht c1 c2 x y hs1 hs2 h1x h1y h2y h2x;
+  立;
+  确 total_safe_nested_forward ok le;
+  入 hu hx hle;
+  确 upwardClosed_antitone_collapse le U hu x y hx hle;
+};

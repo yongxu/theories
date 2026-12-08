@@ -63,6 +63,26 @@ pub fn run_tactics(
         goals = combined;
     }
 
+    let mut open_loci = ectx.collect_open_loci(&root_meta_term);
+    for g in &goals {
+        if open_loci.is_empty() {
+            open_loci.extend(ectx.collect_open_loci(&ETerm::Meta(g.meta_id, Vec::new())));
+        }
+    }
+    if open_loci.is_empty() && !ectx.hole_metas.is_empty() {
+        let all_open = ectx.collect_all_unsolved_holes();
+        if !all_open.is_empty() {
+            open_loci = all_open;
+        }
+    }
+    if !open_loci.is_empty() {
+        let msg = format!(
+            "E-OPEN-LOCUS: unresolved hole `{}` expects `{}`",
+            open_loci[0].locus, open_loci[0].expected_type
+        );
+        ectx.open_loci.extend(open_loci);
+        return Err(ElabError::TacticFailed(msg));
+    }
     if !goals.is_empty() {
         return Err(ElabError::UnsolvedGoals(goals.len()));
     }
@@ -70,6 +90,15 @@ pub fn run_tactics(
 
     let z = eterm_zonk(&ectx.state.metas, &root_meta_term);
     if crate::unify::has_unsolved_meta(&ectx.state.metas, &z) {
+        let z_loci = ectx.collect_open_loci(&z);
+        if !z_loci.is_empty() {
+            let msg = format!(
+                "E-OPEN-LOCUS: unresolved hole `{}` expects `{}`",
+                z_loci[0].locus, z_loci[0].expected_type
+            );
+            ectx.open_loci.extend(z_loci);
+            return Err(ElabError::TacticFailed(msg));
+        }
         return Err(ElabError::UnsolvedGoals(1));
     }
     let (_, eff) = ectx.infer_eterm_type(outer_ctx, &z, 0)?;
@@ -536,12 +565,67 @@ fn simp_tactic(
             }
         }
     }
+    let mut ctx_facts: Vec<FwdFact> = Vec::new();
+    if lemmas.is_empty() {
+        collect_ctx_facts_and_unpack(ectx, &mut cur.ctx, &cur.eff, &mut ctx_facts);
+        let mut seen_targets = vec![eterm_zonk(&ectx.state.metas, &cur.target)];
+        let mut ctx_progress = true;
+        while ctx_progress && rewrites < MAX_SIMP_REWRITES {
+            ctx_progress = false;
+            for f in &ctx_facts {
+                if rewrites >= MAX_SIMP_REWRITES {
+                    break;
+                }
+                if !is_deq_fact(ectx, &cur.ctx, &f.ty) {
+                    continue;
+                }
+                let snap = ectx.state.snapshot();
+                match rewrite_goal_with_eq_term(
+                    ectx,
+                    cur.clone(),
+                    f.term.clone(),
+                    f.ty.clone(),
+                    f.eff.clone(),
+                    false,
+                ) {
+                    Ok(mut gs) if gs.len() == 1 => {
+                        let next_t = eterm_zonk(&ectx.state.metas, &gs[0].target);
+                        if !seen_targets.contains(&next_t) {
+                            seen_targets.push(next_t);
+                            cur = gs.remove(0);
+                            rewrites += 1;
+                            ctx_progress = true;
+                            break;
+                        }
+                        ectx.state.restore(snap);
+                    }
+                    Ok(_) | Err(_) => ectx.state.restore(snap),
+                }
+            }
+        }
+    }
     let target_z = eterm_zonk(&ectx.state.metas, &cur.target);
     let mut nctx = cur.ctx.clone();
     let nf = eterm_nf(ectx, &mut nctx, &target_z, SIMP_NF_FUEL)?;
     if let Some(proof) = try_close_trivial(ectx, &mut cur.ctx, &nf)? {
         ectx.state.metas[cur.meta_id as usize].solution = Some(proof);
         return Ok(vec![]);
+    }
+    if lemmas.is_empty() {
+        for f in &ctx_facts {
+            if has_unsolved_meta(&ectx.state.metas, &f.term) {
+                continue;
+            }
+            let snap = ectx.state.snapshot();
+            if ectx.unify_with_levels(&mut cur.ctx, &f.ty, &nf, 0).is_ok() {
+                let sol = eterm_zonk(&ectx.state.metas, &f.term);
+                if !has_unsolved_meta(&ectx.state.metas, &sol) {
+                    ectx.state.metas[cur.meta_id as usize].solution = Some(sol);
+                    return Ok(vec![]);
+                }
+            }
+            ectx.state.restore(snap);
+        }
     }
     if nf == target_z && rewrites == 0 {
         return Err(ElabError::TacticFailed(String::from(
@@ -970,11 +1054,80 @@ fn elim_eterm_inner(
 
 fn rewrite_tactic(
     ectx: &mut ElabContext<'_>,
-    mut goal: Goal,
+    goal: Goal,
     rev: bool,
     eq_expr: &crate::ast::SExpr,
 ) -> Result<Vec<Goal>, ElabError> {
-    let (eq_t, eq_ty, eq_eff) = ectx.infer(&mut goal.ctx, eq_expr, 0)?;
+    let (eq_t, eq_ty, eq_eff) = ectx.infer(&mut goal.ctx.clone(), eq_expr, 0)?;
+    rewrite_goal_with_eq_term(ectx, goal, eq_t, eq_ty, eq_eff, rev)
+}
+
+fn build_sym_eq_term(
+    eq_id: ConstId,
+    refl_id: ConstId,
+    eq_rec_id: ConstId,
+    eq_lvls: &[Level],
+    eq_effs: &[TaintEffect],
+    carrier_ty: &ETerm,
+    lhs: &ETerm,
+    rhs: &ETerm,
+    eq_eff: &TaintEffect,
+    eq_t: ETerm,
+) -> ETerm {
+    let sym_motive = ETerm::Lam {
+        role: RoleSlot::Value,
+        dom_eff: TaintEffect::clean_s1(),
+        capture_eff: eq_eff.clone(),
+        dom: Box::new(carrier_ty.clone()),
+        body: Box::new(ETerm::Lam {
+            role: RoleSlot::Proof,
+            dom_eff: TaintEffect::clean_s1(),
+            capture_eff: eq_eff.clone(),
+            dom: Box::new(mk_eterm_apps(
+                ETerm::Const(eq_id, eq_lvls.to_vec().into_boxed_slice(), eq_effs.to_vec().into_boxed_slice()),
+                vec![
+                    eterm_shift(carrier_ty, 1, 0),
+                    eterm_shift(lhs, 1, 0),
+                    ETerm::Var(0),
+                ],
+            )),
+            body: Box::new(mk_eterm_apps(
+                ETerm::Const(eq_id, eq_lvls.to_vec().into_boxed_slice(), eq_effs.to_vec().into_boxed_slice()),
+                vec![
+                    eterm_shift(carrier_ty, 2, 0),
+                    ETerm::Var(1),
+                    eterm_shift(lhs, 2, 0),
+                ],
+            )),
+        }),
+    };
+    let mut rec_lvls_prop = eq_lvls.to_vec();
+    rec_lvls_prop.push(Level::Zero);
+    let refl_lhs = mk_eterm_apps(
+        ETerm::Const(refl_id, eq_lvls.to_vec().into_boxed_slice(), eq_effs.to_vec().into_boxed_slice()),
+        vec![carrier_ty.clone(), lhs.clone()],
+    );
+    mk_eterm_apps(
+        ETerm::Const(eq_rec_id, rec_lvls_prop.into_boxed_slice(), eq_effs.to_vec().into_boxed_slice()),
+        vec![
+            carrier_ty.clone(),
+            lhs.clone(),
+            sym_motive,
+            refl_lhs,
+            rhs.clone(),
+            eq_t,
+        ],
+    )
+}
+
+fn rewrite_goal_with_eq_term(
+    ectx: &mut ElabContext<'_>,
+    mut goal: Goal,
+    eq_t: ETerm,
+    eq_ty: ETerm,
+    eq_eff: TaintEffect,
+    rev: bool,
+) -> Result<Vec<Goal>, ElabError> {
     if !eq_eff.le_taint(&goal.eff) {
         return Err(ElabError::TaintDrop(String::from(
             "rewrite equality taint exceeds goal effect",
@@ -1008,49 +1161,17 @@ fn rewrite_tactic(
 
     let (needle, replacement, transport_eq, from_pt, to_pt) = if !rev {
         // Prove goal[lhs] from goal[rhs] by first building `sym_eq : DEq A rhs lhs`.
-        let sym_motive = ETerm::Lam {
-            role: RoleSlot::Value,
-            dom_eff: TaintEffect::clean_s1(),
-            capture_eff: eq_eff.clone(),
-            dom: Box::new(carrier_ty.clone()),
-            body: Box::new(ETerm::Lam {
-                role: RoleSlot::Proof,
-                dom_eff: TaintEffect::clean_s1(),
-                capture_eff: eq_eff.clone(),
-                dom: Box::new(mk_eterm_apps(
-                    ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
-                    vec![
-                        eterm_shift(&carrier_ty, 1, 0),
-                        eterm_shift(&lhs, 1, 0),
-                        ETerm::Var(0),
-                    ],
-                )),
-                body: Box::new(mk_eterm_apps(
-                    ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
-                    vec![
-                        eterm_shift(&carrier_ty, 2, 0),
-                        ETerm::Var(1),
-                        eterm_shift(&lhs, 2, 0),
-                    ],
-                )),
-            }),
-        };
-        let mut rec_lvls_prop = eq_lvls.to_vec();
-        rec_lvls_prop.push(Level::Zero);
-        let refl_lhs = mk_eterm_apps(
-            ETerm::Const(refl_id, eq_lvls.clone(), eq_effs.clone()),
-            vec![carrier_ty.clone(), lhs.clone()],
-        );
-        let sym_eq = mk_eterm_apps(
-            ETerm::Const(eq_rec_id, rec_lvls_prop.into_boxed_slice(), eq_effs.clone()),
-            vec![
-                carrier_ty.clone(),
-                lhs.clone(),
-                sym_motive,
-                refl_lhs,
-                rhs.clone(),
-                eq_t,
-            ],
+        let sym_eq = build_sym_eq_term(
+            eq_id,
+            refl_id,
+            eq_rec_id,
+            &eq_lvls,
+            &eq_effs,
+            &carrier_ty,
+            &lhs,
+            &rhs,
+            &eq_eff,
+            eq_t,
         );
         (lhs, rhs.clone(), sym_eq, rhs, args[1].clone())
     } else {
@@ -3024,6 +3145,270 @@ fn build_false_elim(
     ))
 }
 
+fn push_fwd_fact(
+    facts: &mut Vec<FwdFact>,
+    term: ETerm,
+    ty: ETerm,
+    eff: TaintEffect,
+    is_prop: bool,
+) {
+    if facts.len() < 64 && !facts.iter().any(|f| f.ty == ty) {
+        facts.push(FwdFact {
+            term,
+            ty,
+            eff,
+            is_prop,
+        });
+    }
+}
+
+fn is_deq_fact(ectx: &mut ElabContext<'_>, ctx: &[LocalBinder], ty: &ETerm) -> bool {
+    let Some((eq_id, _)) = ectx.find_eq_inductive() else {
+        return false;
+    };
+    let Ok(wn) = eterm_whnf(ectx.state, ctx, ty, 0) else {
+        return false;
+    };
+    let (h, args) = unfold_eterm_apps(&wn);
+    matches!(h, ETerm::Const(cid, _, _) if *cid == eq_id) && args.len() == 3
+}
+
+fn unpack_conj_and_structs(
+    ectx: &mut ElabContext<'_>,
+    ctx: &[LocalBinder],
+    start: usize,
+    facts: &mut Vec<FwdFact>,
+) {
+    let and_id = ectx.find_binary_prop_ind(1, &[2]);
+    let and_parts = and_id.and_then(|aid| {
+        if let Some(DeclKind::Inductive(and_info)) = ectx.state.env.get(aid).map(|d| d.kind.clone()) {
+            let rec_lvls: Box<[Level]> = match ectx.state.env.get(and_info.rec_id).map(|d| d.level_params) {
+                Some(lp) if lp > 0 => vec![Level::Zero; lp as usize].into_boxed_slice(),
+                _ => Box::new([]),
+            };
+            Some((aid, and_info.rec_id, rec_lvls))
+        } else {
+            None
+        }
+    });
+    let mut fi = start;
+    while fi < facts.len() && facts.len() < 64 {
+        let f = facts[fi].clone();
+        fi += 1;
+        let Ok(wn) = eterm_whnf(ectx.state, ctx, &f.ty, 0) else {
+            continue;
+        };
+        let (h, args) = unfold_eterm_apps(&wn);
+        if let Some((aid, rec_id, ref rec_lvls)) = and_parts {
+            if matches!(h, ETerm::Const(cid, _, _) if *cid == aid) && args.len() == 2 {
+                let p_ty = args[0].clone();
+                let q_ty = args[1].clone();
+                let and_ty = wn.clone();
+                let fst_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty.clone(), eterm_shift(&p_ty, 1, 0));
+                let fst_minor = ETerm::lam_clean(
+                    RoleSlot::Proof,
+                    p_ty.clone(),
+                    ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(1)),
+                );
+                let fst_pf = mk_eterm_apps(
+                    ETerm::Const(rec_id, rec_lvls.clone(), Box::new([])),
+                    vec![p_ty.clone(), q_ty.clone(), fst_motive, fst_minor, f.term.clone()],
+                );
+                push_fwd_fact(facts, fst_pf, p_ty.clone(), f.eff.clone(), true);
+
+                let snd_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty, eterm_shift(&q_ty, 1, 0));
+                let snd_minor = ETerm::lam_clean(
+                    RoleSlot::Proof,
+                    p_ty.clone(),
+                    ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(0)),
+                );
+                let snd_pf = mk_eterm_apps(
+                    ETerm::Const(rec_id, rec_lvls.clone(), Box::new([])),
+                    vec![p_ty, q_ty.clone(), snd_motive, snd_minor, f.term],
+                );
+                push_fwd_fact(facts, snd_pf, q_ty, f.eff, true);
+                continue;
+            }
+        }
+        if let ETerm::Const(sid, lvls, effs) = h {
+            if let Some(sinfo) = ectx.tc.structs.get(sid).cloned() {
+                if args.len() == sinfo.num_params as usize {
+                    let mut cctx = ctx.to_vec();
+                    for (_, proj_id) in &sinfo.fields {
+                        if facts.len() >= 64 {
+                            break;
+                        }
+                        let mut pargs: Vec<ETerm> = args.iter().map(|a| (*a).clone()).collect();
+                        pargs.push(f.term.clone());
+                        let pterm = mk_eterm_apps(
+                            ETerm::Const(*proj_id, lvls.clone(), effs.clone()),
+                            pargs,
+                        );
+                        if let Ok((pty, _)) = ectx.infer_eterm_type(&mut cctx, &pterm, 0) {
+                            let ip = is_prop_ty(ectx, &mut cctx, &pty);
+                            if ip {
+                                push_fwd_fact(facts, pterm, pty, f.eff.clone(), true);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn collect_ctx_facts_and_unpack(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    goal_eff: &TaintEffect,
+    facts: &mut Vec<FwdFact>,
+) {
+    for pos in 0..ctx.len() {
+        let eff = ctx[pos].eff.clone();
+        if !eff.le_taint(goal_eff) {
+            continue;
+        }
+        let idx = (ctx.len() - 1 - pos) as u32;
+        let ty = eterm_shift(&ctx[pos].ty, idx + 1, 0);
+        let ip = is_prop_ty(ectx, ctx, &ty);
+        push_fwd_fact(facts, ETerm::Var(idx), ty, eff, ip);
+    }
+    unpack_conj_and_structs(ectx, ctx, 0, facts);
+}
+
+fn derive_eq_rewrites(
+    ectx: &mut ElabContext<'_>,
+    ctx: &mut Vec<LocalBinder>,
+    goal_eff: &TaintEffect,
+    facts: &mut Vec<FwdFact>,
+    max_rewrites: usize,
+) -> Result<(), ElabError> {
+    let Some((eq_id, refl_id)) = ectx.find_eq_inductive() else {
+        return Ok(());
+    };
+    let DeclKind::Inductive(eq_info) = &ectx.state.env.get(eq_id).unwrap().kind else {
+        return Ok(());
+    };
+    let eq_rec_id = eq_info.rec_id;
+    let mut derived = 0usize;
+    let eq_snapshot_len = facts.len();
+    for ei in 0..eq_snapshot_len {
+        if derived >= max_rewrites || facts.len() >= 64 {
+            break;
+        }
+        let eq_f = facts[ei].clone();
+        if !eq_f.eff.le_taint(goal_eff) || has_unsolved_meta(&ectx.state.metas, &eq_f.term) {
+            continue;
+        }
+        let Ok(norm_eq_ty) = eterm_whnf(ectx.state, ctx, &eq_f.ty, 0) else {
+            continue;
+        };
+        let (head, args) = unfold_eterm_apps(&norm_eq_ty);
+        let ETerm::Const(cid, eq_lvls, eq_effs) = head.clone() else {
+            continue;
+        };
+        if cid != eq_id || args.len() != 3 {
+            continue;
+        }
+        let carrier_ty = args[0].clone();
+        let lhs = args[1].clone();
+        let rhs = args[2].clone();
+        if lhs == rhs
+            || has_unsolved_meta(&ectx.state.metas, &lhs)
+            || has_unsolved_meta(&ectx.state.metas, &rhs)
+        {
+            continue;
+        }
+        let mut sym_cache: Option<ETerm> = None;
+        let fact_len = facts.len();
+        for fi in 0..fact_len {
+            if fi == ei || derived >= max_rewrites || facts.len() >= 64 {
+                break;
+            }
+            let f = facts[fi].clone();
+            if !f.is_prop || has_unsolved_meta(&ectx.state.metas, &f.term) {
+                continue;
+            }
+            let Ok(comb_eff) = f.eff.join(&eq_f.eff) else {
+                continue;
+            };
+            if !comb_eff.le_taint(goal_eff) {
+                continue;
+            }
+            for rev in [false, true] {
+                if derived >= max_rewrites || facts.len() >= 64 {
+                    break;
+                }
+                let (needle, replacement) = if !rev { (&lhs, &rhs) } else { (&rhs, &lhs) };
+                let Ok((body_with_y, new_ty, found)) =
+                    rewrite_replace_both(ectx, ctx, &f.ty, needle, replacement, 0)
+                else {
+                    continue;
+                };
+                if !found || new_ty == f.ty || facts.iter().any(|x| x.ty == new_ty) {
+                    continue;
+                }
+                let transport_eq = if !rev {
+                    eq_f.term.clone()
+                } else {
+                    sym_cache
+                        .get_or_insert_with(|| {
+                            build_sym_eq_term(
+                                eq_id,
+                                refl_id,
+                                eq_rec_id,
+                                &eq_lvls,
+                                &eq_effs,
+                                &carrier_ty,
+                                &lhs,
+                                &rhs,
+                                &eq_f.eff,
+                                eq_f.term.clone(),
+                            )
+                        })
+                        .clone()
+                };
+                let motive = ETerm::Lam {
+                    role: RoleSlot::Value,
+                    dom_eff: TaintEffect::clean_s1(),
+                    capture_eff: comb_eff.clone(),
+                    dom: Box::new(carrier_ty.clone()),
+                    body: Box::new(ETerm::Lam {
+                        role: RoleSlot::Proof,
+                        dom_eff: TaintEffect::clean_s1(),
+                        capture_eff: comb_eff.clone(),
+                        dom: Box::new(mk_eterm_apps(
+                            ETerm::Const(eq_id, eq_lvls.clone(), eq_effs.clone()),
+                            vec![
+                                eterm_shift(&carrier_ty, 1, 0),
+                                eterm_shift(needle, 1, 0),
+                                ETerm::Var(0),
+                            ],
+                        )),
+                        body: Box::new(body_with_y),
+                    }),
+                };
+                let mut rec_lvls = eq_lvls.to_vec();
+                rec_lvls.push(Level::Zero);
+                let new_pf = mk_eterm_apps(
+                    ETerm::Const(eq_rec_id, rec_lvls.into_boxed_slice(), eq_effs.clone()),
+                    vec![
+                        carrier_ty.clone(),
+                        needle.clone(),
+                        motive,
+                        f.term.clone(),
+                        replacement.clone(),
+                        transport_eq,
+                    ],
+                );
+                push_fwd_fact(facts, new_pf, new_ty, comb_eff.clone(), true);
+                derived += 1;
+            }
+        }
+    }
+    Ok(())
+}
+
 fn forward_tactic(
     ectx: &mut ElabContext<'_>,
     mut goal: Goal,
@@ -3032,27 +3417,7 @@ fn forward_tactic(
 ) -> Result<Vec<Goal>, ElabError> {
     let max_steps = steps_opt.unwrap_or(4).clamp(1, 6);
     let mut facts: Vec<FwdFact> = Vec::new();
-    let push_fact = |facts: &mut Vec<FwdFact>, term: ETerm, ty: ETerm, eff: TaintEffect, is_prop: bool| {
-        if facts.len() < 64 && !facts.iter().any(|f| f.ty == ty) {
-            facts.push(FwdFact {
-                term,
-                ty,
-                eff,
-                is_prop,
-            });
-        }
-    };
-
-    for pos in 0..goal.ctx.len() {
-        let eff = goal.ctx[pos].eff.clone();
-        if !eff.le_taint(&goal.eff) {
-            continue;
-        }
-        let idx = (goal.ctx.len() - 1 - pos) as u32;
-        let ty = eterm_shift(&goal.ctx[pos].ty, idx + 1, 0);
-        let ip = is_prop_ty(ectx, &mut goal.ctx, &ty);
-        push_fact(&mut facts, ETerm::Var(idx), ty, eff, ip);
-    }
+    collect_ctx_facts_and_unpack(ectx, &mut goal.ctx, &goal.eff, &mut facts);
     for lem in lemmas {
         let (t, ty, eff) = ectx.infer(&mut goal.ctx, lem, 0)?;
         if !eff.le_taint(&goal.eff) {
@@ -3061,68 +3426,21 @@ fn forward_tactic(
             )));
         }
         let ip = is_prop_ty(ectx, &mut goal.ctx, &ty);
-        push_fact(&mut facts, t, ty, eff, ip);
+        push_fwd_fact(&mut facts, t, ty, eff, ip);
     }
     let initial_len = facts.len();
-
-    // Unpack 1-level `DAnd` conjunctions
-    let and_id = ectx.find_binary_prop_ind(1, &[2]);
-    let unpack_conj = |ectx: &mut ElabContext<'_>,
-                       ctx: &[LocalBinder],
-                       start: usize,
-                       facts: &mut Vec<FwdFact>| {
-        let Some(aid) = and_id else {
-            return;
-        };
-        let Some(DeclKind::Inductive(and_info)) = ectx.state.env.get(aid).map(|d| d.kind.clone()) else {
-            return;
-        };
-        let rec_lvls: Box<[Level]> = match ectx.state.env.get(and_info.rec_id).map(|d| d.level_params) {
-            Some(lp) if lp > 0 => vec![Level::Zero; lp as usize].into_boxed_slice(),
-            _ => Box::new([]),
-        };
-        let end = facts.len();
-        for fi in start..end {
-            let f = facts[fi].clone();
-            if let Ok(wn) = eterm_whnf(ectx.state, ctx, &f.ty, 0) {
-                let (h, args) = unfold_eterm_apps(&wn);
-                if matches!(h, ETerm::Const(cid, _, _) if *cid == aid) && args.len() == 2 {
-                    let p_ty = args[0].clone();
-                    let q_ty = args[1].clone();
-                    let and_ty = wn.clone();
-                    let fst_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty.clone(), eterm_shift(&p_ty, 1, 0));
-                    let fst_minor = ETerm::lam_clean(
-                        RoleSlot::Proof,
-                        p_ty.clone(),
-                        ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(1)),
-                    );
-                    let fst_pf = mk_eterm_apps(
-                        ETerm::Const(and_info.rec_id, rec_lvls.clone(), Box::new([])),
-                        vec![p_ty.clone(), q_ty.clone(), fst_motive, fst_minor, f.term.clone()],
-                    );
-                    push_fact(facts, fst_pf, p_ty.clone(), f.eff.clone(), true);
-
-                    let snd_motive = ETerm::lam_clean(RoleSlot::Proof, and_ty, eterm_shift(&q_ty, 1, 0));
-                    let snd_minor = ETerm::lam_clean(
-                        RoleSlot::Proof,
-                        p_ty.clone(),
-                        ETerm::lam_clean(RoleSlot::Proof, eterm_shift(&q_ty, 1, 0), ETerm::Var(0)),
-                    );
-                    let snd_pf = mk_eterm_apps(
-                        ETerm::Const(and_info.rec_id, rec_lvls.clone(), Box::new([])),
-                        vec![p_ty, q_ty.clone(), snd_motive, snd_minor, f.term],
-                    );
-                    push_fact(facts, snd_pf, q_ty, f.eff, true);
-                }
-            }
-        }
-    };
-    unpack_conj(ectx, &goal.ctx, 0, &mut facts);
+    unpack_conj_and_structs(ectx, &goal.ctx, 0, &mut facts);
+    derive_eq_rewrites(ectx, &mut goal.ctx, &goal.eff, &mut facts, 16)?;
 
     let try_close = |ectx: &mut ElabContext<'_>,
                      goal: &mut Goal,
                      facts: &[FwdFact]|
      -> Result<bool, ElabError> {
+        let tz = eterm_zonk(&ectx.state.metas, &goal.target);
+        if let Some(proof) = try_close_trivial(ectx, &mut goal.ctx, &tz)? {
+            ectx.state.metas[goal.meta_id as usize].solution = Some(proof);
+            return Ok(true);
+        }
         for f in facts {
             if has_unsolved_meta(&ectx.state.metas, &f.term) {
                 continue;
@@ -3190,14 +3508,37 @@ fn forward_tactic(
         }
         let prev_len = facts.len();
         for nf in new_facts {
-            push_fact(&mut facts, nf.term, nf.ty, nf.eff, nf.is_prop);
+            push_fwd_fact(&mut facts, nf.term, nf.ty, nf.eff, nf.is_prop);
         }
-        unpack_conj(ectx, &goal.ctx, prev_len, &mut facts);
+        unpack_conj_and_structs(ectx, &goal.ctx, prev_len, &mut facts);
+        derive_eq_rewrites(ectx, &mut goal.ctx, &goal.eff, &mut facts, 8)?;
         if try_close(ectx, &mut goal, &facts)? {
             return Ok(vec![]);
         }
         if facts.len() == prev_len {
             break;
+        }
+    }
+
+    for f in &facts {
+        if !is_deq_fact(ectx, &goal.ctx, &f.ty) {
+            continue;
+        }
+        for rev in [false, true] {
+            let snap = ectx.state.snapshot();
+            if let Ok(mut gs) = rewrite_goal_with_eq_term(
+                ectx,
+                goal.clone(),
+                f.term.clone(),
+                f.ty.clone(),
+                f.eff.clone(),
+                rev,
+            ) {
+                if gs.len() == 1 && try_close(ectx, &mut gs[0], &facts)? {
+                    return Ok(vec![]);
+                }
+            }
+            ectx.state.restore(snap);
         }
     }
 
