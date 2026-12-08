@@ -184,6 +184,27 @@
 - **L4 `wen-meta/` Wall-4 分层自证：** `5` 个核心模块共 **`208`** 条 `Sort (u+1)` 元定理（`LevelAlgebra` `59`、`TaintNonInterference` `51`、`BoundedSoundness` `32`、`ErasurePreservation` `29`、`WenKernelSpec` `37`）获异构三核全量通过（`0` axioms，`0` warnings），且 `5/5` 负向篡改控件被双核一致拒绝。
 - **L5 `wen-becoming/` 双向 `↔` 等价桥（`daoli-wasm/wen-equivalence/`）：** `7` 个 L0 模块共 **`156`** 条实时 `0`-axiom `↔` 等价桥定理全通（`FirewallEquiv` `6/6`、`ModalEquiv` `48/48`、`DiagonalEquiv` `18/18`、`PredicateIterationEquiv` `26/26`、`EnrichedEquiv` `20/20`、`DissipativeOpenEquiv` `11/11`、`ViabilityEquiv` `27/27`，`-DwarningAsError=true`，`0` sorry/`propext`/`funext`/`simp`/`Mathlib`），并通过 `test_lean_manifest_sync` 与 `test_duplicate_theorems`。
 
+### M5 统一门禁集成（`run_all.mjs` Stage `24` / `25`）与 Wave 3 收口占位
+
+[`daoli-wasm/tests/run_all.mjs`](tests/run_all.mjs) 已将 `WEN6` 全栈验证编入统一双层门禁：
+
+- **Stage `24`（`tags: ["wen6", "elab", "kernel"]`，`sealOnly: false` · 纳入 `--tier inner`）：** 在 `EXACT_LEAN=0` 下串行执行全部快速确定性 `WEN6` 门禁：
+  1. [`test_wen6_m1_unify_front.mjs`](tests/test_wen6_m1_unify_front.mjs)（`L0`/`L1` 统一前端与「一动」相关性擦除）；
+  2. [`test_wen6_w2_compress.mjs`](tests/test_wen6_w2_compress.mjs)（`compress-v2` 与 `128 MiB` 竞技场）；
+  3. [`test_wen_kernel_diff.mjs`](wen-kernel/test_wen_kernel_diff.mjs) 与 [`test_wen_kernel_corpus_diff.mjs`](wen-kernel/test_wen_kernel_corpus_diff.mjs)（`L3` 自举 `wen-kernel.wasm` vs 冻结 `daoli_kernel_wasm.wasm` 差分 + `K-ATK-15`）；
+  4. [`verify_m2a.py`](wen-becoming/verify_m2a.py) `--no-lean`、[`verify_m2b.py`](wen-becoming/verify_m2b.py) `--no-lean`、条件挂载的 `verify_m2c.py --no-lean`（存在时自动执行）与 [`verify_m4.py`](wen-meta/verify_m4.py) `--no-lean`。
+- **Stage `25`（`tags: ["wen6", "lean"]`，`sealOnly: true` · 仅 `--tier seal` / `--tier all`）：** 在 `LEAN_NUM_THREADS=1` 下执行实时 Lean `4.30.0-rc2` 零公理重放（`verify_m2a.py`、`verify_m2b.py`、条件 `verify_m2c.py`、`verify_m4.py` 与 [`check_wen_equivalence.py`](wen-equivalence/check_wen_equivalence.py)）。
+- **增量 `computePlan` 与入口命令：**
+  - 改动 `daoli-wasm/wen-kernel/`、`daoli-wasm/wen-becoming/`、`daoli-wasm/wen-meta/`、`daoli-wasm/wen-equivalence/` 或 `daoli-wasm/tests/test_wen6_*.mjs` 时，精准选中 `["24", "25"]`（不触发多余 Rust 重编）；改动 `daoli-wasm/crates/daoli-elab/`、`daoli-wasm/crates/daoli-goal/`、`daoli-wasm/crates/daoli-elab-wasm/` 时同步纳入 `"24"` 与 `"25"`；全量模式通过 `ALL_STAGE_IDS` 自动覆盖 `"24"` 与 `"25"`。
+  - 快速内环：`EXACT_LEAN=0 node --no-maglev daoli-wasm/tests/run_all.mjs --tier inner`（或 `--only 24` / `--only wen6`）；封印全量：`node --no-maglev daoli-wasm/tests/run_all.mjs --tier all`。
+
+**Wave 3 终盘记分牌（待 `integrator-w3` 合入全部 Wave 3 分支后按实测填报）：**
+- **M2a（`验界.wen` + `观盲.wen`）：** `[Wave 3 集成后填入]`
+- **M2b（五柱 `L0` 内核）：** `[Wave 3 集成后填入]`
+- **M2c（`限计.wen` + `独界.wen`）：** `[Wave 3 集成后填入]`
+- **M4（`wen-meta/` 分层自证与解码归约规约）：** `[Wave 3 集成后填入]`
+- **M5 `run_all.mjs` 全量 / 内环实测回执：** `[Wave 3 集成后填入]`
+
 ---
 
 ## 五、边界与诚实守则（`验 ⊭` · `独 ⊭` · `Rule 2`）
