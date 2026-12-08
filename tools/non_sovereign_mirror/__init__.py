@@ -1,6 +1,8 @@
-"""Non-Sovereign Mirror (一体之器 · 无执宰互镜).
+"""Open Mirror (一体之器 · 敞镜) — relational structural reflection engine.
 
 A calm, local-first, zero-dependency human-AI structural reflection tool.
+Note: `tools.non_sovereign_mirror` is retained as a backwards-compatible module
+path alongside the canonical `tools.open_mirror` entry point.
 """
 
 from .mirror_core import (

@@ -1,4 +1,4 @@
-"""Pure stdlib MCP JSON-RPC 2.0 stdio server for Non-Sovereign Mirror.
+"""Pure stdlib MCP JSON-RPC 2.0 stdio server for Open Mirror (敞镜).
 
 Supports both newline-delimited JSON-RPC 2.0 and LSP-style Content-Length framing,
 auto-detecting the client's framing and replying in kind. Never writes anything
@@ -25,7 +25,7 @@ from .mirror_core import (
 )
 
 DEFAULT_FEEDBACK_LOG = Path.home() / ".local" / "share" / "non_sovereign_mirror" / "feedback.jsonl"
-SERVER_INFO = {"name": "non-sovereign-mirror", "version": "0.2.0"}
+SERVER_INFO = {"name": "open-mirror", "version": "0.2.0"}
 SUPPORTED_PROTOCOLS = ("2025-03-26", "2024-11-05")
 
 MCP_TOOLS: tuple[dict[str, Any], ...] = (
@@ -187,7 +187,7 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
             "normative_stance": NORMATIVE_FIREWALL,
         }
         summary = (
-            f"[互镜反馈已记录] verdict={report.verdict} | entries={report.total_entries} | "
+            f"[敞镜反馈已记录] verdict={report.verdict} | entries={report.total_entries} | "
             f"retention={report.retention_rate:.1%} | unmapped_edges={len(report.unmapped_edges)}"
         )
         return _tool_result(summary, payload)
