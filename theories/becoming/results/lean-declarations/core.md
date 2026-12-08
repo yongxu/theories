@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="生成核心与关系结构--generative-core-and-relational-structure"></a>
 ## Generative core and relational structure
 
-This group's 198 modules are listed on 2 parts of about equal size, the largest 415,478 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 203 modules are listed on 2 parts of about equal size, the largest 446,261 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/core-part-1.md) | 103, from AcquiredPerspective.lean to ExplanatoryInfiniteBranches.lean | 1,101 |
-| [Part 2 of 2](../lean-declarations/core-part-2.md) | 95, from ExplanatoryInquiry.lean to FoldBifurcation.lean | 1,177 |
+| [Part 1 of 2](../lean-declarations/core-part-1.md) | 108, from AcquiredPerspective.lean to ExplanatoryJoiningBranches.lean | 1,202 |
+| [Part 2 of 2](../lean-declarations/core-part-2.md) | 95, from ExplanatoryJoiningContexts.lean to FoldBifurcation.lean | 1,315 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -124,11 +124,11 @@ This group's 198 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-b2b10a251ed8"></a>[ExplanatoryGuardedPrograms.lean](../lean-declarations/core-part-1.md#module-b2b10a251ed8) | part 1 | 11 |
 | <a id="module-30511ba1bfe5"></a>[ExplanatoryHistoryInterfaces.lean](../lean-declarations/core-part-1.md#module-30511ba1bfe5) | part 1 | 11 |
 | <a id="module-1adaf59f3185"></a>[ExplanatoryInfiniteBranches.lean](../lean-declarations/core-part-1.md#module-1adaf59f3185) | part 1 | 22 |
-| <a id="module-3e255b443ce9"></a>[ExplanatoryInquiry.lean](../lean-declarations/core-part-2.md#module-3e255b443ce9) | part 2 | 40 |
-| <a id="module-a2d2a5eae5da"></a>[ExplanatoryJoining.lean](../lean-declarations/core-part-2.md#module-a2d2a5eae5da) | part 2 | 23 |
-| <a id="module-72eb8e63e979"></a>[ExplanatoryJoiningAnchors.lean](../lean-declarations/core-part-2.md#module-72eb8e63e979) | part 2 | 12 |
-| <a id="module-f5c0fda732e0"></a>[ExplanatoryJoiningBranchWitnesses.lean](../lean-declarations/core-part-2.md#module-f5c0fda732e0) | part 2 | 10 |
-| <a id="module-8bda97ce9ae4"></a>[ExplanatoryJoiningBranches.lean](../lean-declarations/core-part-2.md#module-8bda97ce9ae4) | part 2 | 16 |
+| <a id="module-3e255b443ce9"></a>[ExplanatoryInquiry.lean](../lean-declarations/core-part-1.md#module-3e255b443ce9) | part 1 | 40 |
+| <a id="module-a2d2a5eae5da"></a>[ExplanatoryJoining.lean](../lean-declarations/core-part-1.md#module-a2d2a5eae5da) | part 1 | 23 |
+| <a id="module-72eb8e63e979"></a>[ExplanatoryJoiningAnchors.lean](../lean-declarations/core-part-1.md#module-72eb8e63e979) | part 1 | 12 |
+| <a id="module-f5c0fda732e0"></a>[ExplanatoryJoiningBranchWitnesses.lean](../lean-declarations/core-part-1.md#module-f5c0fda732e0) | part 1 | 10 |
+| <a id="module-8bda97ce9ae4"></a>[ExplanatoryJoiningBranches.lean](../lean-declarations/core-part-1.md#module-8bda97ce9ae4) | part 1 | 16 |
 | <a id="module-769a5201bf7b"></a>[ExplanatoryJoiningContexts.lean](../lean-declarations/core-part-2.md#module-769a5201bf7b) | part 2 | 16 |
 | <a id="module-18f2f6c6cd8b"></a>[ExplanatoryJoiningIncidence.lean](../lean-declarations/core-part-2.md#module-18f2f6c6cd8b) | part 2 | 9 |
 | <a id="module-265da669f721"></a>[ExplanatoryJoiningRefinement.lean](../lean-declarations/core-part-2.md#module-265da669f721) | part 2 | 11 |
@@ -187,10 +187,15 @@ This group's 198 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-cfbb15fb39f6"></a>[RelSpanEncounterAdapter.lean](../lean-declarations/core-part-2.md#module-cfbb15fb39f6) | part 2 | 7 |
 | <a id="module-a3e90aac7f68"></a>[EvolutionaryWayDynamics.lean](../lean-declarations/core-part-2.md#module-a3e90aac7f68) | part 2 | 11 |
 | <a id="module-34c21aa6d286"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-34c21aa6d286) | part 2 | 0 |
+| <a id="module-f20bca7415be"></a>[CellsUnderNoise.lean](../lean-declarations/core-part-2.md#module-f20bca7415be) | part 2 | 57 |
+| <a id="module-08914cd7e653"></a>[ExpectedFreeEnergyReals.lean](../lean-declarations/core-part-2.md#module-08914cd7e653) | part 2 | 49 |
+| <a id="module-4cd0718b9ba1"></a>[LinearBlankets.lean](../lean-declarations/core-part-2.md#module-4cd0718b9ba1) | part 2 | 62 |
 | <a id="module-4d98f1dd4b3e"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-4d98f1dd4b3e) | part 2 | 0 |
 | <a id="module-bb97d8fc46dd"></a>[ImmanentChainDynamics.lean](../lean-declarations/core-part-2.md#module-bb97d8fc46dd) | part 2 | 6 |
 | <a id="module-6c7f262a3d2d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-6c7f262a3d2d) | part 2 | 0 |
 | <a id="module-4ee6191d002b"></a>[InterconnectedBecomingPhaseTransitions.lean](../lean-declarations/core-part-2.md#module-4ee6191d002b) | part 2 | 10 |
+| <a id="module-01d78e1e953b"></a>[LearnedInternalModel.lean](../lean-declarations/core-part-2.md#module-01d78e1e953b) | part 2 | 21 |
+| <a id="module-c2ea473c1f8c"></a>[RobustInternalModel.lean](../lean-declarations/core-part-2.md#module-c2ea473c1f8c) | part 2 | 50 |
 | <a id="module-3d6658768d8c"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-3d6658768d8c) | part 2 | 0 |
 | <a id="module-619dc251989d"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-619dc251989d) | part 2 | 0 |
 | <a id="module-4109e86730bd"></a>[HeadlineContracts.lean](../lean-declarations/core-part-2.md#module-4109e86730bd) | part 2 | 0 |

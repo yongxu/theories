@@ -107,7 +107,7 @@ The Ornstein–Uhlenbeck steady state: the Lyapunov equation and the Helmholtz f
 | statement | [03-KNOWING.md](../../chapters/03-KNOWING.md) | — |
 | integration | [FREE-ENERGY-PRINCIPLE.md](../../topics/FREE-ENERGY-PRINCIPLE.md) | — |
 | receipt | [becoming-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json) | — |
-| receipt | [linear-blankets-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json) | — |
+| receipt | [free-energy-reals-verification.json](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json) | — |
 
 Aliases: `The blanket in a linear steady state`, `线性稳态之毯`, `Helmholtz decomposition`, `footnote 13`, `sparse coupling term by term`, `Euler–Maruyama steady law`, `Becoming.LinearBlankets.precision_zero_of_footnote13`, `Becoming.LinearBlankets.Autonomous.em_loses_internal_external`
 

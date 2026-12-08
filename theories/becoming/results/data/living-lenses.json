@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 142,
+  "manifest_total_modules": 137,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 125,
+    "living-lens": 120,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 7
   },
-  "zero_fan_in_total": 48,
+  "zero_fan_in_total": 47,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -391,33 +391,29 @@
       "id": "L-language-cognition",
       "en": "Mind, Neural Dynamics, Language & World Models",
       "zh": "心智、神经、语言与世界模型",
-      "module_count": 33,
+      "module_count": 28,
       "zero_axiom_count": 8,
-      "mathlib_count": 25,
+      "mathlib_count": 20,
       "verified_pillar_coverage": {
-        "P1": 29,
-        "P2": 24,
+        "P1": 25,
+        "P2": 23,
         "P3": 14,
         "P4": 18
       },
       "modules": [
         "AffectiveAttractors",
-        "CellsUnderNoise",
         "CharacterPolymorphism",
         "CognitiveAttractors",
         "CompressionSpillover",
         "ContinuousConceptEmergence",
         "CorpusCoevolution",
         "EndogenousDiscovery",
-        "ExpectedFreeEnergyReals",
         "FiniteSampleNonlinearDiscovery",
         "FreeEnergyReals",
         "HumanAICoLearning",
         "InterfaceBits",
         "IntersubjectiveScopeWidening",
         "LanguageEmergenceGrounding",
-        "LearnedInternalModel",
-        "LinearBlankets",
         "LinearInternalModel",
         "LivingLanguageDynamics",
         "MultiLevelCodes",
@@ -428,7 +424,6 @@
         "QuantitativeTransfer",
         "RegimeReals",
         "Representation",
-        "RobustInternalModel",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",
         "SurvivalDistinguishability",
@@ -744,8 +739,9 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 7,
-      "file_count": 1,
+      "file_count": 4,
       "direct_pillars": [
+        "P1",
         "P2"
       ],
       "transitive_pillars": [
@@ -755,57 +751,6 @@
       "periphery_deps": [
         "ProbabilityCore"
       ]
-    },
-    {
-      "module": "ExpectedFreeEnergyReals",
-      "source": "free-energy/ExpectedFreeEnergyReals.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 3,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1",
-        "P2"
-      ],
-      "periphery_deps": [
-        "FreeEnergyReals"
-      ]
-    },
-    {
-      "module": "CellsUnderNoise",
-      "source": "free-energy/CellsUnderNoise.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [],
-      "periphery_deps": []
-    },
-    {
-      "module": "LinearBlankets",
-      "source": "free-energy/LinearBlankets.lean",
-      "package": "BecomingMath",
-      "layer": "L2-continuous",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 1,
-      "file_count": 1,
-      "direct_pillars": [
-        "P1"
-      ],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": []
     },
     {
       "module": "EntropyProduction",
@@ -1125,7 +1070,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 1,
-      "file_count": 1,
+      "file_count": 3,
       "direct_pillars": [
         "P1"
       ],
@@ -1133,42 +1078,6 @@
         "P1"
       ],
       "periphery_deps": []
-    },
-    {
-      "module": "RobustInternalModel",
-      "source": "internal-model/RobustInternalModel.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 2,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": [
-        "LinearInternalModel"
-      ]
-    },
-    {
-      "module": "LearnedInternalModel",
-      "source": "internal-model/LearnedInternalModel.lean",
-      "package": "BecomingBridges",
-      "layer": "bridges-domain",
-      "mathlib": true,
-      "role": "living-lens",
-      "lens": "L-language-cognition",
-      "fan_in": 0,
-      "file_count": 1,
-      "direct_pillars": [],
-      "transitive_pillars": [
-        "P1"
-      ],
-      "periphery_deps": [
-        "RobustInternalModel"
-      ]
     },
     {
       "module": "PlaneFixedPoint",
@@ -1215,11 +1124,8 @@
       ],
       "periphery_deps": [
         "AlignmentReals",
-        "CellsUnderNoise",
         "EntropyProduction",
-        "ExpectedFreeEnergyReals",
         "FreeEnergyReals",
-        "LinearBlankets",
         "RegimeReals",
         "Representation",
         "SlowingDown"
@@ -1409,7 +1315,6 @@
         "P4"
       ],
       "periphery_deps": [
-        "ExpectedFreeEnergyReals",
         "FreeEnergyReals",
         "ObservationalChannels",
         "OperationalSpace",
@@ -1554,7 +1459,7 @@
       ],
       "periphery_deps": [
         "ConstructiveSynthesis",
-        "ExpectedFreeEnergyReals",
+        "FreeEnergyReals",
         "ProbabilityCore"
       ]
     },
@@ -2746,8 +2651,8 @@
         "P2"
       ],
       "periphery_deps": [
-        "OperationalSpace",
-        "RobustInternalModel"
+        "LinearInternalModel",
+        "OperationalSpace"
       ]
     },
     {
