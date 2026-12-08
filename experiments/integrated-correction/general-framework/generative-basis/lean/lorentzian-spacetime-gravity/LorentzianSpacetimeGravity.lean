@@ -1,5 +1,6 @@
 import LorentzianSpacetimeGravity.LorentzianLengthAndRadar
 import LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone
+import LorentzianSpacetimeGravity.PalatiniVariation
 import LorentzianSpacetimeGravity.FourDimAndSyntheticTCD
 import LorentzianSpacetimeGravity.BusemannAndEllipticSplitting
 import Becoming.Kernel.Modal
@@ -28,11 +29,10 @@ canonical `CausalZigzag` / Sormani–Vega `realRadarDist` mother structure:
    `OperationalSpace.Distinguishability` bridge, `minkowskiProdSpace` (specializing to
    `minkowski2DSpace`), genuine asymptotic `∀ ε > 0` proof of `minkowskiProd_zero_busemann_gap`,
    `δ_n → 0` sprinkling convergence, and scale-stable continuum dimension power-law selection.
-2. **`NonlinearStrongFieldAndNullCone`:** 4D Palatini/Deser cubic self-bootstrap, contracted
-   normal-frame Bianchi identity, weak-field `R_00 = ∇² Φ` closure of `GravityAttractionBridge`,
-   exact strong-field Schwarzschild vacuum / Kretschmann / photon sphere `r = 3GM`, nonlinear
-   quadrupole pp-waves, FLRW conservation, Bondi mass-loss dissipation, finite-`G_N` null-cone
-   Gaussian UV damping vs. `G_N = 0`, and Mogni's three obstructions.
+2. **`NonlinearStrongFieldAndNullCone` & `PalatiniVariation`:** 4D Palatini/Deser cubic bootstrap,
+   explicit `HasDerivAt` Jacobi/Euler–Lagrange metric & connection variation deriving `hVar` and
+   metricity (`christoffel4`), normal-frame Bianchi identity, weak-field `R_00 = ∇² Φ`, Schwarzschild
+   vacuum/Kretschmann/photon sphere `r = 3GM`, pp-waves, FLRW, Bondi, UV damping, and Mogni walls.
 3. **`FourDimAndSyntheticTCD`:** Loomis–Carlip KR phase suppression above `β_c`, synthetic
    `TCD(K, N)` Raychaudhuri–entropic equivalence, Brunn–Minkowski concavity, Wronskian
    Bishop–Gromov, timelike Bonnet–Myers bound, Alexandrov curvature extraction, conditional
