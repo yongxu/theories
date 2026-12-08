@@ -85,7 +85,7 @@ theorem rademacher_pair_contraction_step {α : Type*} (S : Finset α) (hS : S.No
   · have hφ : φ (g x₁) - φ (g x₂) ≤ L * (g x₂ - g x₁) := by
       have h1 : φ (g x₁) - φ (g x₂) ≤ |φ (g x₁) - φ (g x₂)| := le_abs_self _
       have h2 := hLip (g x₁) (g x₂)
-      rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hle)] at h2
+      rw [abs_sub_comm (g x₁) (g x₂), abs_of_nonneg (sub_nonneg.mpr hle)] at h2
       linarith
     have hA := Finset.le_sup' (fun x => c x + L * g x) hx₂
     have hB := Finset.le_sup' (fun x => c x - L * g x) hx₁
@@ -120,12 +120,12 @@ theorem rademacher_contraction_sum_aux {α : Type*} (S : Finset α) (hS : S.None
         refine Finset.sum_congr rfl fun τ _ => ?_
         rw [Fintype.sum_bool]
         congr 1
-        · refine Finset.sup'_congr rfl rfl fun x _ => ?_
+        · refine Finset.sup'_congr hS rfl fun x _ => ?_
           rw [Fin.sum_univ_succ]
           simp only [consBoolEquiv, Equiv.coe_fn_mk, Fin.cons_zero, Fin.cons_succ, rademacherSign]
           norm_num
           ring
-        · refine Finset.sup'_congr rfl rfl fun x _ => ?_
+        · refine Finset.sup'_congr hS rfl fun x _ => ?_
           rw [Fin.sum_univ_succ]
           simp only [consBoolEquiv, Equiv.coe_fn_mk, Fin.cons_zero, Fin.cons_succ, rademacherSign]
           norm_num
@@ -158,9 +158,9 @@ theorem rademacher_contraction_sum_aux {α : Type*} (S : Finset α) (hS : S.None
         refine Finset.sum_congr rfl fun τ _ => ?_
         rw [Fintype.sum_bool]
         congr 1
-        · refine Finset.sup'_congr rfl rfl fun x _ => ?_
+        · refine Finset.sup'_congr hS rfl fun x _ => ?_
           simp only [rademacherSign]; norm_num; ring
-        · refine Finset.sup'_congr rfl rfl fun x _ => ?_
+        · refine Finset.sup'_congr hS rfl fun x _ => ?_
           simp only [rademacherSign]; norm_num; ring
       have hTailStep :
           ∑ b : Bool, ∑ τ : Fin m → Bool,
@@ -180,7 +180,7 @@ theorem rademacher_contraction_sum_aux {α : Type*} (S : Finset α) (hS : S.None
             S.sup' hS (fun x => c x + L * ∑ i : Fin (m + 1), rademacherSign (σ i) * a x i) := by
         rw [← (consBoolEquiv m).sum_comp, Fintype.sum_prod_type]
         refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun τ _ => ?_
-        refine Finset.sup'_congr rfl rfl fun x _ => ?_
+        refine Finset.sup'_congr hS rfl fun x _ => ?_
         rw [Fin.sum_univ_succ]
         simp only [consBoolEquiv, Equiv.coe_fn_mk, Fin.cons_zero, Fin.cons_succ]
         ring
@@ -241,14 +241,14 @@ theorem rademacher_ledoux_talagrand_contraction_coord {α : Type*} {m : ℕ}
   have hZeroLhs :
       ∑ σ : Fin m → Bool, F.sup' hF (fun x => (0 : ℝ) + ∑ i : Fin m, rademacherSign (σ i) * φ i (f x i)) =
       ∑ σ : Fin m → Bool, F.sup' hF (fun x => ∑ i : Fin m, rademacherSign (σ i) * φ i (f x i)) := by
-    refine Finset.sum_congr rfl fun σ _ => Finset.sup'_congr rfl rfl fun x _ => zero_add _
+    refine Finset.sum_congr rfl fun σ _ => Finset.sup'_congr hF rfl fun x _ => zero_add _
   have hZeroRhs :
       ∑ σ : Fin m → Bool, F.sup' hF (fun x => (0 : ℝ) + L * ∑ i : Fin m, rademacherSign (σ i) * f x i) =
       L * ∑ σ : Fin m → Bool, F.sup' hF (fun x => ∑ i : Fin m, rademacherSign (σ i) * f x i) := by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun σ _ => ?_
     rw [← rademacher_sup'_mul_of_nonneg F hF _ hL]
-    exact Finset.sup'_congr rfl rfl fun x _ => zero_add _
+    exact Finset.sup'_congr hF rfl fun x _ => zero_add _
   rw [hZeroLhs, hZeroRhs] at hAux
   have hDiv := div_le_div_of_nonneg_right hAux (Nat.cast_nonneg m)
   have hMul := mul_le_mul_of_nonneg_left hDiv (by positivity : (0 : ℝ) ≤ 1 / (2 ^ m : ℝ))
@@ -276,10 +276,10 @@ theorem rademacher_exp_majorize_pair {u₁ u₂ a₁ a₂ : ℝ}
       Real.exp x₁ + Real.exp x₂ ≤ Real.exp y₁ + Real.exp y₂ := by
     intro x₁ x₂ y₁ y₂ hy hx₁ hx₂ hxy
     rcases le_or_gt x₁ y₂ with hx1le | hx1gt
-    · exact add_le_add (Real.exp_le_exp.mpr hx1le) (Real.exp_le_exp.mpr hx₂)
+    · rw [add_comm (Real.exp y₁) (Real.exp y₂)]
+      exact add_le_add (Real.exp_le_exp.mpr hx1le) (Real.exp_le_exp.mpr hx₂)
     · rcases le_or_gt x₂ y₂ with hx2le | hx2gt
-      · rw [add_comm (Real.exp y₁) (Real.exp y₂)]
-        exact add_le_add (Real.exp_le_exp.mpr hx₁) (Real.exp_le_exp.mpr hx2le)
+      · exact add_le_add (Real.exp_le_exp.mpr hx₁) (Real.exp_le_exp.mpr hx2le)
       · have hGapPos : 0 < y₁ - y₂ := by linarith
         let θ : ℝ := (y₁ - x₁) / (y₁ - y₂)
         have hθ0 : 0 ≤ θ := div_nonneg (sub_nonneg.mpr hx₁) hGapPos.le
@@ -550,6 +550,11 @@ theorem rademacher_rectFrobNorm_sq {d_out d_in : ℕ} (W : Fin d_out → Fin d_i
     rademacher_rectFrobNorm W ^ 2 = rademacher_rectFrobSqNorm W :=
   Real.sq_sqrt (rademacher_rectFrobSqNorm_nonneg W)
 
+theorem rademacher_rectFrobNorm_zero {d_out d_in : ℕ} :
+    rademacher_rectFrobNorm (0 : Fin d_out → Fin d_in → ℝ) = 0 := by
+  unfold rademacher_rectFrobNorm rademacher_rectFrobSqNorm eucSqNorm eucDot
+  simp
+
 /-- Rectangular matrix-vector product `(W x)_r = eucDot (W r) x`. -/
 def rademacher_rectMatVec {d_out d_in : ℕ} (W : Fin d_out → Fin d_in → ℝ)
     (x : Fin d_in → ℝ) : Fin d_out → ℝ :=
@@ -619,7 +624,7 @@ theorem rademacher_abs_eucNorm_sub_le {d : ℕ} (u v : Fin d → ℝ) :
   have h2 : eucNorm v ≤ eucNorm (u - v) + eucNorm u := by
     have heq : v = (v - u) + u := by abel
     conv_lhs => rw [heq]
-    rw [← eucNorm_sub_comm u v]
+    rw [eucNorm_sub_comm u v]
     exact eucNorm_add_le (v - u) u
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
@@ -644,6 +649,11 @@ theorem rademacher_relu_peeling_step {Θ : Type*} {m d_in d_out : ℕ}
   have hZero : σ 0 = 0 := rademacher_posHom_zero hPos
   rcases hBh with ⟨Bh, hBh⟩
   haveI : Nonempty P := hP.to_subtype
+  have hPEx : ∃ θ₀, θ₀ ∈ P := hP
+  obtain ⟨θ_init, hθ_init⟩ := hPEx
+  haveI : Nonempty {p : Θ × (Fin d_out → Fin d_in → ℝ) //
+      p.1 ∈ P ∧ rademacher_rectFrobNorm p.2 ≤ M} :=
+    ⟨⟨(θ_init, 0), hθ_init, by rw [rademacher_rectFrobNorm_zero]; exact hM⟩⟩
   rcases Nat.eq_zero_or_pos m with rfl | hmPos
   · have hLhs0 :
         (1 / (2 ^ 0 : ℝ)) * ∑ σ_rad : Fin 0 → Bool,
@@ -755,7 +765,7 @@ theorem rademacher_relu_peeling_step {Θ : Type*} {m d_in d_out : ℕ}
             intro i
             by_cases h0 : eucNorm (W r) = 0
             · have hWr0 : W r = 0 := (eucNorm_eq_zero_iff (W r)).mp h0
-              simp [hWr0, eucDot_zero_left, hZero, h0]
+              simp [hWr0, eucDot_zero_left, hZero, eucNorm_zero]
             · have hWrEq : W r = eucNorm (W r) • wUnit r := by
                 dsimp only [wUnit]
                 rw [if_neg h0, smul_smul, mul_one_div_cancel h0, one_smul]
@@ -783,7 +793,10 @@ theorem rademacher_relu_peeling_step {Θ : Type*} {m d_in d_out : ℕ}
             _ = (M * |Z rStar|) ^ 2 := by
                 rw [mul_pow, sq_abs]
         have hNormRStar : eucNorm S_sum ≤ M * |Z rStar| := by
-          have hAbs := sq_le_sq.mp (by rw [eucNorm_sq]; exact hSqLe)
+          have hSqBound : eucNorm S_sum ^ 2 ≤ (M * |Z rStar|) ^ 2 := by
+            rw [eucNorm_sq]
+            exact hSqLe
+          have hAbs := sq_le_sq.mp hSqBound
           rwa [abs_of_nonneg (eucNorm_nonneg _),
             abs_of_nonneg (mul_nonneg hM (abs_nonneg _))] at hAbs
         have hExpMul : Real.exp (t * eucNorm S_sum) ≤ Real.exp ((t * M) * |Z rStar|) :=
@@ -844,7 +857,6 @@ theorem rademacher_relu_peeling_step {Θ : Type*} {m d_in d_out : ℕ}
         refine Finset.sum_congr rfl fun σ_rad _ => ?_
         refine iSup_congr fun q => congrArg Real.exp ?_
         simp only [negSignEquiv, Equiv.coe_fn_mk, rademacherSign_not]
-        rw [← Finset.mul_sum, ← Finset.mul_sum]
         have hNeg : ∑ i : Fin m, -rademacherSign (σ_rad i) * σ (eucDot q.1.2 (h q.1.1 i)) =
             -(∑ i : Fin m, rademacherSign (σ_rad i) * σ (eucDot q.1.2 (h q.1.1 i))) := by
           rw [← Finset.sum_neg_distrib]
@@ -955,9 +967,11 @@ theorem rademacher_finite_mcdiarmid_mgf_le : ∀ (m : ℕ) (f : (Fin m → Bool)
         intro τ
         have hId : (Real.exp (f0 τ) + Real.exp (f1 τ)) / 2 =
             Real.exp (g τ) * ((Real.exp ((f0 τ - f1 τ) / 2) + Real.exp (-((f0 τ - f1 τ) / 2))) / 2) := by
-          have h1 : f0 τ = g τ + (f0 τ - f1 τ) / 2 := by dsimp only [g]; ring
-          have h2 : f1 τ = g τ + -((f0 τ - f1 τ) / 2) := by dsimp only [g]; ring
-          conv_lhs => rw [h1, h2, Real.exp_add, Real.exp_add]
+          have h1 : Real.exp (f0 τ) = Real.exp (g τ) * Real.exp ((f0 τ - f1 τ) / 2) := by
+            rw [← Real.exp_add]; congr 1; dsimp only [g]; ring
+          have h2 : Real.exp (f1 τ) = Real.exp (g τ) * Real.exp (-((f0 τ - f1 τ) / 2)) := by
+            rw [← Real.exp_add]; congr 1; dsimp only [g]; ring
+          rw [h1, h2]
           ring
         rw [hId]
         have hCosh := cosh_avg_le_exp_half_sq ((f0 τ - f1 τ) / 2)
@@ -1002,8 +1016,7 @@ theorem rademacher_finite_mcdiarmid_mgf_le : ∀ (m : ℕ) (f : (Fin m → Bool)
         have hEach : ∀ τ : Fin m → Bool,
             (∑ b : Bool, Real.exp (f (consBoolEquiv m (b, τ)))) = Real.exp (f0 τ) + Real.exp (f1 τ) := by
           intro τ
-          rw [Fintype.sum_bool]
-          rfl
+          rw [Fintype.sum_bool, add_comm]
         rw [Finset.sum_congr rfl fun τ _ => hEach τ, pow_succ, ← Finset.sum_div]
         ring
       have hAvgEq :
@@ -1013,8 +1026,7 @@ theorem rademacher_finite_mcdiarmid_mgf_le : ∀ (m : ℕ) (f : (Fin m → Bool)
         have hEach : ∀ τ : Fin m → Bool,
             (∑ b : Bool, f (consBoolEquiv m (b, τ))) = f0 τ + f1 τ := by
           intro τ
-          rw [Fintype.sum_bool]
-          rfl
+          rw [Fintype.sum_bool, add_comm]
         rw [Finset.sum_congr rfl fun τ _ => hEach τ, pow_succ]
         dsimp only [g]
         rw [← Finset.sum_div]
@@ -1154,7 +1166,7 @@ theorem rademacher_vecSum_norm_avg_le {m d : ℕ} (x : Fin m → Fin d → ℝ)
           exact pow_le_pow_left₀ (eucNorm_nonneg _) (hx i) 2
       _ = (m : ℝ) * B_X ^ 2 := by simp [nsmul_eq_mul]
   have hFinalSq : ((1 / (2 ^ m : ℝ)) * ∑ σ : Fin m → Bool, Z σ) ^ 2 ≤ (Real.sqrt m * B_X) ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg m)]
+    rw [mul_pow (Real.sqrt m) B_X 2, Real.sq_sqrt (by positivity : (0 : ℝ) ≤ (m : ℝ))]
     exact hSq.trans (hExpSq ▸ hSumSq)
   have hLhsNN : 0 ≤ (1 / (2 ^ m : ℝ)) * ∑ σ : Fin m → Bool, Z σ :=
     mul_nonneg (by positivity) (Finset.sum_nonneg fun _ _ => eucNorm_nonneg _)
@@ -1224,7 +1236,8 @@ theorem rademacher_vecSum_norm_mgf_le {m d : ℕ} (x : Fin m → Fin d → ℝ)
 def rademacher_nnFeature (dims : ℕ → ℕ) (σ : ℝ → ℝ)
     (W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ) :
     (k : ℕ) → (Fin (dims 0) → ℝ) → (Fin (dims k) → ℝ) :=
-  Nat.rec (fun x => x) (fun k prev x => rademacher_actLayer σ (W k) (prev x))
+  Nat.rec (motive := fun k => (Fin (dims 0) → ℝ) → (Fin (dims k) → ℝ))
+    (fun x => x) (fun k prev x => rademacher_actLayer σ (W k) (prev x))
 
 theorem rademacher_nnFeature_zero (dims : ℕ → ℕ) (σ : ℝ → ℝ)
     (W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ) (x : Fin (dims 0) → ℝ) :
@@ -1240,7 +1253,7 @@ theorem rademacher_nnFeature_succ (dims : ℕ → ℕ) (σ : ℝ → ℝ)
 /-- Scalar evaluation of a network with `L` hidden layers `W 0..W (L - 1)` and linear readout `v`. -/
 def rademacher_nnEval (dims : ℕ → ℕ) (σ : ℝ → ℝ)
     (W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ)
-    (v : Fin (dims L) → ℝ) (L : ℕ) (x : Fin (dims 0) → ℝ) : ℝ :=
+    (L : ℕ) (v : Fin (dims L) → ℝ) (x : Fin (dims 0) → ℝ) : ℝ :=
   eucDot v (rademacher_nnFeature dims σ W L x)
 
 theorem rademacher_nnFeature_continuous {dims : ℕ → ℕ} {σ : ℝ → ℝ}
@@ -1258,15 +1271,16 @@ theorem rademacher_nnFeature_continuous {dims : ℕ → ℕ} {σ : ℝ → ℝ}
   | zero => exact continuous_id
   | succ k ih =>
       refine continuous_pi fun r => hContSigma.comp ?_
-      refine continuous_finset_sum Finset.univ fun j _ => ?_
+      refine continuous_finsetSum Finset.univ fun j _ => ?_
       exact continuous_const.mul ((continuous_apply j).comp ih)
 
 theorem rademacher_nnEval_continuous {dims : ℕ → ℕ} {σ : ℝ → ℝ}
     (hLip : rademacher_IsOneLip σ)
     (W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ)
-    (v : Fin (dims L) → ℝ) (L : ℕ) :
-    Continuous (rademacher_nnEval dims σ W v L) := by
-  refine continuous_finset_sum Finset.univ fun j _ => ?_
+    (L : ℕ) (v : Fin (dims L) → ℝ) :
+    Continuous (rademacher_nnEval dims σ W L v) := by
+  unfold rademacher_nnEval eucDot
+  refine continuous_finsetSum Finset.univ fun j _ => ?_
   exact continuous_const.mul ((continuous_apply j).comp (rademacher_nnFeature_continuous hLip W L))
 
 theorem rademacher_nnFeature_eucNorm_le {dims : ℕ → ℕ} {σ : ℝ → ℝ}
@@ -1310,6 +1324,7 @@ theorem rademacher_grs_mgf_inductive {m : ℕ} (dims : ℕ → ℕ)
   induction k with
   | zero =>
       intro t ht
+      simp_rw [rademacher_nnFeature_zero]
       have hBase :
           (1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
             ⨆ _W : {W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ //
@@ -1325,23 +1340,32 @@ theorem rademacher_grs_mgf_inductive {m : ℕ} (dims : ℕ → ℕ)
           ⟨⟨fun _ _ _ => 0, fun l hl => absurd hl (Nat.not_lt_zero l)⟩⟩
         exact ciSup_const
       rw [hBase]
-      simpa using rademacher_vecSum_norm_mgf_le x hB ht hx
+      have hM0 := rademacher_vecSum_norm_mgf_le x hB ht hx
+      simpa using hM0
   | succ k ih =>
       intro t ht
       let P : Set ((l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ) :=
         {W | ∀ l < k, rademacher_rectFrobNorm (W l) ≤ M l}
       have hP : P.Nonempty :=
-        ⟨fun _ _ _ => 0, fun l _ => by simp [rademacher_rectFrobNorm, rademacher_rectFrobSqNorm,
-          eucSqNorm_zero, hM l]⟩
+        ⟨0, fun l _ => by
+          change rademacher_rectFrobNorm (0 : Fin (dims (l + 1)) → Fin (dims l) → ℝ) ≤ M l
+          rw [rademacher_rectFrobNorm_zero]
+          exact hM l⟩
       have hZero : σ 0 = 0 := rademacher_posHom_zero hPos
       let h : ((l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ) → Fin m → Fin (dims k) → ℝ :=
         fun W i => rademacher_nnFeature dims σ W k (x i)
       have hBh : ∃ Bh : ℝ, ∀ W : P, ∀ i : Fin m, eucNorm (h W.1 i) ≤ Bh := by
         refine ⟨(∏ l ∈ Finset.range k, M l) * B_X, fun W i => ?_⟩
         exact rademacher_nnFeature_eucNorm_le hLip hZero W.1 M hM k W.2 (x i) (hx i)
-      have hPeel := rademacher_relu_peeling_step P hP h hBh hLip hPos (hM k) ht
+      have hPeel := rademacher_relu_peeling_step (d_out := dims (k + 1))
+        P hP h hBh hLip hPos (hM k) ht
       let WSet : Type := {W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ //
         ∀ l < k + 1, rademacher_rectFrobNorm (W l) ≤ M l}
+      haveI : Nonempty WSet :=
+        ⟨⟨0, fun l _ => by
+          change rademacher_rectFrobNorm (0 : Fin (dims (l + 1)) → Fin (dims l) → ℝ) ≤ M l
+          rw [rademacher_rectFrobNorm_zero]
+          exact hM l⟩⟩
       let QSet : Type := {p : ((l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ) ×
           (Fin (dims (k + 1)) → Fin (dims k) → ℝ) //
         p.1 ∈ P ∧ rademacher_rectFrobNorm p.2 ≤ M k}
@@ -1381,8 +1405,14 @@ theorem rademacher_grs_mgf_inductive {m : ℕ} (dims : ℕ → ℕ)
           2 * ((1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
             ⨆ W : P, Real.exp ((t * M k) * eucNorm (∑ i : Fin m,
               rademacherSign (σ_rad i) • h W.1 i))) := by
-        have hS1 := mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun σ_rad _ => hReindex σ_rad)
-          (by positivity : (0 : ℝ) ≤ 1 / (2 ^ m : ℝ))
+        have hS1 : (1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
+            ⨆ W : WSet, Real.exp (t * eucNorm (∑ i : Fin m,
+              rademacherSign (σ_rad i) • rademacher_nnFeature dims σ W.1 (k + 1) (x i))) ≤
+          (1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
+            ⨆ p : QSet, Real.exp (t * eucNorm (∑ i : Fin m,
+              rademacherSign (σ_rad i) • rademacher_actLayer σ p.1.2 (h p.1.1 i))) :=
+          mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun σ_rad _ => hReindex σ_rad)
+            (by positivity : (0 : ℝ) ≤ 1 / (2 ^ m : ℝ))
         exact hS1.trans hPeel
       have hIHStep := ih (t * M k) (mul_nonneg ht (hM k))
       have hComb := hLhsLe.trans (mul_le_mul_of_nonneg_left hIHStep (by norm_num))
@@ -1415,11 +1445,11 @@ theorem rademacher_rampLoss_lip {γ : ℝ} (hγ : 0 < γ) (u v : ℝ) :
     · have hDiv : 1 ≤ 1 - t / γ := by
         have : t / γ ≤ 0 := div_nonpos_of_nonpos_of_nonneg h1 hγ.le
         linarith
-      rw [max_eq_left (by linarith), min_eq_left hDiv]
+      rw [max_eq_right (by linarith), min_eq_left hDiv]
     · have hDiv : 1 - t / γ ≤ 0 := by
         have : 1 ≤ t / γ := (one_le_div hγ).mpr h2
         linarith
-      rw [max_eq_right hDiv, min_eq_right zero_le_one]
+      rw [max_eq_left hDiv, min_eq_right zero_le_one]
     · have hPos : 0 < t := lt_of_not_ge h1
       have hLt : t < γ := lt_of_not_ge h2
       have h0 : 0 ≤ 1 - t / γ := by
@@ -1428,30 +1458,30 @@ theorem rademacher_rampLoss_lip {γ : ℝ} (hγ : 0 < γ) (u v : ℝ) :
       have h1' : 1 - t / γ ≤ 1 := by
         have : 0 ≤ t / γ := div_nonneg hPos.le hγ.le
         linarith
-      rw [max_eq_left h0, min_eq_left h1']
+      rw [max_eq_right h0, min_eq_right h1']
   rw [hClip u, hClip v]
   have hMinLip : ∀ a b : ℝ, |min 1 a - min 1 b| ≤ |a - b| := by
     intro a b
     rcases le_total a 1 with ha | ha <;> rcases le_total b 1 with hb | hb
-    · simp [min_eq_left ha, min_eq_left hb]
-    · simp only [min_eq_left ha, min_eq_right hb]
+    · simp [min_eq_right ha, min_eq_right hb]
+    · simp only [min_eq_right ha, min_eq_left hb]
       rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
       linarith
-    · simp only [min_eq_right ha, min_eq_left hb]
+    · simp only [min_eq_left ha, min_eq_right hb]
       rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
       linarith
-    · simp [min_eq_right ha, min_eq_right hb]
+    · simp [min_eq_left ha, min_eq_left hb]
   have hMaxLip : ∀ a b : ℝ, |max 0 a - max 0 b| ≤ |a - b| := by
     intro a b
     rcases le_total 0 a with ha | ha <;> rcases le_total 0 b with hb | hb
-    · simp [max_eq_left ha, max_eq_left hb]
-    · simp only [max_eq_left ha, max_eq_right hb]
+    · simp [max_eq_right ha, max_eq_right hb]
+    · simp only [max_eq_right ha, max_eq_left hb, sub_zero]
       rw [abs_of_nonneg ha, abs_of_nonneg (by linarith)]
       linarith
-    · simp only [max_eq_right ha, max_eq_left hb]
-      rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]
+    · simp only [max_eq_left ha, max_eq_right hb, zero_sub, abs_neg]
+      rw [abs_of_nonneg hb, abs_of_nonpos (by linarith)]
       linarith
-    · simp [max_eq_right ha, max_eq_right hb]
+    · simp [max_eq_left ha, max_eq_left hb]
   calc |min 1 (max 0 (1 - u / γ)) - min 1 (max 0 (1 - v / γ))|
       ≤ |max 0 (1 - u / γ) - max 0 (1 - v / γ)| := hMinLip _ _
     _ ≤ |(1 - u / γ) - (1 - v / γ)| := hMaxLip _ _
@@ -1462,37 +1492,39 @@ theorem rademacher_rampLoss_lip {γ : ℝ} (hγ : 0 < γ) (u v : ℝ) :
         rw [hEq, abs_mul, abs_neg, abs_of_pos (one_div_pos.mpr hγ)]
 
 /-- Binary `0-1` classification loss for a real-valued score `f : X → ℝ`. -/
-def rademacher_zeroOneMarginLoss {X : Type*} (f : X → ℝ) (z : X × Bool) : ℝ :=
+noncomputable def rademacher_zeroOneMarginLoss {X : Type*} (f : X → ℝ) (z : X × Bool) : ℝ :=
   if rademacherSign z.2 * f z.1 ≤ 0 then 1 else 0
 
 /-- Empirical `γ`-margin failure indicator for a real-valued score `f : X → ℝ`. -/
-def rademacher_empMarginFailure {X : Type*} (γ : ℝ) (f : X → ℝ) (z : X × Bool) : ℝ :=
+noncomputable def rademacher_empMarginFailure {X : Type*} (γ : ℝ) (f : X → ℝ) (z : X × Bool) : ℝ :=
   if rademacherSign z.2 * f z.1 ≤ γ then 1 else 0
 
 theorem rademacher_zeroOne_le_ramp_le_marginFailure {X : Type*} {γ : ℝ} (hγ : 0 < γ)
     (f : X → ℝ) (z : X × Bool) :
     rademacher_zeroOneMarginLoss f z ≤ rademacher_rampLoss γ (rademacherSign z.2 * f z.1) ∧
       rademacher_rampLoss γ (rademacherSign z.2 * f z.1) ≤ rademacher_empMarginFailure γ f z := by
-  unfold rademacher_zeroOneMarginLoss rademacher_rampLoss rademacher_empMarginFailure
+  unfold rademacher_zeroOneMarginLoss rademacher_empMarginFailure
   have hMem := rademacher_rampLoss_mem_Icc hγ (rademacherSign z.2 * f z.1)
-  unfold rademacher_rampLoss at hMem
-  constructor
-  · split_ifs with h1 h2
-    · exact le_rfl
-    · exact le_rfl
-    · exact hMem.1
-    · exact hMem.1
-  · split_ifs with h1 h2
-    · exact le_rfl
-    · linarith
-    · exact hMem.2
-    · exact le_rfl
+  by_cases h0 : rademacherSign z.2 * f z.1 ≤ 0
+  · have hγu : rademacherSign z.2 * f z.1 ≤ γ := by linarith
+    have hRamp1 : rademacher_rampLoss γ (rademacherSign z.2 * f z.1) = 1 := by
+      unfold rademacher_rampLoss; rw [if_pos h0]
+    rw [if_pos h0, if_pos hγu, hRamp1]
+    exact ⟨le_rfl, le_rfl⟩
+  · by_cases hγu : rademacherSign z.2 * f z.1 ≤ γ
+    · rw [if_neg h0, if_pos hγu]
+      exact hMem
+    · have hγle : γ ≤ rademacherSign z.2 * f z.1 := le_of_not_ge hγu
+      have hRamp0 : rademacher_rampLoss γ (rademacherSign z.2 * f z.1) = 0 := by
+        unfold rademacher_rampLoss; rw [if_neg h0, if_pos hγle]
+      rw [if_neg h0, if_neg hγu, hRamp0]
+      exact ⟨le_rfl, le_rfl⟩
 
 theorem rademacher_measurable_zeroOneMarginLoss {X : Type*} [MeasurableSpace X]
     {f : X → ℝ} (hf : Measurable f) :
     Measurable (rademacher_zeroOneMarginLoss f) := by
   have hProd : Measurable (fun z : X × Bool => rademacherSign z.2 * f z.1) :=
-    ((measurable_of_finite _).comp measurable_snd).mul (hf.comp measurable_fst)
+    ((measurable_of_finite rademacherSign).comp measurable_snd).mul (hf.comp measurable_fst)
   exact Measurable.ite (measurableSet_le hProd measurable_const) measurable_const measurable_const
 
 theorem rademacher_measurable_rampLoss {γ : ℝ} :
@@ -1687,14 +1719,18 @@ theorem rademacher_margin_generalization_of_rad_bound {X : Type*} [MeasurableSpa
           empRisk s (rademacher_empMarginFailure γ f) + 2 * R_rad / γ +
             Real.sqrt (Real.log (1 / δ) / (2 * (m : ℝ)))} := by
   rcases le_or_gt 1 δ with hδ1 | hδLt1
-  · have hNonneg : 0 ≤ (draws D m).real _ := measureReal_nonneg
+  · have hNonneg : 0 ≤ (draws D m).real
+        {s : Fin m → X × Bool | ∀ f ∈ F,
+          risk D (rademacher_zeroOneMarginLoss f) ≤
+            empRisk s (rademacher_empMarginFailure γ f) + 2 * R_rad / γ +
+              Real.sqrt (Real.log (1 / δ) / (2 * (m : ℝ)))} := measureReal_nonneg
     linarith
   · have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
     let loss : (X → ℝ) → (X × Bool) → ℝ := fun f z => rademacher_rampLoss γ (rademacherSign z.2 * f z.1)
     have hLossMeas : ∀ f ∈ F, Measurable (loss f) := by
       intro f hf
       have hProd : Measurable (fun z : X × Bool => rademacherSign z.2 * f z.1) :=
-        ((measurable_of_finite _).comp measurable_snd).mul ((hMeas f hf).comp measurable_fst)
+        ((measurable_of_finite rademacherSign).comp measurable_snd).mul ((hMeas f hf).comp measurable_fst)
       exact rademacher_measurable_rampLoss.comp hProd
     have hLossBound : ∀ f ∈ F, ∀ z, loss f z ∈ Set.Icc (0 : ℝ) 1 := fun _ _ z =>
       rademacher_rampLoss_mem_Icc hγ _
@@ -1712,7 +1748,7 @@ theorem rademacher_margin_generalization_of_rad_bound {X : Type*} [MeasurableSpa
           rwa [hEq, abs_mul, hSign, one_mul] at hL)
       refine hContr.trans ?_
       have hMul := mul_le_mul_of_nonneg_left (hRad s) (one_div_nonneg.mpr hγ.le)
-      rwa [one_div_mul_eq_div] at hMul
+      exact hMul.trans_eq (by ring)
     have hExpSup := rademacher_expected_sup_le_two_rademacher D hm F hF loss hLossMeas hLossBound hLossRad
     let gSup : (Fin m → X × Bool) → ℝ :=
       fun s => F.sup' hF (fun f => risk D (loss f) - empRisk s (loss f))
@@ -1845,15 +1881,15 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
       (1 + Real.sqrt (2 * Real.log 2)) * Real.sqrt ((L + 1 : ℕ) : ℝ) *
         (M_out * ∏ l ∈ Finset.range L, M l) * B_X / Real.sqrt m
     (∀ s : Fin m → X,
-      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i)))
+      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i)))
         (hF.image _) ≤ B_GRS) ∧
     (B_GRS ≤ B_GRS_sqrt) ∧
     (∀ {γ δ : ℝ}, 0 < γ → 0 < δ →
       1 - δ ≤ (draws D m).real
         {s : Fin m → X × Bool | ∀ p ∈ F,
-          risk D (rademacher_zeroOneMarginLoss fun x => rademacher_nnEval dims σ p.1 p.2 L (feat x)) ≤
+          risk D (rademacher_zeroOneMarginLoss fun x => rademacher_nnEval dims σ p.1 L p.2 (feat x)) ≤
             empRisk s (rademacher_empMarginFailure γ fun x =>
-              rademacher_nnEval dims σ p.1 p.2 L (feat x)) +
+              rademacher_nnEval dims σ p.1 L p.2 (feat x)) +
             2 * B_GRS / γ + Real.sqrt (Real.log (1 / δ) / (2 * (m : ℝ)))}) := by
   intro B_GRS B_GRS_sqrt
   have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
@@ -1862,61 +1898,62 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
   have hProdNN : 0 ≤ M_out * ∏ l ∈ Finset.range L, M l :=
     mul_nonneg hMout (Finset.prod_nonneg fun l _ => hM l)
   have hRadSample : ∀ s : Fin m → X,
-      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i)))
+      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i)))
         (hF.image _) ≤ B_GRS := by
     intro s
     let M_prod : ℝ := M_out * ∏ l ∈ Finset.range L, M l
     rcases eq_or_lt_of_le (mul_nonneg hProdNN hBX) with hZeroProd | hPosProd
     · have hZeroEval : ∀ p ∈ F, ∀ i : Fin m,
-          rademacher_nnEval dims σ p.1 p.2 L (feat (s i)) = 0 := by
+          rademacher_nnEval dims σ p.1 L p.2 (feat (s i)) = 0 := by
         intro p hp i
         have hFeatNorm := rademacher_nnFeature_eucNorm_le hLip hZero p.1 M hM L (hFN p hp).1
           (feat (s i)) (hFeatBound (s i))
-        have hAbs : |rademacher_nnEval dims σ p.1 p.2 L (feat (s i))| ≤ M_prod * B_X := by
+        have hAbs : |rademacher_nnEval dims σ p.1 L p.2 (feat (s i))| ≤ M_prod * B_X := by
           have hCS := abs_eucDot_le_mul_eucNorm p.2 (rademacher_nnFeature dims σ p.1 L (feat (s i)))
           refine hCS.trans ?_
           have h1 := mul_le_mul (hFN p hp).2 hFeatNorm (eucNorm_nonneg _) hMout
           linarith [show M_out * ((∏ l ∈ Finset.range L, M l) * B_X) = M_prod * B_X by ring]
-        rw [hZeroProd] at hAbs
+        rw [← hZeroProd] at hAbs
         exact abs_nonpos_iff.mp hAbs
       have hRad0 :
-          empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i)))
+          empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i)))
             (hF.image _) = 0 := by
         unfold empRademacher
         have hSup0 : ∀ σ_rad : Fin m → Bool,
-            (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i))).sup' (hF.image _)
+            (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i))).sup' (hF.image _)
               (fun a => (∑ i : Fin m, rademacherSign (σ_rad i) * a i) / m) = 0 := by
           intro σ_rad
           rw [Finset.sup'_image]
           refine le_antisymm ?_ ?_
           · refine Finset.sup'_le hF _ fun p hp => ?_
             have hS : ∑ i : Fin m, rademacherSign (σ_rad i) *
-                rademacher_nnEval dims σ p.1 p.2 L (feat (s i)) = 0 :=
+                rademacher_nnEval dims σ p.1 L p.2 (feat (s i)) = 0 :=
               Finset.sum_eq_zero fun i _ => by rw [hZeroEval p hp i, mul_zero]
             simp [hS]
           · obtain ⟨p₀, hp₀⟩ := hF
             have hS : (∑ i : Fin m, rademacherSign (σ_rad i) *
-                rademacher_nnEval dims σ p₀.1 p₀.2 L (feat (s i))) / m = 0 := by
+                rademacher_nnEval dims σ p₀.1 L p₀.2 (feat (s i))) / m = 0 := by
               have hS0 : ∑ i : Fin m, rademacherSign (σ_rad i) *
-                  rademacher_nnEval dims σ p₀.1 p₀.2 L (feat (s i)) = 0 :=
+                  rademacher_nnEval dims σ p₀.1 L p₀.2 (feat (s i)) = 0 :=
                 Finset.sum_eq_zero fun i _ => by rw [hZeroEval p₀ hp₀ i, mul_zero]
               simp [hS0]
             rw [← hS]
             exact Finset.le_sup'
               (fun p => (∑ i : Fin m, rademacherSign (σ_rad i) *
-                rademacher_nnEval dims σ p.1 p.2 L (feat (s i))) / m) hp₀
+                rademacher_nnEval dims σ p.1 L p.2 (feat (s i))) / m) hp₀
         simp [hSup0]
       rw [hRad0]
       dsimp only [B_GRS]
-      rw [show M_out * (∏ l ∈ Finset.range L, M l) * B_X = M_prod * B_X by ring, hZeroProd, zero_mul]
-      simp
+      rw [mul_assoc (1 + Real.sqrt (2 * (L : ℝ) * Real.log 2)),
+        show (M_out * ∏ l ∈ Finset.range L, M l) * B_X = M_prod * B_X from rfl,
+        ← hZeroProd, mul_zero, zero_div]
     · rcases Nat.eq_zero_or_pos L with rfl | hLPos
       · have hRad0 :
-            empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 0 (feat (s i)))
+            empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 0 p.2 (feat (s i)))
               (hF.image _) ≤ M_out * B_X / Real.sqrt m := by
           unfold empRademacher
           have hEach : ∀ σ_rad : Fin m → Bool,
-              (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 0 (feat (s i))).sup' (hF.image _)
+              (F.image fun p i => rademacher_nnEval dims σ p.1 0 p.2 (feat (s i))).sup' (hF.image _)
                 (fun a => (∑ i : Fin m, rademacherSign (σ_rad i) * a i) / m) ≤
               M_out * eucNorm (∑ i : Fin m, rademacherSign (σ_rad i) • feat (s i)) / m := by
             intro σ_rad
@@ -1924,19 +1961,19 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
             refine Finset.sup'_le hF _ fun p hp => ?_
             refine div_le_div_of_nonneg_right ?_ hmPos.le
             have hDot : ∑ i : Fin m, rademacherSign (σ_rad i) *
-                rademacher_nnEval dims σ p.1 p.2 0 (feat (s i)) =
+                rademacher_nnEval dims σ p.1 0 p.2 (feat (s i)) =
                 eucDot p.2 (∑ i : Fin m, rademacherSign (σ_rad i) • feat (s i)) := by
               rw [rademacher_eucDot_sum_right Finset.univ]
               refine Finset.sum_congr rfl fun i _ => ?_
               rw [eucDot_smul_right]
-              rfl
+              simp only [rademacher_nnEval, rademacher_nnFeature_zero]
             rw [hDot]
             exact (eucDot_le_mul_eucNorm _ _).trans
               (mul_le_mul_of_nonneg_right (hFN p hp).2 (eucNorm_nonneg _))
           have hAvg := rademacher_vecSum_norm_avg_le (fun i => feat (s i)) hBX
             (fun i => hFeatBound (s i))
           calc (1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
-                (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 0 (feat (s i))).sup'
+                (F.image fun p i => rademacher_nnEval dims σ p.1 0 p.2 (feat (s i))).sup'
                   (hF.image _) (fun a => (∑ i : Fin m, rademacherSign (σ_rad i) * a i) / m)
               ≤ (1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool,
                   (M_out * eucNorm (∑ i : Fin m, rademacherSign (σ_rad i) • feat (s i)) / m) :=
@@ -1947,22 +1984,28 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
             _ ≤ M_out * (Real.sqrt m * B_X) / m :=
                 div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hAvg hMout) hmPos.le
             _ = M_out * B_X / Real.sqrt m := by
-                have hSqM : Real.sqrt m * Real.sqrt m = (m : ℝ) := Real.mul_self_sqrt hmPos.le
-                field_simp [hSqrtMPos.ne', hmPos.ne']
-                rw [← hSqM]; ring
+                calc M_out * (Real.sqrt m * B_X) / (m : ℝ)
+                    = M_out * (Real.sqrt m * B_X) / (Real.sqrt m * Real.sqrt m) := by
+                      rw [Real.mul_self_sqrt hmPos.le]
+                  _ = M_out * B_X / Real.sqrt m := by
+                      field_simp [hSqrtMPos.ne']
         refine hRad0.trans (le_of_eq ?_)
         dsimp only [B_GRS]
         simp
       · have hLog2Pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
         have hLRealPos : (0 : ℝ) < (L : ℝ) := Nat.cast_pos.mpr hLPos
         have hNumPos : 0 < Real.sqrt (2 * (L : ℝ) * Real.log 2) := by positivity
+        have hDenomPos : 0 < M_prod * Real.sqrt m * B_X := by
+          have h1 : M_prod * Real.sqrt m * B_X = (M_prod * B_X) * Real.sqrt m := by ring
+          rw [h1]
+          exact mul_pos hPosProd hSqrtMPos
         let t : ℝ := Real.sqrt (2 * (L : ℝ) * Real.log 2) / (M_prod * Real.sqrt m * B_X)
-        have htPos : 0 < t := div_pos hNumPos (by positivity)
+        have htPos : 0 < t := div_pos hNumPos hDenomPos
         have htMoutPos : 0 ≤ t * M_out := mul_nonneg htPos.le hMout
         let WSet := {W : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → ℝ //
           ∀ l < L, rademacher_rectFrobNorm (W l) ≤ M l}
         let Z : (Fin m → Bool) → ℝ := fun σ_rad =>
-          (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i))).sup' (hF.image _)
+          (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i))).sup' (hF.image _)
             (fun a => ∑ i : Fin m, rademacherSign (σ_rad i) * a i)
         have hZLe : ∀ σ_rad : Fin m → Bool,
             Real.exp (t * Z σ_rad) ≤
@@ -1991,9 +2034,9 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
               _ = (m : ℝ) * ((∏ l ∈ Finset.range L, M l) * B_X) := by simp [nsmul_eq_mul]
           obtain ⟨pStar, hpStar, hAtt⟩ := Finset.exists_mem_eq_sup' hF
             (fun p => ∑ i : Fin m, rademacherSign (σ_rad i) *
-              rademacher_nnEval dims σ p.1 p.2 L (feat (s i)))
+              rademacher_nnEval dims σ p.1 L p.2 (feat (s i)))
           have hZEq : Z σ_rad = ∑ i : Fin m, rademacherSign (σ_rad i) *
-              rademacher_nnEval dims σ pStar.1 pStar.2 L (feat (s i)) := by
+              rademacher_nnEval dims σ pStar.1 L pStar.2 (feat (s i)) := by
             dsimp only [Z]
             rw [Finset.sup'_image]
             exact hAtt
@@ -2001,13 +2044,13 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
               rademacherSign (σ_rad i) • rademacher_nnFeature dims σ pStar.1 L (feat (s i))) := by
             rw [hZEq]
             have hDot : ∑ i : Fin m, rademacherSign (σ_rad i) *
-                rademacher_nnEval dims σ pStar.1 pStar.2 L (feat (s i)) =
+                rademacher_nnEval dims σ pStar.1 L pStar.2 (feat (s i)) =
                 eucDot pStar.2 (∑ i : Fin m, rademacherSign (σ_rad i) •
                   rademacher_nnFeature dims σ pStar.1 L (feat (s i))) := by
               rw [rademacher_eucDot_sum_right Finset.univ]
               refine Finset.sum_congr rfl fun i _ => ?_
               rw [eucDot_smul_right]
-              rfl
+              simp only [rademacher_nnEval]
             rw [hDot]
             exact (eucDot_le_mul_eucNorm _ _).trans
               (mul_le_mul_of_nonneg_right (hFN pStar hpStar).2 (eucNorm_nonneg _))
@@ -2047,19 +2090,49 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
             (L : ℝ) * Real.log 2 + t * M_prod * Real.sqrt m * B_X +
               t ^ 2 * M_prod ^ 2 * (m : ℝ) * B_X ^ 2 / 2)
           refine hDivT.trans (le_of_eq ?_)
-          dsimp only [t]
           have hSq : Real.sqrt (2 * (L : ℝ) * Real.log 2) ^ 2 = 2 * (L : ℝ) * Real.log 2 :=
             Real.sq_sqrt (by positivity)
           have hSqM : Real.sqrt m ^ 2 = (m : ℝ) := Real.sq_sqrt hmPos.le
-          field_simp [htPos.ne', hNumPos.ne', hPosProd.ne', hSqrtMPos.ne']
-          rw [hSq, hSqM]
-          ring
+          have hT1 : ((L : ℝ) * Real.log 2) / t =
+              (1 / 2) * Real.sqrt (2 * (L : ℝ) * Real.log 2) * M_prod * Real.sqrt m * B_X := by
+            dsimp only [t]
+            rw [div_div_eq_mul_div, div_eq_iff hNumPos.ne']
+            calc (L : ℝ) * Real.log 2 * (M_prod * Real.sqrt m * B_X)
+                = ((1 / 2) * (2 * (L : ℝ) * Real.log 2)) * M_prod * Real.sqrt m * B_X := by ring
+              _ = ((1 / 2) * Real.sqrt (2 * (L : ℝ) * Real.log 2) ^ 2) * M_prod * Real.sqrt m * B_X := by
+                  rw [hSq]
+              _ = (1 / 2) * Real.sqrt (2 * (L : ℝ) * Real.log 2) * M_prod * Real.sqrt m * B_X *
+                    Real.sqrt (2 * (L : ℝ) * Real.log 2) := by ring
+          have hT2 : (t * M_prod * Real.sqrt m * B_X) / t = M_prod * Real.sqrt m * B_X := by
+            rw [show t * M_prod * Real.sqrt m * B_X = (M_prod * Real.sqrt m * B_X) * t by ring,
+              mul_div_cancel_right₀ _ htPos.ne']
+          have hT3 : (t ^ 2 * M_prod ^ 2 * (m : ℝ) * B_X ^ 2 / 2) / t =
+              (1 / 2) * Real.sqrt (2 * (L : ℝ) * Real.log 2) * M_prod * Real.sqrt m * B_X := by
+            have hTM : t * (M_prod * Real.sqrt m * B_X) = Real.sqrt (2 * (L : ℝ) * Real.log 2) := by
+              dsimp only [t]
+              exact div_mul_cancel₀ _ hDenomPos.ne'
+            have hStep : (t ^ 2 * M_prod ^ 2 * (m : ℝ) * B_X ^ 2 / 2) / t =
+                (t * (M_prod * Real.sqrt m * B_X)) * (M_prod * Real.sqrt m * B_X) / 2 := by
+              have hSqM : (m : ℝ) = Real.sqrt m * Real.sqrt m := (Real.mul_self_sqrt hmPos.le).symm
+              rw [div_eq_iff htPos.ne']
+              conv_lhs => rw [hSqM]
+              ring
+            rw [hStep, hTM]
+            ring
+          calc (((L : ℝ) * Real.log 2 + t * M_prod * Real.sqrt m * B_X +
+                  t ^ 2 * M_prod ^ 2 * (m : ℝ) * B_X ^ 2 / 2) / t)
+              = ((L : ℝ) * Real.log 2) / t + (t * M_prod * Real.sqrt m * B_X) / t +
+                  (t ^ 2 * M_prod ^ 2 * (m : ℝ) * B_X ^ 2 / 2) / t := by
+                rw [add_div, add_div]
+            _ = (1 + Real.sqrt (2 * (L : ℝ) * Real.log 2)) * M_prod * Real.sqrt m * B_X := by
+                rw [hT1, hT2, hT3]
+                ring
         have hPullM :
-            empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i)))
+            empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i)))
               (hF.image _) = ((1 / (2 ^ m : ℝ)) * ∑ σ_rad : Fin m → Bool, Z σ_rad) / m := by
           unfold empRademacher
           have hSupDiv : ∀ σ_rad : Fin m → Bool,
-              (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (s i))).sup' (hF.image _)
+              (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i))).sup' (hF.image _)
                 (fun a => (∑ i : Fin m, rademacherSign (σ_rad i) * a i) / m) = Z σ_rad / m := by
             intro σ_rad
             dsimp only [Z]
@@ -2078,10 +2151,10 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
         rw [hPullM]
         have hDivM := div_le_div_of_nonneg_right hAvgZ hmPos.le
         refine hDivM.trans (le_of_eq ?_)
-        have hSqM : Real.sqrt m * Real.sqrt m = (m : ℝ) := Real.mul_self_sqrt hmPos.le
         dsimp only [B_GRS, M_prod]
-        field_simp [hSqrtMPos.ne', hmPos.ne']
-        rw [← hSqM]
+        have hSqM : (m : ℝ) = Real.sqrt m * Real.sqrt m := (Real.mul_self_sqrt hmPos.le).symm
+        rw [div_eq_div_iff hmPos.ne' hSqrtMPos.ne']
+        conv_rhs => rw [hSqM]
         ring
   refine ⟨hRadSample, ?_, ?_⟩
   · have hD1 : (1 : ℝ) ≤ ((L + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos L
@@ -2097,29 +2170,31 @@ theorem rademacher_golowich_rakhlin_shamir_width_free {X : Type*} [MeasurableSpa
       nlinarith
     have hPre : 1 + Real.sqrt (2 * (L : ℝ) * Real.log 2) ≤
         (1 + Real.sqrt (2 * Real.log 2)) * Real.sqrt ((L + 1 : ℕ) : ℝ) := by
-      linarith
+      rw [add_mul, one_mul]
+      exact add_le_add hSqrtD1 hSqrtL
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hPre hProdNN) hBX)
       hSqrtMPos.le
   · intro γ δ hγ hδ
     have hMeasF : ∀ p ∈ F,
-        Measurable (fun x => rademacher_nnEval dims σ p.1 p.2 L (feat x)) := fun p _ =>
-      (rademacher_nnEval_continuous hLip p.1 p.2 L).measurable.comp hFeatMeas
-    let F_fn : Finset (X → ℝ) := F.image fun p x => rademacher_nnEval dims σ p.1 p.2 L (feat x)
+        Measurable (fun x => rademacher_nnEval dims σ p.1 L p.2 (feat x)) := fun p _ =>
+      (rademacher_nnEval_continuous hLip p.1 L p.2).measurable.comp hFeatMeas
+    let F_fn : Finset (X → ℝ) := F.image fun p x => rademacher_nnEval dims σ p.1 L p.2 (feat x)
     have hGen := rademacher_margin_generalization_of_rad_bound D hm hγ hδ F_fn (hF.image _)
       (fun f hf => by
         rcases Finset.mem_image.mp hf with ⟨p, hp, rfl⟩
         exact hMeasF p hp)
       (fun s => by
         have hRadS := hRadSample (fun i => (s i).1)
+        have hImEq : F_fn.image (fun f i => f (s i).1) =
+            F.image (fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (s i).1)) := by
+          ext a
+          simp [F_fn]
         refine le_trans (le_of_eq ?_) hRadS
         unfold empRademacher
-        congr 2
-        refine Finset.sum_congr rfl fun σ_rad _ => ?_
         congr 1
-        dsimp only [F_fn]
-        rw [Finset.sup'_image, Finset.sup'_image]
-        rfl)
+        refine Finset.sum_congr rfl fun σ_rad _ => ?_
+        congr 1)
     refine hGen.trans (measureReal_mono ?_ (measure_ne_top _ _))
     intro s hs p hp
     exact hs _ (Finset.mem_image.mpr ⟨p, hp, rfl⟩)
@@ -2137,39 +2212,37 @@ noncomputable def covering_empL2Dist (m : ℕ) (a b : Fin m → ℝ) : ℝ :=
 theorem covering_empL2Norm_nonneg (m : ℕ) (a : Fin m → ℝ) : 0 ≤ covering_empL2Norm m a :=
   Real.sqrt_nonneg _
 
-theorem covering_empL2Norm_eq_eucNorm_div {m : ℕ} (hm : 1 ≤ m) (a : Fin m → ℝ) :
+theorem covering_empL2Norm_eq_eucNorm_div (m : ℕ) (a : Fin m → ℝ) :
     covering_empL2Norm m a = eucNorm a / Real.sqrt m := by
-  have _ : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
   unfold covering_empL2Norm eucNorm eucSqNorm eucDot
   rw [Real.sqrt_div (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   congr 1
   congr 1
   refine Finset.sum_congr rfl fun i _ => by ring
 
-theorem covering_empL2Norm_add_le {m : ℕ} (hm : 1 ≤ m) (a b : Fin m → ℝ) :
+theorem covering_empL2Norm_add_le (m : ℕ) (a b : Fin m → ℝ) :
     covering_empL2Norm m (a + b) ≤ covering_empL2Norm m a + covering_empL2Norm m b := by
-  rw [covering_empL2Norm_eq_eucNorm_div hm, covering_empL2Norm_eq_eucNorm_div hm,
-    covering_empL2Norm_eq_eucNorm_div hm, ← add_div]
+  rw [covering_empL2Norm_eq_eucNorm_div, covering_empL2Norm_eq_eucNorm_div,
+    covering_empL2Norm_eq_eucNorm_div, ← add_div]
   exact div_le_div_of_nonneg_right (eucNorm_add_le a b) (Real.sqrt_nonneg m)
 
-theorem covering_empL2Dist_triangle {m : ℕ} (hm : 1 ≤ m) (a b c : Fin m → ℝ) :
+theorem covering_empL2Dist_triangle (m : ℕ) (a b c : Fin m → ℝ) :
     covering_empL2Dist m a c ≤ covering_empL2Dist m a b + covering_empL2Dist m b c := by
   unfold covering_empL2Dist
   have hEq : a - c = (a - b) + (b - c) := by abel
   rw [hEq]
-  exact covering_empL2Norm_add_le hm (a - b) (b - c)
+  exact covering_empL2Norm_add_le m (a - b) (b - c)
 
 theorem covering_empL2Dist_symm (m : ℕ) (a b : Fin m → ℝ) :
     covering_empL2Dist m a b = covering_empL2Dist m b a := by
   unfold covering_empL2Dist covering_empL2Norm
   congr 2
-  congr 1
   refine Finset.sum_congr rfl fun i _ => by simp only [Pi.sub_apply]; ring
 
 theorem covering_empL2Norm_sq_mul {m : ℕ} (hm : 1 ≤ m) (a : Fin m → ℝ) :
     ∑ i : Fin m, (a i) ^ 2 = (Real.sqrt m * covering_empL2Norm m a) ^ 2 := by
   have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
-  rw [covering_empL2Norm_eq_eucNorm_div hm, mul_div_cancel₀ _ (Real.sqrt_pos.mpr hmPos).ne',
+  rw [covering_empL2Norm_eq_eucNorm_div, mul_div_cancel₀ _ (Real.sqrt_pos.mpr hmPos).ne',
     eucNorm_sq]
   unfold eucSqNorm eucDot
   refine Finset.sum_congr rfl fun i _ => by ring
@@ -2195,7 +2268,7 @@ theorem covering_rademacher_le_empL2Norm {m : ℕ} (hm : 1 ≤ m) (A : Finset (F
         cases σ i <;> norm_num [rademacherSign]
       simp [h1]
     have hNormA : eucNorm a = Real.sqrt m * covering_empL2Norm m a := by
-      rw [covering_empL2Norm_eq_eucNorm_div hm, mul_div_cancel₀ _ (Real.sqrt_pos.mpr hmPos).ne']
+      rw [covering_empL2Norm_eq_eucNorm_div, mul_div_cancel₀ _ (Real.sqrt_pos.mpr hmPos).ne']
     rw [hSignNorm, hNormA] at hCS
     have hSqM : Real.sqrt m * Real.sqrt m = (m : ℝ) := Real.mul_self_sqrt hmPos.le
     calc (∑ i : Fin m, rademacherSign (σ i) * a i) / m
@@ -2209,8 +2282,33 @@ theorem covering_rademacher_le_empL2Norm {m : ℕ} (hm : 1 ≤ m) (A : Finset (F
       ≤ (1 / (2 ^ m : ℝ)) * ∑ _σ : Fin m → Bool, ε :=
         mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun σ _ => hEach σ) (by positivity)
     _ = ε := by
-        simp [nsmul_eq_mul, Fintype.card_bool, Fintype.card_fin]
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool,
+          Fintype.card_fin, nsmul_eq_mul]
+        push_cast
         field_simp [h2mPos.ne']
+
+/-- Telescoping sum over `Fin K` for a sequence `f : Fin (K + 1) → M`. -/
+theorem covering_telescope_sum {M : Type*} [AddCommGroup M] :
+    ∀ (K : ℕ) (f : Fin (K + 1) → M),
+      ∑ k : Fin K, (f k.succ - f k.castSucc) = f ⟨K, Nat.lt_succ_self K⟩ - f 0
+  | 0, _ => by simp
+  | K + 1, f => by
+      rw [Fin.sum_univ_succ]
+      have hIdx : ∀ i : Fin K, i.succ.castSucc = i.castSucc.succ := fun i => Fin.ext rfl
+      have hTail : ∑ i : Fin K, (f i.succ.succ - f i.succ.castSucc) =
+          f ⟨K + 1, Nat.lt_succ_self (K + 1)⟩ - f (0 : Fin (K + 1)).succ := by
+        have hIH := covering_telescope_sum K (fun j => f j.succ)
+        have hEqSum : ∑ i : Fin K, (f i.succ.succ - f i.succ.castSucc) =
+            ∑ i : Fin K, (f i.succ.succ - f i.castSucc.succ) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [hIdx i]
+        rw [hEqSum, hIH]
+        rfl
+      rw [hTail]
+      change (f (0 : Fin (K + 1)).succ - f 0) +
+        (f ⟨K + 1, Nat.lt_succ_self (K + 1)⟩ - f (0 : Fin (K + 1)).succ) =
+        f ⟨K + 1, Nat.lt_succ_self (K + 1)⟩ - f 0
+      abel
 
 /-- Empirical `L₂` `ε`-cover predicate for `A` by a finite nonempty net `C`. -/
 def covering_IsEmpNet (m : ℕ) (A C : Finset (Fin m → ℝ)) (ε : ℝ) : Prop :=
@@ -2249,19 +2347,8 @@ theorem covering_dudley_chaining_general {m K : ℕ} (hm : 1 ≤ m)
         ∑ k : Fin K, (π k.succ a - π k.castSucc a) := by
     intro a ha
     have hSumTel : ∑ k : Fin K, (π k.succ a - π k.castSucc a) =
-        π ⟨K, Nat.lt_succ_self K⟩ a - π 0 a := by
-      clear ha hπMem hπDist hπ0 hCov hC0 hε C ε
-      induction K with
-      | zero => simp
-      | succ K ih =>
-          rw [Fin.sum_univ_castSucc]
-          have hIH := ih (fun j => π j.castSucc)
-          simp only [Fin.castSucc_castSucc] at hIH
-          have hSub : (π (Fin.last K).succ a - π (Fin.last K).castSucc a) =
-              π ⟨K + 1, Nat.lt_succ_self (K + 1)⟩ a - π ⟨K, Nat.lt_succ_of_lt (Nat.lt_succ_self K)⟩ a :=
-            rfl
-          rw [hIH, hSub]
-          ring
+        π ⟨K, Nat.lt_succ_self K⟩ a - π 0 a :=
+      covering_telescope_sum K (fun k => π k a)
     rw [hSumTel, hπ0 a ha]
     abel
   let A_res : Finset (Fin m → ℝ) := A.image fun a => a - π ⟨K, Nat.lt_succ_self K⟩ a
@@ -2285,9 +2372,13 @@ theorem covering_dudley_chaining_general {m K : ℕ} (hm : 1 ≤ m)
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
     rw [hSplit]
-    refine add_le_add
-      (Finset.le_sup' _ (Finset.mem_image.mpr ⟨a, ha, rfl⟩))
-      (Finset.sum_le_sum fun k _ => Finset.le_sup' _ (Finset.mem_image.mpr ⟨a, ha, rfl⟩))
+    have haRes : a - π ⟨K, Nat.lt_succ_self K⟩ a ∈ A_res := Finset.mem_image_of_mem _ ha
+    have haΔ : ∀ k : Fin K, π k.succ a - π k.castSucc a ∈ Δ k := fun k =>
+      Finset.mem_image_of_mem _ ha
+    exact add_le_add
+      (Finset.le_sup' (fun v => (∑ i : Fin m, rademacherSign (σ i) * v i) / m) haRes)
+      (Finset.sum_le_sum fun k _ =>
+        Finset.le_sup' (fun v => (∑ i : Fin m, rademacherSign (σ i) * v i) / m) (haΔ k))
   have hAvgLe : empRademacher m A hA ≤
       empRademacher m A_res (hA.image _) +
         ∑ k : Fin K, empRademacher m (Δ k) (hA.image _) := by
@@ -2301,8 +2392,10 @@ theorem covering_dudley_chaining_general {m K : ℕ} (hm : 1 ≤ m)
       rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ), ← Finset.sum_add_distrib]
       exact Finset.sum_le_sum fun σ _ => hSupPoint σ
     have hMul := mul_le_mul_of_nonneg_left hSum (by positivity : (0 : ℝ) ≤ 1 / (2 ^ m : ℝ))
-    rw [mul_add, Finset.mul_sum] at hMul
-    exact hMul
+    refine hMul.trans_eq ?_
+    rw [mul_add]
+    congr 1
+    exact Finset.mul_sum _ _ _
   have hResLe : empRademacher m A_res (hA.image _) ≤ ε ⟨K, Nat.lt_succ_self K⟩ := by
     refine covering_rademacher_le_empL2Norm hm A_res (hA.image _) fun v hv => ?_
     rcases Finset.mem_image.mp hv with ⟨a, ha, rfl⟩
@@ -2318,9 +2411,9 @@ theorem covering_dudley_chaining_general {m K : ℕ} (hm : 1 ≤ m)
       rw [covering_empL2Norm_sq_mul hm]
       refine pow_le_pow_left₀ (mul_nonneg (Real.sqrt_nonneg _) (covering_empL2Norm_nonneg _ _)) ?_ 2
       refine mul_le_mul_of_nonneg_left ?_ (Real.sqrt_nonneg _)
-      have hTri := covering_empL2Dist_triangle hm (π k.succ a) a (π k.castSucc a)
-      rw [covering_empL2Dist_symm m (π k.succ a) a] at hTri
-      exact hTri.trans (add_le_add (hπDist k.succ a ha) (hπDist k.castSucc a ha))
+      have hTri := covering_empL2Dist_triangle m (π k.succ a) a (π k.castSucc a)
+      rw [covering_empL2Dist_symm m (π k.succ a) a, add_comm] at hTri
+      exact hTri.trans (add_le_add (hπDist k.castSucc a ha) (hπDist k.succ a ha))
     have hMass := massart_finite_bound hm (Δ k) (hA.image _)
       (mul_nonneg (Real.sqrt_nonneg _) (add_nonneg (hε k.castSucc) (hε k.succ))) hRadK
     have hCardSub : Δ k ⊆ (C k.castSucc ×ˢ C k.succ).image (fun p => p.2 - p.1) := by
@@ -2334,9 +2427,11 @@ theorem covering_dudley_chaining_general {m K : ℕ} (hm : 1 ≤ m)
     have hCardPos : (0 : ℝ) < ((Δ k).card : ℝ) :=
       Nat.cast_pos.mpr (Finset.card_pos.mpr (hA.image _))
     have hLogLe := Real.log_le_log hCardPos hCardLe
+    have hLog2Le : 2 * Real.log ((Δ k).card : ℝ) ≤
+        2 * Real.log (((C k.castSucc).card * (C k.succ).card : ℕ) : ℝ) := by linarith
     have hStep := div_le_div_of_nonneg_right
-      (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith))
-        (mul_nonneg (Real.sqrt_nonneg _) (add_nonneg (hε k.castSucc) (hε k.succ)))) hmPos.le
+      (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hLog2Le)
+        (mul_nonneg (Real.sqrt_nonneg (m : ℝ)) (add_nonneg (hε k.castSucc) (hε k.succ)))) hmPos.le
     refine hMass.trans (hStep.trans (le_of_eq ?_))
     have hCardProd1 : (1 : ℝ) ≤ ((C k.castSucc).card * (C k.succ).card : ℕ) := by
       have h1 : 1 ≤ (C k.castSucc).card := Finset.one_le_card.mpr (hCov k.castSucc).1
@@ -2370,17 +2465,25 @@ theorem covering_dudley_chaining_bound {m K : ℕ} (hm : 1 ≤ m)
         6 * ∑ k : Fin K,
           (R₀ / 2 ^ (k.1 + 1)) * Real.sqrt (Real.log (N (k.1 + 1) : ℝ) / m) := by
   let C' : Fin (K + 1) → Finset (Fin m → ℝ) := fun k =>
-    if hk : k.1 = 0 then {0} else C ⟨k.1 - 1, by omega⟩
+    if hk : k.1 = 0 then {0} else C ⟨k.1 - 1, by have := k.2; omega⟩
   let ε' : Fin (K + 1) → ℝ := fun k => R₀ / 2 ^ k.1
   have hC0 : C' 0 = {0} := by simp [C']
   have hCov' : ∀ k : Fin (K + 1), covering_IsEmpNet m A (C' k) (ε' k) := by
     intro k
     by_cases hk : k.1 = 0
-    · refine ⟨by simp [C', hk], fun a ha => ⟨0, by simp [C', hk], ?_⟩⟩
+    · refine ⟨by dsimp only [C']; rw [dif_pos hk]; exact Finset.singleton_nonempty 0, fun a ha =>
+        ⟨0, by dsimp only [C']; rw [dif_pos hk]; exact Finset.mem_singleton_self 0, ?_⟩⟩
       simpa [covering_empL2Dist, ε', hk] using hRad a ha
     · have hkPos : 1 ≤ k.1 := Nat.one_le_iff_ne_zero.mpr hk
       have hSub : k.1 - 1 + 1 = k.1 := Nat.sub_add_cancel hkPos
-      simpa [C', ε', hk, hSub] using hCov ⟨k.1 - 1, by omega⟩
+      have hNet := hCov ⟨k.1 - 1, by have := k.2; omega⟩
+      have hEpsEq : R₀ / 2 ^ ((⟨k.1 - 1, by have := k.2; omega⟩ : Fin K).1 + 1) = ε' k := by
+        dsimp only [ε']
+        rw [hSub]
+      rw [hEpsEq] at hNet
+      dsimp only [C']
+      rw [dif_neg hk]
+      exact hNet
   have hGen := covering_dudley_chaining_general hm A hA C' ε'
     (fun k => div_nonneg hR₀ (by positivity)) hC0 hCov'
   refine hGen.trans ?_
@@ -2389,19 +2492,25 @@ theorem covering_dudley_chaining_bound {m K : ℕ} (hm : 1 ≤ m)
   refine add_le_add le_rfl (Finset.sum_le_sum fun k _ => ?_)
   have hRadEq : ε' k.castSucc + ε' k.succ = 3 * (R₀ / 2 ^ (k.1 + 1)) := by
     dsimp only [ε']
-    simp only [Fin.coe_castSucc, Fin.val_succ, pow_succ]
+    simp only [Fin.val_castSucc, Fin.val_succ, pow_succ]
     ring
   have hCardProd : ((C' k.castSucc).card * (C' k.succ).card : ℕ) ≤ N (k.1 + 1) ^ 2 := by
     have hLeft : (C' k.castSucc).card ≤ N (k.1 + 1) := by
       by_cases hk : k.1 = 0
-      · simp only [C', Fin.coe_castSucc, hk, ↓reduceDIte, Finset.card_singleton]
-        exact hN1.trans (hNMono (Nat.zero_le _))
-      · simp only [C', Fin.coe_castSucc, hk, ↓reduceDIte]
-        have hkPos : 1 ≤ k.1 := Nat.one_le_iff_ne_zero.mpr hk
-        exact (hCard ⟨k.1 - 1, by omega⟩).trans (hNMono (by omega))
+      · dsimp only [C']
+        rw [dif_pos (by simp [hk])]
+        exact Finset.card_singleton 0 |>.trans_le (hN1.trans (hNMono (Nat.zero_le _)))
+      · dsimp only [C']
+        rw [dif_neg (by simp [hk])]
+        simp only [Fin.val_castSucc]
+        exact (hCard ⟨k.1 - 1, by have := k.2; omega⟩).trans
+          (hNMono (Nat.add_le_add_right (Nat.sub_le k.1 1) 1))
     have hRight : (C' k.succ).card ≤ N (k.1 + 1) := by
-      have hk1 : (k.succ).1 ≠ 0 := by simp
-      simp only [C', hk1, ↓reduceDIte, Fin.val_succ, Nat.add_sub_cancel]
+      dsimp only [C']
+      rw [dif_neg (by simp)]
+      have hIdx : (⟨(k.succ).1 - 1, by rw [Fin.val_succ, Nat.add_sub_cancel]; exact k.2⟩ : Fin K) = k :=
+        Fin.ext (Nat.add_sub_cancel k.1 1)
+      rw [hIdx]
       exact hCard k
     rw [sq]
     exact Nat.mul_le_mul hLeft hRight
@@ -2410,10 +2519,12 @@ theorem covering_dudley_chaining_bound {m K : ℕ} (hm : 1 ≤ m)
       (Finset.one_le_card.mpr (hCov' k.succ).1)
   have hLogLe : 2 * Real.log (((C' k.castSucc).card * (C' k.succ).card : ℕ) : ℝ) ≤
       4 * Real.log (N (k.1 + 1) : ℝ) := by
-    have h1 := Real.log_le_log (by exact_mod_cast hCardPos) (by exact_mod_cast hCardProd)
-    push_cast at h1
-    rw [Real.log_pow] at h1
-    push_cast at h1
+    have hCardReal : (((C' k.castSucc).card * (C' k.succ).card : ℕ) : ℝ) ≤ (N (k.1 + 1) : ℝ) ^ 2 := by
+      calc (((C' k.castSucc).card * (C' k.succ).card : ℕ) : ℝ)
+          ≤ ((N (k.1 + 1) ^ 2 : ℕ) : ℝ) := Nat.cast_le.mpr hCardProd
+        _ = (N (k.1 + 1) : ℝ) ^ 2 := by push_cast; rfl
+    have h1 := Real.log_le_log (Nat.cast_pos.mpr hCardPos) hCardReal
+    rw [Real.log_pow, Nat.cast_ofNat] at h1
     linarith
   have hSqrtLe :
       Real.sqrt (2 * Real.log (((C' k.castSucc).card * (C' k.succ).card : ℕ) : ℝ) / m) ≤
@@ -2426,8 +2537,9 @@ theorem covering_dudley_chaining_bound {m K : ℕ} (hm : 1 ≤ m)
     rw [← hSqrt4]
     exact Real.sqrt_le_sqrt (div_le_div_of_nonneg_right hLogLe (Nat.cast_nonneg m))
   rw [hRadEq]
-  have hMul := mul_le_mul_of_nonneg_left hSqrtLe (mul_nonneg (by norm_num) (div_nonneg hR₀ (by positivity)))
-  linarith
+  have h3NN : 0 ≤ 3 * (R₀ / 2 ^ (k.1 + 1)) := by positivity
+  have hMul := mul_le_mul_of_nonneg_left hSqrtLe h3NN
+  exact hMul.trans_eq (by ring)
 
 /-! ## 5. Maurey Matrix `L_{2,1}` Covering & Bartlett–Foster–Telgarsky (2017) -/
 
@@ -2455,16 +2567,14 @@ theorem covering_empMatDist_symm {m d : ℕ} (H₁ H₂ : Fin m → Fin d → �
     covering_empMatDist H₁ H₂ = covering_empMatDist H₂ H₁ := by
   unfold covering_empMatDist covering_empMatNorm eucSqNorm eucDot
   congr 2
-  congr 1
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun r _ => by ring
 
-theorem covering_empMatNorm_eq_flatten {m d : ℕ} {hm : 1 ≤ m} (H : Fin m → Fin d → ℝ) :
+theorem covering_empMatNorm_eq_flatten {m d : ℕ} (H : Fin m → Fin d → ℝ) :
     covering_empMatNorm H =
       eucNorm (fun idx : Fin (m * d) => H (finProdFinEquiv.symm idx).1 (finProdFinEquiv.symm idx).2) /
         Real.sqrt m := by
-  have _ : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
   unfold covering_empMatNorm eucNorm eucSqNorm eucDot
-  rw [Real.sqrt_div (Finset.sum_nonneg fun _ _ => eucSqNorm_nonneg _)]
+  rw [Real.sqrt_div (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => mul_self_nonneg _)]
   congr 1
   congr 1
   have hSum :
@@ -2479,11 +2589,11 @@ theorem covering_empMatNorm_eq_flatten {m d : ℕ} {hm : 1 ≤ m} (H : Fin m →
         H (finProdFinEquiv.symm idx).1 (finProdFinEquiv.symm idx).2)
     fun p => by simp
 
-theorem covering_empMatDist_triangle {m d : ℕ} (hm : 1 ≤ m) (H₁ H₂ H₃ : Fin m → Fin d → ℝ) :
+theorem covering_empMatDist_triangle {m d : ℕ} (H₁ H₂ H₃ : Fin m → Fin d → ℝ) :
     covering_empMatDist H₁ H₃ ≤ covering_empMatDist H₁ H₂ + covering_empMatDist H₂ H₃ := by
   unfold covering_empMatDist
-  rw [covering_empMatNorm_eq_flatten (hm := hm), covering_empMatNorm_eq_flatten (hm := hm),
-    covering_empMatNorm_eq_flatten (hm := hm), ← add_div]
+  rw [covering_empMatNorm_eq_flatten, covering_empMatNorm_eq_flatten,
+    covering_empMatNorm_eq_flatten, ← add_div]
   refine div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg m)
   have hEq :
       (fun idx : Fin (m * d) =>
@@ -2576,10 +2686,10 @@ theorem covering_clipMat_dist_le {m d : ℕ} (hm : 1 ≤ m) {R : ℝ} (hR : 0 �
       M (finProdFinEquiv.symm idx).1 (finProdFinEquiv.symm idx).2
     have hNormFlat : ∀ M : Fin m → Fin d → ℝ,
         covering_empMatNorm M = eucNorm (flat M) / Real.sqrt m := fun M =>
-      covering_empMatNorm_eq_flatten (hm := hm) M
+      covering_empMatNorm_eq_flatten M
     have hDistFlat : ∀ M₁ M₂ : Fin m → Fin d → ℝ,
         covering_empMatDist M₁ M₂ = eucNorm (flat M₁ - flat M₂) / Real.sqrt m := fun M₁ M₂ =>
-      covering_empMatNorm_eq_flatten (hm := hm) (fun i r => M₁ i r - M₂ i r)
+      covering_empMatNorm_eq_flatten (fun i r => M₁ i r - M₂ i r)
     rw [hDistFlat, hDistFlat]
     refine div_le_div_of_nonneg_right ?_ (Real.sqrt_nonneg m)
     have hFlatC : flat (c • H) = c • flat H := rfl
@@ -2587,21 +2697,28 @@ theorem covering_clipMat_dist_le {m d : ℕ} (hm : 1 ≤ m) {R : ℝ} (hR : 0 �
     have hCS : eucDot (flat H) (flat G) ≤ eucNorm (flat H) * eucNorm (flat G) :=
       eucDot_le_mul_eucNorm _ _
     have hGLe : eucNorm (flat G) ≤ c * eucNorm (flat H) := by
-      have hG' : eucNorm (flat G) / Real.sqrt m ≤ R := by rwa [← hNormFlat]
+      have hG' : eucNorm (flat G) / Real.sqrt m ≤ R := by rw [← hNormFlat G]; exact hG
       have hH' : eucNorm (flat H) / Real.sqrt m = covering_empMatNorm H := (hNormFlat H).symm
       have hSqrtPos : 0 < Real.sqrt m := Real.sqrt_pos.mpr hmPos
+      have hFlatHNe : eucNorm (flat H) ≠ 0 := by
+        intro hz
+        rw [hz, zero_div] at hH'
+        exact hPos.ne' hH'.symm
       have hMul := mul_le_mul_of_nonneg_right hG' hSqrtPos.le
       rw [div_mul_cancel₀ _ hSqrtPos.ne'] at hMul
       refine hMul.trans (le_of_eq ?_)
       dsimp only [c]
       rw [← hH']
-      field_simp [hSqrtPos.ne', hPos.ne']
+      field_simp [hSqrtPos.ne', hFlatHNe]
     have hc1 : c < 1 := (div_lt_one hPos).mpr (lt_of_not_ge hle)
     have hSqDiff : eucSqNorm (c • flat H - flat G) ≤ eucSqNorm (flat H - flat G) := by
-      rw [eucSqNorm_sub, eucSqNorm_sub, eucSqNorm_smul, eucDot_smul_left]
+      rw [eucSqNorm_sub, eucSqNorm_sub, eucDot_smul_left]
+      have hSmulSq : eucSqNorm (c • flat H) = c ^ 2 * eucSqNorm (flat H) := by
+        rw [← eucNorm_sq, eucNorm_smul, mul_pow, sq_abs, eucNorm_sq]
+      rw [hSmulSq]
       have hProdLe : eucDot (flat H) (flat G) ≤ c * eucSqNorm (flat H) := by
         refine hCS.trans ?_
-        rw [← eucNorm_sq]
+        rw [← eucNorm_sq, sq]
         have hMul := mul_le_mul_of_nonneg_left hGLe (eucNorm_nonneg (flat H))
         linarith
       have hDiffFac :
@@ -2661,9 +2778,10 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
           ∏ t : Fin k, (if t = t₀ then p (f t) * g (f t) else
             if t = t₁ then p (f t) * h (f t) else p (f t)) := by
       intro f
+      dsimp only [w]
       have hG : ∏ t : Fin k, (if t = t₀ then g (f t) else (1 : ℝ)) = g (f t₀) := by simp
       have hH : ∏ t : Fin k, (if t = t₁ then h (f t) else (1 : ℝ)) = h (f t₁) := by simp
-      rw [← hG, ← hH, mul_assoc, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
+      rw [← hG, ← hH, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
       refine Finset.prod_congr rfl fun t _ => ?_
       split_ifs with h1 h2
       · subst h1; exact absurd h2 ht
@@ -2705,10 +2823,16 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
         (1 / (k : ℝ)) * ∑ t : Fin k, ∑ idx : Fin N, y idx * (w f * V (f t) idx) := by
       intro f
       unfold eucDot avg
-      rw [Finset.mul_sum, Finset.sum_comm, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun t _ => ?_
       rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun idx _ => by ring
+      calc ∑ idx : Fin N, w f * (y idx * ((1 / (k : ℝ)) * ∑ t : Fin k, V (f t) idx))
+          = ∑ idx : Fin N, (1 / (k : ℝ)) * ∑ t : Fin k, y idx * (w f * V (f t) idx) := by
+              refine Finset.sum_congr rfl fun idx _ => ?_
+              rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+              refine Finset.sum_congr rfl fun t _ => by ring
+        _ = (1 / (k : ℝ)) * ∑ idx : Fin N, ∑ t : Fin k, y idx * (w f * V (f t) idx) :=
+              (Finset.mul_sum _ _ _).symm
+        _ = (1 / (k : ℝ)) * ∑ t : Fin k, ∑ idx : Fin N, y idx * (w f * V (f t) idx) := by
+              rw [Finset.sum_comm]
     rw [Finset.sum_congr rfl fun f _ => hTerm f, ← Finset.mul_sum, Finset.sum_comm]
     have hSwap :
         ∑ t : Fin k, ∑ f : Fin k → ι, ∑ idx : Fin N, y idx * (w f * V (f t) idx) =
@@ -2744,21 +2868,18 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
               ((1 / (k : ℝ)) * ∑ t' : Fin k, V (f t') idx) =
             (1 / (k : ℝ) ^ 2) * ∑ t : Fin k, ∑ t' : Fin k, V (f t) idx * V (f t') idx := by
           intro idx
-          rw [Finset.sum_mul]
-          have h2 : ∑ t : Fin k, V (f t) idx * ∑ t' : Fin k, V (f t') idx =
-              ∑ t : Fin k, ∑ t' : Fin k, V (f t) idx * V (f t') idx :=
-            Finset.sum_congr rfl fun t _ => Finset.mul_sum _ _ _
+          have h2 : (∑ t : Fin k, V (f t) idx) * (∑ t' : Fin k, V (f t') idx) =
+              ∑ t : Fin k, ∑ t' : Fin k, V (f t) idx * V (f t') idx := by
+            rw [Finset.sum_mul]
+            exact Finset.sum_congr rfl fun t _ => Finset.mul_sum _ _ _
           rw [← h2]; ring
         rw [Finset.sum_congr rfl fun idx _ => h1 idx, ← Finset.mul_sum, Finset.sum_comm]
         congr 1
         refine Finset.sum_congr rfl fun t _ => Finset.sum_comm
-      rw [hSq, Finset.mul_sum]
-      have hPull : ∑ t : Fin k, ∑ t' : Fin k, w f * ∑ idx : Fin N, V (f t) idx * V (f t') idx =
-          w f * ∑ t : Fin k, ∑ t' : Fin k, ∑ idx : Fin N, V (f t) idx * V (f t') idx := by
-        rw [Finset.mul_sum]
-        refine Finset.sum_congr rfl fun t _ => (Finset.mul_sum _ _ _).symm
-      rw [hPull]
-      ring
+      rw [hSq, ← mul_assoc, mul_comm (w f) _, mul_assoc, Finset.mul_sum]
+      congr 1
+      refine Finset.sum_congr rfl fun t _ => ?_
+      rw [Finset.mul_sum]
     rw [Finset.sum_congr rfl fun f _ => hTerm f, ← Finset.mul_sum, Finset.sum_comm]
     have hSwap :
         ∑ t : Fin k, ∑ f : Fin k → ι, ∑ t' : Fin k, w f * eucDot (V (f t)) (V (f t')) =
@@ -2800,13 +2921,13 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
           intro t' ht'
           rw [if_neg (Finset.mem_erase.mp ht').1.symm]
         rw [Finset.sum_congr rfl hErase, Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ t),
-          Finset.card_univ, Fintype.card_fin, Nat.cast_sub hk, Nat.cast_one, nsmul_eq_mul]
+          Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_sub hk, Nat.cast_one]
       rw [Finset.sum_congr rfl fun t _ => hRow t, Finset.sum_const, Finset.card_univ,
         Fintype.card_fin, nsmul_eq_mul]
       ring
     rw [hDoubleSum]
     field_simp [hkPos.ne']
-    ring
+    try ring
   have hExpErr : ∑ f : Fin k → ι, w f * eucSqNorm (y - avg f) ≤ R / (k : ℝ) := by
     have hExpand : ∑ f : Fin k → ι, w f * eucSqNorm (y - avg f) =
         (∑ f : Fin k → ι, w f * eucSqNorm y) -
@@ -2833,14 +2954,14 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
           ((k : ℝ) - 1) / (k : ℝ) * eucSqNorm y) =
         (1 / (k : ℝ)) * ((∑ j : ι, p j * eucSqNorm (V j)) - eucSqNorm y) := by
       field_simp [hkPos.ne']
-      ring
+      try ring
     rw [hSimplify]
     calc (1 / (k : ℝ)) * ((∑ j : ι, p j * eucSqNorm (V j)) - eucSqNorm y)
         ≤ (1 / (k : ℝ)) * (R - 0) :=
           mul_le_mul_of_nonneg_left (sub_le_sub hVAvg hYNN) (by positivity)
       _ = R / (k : ℝ) := by ring
   by_contra hAllGt
-  push_neg at hAllGt
+  push Not at hAllGt
   have hGtSum : R / (k : ℝ) < ∑ f : Fin k → ι, w f * eucSqNorm (y - avg f) := by
     calc R / (k : ℝ)
         = ∑ f : Fin k → ι, w f * (R / (k : ℝ)) := by
@@ -2848,7 +2969,7 @@ theorem covering_maurey_simplex_approx {ι : Type*} [Fintype ι] [Nonempty ι] {
       _ < ∑ f : Fin k → ι, w f * eucSqNorm (y - avg f) := by
           have hExistsPos : ∃ f₀ : Fin k → ι, 0 < w f₀ := by
             by_contra hNone
-            push_neg at hNone
+            push Not at hNone
             have hZero : ∑ f : Fin k → ι, w f = 0 :=
               Finset.sum_eq_zero fun f _ => le_antisymm (hNone f) (hw0 f)
             linarith [hw1]
@@ -2887,7 +3008,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
         rw [hDist0]
         exact hε.le
       · have hDist0 : covering_empMatDist (fun i => rademacher_rectMatVec A (H i)) 0 = 0 := by
-          unfold covering_empMatDist covering_empMatNorm eucSqNorm eucDot rademacher_rectMatVec
+          unfold covering_empMatDist covering_empMatNorm eucSqNorm rademacher_rectMatVec eucDot
           simp
         rw [hDist0]
         exact hε.le
@@ -2908,7 +3029,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
           · have hHi0 : eucNorm (H i) = 0 := by
               have h0 : eucSqNorm (H i) = 0 := le_antisymm (by
                 unfold eucSqNorm eucDot
-                simpa using hSumSq) (eucSqNorm_nonneg _)
+                simpa [sq] using hSumSq) (eucSqNorm_nonneg _)
               unfold eucNorm; rw [h0, Real.sqrt_zero]
             have hCS := abs_eucDot_le_mul_eucNorm (A r) (H i)
             rw [hHi0, mul_zero] at hCS
@@ -2927,7 +3048,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
           simp [hMat0]
         rw [hDist0]
         exact hε.le
-  · push_neg at hDeg
+  · push Not at hDeg
     rcases hDeg with ⟨hdOutPos, hdInPos, hProdNe⟩
     have hdOutNat : 0 < d_out := Nat.pos_of_ne_zero hdOutPos
     have hdInNat : 0 < d_in := Nat.pos_of_ne_zero hdInPos
@@ -3011,8 +3132,8 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
       simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_prod,
         Fintype.card_bool, ι]
       have hMaxEq : max 1 (2 * d_out * d_in) = d_out * (d_in * 2) := by
-        have hGe : 1 ≤ d_out * (d_in * 2) := by nlinarith
-        rw [max_eq_right (by linarith)]
+        have hGe : 1 ≤ 2 * d_out * d_in := by nlinarith
+        rw [max_eq_right hGe]
         ring
       rw [hMaxEq]
     · intro A hA
@@ -3031,18 +3152,13 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
         have hEqSum : ∑ j : ι, q j =
             (∑ r : Fin d_out, ∑ c : Fin d_in, colNorm c * |A r c|) / (B_H * b) := by
           dsimp only [ι]
-          rw [Fintype.sum_prod_type]
-          rw [Finset.sum_congr rfl fun r _ => Fintype.sum_prod_type]
-          rw [← Finset.sum_div]
-          congr 1
-          refine Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun c _ => ?_
-          rw [Fintype.sum_bool]
-          dsimp only [q]
-          by_cases hNonneg : 0 ≤ A r c
-          · simp [hNonneg]
-            field_simp [hProdPos.ne']
-          · simp [hNonneg]
-            field_simp [hProdPos.ne']
+          simp_rw [Fintype.sum_prod_type]
+          have hInner : ∀ r c, (∑ x : Bool, q (r, c, x)) = colNorm c * |A r c| / (B_H * b) := by
+            intro r c
+            rw [Fintype.sum_bool]
+            dsimp only [q]
+            by_cases hNonneg : 0 ≤ A r c <;> simp [hNonneg]
+          simp_rw [hInner, ← Finset.sum_div]
         rw [hEqSum, div_le_one hProdPos]
         have hRowCS : ∀ r : Fin d_out, ∑ c : Fin d_in, colNorm c * |A r c| ≤ B_H * eucNorm (A r) := by
           intro r
@@ -3094,7 +3210,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
           simp only [Equiv.symm_apply_apply]
           split_ifs with hr hc0
           · ring
-          · simp [rademacherSign]; ring
+          · simp [rademacherSign]; try ring
           · ring
         have hSumSplit :
             (B_H * b) * ∑ j : ι, p j * V j (finProdFinEquiv (i, r)) =
@@ -3113,8 +3229,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
           linarith
         rw [hSumSplit]
         dsimp only [ι]
-        rw [Fintype.sum_prod_type]
-        rw [Finset.sum_congr rfl fun r' _ => Fintype.sum_prod_type]
+        simp_rw [Fintype.sum_prod_type]
         rw [Finset.sum_eq_single r]
         · rw [Finset.mul_sum]
           unfold rademacher_rectMatVec eucDot
@@ -3124,8 +3239,9 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
           simp only [Equiv.symm_apply_apply, ↓reduceIte]
           by_cases hc0 : colNorm c = 0
           · have hColSq0 : (∑ i' : Fin m, (H i' c) ^ 2) / m = 0 := by
-              rw [← Real.sq_sqrt (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hmPos.le), hc0]
-              norm_num
+              have hcSq : colNorm c ^ 2 = 0 := by rw [hc0]; norm_num
+              dsimp only [colNorm] at hcSq
+              rwa [Real.sq_sqrt (div_nonneg (Finset.sum_nonneg fun _ _ => sq_nonneg _) hmPos.le)] at hcSq
             have hSum0 : ∑ i' : Fin m, (H i' c) ^ 2 = 0 := by
               rcases div_eq_zero_iff.mp hColSq0 with h | h
               · exact h
@@ -3136,17 +3252,19 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
             have hHic : H i c = 0 := sq_eq_zero_iff.mp hHic0
             simp [hc0, hHic]
           · simp only [hc0, ↓reduceIte]
+            have ⟨hBNe, hbNe⟩ := mul_ne_zero_iff.mp hProdPos.ne'
             by_cases hArc : 0 ≤ A r c
-            · simp only [hArc, decide_true, ↓reduceIte, Bool.false_eq_true, zero_mul, add_zero,
-                rademacherSign, one_mul, Bool.true_eq_false]
+            · simp only [hArc, decide_true, Bool.false_eq_true, ↓reduceIte,
+                zero_mul, add_zero, rademacherSign, one_mul]
               rw [abs_of_nonneg hArc]
-              field_simp [hProdPos.ne', hc0]
-            · simp only [hArc, decide_false, Bool.true_eq_false, ↓reduceIte, zero_mul, zero_add,
-                rademacherSign]
+              field_simp [hBNe, hbNe, hc0]
+              try ring
+            · simp only [hArc, decide_false, Bool.true_eq_false, Bool.false_eq_true, ↓reduceIte,
+                zero_mul, zero_add, rademacherSign]
               have hArcLt : A r c < 0 := lt_of_not_ge hArc
               rw [abs_of_neg hArcLt]
-              field_simp [hProdPos.ne', hc0]
-              ring
+              field_simp [hBNe, hbNe, hc0]
+              try ring
         · intro r' _ hr'
           rw [Finset.sum_eq_zero]
           intro c _
@@ -3191,7 +3309,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
       rw [hDistEq]
       have hSqLe : eucSqNorm (y - fun idx => (1 / (k : ℝ)) * ∑ t : Fin k, V (f t) idx) / m ≤ 1 / (k : ℝ) := by
         rw [div_le_iff₀ hmPos]
-        linarith
+        exact hf.trans_eq (by ring)
       have hBound : (B_H * b) * Real.sqrt
           (eucSqNorm (y - fun idx => (1 / (k : ℝ)) * ∑ t : Fin k, V (f t) idx) / m) ≤
           (B_H * b) * Real.sqrt (1 / (k : ℝ)) :=
@@ -3199,7 +3317,7 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
       refine hBound.trans ?_
       have hkPos : (0 : ℝ) < (k : ℝ) := Nat.cast_pos.mpr hk1
       have hkGe : (B_H * b / ε) ^ 2 ≤ (k : ℝ) :=
-        (Nat.le_ceil _).trans (by exact_mod_cast le_max_right 1 (Nat.ceil ((B_H * b / ε) ^ 2)))
+        (Nat.le_ceil _).trans (Nat.cast_le.mpr (le_max_right 1 (Nat.ceil ((B_H * b / ε) ^ 2))))
       have hSqrt : B_H * b / ε ≤ Real.sqrt (k : ℝ) := by
         rw [← Real.sqrt_sq (div_nonneg hProdPos.le hε.le)]
         exact Real.sqrt_le_sqrt hkGe
@@ -3207,10 +3325,40 @@ theorem covering_maurey_matrix_l21_bound {m d_in d_out : ℕ} (hm : 1 ≤ m)
         rw [div_le_iff₀ (Real.sqrt_pos.mpr hkPos)]
         have hMul := mul_le_mul_of_nonneg_right hSqrt hε.le
         rw [div_mul_cancel₀ _ hε.ne'] at hMul
-        linarith
+        exact hMul.trans_eq (mul_comm _ _)
       refine le_trans (le_of_eq ?_) hDiv
       rw [Real.sqrt_div zero_le_one, Real.sqrt_one]
       ring
+
+theorem covering_prod_Ico_succ_top (f : ℕ → ℝ) {a k : ℕ} (hak : a ≤ k) :
+    ∏ t ∈ Finset.Ico a (k + 1), f t = (∏ t ∈ Finset.Ico a k, f t) * f k := by
+  have hEq : Finset.Ico a (k + 1) = insert k (Finset.Ico a k) := by
+    ext x; simp only [Finset.mem_Ico, Finset.mem_insert]; omega
+  rw [hEq, Finset.prod_insert (by simp [Finset.mem_Ico]), mul_comm]
+
+theorem covering_prod_Ico_consecutive (f : ℕ → ℝ) {a b c : ℕ} (hab : a ≤ b) (hbc : b ≤ c) :
+    (∏ t ∈ Finset.Ico a b, f t) * (∏ t ∈ Finset.Ico b c, f t) = ∏ t ∈ Finset.Ico a c, f t := by
+  induction c with
+  | zero =>
+      have h0 : b = 0 := Nat.eq_zero_of_le_zero hbc
+      subst h0
+      have ha0 : a = 0 := Nat.eq_zero_of_le_zero hab
+      subst ha0
+      simp
+  | succ c ih =>
+      rcases eq_or_lt_of_le hbc with rfl | hlt
+      · simp
+      · have hbc' : b ≤ c := Nat.lt_succ_iff.mp hlt
+        have hac' : a ≤ c := hab.trans hbc'
+        rw [covering_prod_Ico_succ_top f hbc', covering_prod_Ico_succ_top f hac', ← mul_assoc, ih hbc']
+
+theorem covering_prod_univ_eq_prod_range (f : ℕ → ℝ) (n : ℕ) :
+    (∏ i : Fin n, f i.1) = ∏ i ∈ Finset.range n, f i := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+      rw [Fin.prod_univ_castSucc, Finset.prod_range_succ]
+      simp only [Fin.val_castSucc, Fin.val_last, ih]
 
 /-- Bartlett–Foster–Telgarsky (2017) spectral complexity
 `(∏ l, s l) * (∑ l, (b l / s l)^(2/3))^(3/2)`. -/
@@ -3286,7 +3434,8 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
         have hDist0 : covering_empMatDist (fun i => rademacher_nnFeature dims σ W 0 (x i)) x = 0 := by
           unfold covering_empMatDist covering_empMatNorm eucSqNorm eucDot
           simp [rademacher_nnFeature_zero]
-        simp [hDist0]
+        rw [hDist0]
+        simp
   | succ k ih =>
       rcases ih with ⟨C_prev, hCprevNE, hCprevCard, hCprevNorm, hCprevCov⟩
       let R_k : ℕ → ℝ := fun j => B_X * ∏ l ∈ Finset.range j, s l
@@ -3340,14 +3489,16 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
               refine Finset.sum_le_sum fun H _ => ?_
               exact (hNextSpec H).2.1.trans (Nat.pow_le_pow_left hLayerD _)
           _ = C_prev.card * D_next ^ step_k := by
-              rw [Finset.sum_const, Finset.card_attach, nsmul_eq_mul, mul_comm]
+              simp [Finset.card_attach]
           _ ≤ (D_prev ^ (∑ l ∈ Finset.range k, max 1 (Nat.ceil ((R_k l * b l / ε l) ^ 2)))) *
-                D_next ^ step_k :=
-              Nat.mul_le_mul_right _ hCprevCard
+                D_next ^ step_k := by
+              dsimp only at hCprevCard ⊢
+              exact Nat.mul_le_mul_right _ hCprevCard
           _ ≤ (D_next ^ (∑ l ∈ Finset.range k, max 1 (Nat.ceil ((R_k l * b l / ε l) ^ 2)))) *
                 D_next ^ step_k :=
               Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hDLe _)
           _ = D_next ^ (∑ l ∈ Finset.range (k + 1), max 1 (Nat.ceil ((R_k l * b l / ε l) ^ 2))) := by
+              dsimp only [step_k, R_k]
               rw [← pow_add, Finset.sum_range_succ]
       · intro Y hY
         rcases Finset.mem_biUnion.mp hY with ⟨H, _, hYH⟩
@@ -3375,7 +3526,7 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           rw [covering_empMatDist_symm H_true Y_clip,
             covering_empMatDist_symm H_true (fun i r => σ (Y₀ i r))]
           exact covering_clipMat_dist_le hm (hRkNN (k + 1)) (fun i r => σ (Y₀ i r)) H_true hTrueNorm
-        have hTri := covering_empMatDist_triangle hm H_true
+        have hTri := covering_empMatDist_triangle H_true
           (fun i => rademacher_actLayer σ (W k) (H_cov i)) (fun i r => σ (Y₀ i r))
         have hTerm1 : covering_empMatDist H_true (fun i => rademacher_actLayer σ (W k) (H_cov i)) ≤
             s k * covering_empMatDist (fun i => rademacher_nnFeature dims σ W k (x i)) H_cov := by
@@ -3387,7 +3538,9 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
               (Nat.cast_nonneg m))
             unfold eucSqNorm eucDot rademacher_actLayer rademacher_rectMatVec H_true
             refine Finset.sum_le_sum fun r _ => ?_
+            dsimp only
             rw [rademacher_nnFeature_succ]
+            unfold rademacher_actLayer
             have hSubDot : eucDot (W k r) (rademacher_nnFeature dims σ W k (x i)) -
                 eucDot (W k r) (H_cov i) =
                 eucDot (W k r) (fun c => rademacher_nnFeature dims σ W k (x i) c - H_cov i c) :=
@@ -3395,8 +3548,8 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             have h1 := hLip (eucDot (W k r) (rademacher_nnFeature dims σ W k (x i)))
               (eucDot (W k r) (H_cov i))
             rw [hSubDot] at h1
-            have h2 := sq_le_sq.mpr h1
-            linarith
+            rw [← sq, ← sq]
+            exact sq_le_sq.mpr h1
           have hSpec := covering_empMatNorm_apply_matVec_le (W k) (hW k (Nat.lt_succ_self k)).1
             (fun i r => rademacher_nnFeature dims σ W k (x i) r - H_cov i r)
           rw [abs_of_nonneg (hs k)] at hSpec
@@ -3410,8 +3563,8 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           unfold eucSqNorm eucDot rademacher_actLayer rademacher_rectMatVec
           refine Finset.sum_le_sum fun r _ => ?_
           have h1 := hLip (eucDot (W k r) (H_cov i)) (Y₀ i r)
-          have h2 := sq_le_sq.mpr h1
-          linarith
+          rw [← sq, ← sq]
+          exact sq_le_sq.mpr h1
         have hSumBound :
             s k * (∑ l ∈ Finset.range k, ε l * ∏ j ∈ Finset.Ico (l + 1) k, s j) + ε k =
             ∑ l ∈ Finset.range (k + 1), ε l * ∏ j ∈ Finset.Ico (l + 1) (k + 1), s j := by
@@ -3421,7 +3574,7 @@ theorem covering_bft_layerwise_net {m : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           congr 1
           refine Finset.sum_congr rfl fun l hl => ?_
           have hlLt : l + 1 ≤ k := Finset.mem_range.mp hl
-          rw [Finset.prod_Ico_succ_top hlLt]
+          rw [covering_prod_Ico_succ_top s hlLt]
           ring
         calc covering_empMatDist H_true Y_clip
             ≤ covering_empMatDist H_true (fun i r => σ (Y₀ i r)) := hClipDist
@@ -3453,7 +3606,7 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           covering_matL21Norm (W l.1) ≤ b l.castSucc) →
         eucNorm v ≤ s (Fin.last L) → eucNorm v ≤ b (Fin.last L) →
         ∃ c ∈ C_out,
-          covering_empL2Dist m (fun i => rademacher_nnEval dims σ W v L (x i)) c ≤ ε) := by
+          covering_empL2Dist m (fun i => rademacher_nnEval dims σ W L v (x i)) c ≤ ε) := by
   intro W_max D_max R_BFT k_tot
   have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
   have hDMax1 : 1 ≤ D_max := le_max_left 1 _
@@ -3472,21 +3625,25 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
         ⟨0, Finset.mem_singleton_self 0, ?_⟩⟩
     · simp only [Finset.card_singleton]
       exact Nat.one_le_pow _ _ hDMax1
-    · have hEval0 : ∀ i : Fin m, rademacher_nnEval dims σ W v L (x i) = 0 := by
-        rcases mul_eq_zero.mp hZeroCase with hBX0 | hW0
+    · have hEval0 : ∀ i : Fin m, rademacher_nnEval dims σ W L v (x i) = 0 := by
+        rcases mul_eq_zero.mp hZeroCase.symm with hBX0 | hW0
         · rw [hBX0] at hx
           have hFeatNorm : covering_empMatNorm (fun i => rademacher_nnFeature dims σ W L (x i)) ≤ 0 := by
             have h1 := covering_nnFeature_empMatNorm_le dims hLip hZero x hx sNat
               (fun l => (hsNat l).le) W L (fun l hl => by
-                simpa [sNat, Nat.lt_succ_of_lt hl] using (hW ⟨l, hl⟩).1)
-            simpa [hBX0] using h1
+                dsimp only [sNat]
+                rw [dif_pos (Nat.lt_succ_of_lt hl)]
+                exact (hW ⟨l, hl⟩).1)
+            simpa using h1
           have hNorm0 : covering_empMatNorm (fun i => rademacher_nnFeature dims σ W L (x i)) = 0 :=
             le_antisymm hFeatNorm (covering_empMatNorm_nonneg _)
           have hZeroSq : (∑ i : Fin m, eucSqNorm (rademacher_nnFeature dims σ W L (x i))) / m = 0 := by
             have hSq0 := congrArg (· ^ 2) hNorm0
             unfold covering_empMatNorm at hSq0
-            rw [Real.sq_sqrt (div_nonneg (Finset.sum_nonneg fun _ _ => eucSqNorm_nonneg _) hmPos.le)] at hSq0
-            simpa using hSq0
+            dsimp only at hSq0
+            rw [Real.sq_sqrt (div_nonneg (Finset.sum_nonneg fun _ _ => eucSqNorm_nonneg _) hmPos.le),
+              zero_pow (by norm_num)] at hSq0
+            exact hSq0
           have hSum0 : ∑ i : Fin m, eucSqNorm (rademacher_nnFeature dims σ W L (x i)) = 0 := by
             rcases div_eq_zero_iff.mp hZeroSq with h | h
             · exact h
@@ -3503,12 +3660,13 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           rw [hVec0, eucDot_zero_right]
         · have hwLast : w (Fin.last L) = 0 := le_antisymm (by
             have := Finset.single_le_sum (fun l _ => hwNN l) (Finset.mem_univ (Fin.last L))
+            dsimp only [W_sum] at hW0
             linarith) (hwNN (Fin.last L))
           have hRatio0 : b (Fin.last L) / s (Fin.last L) = 0 := by
             by_contra hNe
             have hPos : 0 < b (Fin.last L) / s (Fin.last L) :=
               lt_of_le_of_ne (div_nonneg (hb _) (hs _).le) (Ne.symm hNe)
-            have hWPos : 0 < w (Fin.last L) := Real.rpow_pos_of_pos hPos _
+            have hWPos : 0 < w (Fin.last L) := Real.rpow_pos_of_pos hPos (2 / 3 : ℝ)
             linarith
           have hb0 : b (Fin.last L) = 0 := by
             rcases div_eq_zero_iff.mp hRatio0 with h | h
@@ -3519,15 +3677,15 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           intro i
           unfold rademacher_nnEval
           rw [hv0, eucDot_zero_left]
-      have hDist0 : covering_empL2Dist m (fun i => rademacher_nnEval dims σ W v L (x i)) 0 = 0 := by
+      have hDist0 : covering_empL2Dist m (fun i => rademacher_nnEval dims σ W L v (x i)) 0 = 0 := by
         unfold covering_empL2Dist covering_empL2Norm
         simp [hEval0]
       rw [hDist0]
       exact hε.le
   · have hBXPos : 0 < B_X := lt_of_le_of_ne hBX (fun h => by
-      rw [← h, zero_mul] at hPosCase; exact hPosCase.false)
+      rw [← h, zero_mul] at hPosCase; exact lt_irrefl 0 hPosCase)
     have hWsumPos : 0 < W_sum := lt_of_le_of_ne hWsumNN (fun h => by
-      rw [← h, mul_zero] at hPosCase; exact hPosCase.false)
+      rw [← h, mul_zero] at hPosCase; exact lt_irrefl 0 hPosCase)
     let R_all : ℕ → ℝ := fun k => B_X * ∏ l ∈ Finset.range k, sNat l
     have hRallPos : ∀ k, 0 < R_all k := fun k =>
       mul_pos hBXPos (Finset.prod_pos fun l _ => hsNat l)
@@ -3591,11 +3749,12 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
               refine Finset.sum_le_sum fun H _ => ?_
               exact (hOutSpec H).2.trans (Nat.pow_le_pow_left hDLast _)
           _ = C_L.card * D_max ^ step_last := by
-              rw [Finset.sum_const, Finset.card_attach, nsmul_eq_mul, mul_comm]
+              simp [Finset.card_attach]
           _ ≤ (max 1 (2 * ((Finset.range (L + 1)).sup dims) ^ 2)) ^
                 (∑ l ∈ Finset.range L, max 1 (Nat.ceil ((R_all l * bNat l / εNat l) ^ 2))) *
-                D_max ^ step_last :=
-              Nat.mul_le_mul_right _ hCLCard
+                D_max ^ step_last := by
+              dsimp only at hCLCard ⊢
+              exact Nat.mul_le_mul_right _ hCLCard
           _ ≤ D_max ^ (∑ l ∈ Finset.range L, max 1 (Nat.ceil ((R_all l * bNat l / εNat l) ^ 2))) *
                 D_max ^ step_last :=
               Nat.mul_le_mul_right _ (Nat.pow_le_pow_left hDL _)
@@ -3603,12 +3762,14 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
       refine hCardSteps.trans (Nat.pow_le_pow_right hDMax1 ?_)
       have hStepsEq : steps_all =
           ∑ l : Fin (L + 1), max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) := by
-        dsimp only [steps_all]
+        dsimp only [steps_all, step_last]
         rw [Fin.sum_univ_castSucc]
-        congr 1
+        refine congrArg₂ (· + ·) ?_ rfl
         rw [← Fin.sum_univ_eq_sum_range]
         refine Finset.sum_congr rfl fun l _ => ?_
-        simp [bNat, εNat, Nat.lt_succ_of_lt l.2]
+        dsimp only [bNat, εNat]
+        rw [dif_pos (Nat.lt_succ_of_lt l.2), dif_pos (Nat.lt_succ_of_lt l.2)]
+        rfl
       have hProdFactor : ∀ l : Fin (L + 1),
           R_all l.1 * s l * sufProd l = B_X * ∏ j : Fin (L + 1), s j := by
         intro l
@@ -3620,16 +3781,26 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             rw [Nat.Ico_zero_eq_range]
           have hSplit1 : (∏ j ∈ Finset.Ico 0 l.1, sNat j) * sNat l.1 =
               ∏ j ∈ Finset.Ico 0 (l.1 + 1), sNat j := by
-            rw [Finset.prod_Ico_succ_top (Nat.zero_le l.1)]
-          have hEqS : s l = sNat l.1 := by simp [sNat, l.2]
-          rw [hIco1, ← hEqS, hSplit1, ← Nat.Ico_zero_eq_range]
-          exact Finset.prod_Ico_consecutive sNat (Nat.zero_le (l.1 + 1)) l.2
+            rw [covering_prod_Ico_succ_top sNat (Nat.zero_le l.1)]
+          have hEqS : s l = sNat l.1 := by
+            dsimp only [sNat]
+            rw [dif_pos l.2]
+          rw [hIco1, hEqS, hSplit1, ← Nat.Ico_zero_eq_range]
+          exact covering_prod_Ico_consecutive sNat (Nat.zero_le (l.1 + 1)) (Nat.succ_le_of_lt l.2)
         have hProdS : (∏ j : Fin (L + 1), s j) = ∏ j ∈ Finset.range (L + 1), sNat j := by
-          rw [← Fin.prod_univ_eq_prod_range]
-          refine Finset.prod_congr rfl fun j _ => ?_
-          simp [sNat, j.2]
-        rw [mul_assoc, mul_assoc, hSplitProd, hProdS]
-        ring
+          calc (∏ j : Fin (L + 1), s j)
+              = ∏ j : Fin (L + 1), sNat j.1 := by
+                  refine Finset.prod_congr rfl fun j _ => ?_
+                  dsimp only [sNat]
+                  rw [dif_pos j.2]
+            _ = ∏ j ∈ Finset.range (L + 1), sNat j :=
+                  covering_prod_univ_eq_prod_range sNat (L + 1)
+        calc (B_X * ∏ j ∈ Finset.range l.1, sNat j) * s l *
+              (∏ j ∈ Finset.Ico (l.1 + 1) (L + 1), sNat j)
+            = B_X * ((∏ j ∈ Finset.range l.1, sNat j) * s l *
+                (∏ j ∈ Finset.Ico (l.1 + 1) (L + 1), sNat j)) := by ring
+          _ = B_X * ∏ j ∈ Finset.range (L + 1), sNat j := by rw [hSplitProd]
+          _ = B_X * ∏ j : Fin (L + 1), s j := by rw [hProdS]
       have hTermBound : ∀ l : Fin (L + 1),
           (R_all l.1 * b l / ε_fn l) ^ 2 ≤
             (2 * B_X * (∏ j : Fin (L + 1), s j) * W_sum / ε) ^ 2 * w l := by
@@ -3638,8 +3809,8 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
         · have hb0 : b l = 0 := by
             by_contra hNe
             have hPos : 0 < b l / s l := div_pos (lt_of_le_of_ne (hb l) (Ne.symm hNe)) (hs l)
-            have hWPos : 0 < w l := Real.rpow_pos_of_pos hPos _
-            exact hwl0 hWPos.ne'
+            have hWPos : 0 < w l := Real.rpow_pos_of_pos hPos (2 / 3 : ℝ)
+            exact absurd hwl0 (ne_of_gt hWPos)
           rw [hb0, hwl0]
           simp
         · have hblPos : 0 < b l / s l := by
@@ -3651,9 +3822,12 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             dsimp only [ε_fn]; rw [if_neg hwl0]
           have hRatio : R_all l.1 * b l / ε_fn l =
               (2 * B_X * (∏ j : Fin (L + 1), s j) * W_sum / ε) * ((b l / s l) / w l) := by
-            rw [hEpsEq, ← hProdFactor l]
+            have hNumEq : 2 * B_X * (∏ j : Fin (L + 1), s j) * W_sum / ε =
+                2 * (B_X * ∏ j : Fin (L + 1), s j) * W_sum / ε := by ring
+            rw [hEpsEq, hNumEq, ← hProdFactor l]
             have hwPos : 0 < w l := lt_of_le_of_ne (hwNN l) (Ne.symm hwl0)
             field_simp [hwPos.ne', hWsumPos.ne', hε.ne', (hs l).ne', (hSufPos l).ne']
+            try ring
           have hRpowSq : ((b l / s l) / w l) ^ 2 = w l := by
             dsimp only [w]
             have h1 : b l / s l = (b l / s l) ^ (1 / 3 : ℝ) * (b l / s l) ^ (2 / 3 : ℝ) := by
@@ -3661,7 +3835,7 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
               norm_num
             have hPos23 : 0 < (b l / s l) ^ (2 / 3 : ℝ) := Real.rpow_pos_of_pos hblPos _
             have hDiv : (b l / s l) / (b l / s l) ^ (2 / 3 : ℝ) = (b l / s l) ^ (1 / 3 : ℝ) := by
-              conv_lhs => rw [h1]
+              conv_lhs => arg 1; rw [h1]
               exact mul_div_cancel_right₀ _ hPos23.ne'
             rw [hDiv, ← Real.rpow_two, ← Real.rpow_mul hblPos.le]
             norm_num
@@ -3676,26 +3850,28 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           _ = (2 * B_X * R_BFT / ε) ^ 2 := by
               dsimp only [R_BFT, covering_bftComplexity]
               have hW3 : W_sum ^ 2 * W_sum = (W_sum ^ (3 / 2 : ℝ)) ^ 2 := by
-                rw [← Real.rpow_two, ← Real.rpow_mul hWsumNN]
+                have hPow3 : W_sum ^ 2 * W_sum = W_sum ^ (3 : ℕ) := by ring
+                rw [hPow3, ← Real.rpow_natCast W_sum 3,
+                  ← Real.rpow_two (W_sum ^ (3 / 2 : ℝ)), ← Real.rpow_mul hWsumNN]
+                congr 1
                 norm_num
-                ring
               have hEq : (2 * B_X * (∏ j : Fin (L + 1), s j) * W_sum / ε) ^ 2 * W_sum =
                   (2 * B_X * (∏ j : Fin (L + 1), s j) / ε) ^ 2 * (W_sum ^ 2 * W_sum) := by ring
               rw [hEq, hW3]
               ring
       have hStepsLt : (steps_all : ℝ) < (k_tot : ℝ) := by
-        rw [hStepsEq]
-        push_cast
+        rw [hStepsEq, Nat.cast_sum]
         have hEachLt : ∀ l : Fin (L + 1),
             ((max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) : ℕ) : ℝ) <
               (R_all l.1 * b l / ε_fn l) ^ 2 + 2 := by
           intro l
           have hCeilLt := Nat.ceil_lt_add_one (sq_nonneg (R_all l.1 * b l / ε_fn l))
-          have hMaxLe : (max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) : ℝ) ≤
+          have hMaxNat : max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) ≤
+              Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2) + 1 :=
+            max_le (Nat.le_add_left 1 _) (Nat.le_succ _)
+          have hMaxLe : ((max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) : ℕ) : ℝ) ≤
               (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2) : ℝ) + 1 := by
-            rcases le_total 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) with h | h
-            · rw [max_eq_right h]; linarith
-            · rw [max_eq_left h]; linarith
+            exact_mod_cast hMaxNat
           linarith
         have hSumLt :
             ∑ l : Fin (L + 1), ((max 1 (Nat.ceil ((R_all l.1 * b l / ε_fn l) ^ 2)) : ℕ) : ℝ) <
@@ -3706,15 +3882,19 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             (∑ l : Fin (L + 1), (R_all l.1 * b l / ε_fn l) ^ 2) + 2 * ((L + 1 : ℕ) : ℝ) := by
           rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
           ring
-        have hCeilLe := Nat.le_ceil ((2 * B_X * R_BFT / ε) ^ 2)
-        dsimp only [k_tot]
-        push_cast
-        linarith
+        have hCeilLe : (2 * B_X * R_BFT / ε) ^ 2 ≤ (Nat.ceil ((2 * B_X * R_BFT / ε) ^ 2) : ℝ) :=
+          Nat.le_ceil ((2 * B_X * R_BFT / ε) ^ 2)
+        have hkTotEq : (k_tot : ℝ) = (Nat.ceil ((2 * B_X * R_BFT / ε) ^ 2) : ℝ) + 2 * ((L + 1 : ℕ) : ℝ) := by
+          dsimp only [k_tot]
+          push_cast
+          ring
+        linarith [hSumLt, hRhsSum, hSumTerms, hCeilLe, hkTotEq]
       exact Nat.le_of_lt (Nat.cast_lt.mp hStepsLt)
     · intro W v hW hvs hvb
       obtain ⟨H_cov, hHcovMem, hHcovDist⟩ := hCLCov W fun l hl => by
-        have hWl := hW ⟨l, hl⟩
-        simpa [sNat, bNat, Nat.lt_succ_of_lt hl] using hWl
+        dsimp only [sNat, bNat]
+        rw [dif_pos (Nat.lt_succ_of_lt hl), dif_pos (Nat.lt_succ_of_lt hl)]
+        exact hW ⟨l, hl⟩
       let spec := covering_maurey_matrix_l21_bound (d_in := dims L) (d_out := 1) hm
         H_cov (hRallPos L).le (hb (Fin.last L)) (hεPos (Fin.last L)) (hCLNorm H_cov hHcovMem)
       obtain ⟨_, _, hRawCov⟩ := Classical.choose_spec spec
@@ -3728,14 +3908,14 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           Finset.mem_image.mpr ⟨Y_cov, hYcovMem, rfl⟩⟩
       refine ⟨c_out, hcMem, ?_⟩
       let H_true : Fin m → Fin (dims L) → ℝ := fun i => rademacher_nnFeature dims σ W L (x i)
-      let evalMat : Fin m → Fin 1 → ℝ := fun i _ => rademacher_nnEval dims σ W v L (x i)
-      have hDistEq : covering_empL2Dist m (fun i => rademacher_nnEval dims σ W v L (x i)) c_out =
+      let evalMat : Fin m → Fin 1 → ℝ := fun i _ => rademacher_nnEval dims σ W L v (x i)
+      have hDistEq : covering_empL2Dist m (fun i => rademacher_nnEval dims σ W L v (x i)) c_out =
           covering_empMatDist evalMat Y_cov := by
         unfold covering_empL2Dist covering_empL2Norm covering_empMatDist covering_empMatNorm
           eucSqNorm eucDot evalMat c_out
-        simp
+        simp [sq]
       rw [hDistEq]
-      have hTri := covering_empMatDist_triangle hm evalMat
+      have hTri := covering_empMatDist_triangle evalMat
         (fun i => rademacher_rectMatVec A_v (H_cov i)) Y_cov
       have hTerm1 : covering_empMatDist evalMat (fun i => rademacher_rectMatVec A_v (H_cov i)) ≤
           s (Fin.last L) * covering_empMatDist H_true H_cov := by
@@ -3768,12 +3948,18 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
           rw [Fin.sum_univ_castSucc, Finset.mul_sum, ← Fin.sum_univ_eq_sum_range]
           congr 1
           · refine Finset.sum_congr rfl fun l _ => ?_
-            have hEpsL : εNat l.1 = ε_fn l.castSucc := by simp [εNat, Nat.lt_succ_of_lt l.2]
+            have hEpsL : εNat l.1 = ε_fn l.castSucc := by
+              dsimp only [εNat]
+              rw [dif_pos (Nat.lt_succ_of_lt l.2)]
+              rfl
             have hSufL : (∏ j ∈ Finset.Ico (l.1 + 1) L, sNat j) * s (Fin.last L) =
                 sufProd l.castSucc := by
               dsimp only [sufProd]
-              have hLastEq : s (Fin.last L) = sNat L := by simp [sNat]
-              rw [hLastEq, ← Finset.prod_Ico_succ_top l.2]
+              have hLastEq : s (Fin.last L) = sNat L := by
+                dsimp only [sNat]
+                rw [dif_pos (Nat.lt_succ_self L)]
+                rfl
+              rw [hLastEq, ← covering_prod_Ico_succ_top sNat (Nat.succ_le_of_lt l.2)]
               rfl
             rw [hEpsL, ← hSufL]
             ring
@@ -3786,8 +3972,7 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             ε_fn l * sufProd l ≤ ε / (2 * ((L + 1 : ℕ) : ℝ)) + (w l / W_sum) * (ε / 2) := by
           intro l
           dsimp only [ε_fn]
-          rw [div_mul_cancel₀ _ (hSufPos l).ne']
-          split_ifs
+          split_ifs <;> rw [div_mul_cancel₀ _ (hSufPos l).ne']
           · have hNN : 0 ≤ (w l / W_sum) * (ε / 2) := by positivity
             linarith
           · have hNN : 0 ≤ ε / (2 * ((L + 1 : ℕ) : ℝ)) := by positivity
@@ -3796,14 +3981,18 @@ theorem covering_bft_net_of_eps {m L : ℕ} (hm : 1 ≤ m) (dims : ℕ → ℕ)
             ≤ ∑ l : Fin (L + 1), (ε / (2 * ((L + 1 : ℕ) : ℝ)) + (w l / W_sum) * (ε / 2)) :=
               Finset.sum_le_sum fun l _ => hEachLe l
           _ = (∑ _l : Fin (L + 1), ε / (2 * ((L + 1 : ℕ) : ℝ))) +
-                ((∑ l : Fin (L + 1), w l) / W_sum) * (ε / 2) := by
-              rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.sum_div]
+                (∑ l : Fin (L + 1), w l / W_sum) * (ε / 2) := by
+              rw [Finset.sum_add_distrib, ← Finset.sum_mul]
           _ = ε / 2 + ε / 2 := by
+              have hL1Pos : (0 : ℝ) < ((L + 1 : ℕ) : ℝ) := Nat.cast_pos.mpr (Nat.succ_pos L)
               rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-              have hW : (∑ l : Fin (L + 1), w l) / W_sum = 1 := div_self hWsumPos.ne'
+              have hW : (∑ l : Fin (L + 1), w l / W_sum) = 1 := by
+                rw [← Finset.sum_div Finset.univ w W_sum]
+                exact div_self hWsumPos.ne'
               rw [hW, one_mul]
               congr 1
               field_simp [hL1Pos.ne']
+              try ring
           _ = ε := by ring
       have hMulDist := mul_le_mul_of_nonneg_left hHcovDist (hs (Fin.last L)).le
       linarith
@@ -3881,14 +4070,14 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
       (R₀ + 6 * (2 * (Real.log m / Real.log 2 + 2) * B_X * R_BFT +
         R₀ * Real.sqrt (2 * (L : ℝ) + 3)) * Real.sqrt (Real.log D_max)) / Real.sqrt m
     (∀ st : Fin m → X,
-      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (st i)))
+      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (st i)))
         (hF.image _) ≤ B_BFT) ∧
     (∀ {γ δ : ℝ}, 0 < γ → 0 < δ →
       1 - δ ≤ (draws D m).real
         {st : Fin m → X × Bool | ∀ p ∈ F,
-          risk D (rademacher_zeroOneMarginLoss fun x => rademacher_nnEval dims σ p.1 p.2 L (feat x)) ≤
+          risk D (rademacher_zeroOneMarginLoss fun x => rademacher_nnEval dims σ p.1 L p.2 (feat x)) ≤
             empRisk st (rademacher_empMarginFailure γ fun x =>
-              rademacher_nnEval dims σ p.1 p.2 L (feat x)) +
+              rademacher_nnEval dims σ p.1 L p.2 (feat x)) +
             2 * B_BFT / γ + Real.sqrt (Real.log (1 / δ) / (2 * (m : ℝ)))}) := by
   intro R₀ R_BFT W_max D_max B_BFT
   have hmPos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hm)
@@ -3904,7 +4093,7 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
   have hLogDMaxNN : 0 ≤ Real.log D_max :=
     Real.log_nonneg (by exact_mod_cast le_trans (by decide : 1 ≤ 2) hDMaxGe2)
   have hRadSample : ∀ st : Fin m → X,
-      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (feat (st i)))
+      empRademacher m (F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (st i)))
         (hF.image _) ≤ B_BFT := by
     intro st
     let xMat : Fin m → Fin (dims 0) → ℝ := fun i => feat (st i)
@@ -3922,22 +4111,25 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
     let sNat : ℕ → ℝ := fun l => if h : l < L + 1 then s ⟨l, h⟩ else 1
     have hsNat : ∀ l, 0 ≤ sNat l := fun l => by
       dsimp only [sNat]; split_ifs with h; exact (hs ⟨l, h⟩).le; exact zero_le_one
-    let A : Finset (Fin m → ℝ) := F.image fun p i => rademacher_nnEval dims σ p.1 p.2 L (xMat i)
+    let A : Finset (Fin m → ℝ) := F.image fun p i => rademacher_nnEval dims σ p.1 L p.2 (xMat i)
     have hA : A.Nonempty := hF.image _
     have hARad : ∀ a ∈ A, covering_empL2Norm m a ≤ R₀ := by
       intro a ha
       rcases Finset.mem_image.mp ha with ⟨p, hp, rfl⟩
       have hFeatM := covering_nnFeature_empMatNorm_le dims hLip hZero xMat hxMatNorm sNat hsNat
-        p.1 L (fun l hl => by simpa [sNat, Nat.lt_succ_of_lt hl] using (hFN p hp).1 ⟨l, hl⟩ |>.1)
-      have hEvalNorm : covering_empL2Norm m (fun i => rademacher_nnEval dims σ p.1 p.2 L (xMat i)) ≤
+        p.1 L (fun l hl => by
+          dsimp only [sNat]
+          rw [dif_pos (Nat.lt_succ_of_lt hl)]
+          exact ((hFN p hp).1 ⟨l, hl⟩).1)
+      have hEvalNorm : covering_empL2Norm m (fun i => rademacher_nnEval dims σ p.1 L p.2 (xMat i)) ≤
           s (Fin.last L) * covering_empMatNorm (fun i => rademacher_nnFeature dims σ p.1 L (xMat i)) := by
         unfold covering_empL2Norm covering_empMatNorm
-        have hSum : ∑ i : Fin m, (rademacher_nnEval dims σ p.1 p.2 L (xMat i)) ^ 2 ≤
+        have hSum : ∑ i : Fin m, (rademacher_nnEval dims σ p.1 L p.2 (xMat i)) ^ 2 ≤
             s (Fin.last L) ^ 2 * ∑ i : Fin m, eucSqNorm (rademacher_nnFeature dims σ p.1 L (xMat i)) := by
           rw [Finset.mul_sum]
           refine Finset.sum_le_sum fun i _ => ?_
           have hAbs := abs_eucDot_le_mul_eucNorm p.2 (rademacher_nnFeature dims σ p.1 L (xMat i))
-          have hLe : |rademacher_nnEval dims σ p.1 p.2 L (xMat i)| ≤
+          have hLe : |rademacher_nnEval dims σ p.1 L p.2 (xMat i)| ≤
               s (Fin.last L) * eucNorm (rademacher_nnFeature dims σ p.1 L (xMat i)) :=
             hAbs.trans (mul_le_mul_of_nonneg_right (hFN p hp).2.1 (eucNorm_nonneg _))
           have hSq := pow_le_pow_left₀ (abs_nonneg _) hLe 2
@@ -3949,10 +4141,12 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
         rwa [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (hs (Fin.last L)).le] at hSqrt
       have hProdEq : s (Fin.last L) * (B_X * ∏ l ∈ Finset.range L, sNat l) = R₀ := by
         dsimp only [R₀]
-        rw [Fin.prod_univ_castSucc, ← Fin.prod_univ_eq_prod_range]
+        rw [Fin.prod_univ_castSucc, ← covering_prod_univ_eq_prod_range]
         have hP : (∏ l : Fin L, sNat l.1) = ∏ l : Fin L, s l.castSucc := by
           refine Finset.prod_congr rfl fun l _ => ?_
-          simp [sNat, Nat.lt_succ_of_lt l.2]
+          dsimp only [sNat]
+          rw [dif_pos (Nat.lt_succ_of_lt l.2)]
+          rfl
         rw [hP]
         ring
       exact hEvalNorm.trans ((mul_le_mul_of_nonneg_left hFeatM (hs (Fin.last L)).le).trans
@@ -3964,7 +4158,11 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
         dsimp only [B_BFT]
         have hLog2Pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
         have hLogMNN : 0 ≤ Real.log m := Real.log_nonneg (by exact_mod_cast hm)
-        positivity
+        refine div_nonneg (add_nonneg hR0NN (mul_nonneg (mul_nonneg (by norm_num)
+          (add_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num)
+            (add_nonneg (div_nonneg hLogMNN hLog2Pos.le) (by norm_num))) hBX) hRBftNN)
+            (mul_nonneg hR0NN (Real.sqrt_nonneg _))))
+          (Real.sqrt_nonneg _))) hSqrtMPos.le
       exact hRad0.trans hBftNN
     · let K : ℕ := Nat.clog 2 m + 1
       have h2KGe : (2 * m : ℝ) ≤ (2 ^ K : ℝ) := by
@@ -3980,7 +4178,8 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
           calc Real.sqrt m ≤ Real.sqrt ((m : ℝ) ^ 2) :=
                 Real.sqrt_le_sqrt (by nlinarith)
             _ = (m : ℝ) := Real.sqrt_sq hmPos.le
-        linarith [show (m : ℝ) ≤ 2 * (m : ℝ) by linarith]
+        have hM2M : (m : ℝ) ≤ 2 * (m : ℝ) := by linarith
+        exact h1.trans (hM2M.trans h2KGe)
       let C : Fin K → Finset (Fin m → ℝ) := fun k =>
         Classical.choose (covering_bft_net_of_eps hm dims hLip hZero xMat hBX hxMatNorm s b hs hb
           (div_pos hR0Pos (by positivity : (0 : ℝ) < 2 ^ (k.1 + 1))))
@@ -4022,7 +4221,8 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
           rw [Real.log_pow]
           refine mul_le_mul_of_nonneg_right ?_ hLogDMaxNN
           have hCeil := Nat.ceil_lt_add_one (sq_nonneg (2 * B_X * R_BFT / ε_k))
-          push_cast
+          dsimp only [ε_k] at hCeil ⊢
+          push_cast at hCeil ⊢
           linarith
         have hProdSq : ε_k ^ 2 * Real.log (N (k.1 + 1) : ℝ) ≤
             ((2 * B_X * R_BFT + ε_k * Real.sqrt (2 * (L : ℝ) + 3)) * Real.sqrt (Real.log D_max)) ^ 2 := by
@@ -4031,7 +4231,7 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
             field_simp [hεkPos.ne']
           have h2 : (2 * B_X * R_BFT) ^ 2 + ε_k ^ 2 * (2 * (L : ℝ) + 3) ≤
               (2 * B_X * R_BFT + ε_k * Real.sqrt (2 * (L : ℝ) + 3)) ^ 2 := by
-            rw [add_sq, mul_pow, Real.sq_sqrt (by positivity)]
+            rw [add_sq, mul_pow ε_k (Real.sqrt (2 * (L : ℝ) + 3)) 2, Real.sq_sqrt (by positivity)]
             have hCross : 0 ≤ 2 * (2 * B_X * R_BFT) * (ε_k * Real.sqrt (2 * (L : ℝ) + 3)) := by
               positivity
             linarith
@@ -4096,28 +4296,29 @@ theorem covering_bartlett_foster_telgarsky_bound {X : Type*} [MeasurableSpace X]
         rw [add_div]
         refine add_le_add hTailLe ?_
         have h6 := mul_le_mul_of_nonneg_left hSumTerms (by norm_num : (0 : ℝ) ≤ 6)
-        linarith
+        exact h6.trans_eq (by ring)
       exact hDudley.trans hAllLe
   refine ⟨hRadSample, ?_⟩
   intro γ δ hγ hδ
   have hMeasF : ∀ p ∈ F,
-      Measurable (fun x => rademacher_nnEval dims σ p.1 p.2 L (feat x)) := fun p _ =>
-    (rademacher_nnEval_continuous hLip p.1 p.2 L).measurable.comp hFeatMeas
-  let F_fn : Finset (X → ℝ) := F.image fun p x => rademacher_nnEval dims σ p.1 p.2 L (feat x)
+      Measurable (fun x => rademacher_nnEval dims σ p.1 L p.2 (feat x)) := fun p _ =>
+    (rademacher_nnEval_continuous hLip p.1 L p.2).measurable.comp hFeatMeas
+  let F_fn : Finset (X → ℝ) := F.image fun p x => rademacher_nnEval dims σ p.1 L p.2 (feat x)
   have hGen := rademacher_margin_generalization_of_rad_bound D hm hγ hδ F_fn (hF.image _)
     (fun f hf => by
       rcases Finset.mem_image.mp hf with ⟨p, hp, rfl⟩
       exact hMeasF p hp)
     (fun st => by
       have hRadS := hRadSample (fun i => (st i).1)
+      have hImEq : F_fn.image (fun f i => f (st i).1) =
+          F.image (fun p i => rademacher_nnEval dims σ p.1 L p.2 (feat (st i).1)) := by
+        ext a
+        simp [F_fn]
       refine le_trans (le_of_eq ?_) hRadS
       unfold empRademacher
-      congr 2
-      refine Finset.sum_congr rfl fun σ_rad _ => ?_
       congr 1
-      dsimp only [F_fn]
-      rw [Finset.sup'_image, Finset.sup'_image]
-      rfl)
+      refine Finset.sum_congr rfl fun σ_rad _ => ?_
+      congr 1)
   refine hGen.trans (measureReal_mono ?_ (measure_ne_top _ _))
   intro st hst p hp
   exact hst _ (Finset.mem_image.mpr ⟨p, hp, rfl⟩)
@@ -4168,35 +4369,34 @@ noncomputable def rademacher_wallNetV : ℕ → Fin 3 → ℝ
 theorem rademacher_wallNetW_frobNorm (l : ℕ) :
     rademacher_rectFrobNorm (rademacher_wallNetW l) = 2 := by
   unfold rademacher_rectFrobNorm rademacher_rectFrobSqNorm eucSqNorm eucDot
+  have hM2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   cases l with
   | zero =>
-      simp only [rademacher_wallNetW, Fin.sum_univ_three, Fin.isValue]
-      norm_num
-      rw [← sq, Real.sq_sqrt (by norm_num)]
+      simp [rademacher_wallNetW, Fin.sum_univ_three]
+      try rw [hM2]
       norm_num
   | succ l' =>
-      simp only [rademacher_wallNetW, Fin.sum_univ_three, Fin.isValue]
-      norm_num
-      rw [← sq, Real.sq_sqrt (by norm_num)]
+      simp [rademacher_wallNetW, Fin.sum_univ_three]
+      try rw [hM2]
       norm_num
 
 theorem rademacher_wallNetV_eucNorm (L : ℕ) :
     eucNorm (rademacher_wallNetV L) = 2 := by
   unfold eucNorm eucSqNorm eucDot
+  have hM2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+  have hM3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
   cases L with
   | zero =>
-      simp only [rademacher_wallNetV, Fin.sum_univ_three, Fin.isValue]
-      norm_num
-      rw [← sq, Real.sq_sqrt (by norm_num)]
+      simp [rademacher_wallNetV, Fin.sum_univ_three]
+      try rw [hM3]
       norm_num
   | succ L' =>
-      simp only [rademacher_wallNetV, Fin.sum_univ_three, Fin.isValue]
-      norm_num
-      rw [← sq, Real.sq_sqrt (by norm_num)]
+      simp [rademacher_wallNetV, Fin.sum_univ_three]
+      try rw [hM2]
       norm_num
 
 theorem rademacher_wallNet_eval_eq (L : ℕ) (x0 : ℝ) :
-    rademacher_nnEval (fun _ => 3) rademacher_relu rademacher_wallNetW (rademacher_wallNetV L) L
+    rademacher_nnEval (fun _ => 3) rademacher_relu rademacher_wallNetW L (rademacher_wallNetV L)
       (fun j => if j = 0 then x0 else 0) = x0 := by
   let x : Fin 3 → ℝ := fun j => if j = 0 then x0 else 0
   have hFeatSucc : ∀ k : ℕ,
@@ -4209,23 +4409,31 @@ theorem rademacher_wallNet_eval_eq (L : ℕ) (x0 : ℝ) :
         funext r
         rw [rademacher_nnFeature_succ, rademacher_nnFeature_zero]
         unfold rademacher_actLayer eucDot rademacher_wallNetW x
-        fin_cases r <;> simp [Fin.sum_univ_three, rademacher_relu]
+        fin_cases r
+        · simp
+        · simp
+        · simp [rademacher_relu]
     | succ k ih =>
         funext r
         rw [rademacher_nnFeature_succ, ih]
         unfold rademacher_actLayer eucDot rademacher_wallNetW
-        fin_cases r <;> simp [Fin.sum_univ_three, rademacher_relu]
+        fin_cases r
+        · simp [Fin.sum_univ_three]
+          unfold rademacher_relu
+          exact max_eq_right (le_max_left 0 x0)
+        · simp [Fin.sum_univ_three]
+          unfold rademacher_relu
+          exact max_eq_right (le_max_left 0 (-x0))
+        · simp [Fin.sum_univ_three, rademacher_relu]
   cases L with
   | zero =>
       unfold rademacher_nnEval eucDot
       rw [rademacher_nnFeature_zero]
-      simp [rademacher_wallNetV, x, Fin.sum_univ_three]
+      simp [rademacher_wallNetV]
   | succ L' =>
       unfold rademacher_nnEval eucDot
       rw [hFeatSucc L']
-      simp only [rademacher_wallNetV, Fin.sum_univ_three, Fin.isValue]
-      norm_num
-      unfold rademacher_relu
+      simp [rademacher_wallNetV, Fin.sum_univ_three, rademacher_relu]
       rcases le_total 0 x0 with hx | hx
       · rw [max_eq_right hx, max_eq_left (by linarith)]; ring
       · rw [max_eq_left hx, max_eq_right (by linarith)]; ring
@@ -4237,12 +4445,12 @@ structure rademacher_NormBlowupWitness (L m : ℕ) : Prop where
   norm_product_exp :
     eucNorm (rademacher_wallNetV L) * ∏ _l ∈ Finset.range L, (2 : ℝ) = (2 ^ (L + 1) : ℝ)
   exact_linear_separator : ∀ x0 : ℝ,
-    rademacher_nnEval (fun _ => 3) rademacher_relu rademacher_wallNetW (rademacher_wallNetV L) L
+    rademacher_nnEval (fun _ => 3) rademacher_relu rademacher_wallNetW L (rademacher_wallNetV L)
       (fun j => if j = 0 then x0 else 0) = x0
   singleton_true_rademacher_zero : ∀ xs : Fin m → ℝ,
     empRademacher m
       ({fun i => rademacher_nnEval (fun _ => 3) rademacher_relu rademacher_wallNetW
-        (rademacher_wallNetV L) L (fun j => if j = 0 then xs i else 0)} :
+        L (rademacher_wallNetV L) (fun j => if j = 0 then xs i else 0)} :
         Finset (Fin m → ℝ))
       (Finset.singleton_nonempty _) = 0
   grs_bound_vacuous :
@@ -4270,7 +4478,7 @@ theorem rademacher_norm_blowup_wall (L m : ℕ) (hm1 : 1 ≤ m) (hm4 : m ≤ 4 ^
     rw [Finset.sum_comm]
     have hInner : ∑ i : Fin m, ∑ σ : Fin m → Bool,
         rademacherSign (σ i) * rademacher_nnEval (fun _ => 3) rademacher_relu
-          rademacher_wallNetW (rademacher_wallNetV L) L (fun j => if j = 0 then xs i else 0) = 0 := by
+          rademacher_wallNetW L (rademacher_wallNetV L) (fun j => if j = 0 then xs i else 0) = 0 := by
       refine Finset.sum_eq_zero fun i _ => ?_
       rw [← Finset.sum_mul, rademacher_sum_sign_zero m i, zero_mul]
     rw [hInner]

@@ -2,10 +2,10 @@
 
 [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [深度形式化闭合（`DFC1`）](DEEP-FORMAL-CLOSURES.zh.md) · [检验总账](../../../TESTS.md) · [立场与方向](../../../THEWAY.md) · [English](FINITE-WIDTH-GENERALIZATION-BOUNDS.md) · **中文**
 
-*看板条目 `SLB5` · 2026 年 12 月 8 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
-*校验状态：**文稿已随 `SLB5` Lean 作者模块同步起草；待同批 `SLB4` 合入 `main` 并完成 Lean `v4.30.0-rc2` 下 `check_statistical_learning_bounds.py --with-tampers` 全检后，回填精确核验计数与 SHA-256 回执。***
+*看板条目 `SLB5` · 2026 年 12 月 8–9 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
+*校验状态：**已在 Lean `v4.30.0-rc2` 下完成机器核验（`0` 警告、`0` 自定义公理——仅标准 `[propext, Classical.choice, Quot.sound]`、`--with-tampers` `33/33` 全检通过、全包 `22` 个子模块 + 根模块 `kernel_checked: True`）。包级总计：`476` 条定理 / `744` 条声明 / `1,821` 个环境常量（其中 `SLB5` 新增 `6` 模块占 `213` 条定理 / `321` 条声明 / `865` 个环境常量）；回执 SHA-256 `043f0ee5d084199847b99c7e23cfad36efd7453abdb06300224a24ffc61648c1`。***
 
-> **工作树与热点隔离说明：** 严格遵守 `AGENTS.md` 规则 6 与规则 7，`SLB5` 全部工作仅在本地分支 `antigravity/slb4-finite-width-gen-20261208` 上完成，零远端推送、零计量算力、零触碰 `HOTSPOT_GENERATED` 文件、`living-lenses.json` 与 `08-METHOD.md`，并在 `SLB4` 合入 `main` 后再错峰接线 `StatisticalLearningBounds.lean`。
+> **工作树与热点隔离说明：** 严格遵守 `AGENTS.md` 规则 6 与规则 7，`SLB5` 全部工作仅在本地分支 `antigravity/slb5-finite-width-gen-20261208` 上完成，零远端推送、零计量算力、零触碰 `HOTSPOT_GENERATED` 文件、`living-lenses.json` 与 `08-METHOD.md`，并已干净接在已合入 `main` 的 `SLB4`（`8f925a490e1a`）之上。
 
 ---
 
@@ -97,4 +97,14 @@
 
 ## 四、可复现核验与全仓门禁状态
 
-*（待 `SLB4` 合入 `main` 且 `SLB5` 完成 `check_statistical_learning_bounds.py --with-tampers` 核验后，在此回填精确包级/分模块定理计数、`statistical-learning-bounds-verification.json` SHA-256 回执以及全仓门禁结果。）*
+- **单包机器核验（`check_statistical_learning_bounds.py --with-tampers`，Lean `v4.30.0-rc2`，`0` 警告，`0` 自定义公理，`33/33` 篡改测试通过，`kernel_checked: True`）：**
+  - 核验回执：[`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json)（SHA-256 `043f0ee5d084199847b99c7e23cfad36efd7453abdb06300224a24ffc61648c1`）。
+  - 全包共 `22` 个子模块 + 纯导入根模块 `StatisticalLearningBounds`，总计 **`476` 条定理 / `744` 条声明（`1,821` 个环境常量）**（既有 `16` 个模块含 `SLB4` EoS：`263` 条定理 / `423` 条声明 / `956` 个环境常量；`SLB5` 新增 `6` 个模块：**`213` 条定理 / `321` 条声明 / `865` 个环境常量**）：
+    - `ContinuousPACBayesAndCompression`：`30` 条定理 / `36` 条声明（`103` 个环境常量）
+    - `WidthFreeRademacherAndCovering`：`75` 条定理 / `99` 条声明（`221` 个环境常量）
+    - `InformationTheoreticCMI`：`16` 条定理 / `27` 条声明（`75` 个环境常量）
+    - `FiniteStepSGDStability`：`22` 条定理 / `36` 条声明（`108` 个环境常量）
+    - `FiniteWidthNTKAndBenignOverfitting`：`47` 条定理 / `81` 条声明（`276` 个环境常量）
+    - `NagarajanKolterWall`：`23` 条定理 / `42` 条声明（`82` 个环境常量）
+- **分支 `antigravity/slb5-finite-width-gen-20261208` 全仓门禁（`EXACT_LEAN=0`）：**
+  - 已通过 `check_periphery.py --check-stale`、`unittest`（`test_lean_manifest_sync`、`test_anti_drift_gates`、`test_duplicate_theorems`）、`board.py check` 与 `research.py links`；`theories/becoming/results/data/living-lenses.json` 按 `HC1` 合入规范保持原状未动。

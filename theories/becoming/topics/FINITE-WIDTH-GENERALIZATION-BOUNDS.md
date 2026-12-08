@@ -2,10 +2,10 @@
 
 [Formal Kernel](../KERNEL.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [Deep Formal Closures (`DFC1`)](DEEP-FORMAL-CLOSURES.md) · [Tests Ledger](../../../TESTS.md) · [The Way](../../../THEWAY.md) · **English** · [中文](FINITE-WIDTH-GENERALIZATION-BOUNDS.zh.md)
 
-*Row `SLB5`, 8 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
-*Verification status: **Drafted in coordination with `SLB5` Lean authors; awaiting `SLB4` landing on `main` and final `check_statistical_learning_bounds.py --with-tampers` verification under Lean `v4.30.0-rc2`.***
+*Row `SLB5`, 8–9 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
+*Verification status: **Machine-verified under Lean `v4.30.0-rc2` (`0` warnings, `0` custom axioms — standard `[propext, Classical.choice, Quot.sound]` only, `--with-tampers` `33/33` passed, `kernel_checked: True` across all `22` submodules + root). Package totals: `476` theorems / `744` declarations / `1,821` environment constants (`6` new `SLB5` modules: `213` theorems / `321` declarations / `865` env constants); receipt SHA-256 `043f0ee5d084199847b99c7e23cfad36efd7453abdb06300224a24ffc61648c1`.***
 
-> **Worktree & hotspot isolation note:** Per `AGENTS.md` Rule 6 and Rule 7, all `SLB5` work executes strictly locally on `antigravity/slb4-finite-width-gen-20261208` with zero remote pushes, zero metered compute, zero edits to `HOTSPOT_GENERATED` files, `living-lenses.json`, or `08-METHOD.md`, and staggered wiring onto `StatisticalLearningBounds.lean` after sibling `SLB4` lands on `main`.
+> **Worktree & hotspot isolation note:** Per `AGENTS.md` Rule 6 and Rule 7, all `SLB5` work executes strictly locally on `antigravity/slb5-finite-width-gen-20261208` with zero remote pushes, zero metered compute, zero edits to `HOTSPOT_GENERATED` files, `living-lenses.json`, or `08-METHOD.md`, wired cleanly atop sibling `SLB4` (`8f925a490e1a` on `main`).
 
 ---
 
@@ -97,4 +97,14 @@ While `SLB5` closes all five established finite-width non-asymptotic routes and 
 
 ## 4. Verification Reproducibility & Repo-Wide Gate Status
 
-*(Exact theorem/declaration counts and `statistical-learning-bounds-verification.json` SHA-256 receipt will be recorded here upon `SLB5` verification after `SLB4` lands on `main`.)*
+- **Package verification (`check_statistical_learning_bounds.py --with-tampers`, Lean `v4.30.0-rc2`, `0` warnings, `0` custom axioms, `33/33` tampers passed, `kernel_checked: True`):**
+  - Receipt: [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) (SHA-256 `043f0ee5d084199847b99c7e23cfad36efd7453abdb06300224a24ffc61648c1`).
+  - Package totals across `22` submodules + import-only root `StatisticalLearningBounds`: **`476` theorems / `744` declarations (`1,821` environment constants)** (prior `16` modules including `SLB4` EoS: `263` theorems / `423` declarations / `956` env constants; `6` new `SLB5` modules: **`213` theorems / `321` declarations / `865` env constants**):
+    - `ContinuousPACBayesAndCompression`: `30` theorems / `36` declarations (`103` env constants)
+    - `WidthFreeRademacherAndCovering`: `75` theorems / `99` declarations (`221` env constants)
+    - `InformationTheoreticCMI`: `16` theorems / `27` declarations (`75` env constants)
+    - `FiniteStepSGDStability`: `22` theorems / `36` declarations (`108` env constants)
+    - `FiniteWidthNTKAndBenignOverfitting`: `47` theorems / `81` declarations (`276` env constants)
+    - `NagarajanKolterWall`: `23` theorems / `42` declarations (`82` env constants)
+- **Repo-wide non-Lean gates (`EXACT_LEAN=0` on `antigravity/slb5-finite-width-gen-20261208`):**
+  - Verified clean (`check_periphery.py --check-stale`, `unittest` `test_lean_manifest_sync` + `test_anti_drift_gates` + `test_duplicate_theorems`, `board.py check`, `research.py links`), with `theories/becoming/results/data/living-lenses.json` left untouched for `HC1`.

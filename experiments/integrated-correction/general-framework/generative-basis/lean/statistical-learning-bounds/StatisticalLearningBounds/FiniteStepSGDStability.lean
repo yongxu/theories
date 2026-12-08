@@ -261,7 +261,6 @@ theorem hrs_convex_smooth_gd_nonexpansive {d : ℕ} {β η : ℝ}
     have hId : 2 * η * ((1 / β) * eucSqNorm (g u - g v)) - η ^ 2 * eucSqNorm (g u - g v) =
         η * (2 / β - η) * eucSqNorm (g u - g v) := by
       field_simp [hBeta.ne']
-      ring
     nlinarith [hCoco, hGapNonneg, hId]
   unfold eucNorm
   exact Real.sqrt_le_sqrt hSqLe
@@ -333,7 +332,7 @@ theorem hrs_swapFin_invol {m : ℕ} (a b x : Fin m) :
   · subst hxa
     by_cases hab : x = b
     · subst hab; simp [hrs_swapFin]
-    · simp [hrs_swapFin, hab, Ne.symm hab]
+    · simp [hrs_swapFin]
   · by_cases hxb : x = b
     · subst hxb
       simp [hrs_swapFin, hxa]
@@ -373,7 +372,7 @@ theorem hrs_uniform_idx_hit_prob {m T : ℕ} (hm : 1 ≤ m) (t₀ : Fin T) (i₀
       (s := (Finset.univ : Finset (Fin T → Fin m))) (t := (Finset.univ : Finset (Fin m)))
       (fun _ _ => Finset.mem_univ _)
     have hAll : (Finset.univ : Finset (Fin T → Fin m)).card = m ^ T := by
-      simp [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]
+      simp
     rw [hAll] at hFib
     exact hFib.symm
   have hConstSum : ∑ _a : Fin m, countHit i₀ = m ^ T := by
@@ -390,9 +389,10 @@ theorem hrs_uniform_idx_hit_prob {m T : ℕ} (hm : 1 ≤ m) (t₀ : Fin T) (i₀
   rw [hSumIte]
   have hMulReal : (m : ℝ) * (countHit i₀ : ℝ) = (m : ℝ) ^ T := by
     exact_mod_cast hMulCard
-  field_simp [hmPos.ne', hmPowPos.ne']
-  rw [mul_comm c (countHit i₀ : ℝ), ← mul_assoc, hMulReal]
-  ring
+  rw [div_eq_div_iff hmPowPos.ne' hmPos.ne']
+  calc
+    (countHit i₀ : ℝ) * c * (m : ℝ) = c * ((m : ℝ) * (countHit i₀ : ℝ)) := by ring
+    _ = c * (m : ℝ) ^ T := by rw [hMulReal]
 
 /-- Coordinate-swap decomposition of `expectedGenGap D A ℓ` using
 `UniformStability.measurePreserving_swapSampleAt`. -/
@@ -517,11 +517,23 @@ theorem hrs_randomized_stability_expected_gen_gap_le {m : ℕ} {Ω Z H : Type*}
       (∑ i : Fin m, ∫ p : (Fin m → Z) × Z,
         ((∑ ω : Ω, (ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2)) / (Fintype.card Ω : ℝ))
           ∂((draws D m).prod D)) / m := by
-    simp_rw [hGapEq, ← Finset.sum_div, Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    rw [div_div, mul_comm (m : ℝ) (Fintype.card Ω : ℝ), ← div_div]
+    simp_rw [hGapEq, ← Finset.sum_div]
+    rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ), div_div,
+      mul_comm (m : ℝ) (Fintype.card Ω : ℝ), ← div_div, Finset.sum_div]
     congr 1
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← integral_finsetSum Finset.univ fun ω _ => hIntDiff ω i, integral_div]
+  have hPointAbs : ∀ (i : Fin m) (p : (Fin m → Z) × Z),
+      |(∑ ω : Ω, (ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2)) / (Fintype.card Ω : ℝ)| ≤
+        βStab := by
+    intro i p
+    rw [abs_div, abs_of_pos hCardPos]
+    calc
+      |∑ ω : Ω, (ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2)| / (Fintype.card Ω : ℝ)
+        ≤ (∑ ω : Ω, |ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2|) /
+            (Fintype.card Ω : ℝ) :=
+          div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) hCardPos.le
+      _ ≤ βStab := hStable p.1 i p.2 p.2
   rw [hAvgEq, abs_div, abs_of_pos hmPos, div_le_iff₀ hmPos]
   calc
     |∑ i : Fin m, ∫ p : (Fin m → Z) × Z,
@@ -535,22 +547,16 @@ theorem hrs_randomized_stability_expected_gen_gap_le {m : ℕ} {Ω Z H : Type*}
           |(∑ ω : Ω, (ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2)) / (Fintype.card Ω : ℝ)|
             ∂((draws D m).prod D) :=
         Finset.sum_le_sum fun i _ => abs_integral_le_integral_abs
-    _ ≤ ∑ _i : Fin m, ∫ _p : (Fin m → Z) × Z, βStab ∂((draws D m).prod D) := by
-        refine Finset.sum_le_sum fun i _ => integral_mono_of_nonneg
-          (ae_of_all _ fun _ => abs_nonneg _) (integrable_const βStab) (ae_of_all _ fun p => ?_)
-        rw [abs_div, abs_of_pos hCardPos]
-        calc
-          |∑ ω : Ω, (ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2)| / (Fintype.card Ω : ℝ)
-            ≤ (∑ ω : Ω, |ℓ (A ω p.1) p.2 - ℓ (A ω (replaceAt p.1 i p.2)) p.2|) /
-                (Fintype.card Ω : ℝ) :=
-              div_le_div_of_nonneg_right (Finset.abs_sum_le_sum_abs _ _) hCardPos.le
-          _ ≤ βStab := hStable p.1 i p.2 p.2
+    _ ≤ ∑ _i : Fin m, ∫ _p : (Fin m → Z) × Z, βStab ∂((draws D m).prod D) :=
+        Finset.sum_le_sum fun i _ => integral_mono_of_nonneg
+          (ae_of_all _ fun _ => abs_nonneg _) (integrable_const βStab)
+          (ae_of_all _ fun p => hPointAbs i p)
     _ = βStab * m := by simp [integral_const, nsmul_eq_mul, mul_comm]
 
 /-! ## 3. Convex Smooth `T`-Step SGD Stability (HRS Theorem 3.8) -/
 
 /-- Named result record for `hrs_convex_sgd_expected_stability` (avoids long `∧`-chains). -/
-structure hrs_ConvexSGDStabilityResult {m d T : ℕ} {Z : Type*} (hm : 1 ≤ m)
+structure hrs_ConvexSGDStabilityResult {m d : ℕ} (T : ℕ) {Z : Type*} (hm : 1 ≤ m)
     [MeasurableSpace Z] (D : Measure Z)
     (ℓ : (Fin d → ℝ) → Z → ℝ) (g : (Fin d → ℝ) → Z → (Fin d → ℝ))
     (η : ℕ → ℝ) (w₀ : Fin d → ℝ) (L : ℝ) : Prop where
@@ -595,7 +601,7 @@ theorem hrs_convex_sgd_expected_stability {m d T : ℕ} {Z : Type*} [MeasurableS
     (hMeasAvg :
       Measurable (fun p : (Fin m → Z) × Z => ℓ (hrs_sgdAvg hm g η w₀ T p.1) p.2))
     (hBound : ∀ (w : Fin d → ℝ) (z : Z), ℓ w z ∈ Set.Icc 0 M) :
-    hrs_ConvexSGDStabilityResult hm D ℓ g η w₀ L := by
+    hrs_ConvexSGDStabilityResult T hm D ℓ g η w₀ L := by
   have hmPos : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
   have hmPowPos : (0 : ℝ) < (m : ℝ) ^ T := pow_pos hmPos T
   have hPath : ∀ (idx : ℕ → Fin m) (s : Fin m → Z) (i₀ : Fin m) (z' : Z) (K : ℕ),
@@ -717,7 +723,7 @@ theorem hrs_convex_sgd_expected_stability {m d T : ℕ} {Z : Type*} [MeasurableS
       | empty => simp [eucNorm_zero]
       | @insert a S ha ih =>
         rw [Finset.sum_insert ha, Finset.sum_insert ha]
-        exact (eucNorm_add_le _ _).trans (add_le_add_left ih _)
+        exact (eucNorm_add_le _ _).trans (add_le_add le_rfl ih)
     have hAvgNorm : eucNorm (hrs_sgdAvg hm g η w₀ T s - hrs_sgdAvg hm g η w₀ T (replaceAt s i₀ z')) ≤
         (2 * L / m) * ∑ t ∈ Finset.range T, η t := by
       rw [hDiffEq, eucNorm_smul, abs_of_nonneg (div_nonneg zero_le_one hmPowPos.le), one_div_mul_eq_div]
@@ -736,8 +742,9 @@ theorem hrs_convex_sgd_expected_stability {m d T : ℕ} {Z : Type*} [MeasurableS
   have hRandGap : |(∑ idx : Fin T → Fin m,
       expectedGenGap D (fun s => hrs_sgdIterFin hm g η idx s w₀ T) ℓ) / ((m : ℝ) ^ T)| ≤
       (2 * L ^ 2 / m) * ∑ t ∈ Finset.range T, η t := by
+    haveI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
     have hCard : (Fintype.card (Fin T → Fin m) : ℝ) = (m : ℝ) ^ T := by
-      simp [Fintype.card_fun, Fintype.card_fin]
+      simp
     rw [← hCard]
     refine hrs_randomized_stability_expected_gen_gap_le D hm
       (fun idx s => hrs_sgdIterFin hm g η idx s w₀ T) ℓ
@@ -750,7 +757,7 @@ theorem hrs_convex_sgd_expected_stability {m d T : ℕ} {Z : Type*} [MeasurableS
 /-! ## 4. Nonconvex `T`-Step SGD Burn-In Stability (HRS Theorem 3.12) -/
 
 /-- Named result record for `hrs_nonconvex_sgd_burnin_stability` (Hardt–Recht–Singer Theorem 3.12). -/
-structure hrs_NonconvexSGDBurninResult {m d T : ℕ} {Z : Type*} (hm : 1 ≤ m)
+structure hrs_NonconvexSGDBurninResult {m d : ℕ} (T : ℕ) {Z : Type*} (hm : 1 ≤ m)
     [MeasurableSpace Z] (D : Measure Z)
     (ℓ : (Fin d → ℝ) → Z → ℝ) (g : (Fin d → ℝ) → Z → (Fin d → ℝ))
     (η : ℕ → ℝ) (w₀ : Fin d → ℝ) (β L c : ℝ) : Prop where
@@ -862,7 +869,6 @@ theorem hrs_rpow_succ_le_diff {k : ℕ} {p : ℝ} (hk : 1 ≤ k) (hp : 0 < p) :
       have hExp : -p - 1 = -(p + 1) := by ring
       rw [hExp]
       field_simp [hp.ne']
-      ring
     exact hMul.symm
   have hCont : ContinuousOn F (Set.Icc (k : ℝ) ((k : ℝ) + 1)) := by
     intro x hx
@@ -902,7 +908,7 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
     (hMeasIdx : ∀ idx : Fin T → Fin m,
       Measurable (fun p : (Fin m → Z) × Z => ℓ (hrs_sgdIterFin hm g η idx p.1 w₀ T) p.2))
     (hBound01 : ∀ (w : Fin d → ℝ) (z : Z), ℓ w z ∈ Set.Icc 0 1) :
-    hrs_NonconvexSGDBurninResult hm D ℓ g η w₀ β L c := by
+    hrs_NonconvexSGDBurninResult T hm D ℓ g η w₀ β L c := by
   have hmPos : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
   have hmPowPos : (0 : ℝ) < (m : ℝ) ^ T := pow_pos hmPos T
   have hBurnin : ∀ (t₀ : ℕ) (ht₀T : t₀ ≤ T) (s : Fin m → Z) (i₀ : Fin m) (z' z : Z),
@@ -1005,7 +1011,7 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
                 (∑ t ∈ Finset.Ico t₀ k,
                   (if hrs_extendIdx hm idx t = i₀ then 2 * η t * L else 0) *
                     ∏ r ∈ Finset.Ico (t + 1) k, (1 + η r * β)) + stepInd :=
-            add_le_add_right (mul_le_mul_of_nonneg_left hIH hFacNonneg) stepInd
+            add_le_add (mul_le_mul_of_nonneg_left hIH hFacNonneg) le_rfl
           have hSumExpand : (1 + η k * β) *
                 (∑ t ∈ Finset.Ico t₀ k,
                   (if hrs_extendIdx hm idx t = i₀ then 2 * η t * L else 0) *
@@ -1037,9 +1043,10 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
           (if hrs_extendIdx hm idx t = i₀ then 2 * η t * L ^ 2 else 0) *
             ∏ r ∈ Finset.Ico (t + 1) T, (1 + η r * β) := by
         refine Finset.sum_nonneg fun t _ => mul_nonneg ?_ (Finset.prod_nonneg fun r _ => ?_)
-        · split_ifs
-          · positivity
-          · exact le_rfl
+        · by_cases hHit : hrs_extendIdx hm idx t = i₀
+          · simp [hHit]
+            exact mul_nonneg (mul_nonneg zero_le_two (hEtaNonneg t)) (sq_nonneg L)
+          · simp [hHit]
         · nlinarith [hEtaNonneg r, hBeta.le]
       have hFirstNonneg : 0 ≤ ∑ t : Fin T,
           (if t.1 < t₀ then (if idx t = i₀ then (1 : ℝ) else 0) else 0) :=
@@ -1055,7 +1062,7 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
             ∑ t : Fin T, (if t.1 < t₀ then (if idx t = i₀ then (1 : ℝ) else 0) else 0) := by
           have hSingle := Finset.single_le_sum
             (f := fun t : Fin T => if t.1 < t₀ then (if idx t = i₀ then (1 : ℝ) else 0) else 0)
-            (fun t _ => by split_ifs <;> norm_num)
+            (fun t _ => by dsimp only; split_ifs <;> norm_num)
             (Finset.mem_univ (⟨tBad, htBad.trans_le ht₀T⟩ : Fin T))
           simpa [htBad, hHitBad] using hSingle
         linarith
@@ -1213,7 +1220,12 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
         rw [hrs_prod_exp_eq_exp_sum, Finset.mul_sum]
       have hTele : ∑ r ∈ Finset.Ico (t + 1) T, (Real.log ((r : ℝ) + 1) - Real.log (r : ℝ)) =
           Real.log ((T : ℝ) / ((t : ℝ) + 1)) := by
-        rw [hrs_sum_Ico_sub (fun r => Real.log (r : ℝ)) ht1LeT, Real.log_div hTPos.ne' ht1Pos.ne']
+        have hCast : ∑ r ∈ Finset.Ico (t + 1) T, (Real.log ((r : ℝ) + 1) - Real.log (r : ℝ)) =
+            ∑ r ∈ Finset.Ico (t + 1) T, (Real.log (((r + 1 : ℕ) : ℝ)) - Real.log (r : ℝ)) := by
+          refine Finset.sum_congr rfl fun r _ => ?_
+          push_cast
+          rfl
+        rw [hCast, hrs_sum_Ico_sub (fun r => Real.log (r : ℝ)) ht1LeT, Real.log_div hTPos.ne' ht1Pos.ne']
         push_cast
         rfl
       have hExpPow : Real.exp (p * Real.log ((T : ℝ) / ((t : ℝ) + 1))) =
@@ -1283,7 +1295,6 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
         rw [Real.div_rpow hTPos.le ht₀Pos.le, Real.rpow_neg ht₀Pos.le p]
         dsimp only [p]
         field_simp [hc.ne', hBeta.ne']
-        ring
       exact hSum1.trans (hMul1.trans_eq hEqFinal)
     have hRatioPow : ((T : ℝ) / (t₀ : ℝ)) ^ p ≤ a := by
       have hDivLe : (T : ℝ) / (t₀ : ℝ) ≤ (T : ℝ) / a :=
@@ -1321,8 +1332,9 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
   have hRandGap : |(∑ idx : Fin T → Fin m,
       expectedGenGap D (fun s => hrs_sgdIterFin hm g η idx s w₀ T) ℓ) / ((m : ℝ) ^ T)| ≤
       (2 + 2 * L ^ 2 / β) * (T : ℝ) ^ (c * β / (c * β + 1)) / m := by
+    haveI : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
     have hCard : (Fintype.card (Fin T → Fin m) : ℝ) = (m : ℝ) ^ T := by
-      simp [Fintype.card_fun, Fintype.card_fin]
+      simp
     rw [← hCard]
     refine hrs_randomized_stability_expected_gen_gap_le D hm
       (fun idx s => hrs_sgdIterFin hm g η idx s w₀ T) ℓ
@@ -1336,11 +1348,11 @@ theorem hrs_nonconvex_sgd_burnin_stability {m d T : ℕ} {Z : Type*} [Measurable
 /-! ## 5. Large-Step Instability Wall (`η > 2 / β`) -/
 
 /-- Explicit `1`-dimensional `β`-smooth convex quadratic loss `w ↦ (β / 2) * (w 0) ^ 2`. -/
-def hrs_quadLoss (β : ℝ) (w : Fin 1 → ℝ) : ℝ :=
+noncomputable def hrs_quadLoss (β : ℝ) (w : Fin 1 → ℝ) : ℝ :=
   (β / 2) * (w 0) ^ 2
 
 /-- Gradient `w ↦ β • w` of `hrs_quadLoss β`. -/
-def hrs_quadGrad (β : ℝ) (w : Fin 1 → ℝ) : Fin 1 → ℝ :=
+noncomputable def hrs_quadGrad (β : ℝ) (w : Fin 1 → ℝ) : Fin 1 → ℝ :=
   β • w
 
 /-- Named witness structure for `hrs_large_step_instability_wall`. -/

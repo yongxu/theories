@@ -26,13 +26,13 @@ generalization, and the Bartlett–Long–Lugosi–Tsigler (2020) benign-overfit
 2. **Weyl Stability & Finite-Width NTK Initialization (`ntk_finite_width_gram_init_concentration`):**
    - `ntk_weyl_lambdaMin_stability`: `λ_min(K₀) ≥ λ_min(K_∞) - ‖K₀ - K_∞‖_op`.
    - `ntk_finite_width_gram_init_concentration`: explicit finite-width threshold
-     `w ≥ 8 * n² * B² * log(2 * n² / δ) / λ₀²` ensuring `λ_min(K₀) ≥ λ₀ / 2` with probability
+     `w ≥ 8 * n² * B² * log(2 * n² / δ) / lam0²` ensuring `λ_min(K₀) ≥ lam0 / 2` with probability
      at least `1 - δ`.
 
 3. **Finite-Width NTK Trajectory Stability & Generalization (`ntk_finite_width_trajectory_stability_and_convergence`, `ntk_finite_width_nonasymptotic_generalization`):**
    - `ntk_finite_width_trajectory_stability_and_convergence`: under local Jacobian Lipschitz
      perturbation and an explicit finite-width threshold, finite-width GD converges exponentially
-     `‖f(w_t) - y‖ ≤ (1 - η * λ₀ / 4)^t * ‖f(w₀) - y‖` with `O(1 / √w)` coordinate weight drift.
+     `‖f(w_t) - y‖ ≤ (1 - η * lam0 / 4)^t * ‖f(w₀) - y‖` with `O(1 / √w)` coordinate weight drift.
    - `ntk_finite_width_nonasymptotic_generalization`: Arora–Du–Hu–Li–Wang (2019) style
      finite-width generalization bound `O(√(B_rkhs / n) + poly / √w + √(log(1 / δ) / n))`
      joining Ledoux–Talagrand contraction, `ℓ₂`-ball Rademacher complexity, compactness `ε`-nets,
@@ -240,7 +240,8 @@ theorem matrixConc_frob_hoeffding_exp_tail {w n : ℕ} {Ω : Type*} [MeasurableS
             matrixConc_sampleMeanDiff μ A ω i j * matrixConc_sampleMeanDiff μ A ω i j) =
           ∑ p : Fin n × Fin n,
             matrixConc_sampleMeanDiff μ A ω p.1 p.2 * matrixConc_sampleMeanDiff μ A ω p.1 p.2 :=
-        (Fintype.sum_prod_type _).symm
+        (Fintype.sum_prod_type (fun p : Fin n × Fin n =>
+          matrixConc_sampleMeanDiff μ A ω p.1 p.2 * matrixConc_sampleMeanDiff μ A ω p.1 p.2)).symm
       rw [hProd]
       refine lt_of_lt_of_eq hSumLt ?_
       rw [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul]
@@ -308,6 +309,7 @@ theorem matrixConc_frob_hoeffding_tail {w n : ℕ} {Ω : Type*} [MeasurableSpace
     μ {ω | B * (n : ℝ) * Real.sqrt (2 * Real.log (2 * (n : ℝ) ^ 2 / δ) / (w : ℝ)) ≤
         matrixConc_opNorm (matrixConc_sampleMeanDiff μ A ω)} ≤ ENNReal.ofReal δ := by
   have hnGe1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+  haveI : IsProbabilityMeasure μ := hIndep.isProbabilityMeasure
   have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (by omega)
   have hArgGt1 : 1 < 2 * (n : ℝ) ^ 2 / δ := by
     have hNum : 2 ≤ 2 * (n : ℝ) ^ 2 := by nlinarith
@@ -323,13 +325,13 @@ theorem matrixConc_frob_hoeffding_tail {w n : ℕ} {Ω : Type*} [MeasurableSpace
   have hSq : ε ^ 2 = B ^ 2 * (n : ℝ) ^ 2 * (2 * Real.log (2 * (n : ℝ) ^ 2 / δ) / (w : ℝ)) := by
     dsimp only [ε]
     rw [mul_pow, mul_pow, Real.sq_sqrt (div_nonneg (mul_nonneg (by norm_num) hLogPos.le) hwPos.le)]
+  have hnPos : (0 : ℝ) < (n : ℝ) := by linarith
   have hExpArg :
       - (w : ℝ) * ε ^ 2 / (2 * (n : ℝ) ^ 2 * B ^ 2) = - Real.log (2 * (n : ℝ) ^ 2 / δ) := by
     rw [hSq]
-    field_simp [hwPos.ne', hnGe1.ne', hBPos.ne']
-    ring
+    field_simp [hwPos.ne', hnPos.ne', hBPos.ne']
   rw [hExpArg, Real.exp_neg, Real.exp_log (by positivity)]
-  field_simp [hnGe1.ne', hδPos.ne']
+  field_simp [hnPos.ne', hδPos.ne']
 
 /-- Explicit `1/4`-net on the Euclidean unit sphere `S^{n-1} ⊆ Fin n → ℝ`. -/
 structure matrixConc_QuarterNet (n : ℕ) where
@@ -343,7 +345,7 @@ theorem matrixConc_polarization {n : ℕ} {M : Fin n → Fin n → ℝ}
     (hSymm : matrixConc_IsSymm M) (x y : Fin n → ℝ) :
     4 * eucDot y (matVec M x) =
       eucDot (x + y) (matVec M (x + y)) - eucDot (x - y) (matVec M (x - y)) := by
-  rw [matrixConc_matVec_add, matVec_sub,
+  rw [matrixConc_matVec_add, ← matVec_sub,
     eucDot_add_left, eucDot_add_right, eucDot_add_right,
     eucDot_sub_left, eucDot_sub_right, eucDot_sub_right,
     matrixConc_eucDot_matVec_symm hSymm x y]
@@ -457,9 +459,9 @@ theorem matrixConc_opNorm_le_two_mul_quarterNet {n : ℕ} {M : Fin n → Fin n �
               abs_sub _ _
             have hFourEq : 4 * eucDot y (matVec M x) ≤
                 |eucDot (x + y) (matVec M (x + y))| + |eucDot (x - y) (matVec M (x - y))| := by
-              have h1 := le_abs_self (4 * eucDot y (matVec M x))
-              rw [hPol] at h1
-              exact le_trans h1 hAbs1
+              have h1 : 4 * eucDot y (matVec M x) ≤ |4 * eucDot y (matVec M x)| := le_abs_self _
+              conv_rhs at h1 => rw [hPol]
+              exact h1.trans hAbs1
             have hQ1 := hQuadScale (x + y)
             have hQ2 := hQuadScale (x - y)
             linarith
@@ -482,7 +484,7 @@ theorem matrixConc_opNorm_le_two_mul_quarterNet {n : ℕ} {M : Fin n → Fin n �
       have huLe1 : eucNorm u ≤ 1 := N.norm_le_one u huMem
       have hDecomp : eucDot v (matVec M v) - eucDot u (matVec M u) =
           eucDot (v - u) (matVec M v) + eucDot u (matVec M (v - u)) := by
-        rw [eucDot_sub_left, matVec_sub, eucDot_sub_right,
+        rw [eucDot_sub_left, ← matVec_sub, eucDot_sub_right,
           matrixConc_eucDot_matVec_symm hSymm u v]
         ring
       have hTerm1 : |eucDot (v - u) (matVec M v)| ≤ (1 / 4 : ℝ) * matrixConc_opNorm M := by
@@ -527,11 +529,12 @@ theorem matrixConc_eucSqNorm_basisVec {n : ℕ} (i : Fin n) :
 
 theorem matrixConc_eucDot_basisVec_matVec {n : ℕ} (M : Fin n → Fin n → ℝ) (i j : Fin n) :
     eucDot (matrixConc_basisVec i) (matVec M (matrixConc_basisVec j)) = M i j := by
-  unfold eucDot matVec matRow matrixConc_basisVec
+  unfold matVec matRow matrixConc_basisVec
+  unfold eucDot
   rw [Finset.sum_eq_single i]
-  · simp only [ite_true, one_mul]
+  · simp only [↓reduceIte, one_mul]
     rw [Finset.sum_eq_single j]
-    · simp
+    · simp only [↓reduceIte, mul_one]
     · intro b _ hb
       simp [hb]
     · intro hMem
@@ -605,7 +608,7 @@ theorem matrixConc_symm_entry_le_of_quad {n : ℕ} {Ω : Type*} [MeasurableSpace
       have hMVal : eucDot (matrixConc_basisVec i - matrixConc_basisVec j)
           (matVec (M ω) (matrixConc_basisVec i - matrixConc_basisVec j)) =
           M ω i i - 2 * M ω i j + M ω j j := by
-        rw [matVec_sub, eucDot_sub_left, eucDot_sub_right, eucDot_sub_right,
+        rw [← matVec_sub, eucDot_sub_left, eucDot_sub_right, eucDot_sub_right,
           matrixConc_eucDot_basisVec_matVec, matrixConc_eucDot_basisVec_matVec,
           matrixConc_eucDot_basisVec_matVec, matrixConc_eucDot_basisVec_matVec, hSymm ω j i]
         ring
@@ -640,6 +643,7 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
     (∀ {δ : ℝ}, 0 < δ → δ ≤ 1 →
       μ {ω | B * Real.sqrt (8 * Real.log (2 * (N.pts.card : ℝ) / δ) / (w : ℝ)) ≤
           matrixConc_opNorm (matrixConc_sampleMeanDiff μ A ω)} ≤ ENNReal.ofReal δ) := by
+  haveI : IsProbabilityMeasure μ := hIndep.isProbabilityMeasure
   have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (by omega)
   have hDiffSymm : ∀ ω : Ω, matrixConc_IsSymm (matrixConc_sampleMeanDiff μ A ω) := by
     intro ω i j
@@ -653,10 +657,12 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
     rw [hK, hInt]
   have hEntryInt : ∀ (k : Fin w) (i j : Fin n), Integrable (fun ω => A k ω i j) μ := by
     intro k i j
-    have hEvalMeas : AEMeasurable (fun ω => A k ω i j) μ :=
-      ((measurable_pi_apply j).comp (measurable_pi_apply i)).comp_aemeasurable (hMeas k)
+    have hEvalMeas : Measurable (fun M : Fin n → Fin n → ℝ => M i j) :=
+      (measurable_pi_apply j).comp (measurable_pi_apply i : Measurable (fun M : Fin n → Fin n → ℝ => M i))
+    have hAEMeas : AEMeasurable (fun ω => A k ω i j) μ :=
+      hEvalMeas.comp_aemeasurable (hMeas k)
     have hBoundIJ := matrixConc_symm_entry_le_of_quad (A k) (hSymm k) (hQuadBound k) i j
-    exact Integrable.of_mem_Icc (-B) B hEvalMeas hBoundIJ
+    exact Integrable.of_mem_Icc (-B) B hAEMeas hBoundIJ
   have hQuadDiff : ∀ (ω : Ω) (u : Fin n → ℝ),
       eucDot u (matVec (matrixConc_sampleMeanDiff μ A ω) u) =
         (w : ℝ)⁻¹ * ∑ k : Fin w,
@@ -669,20 +675,24 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
       have hFunEq : (fun ω' => eucDot u (matVec (A k ω') u)) =
           fun ω' => ∑ p : Fin n × Fin n, (u p.1 * u p.2) * A k ω' p.1 p.2 := by
         funext ω'
-        unfold eucDot matVec matRow
-        rw [Fintype.sum_prod_type]
+        unfold matVec matRow
+        unfold eucDot
+        rw [Fintype.sum_prod_type (fun p : Fin n × Fin n => (u p.1 * u p.2) * A k ω' p.1 p.2)]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => by ring
       rw [hFunEq, integral_finsetSum Finset.univ (fun p _ => (hEntryInt k p.1 p.2).const_mul _)]
-      rw [Fintype.sum_prod_type]
+      rw [Fintype.sum_prod_type (fun p : Fin n × Fin n => ∫ ω', (u p.1 * u p.2) * A k ω' p.1 p.2 ∂μ)]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [integral_const_mul]
       ring
-    unfold matrixConc_sampleMeanDiff eucDot matVec matRow
-    simp_rw [hQuadMean]
+    conv_rhs =>
+      arg 2; arg 2; ext k
+      rw [hQuadMean k]
+    unfold matrixConc_sampleMeanDiff matVec matRow
+    unfold eucDot
     calc ∑ i : Fin n, u i * ∑ j : Fin n,
           ((w : ℝ)⁻¹ * ∑ k : Fin w, (A k ω i j - ∫ ω', A k ω' i j ∂μ)) * u j
         = (w : ℝ)⁻¹ * ∑ k : Fin w, ∑ i : Fin n, u i *
@@ -695,22 +705,31 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
             refine Finset.sum_congr rfl fun i _ => ?_
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl fun j _ => ?_
-            rw [Finset.mul_sum, Finset.mul_sum]
-            refine Finset.sum_congr rfl fun k _ => by ring
+            calc u i * (((w : ℝ)⁻¹ * ∑ k : Fin w, (A k ω i j - ∫ ω', A k ω' i j ∂μ)) * u j)
+                = (u i * u j * (w : ℝ)⁻¹) * ∑ k : Fin w, (A k ω i j - ∫ ω', A k ω' i j ∂μ) := by ring
+              _ = ∑ k : Fin w, (w : ℝ)⁻¹ * (u i * (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j) := by
+                  rw [Finset.mul_sum]
+                  refine Finset.sum_congr rfl fun k _ => by ring
           rw [hSwap1]
-          rw [Finset.sum_comm]
-          have hSwap2 : ∑ j : Fin n, ∑ i : Fin n, ∑ k : Fin w,
+          have hSwap2 : ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin w,
                 (w : ℝ)⁻¹ * (u i * (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j) =
               ∑ k : Fin w, (w : ℝ)⁻¹ * ∑ i : Fin n, u i * ∑ j : Fin n,
                 (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j := by
-            simp_rw [← Finset.mul_sum]
-            rw [Finset.sum_comm]
-            congr 1
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [Finset.sum_comm]
-            refine Finset.sum_congr rfl fun k _ => ?_
-            rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl fun j _ => by ring
+            calc ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin w,
+                  (w : ℝ)⁻¹ * (u i * (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j)
+                = ∑ i : Fin n, ∑ k : Fin w, ∑ j : Fin n,
+                    (w : ℝ)⁻¹ * (u i * (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j) :=
+                  Finset.sum_congr rfl fun i _ => Finset.sum_comm
+              _ = ∑ k : Fin w, ∑ i : Fin n, ∑ j : Fin n,
+                    (w : ℝ)⁻¹ * (u i * (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j) :=
+                  Finset.sum_comm
+              _ = ∑ k : Fin w, (w : ℝ)⁻¹ * ∑ i : Fin n, u i * ∑ j : Fin n,
+                    (A k ω i j - ∫ ω', A k ω' i j ∂μ) * u j := by
+                  refine Finset.sum_congr rfl fun k _ => ?_
+                  rw [Finset.mul_sum]
+                  refine Finset.sum_congr rfl fun i _ => ?_
+                  rw [Finset.mul_sum, Finset.mul_sum]
+                  refine Finset.sum_congr rfl fun j _ => by ring
           rw [hSwap2]
       _ = (w : ℝ)⁻¹ * ∑ k : Fin w,
             ((∑ i : Fin n, u i * ∑ j : Fin n, A k ω i j * u j) -
@@ -754,8 +773,8 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
         hEvalMeas.comp_aemeasurable (hMeas k)
       have hBoundU : ∀ k : Fin w, ∀ᵐ ω ∂μ, evalQuad (A k ω) ∈ Set.Icc (-B) B := fun k =>
         hQuadBound k u (N.norm_le_one u hu)
-      have hTail := hoeffding_sample_mean_two_sided_tail hw hIndepU (by linarith : -B < B)
-        hMeasU hBoundU (div_nonneg hε (by norm_num))
+      have hTail := hoeffding_sample_mean_two_sided_tail (ε := ε / 2) hw hIndepU
+        (by linarith : -B < B) hMeasU hBoundU (div_nonneg hε (by norm_num))
       have hExpEq : -2 * (w : ℝ) * (ε / 2) ^ 2 / (B - -B) ^ 2 =
           - (w : ℝ) * ε ^ 2 / (8 * B ^ 2) := by
         field_simp [hBPos.ne']
@@ -765,7 +784,8 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
           {ω | ε / 2 ≤ |(w : ℝ)⁻¹ * ∑ k : Fin w, (evalQuad (A k ω) - μ[fun ω' => evalQuad (A k ω')])|} := by
         ext ω
         simp only [Set.mem_setOf_eq, evalQuad, hQuadDiff ω u]
-      rw [hSetEq, hExpEq]
+      rw [hExpEq] at hTail
+      rw [hSetEq]
       exact hTail
     have hUnion :
         μ (⋃ u ∈ N.pts, {ω | ε / 2 ≤ |eucDot u (matVec (matrixConc_sampleMeanDiff μ A ω) u)|}) ≤
@@ -794,13 +814,13 @@ theorem matrixConc_sphere_net_operator_tail {w n : ℕ} {Ω : Type*} [Measurable
   have hSq : ε ^ 2 = B ^ 2 * (8 * Real.log (2 * (N.pts.card : ℝ) / δ) / (w : ℝ)) := by
     dsimp only [ε]
     rw [mul_pow, Real.sq_sqrt (div_nonneg (mul_nonneg (by norm_num) hLogPos.le) hwPos.le)]
+  have hCardPos : (0 : ℝ) < (N.pts.card : ℝ) := by linarith
   have hExpArg :
       - (w : ℝ) * ε ^ 2 / (8 * B ^ 2) = - Real.log (2 * (N.pts.card : ℝ) / δ) := by
     rw [hSq]
     field_simp [hwPos.ne', hBPos.ne']
-    ring
   rw [hExpArg, Real.exp_neg, Real.exp_log (by positivity)]
-  field_simp [hCardGe1.ne', hδPos.ne']
+  field_simp [hCardPos.ne', hδPos.ne']
 
 /-! ## 2. Weyl Stability & Finite-Width NTK Gram Initialization -/
 
@@ -826,7 +846,7 @@ theorem ntk_rayleigh_bddBelow {n : ℕ} (K : Fin n → Fin n → ℝ) :
   exact (abs_le.mp hAbs).1
 
 /-- Minimum eigenvalue quadratic-form lower bound `λ_min(K) * ‖v‖₂² ≤ vᵀ K v` for all `v`. -/
-theorem ntk_lambdaMin_mul_eucSqNorm_le {n : ℕ} (hn : 1 ≤ n)
+theorem ntk_lambdaMin_mul_eucSqNorm_le {n : ℕ}
     (K : Fin n → Fin n → ℝ) (v : Fin n → ℝ) :
     ntk_lambdaMin K * eucSqNorm v ≤ eucDot v (matVec K v) := by
   by_cases hv : v = 0
@@ -858,7 +878,7 @@ theorem ntk_weyl_lambdaMin_stability {n : ℕ} (hn : 1 ≤ n)
       ntk_lambdaMin K₀ := by
   refine le_csInf (ntk_rayleigh_nonempty hn K₀) ?_
   rintro r ⟨v, hv, rfl⟩
-  have hInf := ntk_lambdaMin_mul_eucSqNorm_le hn K_inf v
+  have hInf := ntk_lambdaMin_mul_eucSqNorm_le K_inf v
   have hSq1 : eucSqNorm v = 1 := by rw [← eucNorm_sq v, hv, one_pow]
   rw [hSq1, mul_one] at hInf
   have hDiff := matrixConc_abs_quad_le_opNorm (fun i j => K₀ i j - K_inf i j) v
@@ -876,22 +896,23 @@ noncomputable def ntk_empiricalGram {w n : ℕ} (G : Fin w → Fin n → Fin n �
 
 /-- **Finite-Width NTK Gram Initialization Concentration (`ntk_finite_width_gram_init_concentration`):**
 Under `1 ≤ n`, `1 ≤ w`, independent `[-B, B]`-bounded neuron Gram contributions `G_k`,
-`λ₀ ≤ λ_min(K_∞)` (`0 < λ₀`), and explicit width threshold
-`w ≥ 8 * n² * B² * log(2 * n² / δ) / λ₀²`, we obtain `λ_min(K₀) ≥ λ₀ / 2` with probability
+`lam0 ≤ λ_min(K_∞)` (`0 < lam0`), and explicit width threshold
+`w ≥ 8 * n² * B² * log(2 * n² / δ) / lam0²`, we obtain `λ_min(K₀) ≥ lam0 / 2` with probability
 at least `1 - δ`. -/
 theorem ntk_finite_width_gram_init_concentration {w n : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} (hn : 1 ≤ n) (hw : 1 ≤ w)
     (G : Fin w → Ω → Fin n → Fin n → ℝ) (hIndep : iIndepFun G μ)
-    {B λ₀ δ : ℝ} (hBPos : 0 < B) (hλ₀Pos : 0 < λ₀) (hδPos : 0 < δ) (hδLe : δ ≤ 1)
+    {B lam0 δ : ℝ} (hBPos : 0 < B) (hLam0Pos : 0 < lam0) (hδPos : 0 < δ) (hδLe : δ ≤ 1)
     (hMeas : ∀ k, AEMeasurable (G k) μ)
     (hBound : ∀ (k : Fin w) (i j : Fin n), ∀ᵐ ω ∂μ, G k ω i j ∈ Set.Icc (-B) B)
-    (hInfEig : λ₀ ≤ ntk_lambdaMin (fun i j => (w : ℝ)⁻¹ * ∑ k : Fin w, μ[fun ω => G k ω i j]))
-    (hWidth : 8 * (n : ℝ) ^ 2 * B ^ 2 * Real.log (2 * (n : ℝ) ^ 2 / δ) / λ₀ ^ 2 ≤ (w : ℝ)) :
-    μ {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * λ₀} ≤
+    (hInfEig : lam0 ≤ ntk_lambdaMin (fun i j => (w : ℝ)⁻¹ * ∑ k : Fin w, μ[fun ω => G k ω i j]))
+    (hWidth : 8 * (n : ℝ) ^ 2 * B ^ 2 * Real.log (2 * (n : ℝ) ^ 2 / δ) / lam0 ^ 2 ≤ (w : ℝ)) :
+    μ {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * lam0} ≤
         ENNReal.ofReal δ ∧
       1 - ENNReal.ofReal δ ≤
-        μ {ω | (1 / 2 : ℝ) * λ₀ ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))} := by
+        μ {ω | (1 / 2 : ℝ) * lam0 ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))} := by
   have hProb : IsProbabilityMeasure μ := hIndep.isProbabilityMeasure
+  haveI : IsProbabilityMeasure μ := hIndep.isProbabilityMeasure
   have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (by omega)
   let K_inf : Fin n → Fin n → ℝ :=
     fun i j => (w : ℝ)⁻¹ * ∑ k : Fin w, μ[fun ω => G k ω i j]
@@ -908,49 +929,56 @@ theorem ntk_finite_width_gram_init_concentration {w n : ℕ} {Ω : Type*} [Measu
     rw [one_lt_div hδPos]
     nlinarith
   have hLogNN : 0 ≤ Real.log (2 * (n : ℝ) ^ 2 / δ) := (Real.log_pos hArgGt1).le
-  have hεLe : ε ≤ λ₀ / 2 := by
+  have hεLe : ε ≤ lam0 / 2 := by
     dsimp only [ε]
     have hSqrtLe :
         Real.sqrt (2 * Real.log (2 * (n : ℝ) ^ 2 / δ) / (w : ℝ)) ≤
-          λ₀ / (2 * B * (n : ℝ)) := by
+          lam0 / (2 * B * (n : ℝ)) := by
       rw [Real.sqrt_le_iff]
       refine ⟨by positivity, ?_⟩
       have hMul : 8 * (n : ℝ) ^ 2 * B ^ 2 * Real.log (2 * (n : ℝ) ^ 2 / δ) ≤
-          (w : ℝ) * λ₀ ^ 2 := by
-        rwa [div_le_iff₀ (sq_pos_of_pos hλ₀Pos)] at hWidth
+          (w : ℝ) * lam0 ^ 2 := by
+        rwa [div_le_iff₀ (sq_pos_of_pos hLam0Pos)] at hWidth
       rw [div_pow, mul_pow, mul_pow]
       rw [div_le_div_iff₀ hwPos (by positivity)]
       nlinarith
+    have hnPos : (0 : ℝ) < (n : ℝ) := by linarith
     have hMul := mul_le_mul_of_nonneg_left hSqrtLe (by positivity : 0 ≤ B * (n : ℝ))
     refine hMul.trans (le_of_eq ?_)
-    field_simp [hBPos.ne', hnGe1.ne']
+    field_simp [hBPos.ne', hnPos.ne']
   have hSub :
-      {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * λ₀} ⊆
+      {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * lam0} ⊆
       {ω | ε ≤ matrixConc_opNorm (matrixConc_sampleMeanDiff μ G ω)} := by
     intro ω hω
-    change ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * λ₀ at hω
+    change ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * lam0 at hω
     have hWeyl := ntk_weyl_lambdaMin_stability hn (ntk_empiricalGram (fun k => G k ω)) K_inf
     rw [hDiffEq ω] at hWeyl
-    linarith
+    have hInfEig' : lam0 ≤ ntk_lambdaMin K_inf := hInfEig
+    have h1 : ntk_lambdaMin K_inf - matrixConc_opNorm (matrixConc_sampleMeanDiff μ G ω) <
+        (1 / 2 : ℝ) * lam0 := lt_of_le_of_lt hWeyl hω
+    have h2 : (1 / 2 : ℝ) * lam0 < matrixConc_opNorm (matrixConc_sampleMeanDiff μ G ω) := by
+      linarith [hInfEig', h1]
+    have hEqHalf : lam0 / 2 = (1 / 2 : ℝ) * lam0 := by ring
+    exact hεLe.trans (hEqHalf ▸ h2.le)
   have hFailLe :
-      μ {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * λ₀} ≤
+      μ {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * lam0} ≤
         ENNReal.ofReal δ :=
     (measure_mono hSub).trans (matrixConc_frob_hoeffding_tail hn hw G hIndep hBPos hδPos hδLe hMeas hBound)
   have hCompl :
       1 - ENNReal.ofReal δ ≤
-        μ {ω | (1 / 2 : ℝ) * λ₀ ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))} := by
-    let S := {ω | (1 / 2 : ℝ) * λ₀ ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))}
-    let T := {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * λ₀}
+        μ {ω | (1 / 2 : ℝ) * lam0 ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))} := by
+    let S := {ω | (1 / 2 : ℝ) * lam0 ≤ ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))}
+    let T := {ω | ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω)) < (1 / 2 : ℝ) * lam0}
     have hCov : (Set.univ : Set Ω) ⊆ S ∪ T := by
       intro ω _
-      rcases le_or_gt ((1 / 2 : ℝ) * λ₀) (ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))) with h | h
+      rcases le_or_gt ((1 / 2 : ℝ) * lam0) (ntk_lambdaMin (ntk_empiricalGram (fun k => G k ω))) with h | h
       · exact Or.inl h
       · exact Or.inr h
     have h1 : (1 : ℝ≥0∞) ≤ μ S + μ T := by
       calc (1 : ℝ≥0∞) = μ Set.univ := measure_univ.symm
         _ ≤ μ (S ∪ T) := measure_mono hCov
         _ ≤ μ S + μ T := measure_union_le S T
-    have h2 : (1 : ℝ≥0∞) ≤ μ S + ENNReal.ofReal δ := h1.trans (add_le_add_left hFailLe _)
+    have h2 : (1 : ℝ≥0∞) ≤ μ S + ENNReal.ofReal δ := h1.trans (add_le_add le_rfl hFailLe)
     exact tsub_le_iff_right.mpr h2
   exact ⟨hFailLe, hCompl⟩
 
@@ -1017,21 +1045,21 @@ structure ntk_FiniteWidthGDSystem (n p w : ℕ) where
   J : (Fin p → ℝ) → Fin n → Fin p → ℝ
   y : Fin n → ℝ
   w₀ : Fin p → ℝ
-  λ₀ : ℝ
+  lam0 : ℝ
   M_J : ℝ
   B_J : ℝ
   L_K : ℝ
   L_f : ℝ
   η : ℝ
 
-/-- Drift-ball radius `4 * M_J * ‖f(w₀) - y‖₂ / λ₀`. -/
+/-- Drift-ball radius `4 * M_J * ‖f(w₀) - y‖₂ / lam0`. -/
 noncomputable def ntk_driftRadius {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) : ℝ :=
-  4 * S.M_J * eucNorm (S.f S.w₀ - S.y) / S.λ₀
+  4 * S.M_J * eucNorm (S.f S.w₀ - S.y) / S.lam0
 
 /-- Explicit finite-width threshold ensuring trajectory stability along GD. -/
 noncomputable def ntk_widthThreshold {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) : ℝ :=
-  max ((8 * S.L_K * ntk_driftRadius S / S.λ₀) ^ 2)
-    ((8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm (S.f S.w₀ - S.y) / S.λ₀) ^ 2)
+  max ((8 * S.L_K * ntk_driftRadius S / S.lam0) ^ 2)
+    ((8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm (S.f S.w₀ - S.y) / S.lam0) ^ 2)
 
 /-- One step of full-batch squared-loss gradient descent on `S`. -/
 def ntk_gdStep {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) (u : Fin p → ℝ) : Fin p → ℝ :=
@@ -1046,14 +1074,14 @@ def ntk_gdIter {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) : ℕ → Fin p
 structure ntk_TrajectoryAssumptions {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) : Prop where
   hn : 1 ≤ n
   hw : 1 ≤ w
-  hλ₀ : 0 < S.λ₀
+  hLam0 : 0 < S.lam0
   hMJ : 0 < S.M_J
   hBJ : 0 ≤ S.B_J
   hLK : 0 ≤ S.L_K
   hLf : 0 ≤ S.L_f
   hη_pos : 0 < S.η
-  init_gram_min : (1 / 2 : ℝ) * S.λ₀ ≤ ntk_lambdaMin (ntk_gramFromJacobian S.J S.w₀)
-  step_bound : S.η * S.M_J ^ 4 ≤ S.λ₀ / 8
+  init_gram_min : (1 / 2 : ℝ) * S.lam0 ≤ ntk_lambdaMin (ntk_gramFromJacobian S.J S.w₀)
+  step_bound : S.η * S.M_J ^ 4 ≤ S.lam0 / 8
   jac_op_bound : ∀ u : Fin p → ℝ, eucNorm (u - S.w₀) ≤ ntk_driftRadius S →
     ∀ v : Fin n → ℝ, eucNorm (ntk_jacTransposeMul (S.J u) v) ≤ S.M_J * eucNorm v
   jac_coord_bound : ∀ u : Fin p → ℝ, eucNorm (u - S.w₀) ≤ ntk_driftRadius S →
@@ -1072,104 +1100,335 @@ structure ntk_TrajectoryAssumptions {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n
 structure ntk_TrajectoryConclusions {n p w : ℕ} (S : ntk_FiniteWidthGDSystem n p w) : Prop where
   residual_exp_decay : ∀ t : ℕ,
     eucNorm (S.f (ntk_gdIter S t) - S.y) ≤
-      (1 - S.η * S.λ₀ / 4) ^ t * eucNorm (S.f S.w₀ - S.y)
+      (1 - S.η * S.lam0 / 4) ^ t * eucNorm (S.f S.w₀ - S.y)
   total_weight_ball : ∀ t : ℕ,
     eucNorm (ntk_gdIter S t - S.w₀) ≤ ntk_driftRadius S
   coord_drift_inv_sqrt_w : ∀ (t : ℕ) (j : Fin p),
     |ntk_gdIter S t j - S.w₀ j| ≤
-      (4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm (S.f S.w₀ - S.y) / S.λ₀) / Real.sqrt (w : ℝ)
+      (4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm (S.f S.w₀ - S.y) / S.lam0) / Real.sqrt (w : ℝ)
 
 /-- **Finite-Width NTK Trajectory Stability & Convergence (`ntk_finite_width_trajectory_stability_and_convergence`):**
 Under `ntk_TrajectoryAssumptions S` (local Jacobian Lipschitz perturbation + `w ≥ ntk_widthThreshold S`),
 finite-width GD remains inside `ntk_driftRadius S`, decays exponentially as
-`‖f(w_t) - y‖₂ ≤ (1 - η * λ₀ / 4)^t * ‖f(w₀) - y‖₂`, and exhibits `O(1 / √w)` coordinatewise weight drift. -/
-theorem ntk_finite_width_trajectory_stability_and_convergence {n p w : ℕ}
-    (S : ntk_FiniteWidthGDSystem n p w) (hA : ntk_TrajectoryAssumptions S) :
-    ntk_TrajectoryConclusions S := by
-  have hλ₀ := hA.hλ₀
+`‖f(w_t) - y‖₂ ≤ (1 - η * lam0 / 4)^t * ‖f(w₀) - y‖₂`, and exhibits `O(1 / √w)` coordinatewise weight drift. -/
+theorem ntk_gramFromJacobian_opNorm_le {n p : ℕ} (J : (Fin p → ℝ) → Fin n → Fin p → ℝ)
+    (u : Fin p → ℝ) {M_J : ℝ} (hMJ : 0 ≤ M_J)
+    (hJT : ∀ r : Fin n → ℝ, eucNorm (ntk_jacTransposeMul (J u) r) ≤ M_J * eucNorm r) :
+    matrixConc_opNorm (ntk_gramFromJacobian J u) ≤ M_J ^ 2 := by
+  refine csSup_le (matrixConc_opNorm_set_nonempty _) ?_
+  rintro rVal ⟨v, hv, rfl⟩
+  have hJM : ∀ ξ : Fin p → ℝ, eucNorm (ntk_jacMul (J u) ξ) ≤ M_J * eucNorm ξ := by
+    intro ξ
+    by_cases hZ : ntk_jacMul (J u) ξ = 0
+    · rw [hZ, eucNorm_zero]; exact mul_nonneg hMJ (eucNorm_nonneg ξ)
+    · have hSq : eucSqNorm (ntk_jacMul (J u) ξ) ≤
+          (M_J * eucNorm ξ) * eucNorm (ntk_jacMul (J u) ξ) := by
+        change eucDot (ntk_jacMul (J u) ξ) (ntk_jacMul (J u) ξ) ≤ _
+        rw [ntk_eucDot_jacMul_eq_jacTransposeMul]
+        calc eucDot (ntk_jacTransposeMul (J u) (ntk_jacMul (J u) ξ)) ξ
+            ≤ eucNorm (ntk_jacTransposeMul (J u) (ntk_jacMul (J u) ξ)) * eucNorm ξ :=
+              eucDot_le_mul_eucNorm _ _
+          _ ≤ (M_J * eucNorm (ntk_jacMul (J u) ξ)) * eucNorm ξ :=
+              mul_le_mul_of_nonneg_right (hJT _) (eucNorm_nonneg ξ)
+          _ = (M_J * eucNorm ξ) * eucNorm (ntk_jacMul (J u) ξ) := by ring
+      rw [← eucNorm_sq] at hSq
+      have hPos : 0 < eucNorm (ntk_jacMul (J u) ξ) := eucNorm_pos_of_ne_zero hZ
+      nlinarith
+  rw [← ntk_jacMul_jacTransposeMul_eq]
+  calc eucNorm (ntk_jacMul (J u) (ntk_jacTransposeMul (J u) v))
+      ≤ M_J * eucNorm (ntk_jacTransposeMul (J u) v) := hJM _
+    _ ≤ M_J * (M_J * eucNorm v) := mul_le_mul_of_nonneg_left (hJT v) hMJ
+    _ ≤ M_J * (M_J * 1) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv hMJ) hMJ
+    _ = M_J ^ 2 := by ring
+
+theorem ntk_trajectory_step_invariant {n p w : ℕ}
+    (S : ntk_FiniteWidthGDSystem n p w) (hA : ntk_TrajectoryAssumptions S)
+    (hEtaLamLe : S.η * S.lam0 ≤ 2)
+    (hGramThresh : (S.L_K / Real.sqrt (w : ℝ)) * ntk_driftRadius S ≤ S.lam0 / 8)
+    (hTaylorThresh :
+      (S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm (S.f S.w₀ - S.y) ≤ S.lam0 / 16)
+    (t : ℕ) (u : Fin p → ℝ)
+    (ihRes : eucNorm (S.f u - S.y) ≤ (1 - S.η * S.lam0 / 4) ^ t * eucNorm (S.f S.w₀ - S.y))
+    (ihBall : eucNorm (u - S.w₀) ≤ (1 - (1 - S.η * S.lam0 / 4) ^ t) * ntk_driftRadius S)
+    (ihCoord : ∀ j : Fin p, |u j - S.w₀ j| ≤
+      (1 - (1 - S.η * S.lam0 / 4) ^ t) *
+        ((4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm (S.f S.w₀ - S.y) / S.lam0) / Real.sqrt (w : ℝ))) :
+    eucNorm (S.f (ntk_gdStep S u) - S.y) ≤
+        (1 - S.η * S.lam0 / 4) ^ (t + 1) * eucNorm (S.f S.w₀ - S.y) ∧
+      eucNorm (ntk_gdStep S u - S.w₀) ≤
+        (1 - (1 - S.η * S.lam0 / 4) ^ (t + 1)) * ntk_driftRadius S ∧
+      (∀ j : Fin p, |ntk_gdStep S u j - S.w₀ j| ≤
+        (1 - (1 - S.η * S.lam0 / 4) ^ (t + 1)) *
+          ((4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm (S.f S.w₀ - S.y) / S.lam0) / Real.sqrt (w : ℝ))) := by
+  have hLam0 := hA.hLam0
   have hMJ := hA.hMJ
+  have hBJ := hA.hBJ
+  have hLK := hA.hLK
+  have hLf := hA.hLf
   have hη := hA.hη_pos
-  have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hA.hw)
   have hSqrtWPos : 0 < Real.sqrt (w : ℝ) := Real.sqrt_pos.mpr hwPos
-  have hnPos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hnPos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hA.hn
   let r₀ : Fin n → ℝ := S.f S.w₀ - S.y
   let R : ℝ := ntk_driftRadius S
   have hR_nn : 0 ≤ R := by
     dsimp only [R, ntk_driftRadius]
-    exact div_nonneg (mul_nonneg (by positivity) (eucNorm_nonneg r₀)) hλ₀.le
-  let q : ℝ := 1 - S.η * S.λ₀ / 4
-  have hInitOpLe : matrixConc_opNorm (ntk_gramFromJacobian S.J S.w₀) ≤ S.M_J ^ 2 := by
-    refine csSup_le (matrixConc_opNorm_set_nonempty _) ?_
-    rintro r ⟨v, hv, rfl⟩
-    have hJT := hA.jac_op_bound S.w₀ (by simp [eucNorm_zero]; exact hR_nn)
-    have hJM : ∀ ξ : Fin p → ℝ, eucNorm (ntk_jacMul (S.J S.w₀) ξ) ≤ S.M_J * eucNorm ξ := by
-      intro ξ
-      by_cases hZ : ntk_jacMul (S.J S.w₀) ξ = 0
-      · rw [hZ, eucNorm_zero]; exact mul_nonneg hMJ.le (eucNorm_nonneg ξ)
-      · have hSq : eucSqNorm (ntk_jacMul (S.J S.w₀) ξ) ≤
-            (S.M_J * eucNorm ξ) * eucNorm (ntk_jacMul (S.J S.w₀) ξ) := by
-          change eucDot (ntk_jacMul (S.J S.w₀) ξ) (ntk_jacMul (S.J S.w₀) ξ) ≤ _
-          rw [ntk_eucDot_jacMul_eq_jacTransposeMul]
-          calc eucDot (ntk_jacTransposeMul (S.J S.w₀) (ntk_jacMul (S.J S.w₀) ξ)) ξ
-              ≤ eucNorm (ntk_jacTransposeMul (S.J S.w₀) (ntk_jacMul (S.J S.w₀) ξ)) * eucNorm ξ :=
-                eucDot_le_mul_eucNorm _ _
-            _ ≤ (S.M_J * eucNorm (ntk_jacMul (S.J S.w₀) ξ)) * eucNorm ξ :=
-                mul_le_mul_of_nonneg_right (hJT _) (eucNorm_nonneg ξ)
-            _ = (S.M_J * eucNorm ξ) * eucNorm (ntk_jacMul (S.J S.w₀) ξ) := by ring
-        rw [← eucNorm_sq] at hSq
-        have hPos : 0 < eucNorm (ntk_jacMul (S.J S.w₀) ξ) := eucNorm_pos_of_ne_zero hZ
-        nlinarith
-    rw [← ntk_jacMul_jacTransposeMul_eq]
-    calc eucNorm (ntk_jacMul (S.J S.w₀) (ntk_jacTransposeMul (S.J S.w₀) v))
-        ≤ S.M_J * eucNorm (ntk_jacTransposeMul (S.J S.w₀) v) := hJM _
-      _ ≤ S.M_J * (S.M_J * eucNorm v) := mul_le_mul_of_nonneg_left (hJT v) hMJ.le
-      _ ≤ S.M_J * (S.M_J * 1) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv hMJ.le) hMJ.le
-      _ = S.M_J ^ 2 := by ring
-  have hLamLeMJ2 : (1 / 2 : ℝ) * S.λ₀ ≤ S.M_J ^ 2 := by
+    exact div_nonneg (mul_nonneg (by positivity) (eucNorm_nonneg r₀)) hLam0.le
+  let q : ℝ := 1 - S.η * S.lam0 / 4
+  have hq_nn : 0 ≤ q := by dsimp only [q]; linarith
+  have hq_lt1 : q < 1 := by dsimp only [q]; nlinarith
+  let C_coord : ℝ := 4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm r₀ / S.lam0
+  let r := S.f u - S.y
+  let uNext := ntk_gdStep S u
+  have huInBall : eucNorm (u - S.w₀) ≤ R := by
+    refine ihBall.trans ?_
+    calc (1 - q ^ t) * R ≤ 1 * R := mul_le_mul_of_nonneg_right (by linarith [pow_nonneg hq_nn t]) hR_nn
+      _ = R := one_mul R
+  have hStepVec : uNext - u = (-S.η) • ntk_jacTransposeMul (S.J u) r := by
+    change ntk_gdStep S u - u = _
+    unfold ntk_gdStep
+    funext j
+    simp [r]
+  have hStepNorm : eucNorm (uNext - u) ≤ S.η * S.M_J * eucNorm r := by
+    rw [hStepVec, eucNorm_smul, abs_neg, abs_of_pos hη]
+    have hJT := hA.jac_op_bound u huInBall r
+    linarith [mul_le_mul_of_nonneg_left hJT hη.le]
+  have hNextBall : eucNorm (uNext - S.w₀) ≤ (1 - q ^ (t + 1)) * R := by
+    have hTri : eucNorm (uNext - S.w₀) ≤ eucNorm (u - S.w₀) + eucNorm (uNext - u) := by
+      have hEq : uNext - S.w₀ = (u - S.w₀) + (uNext - u) := by abel
+      rw [hEq]
+      exact eucNorm_add_le _ _
+    have hStepBound : eucNorm (uNext - u) ≤ (1 - q) * q ^ t * R := by
+      calc eucNorm (uNext - u)
+          ≤ S.η * S.M_J * eucNorm r := hStepNorm
+        _ ≤ S.η * S.M_J * (q ^ t * eucNorm r₀) :=
+            mul_le_mul_of_nonneg_left ihRes (mul_nonneg hη.le hMJ.le)
+        _ = (1 - q) * q ^ t * R := by
+            dsimp only [q, R, ntk_driftRadius]
+            field_simp [hLam0.ne']
+            ring
+    calc eucNorm (uNext - S.w₀)
+        ≤ eucNorm (u - S.w₀) + eucNorm (uNext - u) := hTri
+      _ ≤ (1 - q ^ t) * R + (1 - q) * q ^ t * R := add_le_add ihBall hStepBound
+      _ = (1 - q ^ (t + 1)) * R := by rw [pow_succ]; ring
+  have huNextInBall : eucNorm (uNext - S.w₀) ≤ R := by
+    refine hNextBall.trans ?_
+    calc (1 - q ^ (t + 1)) * R ≤ 1 * R :=
+          mul_le_mul_of_nonneg_right (by linarith [pow_nonneg hq_nn (t + 1)]) hR_nn
+      _ = R := one_mul R
+  have hNextCoord : ∀ j : Fin p,
+      |uNext j - S.w₀ j| ≤ (1 - q ^ (t + 1)) * (C_coord / Real.sqrt (w : ℝ)) := by
+    intro j
+    have hTri : |uNext j - S.w₀ j| ≤ |u j - S.w₀ j| + |uNext j - u j| := by
+      have hEq : uNext j - S.w₀ j = (u j - S.w₀ j) + (uNext j - u j) := by ring
+      rw [hEq]
+      exact abs_add_le _ _
+    have hStepJ : |uNext j - u j| ≤ S.η * (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) * eucNorm r := by
+      have hEqJ : uNext j - u j = -S.η * eucDot (fun i => S.J u i j) r := by
+        have h1 := congrFun hStepVec j
+        simpa [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ntk_jacTransposeMul, eucDot] using h1
+      rw [hEqJ, abs_mul, abs_neg, abs_of_pos hη]
+      have hColNorm : eucNorm (fun i => S.J u i j) ≤ S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ) := by
+        have hSq : eucSqNorm (fun i => S.J u i j) ≤
+            (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) ^ 2 := by
+          unfold eucSqNorm eucDot
+          calc ∑ i : Fin n, S.J u i j * S.J u i j
+              ≤ ∑ _i : Fin n, (S.B_J / Real.sqrt (w : ℝ)) ^ 2 := by
+                refine Finset.sum_le_sum fun i _ => ?_
+                have hAbs := hA.jac_coord_bound u huInBall i j
+                rw [← sq, ← sq_abs]
+                exact sq_le_sq' (by linarith [abs_nonneg (S.J u i j)]) hAbs
+            _ = (n : ℝ) * (S.B_J / Real.sqrt (w : ℝ)) ^ 2 := by simp
+            _ = (Real.sqrt (n : ℝ)) ^ 2 * (S.B_J / Real.sqrt (w : ℝ)) ^ 2 := by
+                rw [Real.sq_sqrt hnPos.le]
+            _ = (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) ^ 2 := by ring
+        unfold eucNorm
+        rw [← Real.sqrt_sq (by positivity : 0 ≤ S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ))]
+        exact Real.sqrt_le_sqrt hSq
+      have hCS := abs_eucDot_le_mul_eucNorm (fun i => S.J u i j) r
+      have hMul := mul_le_mul_of_nonneg_right hColNorm (eucNorm_nonneg r)
+      exact (mul_le_mul_of_nonneg_left (hCS.trans hMul) hη.le).trans_eq (by ring)
+    have hStepC : |uNext j - u j| ≤ (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := by
+      calc |uNext j - u j|
+          ≤ S.η * (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) * (q ^ t * eucNorm r₀) :=
+            hStepJ.trans (mul_le_mul_of_nonneg_left ihRes (by positivity))
+        _ = (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := by
+            dsimp only [q, C_coord]
+            field_simp [hLam0.ne', hSqrtWPos.ne']
+            ring
+    calc |uNext j - S.w₀ j|
+        ≤ |u j - S.w₀ j| + |uNext j - u j| := hTri
+      _ ≤ (1 - q ^ t) * (C_coord / Real.sqrt (w : ℝ)) +
+            (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := add_le_add (ihCoord j) hStepC
+      _ = (1 - q ^ (t + 1)) * (C_coord / Real.sqrt (w : ℝ)) := by rw [pow_succ]; ring
+  have hK_eig : (3 / 8 : ℝ) * S.lam0 ≤ ntk_lambdaMin (ntk_gramFromJacobian S.J u) := by
+    have hWeyl := ntk_weyl_lambdaMin_stability hA.hn
+      (ntk_gramFromJacobian S.J u) (ntk_gramFromJacobian S.J S.w₀)
+    have hOpDiff : matrixConc_opNorm
+        (fun i j => ntk_gramFromJacobian S.J u i j - ntk_gramFromJacobian S.J S.w₀ i j) ≤
+        S.lam0 / 8 := by
+      refine (hA.gram_lip u huInBall).trans ?_
+      exact (mul_le_mul_of_nonneg_left huInBall (div_nonneg hLK hSqrtWPos.le)).trans hGramThresh
+    linarith [hA.init_gram_min, hWeyl, hOpDiff]
+  have hK_op : matrixConc_opNorm (ntk_gramFromJacobian S.J u) ≤ S.M_J ^ 2 :=
+    ntk_gramFromJacobian_opNorm_le S.J u hMJ.le (hA.jac_op_bound u huInBall)
+  have hLinPart : eucNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) ≤
+      (1 - (5 / 16 : ℝ) * S.η * S.lam0) * eucNorm r := by
+    have hSqBound : eucSqNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) ≤
+        ((1 - (5 / 16 : ℝ) * S.η * S.lam0) * eucNorm r) ^ 2 := by
+      rw [eucSqNorm_sub, eucDot_smul_right, eucSqNorm_smul]
+      have hDotLower : (3 / 8 : ℝ) * S.lam0 * eucSqNorm r ≤
+          eucDot r (matVec (ntk_gramFromJacobian S.J u) r) :=
+        le_trans (mul_le_mul_of_nonneg_right hK_eig (eucSqNorm_nonneg r))
+          (ntk_lambdaMin_mul_eucSqNorm_le (ntk_gramFromJacobian S.J u) r)
+      have hMatSqUpper : eucSqNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤
+          S.M_J ^ 4 * eucSqNorm r := by
+        rw [← eucNorm_sq]
+        have h1 := matrixConc_eucNorm_matVec_le (ntk_gramFromJacobian S.J u) r
+        have h2 : eucNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤ S.M_J ^ 2 * eucNorm r :=
+          h1.trans (mul_le_mul_of_nonneg_right hK_op (eucNorm_nonneg r))
+        calc (eucNorm (matVec (ntk_gramFromJacobian S.J u) r)) ^ 2
+            ≤ (S.M_J ^ 2 * eucNorm r) ^ 2 := pow_le_pow_left₀ (eucNorm_nonneg _) h2 2
+          _ = S.M_J ^ 4 * eucSqNorm r := by rw [mul_pow, eucNorm_sq]; ring
+      have hQuad1 : eucSqNorm r - 2 * (S.η * eucDot r (matVec (ntk_gramFromJacobian S.J u) r)) +
+          S.η ^ 2 * eucSqNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤
+          (1 - (5 / 8 : ℝ) * S.η * S.lam0) * eucSqNorm r := by
+        have hStep2 : S.η ^ 2 * S.M_J ^ 4 ≤ (1 / 8 : ℝ) * S.η * S.lam0 := by
+          nlinarith [hA.step_bound, hη]
+        nlinarith [eucSqNorm_nonneg r, hDotLower, hMatSqUpper, hη]
+      have hQuad2 : (1 - (5 / 8 : ℝ) * S.η * S.lam0) * eucSqNorm r ≤
+          ((1 - (5 / 16 : ℝ) * S.η * S.lam0) * eucNorm r) ^ 2 := by
+        rw [mul_pow, eucNorm_sq]
+        nlinarith [sq_nonneg (S.η * S.lam0), eucSqNorm_nonneg r]
+      exact hQuad1.trans hQuad2
+    have hRateNN : 0 ≤ 1 - (5 / 16 : ℝ) * S.η * S.lam0 := by linarith [hEtaLamLe]
+    change Real.sqrt (eucSqNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r)) ≤
+        (1 - (5 / 16 : ℝ) * S.η * S.lam0) * eucNorm r
+    rw [← Real.sqrt_sq (mul_nonneg hRateNN (eucNorm_nonneg r))]
+    exact Real.sqrt_le_sqrt hSqBound
+  have hTaylorErr :
+      eucNorm (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) ≤
+        ((1 / 16 : ℝ) * S.η * S.lam0) * eucNorm r := by
+    have hT1 := hA.taylor_rem u uNext huInBall huNextInBall
+    have hSqStep : eucSqNorm (uNext - u) ≤ (S.η * S.M_J * eucNorm r) ^ 2 := by
+      rw [← eucNorm_sq]
+      exact pow_le_pow_left₀ (eucNorm_nonneg _) hStepNorm 2
+    have hT2 : (S.L_f / (2 * Real.sqrt (w : ℝ))) * eucSqNorm (uNext - u) ≤
+        (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 :=
+      mul_le_mul_of_nonneg_left hSqStep (by positivity)
+    have hrLeR0 : eucNorm r ≤ eucNorm r₀ := by
+      refine ihRes.trans ?_
+      calc q ^ t * eucNorm r₀ ≤ 1 * eucNorm r₀ :=
+            mul_le_mul_of_nonneg_right (pow_le_one₀ hq_nn hq_lt1.le) (eucNorm_nonneg r₀)
+        _ = eucNorm r₀ := one_mul _
+    have hT3 : (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 ≤
+        ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀) * (S.η * eucNorm r) := by
+      have hEq : (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 =
+          ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r) * (S.η * eucNorm r) := by
+        ring
+      rw [hEq]
+      exact mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hrLeR0 (by positivity))
+        (mul_nonneg hη.le (eucNorm_nonneg r))
+    have hT4 : ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀) * (S.η * eucNorm r) ≤
+        (S.lam0 / 16) * (S.η * eucNorm r) :=
+      mul_le_mul_of_nonneg_right hTaylorThresh (mul_nonneg hη.le (eucNorm_nonneg r))
+    refine hT1.trans (hT2.trans (hT3.trans (hT4.trans (le_of_eq ?_))))
+    ring
+  have hDecomp : S.f uNext - S.y =
+      (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) +
+      (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) := by
+    have hJM : ntk_jacMul (S.J u) (uNext - u) =
+        (-S.η) • matVec (ntk_gramFromJacobian S.J u) r := by
+      rw [hStepVec]
+      have h1 : ntk_jacMul (S.J u) ((-S.η) • ntk_jacTransposeMul (S.J u) r) =
+          (-S.η) • ntk_jacMul (S.J u) (ntk_jacTransposeMul (S.J u) r) := by
+        funext k
+        unfold ntk_jacMul
+        rw [eucDot_smul_right]
+        rfl
+      rw [h1, ntk_jacMul_jacTransposeMul_eq]
+    rw [hJM]
+    funext i
+    simp only [r, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hNextRes : eucNorm (S.f uNext - S.y) ≤ q ^ (t + 1) * eucNorm r₀ := by
+    calc eucNorm (S.f uNext - S.y)
+        ≤ eucNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) +
+            eucNorm (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) := by
+          rw [hDecomp]; exact eucNorm_add_le _ _
+      _ ≤ (1 - (5 / 16 : ℝ) * S.η * S.lam0) * eucNorm r +
+            ((1 / 16 : ℝ) * S.η * S.lam0) * eucNorm r := add_le_add hLinPart hTaylorErr
+      _ = q * eucNorm r := by dsimp only [q]; ring
+      _ ≤ q * (q ^ t * eucNorm r₀) := mul_le_mul_of_nonneg_left ihRes hq_nn
+      _ = q ^ (t + 1) * eucNorm r₀ := by rw [pow_succ]; ring
+  exact ⟨hNextRes, hNextBall, hNextCoord⟩
+
+theorem ntk_finite_width_trajectory_stability_and_convergence {n p w : ℕ}
+    (S : ntk_FiniteWidthGDSystem n p w) (hA : ntk_TrajectoryAssumptions S) :
+    ntk_TrajectoryConclusions S := by
+  have hLam0 := hA.hLam0
+  have hMJ := hA.hMJ
+  have hBJ := hA.hBJ
+  have hLK := hA.hLK
+  have hLf := hA.hLf
+  have hη := hA.hη_pos
+  have hwPos : (0 : ℝ) < (w : ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le Nat.zero_lt_one hA.hw)
+  have hSqrtWPos : 0 < Real.sqrt (w : ℝ) := Real.sqrt_pos.mpr hwPos
+  let r₀ : Fin n → ℝ := S.f S.w₀ - S.y
+  let R : ℝ := ntk_driftRadius S
+  have hR_nn : 0 ≤ R := by
+    dsimp only [R, ntk_driftRadius]
+    exact div_nonneg (mul_nonneg (by positivity) (eucNorm_nonneg r₀)) hLam0.le
+  let q : ℝ := 1 - S.η * S.lam0 / 4
+  have hInitOpLe : matrixConc_opNorm (ntk_gramFromJacobian S.J S.w₀) ≤ S.M_J ^ 2 :=
+    ntk_gramFromJacobian_opNorm_le S.J S.w₀ hMJ.le
+      (hA.jac_op_bound S.w₀ (by simp [eucNorm_zero]; exact hR_nn))
+  have hLamLeMJ2 : (1 / 2 : ℝ) * S.lam0 ≤ S.M_J ^ 2 := by
     let e₀ := matrixConc_basisVec (⟨0, hA.hn⟩ : Fin n)
-    have he₀ : eucNorm e₀ = 1 := by
-      unfold eucNorm; rw [matrixConc_eucSqNorm_basisVec, Real.sqrt_one]
-    have h1 := ntk_lambdaMin_mul_eucSqNorm_le hA.hn (ntk_gramFromJacobian S.J S.w₀) e₀
+    have h1 := ntk_lambdaMin_mul_eucSqNorm_le (ntk_gramFromJacobian S.J S.w₀) e₀
     rw [matrixConc_eucSqNorm_basisVec, mul_one] at h1
     have h2 := matrixConc_abs_quad_le_opNorm (ntk_gramFromJacobian S.J S.w₀) e₀
     rw [matrixConc_eucSqNorm_basisVec, mul_one] at h2
     linarith [hA.init_gram_min, (abs_le.mp h2).2, hInitOpLe]
-  have hηλ_le : S.η * S.λ₀ ≤ 2 := by
-    have hSq : ((1 / 2 : ℝ) * S.λ₀) ^ 2 ≤ (S.M_J ^ 2) ^ 2 :=
+  have hEtaLamLe : S.η * S.lam0 ≤ 2 := by
+    have hSq : ((1 / 2 : ℝ) * S.lam0) ^ 2 ≤ (S.M_J ^ 2) ^ 2 :=
       pow_le_pow_left₀ (by positivity) hLamLeMJ2 2
-    have hStep : S.η * ((1 / 2 : ℝ) * S.λ₀) ^ 2 ≤ S.η * S.M_J ^ 4 := by
+    have hStep : S.η * ((1 / 2 : ℝ) * S.lam0) ^ 2 ≤ S.η * S.M_J ^ 4 := by
       nlinarith [hη, hSq]
     have hBound := hStep.trans hA.step_bound
-    nlinarith [hλ₀]
+    nlinarith [hLam0]
   have hq_nn : 0 ≤ q := by dsimp only [q]; linarith
-  have hq_lt1 : q < 1 := by dsimp only [q]; nlinarith
-  have hGramThresh : (S.L_K / Real.sqrt (w : ℝ)) * R ≤ S.λ₀ / 8 := by
-    have hW1 : (8 * S.L_K * R / S.λ₀) ^ 2 ≤ (w : ℝ) :=
+  have hGramThresh : (S.L_K / Real.sqrt (w : ℝ)) * R ≤ S.lam0 / 8 := by
+    have hW1 : (8 * S.L_K * R / S.lam0) ^ 2 ≤ (w : ℝ) :=
       (le_max_left _ _).trans hA.width_ge_threshold
-    have hSqrt : 8 * S.L_K * R / S.λ₀ ≤ Real.sqrt (w : ℝ) := by
-      rw [← Real.sqrt_sq (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA.hLK) hR_nn) hλ₀.le)]
+    have hSqrt : 8 * S.L_K * R / S.lam0 ≤ Real.sqrt (w : ℝ) := by
+      rw [← Real.sqrt_sq (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hLK) hR_nn) hLam0.le)]
       exact Real.sqrt_le_sqrt hW1
-    rw [div_le_iff₀ hλ₀] at hSqrt
+    rw [div_le_iff₀ hLam0] at hSqrt
     rw [div_mul_eq_mul_div, div_le_div_iff₀ hSqrtWPos (by norm_num : (0 : ℝ) < 8)]
     linarith
   have hTaylorThresh :
-      (S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀ ≤ S.λ₀ / 16 := by
-    have hW2 : (8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.λ₀) ^ 2 ≤ (w : ℝ) :=
+      (S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀ ≤ S.lam0 / 16 := by
+    have hW2 : (8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.lam0) ^ 2 ≤ (w : ℝ) :=
       (le_max_right _ _).trans hA.width_ge_threshold
-    have hSqrt : 8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.λ₀ ≤ Real.sqrt (w : ℝ) := by
-      have hNumNN : 0 ≤ 8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.λ₀ :=
-        div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA.hLf) hη.le)
-          (sq_nonneg _)) (eucNorm_nonneg r₀)) hλ₀.le
+    have hSqrt : 8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.lam0 ≤ Real.sqrt (w : ℝ) := by
+      have hNumNN : 0 ≤ 8 * S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀ / S.lam0 :=
+        div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hLf) hη.le)
+          (sq_nonneg _)) (eucNorm_nonneg r₀)) hLam0.le
       rw [← Real.sqrt_sq hNumNN]
       exact Real.sqrt_le_sqrt hW2
-    rw [div_le_iff₀ hλ₀] at hSqrt
-    rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt (w : ℝ)) (by norm_num : (0 : ℝ) < 16)]
+    rw [div_le_iff₀ hLam0] at hSqrt
+    have hLhsEq : (S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀ =
+        (S.L_f * S.η * S.M_J ^ 2 * eucNorm r₀) / (2 * Real.sqrt (w : ℝ)) := by ring
+    rw [hLhsEq, div_le_div_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt (w : ℝ))
+      (by norm_num : (0 : ℝ) < 16)]
     linarith
-  let C_coord : ℝ := 4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm r₀ / S.λ₀
+  let C_coord : ℝ := 4 * S.B_J * Real.sqrt (n : ℝ) * eucNorm r₀ / S.lam0
   have hC_nn : 0 ≤ C_coord := by
     dsimp only [C_coord]
-    exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hA.hBJ) (Real.sqrt_nonneg _))
-      (eucNorm_nonneg _)) hλ₀.le
+    exact div_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hBJ) (Real.sqrt_nonneg _))
+      (eucNorm_nonneg _)) hLam0.le
   have hInd : ∀ t : ℕ,
       eucNorm (S.f (ntk_gdIter S t) - S.y) ≤ q ^ t * eucNorm r₀ ∧
       eucNorm (ntk_gdIter S t - S.w₀) ≤ (1 - q ^ t) * R ∧
@@ -1177,219 +1436,10 @@ theorem ntk_finite_width_trajectory_stability_and_convergence {n p w : ℕ}
     intro t
     induction t with
     | zero =>
-      refine ⟨by simp [ntk_gdIter, r₀], by simp [ntk_gdIter], fun j => by simp [ntk_gdIter]⟩
+      refine ⟨by simp [ntk_gdIter, r₀], by simp [ntk_gdIter, eucNorm_zero], fun j => by simp [ntk_gdIter]⟩
     | succ t ih =>
-      rcases ih with ⟨ihRes, ihBall, ihCoord⟩
-      let u := ntk_gdIter S t
-      let r := S.f u - S.y
-      let uNext := ntk_gdIter S (t + 1)
-      have hOneMinusQ : 0 ≤ 1 - q ^ t := sub_nonneg.mpr (pow_le_one₀ hq_nn hq_lt1.le)
-      have huInBall : eucNorm (u - S.w₀) ≤ R := by
-        refine ihBall.trans ?_
-        calc (1 - q ^ t) * R ≤ 1 * R := mul_le_mul_of_nonneg_right (by linarith [pow_nonneg hq_nn t]) hR_nn
-          _ = R := one_mul R
-      have hStepVec : uNext - u = (-S.η) • ntk_jacTransposeMul (S.J u) r := by
-        change ntk_gdStep S u - u = _
-        unfold ntk_gdStep
-        funext j
-        simp [r]
-      have hStepNorm : eucNorm (uNext - u) ≤ S.η * S.M_J * eucNorm r := by
-        rw [hStepVec, eucNorm_smul, abs_neg, abs_of_pos hη]
-        have hJT := hA.jac_op_bound u huInBall r
-        linarith [mul_le_mul_of_nonneg_left hJT hη.le]
-      have hNextBall : eucNorm (uNext - S.w₀) ≤ (1 - q ^ (t + 1)) * R := by
-        have hTri : eucNorm (uNext - S.w₀) ≤ eucNorm (u - S.w₀) + eucNorm (uNext - u) := by
-          have hEq : uNext - S.w₀ = (u - S.w₀) + (uNext - u) := by abel
-          rw [hEq]
-          exact eucNorm_add_le _ _
-        have hStepBound : eucNorm (uNext - u) ≤ (1 - q) * q ^ t * R := by
-          calc eucNorm (uNext - u)
-              ≤ S.η * S.M_J * eucNorm r := hStepNorm
-            _ ≤ S.η * S.M_J * (q ^ t * eucNorm r₀) :=
-                mul_le_mul_of_nonneg_left ihRes (mul_nonneg hη.le hMJ.le)
-            _ = (1 - q) * q ^ t * R := by
-                dsimp only [q, R, ntk_driftRadius]
-                field_simp [hλ₀.ne']
-                ring
-        calc eucNorm (uNext - S.w₀)
-            ≤ eucNorm (u - S.w₀) + eucNorm (uNext - u) := hTri
-          _ ≤ (1 - q ^ t) * R + (1 - q) * q ^ t * R := add_le_add ihBall hStepBound
-          _ = (1 - q ^ (t + 1)) * R := by rw [pow_succ]; ring
-      have huNextInBall : eucNorm (uNext - S.w₀) ≤ R := by
-        refine hNextBall.trans ?_
-        calc (1 - q ^ (t + 1)) * R ≤ 1 * R :=
-              mul_le_mul_of_nonneg_right (by linarith [pow_nonneg hq_nn (t + 1)]) hR_nn
-          _ = R := one_mul R
-      have hNextCoord : ∀ j : Fin p,
-          |uNext j - S.w₀ j| ≤ (1 - q ^ (t + 1)) * (C_coord / Real.sqrt (w : ℝ)) := by
-        intro j
-        have hTri : |uNext j - S.w₀ j| ≤ |u j - S.w₀ j| + |uNext j - u j| := by
-          have hEq : uNext j - S.w₀ j = (u j - S.w₀ j) + (uNext j - u j) := by ring
-          rw [hEq]
-          exact abs_add_le _ _
-        have hStepJ : |uNext j - u j| ≤ S.η * (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) * eucNorm r := by
-          have hEqJ : uNext j - u j = -S.η * eucDot (fun i => S.J u i j) r := by
-            have h1 := congrFun hStepVec j
-            simpa [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ntk_jacTransposeMul, eucDot] using h1
-          rw [hEqJ, abs_mul, abs_neg, abs_of_pos hη]
-          have hColNorm : eucNorm (fun i => S.J u i j) ≤ S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ) := by
-            have hSq : eucSqNorm (fun i => S.J u i j) ≤
-                (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) ^ 2 := by
-              unfold eucSqNorm eucDot
-              calc ∑ i : Fin n, S.J u i j * S.J u i j
-                  ≤ ∑ _i : Fin n, (S.B_J / Real.sqrt (w : ℝ)) ^ 2 := by
-                    refine Finset.sum_le_sum fun i _ => ?_
-                    have hAbs := hA.jac_coord_bound u huInBall i j
-                    rw [← sq, ← sq_abs]
-                    exact sq_le_sq' (by linarith [abs_nonneg (S.J u i j)]) hAbs
-                _ = (n : ℝ) * (S.B_J / Real.sqrt (w : ℝ)) ^ 2 := by simp
-                _ = (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) ^ 2 := by
-                    rw [div_pow, mul_pow, mul_pow, Real.sq_sqrt hnPos.le, div_pow]
-                    ring
-            unfold eucNorm
-            rw [← Real.sqrt_sq (by positivity : 0 ≤ S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ))]
-            exact Real.sqrt_le_sqrt hSq
-          have hCS := abs_eucDot_le_mul_eucNorm (fun i => S.J u i j) r
-          have hMul := mul_le_mul_of_nonneg_right hColNorm (eucNorm_nonneg r)
-          exact mul_le_mul_of_nonneg_left (hCS.trans hMul) hη.le
-        have hStepC : |uNext j - u j| ≤ (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := by
-          calc |uNext j - u j|
-              ≤ S.η * (S.B_J * Real.sqrt (n : ℝ) / Real.sqrt (w : ℝ)) * (q ^ t * eucNorm r₀) :=
-                hStepJ.trans (mul_le_mul_of_nonneg_left ihRes (by positivity))
-            _ = (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := by
-                dsimp only [q, C_coord]
-                field_simp [hλ₀.ne', hSqrtWPos.ne']
-                ring
-        calc |uNext j - S.w₀ j|
-            ≤ |u j - S.w₀ j| + |uNext j - u j| := hTri
-          _ ≤ (1 - q ^ t) * (C_coord / Real.sqrt (w : ℝ)) +
-                (1 - q) * q ^ t * (C_coord / Real.sqrt (w : ℝ)) := add_le_add (ihCoord j) hStepC
-          _ = (1 - q ^ (t + 1)) * (C_coord / Real.sqrt (w : ℝ)) := by rw [pow_succ]; ring
-      -- Now contract the residual `S.f uNext - S.y`.
-      have hK_eig : (3 / 8 : ℝ) * S.λ₀ ≤ ntk_lambdaMin (ntk_gramFromJacobian S.J u) := by
-        have hWeyl := ntk_weyl_lambdaMin_stability hA.hn
-          (ntk_gramFromJacobian S.J u) (ntk_gramFromJacobian S.J S.w₀)
-        have hOpDiff : matrixConc_opNorm
-            (fun i j => ntk_gramFromJacobian S.J u i j - ntk_gramFromJacobian S.J S.w₀ i j) ≤
-            S.λ₀ / 8 := by
-          refine (hA.gram_lip u huInBall).trans ?_
-          exact (mul_le_mul_of_nonneg_left huInBall (by positivity)).trans hGramThresh
-        linarith [hA.init_gram_min]
-      have hK_op : matrixConc_opNorm (ntk_gramFromJacobian S.J u) ≤ S.M_J ^ 2 := by
-        refine csSup_le (matrixConc_opNorm_set_nonempty _) ?_
-        rintro rVal ⟨v, hv, rfl⟩
-        have hJT := hA.jac_op_bound u huInBall
-        have hJM : ∀ ξ : Fin p → ℝ, eucNorm (ntk_jacMul (S.J u) ξ) ≤ S.M_J * eucNorm ξ := by
-          intro ξ
-          by_cases hZ : ntk_jacMul (S.J u) ξ = 0
-          · rw [hZ, eucNorm_zero]; exact mul_nonneg hMJ.le (eucNorm_nonneg ξ)
-          · have hSq : eucSqNorm (ntk_jacMul (S.J u) ξ) ≤
-                (S.M_J * eucNorm ξ) * eucNorm (ntk_jacMul (S.J u) ξ) := by
-              change eucDot (ntk_jacMul (S.J u) ξ) (ntk_jacMul (S.J u) ξ) ≤ _
-              rw [ntk_eucDot_jacMul_eq_jacTransposeMul]
-              calc eucDot (ntk_jacTransposeMul (S.J u) (ntk_jacMul (S.J u) ξ)) ξ
-                  ≤ eucNorm (ntk_jacTransposeMul (S.J u) (ntk_jacMul (S.J u) ξ)) * eucNorm ξ :=
-                    eucDot_le_mul_eucNorm _ _
-                _ ≤ (S.M_J * eucNorm (ntk_jacMul (S.J u) ξ)) * eucNorm ξ :=
-                    mul_le_mul_of_nonneg_right (hJT _) (eucNorm_nonneg ξ)
-                _ = (S.M_J * eucNorm ξ) * eucNorm (ntk_jacMul (S.J u) ξ) := by ring
-            rw [← eucNorm_sq] at hSq
-            have hPos : 0 < eucNorm (ntk_jacMul (S.J u) ξ) := eucNorm_pos_of_ne_zero hZ
-            nlinarith
-        rw [← ntk_jacMul_jacTransposeMul_eq]
-        calc eucNorm (ntk_jacMul (S.J u) (ntk_jacTransposeMul (S.J u) v))
-            ≤ S.M_J * eucNorm (ntk_jacTransposeMul (S.J u) v) := hJM _
-          _ ≤ S.M_J * (S.M_J * eucNorm v) := mul_le_mul_of_nonneg_left (hJT v) hMJ.le
-          _ ≤ S.M_J * (S.M_J * 1) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hv hMJ.le) hMJ.le
-          _ = S.M_J ^ 2 := by ring
-      have hLinPart : eucNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) ≤
-          (1 - (5 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r := by
-        have hSqBound : eucSqNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) ≤
-            ((1 - (5 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r) ^ 2 := by
-          rw [eucSqNorm_sub, eucDot_smul_right, eucSqNorm_smul]
-          have hDotLower : (3 / 8 : ℝ) * S.λ₀ * eucSqNorm r ≤
-              eucDot r (matVec (ntk_gramFromJacobian S.J u) r) :=
-            le_trans (mul_le_mul_of_nonneg_right hK_eig (eucSqNorm_nonneg r))
-              (ntk_lambdaMin_mul_eucSqNorm_le hA.hn (ntk_gramFromJacobian S.J u) r)
-          have hMatSqUpper : eucSqNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤
-              S.M_J ^ 4 * eucSqNorm r := by
-            rw [← eucNorm_sq]
-            have h1 := matrixConc_eucNorm_matVec_le (ntk_gramFromJacobian S.J u) r
-            have h2 : eucNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤ S.M_J ^ 2 * eucNorm r :=
-              h1.trans (mul_le_mul_of_nonneg_right hK_op (eucNorm_nonneg r))
-            calc (eucNorm (matVec (ntk_gramFromJacobian S.J u) r)) ^ 2
-                ≤ (S.M_J ^ 2 * eucNorm r) ^ 2 := pow_le_pow_left₀ (eucNorm_nonneg _) h2 2
-              _ = S.M_J ^ 4 * eucSqNorm r := by rw [mul_pow, eucNorm_sq]; ring
-          have hQuad1 : eucSqNorm r - 2 * (S.η * eucDot r (matVec (ntk_gramFromJacobian S.J u) r)) +
-              S.η ^ 2 * eucSqNorm (matVec (ntk_gramFromJacobian S.J u) r) ≤
-              (1 - (5 / 8 : ℝ) * S.η * S.λ₀) * eucSqNorm r := by
-            have hStep2 : S.η ^ 2 * S.M_J ^ 4 ≤ (1 / 8 : ℝ) * S.η * S.λ₀ := by
-              nlinarith [hA.step_bound, hη]
-            nlinarith [eucSqNorm_nonneg r, hDotLower, hMatSqUpper, hη]
-          have hQuad2 : (1 - (5 / 8 : ℝ) * S.η * S.λ₀) * eucSqNorm r ≤
-              ((1 - (5 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r) ^ 2 := by
-            rw [mul_pow, eucNorm_sq]
-            nlinarith [sq_nonneg (S.η * S.λ₀), eucSqNorm_nonneg r]
-          exact hQuad1.trans hQuad2
-        have hRateNN : 0 ≤ 1 - (5 / 16 : ℝ) * S.η * S.λ₀ := by linarith [hηλ_le]
-        unfold eucNorm
-        rw [← Real.sqrt_sq (mul_nonneg hRateNN (eucNorm_nonneg r))]
-        exact Real.sqrt_le_sqrt hSqBound
-      have hTaylorErr :
-          eucNorm (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) ≤
-            ((1 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r := by
-        have hT1 := hA.taylor_rem u uNext huInBall huNextInBall
-        have hSqStep : eucSqNorm (uNext - u) ≤ (S.η * S.M_J * eucNorm r) ^ 2 := by
-          rw [← eucNorm_sq]
-          exact pow_le_pow_left₀ (eucNorm_nonneg _) hStepNorm 2
-        have hT2 : (S.L_f / (2 * Real.sqrt (w : ℝ))) * eucSqNorm (uNext - u) ≤
-            (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 :=
-          mul_le_mul_of_nonneg_left hSqStep (by positivity)
-        have hrLeR0 : eucNorm r ≤ eucNorm r₀ := by
-          refine ihRes.trans ?_
-          calc q ^ t * eucNorm r₀ ≤ 1 * eucNorm r₀ :=
-                mul_le_mul_of_nonneg_right (pow_le_one₀ hq_nn hq_lt1.le) (eucNorm_nonneg r₀)
-            _ = eucNorm r₀ := one_mul _
-        have hT3 : (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 ≤
-            ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀) * (S.η * eucNorm r) := by
-          have hEq : (S.L_f / (2 * Real.sqrt (w : ℝ))) * (S.η * S.M_J * eucNorm r) ^ 2 =
-              ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r) * (S.η * eucNorm r) := by
-            ring
-          rw [hEq]
-          exact mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_left hrLeR0 (by positivity))
-            (mul_nonneg hη.le (eucNorm_nonneg r))
-        have hT4 : ((S.L_f / (2 * Real.sqrt (w : ℝ))) * S.η * S.M_J ^ 2 * eucNorm r₀) * (S.η * eucNorm r) ≤
-            (S.λ₀ / 16) * (S.η * eucNorm r) :=
-          mul_le_mul_of_nonneg_right hTaylorThresh (mul_nonneg hη.le (eucNorm_nonneg r))
-        refine hT1.trans (hT2.trans (hT3.trans (hT4.trans (le_of_eq ?_))))
-        ring
-      have hDecomp : S.f uNext - S.y =
-          (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) +
-          (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) := by
-        have hJM : ntk_jacMul (S.J u) (uNext - u) =
-            (-S.η) • matVec (ntk_gramFromJacobian S.J u) r := by
-          rw [hStepVec]
-          funext i
-          have h1 : ntk_jacMul (S.J u) ((-S.η) • ntk_jacTransposeMul (S.J u) r) =
-              (-S.η) • ntk_jacMul (S.J u) (ntk_jacTransposeMul (S.J u) r) := by
-            funext k; simp [ntk_jacMul, eucDot_smul_right]
-          rw [h1, ntk_jacMul_jacTransposeMul_eq]
-        rw [hJM]
-        funext i
-        simp only [r, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-        ring
-      have hNextRes : eucNorm (S.f uNext - S.y) ≤ q ^ (t + 1) * eucNorm r₀ := by
-        calc eucNorm (S.f uNext - S.y)
-            ≤ eucNorm (r - S.η • matVec (ntk_gramFromJacobian S.J u) r) +
-                eucNorm (S.f uNext - S.f u - ntk_jacMul (S.J u) (uNext - u)) := by
-              rw [hDecomp]; exact eucNorm_add_le _ _
-          _ ≤ (1 - (5 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r +
-                ((1 / 16 : ℝ) * S.η * S.λ₀) * eucNorm r := add_le_add hLinPart hTaylorErr
-          _ = q * eucNorm r := by dsimp only [q]; ring
-          _ ≤ q * (q ^ t * eucNorm r₀) := mul_le_mul_of_nonneg_left ihRes hq_nn
-          _ = q ^ (t + 1) * eucNorm r₀ := by rw [pow_succ]; ring
-      exact ⟨hNextRes, hNextBall, hNextCoord⟩
+      exact ntk_trajectory_step_invariant S hA hEtaLamLe hGramThresh hTaylorThresh t
+        (ntk_gdIter S t) ih.1 ih.2.1 ih.2.2
   refine ⟨fun t => (hInd t).1, fun t => ?_, fun t j => ?_⟩
   · exact (hInd t).2.1.trans (by
       calc (1 - q ^ t) * R ≤ 1 * R :=
@@ -1414,11 +1464,18 @@ theorem ntk_flipAt_invol {m : ℕ} (k : Fin m) : Function.Involutive (ntk_flipAt
   · subst hj; simp
   · simp [hj]
 
+/-- Equivalence on `Fin m → Bool` flipping coordinate `k`. -/
+def ntk_flipEquiv {m : ℕ} (k : Fin m) : (Fin m → Bool) ≃ (Fin m → Bool) where
+  toFun := ntk_flipAt k
+  invFun := ntk_flipAt k
+  left_inv := ntk_flipAt_invol k
+  right_inv := ntk_flipAt_invol k
+
 theorem ntk_sum_bool_pair {m : ℕ} (k : Fin m) (g : (Fin m → Bool) → ℝ) :
     2 * ∑ σ : Fin m → Bool, g σ =
       ∑ σ : Fin m → Bool, (g (Function.update σ k true) + g (Function.update σ k false)) := by
   have hInv : ∑ σ : Fin m → Bool, g σ = ∑ σ : Fin m → Bool, g (ntk_flipAt k σ) :=
-    ((ntk_flipAt_invol k).toPerm.sum_comp g).symm
+    ((ntk_flipEquiv k).sum_comp g).symm
   have hDouble : 2 * ∑ σ : Fin m → Bool, g σ =
       ∑ σ : Fin m → Bool, (g σ + g (ntk_flipAt k σ)) := by
     rw [two_mul, Finset.sum_add_distrib]
@@ -1451,7 +1508,7 @@ theorem ntk_sum_bool_pair {m : ℕ} (k : Fin m) (g : (Fin m → Bool) → ℝ) :
 
 /-- One-coordinate Ledoux–Talagrand contraction step over a nonempty finite set `A`. -/
 theorem ntk_one_coord_contraction {α : Type*} (A : Finset α) (hA : A.Nonempty)
-    (c : α → ℝ) (φ : ℝ → ℝ) (g : α → ℝ) {L : ℝ} (hL : 0 ≤ L)
+    (c : α → ℝ) (φ : ℝ → ℝ) (g : α → ℝ) {L : ℝ}
     (hLip : ∀ x y : ℝ, |φ x - φ y| ≤ L * |x - y|) :
     A.sup' hA (fun a => c a + φ (g a)) + A.sup' hA (fun a => c a - φ (g a)) ≤
       A.sup' hA (fun a => c a + L * g a) + A.sup' hA (fun a => c a - L * g a) := by
@@ -1468,7 +1525,7 @@ theorem ntk_one_coord_contraction {α : Type*} (A : Finset α) (hA : A.Nonempty)
     have hPhi2 : φ (g a₁) - φ (g a₂) ≤ L * (g a₂ - g a₁) := by linarith
     have h1 := Finset.le_sup' (fun a => c a + L * g a) ha₂
     have h2 := Finset.le_sup' (fun a => c a - L * g a) ha₁
-    linarith [hL]
+    linarith
 
 /-- **Finite-Sample Ledoux–Talagrand Contraction (`ntk_ledoux_talagrand_contraction`):**
 For any family of `L`-Lipschitz scalar contractions `φ : Fin n → ℝ → ℝ` (`0 ≤ L`),
@@ -1493,19 +1550,22 @@ theorem ntk_ledoux_talagrand_contraction {n : ℕ} (hn : 1 ≤ n)
             L * A.sup' hA (fun a => (∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ)) := by
         intro σ
         rw [Finset.sup'_image]
+        change A.sup' hA (fun a => (∑ i : Fin n, rademacherSign (σ i) * ψ ∅ a i) / (n : ℝ)) = _
         have hFun : (fun a : Fin n → ℝ => (∑ i : Fin n, rademacherSign (σ i) * ψ ∅ a i) / (n : ℝ)) =
             fun a => L * ((∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ)) := by
           funext a
           simp only [ψ, Finset.notMem_empty, ↓reduceIte]
-          rw [← Finset.mul_sum, mul_div_assoc']
-          congr 1
-          refine Finset.sum_congr rfl fun i _ => by ring
+          calc (∑ i : Fin n, rademacherSign (σ i) * (L * a i)) / (n : ℝ)
+              = (L * ∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ) := by
+                rw [Finset.mul_sum]
+                congr 1
+                refine Finset.sum_congr rfl fun i _ => by ring
+            _ = L * ((∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ)) := by ring
         rw [hFun]
         obtain ⟨a₀, ha₀, hMax⟩ := Finset.exists_mem_eq_sup' hA
           (fun a => (∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ))
         refine le_antisymm ?_ ?_
-        · refine Finset.sup'_le (hA.image _) _ ?_
-          rintro _ ⟨a, ha, rfl⟩
+        · refine Finset.sup'_le hA _ fun a ha => ?_
           exact mul_le_mul_of_nonneg_left
             (Finset.le_sup' (fun b => (∑ i : Fin n, rademacherSign (σ i) * b i) / (n : ℝ)) ha) hL
         · rw [hMax]
@@ -1563,14 +1623,14 @@ theorem ntk_ledoux_talagrand_contraction {n : ℕ} (hn : 1 ≤ n)
           ring
         have hOldT :
             (fun a => (∑ i : Fin n, rademacherSign (Function.update σ k true i) * ψ S a i) / (n : ℝ)) =
-              fun a => c a / (n : ℝ) + L * (a k / (n : ℝ)) := by
+              fun a => c a / (n : ℝ) + (L / (n : ℝ)) * a k := by
           funext a
           rw [hDecomp S true a]
           simp [ψ, hkS, rademacherSign, c]
           ring
         have hOldF :
             (fun a => (∑ i : Fin n, rademacherSign (Function.update σ k false i) * ψ S a i) / (n : ℝ)) =
-              fun a => c a / (n : ℝ) - L * (a k / (n : ℝ)) := by
+              fun a => c a / (n : ℝ) - (L / (n : ℝ)) * a k := by
           funext a
           rw [hDecomp S false a]
           simp [ψ, hkS, rademacherSign, c]
@@ -1581,18 +1641,20 @@ theorem ntk_ledoux_talagrand_contraction {n : ℕ} (hn : 1 ≤ n)
             A.sup' hA (fun a => (∑ i : Fin n, rademacherSign (Function.update σ k false i) * ψ S a i) / (n : ℝ))
         rw [hNewT, hNewF, hOldT, hOldF]
         refine ntk_one_coord_contraction A hA (fun a => c a / (n : ℝ))
-          (fun u => φ k (u * (n : ℝ)) / (n : ℝ)) (fun a => a k / (n : ℝ)) hL ?_
+          (fun u => φ k u / (n : ℝ)) (fun a => a k) ?_
         intro x y
         rw [← sub_div, abs_div, abs_of_pos hnPos, div_le_iff₀ hnPos]
-        calc |φ k (x * (n : ℝ)) - φ k (y * (n : ℝ))|
-            ≤ L * |x * (n : ℝ) - y * (n : ℝ)| := hLip k _ _
-          _ = L * |x - y| * (n : ℝ) := by
-              rw [← sub_mul, abs_mul, abs_of_pos hnPos, mul_assoc]
+        calc |φ k x - φ k y|
+            ≤ L * |x - y| := hLip k x y
+          _ = (L / (n : ℝ)) * |x - y| * (n : ℝ) := by field_simp [hnPos.ne']
       linarith
   have hFin : (A.image (fun a i => φ i (a i))) = A.image (ψ Finset.univ) := by
     ext v
     simp [ψ]
-  rw [hFin]
+  have hEqRad : empRademacher n (A.image (fun a i => φ i (a i))) (hA.image _) =
+      empRademacher n (A.image (ψ Finset.univ)) (hA.image _) := by
+    congr 1
+  rw [hEqRad]
   exact hStep Finset.univ
 
 /-- **Empirical Rademacher Complexity of an `ℓ₂`-Ball (`ntk_l2_ball_empRademacher_le`):**
@@ -1632,7 +1694,8 @@ theorem ntk_l2_ball_empRademacher_le {n p : ℕ} (hn : 1 ≤ n)
     change (∑ i : Fin n, rademacherSign (σ i) * eucDot v (φ i)) / (n : ℝ) ≤ (B_w / (n : ℝ)) * Z σ
     rw [hDotSum]
     have hCS := eucDot_le_mul_eucNorm v (∑ i : Fin n, rademacherSign (σ i) • φ i)
-    have hMul := mul_le_mul_of_nonneg_right (hFBall v hv) (eucNorm_nonneg _)
+    have hMul := mul_le_mul_of_nonneg_right (hFBall v hv)
+      (eucNorm_nonneg (∑ i : Fin n, rademacherSign (σ i) • φ i))
     calc eucDot v (∑ i : Fin n, rademacherSign (σ i) • φ i) / (n : ℝ)
         ≤ (B_w * Z σ) / (n : ℝ) := div_le_div_of_nonneg_right (hCS.trans hMul) hnPos.le
       _ = (B_w / (n : ℝ)) * Z σ := by ring
@@ -1652,20 +1715,18 @@ theorem ntk_l2_ball_empRademacher_le {n p : ℕ} (hn : 1 ≤ n)
       have hSq1 : ∀ σ : Fin n → Bool, rademacherSign (σ i) * rademacherSign (σ i) = 1 := by
         intro σ
         cases hσ : σ i <;> norm_num [rademacherSign, hσ]
-      simp_rw [hSq1, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool,
-        Fintype.card_fin, nsmul_eq_mul, mul_one, if_pos rfl]
-      norm_cast
+      simp [hSq1]
     · rw [if_neg hij]
       have hFlip : ∑ σ : Fin n → Bool, rademacherSign (σ i) * rademacherSign (σ j) =
           ∑ σ : Fin n → Bool,
             rademacherSign (ntk_flipAt i σ i) * rademacherSign (ntk_flipAt i σ j) :=
-        ((ntk_flipAt_invol i).toPerm.sum_comp _).symm
+        ((ntk_flipEquiv i).sum_comp fun σ => rademacherSign (σ i) * rademacherSign (σ j)).symm
       have hNeg : ∑ σ : Fin n → Bool,
             rademacherSign (ntk_flipAt i σ i) * rademacherSign (ntk_flipAt i σ j) =
           -∑ σ : Fin n → Bool, rademacherSign (σ i) * rademacherSign (σ j) := by
         rw [← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun σ _ => ?_
-        simp only [ntk_flipAt, if_pos rfl, if_neg (Ne.symm hij), rademacherSign_not]
+        simp only [ntk_flipAt, ↓reduceIte, if_neg (Ne.symm hij), rademacherSign_not]
         ring
       linarith
   have hSqSum : ∑ σ : Fin n → Bool, (Z σ) ^ 2 ≤ (2 ^ n : ℝ) * ((n : ℝ) * M_x ^ 2) := by
@@ -1728,10 +1789,11 @@ theorem ntk_l2_ball_empRademacher_le {n p : ℕ} (hn : 1 ≤ n)
           exact pow_le_pow_left₀ (eucNorm_nonneg _) (hPhi i) 2
       _ = (n : ℝ) * M_x ^ 2 := by simp
   have hCauchy : ((1 / (2 ^ n : ℝ)) * ∑ σ : Fin n → Bool, Z σ) ^ 2 ≤ (n : ℝ) * M_x ^ 2 := by
-    have hCS := sq_sum_le_card_mul_sum_sq (s := (Finset.univ : Finset (Fin n → Bool))) (f := Z)
-    have hCard : ((Finset.univ : Finset (Fin n → Bool)).card : ℝ) = (2 ^ n : ℝ) := by
-      simp [Fintype.card_bool, Fintype.card_fin]
-    rw [hCard] at hCS
+    have hCS := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin n → Bool))
+      (fun _ => (1 : ℝ)) Z
+    have hOnes : ∑ _σ : Fin n → Bool, (1 : ℝ) ^ 2 = (2 ^ n : ℝ) := by simp
+    simp only [one_mul] at hCS
+    rw [hOnes] at hCS
     have hBound2 : (∑ σ : Fin n → Bool, Z σ) ^ 2 ≤ (2 ^ n : ℝ) ^ 2 * ((n : ℝ) * M_x ^ 2) := by
       calc (∑ σ : Fin n → Bool, Z σ) ^ 2
           ≤ (2 ^ n : ℝ) * ∑ σ : Fin n → Bool, (Z σ) ^ 2 := hCS
@@ -1754,49 +1816,58 @@ theorem ntk_l2_ball_empRademacher_le {n p : ℕ} (hn : 1 ≤ n)
     refine h1.trans (le_of_eq ?_)
     have hSqrtPos : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hnPos
     have hSq : Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) = (n : ℝ) := Real.mul_self_sqrt hnPos.le
-    field_simp [hnPos.ne', hSqrtPos.ne']
-    rw [mul_assoc (B_w * M_x), hSq]
-    ring
+    calc (B_w / (n : ℝ)) * (Real.sqrt (n : ℝ) * M_x)
+        = (B_w * M_x * Real.sqrt (n : ℝ)) / (Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ)) := by
+          rw [hSq]; ring
+      _ = B_w * M_x / Real.sqrt (n : ℝ) := by
+          field_simp [hSqrtPos.ne']
   exact hAvg.trans hStep
 
 /-- **Finite-Width Gram Quadratic-Form Perturbation (`ntk_gram_inv_quad_perturbation`):**
-If `K₀` and `K_∞` are symmetric, `K_∞ ≽ λ₀ I` (`λ₀ > 0`), `‖K₀ - K_∞‖_op ≤ t * λ₀` with
+If `K₀` and `K_∞` are symmetric, `K_∞ ≽ lam0 I` (`lam0 > 0`), `‖K₀ - K_∞‖_op ≤ t * lam0` with
 `0 ≤ t ≤ 1 / 2`, and `K₀ *ᵥ α₀ = y`, `K_∞ *ᵥ α_∞ = y`, then
 `√(yᵀ α₀) ≤ √(yᵀ α_∞) + t * √(yᵀ α_∞)` (zero `w^{-1/4}` loss). -/
-theorem ntk_gram_inv_quad_perturbation {n : ℕ} (hn : 1 ≤ n)
+theorem ntk_gram_inv_quad_perturbation {n : ℕ}
     {K₀ K_inf : Fin n → Fin n → ℝ}
     (hSymmInf : matrixConc_IsSymm K_inf)
-    {λ₀ t : ℝ} (hλ₀ : 0 < λ₀) (ht0 : 0 ≤ t) (htHalf : t ≤ 1 / 2)
-    (hEigInf : λ₀ ≤ ntk_lambdaMin K_inf)
-    (hOpDiff : matrixConc_opNorm (fun i j => K₀ i j - K_inf i j) ≤ t * λ₀)
+    {lam0 t : ℝ} (hLam0 : 0 < lam0) (ht0 : 0 ≤ t) (htHalf : t ≤ 1 / 2)
+    (hEigInf : lam0 ≤ ntk_lambdaMin K_inf)
+    (hOpDiff : matrixConc_opNorm (fun i j => K₀ i j - K_inf i j) ≤ t * lam0)
     {y α₀ α_inf : Fin n → ℝ}
     (hSol0 : matVec K₀ α₀ = y) (hSolInf : matVec K_inf α_inf = y) :
     Real.sqrt (eucDot y α₀) ≤ Real.sqrt (eucDot y α_inf) + t * Real.sqrt (eucDot y α_inf) := by
   have hLoew : ∀ v : Fin n → ℝ, (1 - t) * eucDot v (matVec K_inf v) ≤ eucDot v (matVec K₀ v) := by
     intro v
     have hInf := le_trans (mul_le_mul_of_nonneg_right hEigInf (eucSqNorm_nonneg v))
-      (ntk_lambdaMin_mul_eucSqNorm_le hn K_inf v)
+      (ntk_lambdaMin_mul_eucSqNorm_le K_inf v)
     have hDiff := matrixConc_abs_quad_le_opNorm (fun i j => K₀ i j - K_inf i j) v
     have hEq : eucDot v (matVec K₀ v) =
         eucDot v (matVec K_inf v) + eucDot v (matVec (fun i j => K₀ i j - K_inf i j) v) := by
       rw [matrixConc_matVec_sub_mat, eucDot_sub_right]
       ring
-    have hSub : - (t * λ₀ * eucSqNorm v) ≤ eucDot v (matVec (fun i j => K₀ i j - K_inf i j) v) := by
+    have hSub : - (t * lam0 * eucSqNorm v) ≤ eucDot v (matVec (fun i j => K₀ i j - K_inf i j) v) := by
       have h1 := (abs_le.mp hDiff).1
       nlinarith [mul_le_mul_of_nonneg_right hOpDiff (eucSqNorm_nonneg v)]
     nlinarith [ht0]
   have hPsdInf : ∀ v : Fin n → ℝ, 0 ≤ eucDot v (matVec K_inf v) := fun v =>
-    le_trans (mul_nonneg hλ₀.le (eucSqNorm_nonneg v)) (ntk_lambdaMin_mul_eucSqNorm_le hn K_inf v)
+    le_trans (mul_nonneg hLam0.le (eucSqNorm_nonneg v))
+      (le_trans (mul_le_mul_of_nonneg_right hEigInf (eucSqNorm_nonneg v))
+        (ntk_lambdaMin_mul_eucSqNorm_le K_inf v))
   have hBilinCS : ∀ u v : Fin n → ℝ,
       (eucDot u (matVec K_inf v)) ^ 2 ≤ eucDot u (matVec K_inf u) * eucDot v (matVec K_inf v) := by
     intro u v
     have hCS := psd_bilinear_cauchy_schwarz ⊤ (fun x => matVec K_inf x)
       (fun x _ z _ => matrixConc_matVec_add K_inf x z)
       (fun c x _ => matrixConc_matVec_smul K_inf c x)
-      (fun x _ z _ => (matrixConc_eucDot_matVec_symm hSymmInf x z).symm)
+      (fun x _ z _ => by rw [eucDot_comm, matrixConc_eucDot_matVec_symm hSymmInf, eucDot_comm])
       (fun x _ => by rw [eucDot_comm]; exact hPsdInf x)
-      (Submodule.mem_top) (Submodule.mem_top)
-    simpa [eucDot_comm] using hCS
+      (u := u) (v := v) (Submodule.mem_top) (Submodule.mem_top)
+    dsimp only at hCS
+    rw [eucDot_comm (matVec K_inf u) v, eucDot_comm (matVec K_inf u) u,
+      eucDot_comm (matVec K_inf v) v] at hCS
+    calc (eucDot u (matVec K_inf v)) ^ 2
+        = (eucDot v (matVec K_inf u)) ^ 2 := by rw [matrixConc_eucDot_matVec_symm hSymmInf]
+      _ ≤ eucDot u (matVec K_inf u) * eucDot v (matVec K_inf v) := hCS
   have hY0_nn : 0 ≤ eucDot y α₀ := by
     rw [← hSol0, eucDot_comm]
     have h0 := hLoew α₀
@@ -1808,7 +1879,7 @@ theorem ntk_gram_inv_quad_perturbation {n : ℕ} (hn : 1 ≤ n)
   have hQuadRatio : eucDot y α₀ ≤ (1 - t)⁻¹ * eucDot y α_inf := by
     have h1 : eucDot y α₀ = eucDot α₀ (matVec K_inf α_inf) := by rw [hSolInf, eucDot_comm]
     have h2 : (1 - t) * eucDot α₀ (matVec K_inf α₀) ≤ eucDot y α₀ := by
-      rw [← hSol0, eucDot_comm]
+      conv_rhs => rw [← hSol0, eucDot_comm]
       exact hLoew α₀
     have hCS := hBilinCS α₀ α_inf
     rw [← h1] at hCS
@@ -2052,9 +2123,15 @@ theorem ntk_rademacher_ball_generalization {X Z : Type*} [MeasurableSpace Z]
           (lossImg u).sup' (hF.image _)
             (fun a => (∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ)) := by
         intro u σ
-        dsimp only [lossImg]
-        rw [Finset.sup'_image]
-        rfl
+        refine le_antisymm ?_ ?_
+        · refine Finset.sup'_le hF _ fun v hv => ?_
+          exact Finset.le_sup'
+            (fun (a : Fin n → ℝ) => (∑ i : Fin n, rademacherSign (σ i) * a i) / (n : ℝ))
+            (Finset.mem_image_of_mem (fun v i => ℓ_lin v (u i)) hv)
+        · refine Finset.sup'_le (hF.image _) _ fun a ha => ?_
+          rcases Finset.mem_image.mp ha with ⟨v, hv, rfl⟩
+          exact Finset.le_sup'
+            (fun v' => (∑ i : Fin n, rademacherSign (σ i) * ℓ_lin v' (u i)) / (n : ℝ)) hv
       have hMul := mul_le_mul_of_nonneg_left hSumLe (by positivity : (0 : ℝ) ≤ 1 / (2 ^ n : ℝ))
       rw [mul_add] at hMul
       refine hMul.trans (le_of_eq ?_)
@@ -2067,12 +2144,19 @@ theorem ntk_rademacher_ball_generalization {X Z : Type*} [MeasurableSpace Z]
       intro u
       let ψ : Fin n → ℝ → ℝ := fun i r => ℓ (f₀ (xOf (u i)) + r) (u i)
       have hLossEq : lossImg u = (linImg u).image (fun a i => ψ i (a i)) := by
-        dsimp only [lossImg, linImg]
-        rw [Finset.image_image]
-        rfl
+        ext a
+        simp only [Finset.mem_image, lossImg, linImg]
+        constructor
+        · rintro ⟨v, hv, rfl⟩
+          exact ⟨fun i => eucDot v (φ (xOf (u i))), ⟨v, hv, rfl⟩, rfl⟩
+        · rintro ⟨b, ⟨v, hv, rfl⟩, rfl⟩
+          exact ⟨v, hv, rfl⟩
       have hContr : empRademacher n (lossImg u) (hF.image _) ≤
           L_ℓ * empRademacher n (linImg u) (hF.image _) := by
-        rw [hLossEq]
+        have hEqRad : empRademacher n (lossImg u) (hF.image _) =
+            empRademacher n ((linImg u).image (fun a i => ψ i (a i))) ((hF.image _).image _) := by
+          congr 1
+        rw [hEqRad]
         exact ntk_ledoux_talagrand_contraction hn (linImg u) (hF.image _) ψ hLℓ.le fun i x y => by
           dsimp only [ψ]
           have h1 := hLossLip (f₀ (xOf (u i)) + x) (f₀ (xOf (u i)) + y) (u i)
@@ -2086,8 +2170,10 @@ theorem ntk_rademacher_ball_generalization {X Z : Type*} [MeasurableSpace Z]
         _ = L_ℓ * M_x * B_w / Real.sqrt (n : ℝ) := by ring
     have h1 := hEach s'
     have h2 := hEach s
-    dsimp only [radBound]
-    linarith
+    calc symIntegrand (s, s')
+        ≤ empRademacher n (lossImg s') (hF.image _) + empRademacher n (lossImg s) (hF.image _) := hAvgLe
+      _ ≤ L_ℓ * M_x * B_w / Real.sqrt (n : ℝ) + L_ℓ * M_x * B_w / Real.sqrt (n : ℝ) := add_le_add h1 h2
+      _ = radBound := by dsimp only [radBound]; ring
   have hSymInt : Integrable symIntegrand P2 :=
     (integrable_finsetSum Finset.univ (fun σ _ => hSwapInt σ)).const_mul _
   have hExpSup : ∫ s, gLHS s ∂P ≤ radBound := by
@@ -2101,31 +2187,33 @@ theorem ntk_rademacher_ball_generalization {X Z : Type*} [MeasurableSpace Z]
   have hε_nn : 0 ≤ ε_mcd := Real.sqrt_nonneg _
   have hDiff : HasCoordBoundedDiff gLHS (fun _ : Fin n => (1 / (n : ℝ))) := by
     intro s i z'
-    have hPoint : ∀ (s₁ s₂ : Fin n → Z), s₂ = Function.update s₁ i z' →
+    have hPoint : ∀ (s₁ s₂ : Fin n → Z) (wVal : Z), s₂ = Function.update s₁ i wVal →
         gLHS s₁ - gLHS s₂ ≤ 1 / (n : ℝ) := by
-      intro s₁ s₂ hs₂
+      intro s₁ s₂ wVal hs₂
       rw [hs₂]
+      dsimp only [gLHS]
+      rw [sub_le_iff_le_add]
       refine Finset.sup'_le hF _ fun v hv => ?_
-      have hSup := Finset.le_sup' (fun v' => risk D (ℓ_lin v') - empRisk (Function.update s₁ i z') (ℓ_lin v')) hv
-      have hEmpDiff : empRisk (Function.update s₁ i z') (ℓ_lin v) - empRisk s₁ (ℓ_lin v) ≤ 1 / (n : ℝ) := by
+      have hSup := Finset.le_sup' (fun v' => risk D (ℓ_lin v') - empRisk (Function.update s₁ i wVal) (ℓ_lin v')) hv
+      have hEmpDiff : empRisk (Function.update s₁ i wVal) (ℓ_lin v) - empRisk s₁ (ℓ_lin v) ≤ 1 / (n : ℝ) := by
         unfold empRisk
         rw [← sub_div, ← Finset.sum_sub_distrib, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i)]
-        have hRest : ∑ j ∈ Finset.univ.erase i, (ℓ_lin v (Function.update s₁ i z' j) - ℓ_lin v (s₁ j)) = 0 := by
+        have hRest : ∑ j ∈ Finset.univ.erase i, (ℓ_lin v (Function.update s₁ i wVal j) - ℓ_lin v (s₁ j)) = 0 := by
           refine Finset.sum_eq_zero fun j hj => ?_
           rw [Function.update_of_ne (Finset.ne_of_mem_erase hj), sub_self]
         rw [hRest, add_zero, Function.update_self]
-        have hb1 := hLossBound (f₀ (xOf z') + eucDot v (φ (xOf z'))) z'
+        have hb1 := hLossBound (f₀ (xOf wVal) + eucDot v (φ (xOf wVal))) wVal
         have hb2 := hLossBound (f₀ (xOf (s₁ i)) + eucDot v (φ (xOf (s₁ i)))) (s₁ i)
         exact div_le_div_of_nonneg_right (by linarith [hb1.2, hb2.1]) hnPos.le
       linarith
     rw [abs_le]
-    refine ⟨?_, hPoint s (Function.update s i z') rfl⟩
+    refine ⟨?_, hPoint s (Function.update s i z') z' rfl⟩
     have hRev : s = Function.update (Function.update s i z') i (s i) := by
       funext j
       by_cases hj : j = i
       · subst hj; simp
       · simp [Function.update, hj]
-    have hOther := hPoint (Function.update s i z') s hRev
+    have hOther := hPoint (Function.update s i z') s (s i) hRev
     linarith
   have hSumSqPos : 0 < ∑ _i : Fin n, (1 / (n : ℝ)) ^ 2 := by
     rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
@@ -2144,8 +2232,7 @@ theorem ntk_rademacher_ball_generalization {X Z : Type*} [MeasurableSpace Z]
     have hExpArg : -2 * ε_mcd ^ 2 / (1 / (n : ℝ)) = - Real.log (1 / δ) := by
       rw [hSq]
       field_simp [hnPos.ne']
-      ring
-    rw [hExpArg, Real.exp_neg, Real.exp_log (by positivity), one_div_one_div]
+    rw [hExpArg, Real.exp_neg, Real.exp_log (by positivity), one_div, inv_inv]
   refine ⟨{s | ε_mcd ≤ gLHS s - ∫ u, gLHS u ∂P}, hTailLeDelta, fun s hs v hv => ?_⟩
   have hsLt : gLHS s - ∫ u, gLHS u ∂P < ε_mcd := by
     by_contra hGe
@@ -2221,10 +2308,10 @@ theorem ntk_finite_width_nonasymptotic_generalization {X Z : Type*} [MeasurableS
       ∀ (s : Fin n → Z), s ∉ E →
         ∀ (wT : Fin p → ℝ),
           (∀ x : X, |f wT x - (f w₀ x + eucDot (wT - w₀) (φ x))| ≤ C_lin / Real.sqrt (w : ℝ)) →
-          (∀ (K₀ K_inf : Fin n → Fin n → ℝ) (λ₀ t : ℝ) (y_s α₀ α_inf : Fin n → ℝ),
-            matrixConc_IsSymm K_inf → 0 < λ₀ → 0 ≤ t → t ≤ 1 / 2 →
-            λ₀ ≤ ntk_lambdaMin K_inf →
-            matrixConc_opNorm (fun i j => K₀ i j - K_inf i j) ≤ t * λ₀ →
+          (∀ (K₀ K_inf : Fin n → Fin n → ℝ) (lam0 t : ℝ) (y_s α₀ α_inf : Fin n → ℝ),
+            matrixConc_IsSymm K_inf → 0 < lam0 → 0 ≤ t → t ≤ 1 / 2 →
+            lam0 ≤ ntk_lambdaMin K_inf →
+            matrixConc_opNorm (fun i j => K₀ i j - K_inf i j) ≤ t * lam0 →
             matVec K₀ α₀ = y_s → matVec K_inf α_inf = y_s →
             eucDot y_s α_inf ≤ B_rkhs →
             eucNorm (wT - w₀) ≤ Real.sqrt (eucDot y_s α₀) + C_traj / Real.sqrt (w : ℝ) →
@@ -2243,9 +2330,9 @@ theorem ntk_finite_width_nonasymptotic_generalization {X Z : Type*} [MeasurableS
   have hBw : 0 ≤ B_w := by positivity
   obtain ⟨E, hE, hGen⟩ := ntk_rademacher_ball_generalization D hn hw xOf φ (f w₀) ℓ
     hLℓ hMx hBw hδPos hδLe hPhi hLinMeas hLossBound hLossLip
-  refine ⟨E, hE, fun s hs wT hLinErr K₀ K_inf λ₀ t y_s α₀ α_inf
-      hSymmInf hλ₀ ht0 htHalf hEigInf hOpDiff hSol0 hSolInf hRkhs hDisp htBound => ?_⟩
-  have hQuad := ntk_gram_inv_quad_perturbation hn hSymmInf hλ₀ ht0 htHalf hEigInf hOpDiff hSol0 hSolInf
+  refine ⟨E, hE, fun s hs wT hLinErr K₀ K_inf lam0 t y_s α₀ α_inf
+      hSymmInf hLam0 ht0 htHalf hEigInf hOpDiff hSol0 hSolInf hRkhs hDisp htBound => ?_⟩
+  have hQuad := ntk_gram_inv_quad_perturbation hSymmInf hLam0 ht0 htHalf hEigInf hOpDiff hSol0 hSolInf
   have hYInf_le : Real.sqrt (eucDot y_s α_inf) ≤ Real.sqrt B_rkhs := Real.sqrt_le_sqrt hRkhs
   have hInBall : eucNorm (wT - w₀) ≤ B_w := by
     have htMul : t * Real.sqrt (eucDot y_s α_inf) ≤ (C_traj / Real.sqrt (w : ℝ)) * Real.sqrt B_rkhs :=
@@ -2253,7 +2340,7 @@ theorem ntk_finite_width_nonasymptotic_generalization {X Z : Type*} [MeasurableS
     calc eucNorm (wT - w₀)
         ≤ Real.sqrt (eucDot y_s α₀) + C_traj / Real.sqrt (w : ℝ) := hDisp
       _ ≤ (Real.sqrt (eucDot y_s α_inf) + t * Real.sqrt (eucDot y_s α_inf)) +
-            C_traj / Real.sqrt (w : ℝ) := add_le_add_right hQuad _
+            C_traj / Real.sqrt (w : ℝ) := add_le_add hQuad le_rfl
       _ ≤ (Real.sqrt B_rkhs + (C_traj / Real.sqrt (w : ℝ)) * Real.sqrt B_rkhs) +
             C_traj / Real.sqrt (w : ℝ) := by linarith
       _ = B_w := by dsimp only [B_w]; ring
@@ -2274,6 +2361,7 @@ theorem ntk_finite_width_nonasymptotic_generalization {X Z : Type*} [MeasurableS
           have h1 := (abs_le.mp (hLossLip (f wT (xOf z))
             (f w₀ (xOf z) + eucDot (wT - w₀) (φ (xOf z))) z)).2
           have h2 := mul_le_mul_of_nonneg_left (hLinErr (xOf z)) hLℓ.le
+          have h3 : L_ℓ * (C_lin / Real.sqrt (w : ℝ)) = L_ℓ * C_lin / Real.sqrt (w : ℝ) := by ring
           linarith
       _ = L_ℓ * C_lin / Real.sqrt (w : ℝ) := by simp [integral_const]
   have hEmpDiff : empRisk s ℓ_lin - empRisk s ℓ_net ≤ L_ℓ * C_lin / Real.sqrt (w : ℝ) := by
@@ -2286,8 +2374,9 @@ theorem ntk_finite_width_nonasymptotic_generalization {X Z : Type*} [MeasurableS
             (f wT (xOf (s i))) (s i))).2
           rw [abs_sub_comm] at h1
           have h2 := mul_le_mul_of_nonneg_left (hLinErr (xOf (s i))) hLℓ.le
+          have h3 : L_ℓ * (C_lin / Real.sqrt (w : ℝ)) = L_ℓ * C_lin / Real.sqrt (w : ℝ) := by ring
           linarith
-      _ = (L_ℓ * C_lin / Real.sqrt (w : ℝ)) * (n : ℝ) := by simp
+      _ = (L_ℓ * C_lin / Real.sqrt (w : ℝ)) * (n : ℝ) := by simp [mul_comm]
   have hRadSplit :
       2 * L_ℓ * M_x * B_w / Real.sqrt (n : ℝ) + 1 / Real.sqrt (w : ℝ) =
         2 * L_ℓ * M_x * Real.sqrt (B_rkhs / (n : ℝ)) +
@@ -2457,7 +2546,7 @@ theorem benignOverfitting_minNorm_excess_risk_decomp {n d : ℕ} {Ω : Type*} [M
     ring
   have hNoiseInt : ∀ j : Fin d,
       Integrable (fun ω => ∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) μ :=
-    fun j => integrable_finset_sum Finset.univ fun i _ => (hInt1 i).const_mul _
+    fun j => integrable_finsetSum Finset.univ fun i _ => (hInt1 i).const_mul _
   have hNoiseSqInt : ∀ j : Fin d,
       Integrable (fun ω => (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ^ 2) μ := by
     intro j
@@ -2471,7 +2560,7 @@ theorem benignOverfitting_minNorm_excess_risk_decomp {n d : ℕ} {Ω : Type*} [M
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun i' _ => by ring
     rw [hEq]
-    exact integrable_finset_sum Finset.univ fun p _ => (hInt2 p.1 p.2).const_mul _
+    exact integrable_finsetSum Finset.univ fun p _ => (hInt2 p.1 p.2).const_mul _
   have hTermInt : ∀ j : Fin d,
       Integrable (fun ω => lam j * (b j + ∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ^ 2) μ := by
     intro j
@@ -2487,11 +2576,16 @@ theorem benignOverfitting_minNorm_excess_risk_decomp {n d : ℕ} {Ω : Type*} [M
           lam j * (σ ^ 2 * ∑ i : Fin n, (benignOverfitting_projCoeff X K_inv j i) ^ 2) := by
     intro j
     have hEq : (fun ω => lam j * (b j + ∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ^ 2) =
-        fun ω => (lam j * (b j) ^ 2) + (2 * lam j * b j) * (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) +
+        fun ω => (lam j * (b j) ^ 2 + (2 * lam j * b j) * (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i)) +
           lam j * (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ^ 2 := by
       funext ω; ring
-    rw [hEq, integral_add ((integrable_const _).add ((hNoiseInt j).const_mul _)) ((hNoiseSqInt j).const_mul _),
-      integral_add (integrable_const _) ((hNoiseInt j).const_mul _)]
+    have hI1 : Integrable (fun ω => lam j * (b j) ^ 2 +
+        (2 * lam j * b j) * ∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) μ :=
+      (integrable_const _).add ((hNoiseInt j).const_mul _)
+    have hI2 : Integrable (fun ω =>
+        lam j * (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ^ 2) μ :=
+      (hNoiseSqInt j).const_mul _
+    rw [hEq, integral_add hI1 hI2, integral_add (integrable_const _) ((hNoiseInt j).const_mul _)]
     have hCross0 : ∫ ω, (2 * lam j * b j) * (∑ i : Fin n, benignOverfitting_projCoeff X K_inv j i * ε ω i) ∂μ = 0 := by
       rw [integral_const_mul, integral_finsetSum Finset.univ fun i _ => (hInt1 i).const_mul _]
       have hZ : ∑ i : Fin n, ∫ ω, benignOverfitting_projCoeff X K_inv j i * ε ω i ∂μ = 0 := by
@@ -2519,7 +2613,7 @@ theorem benignOverfitting_minNorm_excess_risk_decomp {n d : ℕ} {Ω : Type*} [M
         intro i'
         rw [integral_const_mul, hCov i i']
         by_cases hii : i = i'
-        · subst hii; simp [sq]; ring
+        · subst hii; simp only [↓reduceIte]; ring
         · simp [hii]
       simp_rw [hTerm]
       rw [Finset.sum_eq_single i]
@@ -2528,7 +2622,9 @@ theorem benignOverfitting_minNorm_excess_risk_decomp {n d : ℕ} {Ω : Type*} [M
         simp [Ne.symm hb']
       · intro hMem
         exact absurd (Finset.mem_univ i) hMem
-    rw [hCross0, add_zero, integral_const_mul, hSqVal, integral_const, probReal_univ, one_smul]
+    rw [hCross0, add_zero]
+    conv_lhs => arg 2; rw [integral_const_mul, hSqVal]
+    simp [integral_const]
   have hFunEq :
       (fun ω => benignOverfitting_excessRisk lam
         (benignOverfitting_minNormEstimator X K_inv (fun i => eucDot (X i) θStar + ε ω i)) θStar) =
@@ -2586,7 +2682,7 @@ theorem benignOverfitting_inv_quad_ge_of_opNorm {n : ℕ}
   have hCS := psd_bilinear_cauchy_schwarz ⊤ (fun x => matVec A x)
     (fun x _ z _ => matrixConc_matVec_add A x z)
     (fun c x _ => matrixConc_matVec_smul A c x)
-    (fun x _ z _ => (matrixConc_eucDot_matVec_symm hSymm x z).symm)
+    (fun x _ z _ => by rw [eucDot_comm, matrixConc_eucDot_matVec_symm hSymm, eucDot_comm])
     (fun x _ => by rw [eucDot_comm]; exact hPsd x)
     (Submodule.mem_top) (Submodule.mem_top) (u := w) (v := u)
   have hLHS : eucDot (matVec A w) u = eucSqNorm u := by rw [hAw]; rfl
@@ -2595,10 +2691,10 @@ theorem benignOverfitting_inv_quad_ge_of_opNorm {n : ℕ}
   rw [hLHS, hW] at hCS
   rcases eq_or_lt_of_le (eucSqNorm_nonneg u) with h0 | hPos
   · rw [← h0]
-    have hWnn : 0 ≤ eucDot u w := by rw [← hW]; exact hPsd w
+    have hWnn : 0 ≤ eucDot u w := by rw [← hW, eucDot_comm]; exact hPsd w
     exact mul_nonneg hμPos.le hWnn
   · have h1 : (eucSqNorm u) ^ 2 ≤ eucDot u w * (μ_max * eucSqNorm u) :=
-      hCS.trans (mul_le_mul_of_nonneg_left hU (by rw [← hW]; exact hPsd w))
+      hCS.trans (mul_le_mul_of_nonneg_left hU (by rw [← hW, eucDot_comm]; exact hPsd w))
     nlinarith [hPos]
 
 /-- Helper: upper bound `‖A⁻¹ u‖₂² ≤ μ_min⁻² ‖u‖₂²` when `μ_min I ≼ A`. -/
@@ -2667,7 +2763,8 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
         matVec K_tail v + ∑ j ∈ benignOverfitting_headIndices d k, (lam j * eucDot (Z j) v) • Z j := by
     intro v
     funext i
-    unfold matVec matRow benignOverfitting_sampleGram eucDot
+    unfold matVec matRow benignOverfitting_sampleGram
+    unfold eucDot
     have hKeq : ∀ i' : Fin n, (∑ j : Fin d, X i j * X i' j) =
         K_tail i i' + ∑ j ∈ benignOverfitting_headIndices d k, lam j * Z j i * Z j i' := by
       intro i'
@@ -2692,14 +2789,17 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
         calc (Real.sqrt (lam j) * Z j i) * (Real.sqrt (lam j) * Z j i')
             = (Real.sqrt (lam j) * Real.sqrt (lam j)) * Z j i * Z j i' := by ring
           _ = lam j * Z j i * Z j i' := by rw [Real.mul_self_sqrt (hNonneg j)]
-      simp_rw [hXZProd] at hPart
-      rw [hPart, hTailDef i i']
+      rw [hPart]
+      simp_rw [hXZProd]
+      rw [← hTailDef i i']
     simp_rw [hKeq, add_mul, Finset.sum_add_distrib]
     congr 1
-    rw [Finset.sum_apply, Finset.sum_comm]
+    rw [Finset.sum_apply]
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp only [Pi.smul_apply, smul_eq_mul]
-    rw [Finset.mul_sum]
+    rw [Finset.mul_sum, Finset.sum_mul]
     refine Finset.sum_congr rfl fun i' _ => by ring
   have hKLower : ∀ v : Fin n → ℝ, μ_min * eucSqNorm v ≤ eucDot v (matVec (benignOverfitting_sampleGram X) v) := by
     intro v
@@ -2719,9 +2819,10 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
           _ = ∑ j ∈ benignOverfitting_headIndices d k, lam j * (∑ i' : Fin n, Z j i' * v i') ^ 2 := by
               rw [Finset.sum_comm]
               refine Finset.sum_congr rfl fun j _ => ?_
-              rw [← Finset.mul_sum, sq]
-              congr 1
-              refine Finset.sum_congr rfl fun i _ => by ring
+              calc ∑ i : Fin n, lam j * (∑ i' : Fin n, Z j i' * v i') * (Z j i * v i)
+                  = (lam j * ∑ i' : Fin n, Z j i' * v i') * ∑ i : Fin n, Z j i * v i :=
+                    (Finset.mul_sum _ _ _).symm
+                _ = lam j * (∑ i' : Fin n, Z j i' * v i') ^ 2 := by rw [sq]; ring
       rw [hEq]
       exact Finset.sum_nonneg fun j _ => mul_nonneg (hNonneg j) (sq_nonneg _)
     linarith [hTailLower v]
@@ -2775,7 +2876,6 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
       _ = c₂ * (c₁ ^ 2)⁻¹ * ((n : ℝ) * (benignOverfitting_tailSqTrace lam k *
             ((benignOverfitting_tailTrace lam k) ^ 2)⁻¹)) := by
           field_simp [hc₁.ne', hTrPos.ne']
-          ring
   -- Bound the head sum via Woodbury identity `K⁻¹ (λ_j z_j) = K_tail⁻¹ (Z_head q_j)`.
   have hHeadBound :
       ∑ j ∈ benignOverfitting_headIndices d k, (lam j) ^ 2 * eucSqNorm (matVec K_inv (Z j)) ≤
@@ -2832,8 +2932,8 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
             · simp
             · intro b _ hb; simp [hb]
             · intro hMem; exact absurd (Finset.mem_univ i) hMem
-          rw [h1, matrixConc_eucDot_matVec_symm hSymmKinv,
-            matrixConc_eucDot_matVec_symm hSymmK, hKinv]
+          rw [h1, matrixConc_eucDot_matVec_symm hSymmKinv, eucDot_comm,
+            matrixConc_eucDot_matVec_symm hSymmK, hKinv, eucDot_comm]
           unfold eucDot matrixConc_basisVec
           rw [Finset.sum_eq_single i]
           · simp
@@ -2867,12 +2967,13 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
         have hM := hMHeadInv j hj l hl
         change (lam l)⁻¹ * q l + eucDot (Z l) vWood = if l = j then 1 else 0 at hM
         have hLamL := hHeadPos l hl
-        have hNonnegTerm : 0 ≤ q l * ((lam l)⁻¹ * q l) := by
-          have hEq : q l * ((lam l)⁻¹ * q l) = (lam l)⁻¹ * (q l) ^ 2 := by ring
-          rw [hEq]
-          exact mul_nonneg (inv_nonneg.mpr hLamL.le) (sq_nonneg _)
-        have hMul := mul_le_mul_of_nonneg_left (le_of_eq hM) (le_refl (q l))
-        nlinarith [hNonnegTerm, mul_sub (q l) (if l = j then (1 : ℝ) else 0) (eucDot (Z l) vWood)]
+        calc q l * eucDot (Z l) vWood
+            = q l * (if l = j then 1 else 0) - (lam l)⁻¹ * (q l) ^ 2 := by
+              have hSub : eucDot (Z l) vWood = (if l = j then 1 else 0) - (lam l)⁻¹ * q l := by linarith
+              rw [hSub]
+              ring
+          _ ≤ q l * (if l = j then 1 else 0) := by
+              linarith [mul_nonneg (inv_nonneg.mpr hLamL.le) (sq_nonneg (q l))]
       have h3Simp : (∑ l ∈ benignOverfitting_headIndices d k, q l * (if l = j then (1 : ℝ) else 0)) = q j := by
         rw [Finset.sum_eq_single j]
         · simp
@@ -2887,7 +2988,8 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
             ≤ c_Z * (n : ℝ) * ∑ l ∈ benignOverfitting_headIndices d k, (q l) ^ 2 :=
               mul_le_mul_of_nonneg_left hQ (mul_nonneg hcZ.le hnPos.le)
           _ ≤ eucSqNorm zq := hCov
-      have h5 : c_Z * (n : ℝ) * (q j) ^ 2 ≤ μ_max * q j := h4.trans (h2.trans h3)
+      have h5 : c_Z * (n : ℝ) * (q j) ^ 2 ≤ μ_max * q j :=
+        h4.trans (h2.trans (mul_le_mul_of_nonneg_left h3 hμMaxPos.le))
       have hQNonneg : 0 ≤ q j := by
         have hPos : 0 ≤ μ_max * q j := le_trans (mul_nonneg (mul_nonneg hcZ.le hnPos.le) (sq_nonneg _)) h5
         exact nonneg_of_mul_nonneg_right hPos hμMaxPos
@@ -2899,7 +3001,7 @@ theorem benignOverfitting_vanishing_variance_upper_bound {n d k : ℕ} (hn : 1 �
       have hFinal : μ_min ^ 2 * eucSqNorm vWood ≤ μ_max ^ 2 / (c_Z * (n : ℝ)) := by
         calc μ_min ^ 2 * eucSqNorm vWood
             ≤ eucSqNorm zq := h1
-          _ ≤ μ_max * q j := h2.trans h3
+          _ ≤ μ_max * q j := h2.trans (mul_le_mul_of_nonneg_left h3 hμMaxPos.le)
           _ ≤ μ_max * (μ_max / (c_Z * (n : ℝ))) := mul_le_mul_of_nonneg_left hQLe hμMaxPos.le
           _ = μ_max ^ 2 / (c_Z * (n : ℝ)) := by ring
       rw [← le_div_iff₀' (sq_pos_of_pos hμMin)] at hFinal
@@ -2959,21 +3061,21 @@ structure benignOverfitting_WallWitness (c n : ℕ) (σ : ℝ) : Prop where
    `Σ = I_d`, and `X = benignOverfitting_wallDesign c n` gives `R_0(Σ) = c * n` (`O(n)`) and
    exact constant non-vanishing variance `benignOverfitting_variance = σ² / c > 0` for all `n`. -/
 theorem benignOverfitting_small_effective_rank_wall :
-    (∀ {n d k : ℕ} (lam : Fin d → ℝ) (hNonneg : ∀ j : Fin d, 0 ≤ lam j)
-      (X : Fin n → Fin d → ℝ) (Z : Fin d → Fin n → ℝ)
-      (hXZ : ∀ i j, X i j = Real.sqrt (lam j) * Z j i)
-      (K_inv : Fin n → Fin n → ℝ) (hSymmInv : matrixConc_IsSymm K_inv)
-      (hKinv : ∀ u, matVec (benignOverfitting_sampleGram X) (matVec K_inv u) = u)
-      {c₀ c₃ C_rank σ : ℝ} (hc₀ : 0 ≤ c₀) (hc₃ : 0 < c₃) (hCRank : 0 < C_rank)
-      (hTailTrPos : 0 < benignOverfitting_tailTrace lam k)
-      (hTailSqPos : 0 < benignOverfitting_tailSqTrace lam k)
-      (hOp : matrixConc_opNorm (benignOverfitting_sampleGram X) ≤ c₃ * benignOverfitting_tailTrace lam k)
-      (hZNorm : ∀ j ∈ benignOverfitting_tailIndices d k, c₀ * (n : ℝ) ≤ eucSqNorm (Z j))
-      (hSmallRank : benignOverfitting_effRank_R lam k ≤ C_rank * (n : ℝ)),
+    (∀ {n d k : ℕ} (lam : Fin d → ℝ), (∀ j : Fin d, 0 ≤ lam j) →
+      ∀ (X : Fin n → Fin d → ℝ) (Z : Fin d → Fin n → ℝ),
+      (∀ i j, X i j = Real.sqrt (lam j) * Z j i) →
+      ∀ (K_inv : Fin n → Fin n → ℝ), matrixConc_IsSymm K_inv →
+      (∀ u, matVec (benignOverfitting_sampleGram X) (matVec K_inv u) = u) →
+      ∀ {c₀ c₃ C_rank σ : ℝ}, 0 ≤ c₀ → 0 < c₃ → 0 < C_rank →
+      0 < benignOverfitting_tailTrace lam k →
+      0 < benignOverfitting_tailSqTrace lam k →
+      matrixConc_opNorm (benignOverfitting_sampleGram X) ≤ c₃ * benignOverfitting_tailTrace lam k →
+      (∀ j ∈ benignOverfitting_tailIndices d k, c₀ * (n : ℝ) ≤ eucSqNorm (Z j)) →
+      benignOverfitting_effRank_R lam k ≤ C_rank * (n : ℝ) →
       σ ^ 2 * (c₀ / c₃ ^ 2) * ((n : ℝ) / benignOverfitting_effRank_R lam k) ≤
         benignOverfitting_variance σ lam X K_inv ∧
       σ ^ 2 * c₀ / (c₃ ^ 2 * C_rank) ≤ benignOverfitting_variance σ lam X K_inv) ∧
-    (∀ {n c : ℕ} (hn : 1 ≤ n) (hc : 1 ≤ c) {σ : ℝ}, 0 < σ →
+    (∀ {n c : ℕ}, 1 ≤ n → 1 ≤ c → ∀ {σ : ℝ}, 0 < σ →
       benignOverfitting_WallWitness c n σ) := by
   constructor
   · intro n d k lam hNonneg X Z hXZ K_inv hSymmInv hKinv c₀ c₃ C_rank σ
@@ -3009,8 +3111,11 @@ theorem benignOverfitting_small_effective_rank_wall :
                 rw [Finset.sum_comm]
                 have h2 : ∑ i' : Fin n, ∑ i : Fin n, ∑ j : Fin d, (X i j * u i) * (X i' j * u i') =
                     ∑ j : Fin d, ∑ i' : Fin n, ∑ i : Fin n, (X i j * u i) * (X i' j * u i') := by
-                  rw [Finset.sum_comm]
-                  refine Finset.sum_congr rfl fun i' _ => Finset.sum_comm
+                  calc ∑ i' : Fin n, ∑ i : Fin n, ∑ j : Fin d, (X i j * u i) * (X i' j * u i')
+                      = ∑ i' : Fin n, ∑ j : Fin d, ∑ i : Fin n, (X i j * u i) * (X i' j * u i') :=
+                        Finset.sum_congr rfl fun i' _ => Finset.sum_comm
+                    _ = ∑ j : Fin d, ∑ i' : Fin n, ∑ i : Fin n, (X i j * u i) * (X i' j * u i') :=
+                        Finset.sum_comm
                 rw [h2]
                 refine Finset.sum_congr rfl fun j _ => ?_
                 rw [sq, Finset.sum_mul]
@@ -3021,7 +3126,7 @@ theorem benignOverfitting_small_effective_rank_wall :
         exact Finset.sum_nonneg fun j _ => sq_nonneg _
       have hQuad := benignOverfitting_inv_quad_ge_of_opNorm (benignOverfitting_sampleGram X) K_inv
         hSymmK hKinv hM hKUpper hPsdK v
-      exact (inv_mul_le_iff₀' hM).mpr hQuad
+      exact (inv_mul_le_iff₀ hM).mpr hQuad
     have hSqInvLower : ∀ u : Fin n → ℝ,
         (c₃ * benignOverfitting_tailTrace lam k)⁻¹ ^ 2 * eucSqNorm u ≤
           eucSqNorm (matVec K_inv u) := by
@@ -3102,7 +3207,6 @@ theorem benignOverfitting_small_effective_rank_wall :
       ring
     exact ⟨hVarLower, hWallLower.trans hVarLower⟩
   · intro n c hn hc σ hσ
-    dsimp only
     have hnPos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
     have hcPos : (0 : ℝ) < (c : ℝ) := Nat.cast_pos.mpr (by omega)
     have hGramEq : ∀ i i' : Fin n,
@@ -3134,24 +3238,25 @@ theorem benignOverfitting_small_effective_rank_wall :
           · simp
           · intro r₁ r₂ hEq
             have hVal := congrArg Fin.val hEq
+            dsimp only at hVal
             exact Fin.ext (by omega)
         have hSum : ∑ j : Fin (c * n),
               (if j.val / c = i.val then Real.sqrt (n : ℝ) else 0) *
                 (if j.val / c = i.val then Real.sqrt (n : ℝ) else 0) =
-            ∑ j ∈ block, (n : ℝ) := by
-          rw [← Finset.sum_filter]
+            ∑ _j ∈ block, (n : ℝ) := by
+          dsimp only [block]
           rw [Finset.sum_filter]
           refine Finset.sum_congr rfl fun j _ => ?_
           by_cases hj : j.val / c = i.val
-          · simp [block, hj, Real.mul_self_sqrt hnPos.le]
-          · simp [block, hj]
+          · simp [hj, Real.mul_self_sqrt hnPos.le]
+          · simp [hj]
         rw [hSum, Finset.sum_const, hCard, nsmul_eq_mul, if_pos rfl]
-        ring
       · rw [if_neg hii]
         refine Finset.sum_eq_zero fun j _ => ?_
         by_cases hj : j.val / c = i.val
         · have hj' : j.val / c ≠ i'.val := fun h => hii (Fin.ext (hj.symm.trans h))
-          simp [hj, hj']
+          rw [if_pos hj, if_neg hj']
+          norm_num
         · simp [hj]
     have hInv : ∀ u : Fin n → ℝ,
         matVec (benignOverfitting_sampleGram (benignOverfitting_wallDesign c n))
@@ -3184,7 +3289,6 @@ theorem benignOverfitting_small_effective_rank_wall :
       push_cast
       have hProdPos : (0 : ℝ) < (c : ℝ) * (n : ℝ) := mul_pos hcPos hnPos
       field_simp [hProdPos.ne']
-      ring
     have hVar : benignOverfitting_variance σ (fun _ : Fin (c * n) => (1 : ℝ))
         (benignOverfitting_wallDesign c n) (benignOverfitting_wallKInv c n) = σ ^ 2 / (c : ℝ) := by
       unfold benignOverfitting_variance benignOverfitting_projCoeff
@@ -3216,7 +3320,6 @@ theorem benignOverfitting_small_effective_rank_wall :
       simp_rw [hInner, one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       push_cast
       field_simp [hcPos.ne', hnPos.ne']
-      ring
     exact ⟨hInv, hRank, hVar, by rw [hVar]; positivity⟩
 
 end StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting

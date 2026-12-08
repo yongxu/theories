@@ -128,6 +128,7 @@ theorem nkTwinSample_measurable (d m : ℕ) :
 
 theorem nkNegateExample_measurePreserving (d : ℕ) (μ : ℝ) :
     MeasurePreserving (nkNegateExample (d := d)) (nkDist d μ) (nkDist d μ) := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
   refine ⟨nkNegateExample_measurable d, ?_⟩
   let flipRaw : NKRaw d → NKRaw d := fun raw => (raw.1, fun k => !(raw.2 k))
   have hFlipNoise : MeasurePreserving (fun (σ : Fin d → Bool) (k : Fin d) => !(σ k))
@@ -150,13 +151,27 @@ theorem nkNegateExample_measurePreserving (d : ℕ) (μ : ℝ) :
     ← Measure.map_map (measurable_of_finite _) (measurable_of_finite _), hFlipRaw.map_eq]
 
 theorem nkTwinSample_measurePreserving (d m : ℕ) (μ : ℝ) :
-    MeasurePreserving (nkTwinSample (d := d) (m := m)) (draws (nkDist d μ) m) (draws (nkDist d μ) m) :=
-  measurePreserving_pi (fun _ : Fin m => nkDist d μ) (fun _ : Fin m => nkDist d μ)
+    MeasurePreserving (nkTwinSample (d := d) (m := m)) (draws (nkDist d μ) m) (draws (nkDist d μ) m) := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  haveI : IsProbabilityMeasure (nkDist d μ) := by
+    unfold nkDist
+    exact Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  exact measurePreserving_pi (fun _ : Fin m => nkDist d μ) (fun _ : Fin m => nkDist d μ)
     (fun _ => nkNegateExample_measurePreserving d μ)
 
 theorem nkSampleEmbed_measurePreserving (d m : ℕ) (μ : ℝ) :
-    MeasurePreserving (nkSampleEmbed d m μ) (draws (nkRawLaw d) m) (draws (nkDist d μ) m) :=
-  measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkDist d μ)
+    MeasurePreserving (nkSampleEmbed d m μ) (draws (nkRawLaw d) m) (draws (nkDist d μ) m) := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  haveI : IsProbabilityMeasure (nkDist d μ) := by
+    unfold nkDist
+    exact Measure.isProbabilityMeasure_map (measurable_of_finite _).aemeasurable
+  exact measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkDist d μ)
     (fun _ => ⟨measurable_of_finite _, rfl⟩)
 
 /-- Linear score `w₀ * x₀ + ⟨w̃, x̃⟩`. -/
@@ -164,7 +179,7 @@ def nkScore {d : ℕ} (w : NKWeight d) (x : NKInput d) : ℝ :=
   w.1 * x.1 + eucDot w.2 x.2
 
 /-- `0-1` classification error of linear weight `w` on `z = ((x₀, x̃), y)`. -/
-def nkLoss {d : ℕ} (w : NKWeight d) (z : NKExample d) : ℝ :=
+noncomputable def nkLoss {d : ℕ} (w : NKWeight d) (z : NKExample d) : ℝ :=
   if 0 < rademacherSign z.2 * nkScore w z.1 then 0 else 1
 
 theorem nkLoss_mem_Icc {d : ℕ} (w : NKWeight d) (z : NKExample d) :
@@ -202,7 +217,9 @@ theorem nkSGDOutput_eq_sum {d m : ℕ} (η : ℝ) (S : Fin m → NKExample d) :
             nkSGDStep η (S ⟨(Fin.castSucc i).1, (Fin.castSucc i).2.trans_le hk⟩) w) (0, 0) =
           Fin.foldl k (fun w (i : Fin k) => nkSGDStep η (S ⟨i.1, i.2.trans_le hkm.le⟩) w) (0, 0) :=
         rfl
-      rw [hCongr, hPrev]
+      have hLastEq : S ⟨(Fin.last k).1, (Fin.last k).2.trans_le hk⟩ = S ⟨k, hkm⟩ :=
+        congrArg S (Fin.ext (Fin.val_last k))
+      rw [hCongr, hPrev, hLastEq]
       unfold nkSGDStep
       apply Prod.ext
       · dsimp only
@@ -210,7 +227,6 @@ theorem nkSGDOutput_eq_sum {d m : ℕ} (η : ℝ) (S : Fin m → NKExample d) :
         ring
       · dsimp only
         rw [Finset.sum_range_succ, dif_pos hkm, smul_add]
-        rfl
   have hFull := hPrefix m le_rfl
   change nkSGDOutput η S = _
   unfold nkSGDOutput
@@ -271,13 +287,13 @@ theorem nkLoss_joint_measurable (d : ℕ) :
 theorem nk_rademacher_sq (b : Bool) : rademacherSign b * rademacherSign b = 1 := by
   cases b <;> norm_num [rademacherSign]
 
-theorem nk_noise_sq_integral {d : ℕ} (w̃ : Fin d → ℝ) :
-    ∫ σ : Fin d → Bool, (∑ k : Fin d, w̃ k * rademacherSign (σ k)) ^ 2 ∂(draws nkFairBit d) =
-      eucSqNorm w̃ := by
+theorem nk_noise_sq_integral {d : ℕ} (wNoise : Fin d → ℝ) :
+    ∫ σ : Fin d → Bool, (∑ k : Fin d, wNoise k * rademacherSign (σ k)) ^ 2 ∂(draws nkFairBit d) =
+      eucSqNorm wNoise := by
   haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
-  have hSq : (fun σ : Fin d → Bool => (∑ k : Fin d, w̃ k * rademacherSign (σ k)) ^ 2) =
+  have hSq : (fun σ : Fin d → Bool => (∑ k : Fin d, wNoise k * rademacherSign (σ k)) ^ 2) =
       fun σ => ∑ k : Fin d, ∑ k' : Fin d,
-        w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k')) := by
+        wNoise k * wNoise k' * (rademacherSign (σ k) * rademacherSign (σ k')) := by
     funext σ
     rw [sq, Finset.sum_mul]
     refine Finset.sum_congr rfl fun k _ => ?_
@@ -286,13 +302,13 @@ theorem nk_noise_sq_integral {d : ℕ} (w̃ : Fin d → ℝ) :
   rw [hSq, integral_finsetSum Finset.univ fun k _ => Integrable.of_finite]
   have hInner : ∀ k : Fin d,
       (∫ σ : Fin d → Bool, ∑ k' : Fin d,
-        w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k')) ∂(draws nkFairBit d)) =
-        w̃ k * w̃ k := by
+        wNoise k * wNoise k' * (rademacherSign (σ k) * rademacherSign (σ k')) ∂(draws nkFairBit d)) =
+        wNoise k * wNoise k := by
     intro k
     rw [integral_finsetSum Finset.univ fun k' _ => Integrable.of_finite]
     have hDiag : ∀ k' : Fin d,
-        (∫ σ : Fin d → Bool, w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k'))
-          ∂(draws nkFairBit d)) = if k' = k then w̃ k * w̃ k else 0 := by
+        (∫ σ : Fin d → Bool, wNoise k * wNoise k' * (rademacherSign (σ k) * rademacherSign (σ k'))
+          ∂(draws nkFairBit d)) = if k' = k then wNoise k * wNoise k else 0 := by
       intro k'
       by_cases hkk' : k' = k
       · subst hkk'
@@ -305,25 +321,28 @@ theorem nk_noise_sq_integral {d : ℕ} (w̃ : Fin d → ℝ) :
           refine measurePreserving_pi (fun _ : Fin d => nkFairBit) (fun _ : Fin d => nkFairBit)
             fun j => ?_
           by_cases hj : j = k
-          · subst hj; simpa using ⟨measurable_of_finite _, nkFairBit_map_not⟩
-          · simpa [hj] using MeasurePreserving.id nkFairBit
+          · simp only [hj, ↓reduceIte]
+            exact ⟨measurable_of_finite _, nkFairBit_map_not⟩
+          · simp only [hj, ↓reduceIte]
+            exact MeasurePreserving.id nkFairBit
         have hFlipInt :
-            (∫ σ : Fin d → Bool, w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k'))
+            (∫ σ : Fin d → Bool, wNoise k * wNoise k' * (rademacherSign (σ k) * rademacherSign (σ k'))
               ∂(draws nkFairBit d)) =
             ∫ σ : Fin d → Bool,
-              -(w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k')))
+              -(wNoise k * wNoise k' * (rademacherSign (σ k) * rademacherSign (σ k')))
               ∂(draws nkFairBit d) := by
+          let fFlip : (Fin d → Bool) → ℝ := fun τ =>
+            wNoise k * wNoise k' * (rademacherSign (τ k) * rademacherSign (τ k'))
           calc
-            ∫ σ : Fin d → Bool, w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k'))
-                ∂(draws nkFairBit d)
-              = ∫ σ : Fin d → Bool,
-                  w̃ k * w̃ k' * (rademacherSign (flipK σ k) * rademacherSign (flipK σ k'))
-                  ∂(draws nkFairBit d) := (hmp.integral_comp' _).symm
-            _ = ∫ σ : Fin d → Bool,
-                  -(w̃ k * w̃ k' * (rademacherSign (σ k) * rademacherSign (σ k')))
-                  ∂(draws nkFairBit d) := by
+            ∫ σ : Fin d → Bool, fFlip σ ∂(draws nkFairBit d)
+              = ∫ σ : Fin d → Bool, fFlip σ ∂(Measure.map flipK (draws nkFairBit d)) := by
+                  rw [hmp.map_eq]
+            _ = ∫ σ : Fin d → Bool, fFlip (flipK σ) ∂(draws nkFairBit d) :=
+                  integral_map hmp.measurable.aemeasurable (measurable_of_finite fFlip).aestronglyMeasurable
+            _ = ∫ σ : Fin d → Bool, -fFlip σ ∂(draws nkFairBit d) := by
                 refine integral_congr_ae (ae_of_all _ fun σ => ?_)
-                simp [flipK, hkk', rademacherSign_not]
+                dsimp only [fFlip]
+                simp only [flipK, ↓reduceIte, hkk', rademacherSign_not, id_eq]
                 ring
         rw [integral_neg] at hFlipInt
         linarith
@@ -332,29 +351,32 @@ theorem nk_noise_sq_integral {d : ℕ} (w̃ : Fin d → ℝ) :
   simp_rw [hInner]
   rfl
 
-theorem nk_risk_le_of_w {d : ℕ} {μ w₀ : ℝ} (hMu : 0 < μ) (hw₀ : 0 < w₀) (w̃ : Fin d → ℝ) :
-    risk (nkDist d μ) (nkLoss (w₀, w̃)) ≤ eucSqNorm w̃ / (w₀ * μ) ^ 2 := by
+theorem nk_risk_le_of_w {d : ℕ} {μ w₀ : ℝ} (hMu : 0 < μ) (hw₀ : 0 < w₀) (wNoise : Fin d → ℝ) :
+    risk (nkDist d μ) (nkLoss (w₀, wNoise)) ≤ eucSqNorm wNoise / (w₀ * μ) ^ 2 := by
   haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
-  have hMap : MeasurePreserving (nkEmbed d μ) (nkRawLaw d) (nkDist d μ) :=
-    ⟨measurable_of_finite _, rfl⟩
-  have hIntEq : risk (nkDist d μ) (nkLoss (w₀, w̃)) =
-      ∫ raw : NKRaw d, nkLoss (w₀, w̃) (nkEmbed d μ raw) ∂(nkRawLaw d) := by
-    unfold risk
-    exact hMap.integral_comp' (nkLoss (w₀, w̃))
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  have hIntEq : risk (nkDist d μ) (nkLoss (w₀, wNoise)) =
+      ∫ raw : NKRaw d, nkLoss (w₀, wNoise) (nkEmbed d μ raw) ∂(nkRawLaw d) := by
+    unfold risk nkDist
+    have hLossMeas : Measurable (nkLoss (w₀, wNoise)) :=
+      (nkLoss_joint_measurable d).comp (measurable_const.prodMk measurable_id)
+    exact integral_map (measurable_of_finite _).aemeasurable hLossMeas.aestronglyMeasurable
   have hDenPos : 0 < (w₀ * μ) ^ 2 := sq_pos_of_pos (mul_pos hw₀ hMu)
   have hPointwise : ∀ raw : NKRaw d,
-      nkLoss (w₀, w̃) (nkEmbed d μ raw) ≤
-        (∑ k : Fin d, w̃ k * rademacherSign (raw.2 k)) ^ 2 / (w₀ * μ) ^ 2 := by
+      nkLoss (w₀, wNoise) (nkEmbed d μ raw) ≤
+        (∑ k : Fin d, wNoise k * rademacherSign (raw.2 k)) ^ 2 / (w₀ * μ) ^ 2 := by
     intro raw
     unfold nkLoss
     by_cases hPos : 0 < rademacherSign (nkEmbed d μ raw).2 *
-        nkScore (w₀, w̃) (nkEmbed d μ raw).1
+        nkScore (w₀, wNoise) (nkEmbed d μ raw).1
     · rw [if_pos hPos]
       exact div_nonneg (sq_nonneg _) hDenPos.le
     · rw [if_neg hPos]
       have hLe0 : rademacherSign raw.1 *
           (w₀ * (rademacherSign raw.1 * μ) +
-            eucDot w̃ (fun k => rademacherSign (raw.2 k))) ≤ 0 := by
+            eucDot wNoise (fun k => rademacherSign (raw.2 k))) ≤ 0 := by
         simpa [nkEmbed, nkScore] using not_lt.mp hPos
       have hExpand : rademacherSign raw.1 * (w₀ * (rademacherSign raw.1 * μ)) = w₀ * μ := by
         calc
@@ -362,41 +384,183 @@ theorem nk_risk_le_of_w {d : ℕ} {μ w₀ : ℝ} (hMu : 0 < μ) (hw₀ : 0 < w�
             = w₀ * μ * (rademacherSign raw.1 * rademacherSign raw.1) := by ring
           _ = w₀ * μ := by rw [nk_rademacher_sq, mul_one]
       rw [mul_add, hExpand] at hLe0
-      have hAbsDot : w₀ * μ ≤ |eucDot w̃ (fun k => rademacherSign (raw.2 k))| := by
-        have hNegDot : w₀ * μ ≤ -(rademacherSign raw.1 * eucDot w̃ (fun k => rademacherSign (raw.2 k))) := by
+      have hAbsDot : w₀ * μ ≤ |eucDot wNoise (fun k => rademacherSign (raw.2 k))| := by
+        have hNegDot : w₀ * μ ≤ -(rademacherSign raw.1 * eucDot wNoise (fun k => rademacherSign (raw.2 k))) := by
           linarith
         have hSignAbs : |rademacherSign raw.1| = 1 := by
           cases raw.1 <;> norm_num [rademacherSign]
         calc
-          w₀ * μ ≤ -(rademacherSign raw.1 * eucDot w̃ (fun k => rademacherSign (raw.2 k))) := hNegDot
-          _ ≤ |rademacherSign raw.1 * eucDot w̃ (fun k => rademacherSign (raw.2 k))| := neg_le_abs _
-          _ = |rademacherSign raw.1| * |eucDot w̃ (fun k => rademacherSign (raw.2 k))| := abs_mul _ _
-          _ = |eucDot w̃ (fun k => rademacherSign (raw.2 k))| := by rw [hSignAbs, one_mul]
-      have hSqLe : (w₀ * μ) ^ 2 ≤ (∑ k : Fin d, w̃ k * rademacherSign (raw.2 k)) ^ 2 := by
-        have h1 := sq_le_sq' (by linarith [mul_pos hw₀ hMu, abs_nonneg (eucDot w̃ (fun k => rademacherSign (raw.2 k)))]) hAbsDot
+          w₀ * μ ≤ -(rademacherSign raw.1 * eucDot wNoise (fun k => rademacherSign (raw.2 k))) := hNegDot
+          _ ≤ |rademacherSign raw.1 * eucDot wNoise (fun k => rademacherSign (raw.2 k))| := neg_le_abs _
+          _ = |rademacherSign raw.1| * |eucDot wNoise (fun k => rademacherSign (raw.2 k))| := abs_mul _ _
+          _ = |eucDot wNoise (fun k => rademacherSign (raw.2 k))| := by rw [hSignAbs, one_mul]
+      have hSqLe : (w₀ * μ) ^ 2 ≤ (∑ k : Fin d, wNoise k * rademacherSign (raw.2 k)) ^ 2 := by
+        have h1 := sq_le_sq' (by linarith [mul_pos hw₀ hMu, abs_nonneg (eucDot wNoise (fun k => rademacherSign (raw.2 k)))]) hAbsDot
         simpa [eucDot, sq_abs] using h1
       exact (one_le_div hDenPos).mpr hSqLe
   rw [hIntEq]
   calc
-    ∫ raw : NKRaw d, nkLoss (w₀, w̃) (nkEmbed d μ raw) ∂(nkRawLaw d)
+    ∫ raw : NKRaw d, nkLoss (w₀, wNoise) (nkEmbed d μ raw) ∂(nkRawLaw d)
       ≤ ∫ raw : NKRaw d,
-          (∑ k : Fin d, w̃ k * rademacherSign (raw.2 k)) ^ 2 / (w₀ * μ) ^ 2 ∂(nkRawLaw d) :=
-        integral_mono_of_nonneg (ae_of_all _ fun raw => (nkLoss_mem_Icc (w₀, w̃) _).1)
+          (∑ k : Fin d, wNoise k * rademacherSign (raw.2 k)) ^ 2 / (w₀ * μ) ^ 2 ∂(nkRawLaw d) :=
+        integral_mono_of_nonneg (ae_of_all _ fun raw => (nkLoss_mem_Icc (w₀, wNoise) _).1)
           Integrable.of_finite (ae_of_all _ hPointwise)
-    _ = (∫ raw : NKRaw d, (∑ k : Fin d, w̃ k * rademacherSign (raw.2 k)) ^ 2 ∂(nkRawLaw d)) /
+    _ = (∫ raw : NKRaw d, (∑ k : Fin d, wNoise k * rademacherSign (raw.2 k)) ^ 2 ∂(nkRawLaw d)) /
           (w₀ * μ) ^ 2 := integral_div _ _
-    _ = eucSqNorm w̃ / (w₀ * μ) ^ 2 := by
+    _ = eucSqNorm wNoise / (w₀ * μ) ^ 2 := by
         congr 1
         unfold nkRawLaw
         rw [integral_prod _ Integrable.of_finite]
         simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
-        exact nk_noise_sq_integral w̃
+        exact nk_noise_sq_integral wNoise
 
 /-- Cross-correlation sum `∑_{j ≠ i} y_i y_j ⟨x̃_i, x̃_j⟩` on raw draws. -/
 def nkCross {d m : ℕ} (i : Fin m) (raw : Fin m → NKRaw d) : ℝ :=
   ∑ j ∈ Finset.univ.erase i,
     rademacherSign (raw i).1 * rademacherSign (raw j).1 *
       ∑ k : Fin d, rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k)
+
+/-- Single coordinate-and-example summand in `(nkCross i raw) ^ 2`. -/
+def nkCrossTerm {d m : ℕ} (i j : Fin m) (k : Fin d) (raw : Fin m → NKRaw d) : ℝ :=
+  rademacherSign (raw i).1 * rademacherSign (raw j).1 *
+    (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k))
+
+theorem nk_cross_term_diag {d m : ℕ} (i j : Fin m) (k : Fin d) :
+    ∫ raw : Fin m → NKRaw d, nkCrossTerm i j k raw * nkCrossTerm i j k raw ∂(draws (nkRawLaw d) m) = 1 := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  have hOne : (fun raw : Fin m → NKRaw d => nkCrossTerm i j k raw * nkCrossTerm i j k raw) =
+      fun _ => (1 : ℝ) := by
+    funext raw
+    dsimp only [nkCrossTerm]
+    calc
+      (rademacherSign (raw i).1 * rademacherSign (raw j).1 *
+          (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k))) *
+        (rademacherSign (raw i).1 * rademacherSign (raw j).1 *
+          (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k)))
+        = (rademacherSign (raw i).1 * rademacherSign (raw i).1) *
+            (rademacherSign (raw j).1 * rademacherSign (raw j).1) *
+            ((rademacherSign ((raw i).2 k) * rademacherSign ((raw i).2 k)) *
+              (rademacherSign ((raw j).2 k) * rademacherSign ((raw j).2 k))) := by ring
+      _ = 1 := by simp [nk_rademacher_sq]
+  rw [hOne, integral_const, probReal_univ, smul_eq_mul, mul_one]
+
+theorem nk_cross_term_off_diag_noise {d m : ℕ} {i j : Fin m} {k k' : Fin d}
+    (hji : j ≠ i) (hkk' : k' ≠ k) :
+    ∫ raw : Fin m → NKRaw d, nkCrossTerm i j k raw * nkCrossTerm i j k' raw ∂(draws (nkRawLaw d) m) = 0 := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  let flipNoiseK : NKRaw d → NKRaw d :=
+    fun r => (r.1, fun t => (if t = k then Bool.not else id) (r.2 t))
+  have hmpNoise : MeasurePreserving flipNoiseK (nkRawLaw d) (nkRawLaw d) := by
+    unfold nkRawLaw
+    change MeasurePreserving (Prod.map id fun σ : Fin d → Bool => fun t => (if t = k then Bool.not else id) (σ t))
+      (nkFairBit.prod (draws nkFairBit d)) (nkFairBit.prod (draws nkFairBit d))
+    refine (MeasurePreserving.id nkFairBit).prod ?_
+    refine measurePreserving_pi (fun _ : Fin d => nkFairBit) (fun _ : Fin d => nkFairBit)
+      fun t => ?_
+    by_cases htk : t = k
+    · simp only [htk, ↓reduceIte]
+      exact ⟨measurable_of_finite _, nkFairBit_map_not⟩
+    · simp only [htk, ↓reduceIte]
+      exact MeasurePreserving.id nkFairBit
+  let flipCoord : (Fin m → NKRaw d) → (Fin m → NKRaw d) :=
+    fun raw l => (if l = j then flipNoiseK else id) (raw l)
+  have hmp : MeasurePreserving flipCoord (draws (nkRawLaw d) m) (draws (nkRawLaw d) m) := by
+    refine measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkRawLaw d)
+      fun l => ?_
+    by_cases hlj : l = j
+    · simp only [hlj, ↓reduceIte]
+      exact hmpNoise
+    · simp only [hlj, ↓reduceIte]
+      exact MeasurePreserving.id (nkRawLaw d)
+  have hFlipEq : ∀ raw : Fin m → NKRaw d,
+      nkCrossTerm i j k (flipCoord raw) * nkCrossTerm i j k' (flipCoord raw) =
+        -(nkCrossTerm i j k raw * nkCrossTerm i j k' raw) := by
+    intro raw
+    have hiEq : flipCoord raw i = raw i := by simp [flipCoord, hji.symm]
+    have hj1 : (flipCoord raw j).1 = (raw j).1 := by simp [flipCoord, flipNoiseK]
+    have hjk : (flipCoord raw j).2 k = !((raw j).2 k) := by simp [flipCoord, flipNoiseK]
+    have hjk' : (flipCoord raw j).2 k' = (raw j).2 k' := by simp [flipCoord, flipNoiseK, hkk']
+    dsimp only [nkCrossTerm]
+    rw [hiEq, hj1, hjk, hjk', rademacherSign_not]
+    ring
+  let fFlip : (Fin m → NKRaw d) → ℝ := fun r => nkCrossTerm i j k r * nkCrossTerm i j k' r
+  have hNegInt :
+      (∫ raw : Fin m → NKRaw d, fFlip raw ∂(draws (nkRawLaw d) m)) =
+        ∫ raw : Fin m → NKRaw d, -fFlip raw ∂(draws (nkRawLaw d) m) := by
+    calc
+      ∫ raw : Fin m → NKRaw d, fFlip raw ∂(draws (nkRawLaw d) m)
+        = ∫ raw : Fin m → NKRaw d, fFlip raw ∂(Measure.map flipCoord (draws (nkRawLaw d) m)) := by
+            rw [hmp.map_eq]
+      _ = ∫ raw : Fin m → NKRaw d, fFlip (flipCoord raw) ∂(draws (nkRawLaw d) m) :=
+            integral_map hmp.measurable.aemeasurable (measurable_of_finite fFlip).aestronglyMeasurable
+      _ = ∫ raw : Fin m → NKRaw d, -fFlip raw ∂(draws (nkRawLaw d) m) :=
+            integral_congr_ae (ae_of_all _ hFlipEq)
+  rw [integral_neg] at hNegInt
+  linarith
+
+theorem nk_cross_term_off_diag_sample {d m : ℕ} {i j j' : Fin m}
+    (hji : j ≠ i) (hjj' : j' ≠ j) :
+    ∫ raw : Fin m → NKRaw d,
+      (∑ k : Fin d, ∑ k' : Fin d, nkCrossTerm i j k raw * nkCrossTerm i j' k' raw)
+      ∂(draws (nkRawLaw d) m) = 0 := by
+  haveI : IsProbabilityMeasure nkFairBit := nkFairBit_isProb
+  haveI : IsProbabilityMeasure (nkRawLaw d) := by
+    unfold nkRawLaw
+    infer_instance
+  let flipLabel : NKRaw d → NKRaw d := fun r => (!(r.1), r.2)
+  have hmpNot : MeasurePreserving Bool.not nkFairBit nkFairBit :=
+    ⟨measurable_of_finite _, nkFairBit_map_not⟩
+  have hmpLabel : MeasurePreserving flipLabel (nkRawLaw d) (nkRawLaw d) := by
+    unfold nkRawLaw
+    change MeasurePreserving (Prod.map Bool.not id) (nkFairBit.prod (draws nkFairBit d))
+      (nkFairBit.prod (draws nkFairBit d))
+    exact hmpNot.prod (MeasurePreserving.id (draws nkFairBit d))
+  let flipCoord : (Fin m → NKRaw d) → (Fin m → NKRaw d) :=
+    fun raw l => (if l = j then flipLabel else id) (raw l)
+  have hmp : MeasurePreserving flipCoord (draws (nkRawLaw d) m) (draws (nkRawLaw d) m) := by
+    refine measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkRawLaw d)
+      fun l => ?_
+    by_cases hlj : l = j
+    · simp only [hlj, ↓reduceIte]
+      exact hmpLabel
+    · simp only [hlj, ↓reduceIte]
+      exact MeasurePreserving.id (nkRawLaw d)
+  have hFlipEq : ∀ raw : Fin m → NKRaw d,
+      (∑ k : Fin d, ∑ k' : Fin d, nkCrossTerm i j k (flipCoord raw) * nkCrossTerm i j' k' (flipCoord raw)) =
+        -(∑ k : Fin d, ∑ k' : Fin d, nkCrossTerm i j k raw * nkCrossTerm i j' k' raw) := by
+    intro raw
+    have hiEq : flipCoord raw i = raw i := by simp [flipCoord, hji.symm]
+    have hj'Eq : flipCoord raw j' = raw j' := by simp [flipCoord, hjj']
+    have hj1 : (flipCoord raw j).1 = !((raw j).1) := by simp [flipCoord, flipLabel]
+    have hj2 : (flipCoord raw j).2 = (raw j).2 := by simp [flipCoord, flipLabel]
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun k' _ => ?_
+    dsimp only [nkCrossTerm]
+    rw [hiEq, hj'Eq, hj1, hj2, rademacherSign_not]
+    ring
+  let fFlip : (Fin m → NKRaw d) → ℝ :=
+    fun r => ∑ k : Fin d, ∑ k' : Fin d, nkCrossTerm i j k r * nkCrossTerm i j' k' r
+  have hNegInt :
+      (∫ raw : Fin m → NKRaw d, fFlip raw ∂(draws (nkRawLaw d) m)) =
+        ∫ raw : Fin m → NKRaw d, -fFlip raw ∂(draws (nkRawLaw d) m) := by
+    calc
+      ∫ raw : Fin m → NKRaw d, fFlip raw ∂(draws (nkRawLaw d) m)
+        = ∫ raw : Fin m → NKRaw d, fFlip raw ∂(Measure.map flipCoord (draws (nkRawLaw d) m)) := by
+            rw [hmp.map_eq]
+      _ = ∫ raw : Fin m → NKRaw d, fFlip (flipCoord raw) ∂(draws (nkRawLaw d) m) :=
+            integral_map hmp.measurable.aemeasurable (measurable_of_finite fFlip).aestronglyMeasurable
+      _ = ∫ raw : Fin m → NKRaw d, -fFlip raw ∂(draws (nkRawLaw d) m) :=
+            integral_congr_ae (ae_of_all _ hFlipEq)
+  rw [integral_neg] at hNegInt
+  linarith
 
 theorem nk_cross_sq_integral {d m : ℕ} (i : Fin m) :
     ∫ raw : Fin m → NKRaw d, (nkCross i raw) ^ 2 ∂(draws (nkRawLaw d) m) =
@@ -405,19 +569,16 @@ theorem nk_cross_sq_integral {d m : ℕ} (i : Fin m) :
   haveI : IsProbabilityMeasure (nkRawLaw d) := by
     unfold nkRawLaw
     infer_instance
-  let term : Fin m → Fin d → (Fin m → NKRaw d) → ℝ := fun j k raw =>
-    rademacherSign (raw i).1 * rademacherSign (raw j).1 *
-      (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k))
   have hSq : (fun raw : Fin m → NKRaw d => (nkCross i raw) ^ 2) =
       fun raw => ∑ j ∈ Finset.univ.erase i, ∑ j' ∈ Finset.univ.erase i,
-        ∑ k : Fin d, ∑ k' : Fin d, term j k raw * term j' k' raw := by
+        ∑ k : Fin d, ∑ k' : Fin d, nkCrossTerm i j k raw * nkCrossTerm i j' k' raw := by
     funext raw
     have hCrossEq : nkCross i raw =
-        ∑ j ∈ Finset.univ.erase i, ∑ k : Fin d, term j k raw := by
+        ∑ j ∈ Finset.univ.erase i, ∑ k : Fin d, nkCrossTerm i j k raw := by
       unfold nkCross
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [Finset.mul_sum]
-      refine Finset.sum_congr rfl fun k _ => by simp [term]
+      rfl
     rw [hCrossEq, sq, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.mul_sum]
@@ -428,116 +589,40 @@ theorem nk_cross_sq_integral {d m : ℕ} (i : Fin m) :
   rw [hSq, integral_finsetSum _ fun j _ => Integrable.of_finite]
   have hOuter : ∀ j ∈ Finset.univ.erase i,
       (∫ raw : Fin m → NKRaw d, ∑ j' ∈ Finset.univ.erase i, ∑ k : Fin d, ∑ k' : Fin d,
-        term j k raw * term j' k' raw ∂(draws (nkRawLaw d) m)) = (d : ℝ) := by
+        nkCrossTerm i j k raw * nkCrossTerm i j' k' raw ∂(draws (nkRawLaw d) m)) = (d : ℝ) := by
     intro j hj
     have hji : j ≠ i := (Finset.mem_erase.mp hj).1
     rw [integral_finsetSum _ fun j' _ => Integrable.of_finite]
     have hMid : ∀ j' ∈ Finset.univ.erase i,
         (∫ raw : Fin m → NKRaw d, ∑ k : Fin d, ∑ k' : Fin d,
-          term j k raw * term j' k' raw ∂(draws (nkRawLaw d) m)) =
+          nkCrossTerm i j k raw * nkCrossTerm i j' k' raw ∂(draws (nkRawLaw d) m)) =
           if j' = j then (d : ℝ) else 0 := by
       intro j' hj'
       by_cases hjj' : j' = j
-      · subst hjj'
+      · subst j'
         simp only [ite_true]
         rw [integral_finsetSum Finset.univ fun k _ => Integrable.of_finite]
         have hK : ∀ k : Fin d,
             (∫ raw : Fin m → NKRaw d, ∑ k' : Fin d,
-              term j k raw * term j k' raw ∂(draws (nkRawLaw d) m)) = 1 := by
+              nkCrossTerm i j k raw * nkCrossTerm i j k' raw ∂(draws (nkRawLaw d) m)) = 1 := by
           intro k
           rw [integral_finsetSum Finset.univ fun k' _ => Integrable.of_finite]
           have hKK' : ∀ k' : Fin d,
-              (∫ raw : Fin m → NKRaw d, term j k raw * term j k' raw ∂(draws (nkRawLaw d) m)) =
-                if k' = k then 1 else 0 := by
+              (∫ raw : Fin m → NKRaw d, nkCrossTerm i j k raw * nkCrossTerm i j k' raw
+                ∂(draws (nkRawLaw d) m)) = if k' = k then 1 else 0 := by
             intro k'
             by_cases hkk' : k' = k
-            · subst hkk'
+            · subst k'
               simp only [ite_true]
-              have hOne : (fun raw : Fin m → NKRaw d => term j k raw * term j k raw) =
-                  fun _ => (1 : ℝ) := by
-                funext raw
-                dsimp only [term]
-                calc
-                  (rademacherSign (raw i).1 * rademacherSign (raw j).1 *
-                      (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k))) *
-                    (rademacherSign (raw i).1 * rademacherSign (raw j).1 *
-                      (rademacherSign ((raw i).2 k) * rademacherSign ((raw j).2 k)))
-                    = (rademacherSign (raw i).1 * rademacherSign (raw i).1) *
-                        (rademacherSign (raw j).1 * rademacherSign (raw j).1) *
-                        ((rademacherSign ((raw i).2 k) * rademacherSign ((raw i).2 k)) *
-                          (rademacherSign ((raw j).2 k) * rademacherSign ((raw j).2 k))) := by ring
-                  _ = 1 := by simp [nk_rademacher_sq]
-              rw [hOne, integral_const, probReal_univ, smul_eq_mul, mul_one]
+              exact nk_cross_term_diag i j k
             · simp only [hkk', ite_false]
-              let flipNoiseK : NKRaw d → NKRaw d :=
-                fun r => (r.1, fun t => (if t = k then Bool.not else id) (r.2 t))
-              have hmpNoise : MeasurePreserving flipNoiseK (nkRawLaw d) (nkRawLaw d) := by
-                refine (MeasurePreserving.id nkFairBit).prod ?_
-                refine measurePreserving_pi (fun _ : Fin d => nkFairBit) (fun _ : Fin d => nkFairBit)
-                  fun t => ?_
-                by_cases htk : t = k
-                · subst htk; simpa using ⟨measurable_of_finite _, nkFairBit_map_not⟩
-                · simpa [htk] using MeasurePreserving.id nkFairBit
-              let flipCoord : (Fin m → NKRaw d) → (Fin m → NKRaw d) :=
-                fun raw l => (if l = j then flipNoiseK else id) (raw l)
-              have hmp : MeasurePreserving flipCoord (draws (nkRawLaw d) m) (draws (nkRawLaw d) m) := by
-                refine measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkRawLaw d)
-                  fun l => ?_
-                by_cases hlj : l = j
-                · subst hlj; simpa using hmpNoise
-                · simpa [hlj] using MeasurePreserving.id (nkRawLaw d)
-              have hNegInt :
-                  (∫ raw : Fin m → NKRaw d, term j k raw * term j k' raw ∂(draws (nkRawLaw d) m)) =
-                  ∫ raw : Fin m → NKRaw d, -(term j k raw * term j k' raw) ∂(draws (nkRawLaw d) m) := by
-                calc
-                  ∫ raw : Fin m → NKRaw d, term j k raw * term j k' raw ∂(draws (nkRawLaw d) m)
-                    = ∫ raw : Fin m → NKRaw d, term j k (flipCoord raw) * term j k' (flipCoord raw)
-                        ∂(draws (nkRawLaw d) m) := (hmp.integral_comp' _).symm
-                  _ = ∫ raw : Fin m → NKRaw d, -(term j k raw * term j k' raw)
-                        ∂(draws (nkRawLaw d) m) := by
-                      refine integral_congr_ae (ae_of_all _ fun raw => ?_)
-                      simp [term, flipCoord, flipNoiseK, hji.symm, hkk', rademacherSign_not]
-                      ring
-              rw [integral_neg] at hNegInt
-              linarith
+              exact nk_cross_term_off_diag_noise hji hkk'
           simp_rw [hKK']
           simp
         simp_rw [hK]
         simp
       · simp only [hjj', ite_false]
-        let flipLabel : NKRaw d → NKRaw d := fun r => (!(r.1), r.2)
-        have hmpLabel : MeasurePreserving flipLabel (nkRawLaw d) (nkRawLaw d) :=
-          ⟨measurable_of_finite _, nkFairBit_map_not⟩.prod (MeasurePreserving.id (draws nkFairBit d))
-        let flipCoord : (Fin m → NKRaw d) → (Fin m → NKRaw d) :=
-          fun raw l => (if l = j then flipLabel else id) (raw l)
-        have hmp : MeasurePreserving flipCoord (draws (nkRawLaw d) m) (draws (nkRawLaw d) m) := by
-          refine measurePreserving_pi (fun _ : Fin m => nkRawLaw d) (fun _ : Fin m => nkRawLaw d)
-            fun l => ?_
-          by_cases hlj : l = j
-          · subst hlj; simpa using hmpLabel
-          · simpa [hlj] using MeasurePreserving.id (nkRawLaw d)
-        have hNegInt :
-            (∫ raw : Fin m → NKRaw d, ∑ k : Fin d, ∑ k' : Fin d,
-              term j k raw * term j' k' raw ∂(draws (nkRawLaw d) m)) =
-            ∫ raw : Fin m → NKRaw d, -(∑ k : Fin d, ∑ k' : Fin d,
-              term j k raw * term j' k' raw) ∂(draws (nkRawLaw d) m) := by
-          calc
-            ∫ raw : Fin m → NKRaw d, ∑ k : Fin d, ∑ k' : Fin d,
-                term j k raw * term j' k' raw ∂(draws (nkRawLaw d) m)
-              = ∫ raw : Fin m → NKRaw d, ∑ k : Fin d, ∑ k' : Fin d,
-                  term j k (flipCoord raw) * term j' k' (flipCoord raw)
-                  ∂(draws (nkRawLaw d) m) := (hmp.integral_comp' _).symm
-            _ = ∫ raw : Fin m → NKRaw d, -(∑ k : Fin d, ∑ k' : Fin d,
-                  term j k raw * term j' k' raw) ∂(draws (nkRawLaw d) m) := by
-                refine integral_congr_ae (ae_of_all _ fun raw => ?_)
-                rw [← Finset.sum_neg_distrib]
-                refine Finset.sum_congr rfl fun k _ => ?_
-                rw [← Finset.sum_neg_distrib]
-                refine Finset.sum_congr rfl fun k' _ => ?_
-                simp [term, flipCoord, flipLabel, hji.symm, Ne.symm hjj', rademacherSign_not]
-                ring
-        rw [integral_neg] at hNegInt
-        linarith
+        exact nk_cross_term_off_diag_sample hji hjj'
     rw [Finset.sum_congr rfl hMid]
     simp [hj]
   rw [Finset.sum_congr rfl hOuter]
@@ -553,35 +638,34 @@ theorem nk_measureReal_iUnion_fin_le {Ω : Type*} [MeasurableSpace Ω]
     | empty => simp [measureReal_empty]
     | @insert a s ha ih =>
       rw [Finset.set_biUnion_insert, Finset.sum_insert ha]
-      exact (measureReal_union_le _ _).trans (add_le_add_left ih _)
+      exact (measureReal_union_le _ _).trans (add_le_add le_rfl ih)
   simpa using hSub Finset.univ
 
 /-! ## 3. Nagarajan–Kolter Uniform-Convergence Vacuity Wall -/
 
 /-- Named Prop structure witnessing the Nagarajan–Kolter uniform-convergence vacuity wall at
-sample size `m ≥ 1`, test-risk tolerance `ε`, failure probability `δ`, and SGD step `η`. -/
-structure NagarajanKolterWallWitness (m : ℕ) (ε δ η : ℝ) : Prop where
-  dim_pos : ℕ
-  mu_pos : ℝ
-  dim_ge_one : 1 ≤ dim_pos
-  mu_gt_zero : 0 < mu_pos
+dimension `d ≥ 1`, signal scale `μ > 0`, sample size `m ≥ 1`, test-risk tolerance `ε`, failure
+probability `δ`, and SGD step `η`. -/
+structure NagarajanKolterWallWitness (m d : ℕ) (μ ε δ η : ℝ) : Prop where
+  dim_ge_one : 1 ≤ d
+  mu_gt_zero : 0 < μ
   twin_measure_preserving :
-    MeasurePreserving (nkTwinSample (d := dim_pos) (m := m))
-      (draws (nkDist dim_pos mu_pos) m) (draws (nkDist dim_pos mu_pos) m)
+    MeasurePreserving (nkTwinSample (d := d) (m := m))
+      (draws (nkDist d μ) m) (draws (nkDist d μ) m)
   twin_involutive :
-    ∀ S : Fin m → NKExample dim_pos, nkTwinSample (nkTwinSample S) = S
+    ∀ S : Fin m → NKExample d, nkTwinSample (nkTwinSample S) = S
   sgd_separates_twin_high_prob :
-    1 - δ ≤ (draws (nkDist dim_pos mu_pos) m).real
+    1 - δ ≤ (draws (nkDist d μ) m).real
       {S | empRisk S (nkLoss (nkSGDOutput η S)) = 0 ∧
-        risk (nkDist dim_pos mu_pos) (nkLoss (nkSGDOutput η S)) ≤ ε ∧
+        risk (nkDist d μ) (nkLoss (nkSGDOutput η S)) ≤ ε ∧
         empRisk (nkTwinSample S) (nkLoss (nkSGDOutput η S)) = 1}
   uniform_convergence_vacuous :
-    ∀ (H_S : Set (NKWeight dim_pos)),
-      MeasurableSet {S : Fin m → NKExample dim_pos | nkSGDOutput η S ∈ H_S} →
-      1 - δ ≤ (draws (nkDist dim_pos mu_pos) m).real {S | nkSGDOutput η S ∈ H_S} →
-      1 - 2 * δ ≤ (draws (nkDist dim_pos mu_pos) m).real
+    ∀ (H_S : Set (NKWeight d)),
+      MeasurableSet {S : Fin m → NKExample d | nkSGDOutput η S ∈ H_S} →
+      1 - δ ≤ (draws (nkDist d μ) m).real {S | nkSGDOutput η S ∈ H_S} →
+      1 - 2 * δ ≤ (draws (nkDist d μ) m).real
         {S' | ∃ w ∈ H_S, 1 - ε ≤
-          |empRisk S' (nkLoss w) - risk (nkDist dim_pos mu_pos) (nkLoss w)|}
+          |empRisk S' (nkLoss w) - risk (nkDist d μ) (nkLoss w)|}
 
 /-- **Nagarajan–Kolter Uniform-Convergence Vacuity Wall (`nagarajanKolter_uniform_convergence_vacuous_wall`):**
 For every sample size `m ≥ 1`, accuracy `ε ∈ (0, 1/2)`, confidence `δ ∈ (0, 1/2)`, and SGD step
@@ -594,24 +678,27 @@ size `η > 0`, there exists dimension `d ≥ 1` and signal scale `μ > 0` such t
 theorem nagarajanKolter_uniform_convergence_vacuous_wall
     (m : ℕ) (ε δ η : ℝ) (hm : 1 ≤ m) (hεPos : 0 < ε) (hεHalf : ε < 1 / 2)
     (hδPos : 0 < δ) (hδHalf : δ < 1 / 2) (hηPos : 0 < η) :
-    NagarajanKolterWallWitness m ε δ η := by
+    ∃ (d : ℕ) (μ : ℝ), NagarajanKolterWallWitness m d μ ε δ η := by
+  let _ := hεHalf
+  let _ := hδHalf
   have hmPos : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
   let d : ℕ := max 1 (Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)))
   have hdGe1 : 1 ≤ d := le_max_left 1 _
   have hdPos : (0 : ℝ) < d := Nat.cast_pos.mpr (by omega)
+  have hdCeilLe : Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)) ≤ d := le_max_right 1 _
   have hdEps : 6 * (m : ℝ) / ε ≤ d := by
     have h1 : 6 * (m : ℝ) / ε ≤ max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ) := le_max_left _ _
     have h2 : max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ) ≤
         (Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)) : ℝ) := Nat.le_ceil _
     have h3 : (Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)) : ℝ) ≤ (d : ℝ) := by
-      exact_mod_cast le_max_right 1 _
+      exact_mod_cast hdCeilLe
     exact h1.trans (h2.trans h3)
   have hdDelta : 4 * (m : ℝ) ^ 2 / δ ≤ d := by
     have h1 : 4 * (m : ℝ) ^ 2 / δ ≤ max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ) := le_max_right _ _
     have h2 : max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ) ≤
         (Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)) : ℝ) := Nat.le_ceil _
     have h3 : (Nat.ceil (max (6 * (m : ℝ) / ε) (4 * (m : ℝ) ^ 2 / δ)) : ℝ) ≤ (d : ℝ) := by
-      exact_mod_cast le_max_right 1 _
+      exact_mod_cast hdCeilLe
     exact h1.trans (h2.trans h3)
   have hEpsBound : 6 * (m : ℝ) / d ≤ ε := by
     rw [div_le_iff₀ hdPos]
@@ -653,9 +740,11 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
       have hSub : {raw : Fin m → NKRaw d | (d : ℝ) / 2 ≤ |nkCross i raw|} ⊆
           {raw : Fin m → NKRaw d | ((d : ℝ) / 2) ^ 2 ≤ (nkCross i raw) ^ 2} := by
         intro raw hraw
+        change (d : ℝ) / 2 ≤ |nkCross i raw| at hraw
         change ((d : ℝ) / 2) ^ 2 ≤ (nkCross i raw) ^ 2
         have hD2 : 0 ≤ (d : ℝ) / 2 := by positivity
-        exact sq_le_sq' (by linarith [abs_nonneg (nkCross i raw)]) hraw
+        rw [← sq_abs (nkCross i raw)]
+        exact sq_le_sq' (by linarith [abs_nonneg (nkCross i raw), hD2]) hraw
       have hThreshPos : 0 < ((d : ℝ) / 2) ^ 2 := by positivity
       have hMarkov := mul_meas_ge_le_integral_of_nonneg
         (ae_of_all _ fun raw => sq_nonneg (nkCross i raw))
@@ -743,18 +832,25 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
               (fun k => rademacherSign ((raw i).2 k)) =
             ∑ j : Fin m, rademacherSign (raw i).1 * rademacherSign (raw j).1 *
               ∑ k : Fin d, rademacherSign ((raw j).2 k) * rademacherSign ((raw i).2 k) := by
-          unfold eucDot
-          rw [Finset.mul_sum]
           have hSumCoord : ∀ k : Fin d,
-              (∑ j : Fin m, rademacherSign (raw j).1 • fun k => rademacherSign ((raw j).2 k)) k =
+              (∑ j : Fin m, rademacherSign (raw j).1 • fun k' : Fin d => rademacherSign ((raw j).2 k')) k =
                 ∑ j : Fin m, rademacherSign (raw j).1 * rademacherSign ((raw j).2 k) := by
             intro k
             simp [Finset.sum_apply, smul_eq_mul]
-          simp_rw [hSumCoord, Finset.sum_mul]
-          rw [Finset.sum_comm]
+          have hEucExpand :
+              eucDot (∑ j : Fin m, rademacherSign (raw j).1 • fun k' : Fin d => rademacherSign ((raw j).2 k'))
+                (fun k : Fin d => rademacherSign ((raw i).2 k)) =
+              ∑ j : Fin m, rademacherSign (raw j).1 *
+                ∑ k : Fin d, rademacherSign ((raw j).2 k) * rademacherSign ((raw i).2 k) := by
+            unfold eucDot
+            simp_rw [hSumCoord, Finset.sum_mul]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun k _ => by ring
+          rw [hEucExpand, Finset.mul_sum]
           refine Finset.sum_congr rfl fun j _ => ?_
-          rw [Finset.mul_sum, Finset.mul_sum]
-          refine Finset.sum_congr rfl fun k _ => by ring
+          ring
         rw [hSumExpand, ← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ i)]
         have hDiag : rademacherSign (raw i).1 * rademacherSign (raw i).1 *
             ∑ k : Fin d, rademacherSign ((raw i).2 k) * rademacherSign ((raw i).2 k) = (d : ℝ) := by
@@ -812,9 +908,9 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
           unfold nkLoss
           have hNeg : ¬ 0 < rademacherSign (nkTwinSample S i).2 * nkScore w (nkTwinSample S i).1 := by
             rw [hTwinScoreEq i]
-            have hi := (abs_lt.mp (hraw i)).2
+            have hi := (abs_lt.mp (hraw i)).1
             have hNegFac : (d : ℝ) / 2 - (d : ℝ) - nkCross i raw < 0 := by linarith
-            exact not_lt.mpr (mul_nonneg_of_nonneg_of_nonpos hηPos.le hNegFac.le)
+            exact not_lt.mpr (mul_nonpos_of_nonneg_of_nonpos hηPos.le hNegFac.le)
           rw [if_neg hNeg]
         simp [hEach, nsmul_eq_mul]
       rw [hSum1, div_self hmPos.ne']
@@ -889,7 +985,8 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
     exact ⟨hEmp0, hRiskEps, hEmp1⟩
   have hGoodSampleMeas : MeasurableSet goodSample := by
     have hLossJointA : Measurable (fun p : (Fin m → NKExample d) × NKExample d => nkLoss (A p.1) p.2) :=
-      (nkLoss_joint_measurable d).comp ((nkSGDOutput_measurable (d := d) (m := m) η).prodMk measurable_snd)
+      (nkLoss_joint_measurable d).comp
+        (((nkSGDOutput_measurable (d := d) (m := m) η).comp measurable_fst).prodMk measurable_snd)
     have hEmp1M : Measurable (fun S : Fin m → NKExample d => empRisk S (nkLoss (A S))) := by
       unfold empRisk
       refine (Finset.measurable_sum Finset.univ fun i _ => ?_).div_const _
@@ -901,9 +998,12 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
       refine (Finset.measurable_sum Finset.univ fun i _ => ?_).div_const _
       exact hLossJointA.comp
         (measurable_id.prodMk ((measurable_pi_apply i).comp (nkTwinSample_measurable d m)))
-    refine ((measurableSet_eq_fun hEmp1M measurable_const).inter
-      (measurableSet_le hRiskM measurable_const)).inter
-      (measurableSet_eq_fun hEmp2M measurable_const)
+    have hSetEq : goodSample =
+        {S | empRisk S (nkLoss (A S)) = 0} ∩
+          ({S | risk D (nkLoss (A S)) ≤ ε} ∩ {S | empRisk (nkTwinSample S) (nkLoss (A S)) = 1}) := rfl
+    rw [hSetEq]
+    exact (measurableSet_eq_fun hEmp1M measurable_const).inter
+      ((measurableSet_le hRiskM measurable_const).inter (measurableSet_eq_fun hEmp2M measurable_const))
   have hGoodSampleProb : 1 - δ ≤ (draws D m).real goodSample := by
     have hmp := nkSampleEmbed_measurePreserving d m μ
     have hPreEq : (draws D m).real goodSample =
@@ -913,8 +1013,8 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
       rfl
     rw [hPreEq]
     exact hGoodRawProb.trans (measureReal_mono hEmbedGood (measure_ne_top _ _))
-  refine ⟨d, μ, hdGe1, hμPos, nkTwinSample_measurePreserving d m μ,
-    nkTwinSample_involutive, hGoodSampleProb, ?_⟩
+  refine ⟨d, μ, ⟨hdGe1, hμPos, nkTwinSample_measurePreserving d m μ,
+    nkTwinSample_involutive, hGoodSampleProb, ?_⟩⟩
   intro H_S hHMeas hHCover
   let U : Set (Fin m → NKExample d) := goodSample ∩ {S | A S ∈ H_S}
   have hUMeas : MeasurableSet U := hGoodSampleMeas.inter hHMeas
@@ -964,7 +1064,7 @@ theorem nagarajanKolter_uniform_convergence_vacuous_wall
 structure slb5_ThreeWallBoundarySynthesis : Prop where
   nagarajan_kolter_uniform_convergence_wall :
     ∀ (m : ℕ) (ε δ η : ℝ), 1 ≤ m → 0 < ε → ε < 1 / 2 → 0 < δ → δ < 1 / 2 → 0 < η →
-      NagarajanKolterWallWitness m ε δ η
+      ∃ (d : ℕ) (μ : ℝ), NagarajanKolterWallWitness m d μ ε δ η
   razin_cohen_no_static_regularizer_wall :
     (∀ R : (Fin 2 → Fin 2 → ℝ) → ℝ, IsFrobCoercive R →
       Filter.Tendsto (fun ε : ℝ => R (rankOnePath ε))
@@ -985,26 +1085,25 @@ structure slb5_ThreeWallBoundarySynthesis : Prop where
       ∀ cert : U → Prop, Closed Agree cert →
         ¬ ((∀ u, PropU u → cert u) ∧ (∀ u, cert u → PropU u))
   normative_param_indep_boundary :
-    ∀ {D V : Type} {law : D → V → Prop}, ParamIndep law →
-      ∀ {Target : V → Prop} {d : D} {v v₀ : V},
-        law d v → ¬ Target v₀ → ¬ (∀ d' v', law d' v' → Target v')
+    ∀ {D V : Type} {law : D → V → Prop} {Target : V → Prop} {d : D} {v v₀ : V},
+      ParamIndep law → law d v → ¬ Target v₀ → ¬ (∀ d' v', law d' v' → Target v')
 
 /-- **SLB5 Three-Wall Boundary Synthesis (`slb5_three_wall_boundary_synthesis`):**
 Unites (1) Nagarajan–Kolter uniform-convergence vacuity, (2) `NoStaticRegularizerWall`
 Razin–Cohen norm-divergence impossibility, (3) `ManifoldFlatnessDriftAndFiberWall` OOD
 `FiberSplit` blindness, (4) `验 ⊭` (`Becoming.Kernel.Modal.agree_refutes_closed_cert`), and
 (5) `独 ⊭` (`Becoming.Kernel.Modal.ParamIndep.cannot_entail`). -/
-theorem slb5_three_wall_boundary_synthesis : slb5_ThreeWallBoundarySynthesis where
-  nagarajan_kolter_uniform_convergence_wall m ε δ η hm hεPos hεHalf hδPos hδHalf hηPos :=
-    nagarajanKolter_uniform_convergence_vacuous_wall m ε δ η hm hεPos hεHalf hδPos hδHalf hηPos
-  razin_cohen_no_static_regularizer_wall :=
-    ⟨razin_cohen_rank1_loss_vanishes_norm_diverges.2.2.2.2,
-     fun R hCoercive hBounded => (no_coercive_static_regularizer_explains_rank1_limit R hCoercive hBounded).2.2⟩
-  ood_manifold_fiber_split_wall :=
-    ⟨manifoldDrift_uncoupled_ood_fiber_witness.1, manifoldDrift_uncoupled_ood_fiber_witness.2.1⟩
-  empirical_prefix_boundary hAgree hYes hNo cert hClosed :=
-    (agree_refutes_closed_cert hAgree hYes hNo cert hClosed).2.2
-  normative_param_indep_boundary ind holds fails :=
-    ind.cannot_entail holds fails
+theorem slb5_three_wall_boundary_synthesis : slb5_ThreeWallBoundarySynthesis :=
+  { nagarajan_kolter_uniform_convergence_wall := fun m ε δ η hm hεPos hεHalf hδPos hδHalf hηPos =>
+      nagarajanKolter_uniform_convergence_vacuous_wall m ε δ η hm hεPos hεHalf hδPos hδHalf hηPos
+    razin_cohen_no_static_regularizer_wall :=
+      ⟨razin_cohen_rank1_loss_vanishes_norm_diverges.2.2.2.2,
+       fun R hCoercive hBounded => (no_coercive_static_regularizer_explains_rank1_limit R hCoercive hBounded).2.2⟩
+    ood_manifold_fiber_split_wall :=
+      ⟨manifoldDrift_uncoupled_ood_fiber_witness.1, manifoldDrift_uncoupled_ood_fiber_witness.2.1⟩
+    empirical_prefix_boundary := fun hAgree hYes hNo cert hClosed =>
+      (agree_refutes_closed_cert hAgree hYes hNo cert hClosed).2.2
+    normative_param_indep_boundary := fun ind holds fails =>
+      ind.cannot_entail holds fails }
 
 end StatisticalLearningBounds.NagarajanKolterWall

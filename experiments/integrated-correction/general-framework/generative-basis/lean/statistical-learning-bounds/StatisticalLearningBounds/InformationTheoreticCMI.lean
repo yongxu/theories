@@ -132,7 +132,8 @@ theorem infoGen_abs_diff_le_sqrt_kl {α : Type*} [MeasurableSpace α]
       have hLt : (kl / (2 * (kl + 1))) * |∫ x, g x ∂μ| < |∫ x, g x ∂μ| := by
         nlinarith [hPosAbs, hHalf]
       linarith
-    simp [hZero]
+    rw [hZero]
+    positivity
   · have hσPos : 0 < σ := lt_of_le_of_ne hσ (Ne.symm hσ0)
     by_cases hklZero : kl = 0
     · have hZero : |∫ x, g x ∂μ| = 0 := by
@@ -145,24 +146,29 @@ theorem infoGen_abs_diff_le_sqrt_kl {α : Type*} [MeasurableSpace α]
             (σ ^ 2 / (2 * (σ ^ 2 + 1))) * |∫ x, g x ∂μ| := by
           dsimp only [t]
           rw [hklZero, zero_div, zero_add]
-          ring
+          field_simp
         have hHalf : σ ^ 2 / (2 * (σ ^ 2 + 1)) < 1 := by
           rw [div_lt_one (by positivity)]
           linarith [sq_nonneg σ]
         have hLt : (σ ^ 2 / (2 * (σ ^ 2 + 1))) * |∫ x, g x ∂μ| < |∫ x, g x ∂μ| := by
           nlinarith [hPosAbs, hHalf]
         linarith
-      simp [hZero, hklZero]
+      rw [hZero]
+      exact Real.sqrt_nonneg _
     · have hklPos : 0 < kl := lt_of_le_of_ne hkl0 (Ne.symm hklZero)
       let t : ℝ := Real.sqrt (2 * kl / σ ^ 2)
       have htPos : 0 < t := Real.sqrt_pos.mpr (by positivity)
       have hB := hQuadBound t htPos
       have hSqEq : (kl / t + σ ^ 2 * t / 2) ^ 2 = 2 * σ ^ 2 * kl := by
         have htSq : t ^ 2 = 2 * kl / σ ^ 2 := Real.sq_sqrt (by positivity)
-        rw [add_sq, div_pow, mul_pow, div_pow, htSq]
+        have hA : (kl / t) ^ 2 = kl ^ 2 / (2 * kl / σ ^ 2) := by
+          rw [div_pow, htSq]
+        have hB' : (σ ^ 2 * t / 2) ^ 2 = σ ^ 4 * (2 * kl / σ ^ 2) / 4 := by
+          rw [div_pow, mul_pow, htSq]
+          ring
         have hMul : 2 * (kl / t) * (σ ^ 2 * t / 2) = σ ^ 2 * kl := by
           field_simp [htPos.ne']
-        rw [hMul]
+        rw [add_sq, hA, hMul, hB']
         field_simp [hσPos.ne', hklPos.ne']
         ring
       have hRhsEq : kl / t + σ ^ 2 * t / 2 = Real.sqrt (2 * σ ^ 2 * kl) := by
@@ -240,10 +246,10 @@ theorem infoGen_empRisk_sub_risk_subgaussian {Z : Type*} [MeasurableSpace Z]
       rw [hFunEq] at hRaw
       refine hRaw.trans_eq ?_
       congr 1
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-        NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_mk]
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        NNReal.coe_mul, NNReal.coe_natCast]
+      change ((m : ℝ) * σ ^ 2) * (t / (m : ℝ)) ^ 2 / 2 = (σ ^ 2 / (m : ℝ)) * t ^ 2 / 2
       field_simp [hmPos.ne']
-      ring
   have hMeanZero : ∫ s : Fin m → Z, (risk D f - empRisk s f) ∂(draws D m) = 0 := by
     have hIntSub : Integrable (fun z => f z - risk D f) D := hSub.integrable
     have hIntF : Integrable f D := by
@@ -256,10 +262,12 @@ theorem infoGen_empRisk_sub_risk_subgaussian {Z : Type*} [MeasurableSpace Z]
       intro i
       have he := measurePreserving_eval (fun _ : Fin m => D) i
       have hMapInt : ∫ s : Fin m → Z, X (s i) ∂(draws D m) = ∫ z : Z, X z ∂D := by
-        have hEq := integral_map_of_stronglyMeasurable he.measurable
-          (measurable_const.sub hf).stronglyMeasurable
-        rw [he.map_eq] at hEq
-        exact hEq.symm
+        have hMap := integral_map (μ := draws D m) (f := X) he.measurable.aemeasurable
+          ((measurable_const :
+            Measurable (fun _ : Z => risk D f)).sub hf).stronglyMeasurable.aestronglyMeasurable
+        dsimp only [draws] at hMap
+        rw [he.map_eq] at hMap
+        exact hMap.symm
       rw [hMapInt]
       change ∫ z : Z, (risk D f - f z) ∂D = 0
       rw [integral_sub (integrable_const _) hIntF, integral_const]
@@ -286,7 +294,7 @@ theorem infoGen_xu_raginsky_mi_bound {W Z : Type*} [MeasurableSpace W] [Measurab
     (h_ac : P_WS ≪ P_WS.fst.prod P_WS.snd) (h_kl : infoGen_mutualInfo P_WS ≠ ⊤)
     (ℓ : W → Z → ℝ) (hMeas : Measurable (Function.uncurry ℓ))
     (hIntGap : Integrable (fun p : W × (Fin m → Z) => risk D (ℓ p.1) - empRisk p.2 (ℓ p.1)) P_WS)
-    {σ : ℝ} (hσ : 0 ≤ σ)
+    {σ : ℝ}
     (hSubW : ∀ w : W, HasSubgaussianMGF (fun z => ℓ w z - risk D (ℓ w))
       ⟨σ ^ 2, sq_nonneg σ⟩ D) :
     |∫ p : W × (Fin m → Z), (risk D (ℓ p.1) - empRisk p.2 (ℓ p.1)) ∂P_WS| ≤
@@ -385,8 +393,11 @@ theorem infoGen_xu_raginsky_mi_bound {W Z : Type*} [MeasurableSpace W] [Measurab
             have hMgf := (hCoord w).1.mgf_le t
             simpa [mgf, hσmSq] using hMgf
         _ = Real.exp ((⟨σm ^ 2, sq_nonneg σm⟩ : ℝ≥0) * t ^ 2 / 2) := by simp [integral_const]
+  have h_ac_prod : P_WS ≪ P_WS.fst.prod (draws D m) := by
+    rw [← hS]
+    exact h_ac
   have hDecouple := infoGen_decoupling_kl_bound P_WS P_WS.fst (draws D m)
-    (hProdEq ▸ h_ac) (by unfold infoGen_mutualInfo at h_kl; rwa [hProdEq] at h_kl)
+    h_ac_prod (by unfold infoGen_mutualInfo at h_kl; rwa [hProdEq] at h_kl)
     gap hIntGap hσm0 hSubProd
   rw [hMeanProd, sub_zero] at hDecouple
   refine hDecouple.trans_eq ?_
@@ -435,11 +446,15 @@ theorem infoGen_xu_raginsky_bounded_loss_bound {W Z : Type*} [MeasurableSpace W]
       exact abs_le.mpr ⟨by linarith [hR.1, hE.2], by linarith [hR.2, hE.1]⟩
   have hSubW : ∀ w : W, HasSubgaussianMGF (fun z => ℓ w z - risk D (ℓ w))
       ⟨(1 / 2 : ℝ) ^ 2, sq_nonneg (1 / 2 : ℝ)⟩ D := fun w => by
-    simpa [show (⟨(1 / 2 : ℝ) ^ 2, sq_nonneg (1 / 2 : ℝ)⟩ : ℝ≥0) = (1 / 4 : ℝ≥0) by ext; norm_num]
-      using centered_loss_subgaussian D (ℓ w)
-        (hMeas.comp (measurable_const.prodMk measurable_id)) (hBound w)
+    have hEqC : (⟨(1 / 2 : ℝ) ^ 2, sq_nonneg (1 / 2 : ℝ)⟩ : ℝ≥0) = (1 / 4 : ℝ≥0) := by
+      ext
+      push_cast
+      norm_num
+    rw [hEqC]
+    exact centered_loss_subgaussian D (ℓ w)
+      (hMeas.comp (measurable_const.prodMk measurable_id)) (hBound w)
   have hBoundRaw := infoGen_xu_raginsky_mi_bound D hm P_WS hS h_ac h_kl ℓ hMeas hIntGap
-    (σ := 1 / 2) (by norm_num) hSubW
+    (σ := 1 / 2) hSubW
   refine hBoundRaw.trans_eq ?_
   congr 1
   ring
@@ -451,7 +466,7 @@ noncomputable def infoGen_uniformBool : Measure Bool :=
   (1 / 2 : ℝ≥0∞) • Measure.dirac false + (1 / 2 : ℝ≥0∞) • Measure.dirac true
 
 theorem infoGen_uniformBool_isProb : IsProbabilityMeasure infoGen_uniformBool :=
-  ⟨by simp [infoGen_uniformBool, ENNReal.add_halves]⟩
+  ⟨by simp [infoGen_uniformBool, ENNReal.inv_two_add_inv_two]⟩
 
 /-- Uniform selector distribution on `Fin m → Bool`. -/
 noncomputable def infoGen_uniformBoolPi (m : ℕ) : Measure (Fin m → Bool) :=
@@ -459,10 +474,12 @@ noncomputable def infoGen_uniformBoolPi (m : ℕ) : Measure (Fin m → Bool) :=
 
 theorem infoGen_uniformBoolPi_isProb (m : ℕ) : IsProbabilityMeasure (infoGen_uniformBoolPi m) := by
   haveI := infoGen_uniformBool_isProb
+  unfold infoGen_uniformBoolPi
   exact inferInstance
 
 theorem infoGen_uniformBoolPi_singleton {m : ℕ} (u : Fin m → Bool) :
     infoGen_uniformBoolPi m {u} = (2 : ℝ≥0∞)⁻¹ ^ m := by
+  haveI := infoGen_uniformBool_isProb
   have hEq : ({u} : Set (Fin m → Bool)) = Set.univ.pi fun i => {u i} := by
     ext v
     simp [funext_iff]
@@ -564,7 +581,7 @@ theorem infoGen_klDiv_le_of_le_smul {α : Type*} [MeasurableSpace α]
           ≤ ∫⁻ x, ENNReal.ofReal (Real.exp (g x)) ∂(ENNReal.ofReal C • ν) :=
             lintegral_mono' hLe le_rfl
         _ = ENNReal.ofReal C * ∫⁻ x, ENNReal.ofReal (Real.exp (g x)) ∂ν := by
-            rw [lintegral_smul_measure]
+            rw [lintegral_smul_measure, smul_eq_mul]
     have hExpLe : ∫ x, Real.exp (g x) ∂μ ≤ C * ∫ x, Real.exp (g x) ∂ν := by
       have h1 := ofReal_integral_eq_lintegral_ofReal hExpIntμ
         (ae_of_all _ fun x => (Real.exp_pos _).le)
@@ -621,9 +638,10 @@ theorem infoGen_cmi_le_m_log_two {m : ℕ} {W Z : Type*} [MeasurableSpace W] [Me
     have hEUnion : E = ⋃ u ∈ (Finset.univ : Finset (Fin m → Bool)), ({u} : Set _) ×ˢ slice u := by
       ext ⟨u', w⟩
       simp [slice]
-    have hDisj : Set.PairwiseDisjoint (Finset.univ : Finset (Fin m → Bool))
+    have hDisj : Set.PairwiseDisjoint (↑(Finset.univ : Finset (Fin m → Bool)))
         (fun u => ({u} : Set _) ×ˢ slice u) := by
       intro u₁ _ u₂ _ hne
+      dsimp [Function.onFun]
       rw [Set.disjoint_left]
       rintro ⟨u', w⟩ ⟨h1, _⟩ ⟨h2, _⟩
       simp only [Set.mem_singleton_iff] at h1 h2
@@ -651,7 +669,7 @@ theorem infoGen_cmi_le_m_log_two {m : ℕ} {W Z : Type*} [MeasurableSpace W] [Me
       have hηVal : η zTilde (({u} : Set _) ×ˢ slice u) =
           (2 : ℝ≥0∞)⁻¹ ^ m * Kernel.snd κ zTilde (slice u) := by
         dsimp only [η, infoGen_condProdKernel]
-        rw [Kernel.prod_apply', Kernel.const_apply, infoGen_uniformBoolPi_singleton u]
+        rw [Kernel.prod_apply, Measure.prod_prod, Kernel.const_apply, infoGen_uniformBoolPi_singleton u]
       rw [hηVal, ← mul_assoc, ← mul_pow,
         ENNReal.mul_inv_cancel (by positivity) (by simp), one_pow, one_mul]
       exact hLeSnd
@@ -677,7 +695,7 @@ theorem infoGen_cmi_le_m_log_two {m : ℕ} {W Z : Type*} [MeasurableSpace W] [Me
           exact hPointLe zTilde (Prod.mk zTilde ⁻¹' E') (hE'Meas.preimage measurable_prodMk_left)
       _ = (2 : ℝ≥0∞) ^ m *
             ∫⁻ zTilde, η zTilde (Prod.mk zTilde ⁻¹' E') ∂(infoGen_supersample D m) :=
-          lintegral_const_mul _ (Kernel.measurable_kernel_prodMk_left hE'Meas _)
+          lintegral_const_mul _ (Kernel.measurable_kernel_prodMk_left hE'Meas)
       _ = (2 : ℝ≥0∞) ^ m * (infoGen_supersample D m ⊗ₘ η) E' := by
           rw [Measure.compProd_apply hE'Meas]
       _ = (2 : ℝ≥0∞) ^ m * (infoGen_supersample D m ⊗ₘ η) E := by
@@ -700,7 +718,9 @@ noncomputable def infoGen_trainGhostEquiv {m : ℕ} {Z : Type*} [MeasurableSpace
     dsimp only [infoGen_selectTrain, infoGen_selectGhost]
     cases (u i) <;> cases b <;> rfl
   right_inv p := by
-    ext i <;> simp [infoGen_selectTrain, infoGen_selectGhost, Bool.not_ne_self]
+    apply Prod.ext <;>
+      · funext i
+        cases (u i) <;> simp [infoGen_selectTrain, infoGen_selectGhost]
   measurable_toFun :=
     (infoGen_selectTrain_measurable.comp (measurable_id.prodMk measurable_const)).prodMk
       (infoGen_selectGhost_measurable.comp (measurable_id.prodMk measurable_const))
@@ -710,10 +730,8 @@ noncomputable def infoGen_trainGhostEquiv {m : ℕ} {Z : Type*} [MeasurableSpace
     rw [measurable_pi_iff]
     intro b
     by_cases hb : b = u i
-    · simp only [hb, ↓reduceIte]
-      exact (measurable_pi_apply i).comp measurable_fst
-    · simp only [hb, ↓reduceIte]
-      exact (measurable_pi_apply i).comp measurable_snd
+    · simpa [hb] using (measurable_pi_apply i).comp measurable_fst
+    · simpa [hb] using (measurable_pi_apply i).comp measurable_snd
 
 theorem infoGen_measurePreserving_train_ghost {m : ℕ} {Z : Type*} [MeasurableSpace Z]
     (D : Measure Z) [IsProbabilityMeasure D] (u : Fin m → Bool) :
@@ -728,17 +746,17 @@ theorem infoGen_measurePreserving_train_ghost {m : ℕ} {Z : Type*} [MeasurableS
       MeasurePreserving (fun f : Bool → Z => (f b, f (!b))) (Measure.pi fun _ : Bool => D)
         (D.prod D) := by
     intro b
-    let eCongr := MeasurableEquiv.piCongrLeft (fun _ : Bool => Z) (boolToFin2 b).symm
+    let eCongr := MeasurableEquiv.piCongrLeft (fun _ : Fin 2 => Z) (boolToFin2 b)
     have hmp1 : MeasurePreserving eCongr (Measure.pi fun _ : Bool => D)
         (Measure.pi fun _ : Fin 2 => D) :=
-      measurePreserving_piCongrLeft (fun _ : Bool => D) (boolToFin2 b).symm
+      measurePreserving_piCongrLeft (fun _ : Fin 2 => D) (boolToFin2 b)
     have hmp2 : MeasurePreserving (MeasurableEquiv.piFinTwo fun _ : Fin 2 => Z)
         (Measure.pi fun _ : Fin 2 => D) (D.prod D) :=
       measurePreserving_piFinTwo (fun _ : Fin 2 => D)
     have hComp := hmp2.comp hmp1
     convert hComp using 1
     funext f
-    ext <;> cases b <;> rfl
+    apply Prod.ext <;> cases b <;> rfl
   have hPi : MeasurePreserving
       (fun (zTilde : Fin m → Bool → Z) (i : Fin m) =>
         (zTilde i (u i), zTilde i (!(u i))))
@@ -832,8 +850,8 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
       let g : Bool → ℝ := fun b => ℓ w (zTilde i (!b)) - ℓ w (zTilde i b)
       have hgZero : ∫ b : Bool, g b ∂infoGen_uniformBool = 0 := by
         rw [infoGen_uniformBool, integral_add_measure
-          ((integrable_of_finite).smul_measure (by simp))
-          ((integrable_of_finite).smul_measure (by simp)),
+          ((Integrable.of_finite).smul_measure (by simp))
+          ((Integrable.of_finite).smul_measure (by simp)),
           integral_smul_measure, integral_smul_measure, integral_dirac, integral_dirac]
         simp [g]
         ring
@@ -845,7 +863,9 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
       have hgSub : HasSubgaussianMGF g 1 infoGen_uniformBool := by
         have hS0 := hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero
           (measurable_of_finite g).aemeasurable hgIcc hgZero
-        simpa [show (‖(1 : ℝ) - (-1 : ℝ)‖₊ / 2) ^ 2 = (1 : ℝ≥0) by norm_num] using hS0
+        convert hS0 using 1
+        ext
+        norm_num
       have he := measurePreserving_eval (fun _ : Fin m => infoGen_uniformBool) i
       exact HasSubgaussianMGF.of_map (X := g) (Y := Function.eval i)
         he.measurable.aemeasurable (he.map_eq.symm ▸ hgSub)
@@ -857,15 +877,15 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         fun u => (m : ℝ)⁻¹ * ∑ i : Fin m, X i u := by
       funext u
       dsimp only [Δ_SZ, empRisk, infoGen_selectGhost, infoGen_selectTrain, X]
-      rw [← Finset.sum_sub_distrib, div_eq_inv_mul, mul_comm]
-      ring_nf
+      rw [← sub_div, ← Finset.sum_sub_distrib, div_eq_inv_mul, mul_comm]
     have hSubU : HasSubgaussianMGF (fun u : Fin m → Bool => Δ_SZ (zTilde, (u, w)))
         ⟨1 / (m : ℝ), div_nonneg zero_le_one (Nat.cast_nonneg m)⟩ (infoGen_uniformBoolPi m) := by
       refine ⟨fun t => ?_, fun t => ?_⟩
       · have hFunEq : (fun u => Real.exp ((t / (m : ℝ)) * ∑ i : Fin m, X i u)) =
             fun u => Real.exp (t * Δ_SZ (zTilde, (u, w))) := by
           funext u
-          rw [hΔEq]
+          rw [show Δ_SZ (zTilde, (u, w)) = (m : ℝ)⁻¹ * ∑ i : Fin m, X i u from
+            congrFun hΔEq u]
           ring_nf
         rw [← hFunEq]
         exact hSum.integrable_exp_mul (t / (m : ℝ))
@@ -874,15 +894,16 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         have hFunEq : (fun u => Real.exp ((t / (m : ℝ)) * ∑ i : Fin m, X i u)) =
             fun u => Real.exp (t * Δ_SZ (zTilde, (u, w))) := by
           funext u
-          rw [hΔEq]
+          rw [show Δ_SZ (zTilde, (u, w)) = (m : ℝ)⁻¹ * ∑ i : Fin m, X i u from
+            congrFun hΔEq u]
           ring_nf
         rw [hFunEq] at hRaw
         refine hRaw.trans_eq ?_
         congr 1
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-          NNReal.coe_natCast, mul_one, NNReal.coe_mk]
+          NNReal.coe_natCast, mul_one]
+        change (m : ℝ) * (t / (m : ℝ)) ^ 2 / 2 = (1 / (m : ℝ)) * t ^ 2 / 2
         field_simp [hmPos.ne']
-        ring
     have hMeanU : ∫ u : Fin m → Bool, Δ_SZ (zTilde, (u, w)) ∂(infoGen_uniformBoolPi m) = 0 := by
       rw [hΔEq, integral_const_mul, integral_finsetSum Finset.univ fun i _ => (hcoord i).integrable]
       have hCoordMean : ∀ i : Fin m, ∫ u : Fin m → Bool, X i u ∂(infoGen_uniformBoolPi m) = 0 := by
@@ -890,13 +911,15 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         have he := measurePreserving_eval (fun _ : Fin m => infoGen_uniformBool) i
         have hEqMap : ∫ u : Fin m → Bool, X i u ∂(infoGen_uniformBoolPi m) =
             ∫ b : Bool, (ℓ w (zTilde i (!b)) - ℓ w (zTilde i b)) ∂infoGen_uniformBool := by
-          have h1 := integral_map_of_stronglyMeasurable he.measurable
+          have h1 := integral_map_of_stronglyMeasurable (μ := infoGen_uniformBoolPi m)
+            he.measurable
             (measurable_of_finite (fun b => ℓ w (zTilde i (!b)) - ℓ w (zTilde i b))).stronglyMeasurable
+          dsimp only [infoGen_uniformBoolPi] at h1
           rw [he.map_eq] at h1
           exact h1.symm
         rw [hEqMap, infoGen_uniformBool, integral_add_measure
-          ((integrable_of_finite).smul_measure (by simp))
-          ((integrable_of_finite).smul_measure (by simp)),
+          ((Integrable.of_finite).smul_measure (by simp))
+          ((Integrable.of_finite).smul_measure (by simp)),
           integral_smul_measure, integral_smul_measure, integral_dirac, integral_dirac]
         simp
         ring
@@ -904,7 +927,7 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
     exact ⟨hSubU, hMeanU⟩
   have hIntν : Integrable Δ_SZ ν := integrable_of_measurable_bounded hΔMeas hΔBdd
   have hMeanν : ∫ q, Δ_SZ q ∂ν = 0 := by
-    rw [MeasureTheory.integral_compProd hIntν]
+    rw [Measure.integral_compProd hIntν]
     have hInner0 : ∀ zTilde, ∫ uw, Δ_SZ (zTilde, uw) ∂(η zTilde) = 0 := by
       intro zTilde
       have hηEq : η zTilde = (infoGen_uniformBoolPi m).prod (Kernel.snd κ zTilde) := by
@@ -937,7 +960,7 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
           (C := |t| * 1) fun q => by
             rw [abs_mul]
             exact mul_le_mul_of_nonneg_left (hΔBdd q) (abs_nonneg t)
-      rw [MeasureTheory.integral_compProd hExpInt]
+      rw [Measure.integral_compProd hExpInt]
       have hInnerLe : ∀ zTilde,
           ∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde) ≤
             Real.exp ((⟨σSZ ^ 2, sq_nonneg σSZ⟩ : ℝ≥0) * t ^ 2 / 2) := by
@@ -963,11 +986,36 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
               simpa [mgf, hσSZSq] using hMgf
           _ = Real.exp ((⟨σSZ ^ 2, sq_nonneg σSZ⟩ : ℝ≥0) * t ^ 2 / 2) := by
               simp [integral_const]
+      have hOuterInt :
+          Integrable (fun zTilde => ∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde))
+            (infoGen_supersample D m) := by
+        have hOuterMeas :
+            Measurable (fun zTilde => ∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde)) :=
+          ((Real.continuous_exp.measurable.comp
+            (measurable_const.mul hΔMeas)).stronglyMeasurable.integral_kernel_prod_right'
+            (κ := η)).measurable
+        refine integrable_of_measurable_bounded hOuterMeas (C := Real.exp (|t| * 1)) fun zTilde => ?_
+        have hNN : 0 ≤ ∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde) :=
+          integral_nonneg fun _ => (Real.exp_pos _).le
+        rw [abs_of_nonneg hNN]
+        calc ∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde)
+            ≤ ∫ _uw, Real.exp (|t| * 1) ∂(η zTilde) := by
+              refine integral_mono
+                (integrable_exp_of_measurable_bounded
+                  (measurable_const.mul (hΔMeas.comp (measurable_const.prodMk measurable_id)))
+                  (C := |t| * 1) fun uw => by
+                    rw [abs_mul]
+                    exact mul_le_mul_of_nonneg_left (hΔBdd (zTilde, uw)) (abs_nonneg t))
+                (integrable_const _) fun uw => Real.exp_le_exp.mpr ?_
+              exact (le_abs_self _).trans (by
+                rw [abs_mul]
+                exact mul_le_mul_of_nonneg_left (hΔBdd (zTilde, uw)) (abs_nonneg t))
+          _ = Real.exp (|t| * 1) := by simp [integral_const]
       calc ∫ zTilde, (∫ uw, Real.exp (t * Δ_SZ (zTilde, uw)) ∂(η zTilde))
               ∂(infoGen_supersample D m)
           ≤ ∫ _zTilde, Real.exp ((⟨σSZ ^ 2, sq_nonneg σSZ⟩ : ℝ≥0) * t ^ 2 / 2)
               ∂(infoGen_supersample D m) :=
-            integral_mono hExpInt.integral_prod_left (integrable_const _) hInnerLe
+            integral_mono hOuterInt (integrable_const _) hInnerLe
         _ = Real.exp ((⟨σSZ ^ 2, sq_nonneg σSZ⟩ : ℝ≥0) * t ^ 2 / 2) := by
             simp [integral_const]
   have hDecouple := infoGen_abs_diff_le_sqrt_kl μ ν hAC hKLNeTop Δ_SZ hIntμ hσSZ0 hSubν
@@ -1003,7 +1051,7 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
   have hMeanEq :
       ∫ q, Δ_SZ q ∂μ =
         ∫ p : (Fin m → Z) × W, (risk D (ℓ p.2) - empRisk p.1 (ℓ p.2)) ∂((draws D m) ⊗ₘ Alg) := by
-    rw [MeasureTheory.integral_compProd hIntμ]
+    rw [Measure.integral_compProd hIntμ]
     have hStep1 : ∀ zTilde,
         ∫ uw, Δ_SZ (zTilde, uw) ∂(κ zTilde) =
           ∫ u : Fin m → Bool,
@@ -1027,18 +1075,21 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
       refine Finset.sum_congr rfl fun u _ => ?_
       rw [measureReal_def, infoGen_uniformBoolPi_singleton u, ENNReal.toReal_pow,
         ENNReal.toReal_inv, ENNReal.toReal_ofNat, inv_pow, smul_eq_mul]
+    change ∫ zTilde, (∫ u : Fin m → Bool, gU zTilde u ∂(infoGen_uniformBoolPi m))
+        ∂(infoGen_supersample D m) = _
     simp_rw [hFintype]
     have hgUMeas : ∀ u : Fin m → Bool, Measurable (fun zTilde => gU zTilde u) := fun u => by
       have hMeasPair : Measurable (fun p : (Fin m → Bool → Z) × W => Δ_SZ (p.1, (u, p.2))) :=
         hΔMeas.comp (measurable_fst.prodMk (measurable_const.prodMk measurable_snd))
-      have hK := Alg.comap (fun zTilde => infoGen_selectTrain zTilde u)
+      let hK := Alg.comap (fun zTilde => infoGen_selectTrain zTilde u)
         (infoGen_selectTrain_measurable.comp (measurable_id.prodMk measurable_const))
-      exact (hMeasPair.stronglyMeasurable.integral_kernel (κ := hK)).measurable
+      exact (hMeasPair.stronglyMeasurable.integral_kernel_prod_right' (κ := hK)).measurable
     have hgUBdd : ∀ u zTilde, |gU zTilde u| ≤ 1 := fun u zTilde => by
       dsimp only [gU]
       calc |∫ w, Δ_SZ (zTilde, (u, w)) ∂(Alg (infoGen_selectTrain zTilde u))|
           ≤ ∫ w, |Δ_SZ (zTilde, (u, w))| ∂(Alg (infoGen_selectTrain zTilde u)) := by
-            simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm _
+            simpa only [Real.norm_eq_abs] using
+              norm_integral_le_integral_norm (fun w => Δ_SZ (zTilde, (u, w)))
         _ ≤ ∫ _w, (1 : ℝ) ∂(Alg (infoGen_selectTrain zTilde u)) :=
             integral_mono (integrable_of_measurable_bounded
               (hΔMeas.comp (measurable_const.prodMk (measurable_const.prodMk measurable_id)))
@@ -1079,10 +1130,28 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
                 ((measurable_pi_apply i).comp (measurable_fst.comp measurable_fst)))).div_const
               (m : ℝ)
           exact hA.sub hB
-        exact (hEmp2Meas.stronglyMeasurable.integral_kernel
+        exact (hEmp2Meas.stronglyMeasurable.integral_kernel_prod_right'
           (κ := Alg.comap Prod.fst measurable_fst)).measurable
+      have hEmpIcc : ∀ (s : Fin m → Z) (w : W), empRisk s (ℓ w) ∈ Set.Icc (0 : ℝ) 1 := fun s w => by
+        unfold empRisk
+        refine ⟨div_nonneg (Finset.sum_nonneg fun i _ => (hBound _ _).1) hmPos.le, ?_⟩
+        rw [div_le_one hmPos]
+        calc ∑ i : Fin m, ℓ w (s i) ≤ ∑ _i : Fin m, (1 : ℝ) :=
+              Finset.sum_le_sum fun i _ => (hBound _ _).2
+          _ = (m : ℝ) := by simp
       have hFBdd : ∀ p, |F p| ≤ 1 := fun p => by
-        simpa [F, e] using hgUBdd u (e.symm p)
+        dsimp only [F]
+        calc |∫ w, (empRisk p.2 (ℓ w) - empRisk p.1 (ℓ w)) ∂(Alg p.1)|
+            ≤ ∫ w, |empRisk p.2 (ℓ w) - empRisk p.1 (ℓ w)| ∂(Alg p.1) := by
+              simpa only [Real.norm_eq_abs] using
+                norm_integral_le_integral_norm (fun w => empRisk p.2 (ℓ w) - empRisk p.1 (ℓ w))
+          _ ≤ ∫ _w, (1 : ℝ) ∂(Alg p.1) := by
+              refine integral_mono_of_nonneg (ae_of_all _ fun _ => abs_nonneg _)
+                (integrable_const _) (ae_of_all _ fun w => ?_)
+              have hE1 := hEmpIcc p.2 w
+              have hE2 := hEmpIcc p.1 w
+              exact abs_le.mpr ⟨by linarith [hE1.1, hE2.2], by linarith [hE1.2, hE2.1]⟩
+          _ = 1 := by simp
       have hFInt : Integrable F ((draws D m).prod (draws D m)) :=
         integrable_of_measurable_bounded hFMeas hFBdd
       rw [integral_prod F hFInt]
@@ -1092,7 +1161,6 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         intro sTrain
         let H : (Fin m → Z) × W → ℝ := fun sw => empRisk sw.1 (ℓ sw.2) - empRisk sTrain (ℓ sw.2)
         have hHMeas : Measurable H := by
-          unfold empRisk
           have hA : Measurable (fun sw : (Fin m → Z) × W => empRisk sw.1 (ℓ sw.2)) :=
             (Finset.measurable_fun_sum Finset.univ fun i _ =>
               hMeas.comp (measurable_snd.prodMk ((measurable_pi_apply i).comp measurable_fst))).div_const
@@ -1129,10 +1197,13 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         have hEmpRiskMean : ∫ sGhost : Fin m → Z, empRisk sGhost (ℓ w) ∂(draws D m) =
             risk D (ℓ w) := by
           have hWSub := infoGen_empRisk_sub_risk_subgaussian D hm (ℓ w)
-            (hMeas.comp (measurable_const.prodMk measurable_id)) (σ := 1 / 2)
-            (by
-              simpa [show (⟨(1 / 2 : ℝ) ^ 2, sq_nonneg (1 / 2 : ℝ)⟩ : ℝ≥0) = (1 / 4 : ℝ≥0) by
-                ext; norm_num] using centered_loss_subgaussian D (ℓ w)
+            (hMeas.comp (measurable_const.prodMk measurable_id)) (σ := 1 / 2) (by
+              have hEqC : (⟨(1 / 2 : ℝ) ^ 2, sq_nonneg (1 / 2 : ℝ)⟩ : ℝ≥0) = (1 / 4 : ℝ≥0) := by
+                ext
+                push_cast
+                norm_num
+              rw [hEqC]
+              exact centered_loss_subgaussian D (ℓ w)
                 (hMeas.comp (measurable_const.prodMk measurable_id)) (hBound w))
           have hZero := hWSub.2
           have hIntEmp : Integrable (fun sGhost => empRisk sGhost (ℓ w)) (draws D m) :=
@@ -1170,7 +1241,7 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
         rw [integral_sub hIntE (integrable_const _), hEmpRiskMean, integral_const]
         simp
       simp_rw [hInner]
-      exact (MeasureTheory.integral_compProd hIntAlg).symm
+      exact (Measure.integral_compProd hIntAlg).symm
     simp_rw [hPerU]
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin, Fintype.card_bool,
       nsmul_eq_mul, ← mul_assoc]
@@ -1180,8 +1251,9 @@ theorem infoGen_steinke_zakynthinou_cmi_bound {m : ℕ} (hm : 1 ≤ m) {W Z : Ty
   refine ⟨hDecouple.trans_eq ?_, hCMIBound.1⟩
   congr 1
   change 2 * σSZ ^ 2 * (klDiv μ ν).toReal = 2 / (m : ℝ) * (infoGen_cmi Alg D).toReal
+  dsimp only [μ, ν, κ, η, infoGen_cmi]
   rw [hσSZSq]
-  rfl
+  ring
 
 /-! ## 4. Deterministic Injective Learner MI vs. CMI Separation Wall -/
 
@@ -1248,7 +1320,8 @@ theorem infoGen_deterministic_mi_infinite_cmi_finite_wall : infoGen_MICMISeparat
     simp
   have hSndEq : P_SW.snd = D := by
     dsimp only [P_SW]
-    rw [Measure.snd_compProd, Measure.deterministic_comp_eq_map (measurable_pi_apply 0)]
+    rw [Measure.snd_compProd,
+      Measure.deterministic_comp_eq_map (μ := draws D 1) (measurable_pi_apply 0)]
     exact (measurePreserving_eval (fun _ : Fin 1 => D) 0).map_eq
   have hNoAtoms : NoAtoms D := noAtoms_gaussianReal one_ne_zero
   have hProdDiag : (P_SW.fst.prod P_SW.snd) diag = 0 := by

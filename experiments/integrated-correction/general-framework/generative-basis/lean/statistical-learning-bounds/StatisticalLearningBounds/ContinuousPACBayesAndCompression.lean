@@ -1,5 +1,6 @@
 import InfiniteDimOperational.MeasureDonskerVaradhan
 import InfiniteDimOperational.HighDimProbAndSmoothing
+import Mathlib.InformationTheory.KullbackLeibler.ChainRule
 import StatisticalLearningBounds.PACBayes
 import StatisticalLearningBounds.FlatnessStability
 import Mathlib.Tactic
@@ -132,7 +133,9 @@ theorem contPacBayes_catoni_high_prob {W Z : Type*} [MeasurableSpace W] [Measura
     ext s
     simp only [goodSet, Set.mem_setOf_eq]
     have hExpπ : Integrable (fun w => Real.exp (lam * Δ s w)) π :=
-      integrable_exp_of_measurable_bounded (hΔMeas s) (hΔBdd s)
+      integrable_exp_of_measurable_bounded ((hΔMeas s).const_mul lam) (C := lam) fun w => by
+        rw [abs_mul, abs_of_pos hlam]
+        exact mul_le_of_le_one_right hlam.le (hΔBdd s w)
     have hZPos : 0 < Zfn s := integral_exp_pos hExpπ
     have hLogThresh : Real.log thresh = Real.log (1 / δ) + lam ^ 2 / (8 * (m : ℝ)) := by
       dsimp only [thresh]
@@ -250,18 +253,23 @@ theorem contPacBayes_catoni_high_prob {W Z : Type*} [MeasurableSpace W] [Measura
 theorem contPacBayes_klDiv_map_equiv {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
     (e : α ≃ᵐ β) (μ ν : Measure α) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] :
     klDiv (μ.map e) (ν.map e) = klDiv μ ν := by
-  have hMapEq : ∀ (ρ : Measure α), Kernel.deterministic e.measurable ∘ₘ ρ = ρ.map e := fun ρ =>
-    Measure.deterministic_comp_eq_map e.measurable
+  haveI : IsProbabilityMeasure (μ.map e) :=
+    Measure.isProbabilityMeasure_map e.measurable.aemeasurable
+  haveI : IsProbabilityMeasure (ν.map e) :=
+    Measure.isProbabilityMeasure_map e.measurable.aemeasurable
+  have hMapEq : ∀ (ρ : Measure α),
+      Kernel.deterministic (e : α → β) e.measurable ∘ₘ ρ = ρ.map e := fun ρ =>
+    Measure.deterministic_comp_eq_map (μ := ρ) e.measurable
   have hSymmEq : ∀ (ρ : Measure α),
-      Kernel.deterministic e.symm.measurable ∘ₘ (ρ.map e) = ρ := fun ρ => by
-    rw [Measure.deterministic_comp_eq_map e.symm.measurable,
+      Kernel.deterministic (e.symm : β → α) e.symm.measurable ∘ₘ (ρ.map e) = ρ := fun ρ => by
+    rw [Measure.deterministic_comp_eq_map (μ := ρ.map e) e.symm.measurable,
       Measure.map_map e.symm.measurable e.measurable]
     simp
   apply le_antisymm
   · rw [← hMapEq μ, ← hMapEq ν]
-    exact measure_klDiv_markovKernel_dpi (Kernel.deterministic e.measurable) μ ν
-  · have hBack := measure_klDiv_markovKernel_dpi (Kernel.deterministic e.symm.measurable)
-      (μ.map e) (ν.map e)
+    exact measure_klDiv_markovKernel_dpi (Kernel.deterministic (e : α → β) e.measurable) μ ν
+  · have hBack := measure_klDiv_markovKernel_dpi
+      (Kernel.deterministic (e.symm : β → α) e.symm.measurable) (μ.map e) (ν.map e)
     rwa [hSymmEq μ, hSymmEq ν] at hBack
 
 /-- Product-measure KL tensorization for arbitrary probability measures:
@@ -271,12 +279,14 @@ theorem contPacBayes_klDiv_prod {α β : Type*} [MeasurableSpace α] [Measurable
     [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     [IsProbabilityMeasure μ'] [IsProbabilityMeasure ν'] :
     klDiv (μ.prod μ') (ν.prod ν') = klDiv μ ν + klDiv μ' ν' := by
-  rw [← Measure.compProd_const, ← Measure.compProd_const, klDiv_compProd_eq_add,
-    Measure.compProd_const, Measure.compProd_const]
+  rw [← Measure.compProd_const (μ := μ) (ν := μ'), ← Measure.compProd_const (μ := ν) (ν := ν'),
+    klDiv_compProd_eq_add, Measure.compProd_const, Measure.compProd_const]
   congr 1
   rw [← contPacBayes_klDiv_map_equiv (MeasurableEquiv.prodComm) (μ.prod μ') (μ.prod ν')]
-  simp only [MeasurableEquiv.coe_prodComm, Measure.prod_swap]
-  rw [← Measure.compProd_const, ← Measure.compProd_const, klDiv_compProd_left]
+  change klDiv ((μ.prod μ').map Prod.swap) ((μ.prod ν').map Prod.swap) = klDiv μ' ν'
+  rw [Measure.prod_swap, Measure.prod_swap,
+    ← Measure.compProd_const (μ := μ') (ν := μ), ← Measure.compProd_const (μ := ν') (ν := μ),
+    klDiv_compProd_left]
 
 /-- Finite product `Measure.pi` KL tensorization across `Fin d`:
 `klDiv (Measure.pi μs) (Measure.pi νs) = ∑ i : Fin d, klDiv (μs i) (νs i)`. -/
@@ -305,10 +315,11 @@ theorem contPacBayes_klDiv_pi :
     change klDiv ((Measure.pi μs).map e) ((Measure.pi νs).map e) =
       ∑ i : Fin (d + 1), klDiv (μs i) (νs i)
     rw [hmp1.map_eq, hmp2.map_eq, contPacBayes_klDiv_prod]
-    have hIH := contPacBayes_klDiv_pi d (fun j : Fin d => X j.succ)
-      (fun j => μs j.succ) (fun j => νs j.succ)
-    rw [hIH, Fin.sum_univ_succ]
-    rfl
+    have hIH := contPacBayes_klDiv_pi d (fun j : Fin d => X (Fin.succAbove 0 j))
+      (fun j => μs (Fin.succAbove 0 j)) (fun j => νs (Fin.succAbove 0 j))
+    rw [hIH]
+    simp only [Fin.succAbove_zero]
+    exact (Fin.sum_univ_succ fun i => klDiv (μs i) (νs i)).symm
 
 /-- Exact 1D Gaussian KL divergence between `gaussianReal m₁ v₁` and `gaussianReal m₂ v₂`
 for positive variances `v₁ ≠ 0`, `v₂ ≠ 0`. -/
@@ -396,17 +407,44 @@ theorem contPacBayes_klDiv_gaussianReal (m₁ m₂ : ℝ) {v₁ v₂ : ℝ≥0}
     simpa using hv
   have hSq2Int :
       ∫ x : ℝ, (x - m₂) ^ 2 ∂(gaussianReal m₁ v₁) = (v₁ : ℝ) + (m₁ - m₂) ^ 2 := by
-    have hExpand : (fun x : ℝ => (x - m₂) ^ 2) =
-        fun x => (x - m₁) ^ 2 + (2 * (m₁ - m₂)) * (x - m₁) + (m₁ - m₂) ^ 2 := by
-      funext x; ring
-    rw [hExpand, integral_add (hIntSq1.add (hIntXm1.const_mul _)) (integrable_const _),
-      integral_add hIntSq1 (hIntXm1.const_mul _), integral_const_mul, hMeanXm1, hVar, integral_const]
+    have hIntEq :
+        ∫ x : ℝ, (x - m₂) ^ 2 ∂(gaussianReal m₁ v₁) =
+          ∫ x : ℝ, (((x - m₁) ^ 2 + (2 * (m₁ - m₂)) * (x - m₁)) + (m₁ - m₂) ^ 2)
+            ∂(gaussianReal m₁ v₁) := by
+      congr 1
+      funext x
+      ring
+    have hA1 := integral_add (hIntSq1.add (hIntXm1.const_mul (2 * (m₁ - m₂))))
+      (integrable_const ((m₁ - m₂) ^ 2))
+    have hA2 := integral_add hIntSq1 (hIntXm1.const_mul (2 * (m₁ - m₂)))
+    have hSum :
+        ∫ x : ℝ, (((x - m₁) ^ 2 + (2 * (m₁ - m₂)) * (x - m₁)) + (m₁ - m₂) ^ 2)
+          ∂(gaussianReal m₁ v₁) =
+        ((∫ x : ℝ, (x - m₁) ^ 2 ∂(gaussianReal m₁ v₁)) +
+          ∫ x : ℝ, (2 * (m₁ - m₂)) * (x - m₁) ∂(gaussianReal m₁ v₁)) +
+          ∫ _x : ℝ, (m₁ - m₂) ^ 2 ∂(gaussianReal m₁ v₁) :=
+      hA1.trans (congrArg (· + ∫ _x : ℝ, (m₁ - m₂) ^ 2 ∂(gaussianReal m₁ v₁)) hA2)
+    rw [hIntEq, hSum, integral_const_mul, hMeanXm1, hVar, integral_const]
     simp
   refine ⟨hKLNeTop, ?_⟩
-  rw [toReal_klDiv_of_measure_eq h12 (by simp), integral_congr_ae hllrAe,
-    integral_add ((integrable_const _).sub (hIntSq1.div_const _)) (hIntSq2.div_const _),
-    integral_sub (integrable_const _) (hIntSq1.div_const _),
-    integral_div, integral_div, integral_const, hVar, hSq2Int]
+  rw [toReal_klDiv_of_measure_eq h12 (by simp), integral_congr_ae hllrAe]
+  have hSplit1 := integral_add
+    ((integrable_const ((1 / 2 : ℝ) * Real.log ((v₂ : ℝ) / (v₁ : ℝ)))).sub
+      (hIntSq1.div_const (2 * (v₁ : ℝ))))
+    (hIntSq2.div_const (2 * (v₂ : ℝ)))
+  have hSplit2 := integral_sub
+    (integrable_const ((1 / 2 : ℝ) * Real.log ((v₂ : ℝ) / (v₁ : ℝ))))
+    (hIntSq1.div_const (2 * (v₁ : ℝ)))
+  have hSplit :
+      ∫ x : ℝ,
+        ((1 / 2 : ℝ) * Real.log ((v₂ : ℝ) / (v₁ : ℝ)) -
+          (x - m₁) ^ 2 / (2 * (v₁ : ℝ)) + (x - m₂) ^ 2 / (2 * (v₂ : ℝ))) ∂(gaussianReal m₁ v₁) =
+        (∫ _x : ℝ, (1 / 2 : ℝ) * Real.log ((v₂ : ℝ) / (v₁ : ℝ)) ∂(gaussianReal m₁ v₁)) -
+          (∫ x : ℝ, (x - m₁) ^ 2 / (2 * (v₁ : ℝ)) ∂(gaussianReal m₁ v₁)) +
+          ∫ x : ℝ, (x - m₂) ^ 2 / (2 * (v₂ : ℝ)) ∂(gaussianReal m₁ v₁) :=
+    hSplit1.trans (congrArg (· + ∫ x : ℝ, (x - m₂) ^ 2 / (2 * (v₂ : ℝ)) ∂(gaussianReal m₁ v₁))
+      hSplit2)
+  rw [hSplit, integral_const, integral_div, integral_div, hVar, hSq2Int]
   simp only [probReal_univ, smul_eq_mul, one_mul]
   field_simp [hv₁Pos.ne', hv₂Pos.ne']
   ring
@@ -425,7 +463,9 @@ theorem contPacBayes_gaussian_kl_closed_form {d : ℕ} (w w₀ : Fin d → ℝ) 
   intro v q p
   have hvNe : v ≠ 0 := by
     intro h0
-    have hVal : σ ^ 2 = 0 := congrArg NNReal.coe h0
+    have hVal : σ ^ 2 = 0 := by
+      have hv0 : (v : ℝ) = (0 : ℝ) := by simp [h0]
+      exact hv0
     exact (sq_pos_of_pos hσ).ne' hVal
   have h1D : ∀ i : Fin d,
       klDiv (gaussianReal (w i) v) (gaussianReal (w₀ i) v) =
@@ -456,6 +496,7 @@ theorem contPacBayes_gaussian_kl_closed_form {d : ℕ} (w w₀ : Fin d → ℝ) 
 
 /-- `k`-layer feedforward network evaluation with layer operators `W l` and activations `φ l`. -/
 noncomputable def contPacBayes_feedforward {E : ℕ → Type*}
+    [∀ l, NormedAddCommGroup (E l)] [∀ l, NormedSpace ℝ (E l)]
     (φ : (l : ℕ) → E (l + 1) → E (l + 1))
     (W : (l : ℕ) → (E l →L[ℝ] E (l + 1))) :
     (k : ℕ) → E 0 → E k
@@ -583,7 +624,8 @@ theorem contPacBayes_deep_layer_perturbation_bound {E : ℕ → Type*}
       ∏ l ∈ Finset.range L, (1 + u l / s l) ≤ Real.exp (∑ l ∈ Finset.range L, u l / s l) := by
     calc ∏ l ∈ Finset.range L, (1 + u l / s l)
         ≤ ∏ l ∈ Finset.range L, Real.exp (u l / s l) := by
-          refine Finset.prod_le_prod (fun l _ => by positivity) fun l _ => ?_
+          refine Finset.prod_le_prod (fun l _ => add_nonneg zero_le_one
+            (div_nonneg (hu0 l) (hsPos l).le)) fun l _ => ?_
           linarith [Real.add_one_le_exp (u l / s l)]
       _ = Real.exp (∑ l ∈ Finset.range L, u l / s l) := (Real.exp_sum _ _).symm
   let t : ℝ := ∑ l ∈ Finset.range L, u l / s l
@@ -696,9 +738,9 @@ theorem contPacBayes_feedforward_continuous {D : ℕ} (dims : ℕ → ℕ)
             p.1 (coord k i j) *
               (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord p.1) k p.2) j))
       refine (PiLp.continuous_toLp 2 (fun _ : Fin (dims (k + 1)) => ℝ)).comp ?_
-      refine continuous_pi fun i => continuous_finset_sum Finset.univ fun j _ => ?_
+      refine continuous_pi fun i => continuous_finsetSum Finset.univ fun j _ => ?_
       exact ((continuous_apply (coord k i j)).comp continuous_fst).mul
-        ((PiLp.continuous_apply j).comp hIH)
+        ((continuous_apply j).comp ((PiLp.continuous_ofLp 2 (fun _ : Fin (dims k) => ℝ)).comp hIH))
     exact hPhiCont.comp hMatCont
 
 /-- Zero-one classification loss induced by a margin function `marginOf`. -/
@@ -719,54 +761,439 @@ noncomputable def contPacBayes_marginLoss {D : ℕ} {Y : Type*} (dims : ℕ → 
   if marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2 ≤ γ
   then 1 else 0
 
-theorem contPacBayes_gaussian_cube_tail {D : ℕ} {σ t : ℝ} (hσ : 0 < σ) (ht : 0 ≤ t) :
-    let v : ℝ≥0 := ⟨σ ^ 2, sq_nonneg σ⟩
-    let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
-    Q0.real {u : Fin D → ℝ | ∀ k : Fin D, |u k| ≤ t}ᶜ ≤
-      2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
-  intro v Q0
+theorem contPacBayes_gaussian_cube_coord_tail {D : ℕ} (v : ℝ≥0) {t : ℝ} (ht : 0 ≤ t)
+    (k : Fin D) :
+    (Measure.pi fun _ : Fin D => gaussianReal 0 v).real
+        ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t}) ≤
+      2 * Real.exp (-t ^ 2 / (2 * (v : ℝ))) := by
+  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
+  have he := measurePreserving_eval (fun _ : Fin D => gaussianReal 0 v) k
+  have hUp : Q0 {u : Fin D → ℝ | t ≤ u k} ≤
+      ENNReal.ofReal (Real.exp (-t ^ 2 / (2 * (v : ℝ)))) := by
+    have hMap : Q0.map (Function.eval k) = gaussianReal 0 v := he.map_eq
+    have hPre : {u : Fin D → ℝ | t ≤ u k} = Function.eval k ⁻¹' Set.Ici t := rfl
+    rw [hPre, ← Measure.map_apply he.measurable measurableSet_Ici, hMap]
+    exact gaussianReal_upper_tail_le v ht
+  have hLo : Q0 {u : Fin D → ℝ | u k ≤ -t} ≤
+      ENNReal.ofReal (Real.exp (-t ^ 2 / (2 * (v : ℝ)))) := by
+    have hMap : Q0.map (Function.eval k) = gaussianReal 0 v := he.map_eq
+    have hPre : {u : Fin D → ℝ | u k ≤ -t} = Function.eval k ⁻¹' Set.Iic (-t) := rfl
+    rw [hPre, ← Measure.map_apply he.measurable measurableSet_Iic, hMap]
+    exact gaussianReal_lower_tail_le v ht
+  have hUpR : Q0.real {u : Fin D → ℝ | t ≤ u k} ≤ Real.exp (-t ^ 2 / (2 * (v : ℝ))) := by
+    rw [measureReal_def]
+    exact ENNReal.toReal_le_of_le_ofReal (Real.exp_pos _).le hUp
+  have hLoR : Q0.real {u : Fin D → ℝ | u k ≤ -t} ≤ Real.exp (-t ^ 2 / (2 * (v : ℝ))) := by
+    rw [measureReal_def]
+    exact ENNReal.toReal_le_of_le_ofReal (Real.exp_pos _).le hLo
+  calc Q0.real ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t})
+      ≤ Q0.real {u : Fin D → ℝ | t ≤ u k} + Q0.real {u : Fin D → ℝ | u k ≤ -t} :=
+        measureReal_union_le _ _
+    _ ≤ Real.exp (-t ^ 2 / (2 * (v : ℝ))) + Real.exp (-t ^ 2 / (2 * (v : ℝ))) :=
+        add_le_add hUpR hLoR
+    _ = 2 * Real.exp (-t ^ 2 / (2 * (v : ℝ))) := (two_mul _).symm
+
+theorem contPacBayes_gaussian_cube_tail_of_nnreal {D : ℕ} (v : ℝ≥0) {t : ℝ} (ht : 0 ≤ t) :
+    (Measure.pi fun _ : Fin D => gaussianReal 0 v).real
+        {u : Fin D → ℝ | ∀ k : Fin D, |u k| ≤ t}ᶜ ≤
+      2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * (v : ℝ))) := by
+  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
   let E : Set (Fin D → ℝ) := {u : Fin D → ℝ | ∀ k : Fin D, |u k| ≤ t}
   have hSub : Eᶜ ⊆ ⋃ k : Fin D, ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t}) := by
     intro u hu
-    rw [Set.mem_compl_iff] at hu
-    change ¬ ∀ k : Fin D, |u k| ≤ t at hu
-    push Not at hu
-    obtain ⟨k, hk⟩ := hu
+    obtain ⟨k, hk⟩ := not_forall.mp hu
     refine Set.mem_iUnion.mpr ⟨k, ?_⟩
-    rcases le_abs.mp hk.le with hPos | hNeg
+    rcases le_abs.mp (lt_of_not_ge hk).le with hPos | hNeg
     · exact Or.inl hPos
-    · exact Or.inr (by change u k ≤ -t; linarith)
-  have hCoord : ∀ k : Fin D,
-      Q0.real ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t}) ≤
-        2 * Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
-    intro k
-    have he := measurePreserving_eval (fun _ : Fin D => gaussianReal 0 v) k
-    have hUp : Q0 {u : Fin D → ℝ | t ≤ u k} ≤ ENNReal.ofReal (Real.exp (-t ^ 2 / (2 * σ ^ 2))) := by
-      have hPre : Function.eval k ⁻¹' {z : ℝ | t ≤ z} = {u : Fin D → ℝ | t ≤ u k} := rfl
-      rw [← hPre, ← Measure.map_apply he.measurable measurableSet_Ici, he.map_eq]
-      exact gaussianReal_upper_tail_le v ht
-    have hLo : Q0 {u : Fin D → ℝ | u k ≤ -t} ≤ ENNReal.ofReal (Real.exp (-t ^ 2 / (2 * σ ^ 2))) := by
-      have hPre : Function.eval k ⁻¹' {z : ℝ | z ≤ -t} = {u : Fin D → ℝ | u k ≤ -t} := rfl
-      rw [← hPre, ← Measure.map_apply he.measurable measurableSet_Iic, he.map_eq]
-      exact gaussianReal_lower_tail_le v ht
-    have hUpR : Q0.real {u : Fin D → ℝ | t ≤ u k} ≤ Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
-      rw [measureReal_def]
-      exact ENNReal.toReal_le_of_le_ofReal (Real.exp_pos _).le hUp
-    have hLoR : Q0.real {u : Fin D → ℝ | u k ≤ -t} ≤ Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
-      rw [measureReal_def]
-      exact ENNReal.toReal_le_of_le_ofReal (Real.exp_pos _).le hLo
-    exact (measureReal_union_le _ _).trans (by linarith)
+    · exact Or.inr (le_neg.mp hNeg)
   calc Q0.real Eᶜ
       ≤ Q0.real (⋃ k : Fin D, ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t})) :=
-        measureReal_mono hSub (measure_ne_top _ _)
-    _ ≤ ∑ k ∈ (Finset.univ : Finset (Fin D)),
+        measureReal_mono hSub (measure_ne_top Q0 _)
+    _ ≤ ∑ k : Fin D,
           Q0.real ({u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t}) :=
-        measureReal_biUnion_finset_le Finset.univ _
-    _ ≤ ∑ _k ∈ (Finset.univ : Finset (Fin D)), 2 * Real.exp (-t ^ 2 / (2 * σ ^ 2)) :=
-        Finset.sum_le_sum fun k _ => hCoord k
-    _ = 2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
-        simp [Finset.sum_const, nsmul_eq_mul]
+        measureReal_iUnion_fintype_le
+          (fun k : Fin D => {u : Fin D → ℝ | t ≤ u k} ∪ {u : Fin D → ℝ | u k ≤ -t})
+    _ ≤ ∑ _k : Fin D, 2 * Real.exp (-t ^ 2 / (2 * (v : ℝ))) :=
+        Finset.sum_le_sum fun k _ => contPacBayes_gaussian_cube_coord_tail v ht k
+    _ = 2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * (v : ℝ))) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
+
+theorem contPacBayes_gaussian_cube_tail {D : ℕ} {σ t : ℝ} (ht : 0 ≤ t) :
+    (Measure.pi fun _ : Fin D => gaussianReal 0 ⟨σ ^ 2, sq_nonneg σ⟩).real
+        {u : Fin D → ℝ | ∀ k : Fin D, |u k| ≤ t}ᶜ ≤
+      2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) :=
+  contPacBayes_gaussian_cube_tail_of_nnreal ⟨σ ^ 2, sq_nonneg σ⟩ ht
+
+theorem contPacBayes_spectral_pert_margin_le {D L : ℕ} {Y : Type*}
+    (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (hLip : ∀ l y₁ y₂, ‖φ l y₁ - φ l y₂‖ ≤ ‖y₁ - y₂‖)
+    (hZero : ∀ l, φ l 0 = 0)
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (hMarginLip : ∀ y₁ y₂ lab, |marginOf y₁ lab - marginOf y₂ lab| ≤ ‖y₁ - y₂‖)
+    {B_X : ℝ} (hDataBdd : ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y, ‖z.1‖ ≤ B_X)
+    (s : ℕ → ℝ) (hsPos : ∀ l, 0 < s l) {t γ : ℝ} (ht : 0 ≤ t)
+    (hRelSum : ∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l ≤ 1)
+    (hPertMargin : Real.exp 1 * B_X * (∏ l ∈ Finset.range L, s l) *
+        (∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l) ≤ γ / 2)
+    {w u : Fin D → ℝ} (hWSpec : ∀ l < L, ‖contPacBayes_layerOp dims coord w l‖ ≤ s l)
+    (hu : ∀ i : Fin D, |u i| ≤ t) (z : EuclideanSpace ℝ (Fin (dims 0)) × Y) :
+    |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+        z.2 -
+      marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+      γ / 2 := by
+  have hUOp : ∀ l < L, ‖contPacBayes_layerOp dims coord u l‖ ≤
+      Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t := by
+    intro l _
+    have hFrob := contPacBayes_matCLM_opNorm_le_frob (Matrix.of fun i j => u (coord l i j))
+    refine hFrob.trans ?_
+    have hSumSq : ∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2 ≤
+        ((dims (l + 1) : ℝ) * dims l) * t ^ 2 := by
+      calc ∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2
+          ≤ ∑ _i : Fin (dims (l + 1)), ∑ _j : Fin (dims l), t ^ 2 := by
+            refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
+            have hAbs : |u (coord l i j)| ≤ t := hu (coord l i j)
+            simpa [sq_abs] using sq_le_sq' (by linarith [abs_nonneg (u (coord l i j))]) hAbs
+        _ = ((dims (l + 1) : ℝ) * dims l) * t ^ 2 := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+            simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+            ring
+    calc Real.sqrt (∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2)
+        ≤ Real.sqrt (((dims (l + 1) : ℝ) * dims l) * t ^ 2) := Real.sqrt_le_sqrt hSumSq
+      _ = Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t := by
+          rw [Real.sqrt_mul (by positivity), Real.sqrt_sq ht]
+  have hLayerEq : (fun l => contPacBayes_layerOp dims coord w l + contPacBayes_layerOp dims coord u l) =
+      contPacBayes_layerOp dims coord (fun k => w k + u k) := by
+    funext l
+    exact (contPacBayes_layerOp_add dims coord w u l).symm
+  have hNetPert := contPacBayes_deep_layer_perturbation_bound φ hLip hZero
+    (contPacBayes_layerOp dims coord w) (contPacBayes_layerOp dims coord u) L s
+    (fun l => Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t) hsPos
+    (fun l => mul_nonneg (Real.sqrt_nonneg _) ht) hWSpec hUOp hRelSum z.1
+  rw [hLayerEq] at hNetPert
+  have hLipM := hMarginLip
+    (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+    (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2
+  have hProdNN : 0 ≤ ∏ l ∈ Finset.range L, s l :=
+    Finset.prod_nonneg fun l _ => (hsPos l).le
+  have hSumNN : 0 ≤ ∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l :=
+    Finset.sum_nonneg fun l _ => div_nonneg (mul_nonneg (Real.sqrt_nonneg _) ht) (hsPos l).le
+  have hStep : Real.exp 1 * ‖z.1‖ ≤ Real.exp 1 * B_X :=
+    mul_le_mul_of_nonneg_left (hDataBdd z) (Real.exp_pos 1).le
+  have hBXMul : Real.exp 1 * ‖z.1‖ * (∏ l ∈ Finset.range L, s l) *
+      (∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l) ≤ γ / 2 :=
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hStep hProdNN) hSumNN).trans
+      hPertMargin
+  exact hLipM.trans (hNetPert.trans hBXMul)
+
+theorem contPacBayes_spectral_risk_pointwise {D L : ℕ} {Y : Type*} [MeasurableSpace Y]
+    (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (D_data : Measure (EuclideanSpace ℝ (Fin (dims 0)) × Y)) [IsProbabilityMeasure D_data]
+    {t γ : ℝ} {w u : Fin D → ℝ}
+    (hZeroMeas : Measurable (contPacBayes_zeroOneLoss dims coord φ L marginOf w))
+    (hPertMeas : Measurable (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (fun k => w k + u k)))
+    (hZeroBound : ∀ z, contPacBayes_zeroOneLoss dims coord φ L marginOf w z ∈ Set.Icc (0 : ℝ) 1)
+    (hPertBound : ∀ z, contPacBayes_marginLoss dims coord φ L marginOf (γ / 2)
+        (fun k => w k + u k) z ∈ Set.Icc (0 : ℝ) 1)
+    (hPert : (∀ i : Fin D, |u i| ≤ t) → ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+            z.2 -
+          marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+          γ / 2) :
+    risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w) ≤
+      risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (fun k => w k + u k)) +
+        {v : Fin D → ℝ | ∀ i : Fin D, |v i| ≤ t}ᶜ.indicator (fun _ => (1 : ℝ)) u := by
+  let goodPert : Set (Fin D → ℝ) := {v : Fin D → ℝ | ∀ i : Fin D, |v i| ≤ t}
+  by_cases hu : u ∈ goodPert
+  · rw [Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
+    have hLe : ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        contPacBayes_zeroOneLoss dims coord φ L marginOf w z ≤
+          contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (fun k => w k + u k) z := by
+      intro z
+      dsimp only [contPacBayes_zeroOneLoss, contPacBayes_marginLoss]
+      split_ifs with h1 h2 h2
+      · exact le_rfl
+      · exfalso
+        have hDiff := (abs_le.mp (hPert hu z)).2
+        exact absurd (le_trans (sub_le_iff_le_add.mp hDiff) (add_le_of_nonpos_right h1)) h2
+      · exact zero_le_one
+      · exact le_rfl
+    have hInt1 : Integrable (contPacBayes_zeroOneLoss dims coord φ L marginOf w) D_data :=
+      integrable_of_measurable_bounded hZeroMeas
+        fun z => abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans (hZeroBound z).1, (hZeroBound z).2⟩
+    have hInt2 : Integrable
+        (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (fun k => w k + u k)) D_data :=
+      integrable_of_measurable_bounded hPertMeas
+        fun z => abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans (hPertBound z).1, (hPertBound z).2⟩
+    exact integral_mono hInt1 hInt2 hLe
+  · rw [Set.indicator_of_mem hu]
+    have hR1 := contPacBayes_risk_mem_Icc D_data _ hZeroMeas hZeroBound
+    have hR2 := contPacBayes_risk_mem_Icc D_data _ hPertMeas hPertBound
+    exact hR1.2.trans (le_add_of_nonneg_left hR2.1)
+
+theorem contPacBayes_spectral_empRisk_pointwise {D L m : ℕ} {Y : Type*}
+    (hm : 1 ≤ m) (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (S : Fin m → EuclideanSpace ℝ (Fin (dims 0)) × Y)
+    {t γ : ℝ} {w u : Fin D → ℝ}
+    (hPertBound : ∀ z, contPacBayes_marginLoss dims coord φ L marginOf (γ / 2)
+        (fun k => w k + u k) z ∈ Set.Icc (0 : ℝ) 1)
+    (hNomBound : ∀ z, contPacBayes_marginLoss dims coord φ L marginOf γ w z ∈ Set.Icc (0 : ℝ) 1)
+    (hPert : (∀ i : Fin D, |u i| ≤ t) → ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+            z.2 -
+          marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+          γ / 2) :
+    empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (fun k => w k + u k)) ≤
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) +
+        {v : Fin D → ℝ | ∀ i : Fin D, |v i| ≤ t}ᶜ.indicator (fun _ => (1 : ℝ)) u := by
+  let goodPert : Set (Fin D → ℝ) := {v : Fin D → ℝ | ∀ i : Fin D, |v i| ≤ t}
+  by_cases hu : u ∈ goodPert
+  · rw [Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
+    have hmPos : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
+    unfold empRisk
+    refine div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ => ?_) hmPos.le
+    dsimp only [contPacBayes_marginLoss]
+    split_ifs with h1 h2 h2
+    · exact le_rfl
+    · exfalso
+      have hDiff := (abs_le.mp (hPert hu (S i))).1
+      have hLeG : marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L (S i).1)
+          (S i).2 ≤ γ := by linarith
+      exact h2 hLeG
+    · exact zero_le_one
+    · exact le_rfl
+  · rw [Set.indicator_of_mem hu]
+    have hE1 := contPacBayes_empRisk_mem_Icc hm S _ hPertBound
+    have hE2 := contPacBayes_empRisk_mem_Icc hm S _ hNomBound
+    exact hE1.2.trans (le_add_of_nonneg_left hE2.1)
+
+theorem contPacBayes_gaussian_addLeft_mp {D : ℕ} (w : Fin D → ℝ) (v : ℝ≥0) :
+    MeasurePreserving (fun (u : Fin D → ℝ) (i : Fin D) => w i + u i)
+      (Measure.pi fun _ : Fin D => gaussianReal 0 v)
+      (Measure.pi fun i : Fin D => gaussianReal (w i) v) := by
+  refine measurePreserving_pi _ _ fun i => ?_
+  refine ⟨measurable_const.add measurable_id, ?_⟩
+  simpa [zero_add] using gaussianReal_map_const_add (μ := (0 : ℝ)) (v := v) (w i)
+
+theorem contPacBayes_spectral_risk_lift {D L : ℕ} {Y : Type*} [MeasurableSpace Y]
+    (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (D_data : Measure (EuclideanSpace ℝ (Fin (dims 0)) × Y)) [IsProbabilityMeasure D_data]
+    (w : Fin D → ℝ) (v : ℝ≥0) {t γ : ℝ}
+    (hZeroMeas : Measurable (contPacBayes_zeroOneLoss dims coord φ L marginOf w))
+    (hℓMeas : Measurable (Function.uncurry
+      (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2))))
+    (hZeroOneBound : ∀ z, contPacBayes_zeroOneLoss dims coord φ L marginOf w z ∈ Set.Icc (0 : ℝ) 1)
+    (hℓBound : ∀ w' z, contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w' z ∈ Set.Icc (0 : ℝ) 1)
+    (hGoodMeas : MeasurableSet {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t})
+    (hPertOut : ∀ u : Fin D → ℝ, (∀ i : Fin D, |u i| ≤ t) →
+      ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+            z.2 -
+          marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+          γ / 2) :
+    risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w) ≤
+      (∫ w', risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')
+          ∂(Measure.pi fun i : Fin D => gaussianReal (w i) v)) +
+        (Measure.pi fun _ : Fin D => gaussianReal 0 v).real
+          {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}ᶜ := by
+  let Qw : Measure (Fin D → ℝ) := Measure.pi fun i : Fin D => gaussianReal (w i) v
+  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
+  let goodPert : Set (Fin D → ℝ) := {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}
+  let shift : (Fin D → ℝ) → (Fin D → ℝ) := fun u k => w k + u k
+  have hShiftMP := contPacBayes_gaussian_addLeft_mp w v
+  have hRiskMeasFn : Measurable (fun w' : Fin D → ℝ =>
+      risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')) :=
+    (hℓMeas.stronglyMeasurable.integral_prod_right').measurable
+  have hSingleMeas : ∀ w' : Fin D → ℝ,
+      Measurable (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') := fun w' =>
+    hℓMeas.comp (measurable_const.prodMk measurable_id)
+  have hRiskBdd : ∀ w' : Fin D → ℝ,
+      |risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')| ≤ 1 := fun w' => by
+    have hR := contPacBayes_risk_mem_Icc D_data
+      (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') (hSingleMeas w') (hℓBound w')
+    exact abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans hR.1, hR.2⟩
+  have hIntRiskQ0 : Integrable (fun u : Fin D → ℝ =>
+      risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u))) Q0 :=
+    integrable_of_measurable_bounded (hRiskMeasFn.comp hShiftMP.measurable) fun u =>
+      hRiskBdd (shift u)
+  have hIntIndQ0 : Integrable (goodPertᶜ.indicator (fun _ => (1 : ℝ))) Q0 :=
+    (integrable_const (1 : ℝ)).indicator hGoodMeas.compl
+  have hIndEq : ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 = Q0.real goodPertᶜ := by
+    rw [integral_indicator_const (1 : ℝ) hGoodMeas.compl, smul_eq_mul, mul_one]
+  have hRiskPt : ∀ u : Fin D → ℝ,
+      risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w) ≤
+        risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) +
+          goodPertᶜ.indicator (fun _ => (1 : ℝ)) u :=
+    fun u => contPacBayes_spectral_risk_pointwise dims coord φ marginOf D_data
+      hZeroMeas (hSingleMeas (shift u))
+      hZeroOneBound (hℓBound (shift u)) (fun hu => hPertOut u hu)
+  have hIntShift : ∫ u, risk D_data
+        (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) ∂Q0 =
+      ∫ w', risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') ∂Qw := by
+    have hMap := integral_map (μ := Q0) hShiftMP.measurable.aemeasurable
+      hRiskMeasFn.stronglyMeasurable.aestronglyMeasurable
+    dsimp only [Q0] at hMap
+    rw [hShiftMP.map_eq] at hMap
+    exact hMap.symm
+  calc risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w)
+      = ∫ _u, risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w) ∂Q0 := by
+        rw [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul]
+    _ ≤ ∫ u, (risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) +
+            goodPertᶜ.indicator (fun _ => (1 : ℝ)) u) ∂Q0 :=
+        integral_mono (integrable_const _) (hIntRiskQ0.add hIntIndQ0) fun u => hRiskPt u
+    _ = (∫ u, risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) ∂Q0) +
+          ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 :=
+        integral_add hIntRiskQ0 hIntIndQ0
+    _ = (∫ w', risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') ∂Qw) +
+          Q0.real goodPertᶜ := by
+        rw [hIntShift, hIndEq]
+
+theorem contPacBayes_spectral_emp_lift {D L m : ℕ} {Y : Type*} [MeasurableSpace Y]
+    (hm : 1 ≤ m) (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (S : Fin m → EuclideanSpace ℝ (Fin (dims 0)) × Y)
+    (w : Fin D → ℝ) (v : ℝ≥0) {t γ : ℝ}
+    (hℓMeas : Measurable (Function.uncurry
+      (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2))))
+    (hℓBound : ∀ w' z, contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w' z ∈ Set.Icc (0 : ℝ) 1)
+    (hNomBound : ∀ z, contPacBayes_marginLoss dims coord φ L marginOf γ w z ∈ Set.Icc (0 : ℝ) 1)
+    (hGoodMeas : MeasurableSet {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t})
+    (hPertOut : ∀ u : Fin D → ℝ, (∀ i : Fin D, |u i| ≤ t) →
+      ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+            z.2 -
+          marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+          γ / 2) :
+    (∫ w', empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')
+        ∂(Measure.pi fun i : Fin D => gaussianReal (w i) v)) ≤
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) +
+        (Measure.pi fun _ : Fin D => gaussianReal 0 v).real
+          {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}ᶜ := by
+  let Qw : Measure (Fin D → ℝ) := Measure.pi fun i : Fin D => gaussianReal (w i) v
+  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
+  let goodPert : Set (Fin D → ℝ) := {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}
+  let shift : (Fin D → ℝ) → (Fin D → ℝ) := fun u k => w k + u k
+  have hShiftMP := contPacBayes_gaussian_addLeft_mp w v
+  have hEmpMeasFn : Measurable (fun w' : Fin D → ℝ =>
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')) := by
+    unfold empRisk
+    refine (Finset.measurable_fun_sum Finset.univ fun i _ =>
+      hℓMeas.comp (measurable_id.prodMk measurable_const)).div_const (m : ℝ)
+  have hIntEmpQ0 : Integrable (fun u : Fin D → ℝ =>
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u))) Q0 :=
+    integrable_of_measurable_bounded (hEmpMeasFn.comp hShiftMP.measurable) fun u => by
+      have hE := contPacBayes_empRisk_mem_Icc hm S
+        (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) (hℓBound (shift u))
+      exact abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans hE.1, hE.2⟩
+  have hIntIndQ0 : Integrable (goodPertᶜ.indicator (fun _ => (1 : ℝ))) Q0 :=
+    (integrable_const (1 : ℝ)).indicator hGoodMeas.compl
+  have hIndEq : ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 = Q0.real goodPertᶜ := by
+    rw [integral_indicator_const (1 : ℝ) hGoodMeas.compl, smul_eq_mul, mul_one]
+  have hEmpPt : ∀ u : Fin D → ℝ,
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) ≤
+        empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) +
+          goodPertᶜ.indicator (fun _ => (1 : ℝ)) u :=
+    fun u => contPacBayes_spectral_empRisk_pointwise hm dims coord φ marginOf S
+      (hℓBound (shift u)) hNomBound (fun hu => hPertOut u hu)
+  have hIntShift : ∫ u, empRisk S
+        (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) ∂Q0 =
+      ∫ w', empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') ∂Qw := by
+    have hMap := integral_map (μ := Q0) hShiftMP.measurable.aemeasurable
+      hEmpMeasFn.stronglyMeasurable.aestronglyMeasurable
+    dsimp only [Q0] at hMap
+    rw [hShiftMP.map_eq] at hMap
+    exact hMap.symm
+  calc ∫ w', empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w') ∂Qw
+      = ∫ u, empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) (shift u)) ∂Q0 :=
+        hIntShift.symm
+    _ ≤ ∫ u, (empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) +
+            goodPertᶜ.indicator (fun _ => (1 : ℝ)) u) ∂Q0 :=
+        integral_mono hIntEmpQ0 ((integrable_const _).add hIntIndQ0) fun u => hEmpPt u
+    _ = (∫ _u, empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) ∂Q0) +
+          ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 :=
+        integral_add (integrable_const _) hIntIndQ0
+    _ = empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) + Q0.real goodPertᶜ := by
+        rw [integral_const, measureReal_def, measure_univ, ENNReal.toReal_one, one_smul, hIndEq]
+
+theorem contPacBayes_spectral_per_weight_bound {D L m : ℕ} {Y : Type*} [MeasurableSpace Y]
+    (hm : 1 ≤ m) (dims : ℕ → ℕ) (coord : (l : ℕ) → Fin (dims (l + 1)) → Fin (dims l) → Fin D)
+    (φ : (l : ℕ) → EuclideanSpace ℝ (Fin (dims (l + 1))) → EuclideanSpace ℝ (Fin (dims (l + 1))))
+    (hLip : ∀ l y₁ y₂, ‖φ l y₁ - φ l y₂‖ ≤ ‖y₁ - y₂‖)
+    (hZero : ∀ l, φ l 0 = 0)
+    (marginOf : EuclideanSpace ℝ (Fin (dims L)) → Y → ℝ)
+    (hMarginLip : ∀ y₁ y₂ lab, |marginOf y₁ lab - marginOf y₂ lab| ≤ ‖y₁ - y₂‖)
+    (D_data : Measure (EuclideanSpace ℝ (Fin (dims 0)) × Y)) [IsProbabilityMeasure D_data]
+    {B_X : ℝ} (hDataBdd : ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y, ‖z.1‖ ≤ B_X)
+    (w₀ w : Fin D → ℝ) (s : ℕ → ℝ) (hsPos : ∀ l, 0 < s l)
+    {σ t γ lam δ : ℝ} (ht : 0 ≤ t)
+    (hRelSum : ∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l ≤ 1)
+    (hPertMargin : Real.exp 1 * B_X * (∏ l ∈ Finset.range L, s l) *
+        (∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l) ≤ γ / 2)
+    (S : Fin m → EuclideanSpace ℝ (Fin (dims 0)) × Y)
+    (hWSpec : ∀ l < L, ‖contPacBayes_layerOp dims coord w l‖ ≤ s l)
+    (hOutJointMeas :
+      Measurable (fun p : (Fin D → ℝ) × (EuclideanSpace ℝ (Fin (dims 0)) × Y) =>
+        marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord p.1) L p.2.1) p.2.2))
+    (hℓMeas : Measurable (Function.uncurry
+      (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2))))
+    (hCatW :
+      ∫ w', risk D_data (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')
+          ∂(Measure.pi fun i : Fin D => gaussianReal (w i) ⟨σ ^ 2, sq_nonneg σ⟩) ≤
+        (∫ w', empRisk S (contPacBayes_marginLoss dims coord φ L marginOf (γ / 2) w')
+            ∂(Measure.pi fun i : Fin D => gaussianReal (w i) ⟨σ ^ 2, sq_nonneg σ⟩)) +
+          ((1 / (2 * σ ^ 2)) * ∑ i : Fin D, (w i - w₀ i) ^ 2 + Real.log (1 / δ)) / lam +
+          lam / (8 * (m : ℝ))) :
+    risk D_data (contPacBayes_zeroOneLoss dims coord φ L marginOf w) ≤
+      empRisk S (contPacBayes_marginLoss dims coord φ L marginOf γ w) +
+        4 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) +
+        ((1 / (2 * σ ^ 2)) * ∑ i : Fin D, (w i - w₀ i) ^ 2 + Real.log (1 / δ)) / lam +
+        lam / (8 * (m : ℝ)) := by
+  let v : ℝ≥0 := ⟨σ ^ 2, sq_nonneg σ⟩
+  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
+  let goodPert : Set (Fin D → ℝ) := {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}
+  have hGoodMeas : MeasurableSet goodPert := by
+    have hEq : goodPert = ⋂ i : Fin D, {u : Fin D → ℝ | |u i| ≤ t} := by
+      ext u
+      simp [goodPert]
+    rw [hEq]
+    exact MeasurableSet.iInter fun i =>
+      measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply i)) measurable_const
+  have hℓBound : ∀ (g : ℝ) (w' : Fin D → ℝ) (z : EuclideanSpace ℝ (Fin (dims 0)) × Y),
+      contPacBayes_marginLoss dims coord φ L marginOf g w' z ∈ Set.Icc (0 : ℝ) 1 := fun g w' z => by
+    dsimp [contPacBayes_marginLoss]
+    split_ifs <;> norm_num
+  have hZeroOneBound : ∀ (z : EuclideanSpace ℝ (Fin (dims 0)) × Y),
+      contPacBayes_zeroOneLoss dims coord φ L marginOf w z ∈ Set.Icc (0 : ℝ) 1 := fun z => by
+    dsimp [contPacBayes_zeroOneLoss]
+    split_ifs <;> norm_num
+  have hZeroMeas : Measurable (contPacBayes_zeroOneLoss dims coord φ L marginOf w) :=
+    measurable_const.ite (measurableSet_le (hOutJointMeas.comp (measurable_const.prodMk measurable_id))
+      measurable_const) measurable_const
+  have hPertOut : ∀ u : Fin D → ℝ, (∀ i : Fin D, |u i| ≤ t) →
+      ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
+        |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
+            z.2 -
+          marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
+          γ / 2 := fun u hu z =>
+    contPacBayes_spectral_pert_margin_le dims coord φ hLip hZero marginOf hMarginLip
+      hDataBdd s hsPos ht hRelSum hPertMargin hWSpec hu z
+  have hRiskLift := contPacBayes_spectral_risk_lift dims coord φ marginOf D_data w v
+    hZeroMeas hℓMeas hZeroOneBound (hℓBound (γ / 2)) hGoodMeas hPertOut
+  have hEmpLift := contPacBayes_spectral_emp_lift hm dims coord φ marginOf S w v
+    hℓMeas (hℓBound (γ / 2)) (hℓBound γ w) hGoodMeas hPertOut
+  have hTail : Q0.real goodPertᶜ ≤ 2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) :=
+    contPacBayes_gaussian_cube_tail ht
+  have hTwoTail : 2 * Q0.real goodPertᶜ ≤ 4 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) := by
+    linarith [hTail]
+  linarith [hCatW, hRiskLift, hEmpLift, hTwoTail]
 
 /-- **Finite-Width Spectral-Norm Margin Generalization Bound (`contPacBayes_spectral_margin_generalization`):**
 Neyshabur–Bhojanapalli–Srebro (2018) finite-width `L`-layer PAC-Bayes spectral-norm margin
@@ -789,7 +1216,6 @@ theorem contPacBayes_spectral_margin_generalization {D L : ℕ} {Y : Type*} [Mea
     (hRelSum : ∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l ≤ 1)
     (hPertMargin : Real.exp 1 * B_X * (∏ l ∈ Finset.range L, s l) *
         (∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l) ≤ γ / 2) :
-    let v : ℝ≥0 := ⟨σ ^ 2, sq_nonneg σ⟩
     let zeroOne := contPacBayes_zeroOneLoss dims coord φ L marginOf
     let marginL := contPacBayes_marginLoss dims coord φ L marginOf
     1 - δ ≤ (draws D_data m).real
@@ -800,8 +1226,9 @@ theorem contPacBayes_spectral_margin_generalization {D L : ℕ} {Y : Type*} [Mea
             4 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) +
             ((1 / (2 * σ ^ 2)) * ∑ i : Fin D, (w i - w₀ i) ^ 2 + Real.log (1 / δ)) / lam +
             lam / (8 * (m : ℝ))} := by
-  intro v zeroOne marginL
-  let π : Measure (Fin D → ℝ) := Measure.pi fun i : Fin D => gaussianReal (w₀ i) v
+  intro zeroOne marginL
+  let π : Measure (Fin D → ℝ) :=
+    Measure.pi fun i : Fin D => gaussianReal (w₀ i) ⟨σ ^ 2, sq_nonneg σ⟩
   let ℓHalf : (Fin D → ℝ) → EuclideanSpace ℝ (Fin (dims 0)) × Y → ℝ := marginL (γ / 2)
   have hNetCont := contPacBayes_feedforward_continuous dims coord φ hLip L
   have hOutJointMeas :
@@ -816,198 +1243,19 @@ theorem contPacBayes_spectral_margin_generalization {D L : ℕ} {Y : Type*} [Mea
         then (1 : ℝ) else 0 := rfl
     rw [hEq]
     exact measurable_const.ite (measurableSet_le hOutJointMeas measurable_const) measurable_const
-  have hℓBound : ∀ (g : ℝ) (w : Fin D → ℝ) (z : EuclideanSpace ℝ (Fin (dims 0)) × Y),
-      marginL g w z ∈ Set.Icc (0 : ℝ) 1 := fun g w z => by
-    dsimp [marginL, contPacBayes_marginLoss]
+  have hℓBound : ∀ (w : Fin D → ℝ) (z : EuclideanSpace ℝ (Fin (dims 0)) × Y),
+      ℓHalf w z ∈ Set.Icc (0 : ℝ) 1 := fun w z => by
+    dsimp [ℓHalf, marginL, contPacBayes_marginLoss]
     split_ifs <;> norm_num
-  have hZeroOneBound : ∀ (w : Fin D → ℝ) (z : EuclideanSpace ℝ (Fin (dims 0)) × Y),
-      zeroOne w z ∈ Set.Icc (0 : ℝ) 1 := fun w z => by
-    dsimp [zeroOne, contPacBayes_zeroOneLoss]
-    split_ifs <;> norm_num
-  have hCatoni := contPacBayes_catoni_high_prob D_data hm π ℓHalf hℓMeas (hℓBound (γ / 2)) hlam hδ0
+  have hCatoni := contPacBayes_catoni_high_prob D_data hm π ℓHalf hℓMeas hℓBound hlam hδ0
   refine hCatoni.trans (measureReal_mono ?_ (measure_ne_top _ _))
   intro S hS w hWSpec
-  let Qw : Measure (Fin D → ℝ) := Measure.pi fun i : Fin D => gaussianReal (w i) v
-  let Q0 : Measure (Fin D → ℝ) := Measure.pi fun _ : Fin D => gaussianReal 0 v
   obtain ⟨hKLNeTop, _, hKLReal⟩ := contPacBayes_gaussian_kl_closed_form w w₀ hσ
-  have hAC : Qw ≪ π := (klDiv_ne_top_iff.mp hKLNeTop).1
-  have hCatW := hS Qw hAC hKLNeTop
-  let eShift : (Fin D → ℝ) ≃ᵐ (Fin D → ℝ) := MeasurableEquiv.addLeft w
-  have hShiftMP : MeasurePreserving eShift Q0 Qw := by
-    change MeasurePreserving (fun (u : Fin D → ℝ) (i : Fin D) => w i + u i) Q0 Qw
-    refine measurePreserving_pi _ _ fun i => ?_
-    refine ⟨measurable_const.add measurable_id, ?_⟩
-    simpa [zero_add] using gaussianReal_map_const_add (μ := (0 : ℝ)) (v := v) (w i)
-  let goodPert : Set (Fin D → ℝ) := {u : Fin D → ℝ | ∀ i : Fin D, |u i| ≤ t}
-  have hGoodMeas : MeasurableSet goodPert := by
-    change MeasurableSet (⋂ i : Fin D, {u : Fin D → ℝ | |u i| ≤ t})
-    exact MeasurableSet.iInter fun i =>
-      measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply i)) measurable_const
-  have hPertOut : ∀ u ∈ goodPert, ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
-      |marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
-          z.2 -
-        marginOf (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2| ≤
-        γ / 2 := by
-    intro u hu z
-    have hUOp : ∀ l < L, ‖contPacBayes_layerOp dims coord u l‖ ≤
-        Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t := by
-      intro l _
-      have hFrob := contPacBayes_matCLM_opNorm_le_frob (Matrix.of fun i j => u (coord l i j))
-      refine hFrob.trans ?_
-      have hSumSq : ∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2 ≤
-          ((dims (l + 1) : ℝ) * dims l) * t ^ 2 := by
-        calc ∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2
-            ≤ ∑ _i : Fin (dims (l + 1)), ∑ _j : Fin (dims l), t ^ 2 := by
-              refine Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => ?_
-              have hAbs : |u (coord l i j)| ≤ t := hu (coord l i j)
-              simpa [sq_abs] using sq_le_sq' (by linarith [abs_nonneg (u (coord l i j))]) hAbs
-          _ = ((dims (l + 1) : ℝ) * dims l) * t ^ 2 := by
-              simp [Finset.sum_const, nsmul_eq_mul]
-              ring
-      calc Real.sqrt (∑ i : Fin (dims (l + 1)), ∑ j : Fin (dims l), (u (coord l i j)) ^ 2)
-          ≤ Real.sqrt (((dims (l + 1) : ℝ) * dims l) * t ^ 2) := Real.sqrt_le_sqrt hSumSq
-        _ = Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t := by
-            rw [Real.sqrt_mul (by positivity), Real.sqrt_sq ht]
-    have hLayerEq : (fun l => contPacBayes_layerOp dims coord w l + contPacBayes_layerOp dims coord u l) =
-        contPacBayes_layerOp dims coord (fun k => w k + u k) := by
-      funext l
-      exact (contPacBayes_layerOp_add dims coord w u l).symm
-    have hNetPert := contPacBayes_deep_layer_perturbation_bound φ hLip hZero
-      (contPacBayes_layerOp dims coord w) (contPacBayes_layerOp dims coord u) L s
-      (fun l => Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t) hsPos
-      (fun l => mul_nonneg (Real.sqrt_nonneg _) ht) hWSpec hUOp hRelSum z.1
-    rw [hLayerEq] at hNetPert
-    have hLipM := hMarginLip
-      (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord (fun k => w k + u k)) L z.1)
-      (contPacBayes_feedforward φ (contPacBayes_layerOp dims coord w) L z.1) z.2
-    have hBXMul : Real.exp 1 * ‖z.1‖ * (∏ l ∈ Finset.range L, s l) *
-        (∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l) ≤ γ / 2 := by
-      have hProdNN : 0 ≤ ∏ l ∈ Finset.range L, s l :=
-        Finset.prod_nonneg fun l _ => (hsPos l).le
-      have hSumNN : 0 ≤ ∑ l ∈ Finset.range L, Real.sqrt ((dims (l + 1) : ℝ) * dims l) * t / s l :=
-        Finset.sum_nonneg fun l _ => div_nonneg (mul_nonneg (Real.sqrt_nonneg _) ht) (hsPos l).le
-      have hStep : Real.exp 1 * ‖z.1‖ ≤ Real.exp 1 * B_X :=
-        mul_le_mul_of_nonneg_left (hDataBdd z) (Real.exp_pos 1).le
-      exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hStep hProdNN) hSumNN).trans
-        hPertMargin
-    exact hLipM.trans (hNetPert.trans hBXMul)
-  have hRiskPt : ∀ u : Fin D → ℝ,
-      risk D_data (zeroOne w) ≤
-        risk D_data (ℓHalf (fun k => w k + u k)) + goodPertᶜ.indicator (fun _ => (1 : ℝ)) u := by
-    intro u
-    by_cases hu : u ∈ goodPert
-    · rw [Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
-      have hLe : ∀ z : EuclideanSpace ℝ (Fin (dims 0)) × Y,
-          zeroOne w z ≤ ℓHalf (fun k => w k + u k) z := by
-        intro z
-        dsimp only [zeroOne, contPacBayes_zeroOneLoss, ℓHalf, marginL, contPacBayes_marginLoss]
-        split_ifs with h1 h2 h2
-        · exact le_rfl
-        · exfalso
-          have hDiff := (abs_le.mp (hPertOut u hu z)).2
-          linarith
-        · exact zero_le_one
-        · exact le_rfl
-      have hInt1 : Integrable (zeroOne w) D_data :=
-        integrable_of_measurable_bounded
-          (measurable_const.ite (measurableSet_le (hOutJointMeas.comp (measurable_const.prodMk measurable_id))
-            measurable_const) measurable_const)
-          fun z => abs_le.mpr ⟨by linarith [(hZeroOneBound w z).1], (hZeroOneBound w z).2⟩
-      have hInt2 : Integrable (ℓHalf (fun k => w k + u k)) D_data :=
-        integrable_of_measurable_bounded (hℓMeas.comp (measurable_const.prodMk measurable_id))
-          fun z => abs_le.mpr ⟨by linarith [(hℓBound (γ / 2) _ z).1], (hℓBound (γ / 2) _ z).2⟩
-      exact integral_mono hInt1 hInt2 hLe
-    · rw [Set.indicator_of_mem (Set.mem_compl_iff.mpr hu)]
-      have hR1 := contPacBayes_risk_mem_Icc D_data (zeroOne w)
-        (measurable_const.ite (measurableSet_le (hOutJointMeas.comp (measurable_const.prodMk measurable_id))
-          measurable_const) measurable_const) (hZeroOneBound w)
-      have hR2 := contPacBayes_risk_mem_Icc D_data (ℓHalf (fun k => w k + u k))
-        (hℓMeas.comp (measurable_const.prodMk measurable_id)) (hℓBound (γ / 2) _)
-      linarith [hR1.2, hR2.1]
-  have hEmpPt : ∀ u : Fin D → ℝ,
-      empRisk S (ℓHalf (fun k => w k + u k)) ≤
-        empRisk S (marginL γ w) + goodPertᶜ.indicator (fun _ => (1 : ℝ)) u := by
-    intro u
-    by_cases hu : u ∈ goodPert
-    · rw [Set.indicator_of_notMem (Set.notMem_compl_iff.mpr hu), add_zero]
-      have hmPos : (0 : ℝ) < m := Nat.cast_pos.mpr (by omega)
-      unfold empRisk
-      refine div_le_div_of_nonneg_right (Finset.sum_le_sum fun i _ => ?_) hmPos.le
-      dsimp only [ℓHalf, marginL, contPacBayes_marginLoss]
-      split_ifs with h1 h2 h2
-      · exact le_rfl
-      · exfalso
-        have hDiff := (abs_le.mp (hPertOut u hu (S i))).1
-        linarith
-      · exact zero_le_one
-      · exact le_rfl
-    · rw [Set.indicator_of_mem (Set.mem_compl_iff.mpr hu)]
-      have hE1 := contPacBayes_empRisk_mem_Icc hm S (ℓHalf (fun k => w k + u k)) (hℓBound (γ / 2) _)
-      have hE2 := contPacBayes_empRisk_mem_Icc hm S (marginL γ w) (hℓBound γ w)
-      linarith [hE1.2, hE2.1]
-  have hRiskMeasFn : Measurable (fun w' : Fin D → ℝ => risk D_data (ℓHalf w')) :=
-    (hℓMeas.stronglyMeasurable.integral_prod_right').measurable
-  have hIntRiskQ : Integrable (fun w' : Fin D → ℝ => risk D_data (ℓHalf w')) Qw :=
-    integrable_of_measurable_bounded hRiskMeasFn fun w' => by
-      have hR := contPacBayes_risk_mem_Icc D_data (ℓHalf w')
-        (hℓMeas.comp (measurable_const.prodMk measurable_id)) (hℓBound (γ / 2) w')
-      exact abs_le.mpr ⟨by linarith [hR.1], hR.2⟩
-  have hEmpMeasFn : Measurable (fun w' : Fin D → ℝ => empRisk S (ℓHalf w')) := by
-    unfold empRisk
-    refine (Finset.measurable_fun_sum Finset.univ fun i _ =>
-      hℓMeas.comp (measurable_id.prodMk measurable_const)).div_const (m : ℝ)
-  have hIntEmpQ : Integrable (fun w' : Fin D → ℝ => empRisk S (ℓHalf w')) Qw :=
-    integrable_of_measurable_bounded hEmpMeasFn fun w' => by
-      have hE := contPacBayes_empRisk_mem_Icc hm S (ℓHalf w') (hℓBound (γ / 2) w')
-      exact abs_le.mpr ⟨by linarith [hE.1], hE.2⟩
-  have hIntRiskQ0 : Integrable (fun u : Fin D → ℝ => risk D_data (ℓHalf (eShift u))) Q0 :=
-    integrable_of_measurable_bounded (hRiskMeasFn.comp eShift.measurable) fun u => by
-      have hR := contPacBayes_risk_mem_Icc D_data (ℓHalf (eShift u))
-        (hℓMeas.comp (measurable_const.prodMk measurable_id)) (hℓBound (γ / 2) _)
-      exact abs_le.mpr ⟨by linarith [hR.1], hR.2⟩
-  have hIntEmpQ0 : Integrable (fun u : Fin D → ℝ => empRisk S (ℓHalf (eShift u))) Q0 :=
-    integrable_of_measurable_bounded (hEmpMeasFn.comp eShift.measurable) fun u => by
-      have hE := contPacBayes_empRisk_mem_Icc hm S (ℓHalf (eShift u)) (hℓBound (γ / 2) _)
-      exact abs_le.mpr ⟨by linarith [hE.1], hE.2⟩
-  have hIntIndQ0 : Integrable (goodPertᶜ.indicator (fun _ => (1 : ℝ))) Q0 :=
-    (integrable_const (1 : ℝ)).indicator hGoodMeas.compl
-  have hIndEq : ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 = Q0.real goodPertᶜ := by
-    rw [integral_indicator_const (1 : ℝ) hGoodMeas.compl, smul_eq_mul, mul_one]
-  have hRiskLift :
-      risk D_data (zeroOne w) ≤
-        (∫ w', risk D_data (ℓHalf w') ∂Qw) + Q0.real goodPertᶜ := by
-    have hIntShift : ∫ u, risk D_data (ℓHalf (eShift u)) ∂Q0 =
-        ∫ w', risk D_data (ℓHalf w') ∂Qw :=
-      hShiftMP.integral_comp' (fun w' => risk D_data (ℓHalf w'))
-    calc risk D_data (zeroOne w)
-        = ∫ _u, risk D_data (zeroOne w) ∂Q0 := by simp [integral_const]
-      _ ≤ ∫ u, (risk D_data (ℓHalf (eShift u)) +
-              goodPertᶜ.indicator (fun _ => (1 : ℝ)) u) ∂Q0 :=
-          integral_mono (integrable_const _) (hIntRiskQ0.add hIntIndQ0) fun u => hRiskPt u
-      _ = (∫ u, risk D_data (ℓHalf (eShift u)) ∂Q0) +
-            ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 :=
-          integral_add hIntRiskQ0 hIntIndQ0
-      _ = (∫ w', risk D_data (ℓHalf w') ∂Qw) + Q0.real goodPertᶜ := by
-          rw [hIntShift, hIndEq]
-  have hEmpLift :
-      ∫ w', empRisk S (ℓHalf w') ∂Qw ≤
-        empRisk S (marginL γ w) + Q0.real goodPertᶜ := by
-    have hIntShift : ∫ u, empRisk S (ℓHalf (eShift u)) ∂Q0 =
-        ∫ w', empRisk S (ℓHalf w') ∂Qw :=
-      hShiftMP.integral_comp' (fun w' => empRisk S (ℓHalf w'))
-    calc ∫ w', empRisk S (ℓHalf w') ∂Qw
-        = ∫ u, empRisk S (ℓHalf (eShift u)) ∂Q0 := hIntShift.symm
-      _ ≤ ∫ u, (empRisk S (marginL γ w) + goodPertᶜ.indicator (fun _ => (1 : ℝ)) u) ∂Q0 :=
-          integral_mono hIntEmpQ0 ((integrable_const _).add hIntIndQ0) fun u => hEmpPt u
-      _ = (∫ _u, empRisk S (marginL γ w) ∂Q0) +
-            ∫ u, goodPertᶜ.indicator (fun _ => (1 : ℝ)) u ∂Q0 :=
-          integral_add (integrable_const _) hIntIndQ0
-      _ = empRisk S (marginL γ w) + Q0.real goodPertᶜ := by
-          simp [integral_const, hIndEq]
-  have hTail : Q0.real goodPertᶜ ≤ 2 * (D : ℝ) * Real.exp (-t ^ 2 / (2 * σ ^ 2)) :=
-    contPacBayes_gaussian_cube_tail hσ ht
+  have hCatW := hS (Measure.pi fun i : Fin D => gaussianReal (w i) ⟨σ ^ 2, sq_nonneg σ⟩)
+    (klDiv_ne_top_iff.mp hKLNeTop).1 hKLNeTop
   rw [hKLReal] at hCatW
-  linarith
+  exact contPacBayes_spectral_per_weight_bound hm dims coord φ hLip hZero marginOf hMarginLip
+    D_data hDataBdd w₀ w s hsPos ht hRelSum hPertMargin S hWSpec hOutJointMeas hℓMeas hCatW
 
 /-! ## 5. Arora–Ge–Neyshabur–Zhang (2018) Compression Generalization Bound -/
 
@@ -1067,7 +1315,7 @@ theorem contPacBayes_compression_generalization {Code W Z : Type*} [DecidableEq 
   rw [hSumRisk, hSumEmp, hKL] at hCodeIneq
   have hDivMono : (Real.log (S_codes.card : ℝ) + Real.log (1 / δ)) / lam ≤
       ((r : ℝ) * Real.log (K : ℝ) + Real.log (1 / δ)) / lam :=
-    div_le_div_of_nonneg_right (add_le_add_right hCardLog _) hlam.le
+    div_le_div_of_nonneg_right (add_le_add hCardLog le_rfl) hlam.le
   linarith
 
 /-- Square-root sample-complexity form of `contPacBayes_compression_generalization` obtained by
@@ -1100,9 +1348,17 @@ theorem contPacBayes_compression_sqrt_bound {Code W Z : Type*} [DecidableEq Code
   have hOpt : A / lam + lam / (8 * (m : ℝ)) = Real.sqrt (A / (2 * (m : ℝ))) := by
     have hSqrtNe : Real.sqrt (8 * (m : ℝ) * A) ≠ 0 := hlamPos.ne'
     have hProd : (A / lam + lam / (8 * (m : ℝ))) ^ 2 = A / (2 * (m : ℝ)) := by
-      dsimp only [lam]
-      rw [add_sq, div_pow, div_pow, Real.sq_sqrt (by positivity)]
-      field_simp [hmPos.ne', hCompPos.ne', hSqrtNe]
+      have hSq : lam ^ 2 = 8 * (m : ℝ) * A := Real.sq_sqrt (by positivity)
+      have h1 : (A / lam) ^ 2 = A / (8 * (m : ℝ)) := by
+        rw [div_pow, hSq]
+        field_simp [hmPos.ne', hCompPos.ne']
+      have h2 : 2 * (A / lam) * (lam / (8 * (m : ℝ))) = A / (4 * (m : ℝ)) := by
+        field_simp [hmPos.ne', hSqrtNe]
+        ring
+      have h3 : (lam / (8 * (m : ℝ))) ^ 2 = A / (8 * (m : ℝ)) := by
+        rw [div_pow, hSq]
+        field_simp [hmPos.ne']
+      rw [add_sq, h1, h2, h3]
       ring
     have hNN : 0 ≤ A / lam + lam / (8 * (m : ℝ)) := by positivity
     rw [← hProd, Real.sqrt_sq hNN]
@@ -1181,7 +1437,10 @@ theorem contPacBayes_flatness_nonvacuous_wall : contPacBayes_FlatnessWitness := 
         ((klDiv π π).toReal + Real.log (1 / δ)) / lam + lam / (8 * (m : ℝ)) < 1 / 4 := by
     let bad : Set (Fin 1 → ℝ) := {w : Fin 1 → ℝ | ∀ k : Fin 1, |w k| ≤ 1}ᶜ
     have hBadMeas : MeasurableSet bad := by
-      change MeasurableSet (⋂ k : Fin 1, {w : Fin 1 → ℝ | |w k| ≤ 1})ᶜ
+      have hBadEq : bad = (⋂ k : Fin 1, {w : Fin 1 → ℝ | |w k| ≤ 1})ᶜ := by
+        ext w
+        simp [bad]
+      rw [hBadEq]
       exact (MeasurableSet.iInter fun k =>
         measurableSet_le (continuous_abs.measurable.comp (measurable_pi_apply k)) measurable_const).compl
     have hPtLe : ∀ w : Fin 1 → ℝ, empRisk s (ℓ w) ≤ bad.indicator (fun _ => (1 : ℝ)) w := by
@@ -1225,9 +1484,14 @@ theorem contPacBayes_flatness_nonvacuous_wall : contPacBayes_FlatnessWitness := 
       have hvEq : (⟨(1 / 4 : ℝ) ^ 2, sq_nonneg (1 / 4 : ℝ)⟩ : ℝ≥0) = vPrior := by
         ext
         norm_num [vPrior]
-      simpa [bad, π, hvEq] using
-        contPacBayes_gaussian_cube_tail (D := 1) (σ := (1 / 4 : ℝ)) (t := 1)
-          (by norm_num) (by norm_num)
+      have hQEq :
+          (Measure.pi fun _ : Fin 1 =>
+              gaussianReal 0 ⟨(1 / 4 : ℝ) ^ 2, sq_nonneg (1 / 4 : ℝ)⟩) = π := by
+        dsimp only [π]
+        simp only [hvEq]
+      have hTail0 := contPacBayes_gaussian_cube_tail (D := 1) (σ := (1 / 4 : ℝ)) (t := 1) (by norm_num)
+      rw [hQEq] at hTail0
+      simpa [bad] using hTail0
     have hExp8 : 2 ^ 8 ≤ Real.exp 8 := by
       have hTwo : (2 : ℝ) ≤ Real.exp 1 := Real.exp_one_gt_two.le
       calc (2 : ℝ) ^ 8 ≤ (Real.exp 1) ^ 8 := pow_le_pow_left₀ (by norm_num) hTwo 8
@@ -1240,7 +1504,8 @@ theorem contPacBayes_flatness_nonvacuous_wall : contPacBayes_FlatnessWitness := 
         norm_num
       have hInv : (Real.exp 8)⁻¹ ≤ (2 ^ 8 : ℝ)⁻¹ :=
         inv_anti₀ (by positivity) hExp8
-      linarith [hTail, hExpNeg]
+      rw [hExpNeg] at hTail
+      linarith
     have hLog4 : Real.log (1 / δ) < 2 := by
       have hFour : (1 / δ : ℝ) < Real.exp 2 := by
         have hTwo : (2 : ℝ) < Real.exp 1 := Real.exp_one_gt_two
@@ -1261,7 +1526,9 @@ theorem contPacBayes_flatness_nonvacuous_wall : contPacBayes_FlatnessWitness := 
   intro qSharp
   have hvPriorNe : vPrior ≠ 0 := by
     intro h0
-    have hVal : (1 / 16 : ℝ) = 0 := congrArg NNReal.coe h0
+    have hVal : (1 / 16 : ℝ) = 0 := by
+      have hv0 : (vPrior : ℝ) = (0 : ℝ) := by simp [h0]
+      exact hv0
     norm_num at hVal
   have h1D := contPacBayes_klDiv_gaussianReal 10 0 hv hvPriorNe
   have hPiEq : klDiv qSharp π = klDiv (gaussianReal 10 v) (gaussianReal 0 vPrior) := by
@@ -1272,7 +1539,9 @@ theorem contPacBayes_flatness_nonvacuous_wall : contPacBayes_FlatnessWitness := 
   have hvPos : (0 : ℝ) < (v : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hv)
   have hGibbsIneq : 0 ≤ Real.log ((vPrior : ℝ) / (v : ℝ)) + (v : ℝ) / (vPrior : ℝ) - 1 := by
     have hRatioPos : (0 : ℝ) < (v : ℝ) / (vPrior : ℝ) := by
-      have hvP : (0 : ℝ) < (vPrior : ℝ) := by norm_num [vPrior]
+      have hvP : (0 : ℝ) < (vPrior : ℝ) := by
+        change (0 : ℝ) < 1 / 16
+        norm_num
       exact div_pos hvPos hvP
     have hLog := Real.log_le_sub_one_of_pos hRatioPos
     have hInv : Real.log ((vPrior : ℝ) / (v : ℝ)) = -Real.log ((v : ℝ) / (vPrior : ℝ)) := by
