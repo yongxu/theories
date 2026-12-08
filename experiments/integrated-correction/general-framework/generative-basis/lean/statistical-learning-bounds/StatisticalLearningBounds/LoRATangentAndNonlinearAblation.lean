@@ -21,7 +21,7 @@ import Mathlib.Tactic
 /-!
 # Bilinear LoRA Tangent Space, Nonlinear Ablation Backlash & 3-XOR Trap (`StatisticalLearningBounds.LoRATangentAndNonlinearAblation`)
 
-Row `SLB6` (`order: 329`), Layer `L2` (`bridges-domain`, rank 6; Mathlib standard axioms
+Row `SLB6` (`order: 333`), Layer `L2` (`bridges-domain`, rank 6; Mathlib standard axioms
 `{Classical.choice, Quot.sound, propext}` ONLY; zero custom axioms, zero `sorry`, zero `private` /
 `lemma` / `class` / unnamed `instance`).
 
