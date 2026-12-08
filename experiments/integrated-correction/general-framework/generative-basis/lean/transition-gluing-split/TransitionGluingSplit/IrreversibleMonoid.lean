@@ -5,9 +5,9 @@ import Becoming.Kernel.Modal
 import Becoming.Kernel.DissipativeOpen
 
 /-!
-# TransitionGluingSplit.IrreversibleMonoid — Finite Unstabilized Irreversibility vs. Stabilization Illusion (`实身无逆 / 扩容掩障`, `0` axioms)
+# TransitionGluingSplit.IrreversibleMonoid — Finite Unstabilized Irreversibility vs. Stabilization Illusion (`实身无逆 / 扩容掩障`, `L1-discrete`, `0` axioms)
 
-Pure `0`-axiom, `Init`-only mother structure over arbitrary commutative composition monoids with
+AI-written (Row `TGS1`, 9 December 2026). Pure `0`-axiom, `Init`-only mother structure over arbitrary commutative composition monoids with
 non-negative gluing defect (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`,
 `0` `sorry`, `0` warnings).
 

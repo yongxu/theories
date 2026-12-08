@@ -8,9 +8,9 @@ import Becoming.Kernel.FiniteCounting
 import TransitionGluingSplit.IrreversibleMonoid
 
 /-!
-# TransitionGluingSplit.AntisymmetricProbe — Paired Opposite-Orientation Probes, Coarse Rigidity vs. Local Sensitivity, & Codimension Wall-Avoidance (`反偶破盲 / 维障绕墙`, `0` axioms)
+# TransitionGluingSplit.AntisymmetricProbe — Paired Opposite-Orientation Probes, Coarse Rigidity vs. Local Sensitivity, & Codimension Wall-Avoidance (`反偶破盲 / 维障绕墙`, `L1-discrete`, `0` axioms)
 
-Pure `0`-axiom, `Init`-only mother structures (`0` axioms, `0` `propext`, `0` `Classical.choice`,
+AI-written (Row `TGS1`, 9 December 2026). Pure `0`-axiom, `Init`-only mother structures (`0` axioms, `0` `propext`, `0` `Classical.choice`,
 `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 
 Formalizes three coupled geometric-algebraic obstructions:

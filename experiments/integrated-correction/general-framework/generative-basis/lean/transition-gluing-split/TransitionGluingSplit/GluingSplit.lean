@@ -6,9 +6,9 @@ import Becoming.Kernel.DissipativeOpen
 import Becoming.RelSpan
 
 /-!
-# TransitionGluingSplit.GluingSplit — Transition-Gluing Split (`交胶裂`, `0` axioms)
+# TransitionGluingSplit.GluingSplit — Transition-Gluing Split (`交胶裂`, `L1-discrete`, `0` axioms)
 
-Pure `0`-axiom, `Init`-only mother structure lifting state-bijective / transition-incompatible
+AI-written (Row `TGS1`, 9 December 2026). Pure `0`-axiom, `Init`-only mother structure lifting state-bijective / transition-incompatible
 open-system obstructions onto `Becoming.Kernel.Modal` and `Becoming.Kernel.DissipativeOpen`
 (`0` axioms, `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 

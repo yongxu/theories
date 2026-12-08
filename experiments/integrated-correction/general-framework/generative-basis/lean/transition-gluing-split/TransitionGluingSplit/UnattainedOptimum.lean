@@ -6,9 +6,9 @@ import Becoming.Kernel.DissipativeOpen
 import Becoming.Kernel.FiniteCounting
 
 /-!
-# TransitionGluingSplit.UnattainedOptimum — Closed-Finite Unattained Supremum & Positive Slack Necessity (`闭限无极 / 余量必存`, `0` axioms)
+# TransitionGluingSplit.UnattainedOptimum — Closed-Finite Unattained Supremum & Positive Slack Necessity (`闭限无极 / 余量必存`, `L1-discrete`, `0` axioms)
 
-Pure `0`-axiom, `Init`-only mother structure for non-negative defect decompositions,
+AI-written (Row `TGS1`, 9 December 2026). Pure `0`-axiom, `Init`-only mother structure for non-negative defect decompositions,
 closed-finite unattained optima, and squeeze pinch-off / headroom breaches (`0` axioms, `0` `propext`,
 `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` warnings).
 

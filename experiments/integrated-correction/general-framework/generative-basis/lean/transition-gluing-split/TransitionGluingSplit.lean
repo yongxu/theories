@@ -6,9 +6,9 @@ import TransitionGluingSplit.UnattainedOptimum
 import TransitionGluingSplit.AntisymmetricProbe
 
 /-!
-# TransitionGluingSplit — Root Barrel & Dual Firewalls (`验 ⊭` / `独 ⊭`, `0` axioms)
+# TransitionGluingSplit — Root Barrel & Dual Non-Entailment Boundaries (`验 ⊭` / `独 ⊭`, `L1-discrete`, `0` axioms)
 
-Pure `0`-axiom, `Init`-only root package unifying four open-system mother-structure modules:
+AI-written (Row `TGS1`, 9 December 2026). Pure `0`-axiom, `Init`-only root package (`layer: L1-discrete`, `role: living-lens`) unifying four open-system mother-structure modules:
 - `TransitionGluingSplit.GluingSplit` (`交胶裂`): state-bijective open systems with incompatible
   local transition gluing, blinding state-level readouts (`Becoming.Kernel.Modal.FiberSplit`)
   while flipping `Becoming.Kernel.Modal.Gfp` viability and forcing strictly positive seam debt
@@ -25,7 +25,7 @@ Pure `0`-axiom, `Init`-only root package unifying four open-system mother-struct
   codimension barrier (`codim ≤ 1` vs. `codim ≥ 3`, `Becoming.Kernel.FiniteCounting`).
 
 Root boundary enforcements:
-- **`验 ⊭` (`gluing_finite_prefix_firewall`):** via `Becoming.FinitePrefixFirewall`, no sound
+- **`验 ⊭` (`gluing_finite_prefix_non_certification`):** via `Becoming.FinitePrefixFirewall`, no sound
   finite-prefix monitor or `Agree`-closed certificate can certify tail/gluing viability from
   prefix/state-profile agreement alone.
 - **`独 ⊭` (`gluing_external_stance_unentailed`):** via `Becoming.Kernel.Modal.ParamIndep.cannot_entail`,
@@ -46,15 +46,15 @@ open TransitionGluingSplit.GluingSplit
 
 universe u v w z q
 
-/-! ## 1. `验 ⊭` — Finite-Prefix & Indistinguishability Firewall (`Becoming.FinitePrefixFirewall`) -/
+/-! ## 1. `验 ⊭` — Finite-Prefix & Indistinguishability Non-Certification (`Becoming.FinitePrefixFirewall`) -/
 
-/-- **`验 ⊭` (`gluing_finite_prefix_firewall`):**
+/-- **`验 ⊭` (`gluing_finite_prefix_non_certification`):**
 Enforces `Becoming.FinitePrefixFirewall` directly:
 1. Any sound finite-prefix Boolean refuter `refutes : Q → Bool` must pass `tBad` whenever
    `tGood` and `tBad` share `prefixOf T` and `TailProp tGood`;
 2. Any `Agree`-closed certificate `cert : U → Prop` across an agreeing split pair `(u₁, u₂)`
    cannot be both sound and complete for `TailProp`. -/
-theorem gluing_finite_prefix_firewall {Tr : Type u} {Q : Type v} {U : Type w}
+theorem gluing_finite_prefix_non_certification {Tr : Type u} {Q : Type v} {U : Type w}
     (prefixOf : Nat → Tr → Q) (T : Nat) {TailPropTr : Tr → Prop}
     {tGood tBad : Tr} (hPrefixEq : prefixOf T tGood = prefixOf T tBad)
     (hYesTr : TailPropTr tGood)
@@ -65,14 +65,15 @@ theorem gluing_finite_prefix_firewall {Tr : Type u} {Q : Type v} {U : Type w}
     refutes (prefixOf T tBad) = false ∧
     ((∀ u, cert u → TailPropU u) → ¬ cert u₁) ∧
     ((∀ u, TailPropU u → cert u) → cert u₂) ∧
-    ¬ ((∀ u, TailPropU u → cert u) ∧ (∀ u, cert u → TailPropU u)) :=
-  ⟨sound_prefix_monitor_passes_bad prefixOf T hPrefixEq hYesTr refutes hSoundTr,
-   agree_refutes_exact_classifier hAgree hYesU hNoU cert hClosed⟩
+    ¬ ((∀ u, TailPropU u → cert u) ∧ (∀ u, cert u → TailPropU u)) := by
+  have hMon := sound_prefix_monitor_passes_bad prefixOf T hPrefixEq hYesTr refutes hSoundTr
+  have hClf := agree_refutes_exact_classifier hAgree hYesU hNoU cert hClosed
+  exact ⟨hMon, hClf⟩
 
 /-- Concrete instantiation of `验 ⊭` on the `ChartState` 2-chart witness (`fin4CompatibleSys`
 vs. `fin4ObstructedSys`): no `stateLevelProfile`-closed monitor or prefix-factored classifier
 can be both sound and complete for `GluedViable`. -/
-theorem fin4_finite_prefix_firewall_witness
+theorem fin4_finite_prefix_non_certification_witness
     (cert : GluedOpenSystem.{0, 0, 0, 0, 0} Nat natOrderedScale Bool → Prop)
     (hClosed : Closed (fun A B => stateLevelProfile A = stateLevelProfile B) cert) :
     ¬ ((∀ S, GluedViable S → cert S) ∧ (∀ S, cert S → GluedViable S)) :=
@@ -81,7 +82,7 @@ theorem fin4_finite_prefix_firewall_witness
     (TailProp := GluedViable) (u₁ := fin4CompatibleSys) (u₂ := fin4ObstructedSys)
     rfl hW.2.2.1 hW.2.2.2 cert hClosed).2.2
 
-/-! ## 2. `独 ⊭` — External Stance Independence Firewall (`ParamIndep.cannot_entail`) -/
+/-! ## 2. `独 ⊭` — External Stance Independence (`ParamIndep.cannot_entail`) -/
 
 /-- Normative orientation standing strictly outside the dynamical gluing package. -/
 inductive ExternalStance where
