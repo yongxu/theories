@@ -3,8 +3,10 @@
   "target": "EndogenousDiscovery",
   "row": "FPC5",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T140132.342101Z",
+  "utc": "20261208T033541.023065Z",
   "python_optimize": true,
+  "tampers_checked": true,
+  "tamper_count": 8,
   "scope": "FPC5 Deep-Water 1 + Row CS2 Wave D1-D2 Stage 2 (Endogenous Concept Discovery & Semantic Grounding): L1 0-axiom Init-only MeasurementAndHandoff (history-driven Site/cap acquisition, OpenConcern relabeling trap neutralization, matched handoff + erasure/headroom walls), SemanticGrounding (Paper 15 Wall 1 passive mimicry wall, active counterfactual probing, Firewall 1 delayed-shift non-certification, Firewall 2 ParamIndep), CrossTrackBridges (FPC1/FPC2/FPC4 interfaces), HistorySplitting (oracle-free Myhill-Nerode action-suffix coordinate synthesis + redundant suffix wall), DynamicStageHandoff (coupled z_t=(m_t,x_t) stage dynamics, T-derived handoff record, HistPolicy, EnabledStep + Viability.Kernel + 3-step deadline, plus erasure/silent-flip/headroom walls), and L2 Mathlib Std 3 DistributionalWall (tvDist = 0 vs tvDist = 1 collapse) + DiscoveryPhaseBoundary (QTree headroom blindness, Wald-Chernoff impossibility wall, constructive 1-step separation).",
   "source_paths": {
     "EndogenousDiscovery.MeasurementAndHandoff": "endogenous-discovery/EndogenousDiscovery/MeasurementAndHandoff.lean",

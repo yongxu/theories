@@ -336,7 +336,9 @@
     "TransitionEscape.SynthesisAndFirewalls": "7bdb9b60b8967814fb323ee022a884732ba5c2395de216602df7f8775803f174"
   },
   "status": "passed",
+  "tamper_count": 5,
+  "tampers_checked": true,
   "theorem_count": 53,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T091005.903188Z"
+  "utc": "20261208T033649.156227Z"
 }
