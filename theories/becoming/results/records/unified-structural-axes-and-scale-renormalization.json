@@ -181,7 +181,7 @@
         "ScaleRenormalization.RenormalizationCore.rg_macro_pullback_exact_iff_fiber_closed",
         "ScaleRenormalization.RenormalizationCore.rg_non_lifting_breaks_viability_witness"
       ],
-      "sha256": "2456c8414f1ce957fb52f23085f4e79f72d54447c1939ddc5d7881e841c6c777"
+      "sha256": "48f8c073c2067c311557373a1827a273421d928e1019b4166800b7eab3cb8292"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/ScaleRenormalization/AxisRotationAndDuality.lean",
@@ -264,12 +264,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/scale-renormalization-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "def2279b513cc493bb0b2daa2dd03ebbc416597af480746a2a60174ab17496e5"
+      "sha256": "03c091f75e8185641c6738e4cea199a23ea6594717e75c19d66bad11aa907790"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/check_scale_renormalization.py",
       "role": "integration",
-      "sha256": "016050a1561d2c8368e0b9cf2b467bf761391ca461f2db714c936cdaa8298482"
+      "sha256": "1a9514149e6e002f51d9af3b5dd1c626d7e696cc261b34b264acbbe449fc0413"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-renormalization/test_scale_renormalization_tampers.py",

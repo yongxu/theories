@@ -229,7 +229,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SelectionHorizon.lean",
       "role": "proof",
-      "sha256": "697df3ffd7fc81e7ae4d89565feab480fda89c029e01a4d3c5a4d90208213ed3",
+      "sha256": "f5c46ea736c997fee8ba12003bd222f7741063ef296e6e382f148f31b92a8ab6",
       "declarations": [
         "Becoming.SelectionHorizon.carriers_gain",
         "Becoming.SelectionHorizon.others_gain",
@@ -257,7 +257,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

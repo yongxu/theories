@@ -207,7 +207,7 @@
         "Becoming.Web.raises_selectsThrough",
         "Becoming.exists_outside_of_total_lt"
       ],
-      "sha256": "72727ec8c69c9a9243352da8895cd39e9d48d2c56b5453bf19a7dac5bddac80b"
+      "sha256": "ffdcb719035419d76280f7070d5b222085efbaff2d1262c8b08beddcd8929958"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
@@ -228,7 +228,7 @@
         "Becoming.Flow.GainlessOn",
         "Becoming.Flow.Gainless"
       ],
-      "sha256": "9810b77792507396e7b036666e2bd0edbefb3502a25229687ab73d5c025e95da"
+      "sha256": "567e9dd865230db915d6eb45f4c41cfcf5d65d65d97d516726584c8c05d5723e"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -248,7 +248,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

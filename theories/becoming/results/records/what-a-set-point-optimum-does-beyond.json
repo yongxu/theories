@@ -609,7 +609,7 @@
         "Becoming.Optimum.total_le_of_only",
         "Becoming.Optimum.transfer_nearer"
       ],
-      "sha256": "22b6140d3a4cc2631a1f125b3a39395f8140d264431ed0ef3d145864a204253a"
+      "sha256": "6bea4d43a82ad881dd7221c9f819556f0af9f242b9bb52051571c631785547be"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Optimum.lean",
@@ -619,7 +619,7 @@
         "Becoming.Optimum.Above.full_of_ranked",
         "Becoming.Optimum.beyond_of_ranked"
       ],
-      "sha256": "09d8f1d337c7e06e2ab782cd63a65bfa51557a974ce4eebfc6d5bc7154736399"
+      "sha256": "7905d6119a0d85c53801d3c46e1ab34f5d5f154e4b36ebaaa69fd3ca2727ce5a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Regulation.lean",
@@ -664,7 +664,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

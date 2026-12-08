@@ -253,13 +253,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "79a46e0e8a3e06915bec95c9f5b28a7ac51d18b3ed1aa914fa40cf2410c26175"
+      "sha256": "842b7e468f87e5a86b20e643814ec12aa7a16bd0d5339509d2376a956f76a4d8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e3a27af1fe71d45bc2699f70f698d9f9dedcfdc1b203d4fd8f72ca8d0b51eef8"
+      "sha256": "981d86894ad8fdffde501814b36dd8e5c0cfcaa8b0b92d29da36741c665897f1"
     }
   ],
   "proof_bindings": [

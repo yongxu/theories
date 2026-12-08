@@ -201,12 +201,12 @@
         "Becoming.Reversal.three_orders",
         "Becoming.Reversal.two_rest_stays"
       ],
-      "sha256": "154b1bbb465b364ec500a949553117cf237f716021c6bc16ee1275c2ef9324c6"
+      "sha256": "367c2264af39644dbfc437b1282f3dbbba5c1cf159678b78f39587e69be574a6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

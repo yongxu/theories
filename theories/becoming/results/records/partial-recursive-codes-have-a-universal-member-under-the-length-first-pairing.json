@@ -140,19 +140,19 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-pairing-verification.json",
       "role": "receipt",
-      "sha256": "9a6d132623629643eba8b4bcbcad4d92d0cab11751940c9deb38bc0059ff29e0",
+      "sha256": "1c4ac4f4b12f24b42966abf4e3f202c54daa987a00241fc740a7d363c178395d",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/description-complexity/kolmogorov-codes-verification.json",
       "role": "receipt",
-      "sha256": "816f57d53d467a9e0b0e6e6c29888b7ac138285a5a8a3068e64d8337d3422215",
+      "sha256": "906854689b3becfa98079b48c59ade8540b2fd1973fa5a359d6564b9ee22f74d",
       "declarations": []
     }
   ],

@@ -337,7 +337,7 @@
         "Becoming.Web.drained_broken",
         "Becoming.Web.whole_drain_broken"
       ],
-      "sha256": "09d8f1d337c7e06e2ab782cd63a65bfa51557a974ce4eebfc6d5bc7154736399"
+      "sha256": "7905d6119a0d85c53801d3c46e1ab34f5d5f154e4b36ebaaa69fd3ca2727ce5a"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -357,7 +357,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

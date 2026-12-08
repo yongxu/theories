@@ -393,13 +393,13 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/cells-under-noise-verification.json",
       "role": "receipt",
-      "sha256": "bf59e95c64b6708e174adb77d0bd589066ca255fac2ef45b30949e64c10e36f5",
+      "sha256": "796b39e7474b3fb17df7f11e50fc9b8351f5485c3db846adbd7e4b54f0545431",
       "declarations": []
     }
   ],

@@ -183,7 +183,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/robust-internal-model-stability-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "1d7eb4b1152e9c9258407a816b2ff6776375eb1dc95ab1b3d11290f54cb6e0c6"
+      "sha256": "2bb7855da2fc0db8792db0705a508cf4873a485d09f2fa12787d68f29283e998"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/robust-internal-model-stability/check_robust_internal_model_stability.py",

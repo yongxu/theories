@@ -187,7 +187,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/probability-closure-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "a29359e88bf195587a042955ee3dc6a20ed0cb9865c127b13d3cf1f621c6ac14"
+      "sha256": "34a3f9143390e6efda6c5d489643e367a2370ed2f12d168b753968ac31698ed2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/check_probability_closure.py",

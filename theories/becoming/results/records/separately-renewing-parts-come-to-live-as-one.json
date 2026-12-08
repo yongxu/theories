@@ -144,7 +144,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholes.lean",
       "role": "proof",
-      "sha256": "fca491461f433e57f2a23cf2241c9cd873da3d22d337f5ed51746c4206a389b7",
+      "sha256": "f6a47a587644291c13e9494939ecbd8f5918cca10f2a6d2c67b3812b993523bf",
       "declarations": [
         "Becoming.Flow.LastsApart.covers",
         "Becoming.Flow.DependsAcross.net_import",
@@ -156,7 +156,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesCases.lean",
       "role": "proof",
-      "sha256": "f8bbe132b8f3145e04697e2ca214c2a2ff7638af04b0c089ed6986c4f64dbbf1",
+      "sha256": "f474530754d7065dd8a38597b7a943d35991cf1982a545a1d04d061df39545fc",
       "declarations": [
         "Becoming.FoundedWholes.Founded.four_founders",
         "Becoming.FoundedWholes.Founded.unseen",
@@ -174,7 +174,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FoundedWholesLimits.lean",
       "role": "proof",
-      "sha256": "2515bb38a50b37a97a9e950297a57e2d077f2d8ea42445d6ee76e621dfd294e6",
+      "sha256": "bd42e928a3c41a22c4c386eee43b741272f86f7cc45363375a02481cf96c8a7d",
       "declarations": [
         "Becoming.FoundedWholes.Shrinking.founded_while_losing_stock"
       ]
@@ -190,7 +190,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/NeededParts.lean",
       "role": "proof",
-      "sha256": "22c111815dbfd05234f43f3c5ba971ac45f1cf32338d92ebc611743071651774",
+      "sha256": "43795df44fb35f873b3b7f621b43464bd211fcebb231f1de5b2b6d5c5a0a2021",
       "declarations": [
         "Becoming.NeededParts.needs_part_iff_capacity_short"
       ]
@@ -198,7 +198,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],

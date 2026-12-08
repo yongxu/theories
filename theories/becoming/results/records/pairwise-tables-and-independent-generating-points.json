@@ -388,13 +388,13 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/operational-space/operational-space-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "bac8234c6ff11e743ea7a45ed8ee3afd92000ffd546615d3c113cbdde7ccdc05"
+      "sha256": "6ac4be9ae4feffebedcb1284007013c9974dba9217d4abfd929d41eca26dd9ee"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/quantum-operator-layer-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "74f5d20f7de6d0217385d6886d258b11623c6359bb1f984daafeb66262dd88e7"
+      "sha256": "6f48c984acbbcab9ad785501e8bdef6bcc1e79b13f1d3c4f6d17985a400dbd3f"
     }
   ],
   "proof_bindings": [

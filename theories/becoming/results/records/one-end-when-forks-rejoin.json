@@ -225,7 +225,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/OneEndWhateverOrder.lean",
       "role": "proof",
-      "sha256": "7648e3a578ed27d5b0ebbd078cc6402db86fa9cbe43c8ddbeacd68d64b2cba7c",
+      "sha256": "80f2b05db1e44be8b3559abba920b2c7f15325b1354f495c632c49c09a4e51fc",
       "declarations": [
         "Becoming.OneEndWhateverOrder.CompetingRules.both_rules_end_at_zero",
         "Becoming.OneEndWhateverOrder.Walls.decreasing_fork_has_two_ends",
@@ -320,7 +320,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
-      "sha256": "371bb4e194cb028e10dbb03278114b0ab37429742bf21853ce5a5369e04cce35",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
     }
   ],
