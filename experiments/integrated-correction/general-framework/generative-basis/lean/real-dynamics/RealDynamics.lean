@@ -4,6 +4,7 @@ import MovingFeatureCone
 import RealDynamics.OperationalDichotomy
 import RealDynamics.FrobeniusResidual
 import RealDynamics.ContinuousLyapunovLaSalle
+import RealDynamics.ContinuousSoftmaxAttention
 
 /-!
 # Real-Valued Viability, Operational Residual Dichotomy & Matrix Frobenius Dynamics (`RealDynamics`)
@@ -25,8 +26,14 @@ residual geometry of `ContinualWeightFlow`:
   principle (`lasalle_omega_limit_invariant_const_level`), Yoshizawa converse Lyapunov theorem
   for exponential stability (`converseLyap_exponential_stability`), and noncompact escape wall
   (`lasalle_noncompact_escape_wall`).
+- `RealDynamics.ContinuousSoftmaxAttention`: continuous real softmax Fréchet calculus and
+  Gibbs variational free-energy optimality, Geshkovski sphere interacting-particle gradient
+  flow and LaSalle critical-set invariance, Dobrushin rank-collapse contraction vs. residual
+  pass-through anti-collapse, causal first-token attention-sink anchor, and temperature
+  saturation/uniform-collapse walls.
 
 What is not proved here (Rule 2): empirical identification of Lipschitz constants, inertia
-rates, or noise variances on concrete neural networks or physical regimes; non-convex SGD
-weight-flow trajectories and stochastic tracking certificates live in `ConstructiveSynthesis`.
+rates, inverse temperatures, logit gaps, or noise variances on concrete neural networks or
+physical regimes; non-convex SGD weight-flow trajectories and stochastic tracking certificates
+live in `ConstructiveSynthesis`.
 -/

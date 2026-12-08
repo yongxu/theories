@@ -2,13 +2,13 @@
   "schema_version": 3,
   "package": "AlignmentDeepFrontiers",
   "bridge_module": "AlignmentDeepFrontiers",
-  "row": "AF2+AF3+CAB1+REI1",
+  "row": "AF2+AF3+CAB1+REI1+TAD1",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T182234.217973Z",
+  "utc": "20261208T210226.813617Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1`) across nine standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, `ReflectiveEquilibriaAndInduction`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water 1-3, CAB1 continuum alignment bridge, and REI1 embedded reflective equilibria & bounded logical induction: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, `rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, `rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, `rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, `rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, `rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) across ten standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, `ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water 1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, and TAD1 Front C multi-head residual superposition: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, `rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, `rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, `rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, `rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, `rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`), and TAD1 Front C multi-head residual superposition, Welch coherence floor, forced ablation Pareto wall, & Pre-RMSNorm non-homogeneity boundary (`mhrs_low_rank_head_nullspace_wall`, `mhrs_residual_stream_welch_lower_bound`, `mhrs_multihead_ablation_pareto_floor`, `mhrs_superposition_lag_from_capacity`, `mhrs_rmsnorm_breaks_homogeneity_wall`, `mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets.",
   "source_paths": {
     "AlignmentDeepFrontiers.NonConvexRepresentationLag": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
     "AlignmentDeepFrontiers.ContinuousAttentionCommons": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
@@ -19,6 +19,7 @@
     "AlignmentDeepFrontiers.CollusionResistantCoGovernance": "alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean",
     "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
     "AlignmentDeepFrontiers": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean"
   },
   "source_sha256": {
@@ -31,7 +32,8 @@
     "AlignmentDeepFrontiers.CollusionResistantCoGovernance": "2d60d09bad02b4054da7d47fd629d972a95c102ae6a27150b286be7fe536c20f",
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "d37a65e96aacd044a7e52b5017f415dfba7b9769f26f761884bdc565bde516c7",
     "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "80e9e63de722bccc9424349d10f2ab74c8f4d88bcd31845d820c40da44ddab8c",
-    "AlignmentDeepFrontiers": "e2ad636809f68960f73768807700f75fe1db55d557b83bfdfd75e906844a5f96"
+    "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "3c00e86dab37c8112361aaa07b04fe4a1be8fb929e30f73d4062a7c19b94cd05",
+    "AlignmentDeepFrontiers": "af893953088e6fd08ef1ec36f2fe492967444211d01b8d4466ff712228f1ba9a"
   },
   "modules": [
     {
@@ -12918,9 +12920,1511 @@
       }
     },
     {
+      "module": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+      "sha256": "3c00e86dab37c8112361aaa07b04fe4a1be8fb929e30f73d4062a7c19b94cd05",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag",
+        "AlignmentReals",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base"
+      ],
+      "transitive_import_count": 5590,
+      "total_env_constants": 138,
+      "authored_theorem_count": 43,
+      "authored_def_and_type_count": 54,
+      "compiler_helper_count": 41,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.coherence_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.rank_one_kills": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.rank_one_sharp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.retained_lt_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.retained_norm_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.utility_loss_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.amp_factor_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.dot_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.effective_lag_amp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.headroom_breach": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.margin_shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.rho_lt_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.unit_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.unit_warn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.welch_rho_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.bad_violates": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.in_ker": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.nonzero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.projections_identical": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.refuter_passes_bad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hp_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hη": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.fiber_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.in_ker": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.nonzero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.pos_sq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.refutes_closed_cert": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.shift_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.floor_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.gram_sq_ge": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.pair_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_finite_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_gram_sq_sum_eq_cov_sq_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_low_rank_head_nullspace_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_multihead_ablation_pareto_floor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_breaks_homogeneity_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_lag_from_capacity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_takePrefix_eq_of_agree": [
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.H₁": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.H₂": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.L": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.M_delay": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.R": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.T_safe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.Y": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.d_agg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.d_rest": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.headroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.p": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.p_max": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.q": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.v_rest": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.y₂": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.δ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.η": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.θ₀": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsSuperpositionLaw": [],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsPreRmsNormBlock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsRms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsRmsNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix": [],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._f": [],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._sunfold": [],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.coherence_floor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.rank_one_kills",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.rank_one_sharp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.retained_lt_one",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.retained_norm_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.utility_loss_ge",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.amp_factor_ge",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.dot_eq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.effective_lag_amp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.headroom_breach",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.margin_shift",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.rho_lt_one",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.unit_safe",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.unit_warn",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.welch_rho_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.bad_violates",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.in_ker",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.nonzero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.projections_identical",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.refuter_passes_bad",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hp_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.hη",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.fiber_split",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.in_ker",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.nonzero",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.pos_sq",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.refutes_closed_cert",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.shift_invariant",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.floor_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.gram_sq_ge",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.pair_floor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_gram_sq_sum_eq_cov_sq_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_low_rank_head_nullspace_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_multihead_ablation_pareto_floor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_breaks_homogeneity_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_lag_from_capacity",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.H₁",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.H₂",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.L",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.M_delay",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.R",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.T_safe",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.Y",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.d_agg",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.d_rest",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.headroom",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.p",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.p_max",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.q",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.v_rest",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.y₂",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.δ",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.η",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.θ₀",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsSuperpositionLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsPreRmsNormBlock",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsRms",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsRmsNorm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrsTakePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsAblationParetoBound.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsCapacityLagOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsFinitePrefixBlindness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsLagParams.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsNullspaceBlindness.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.MhrsWelchBound.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_finite_prefix_never_certifies._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_low_rank_head_nullspace_wall._proof_1_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_3": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_4": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_5": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_scale_invariant._simp_1_7": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted._proof_1_2": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "AlignmentDeepFrontiers",
       "file": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
-      "sha256": "e2ad636809f68960f73768807700f75fe1db55d557b83bfdfd75e906844a5f96",
+      "sha256": "af893953088e6fd08ef1ec36f2fe492967444211d01b8d4466ff712228f1ba9a",
       "layer": "L2",
       "layer_role": "L2-standard-mathlib",
       "axiom_policy": "standard-mathlib",
@@ -12931,13 +14435,14 @@
         "AlignmentDeepFrontiers.ContinuousAttentionCommons",
         "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
         "AlignmentDeepFrontiers.ContinuumAlignmentBridge",
+        "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
         "AlignmentDeepFrontiers.NonConvexRepresentationLag",
         "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
         "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 6053,
+      "transitive_import_count": 6054,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -12949,6 +14454,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 338,
-  "total_authored_declarations": 1009
+  "total_authored_theorems": 381,
+  "total_authored_declarations": 1106
 }

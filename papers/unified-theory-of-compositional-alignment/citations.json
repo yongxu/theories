@@ -47,7 +47,7 @@
     },
     "alignment_deep_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
-      "sha256": "2be44d55116e08c8c7432bc735ab46c490c3399d18d4dfe391dd4dbe79025ccd"
+      "sha256": "1a1d7f649cfddf35e35d7c64523facf231317719a1290d4723af8f80a499e761"
     }
   },
   "empirical_receipts": {
