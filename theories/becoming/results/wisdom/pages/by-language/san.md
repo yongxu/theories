@@ -36,10 +36,13 @@
 
 ## [a-certified-drain-lets-nothing-outlast-its-stock](../a-certified-drain-lets-nothing-outlast-its-stock.md)
 
-Original text owed
+<span lang="san-Deva">बन्धहेत्व भावनिर्जराभ्यां कृत्स्न कर्मविप्रमोक्षो मोक्षः।।
+औपशमिकादिभव्यत्वानां च।
+अन्यत्र केवल सम्यक्त्वज्ञान दर्शन सिद्धत्वेभ्यः।।
+तदनन्तरमूर्ध्वं गच्छत्यालोगन्तात्।।</span>
 
 - `s-indian-jain-tattvartha-10-2-5` · independent line `s-indian-jain-tattvartha-10-2-5` · [indian/jain](../by-system/indian.md)
-- Source: Tattvārthasūtra, 10.2–5, Nathmal Tatia edition, TITUS Sanskrit transcription
+- Source: Tattvārthasūtra, 10.2–5, Sanskrit Wikisource, तत्त्वार्थसूत्रम्/दशमोऽध्यायः (pre-modern text public domain; Wikisource markup CC BY-SA 4.0)
 - [a-certified-drain-lets-nothing-outlast-its-stock](../a-certified-drain-lets-nothing-outlast-its-stock.md) · **divergence** · second reader could not judge (There is no local passage, rendering or edition in the item. A comparison of ending karmic bondage with depletion would depend on exactly what the verses attribute to stopping influx, shedding prior karma and liberation. Modeling karma as a natural-number stock with a gate would itself need justification.) — From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the dispositional states other than perfect faith, knowledge, vision and accomplishment; then the soul goes upward to the end of the world (Tattvārthasūtra 10.2–5, TITUS text). The stock part meets the record: with nothing given to the stock and positive uptake at each step, the level falls by at least one a step.
 
 <span lang="san-Latn">kr̥tsnakarmakṣayo mokṣaḥ</span>

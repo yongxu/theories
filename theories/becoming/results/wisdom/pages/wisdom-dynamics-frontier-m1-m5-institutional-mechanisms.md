@@ -104,7 +104,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### chinese/political-thought/gu-yanwu
 
 - <span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>  
-  郡縣論, 郡縣論一, comparing the location of exclusive power, 17th century CE; cited; saying `s-chinese-gu-yanwu-local-power`, independent line s-chinese-gu-yanwu-local-power
+  郡縣論, 郡縣論一, comparing the location of exclusive power, 17th century CE; stored, verbatim through `mediawiki` at `ws-even`; saying `s-chinese-gu-yanwu-local-power`, independent line s-chinese-gu-yanwu-local-power
   - **divergence**: 封建之失，其專在下；郡縣之失，其專在上。. — Step 1: speaks to M1 central_bottleneck_correlated_collapse and partitioned_local_cells_isolate_shock, contrasting centralized single-point overload against local autonomy failure modes. Step 2-3: Gu Yanwu evaluates historical Chinese institutions via '失' (defect/failing) and asserts local-monopoly risk ('其專在下') beyond conditional Nat cells (mixed): divergence. (read by Antigravity (Row FM3 Wave 2, 8 Dec 2026))
   - **checked** by a second reader
 

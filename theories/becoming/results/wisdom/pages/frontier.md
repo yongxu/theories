@@ -371,7 +371,7 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 ### roman (1)
 
-- `s-roman-lucretius-prenatal-mirror` (roman/epicurean)
+- `s-roman-lucretius-prenatal-mirror` (roman/epicurean): respice item quam nil ad nos ante acta vetustas temporis aeterni fuerit, quam nascimur ant…
 
 ### southeast-asian (1)
 

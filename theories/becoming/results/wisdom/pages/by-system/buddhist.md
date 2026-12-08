@@ -158,7 +158,7 @@
 <span lang="lzh-Jpan">本願名号正定業　至心信楽願為因</span>
 
 - `s-buddhist-shinran-vow-verse` · independent line `s-buddhist-shinran-gift-of-entrusting` · [lzh](../by-language/lzh.md)
-- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Hongwanji-ha annotated scriptures, pp. 670–674, online text
+- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Japanese Wikisource, 正信偈 (revid 177970)
 - No counterpart · **no-counterpart** · not read by a second reader
 
 

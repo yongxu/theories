@@ -1170,7 +1170,7 @@
 <span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
 
 - `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [chinese/political-thought/gu-yanwu](../by-system/chinese.md)
-- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論, received Chinese transcription
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論一 (revid 2363183)
 - [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 封建之失，其專在下；郡縣之失，其專在上。
 
 <span lang="lzh-Hant">兼聽則明，偏信則暗。</span>
@@ -1218,7 +1218,7 @@
 <span lang="lzh-Jpan">本願名号正定業　至心信楽願為因</span>
 
 - `s-buddhist-shinran-vow-verse` · independent line `s-buddhist-shinran-gift-of-entrusting` · [buddhist/japan/jodo-shinshu](../by-system/buddhist.md)
-- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Hongwanji-ha annotated scriptures, pp. 670–674, online text
+- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Japanese Wikisource, 正信偈 (revid 177970)
 - No counterpart · **no-counterpart** · not read by a second reader
 
 <span lang="lzh-Hant">有時高高峯頂立、
@@ -1237,7 +1237,7 @@
 <span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
 
 - `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [chinese/political-thought/gu-yanwu](../by-system/chinese.md)
-- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論, received Chinese transcription
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論一 (revid 2363183)
 - No counterpart · **no-counterpart** · **checked** by a second reader — Gu Yanwu locates exclusive power below in enfeoffment and above in the county system, calling each a defect.
 
 <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>

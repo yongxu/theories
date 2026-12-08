@@ -721,7 +721,7 @@ Original text owed
 <span lang="lzh-Hant">封建之失，其專在下；郡縣之失，其專在上。</span>
 
 - `s-chinese-gu-yanwu-local-power` · independent line `s-chinese-gu-yanwu-local-power` · [lzh](../by-language/lzh.md)
-- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論, received Chinese transcription
+- Source: 郡縣論, 郡縣論一, comparing the location of exclusive power, Chinese Wikisource, 郡縣論一 (revid 2363183)
 - [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — 封建之失，其專在下；郡縣之失，其專在上。
 - No counterpart · **no-counterpart** · **checked** by a second reader — Gu Yanwu locates exclusive power below in enfeoffment and above in the county system, calling each a defect.
 

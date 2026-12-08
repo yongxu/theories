@@ -302,6 +302,6 @@ All reachable laws, most independent lines first. Relation columns count reading
 | Gap | Items |
 | --- | --- |
 | no-counterpart | 128 |
-| text-owed | 563 |
+| text-owed | 559 |
 | withheld-copyright | 105 |
 | withheld-other | 2 |
