@@ -7,17 +7,21 @@ import ReflexiveEpistemicGame.CoalitionAndUnitedFront
 import ReflexiveEpistemicGame.AsymmetricAttritionAndReversal
 import ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence
 import ReflexiveEpistemicGame.VictoryWithoutSelfCapture
+import ReflexiveEpistemicGame.SequentialCoalitionAndBargaining
+import ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction
+import ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA
+import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1` + `SD1`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites seven `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites eleven `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
 bilateral adaptive co-evolution (`RB1`) and strategic struggle / coalition / asymmetric game
-dynamics (`SD1`):
+dynamics (`SD1 + SD2`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -63,6 +67,36 @@ dynamics (`SD1`):
    bounded struggle with sunsettable powers and independent error channel (`bounded_victory_preserves_viability_and_open_correction`,
    `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and
    `独 ⊭` (`strategic_win_rate_not_entails_normative_good`).
+8. **`ReflexiveEpistemicGame.SequentialCoalitionAndBargaining` (`SD2`):**
+   `UnitedFrontBargainModel` concession band with isolation burden and swing defection
+   (`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`,
+   `neglected_swing_defects_to_principal_wall`), 2-round cross-multiplied alternating-offers
+   bargaining (`sequential_bargaining_patience_advantage`), sequential Lianheng split-order
+   dominance (`sequential_lianheng_pivotal_order_dominates`), and `独 ⊭`
+   (`bargaining_dominance_not_entails_orientation`).
+9. **`ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction` (`SD2`):**
+   True `2*m+1` multi-front discrete Blotto majority win under global inferiority vs. reactive
+   mobile-reserve counter-wall (`blotto_majority_win_with_global_inferiority`,
+   `mobile_reserve_blocks_blotto_concentration_wall`), endogenous space–logistics–mobilization
+   protracted reversal & capitulation wall (`logistic_overextension_flips_principal_aspect_iff`,
+   `two_level_protraction_endogenous_reversal`, `capitulation_zero_resistance_collapses_wall`),
+   《实践论》 active-probe loop & `验 ⊭` (`passive_theory_blind_to_practice_split`,
+   `active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`),
+   and two-factor qualitative antagonism (`qualitative_contradiction_antagonism_iff`).
+10. **`ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA` (`SD2`):**
+    Exact integer-prior discrete Bayesian signaling separating vs. pooling feint equilibria
+    (`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`,
+    `signaling_separation_vs_pooling_witness`), stochastic Schelling brinkmanship coupled to
+    `FiberSplit` (`brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`),
+    and bilateral state-mutating coupled OODA interference + invariant fallback guard
+    (`coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`).
+11. **`ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge` (`SD2`):**
+    Endogenous wartime selection eroding error channels into `Modal.Closed`/`Gfp` self-capture
+    (`wartime_selection_endogenously_erodes_error_channel`,
+    `endogenous_dragon_capture_from_survival_selection`), `AirGapCut`-shielded sunset & residual
+    rescue (`shielded_sunset_channel_escapes_endogenous_capture`), and carrier-independent
+    `StrategicStruggleAlignmentBridge` (`strategic_struggle_alignment_bridge_of_carrier`,
+    `strategic_struggle_alignment_bridge_canonical`, `strategic_bridge_not_entails`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

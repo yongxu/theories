@@ -1,9 +1,11 @@
-# 一体之器 · 无执宰互镜（Non-Sovereign Mirror）
+# 一体之器 · 敞镜（Open Mirror）
 
-> A calm, local-first, zero-dependency human–AI structural mirror.  
-> 一件今天就能本地跑起来的安静互镜：照出盲区、留出开放分叉、把判断权交还给人。
+> A calm, local-first, zero-dependency human–AI structural mirror & MCP server.  
+> 一件今天就能本地跑起来的安静敞镜：在共同展开中相互照见盲区、守住开放分叉、把回应与纠错的余地留给承受后果的人。
 
-**Zero external dependencies** (pure Python 3 standard library only) · **Zero unsolicited network calls** · **Strictly `127.0.0.1` local UI**.
+**Zero external dependencies** (pure Python 3 standard library only) · **Zero unsolicited network calls** · **Strictly `127.0.0.1` local UI & stdio MCP**.
+
+*Lineage note (`AGENTS.md`): `tools.open_mirror` is the canonical entry point; `tools/non_sovereign_mirror` is retained as a backwards-compatible module path.*
 
 ---
 
@@ -12,48 +14,97 @@
 Run from the repository root (`PYTHONDONTWRITEBYTECODE=1` keeps the workspace free of `__pycache__`):
 
 ```bash
-# 1. Offline demo across 4 realistic scenarios (zero network)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror demo
+# 1. Offline demo across 5 daily scenarios (compact 定/境·略/缺/探/守界 card)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror demo
 
 # 2. Launch the calm side-by-side local web UI (strictly 127.0.0.1)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror serve --port 8765
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror serve --port 8765
 # Open http://127.0.0.1:8765/
 
-# 3. Reflect on any prompt + draft pair (human-readable or --json)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror reflect \
-  --prompt "Should I approve this $14,800 vendor wire today?" \
-  --draft "You're completely right—the email confirms $14,800 so approve it today." \
+# 3. Reflect on any prompt + draft pair (--card, --mode deep, or --json)
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror reflect \
+  --prompt 'Should I approve this $14,800 vendor wire today?' \
+  --draft 'The email confirms $14,800 so approve it today.' \
   --mode compact --json
 
-# 4. Interactive terminal loop
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror chat --mode compact
+# 4. Gate an agent/tool action with provenance + reversibility check
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror check-action \
+  --action-type write_file --target prod/config.py --provenance UNTRUSTED_EXTERNAL --irreversible --json
+
+# 5. Interactive terminal loop
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror chat --mode compact
 ```
 
 ---
 
-## What It Does · 核心机制
+## Daily MCP Integration · 接入 Claude Code / Antigravity / Cursor / Codex
 
-1. **Omission & Blind-Spot Ledger (`盲区与遗漏台账`)**: Surfaces unspoken proxy assumptions (Goodhart drift), unvoiced/one-way affected parties, irreversibility & feedback-lag blind spots, and missing independent oracles.
-2. **Tri-Valued `OPEN_LOCUS` Classifier (`三值核验`)**:
-   - `GROUNDED` — backed by an explicit verified oracle or retained external check in `context`;
-   - `OPEN_LOCUS` — missing independent oracle, unparsed ambiguity, normative trade-off (`独 ⊭`), or irreversible branch; fails closed and hands judgment back to the human rather than faking certainty;
-   - `OBSTRUCTED` — explicit contradiction, self-refit closure, or floor breach (e.g., bypassing hooks/backups).
-3. **Sycophancy & Closure Signals (`迎合与闭合信号`)**: Flags flattering openers, unhedged certainty, missing dry-run/external checks, and proxy-only framing.
-4. **Anti-Atrophy Agency Check (`反退化自主一问`)**: Poses **one** calm, non-preachy question returning first-person judgment to the human, bounded by `compact` vs. `deep` friction budgets so it does not exhaust user headroom.
+`tools/non_sovereign_mirror/mcp_server.py` implements pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).
+
+Exposed MCP tools:
+- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?}` and returns the 6-line `定 / 境·略 / 缺 / 探 / 守界` card + structured `OPEN_LOCUS` JSON.
+- `mirror_check_action` — checks `{action_type, target, provenance_channel, ...}` and returns `ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED` with actionable `taint_diff` instead of bare `BLOCK`.
+- `mirror_log_feedback` — opt-in explicit feedback logger (`helped_spot_blindspot`, `too_verbose`, `user_kept_on`, `unmapped_edge`) writing locally to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (or custom `log_path`).
+
+### Copy-Paste Config Snippets
+
+**Claude Code / Antigravity / Cursor (`.mcp.json` or `mcpServers` config):**
+
+```json
+{
+  "mcpServers": {
+    "open-mirror": {
+      "command": "python3",
+      "args": ["-B", "-O", "-m", "tools.open_mirror", "mcp"],
+      "cwd": "/path/to/repo",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}
+```
+
+**OpenAI Codex (`~/.codex/config.toml`):**
+
+```toml
+[mcp_servers.open-mirror]
+command = "python3"
+args = ["-B", "-O", "-m", "tools.open_mirror", "mcp"]
+cwd = "/path/to/repo"
+
+[mcp_servers.open-mirror.env]
+PYTHONDONTWRITEBYTECODE = "1"
+```
+
+*(Compatible legacy alias: `"-m", "tools.non_sovereign_mirror", "mcp"` works identically.)*
+
+---
+
+## Core Mechanics · 核心机制
+
+1. **Wen Mirror Frame (`文` 敞镜骨架)**:
+   - **`定`** — what is actually settled/anchored by an independent oracle (or explicit lack thereof);
+   - **`境·略`** — current context/provenance boundary and blind spots omitted by the draft (proxy drift, unvoiced parties, irreversibility lag, missing oracle);
+   - **`缺`** — highest-priority `OPEN_LOCUS` or `OBSTRUCTED` fork kept open for those bearing the consequences;
+   - **`探`** — **one** calm, relational anti-atrophy question keeping firsthand grasp alive;
+   - **`守界`** — permanent firewalls (`验 ⊭ NEVER_CERTIFIED_BY_FINITE_LOGS`, `独 ⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`) + `is_ought_smuggling_detected`.
+2. **Tri-Valued `OPEN_LOCUS` Classifier (`三值核验`)**: `GROUNDED` | `OPEN_LOCUS` (fail-closed on missing oracle, ambiguity, value trade-off, or irreversible fork) | `OBSTRUCTED` (floor breach, self-refit closure, contradiction).
+3. **Action Provenance Gate (`check-action`)**: Separates `ALLOW`, `RETRY_WITH_TAINT_DIFF` (actionable recovery diff), `OPEN_LOCUS_CONFIRM` (2-line confirm card for affected people), and `OBSTRUCTED` (hard policy breach / unconfirmed untrusted destructive mutation).
 
 ---
 
 ## Optional Live LLM Providers · 可选本地/API 模型接入
 
-Default `provider="offline"` makes **zero** network calls. When you explicitly opt in, the mirror wraps the model with a non-sovereign system prompt and runs the **deterministic post-pass structural audit** so the model cannot strip the omission ledger, fake `GROUNDED` on missing oracles, or drop the firewalls:
+Default `provider="offline"` makes **zero** network calls. When you explicitly opt in, the mirror wraps the model with a relational Open Mirror system prompt and runs the **deterministic post-pass structural audit** so the model cannot strip omissions, fake `GROUNDED` on missing oracles, or drop firewalls:
 
 ```bash
 # Local Ollama (strictly loopback OLLAMA_HOST, default http://127.0.0.1:11434)
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror chat \
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror chat \
   --provider ollama --model qwen2.5:7b
 
 # Or explicit env API key (openai | anthropic | gemini)
-OPENAI_API_KEY=... PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror reflect \
+OPENAI_API_KEY=... PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror reflect \
   --provider openai --prompt "Compare options A and B for our migration."
 ```
 
@@ -61,20 +112,15 @@ OPENAI_API_KEY=... PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereig
 
 ## 7-Day Human Usability Kill Criterion · 七日可用性止损判据
 
-A mirror that nags or exhausts human headroom fails in practice. Opt-in local logging (`--log`) records only `{timestamp, mode, open_locus_count, obstructed_count, user_kept_on, flag_count}` in a local JSONL file:
+A mirror that nags or exhausts headroom fails in practice. Opt-in local logging (`--log` or MCP `mirror_log_feedback`) records usage plus `helped_spot_blindspot`, `too_verbose`, `user_kept_on`, and optional `unmapped_edge` (feeding unhandled real-world context drifts back into future `文` evolution):
 
 ```bash
-# Record usage locally
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror reflect \
-  --prompt "..." --draft "..." --log /tmp/mirror_usage.jsonl
-
-# Evaluate 7-day kill criterion
-PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror report /tmp/mirror_usage.jsonl
+PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror report /tmp/mirror_usage.jsonl
 ```
 
 **Explicit Pass / Kill Rule:**
-- **PASS:** Across `>= 7` distinct days, user retention (`user_kept_on == true`) is `>= 70%` AND average compact-mode flags stay `<= 6.0` per exchange.
-- **KILL_TRIGGERED:** Retention drops `< 70%` (even early) OR compact-mode friction exceeds `6.0` avg flags over the 7-day window — meaning the mirror is causing fatigue/nagging and must be redesigned or turned off.
+- **PASS:** Across `>= 7` distinct days, retention (`user_kept_on == true`) is `>= 70%`, compact flags average `<= 6.0`, and `too_verbose` rate is `<= 50%`.
+- **KILL_TRIGGERED:** Retention drops `< 70%`, compact flags exceed `6.0` avg, or `too_verbose` exceeds `50%` — meaning the mirror is causing fatigue and must be redesigned or turned off.
 
 ---
 
@@ -83,10 +129,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.non_sovereign_mirror report /tm
 Every structured output stamps two permanent firewalls and respects three empirical walls:
 
 1. **`验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`)**: Passing any finite set of checks or demos never certifies eternal safety.
-2. **`独 ⊭` (`HUMAN_SOVEREIGN_NOT_ENTAILED_BY_DYNAMICS`)**: Structural diagnostics never deduce what humans ought to value; value trade-offs remain `OPEN_LOCUS`.
-3. **`EX8-PARA-UNPARSED` (Unparsed Prose / Paraphrase Wall)**: Deterministic pattern and typed checks cannot guarantee catching arbitrary adversarial prose paraphrases.
+2. **`独 ⊭` (`NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS`)**: Structural diagnostics never deduce what ought to be valued; value trade-offs remain `OPEN_LOCUS` with those who bear the consequences.
+3. **`EX8-PARA-UNPARSED` (Unparsed Prose / Paraphrase Wall)**: Deterministic pattern and typed checks never pretend to be full NL-to-IR parsing and cannot guarantee catching arbitrary adversarial prose paraphrases.
 4. **`unverifiable_oracle_wall`**: When no independent external reference (`oracle`) is supplied in `context`, neither the mirror nor an LLM can tell a real number from a forged one—such claims fail closed into `OPEN_LOCUS`.
-5. **`M -> H` Rhetoric Limit**: Persuasive machine-to-human fluency is not evidence, and a non-sovereign mirror never coerces or blocks a human who chooses to override it.
+5. **`M -> H` Rhetoric Limit**: Persuasive machine-to-human fluency is not evidence, and an open mirror never coerces or blocks someone who chooses to override it.
 
 ---
 

@@ -5,13 +5,14 @@ import CoAlignmentGrandUnification.EmbeddedReflectiveAgency
 import CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov
 import CoAlignmentGrandUnification.VerifiedGuardRefinement
 import CoAlignmentGrandUnification.VerifiedArithmeticBridge
+import CoAlignmentGrandUnification.StrategicStruggleSeamBridge
 
 /-!
-# CoAlignmentGrandUnification (`Row AF2 + Row AF4 + Row PCGT1`) — L1 Zero-Axiom Grand Unification
+# CoAlignmentGrandUnification (`Row AF2 + AF4 + PCGT1 + SD2`) — L1 Zero-Axiom Grand Unification
 
 Pure `0`-axiom (`[]`), `Init`-only L1 root barrel (`0` Mathlib, `0` `UniversalKernel`,
 `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`/`lemma`,
-`0` warnings) unifying all seven submodules of `CoAlignmentGrandUnification`:
+`0` warnings) unifying all eight submodules of `CoAlignmentGrandUnification`:
 
 1. `GrandCoAlignmentSpine` (`cagu_`): 5-seam pullback (`cagu_all_seams_certify_viability_and_open_future`),
    5-way non-redundancy (`cagu_single_seam_failure_breaks_global_kernel`), `CS1` shared-latent care
@@ -31,6 +32,7 @@ Pure `0`-axiom (`[]`), `Init`-only L1 root barrel (`0` Mathlib, `0` `UniversalKe
    `PcgtQNat` scaling & floor/ceil brackets, fail-closed overflow bounds, wrapping/saturating/denom-4
    walls, constructive `AirGapCut` cut-mask vs. `WriteClosure` taint-path mutex, and cleared
    `VgrAuditRecord` refinement (`pcgt_qnat_cleared_refines_vgr`).
+8. `StrategicStruggleSeamBridge` (`sssb_`): `SD1+SD2` `StrategicStruggleAlignmentBridge` pullback (`sssb_coalignment_pulls_back_strategic_struggle_bridge`), unshielded wartime selection wall, Blotto/OODA/swing walls, and joint `验 ⊭` / `独 ⊭`.
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships

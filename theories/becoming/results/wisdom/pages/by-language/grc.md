@@ -1010,7 +1010,7 @@ Original text owed
 
 - `s-greek-thucydides-melos-power` · independent line `s-greek-thucydides-melos-power` · [greek/historiography/thucydidean](../by-system/greek.md)
 - Source: Thucydides, History of the Peloponnesian War, V.105, Athenian envoys, Thucydides, Historiae, PerseusDL canonical-greekLit TEI (CC BY-SA 4.0)
-- [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · not read by a second reader — δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule)
+- [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · **checked** by a second reader — δίκαια μὲν... οὗ ἂν κρατῇ, ἄρχειν (power necessity as universal rule)
 
 
 ## [what-the-step-across-standpoints-reaches](../what-the-step-across-standpoints-reaches.md)

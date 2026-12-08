@@ -787,21 +787,6 @@ Original text owed
 - [selection-right-exactly-where-read](../selection-right-exactly-where-read.md) · **divergence** · not read by a second reader — Bhagavadgītā 18.25, the classification of an act begun in delusion without considering consequences, loss, injury and one’s capacity.
 
 
-## [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md)
-
-<span lang="san-Latn">bhūmy.eka.antarā mitra.prakṛtiḥ</span>
-
-- `s-indian-kautilya-ally` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
-- Source: Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.eka.antarā mitra.prakṛtiḥ (second-hop neighbor as balancing ally)
-
-<span lang="san-Latn">bhūmy.anantarā ari.prakṛtiḥ</span>
-
-- `s-indian-kautilya-neighbour` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
-- Source: Kauṭilya, Arthaśāstra, 6.2.14–22, geographical position at 6.2.14, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.anantarā ari.prakṛtiḥ (immediate spatial neighbor as structural adversary)
-
-
 ## [tasks-and-what-performs-them](../tasks-and-what-performs-them.md)
 
 <span lang="san-Latn">samavāyābhyupagamāc ca sāmyād anavasthiteḥ</span>
@@ -1218,6 +1203,12 @@ Original text owed
 - Source: Caraka Saṃhitā, Sūtrasthāna 1.56, SARIT Sanskrit text as displayed by Vedic Samhita
 - No counterpart · **no-counterpart** · not read by a second reader — An eternal, unaltered witness of the activities mediated by mind, senses and their objects.
 
+<span lang="san-Latn">bhūmy.eka.antarā mitra.prakṛtiḥ</span>
+
+- `s-indian-kautilya-ally` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
+- Source: Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
+- No counterpart · **no-counterpart** · **checked** by a second reader — bhūmy.eka.antarā mitra.prakṛtiḥ (second-hop neighbor as balancing ally)
+
 <span lang="san-Latn">balīyān abalaṃ hi grasate</span>
 
 - `s-indian-kautilya-fishes` · independent line `s-indian-kautilya-fishes` · [indian/artha/statecraft](../by-system/indian.md)
@@ -1229,6 +1220,12 @@ Original text owed
 - `s-indian-kautilya-manu` · independent line `s-indian-kautilya-fishes` · [indian/artha/statecraft](../by-system/indian.md)
 - Source: Kauṭilya, Arthaśāstra, 1.13.2–7, agent’s speech at 1.13.5, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
 - No counterpart · **no-counterpart** · not read by a second reader — A speaker explains the choice of a king
+
+<span lang="san-Latn">bhūmy.anantarā ari.prakṛtiḥ</span>
+
+- `s-indian-kautilya-neighbour` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
+- Source: Kauṭilya, Arthaśāstra, 6.2.14–22, geographical position at 6.2.14, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
+- No counterpart · **no-counterpart** · **checked** by a second reader — bhūmy.anantarā ari.prakṛtiḥ (immediate spatial neighbor as structural adversary)
 
 <span lang="san-Latn">ākhyā pravacanāt</span>
 

@@ -20,11 +20,12 @@ import StatisticalLearningBounds.WidthFreeRademacherAndCovering
 import StatisticalLearningBounds.FiniteStepSGDStability
 import StatisticalLearningBounds.NagarajanKolterWall
 import StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting
+import StatisticalLearningBounds.AttentionTrainingAndICL
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
 
-Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 import-only root barrel uniting:
+Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1 import-only root barrel uniting:
 - `StatisticalLearningBounds.VCRademacher` (Sauer–Shelah, signed Rademacher / Massart bound,
   VC expected & high-probability uniform convergence, Wall A + `Becoming.FreeMass.shattering_wall`).
 - `StatisticalLearningBounds.PACBayes` (Catoni high-probability PAC-Bayes bound via
@@ -98,4 +99,10 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 import-only roo
   concentration, Weyl `λ_min` stability & finite-width NTK initialization/trajectory stability
   and Rademacher generalization, plus Bartlett–Long–Lugosi–Tsigler benign overfitting excess-risk
   decomposition, vanishing-variance bound, and `R_k(Σ) = O(n)` small-effective-rank wall).
+- `StatisticalLearningBounds.AttentionTrainingAndICL` (Tarzanagh–Li–Thrampoulidis–Oymak single-layer
+  Softmax Attention-SVM score-gradient alignment, KKT stationarity & local suboptimality wall,
+  unnormalized linear attention 1-step GD equivalence, zero-weight-update continuous ICL hijack
+  `Becoming.Kernel.Modal.FiberSplit` blindness wall, and two-layer causal induction-head Stage-1
+  previous-token alignment, Stage-2 exact bigram copy convergence, and 1-layer bigram `FiberSplit`
+  impossibility wall).
 -/

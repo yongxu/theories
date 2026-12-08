@@ -67,8 +67,8 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 |---|---:|---:|---:|---:|
 | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](evaluative-independence-universal.md) | 45 | 13 | 28 | 61 |
 | [Institutional dynamics M1-M5: power splitting, reflexive beliefs, hormesis, observer load, and cycles](wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 26 | 7 | 24 | 27 |
+| [Strategic struggle: sequential coalition cores, multi-front Blotto, On Practice loop, Bayesian signaling, brinkmanship, coupled OODA, and endogenous victory without self-capture](strategic-struggle-coalition-and-asymmetric-games.md) | 26 | 2 | 12 | 27 |
 | [Formation and inheritance of organizational rule differences](organizational-rule-inheritance.md) | 25 | 6 | 13 | 26 |
-| [Strategic struggle: coalition cores, asymmetric attrition, deceptive signaling, Schelling commitment, and victory without self-capture](strategic-struggle-coalition-and-asymmetric-games.md) | 25 | 3 | 12 | 27 |
 | [Self-concern through dependence](self-concern-through-dependence.md) | 20 | 5 | 13 | 23 |
 | [Continuation relative to a class](continuation-relative-to-a-class.md) | 19 | 4 | 13 | 25 |
 | [What the dynamics leave open of the continuation condition, and what closes it](what-the-dynamics-leave-open.md) | 16 | 5 | 14 | 21 |
@@ -97,7 +97,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [Copied witnesses change nothing](copied-witnesses-change-nothing.md) | 7 | 4 | 6 | 7 |
 | [Non-possessive support (L1-L3)](non-possessive-support.md) | 7 | 4 | 6 | 8 |
 | [Stopping at a peak of intake](stopping-at-a-peak-of-intake.md) | 7 | 4 | 7 | 7 |
-| [What a finite history refutes](what-a-finite-history-refutes.md) | 7 | 4 | 6 | 7 |
 | [What giving that waits draws on](what-giving-that-waits-draws-on.md) | 7 | 4 | 6 | 7 |
 | [Generalization through a lumping](generalization-through-lumping.md) | 7 | 3 | 6 | 11 |
 | [Generation, keeping and degeneration at two grains](generation-and-degeneration-at-two-grains.md) | 7 | 2 | 5 | 7 |
@@ -110,12 +109,14 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [A whole of every part, and a graded whole](a-whole-of-every-part.md) | 5 | 3 | 5 | 5 |
 | [Unceasing arising needs renewal](unceasing-generation-needs-renewal.md) | 5 | 3 | 3 | 6 |
 | [One unfolding, read in context](unity-of-readings.md) | 5 | 3 | 4 | 6 |
+| [What a finite history refutes](what-a-finite-history-refutes.md) | 5 | 3 | 4 | 5 |
 | [What demand leaves of renewal: collapse, or an alternation that never rests](what-demand-leaves-of-renewal.md) | 5 | 3 | 6 | 7 |
 | [Widening as what every positive weighting ranks](widening-as-what-every-positive-weighting-ranks.md) | 5 | 3 | 4 | 7 |
 | [Revision with an undecided value](revision-with-an-undecided-value.md) | 5 | 2 | 3 | 6 |
 | [What a total keeps and loses across scales](what-a-total-keeps.md) | 5 | 2 | 4 | 5 |
 | [Testing within the couplings](testing-within-couplings.md) | 5 | 1 | 1 | 5 |
 | [Balance from conservation along a relation](balance-from-conservation-along-a-relation.md) | 4 | 4 | 4 | 4 |
+| [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 4 | 4 | 4 | 4 |
 | [A prediction read by what it predicts](a-prediction-read-by-what-it-predicts.md) | 4 | 3 | 4 | 4 |
 | [The corpus's candidate theorems of the grammar, tested](candidate-theorems-of-the-corpus.md) | 4 | 3 | 3 | 4 |
 | [Separation loses exactly the relation](separation-loses-the-relation.md) | 4 | 3 | 3 | 4 |
@@ -136,7 +137,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [On whom the loss falls](on-whom-the-loss-falls.md) | 4 | 1 | 1 | 4 |
 | [The error of acting on old readings](the-cost-of-acting-on-old-readings.md) | 4 | 1 | 4 | 4 |
 | [What would give an order meeting C on a listing](what-would-give-c.md) | 4 | 1 | 2 | 4 |
-| [Endpoint opportunity loss and return](endpoint-loss-and-return.md) | 3 | 3 | 3 | 3 |
 | [Institutional dynamics: Hirschman exit-vs-voice feedback and Ibn Khaldun / Hong Liangji generational rate races](institutional-dynamics-exit-voice-and-generational-rate-race.md) | 3 | 3 | 3 | 3 |
 | [Reserve-coupled reading: the hold before steering, parametric L1-L3 bridges, and co-regulation](reserve-coupled-reading.md) | 3 | 3 | 3 | 5 |
 | [What the step across standpoints reaches](what-the-step-across-standpoints-reaches.md) | 3 | 3 | 3 | 3 |
@@ -281,7 +281,6 @@ Each pattern names its case laws once (links to `results/records/`, never copyin
 | [The step index read off the relata's own courses](the-step-index-from-own-courses.md) | 1 | 1 | 1 | 1 |
 | [When drawing is favoured in a group and selected against in the whole](the-verdict-on-a-kind-at-the-horizon-and-in-the-system.md) | 1 | 1 | 1 | 1 |
 | [The world an interleaving builds](the-world-an-interleaving-builds.md) | 1 | 1 | 1 | 1 |
-| [Necessary relations for a timely response](timely-response-necessity.md) | 1 | 1 | 1 | 1 |
 | [Transmission as inheritance with a bounded need](transmission-is-inheritance-and-need.md) | 1 | 1 | 1 | 1 |
 | [What a course keeps reachable](what-a-course-keeps-reachable.md) | 1 | 1 | 1 | 1 |
 | [What a finite stretch verifies, and what none can refute](what-a-finite-stretch-verifies.md) | 1 | 1 | 1 | 1 |

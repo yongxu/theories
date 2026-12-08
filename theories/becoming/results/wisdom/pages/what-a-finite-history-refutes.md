@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 7 | 7 | 4 | 6 | 0 | 0 | 1 | 6 | 0 | 0 of 7 |
+| 5 | 5 | 3 | 4 | 0 | 0 | 1 | 4 | 0 | 2 of 5 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -55,26 +55,10 @@ An independent line counts sayings that come from one another (translation, comm
 - <span lang="lzh-Hant">是以聖人不期脩古，不法常可，論世之事，因爲之備。</span>  
   韓非子, 五蠹第四十九 (FA1-S-H49:1), c. 3rd century BCE; stored, verbatim through `raw` at `exact`; saying `s-sd1-hanfei-wudu-nonstationary`, independent line s-sd1-hanfei-wudu-nonstationary
   - rendering (eng, Row SD1 working rendering): <span lang="eng">Therefore the sage neither seeks to imitate antiquity nor takes any fixed rule as permanently valid, but examines the conditions of the present world and prepares measures accordingly.</span>
-  - **divergence**: 是以聖人不期脩古，不法常可，論世之事，因爲之備。. — Step 1: speaks to FinitePrefixFirewall (prefix_factored_closed, sound_prefix_monitor_passes_bad): fixed rules calibrated to past prefixes fail under regime shift. Step 2-3: prescribes sage-ruler conduct ('是以聖人...') and general historical adaptation beyond formal premises (独 ⊭ & 验 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
-  - not read by a second reader
+  - **divergence**: 是以聖人不期脩古，不法常可，論世之事，因爲之備。. — Step 1: speaks to FinitePrefixFirewall (prefix_factored_closed, sound_prefix_monitor_passes_bad): fixed rules calibrated to past prefixes fail under regime shift. Step 2-3: prescribes sage-ruler conduct ('聖人...') and general historical non-stationarity beyond abstract prefix-test refutability (独 ⊭ & 验 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026); second-read verified (Row SD2 Round 2, 9 Dec 2026))
+  - **checked** by a second reader
 - <span lang="lzh-Hant">無參驗而必之者，愚也；弗能必而據之者，誣也。</span>  
   韓非子, 顯學第五十 (FA1-S-H50:1), c. 3rd century BCE; stored, verbatim through `raw` at `exact`; saying `s-sd1-hanfei-xianxue-canyan`, independent line s-sd1-hanfei-xianxue-canyan
   - rendering (eng, Row SD1 working rendering): <span lang="eng">To treat as certain without cross-checkable evidence is folly; to rely upon what cannot be established as certain is imposture.</span>
-  - **divergence**: 無參驗而必之者，愚也；弗能必而據之者，誣也。. — Step 1: speaks directly to FinitePrefixFirewall / Model-World Boundary (验 ⊭): unverified certainty over finite prefixes is unwarranted. Step 2-3: attaches evaluative labels of blame ('愚', '誣' — folly and imposture) outside bare dynamics (独 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
-  - not read by a second reader
-
-### Undetermined (`und`)
-
-#### chinese/mao/epistemology
-
-- *the original text is owed*  
-  Mao Zedong, On Practice (《实践论》, 1937), Concluding synthesis on practice, knowledge, re-practice, recalled; text owed; saying `s-sd1-mao-practice-loop`, independent line s-sd1-mao-practice-loop
-  - **divergence**: iterative practice-cognition-re-practice error correction loop. — Step 1: speaks to FinitePrefixFirewall and active error-correction probes against subjective blueprint closure. Step 2-3: claims universally that iterative practice-cognition loops advance knowledge toward objective truth across reality, an epistemological generalization beyond finite-prefix refutation (验 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
-  - not read by a second reader
-
-#### european/military/clausewitz
-
-- *the original text is owed*  
-  Carl von Clausewitz, On War (Vom Kriege, 1832), Book I ch. 1 §24 (politics) and ch. 7 (friction), recalled; text owed; saying `s-sd1-clausewitz-politics-friction`, independent line s-sd1-clausewitz-politics-friction
-  - **divergence**: war as continuation of politics, and execution friction / fog of war. — Step 1: friction/fog speaks to FinitePrefixFirewall and non-stationarity (验 ⊭); political subordination speaks to bounded struggle. Step 2-3: combines normative subordination of war to politics (独 ⊭) with universal historical generalizations about all real wars: divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
-  - not read by a second reader
+  - **divergence**: 無參驗而必之者，愚也；弗能必而據之者，誣也。. — Step 1: speaks directly to FinitePrefixFirewall / Model-World Boundary (验 ⊭): unverified certainty over finite prefixes is unwarranted. Step 2-3: attaches evaluative labels of blame ('愚', '誣' — folly and imposture) outside bare dynamics (独 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026); second-read verified (Row SD2 Round 2, 9 Dec 2026))
+  - **checked** by a second reader

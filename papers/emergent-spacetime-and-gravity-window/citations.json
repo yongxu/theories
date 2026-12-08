@@ -5,7 +5,7 @@
   "receipts": {
     "DiscreteCausalSpacetime": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/discrete-causal-spacetime/discrete-causal-spacetime-verification.json",
-      "receipt_sha256": "e0329bc3b2f3a6bc3df9786b620ca21bcb9bc93e3f243ea06e70fd1c61a1eb48"
+      "receipt_sha256": "0cfd45c085bc61a1f80e0be78a26d66f841349a8520603463af5d293c52dfdbd"
     },
     "CFP10B": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/gravity-attraction-bridge/gravity-attraction-bridge-verification.json",
@@ -13,7 +13,7 @@
     },
     "LorentzianSpacetimeGravity": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json",
-      "receipt_sha256": "6e6d43a74f533b0176c1172d354d80f40b4992dcc921fa1c44af89e1e8cd73cd"
+      "receipt_sha256": "153fe6302706ce42572f90333848ef84bab5e146e7bc39214af15b3fa36a9b53"
     },
     "CFP11C": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",

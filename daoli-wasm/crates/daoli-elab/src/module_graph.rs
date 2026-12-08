@@ -33,9 +33,10 @@ use daoli_kernel::{
 
 use crate::ast::{SDecl, SEff, SModule};
 use crate::bundle::{
-    decl_name, derive_pruned_goal_bytes, expr_uses_m53, finish_proof, goal_err_to_elab, CompiledProof,
+    clamp_kernel_budget, decl_name, derive_pruned_goal_bytes, expr_uses_m53,
+    finish_proof_with_budget, goal_err_to_elab, CompiledProof,
 };
-use crate::elab::{elaborate_module_ext_detailed, ImportSeed, OmissionReport};
+use crate::elab::{elaborate_module_ext_detailed_with_budget, ImportSeed, OmissionReport};
 use crate::error::ElabError;
 use crate::surface::parse_module;
 
@@ -223,7 +224,19 @@ pub fn compile_module_graph_detailed(
     guitu: &[String],
     export_lean: bool,
 ) -> Result<GraphProof, (ElabError, Option<OmissionReport>)> {
-    compile_module_graph_inner(entry, modules, cache, guitu, export_lean)
+    compile_module_graph_inner(entry, modules, cache, guitu, export_lean, None)
+}
+
+/// Budget-configurable variant of [`compile_module_graph_detailed`].
+pub fn compile_module_graph_detailed_with_budget(
+    entry: &str,
+    modules: &BTreeMap<String, String>,
+    cache: &BTreeMap<String, CacheEntry>,
+    guitu: &[String],
+    export_lean: bool,
+    budget_opt: Option<&KernelBudget>,
+) -> Result<GraphProof, (ElabError, Option<OmissionReport>)> {
+    compile_module_graph_inner(entry, modules, cache, guitu, export_lean, budget_opt)
 }
 
 fn compile_module_graph_inner(
@@ -232,7 +245,9 @@ fn compile_module_graph_inner(
     cache: &BTreeMap<String, CacheEntry>,
     guitu: &[String],
     export_lean: bool,
+    budget_opt: Option<&KernelBudget>,
 ) -> Result<GraphProof, (ElabError, Option<OmissionReport>)> {
+    let base_budget = clamp_kernel_budget(budget_opt);
     let mut graph_report = OmissionReport::default();
     // 1. Parse the import closure.
     let mut parsed: BTreeMap<String, SModule> = BTreeMap::new();
@@ -374,12 +389,17 @@ fn compile_module_graph_inner(
             seed.tc.merge(&ex.seed.tc);
         }
 
-        let elab = elaborate_module_ext_detailed(module, None, None, Some(&seed)).map_err(
-            |(e, mod_rep)| {
-                graph_report.merge(&mod_rep);
-                (e, Some(graph_report.clone()))
-            },
-        )?;
+        let elab = elaborate_module_ext_detailed_with_budget(
+            module,
+            None,
+            None,
+            Some(&seed),
+            Some(&base_budget),
+        )
+        .map_err(|(e, mod_rep)| {
+            graph_report.merge(&mod_rep);
+            (e, Some(graph_report.clone()))
+        })?;
         graph_report.merge(&elab.omission_report);
         floor = floor.max(elab.state.next_const_id);
 
@@ -401,7 +421,7 @@ fn compile_module_graph_inner(
         }
 
         let digest = Sha256::digest(src.as_bytes());
-        let mut budget = KernelBudget::default();
+        let mut budget = base_budget.clone();
         let mut entry_stats: Option<(usize, usize)> = None;
         let (dcert, root_name) = match elab.root_id {
             Some(root_id) => {
@@ -448,7 +468,7 @@ fn compile_module_graph_inner(
                     Some(graph_report),
                 ));
             }
-            if let Err(e) = decode_dcert(&ce.dcert, &mut KernelBudget::default()) {
+            if let Err(e) = decode_dcert(&ce.dcert, &mut base_budget.clone()) {
                 return Err((
                     ElabError::CacheCorrupt(format!(
                         "cache entry for '{}' fails DCERT decoding: {}",
@@ -509,7 +529,7 @@ fn compile_module_graph_inner(
             daoli_kernel::verify_dcert_against_goal_bundle(
                 bytes,
                 &goal,
-                &mut KernelBudget::default(),
+                &mut base_budget.clone(),
             )
             .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
         }
@@ -556,7 +576,7 @@ fn compile_module_graph_inner(
                 Some(graph_report.clone()),
             )
         })?;
-    let mut g_budget = KernelBudget::default();
+    let mut g_budget = base_budget.clone();
     let (goal_bytes, root_name, goal_origin) = match daoli_goal::encode_goal_graph(entry, modules) {
         Ok(goal_bytes) => {
             let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut g_budget)
@@ -587,13 +607,14 @@ fn compile_module_graph_inner(
         }
         Err(e) => return Err((goal_err_to_elab(e), Some(graph_report))),
     };
-    let proof = finish_proof(
+    let proof = finish_proof_with_budget(
         dcert_bytes,
         goal_bytes,
         root_name,
         export_lean,
         goal_origin,
         graph_report,
+        Some(&base_budget),
     )
     .map_err(|e| (e, None))?;
     Ok(GraphProof {

@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 3 | 3 | 0 | 0 | 0 | 3 | 0 | 1 of 3 |
+| 4 | 4 | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 2 of 4 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -34,6 +34,16 @@ An independent line counts sayings that come from one another (translation, comm
   U’mista Cultural Centre, The History of the Potlatch Collection, Opening paragraph on the confiscation and return of the Potlatch Collection., contemporary account of 20th-century and continuing history; withheld (copyright), U’mista Cultural Centre, English web edition; saying `s-indigenous-umista-returned-belongings`, independent line s-indigenous-umista-returned-belongings
   - **divergence**: Belongings from the confiscated Potlatch Collection were returned. — Searched for a law about the taking and restitution of belongings or of standing: in the map's words (return, endpoint loss and return, returning where the course branches, what can be had kept from another, a loss passing a juncture, rule set by the strong) and the saying's (confiscation, return, owners, collection, prohibition). The return laws are about a course leading back to a configuration so that what could be had from it is had again; the page reports a historical seizure and return of objects and names their owners, a matter no law's statement is about. Version 7 re-read r-ur3-10: The withheld account is available here through a prior rendering, and a return path to a configuration cannot settle custody, rightful ownership or the reported restitution of particular belongings. Blind read: The locator describes the collection’s actual history, with the passage withheld. A return to an equal configuration would preserve the starting possibilities by same_reach_iff_returns; the account asserts return of belongings and does not assert restoration of every earlier relationship or possibility under a single fixed process. The flip and dead-end witnesses concern other processes. Treating custody of these objects as the entire configuration would add a choice of representation, and their actual recovery would still be historical evidence. Decision: The locator supports a historical return of belongings. Treating their custody as the relevant configuration gives a limited comparison with return paths. Restitution of rightful ownership and restoration of all earlier possibilities are additional claims the theorem cannot supply. (read by UR-L10 (Claude Opus))
   - relation adopted from the second reader by the link's owner (The locator describes the collection’s actual history, with the passage withheld. A return to an equal configuration would preserve the starting possibilities by same_reach_iff_returns; the account asserts return of belongings and does not assert restoration of every earlier relationship or possibility under a single fixed process. The flip and dead-end witnesses concern other processes. Treating custody of these objects as the entire configuration would add a choice of representation, and their actual recovery would still be historical evidence.)
+
+### Literary Chinese (`lzh`)
+
+#### chinese/military/sunzi
+
+- <span lang="lzh-Hant">亡國不可以復存，死者不可以復生。</span>  
+  孫子兵法, 火攻第十二 (BI1-S-SZ:92), c. 5th–3rd century BCE, received text; stored, verbatim through `raw` at `exact`; saying `s-sd1-sunzi-wangguo-irreversible`, independent line s-sd1-sunzi-wangguo-irreversible
+  - rendering (eng, Row SD1 working rendering): <span lang="eng">A ruined state cannot be restored to existence, nor can the dead be brought back to life.</span>
+  - **divergence**: 亡國不可以復存，死者不可以復生。. — Step 1: relinked from timely-response-necessity (deadline signal reachability) to endpoint-loss-and-return (Becoming.not_returns_iff_loses, Becoming.Irreversibility.deadEnd_no_return). Step 2-3: asserts unconditional historical and biological irreversibility for actual ruined states and dead persons, whereas endpoint-loss-and-return proves non-return only relative to a supplied Process law and explicitly states physical irreversibility does not follow (验 ⊭): divergence. [SD2 Round 1 blind-reader catch: relinked and reclassified from scope to divergence/unproved-dynamics.]. (read by Antigravity (Row SD1, 8 Dec 2026); relinked & revised by Row SD2 audit (9 Dec 2026) after Round 1 blind read; second-read verified (Row SD2 Round 2, 9 Dec 2026))
+  - **checked** by a second reader
 
 ### Mandarin Chinese (`cmn`)
 

@@ -41,7 +41,7 @@
 
 - `s-indian-kautilya-ally` · independent line `s-indian-kautilya-ally` · [san](../by-language/san.md)
 - Source: Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.eka.antarā mitra.prakṛtiḥ (second-hop neighbor as balancing ally)
+- No counterpart · **no-counterpart** · **checked** by a second reader — bhūmy.eka.antarā mitra.prakṛtiḥ (second-hop neighbor as balancing ally)
 - [gluing-under-parity](../gluing-under-parity.md) · **scope** · not read by a second reader — Hypothetical division into two camps
 
 <span lang="san-Latn">svāmy.amātya.jana.pada.durga.kośa.daṇḍa.mitrāṇi prakṛtayaḥ</span>
@@ -84,7 +84,7 @@
 
 - `s-indian-kautilya-neighbour` · independent line `s-indian-kautilya-ally` · [san](../by-language/san.md)
 - Source: Kauṭilya, Arthaśāstra, 6.2.14–22, geographical position at 6.2.14, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
-- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.anantarā ari.prakṛtiḥ (immediate spatial neighbor as structural adversary)
+- No counterpart · **no-counterpart** · **checked** by a second reader — bhūmy.anantarā ari.prakṛtiḥ (immediate spatial neighbor as structural adversary)
 - [relative-position-is-zero-sum](../relative-position-is-zero-sum.md) · **scope** · not read by a second reader — A ruler’s position relative to other rulers
 
 <span lang="san-Latn">ṣāḍguṇyam eva^etad avasthā.bhedād</span>

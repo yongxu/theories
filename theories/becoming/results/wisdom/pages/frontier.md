@@ -11,29 +11,29 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 | Relation | Links | Share |
 |---|---:|---:|
 | agreement | 46 | 4% |
-| scope | 224 | 20% |
+| scope | 214 | 19% |
 | situational | 17 | 2% |
-| divergence | 674 | 61% |
+| divergence | 682 | 62% |
 | contrary-reading | 9 | 1% |
-| no-counterpart | 128 | 12% |
+| no-counterpart | 133 | 12% |
 
 ### Divergence split: Firewall 2 (`独 ⊭`) vs. Open Dynamical Frontier (`理 ⊢`)
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 379 | 56.2% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 225 | 33.4% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 69 | 10.2% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 379 | 55.6% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 230 | 33.7% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 72 | 10.6% |
 | `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.1% |
 
 ### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)
 
 | Triage subkind | Meaning | Links | Share of open-dyn |
 |---|---|---:|---:|
-| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 26.2% |
-| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 41.2% |
-| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 26.5% |
-| `untriaged` | Not yet triaged (`unmapped_yet`) | 18 | 6.1% |
+| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 77 | 25.5% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 121 | 40.1% |
+| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 78 | 25.8% |
+| `untriaged` | Not yet triaged (`unmapped_yet`) | 26 | 8.6% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -60,11 +60,11 @@ Laws that many sayings bear on but most of which they say more than, or other th
 |---|---:|---:|---:|---:|
 | [evaluative-independence-universal](../../records/evaluative-independence-universal.md) | 61 | 1 | 58 | 2 |
 | [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../../records/wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) | 27 | 0 | 27 | 0 |
+| [strategic-struggle-coalition-and-asymmetric-games](../../records/strategic-struggle-coalition-and-asymmetric-games.md) | 27 | 3 | 24 | 0 |
 | [organizational-rule-inheritance](../../records/organizational-rule-inheritance.md) | 26 | 5 | 21 | 0 |
 | [what-the-dynamics-leave-open](../../records/what-the-dynamics-leave-open.md) | 21 | 0 | 21 | 0 |
 | [continuation-relative-to-a-class](../../records/continuation-relative-to-a-class.md) | 25 | 5 | 19 | 0 |
 | [where-a-formations-acts-return](../../records/where-a-formations-acts-return.md) | 18 | 0 | 18 | 0 |
-| [strategic-struggle-coalition-and-asymmetric-games](../../records/strategic-struggle-coalition-and-asymmetric-games.md) | 27 | 11 | 16 | 0 |
 | [self-concern-through-dependence](../../records/self-concern-through-dependence.md) | 23 | 9 | 14 | 0 |
 | [where-a-run-turns](../../records/where-a-run-turns.md) | 19 | 0 | 12 | 1 |
 | [seeking-boundary](../../records/seeking-boundary.md) | 14 | 1 | 11 | 0 |
@@ -196,11 +196,12 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 | Triage kind | Meaning | Sayings | Share |
 |---|---|---:|---:|
-| `normative-or-theological` | Purely normative, liturgical, or theological (`独 ⊭`) | 54 | 42.2% |
-| `already-covered-relink` | Covered by newly landed Lean theorems (queued/ready to relink) | 13 | 10.2% |
-| `empirical-historical` | Contingent historical/empirical assertion (`验 ⊭`) | 25 | 19.5% |
-| `metaphysical-ontology` | Trans-empirical metaphysical postulate | 28 | 21.9% |
-| `open-mechanism` | Genuine unformalized dynamical mechanism (Lean queue) | 8 | 6.2% |
+| `normative-or-theological` | Purely normative, liturgical, or theological (`独 ⊭`) | 54 | 40.6% |
+| `already-covered-relink` | Covered by newly landed Lean theorems (queued/ready to relink) | 13 | 9.8% |
+| `empirical-historical` | Contingent historical/empirical assertion (`验 ⊭`) | 25 | 18.8% |
+| `metaphysical-ontology` | Trans-empirical metaphysical postulate | 28 | 21.1% |
+| `open-mechanism` | Genuine unformalized dynamical mechanism (Lean queue) | 8 | 6.0% |
+| `untriaged` | Not yet triaged (`unmapped_yet`) | 5 | 3.8% |
 
 ### abrahamic (42)
 
@@ -276,10 +277,12 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-greek-heraclitus-b80` (greek/presocratic/heraclitean): δίκην ἔριν
 - `s-greek-sextus-calm` (greek/pyrrhonist): οἷον τυχικῶς ἡ ἀταραξία παρηκολούθησεν
 
-### indian (15)
+### indian (17)
 
+- `s-indian-kautilya-ally` (indian/artha/statecraft): bhūmy.eka.antarā mitra.prakṛtiḥ
 - `s-indian-kautilya-fishes` (indian/artha/statecraft): balīyān abalaṃ hi grasate
 - `s-indian-kautilya-manu` (indian/artha/statecraft): prajā manuṃ vaivasvataṃ rājānaṃ cakrire
+- `s-indian-kautilya-neighbour` (indian/artha/statecraft): bhūmy.anantarā ari.prakṛtiḥ
 - `s-indian-caraka-unchanging-witness` (indian/ayurveda/caraka): चैतन्ये कारणं नित्यो द्रष्टा पश्यति हि क्रियाः ॥
 - `s-indian-gandhi-battle` (indian/gandhian)
 - `s-indian-ts-path` (indian/jain): samyagdarśana jñāna cāritrāṇi mokṣamārgaḥ
@@ -308,11 +311,12 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 - `s-buddhist-understanding-suffering` (buddhist/pali/samyutta): ‘Taṁ kho panidaṁ dukkhaṁ ariyasaccaṁ pariññeyyan’ti me, bhikkhave, pubbe …pe… udapādi.
 - `s-buddhist-store-consciousness` (buddhist/yogacara): tatrālayākhyaṃ vijñānaṃ vipākaḥ sarvabījakam
 
-### chinese (8)
+### chinese (9)
 
 - `s-chinese-mao-mugua-preface` (chinese/confucian/mao-poetics): 美齊桓公也。
 - `s-chinese-lushi-omens` (chinese/correlative/five-powers): 凡帝王者之將興也，天必先見祥乎下民。
 - `s-chinese-wangbi-laozi-48` (chinese/daoist/xuanxue/wang-bi): 务欲进其所能，益其所习。〉 为道日损。 〈务欲反虚无也。
+- `s-sd1-sunzi-qizheng` (chinese/military/sunzi): 凡戰者，以正合，以奇勝。
 - `s-chinese-gu-yanwu-commoner` (chinese/political-thought/gu-yanwu): 保天下者，匹夫之賤與有責焉耳矣。
 - `s-chinese-gu-yanwu-local-power` (chinese/political-thought/gu-yanwu): 封建之失，其專在下；郡縣之失，其專在上。
 - `s-chinese-huang-ming-double-service` (chinese/political-thought/huang-zongxi): 未幾而里甲之值年者，雜役仍復紛然。
@@ -354,6 +358,11 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 - `s-african-hountondji-unanimity` (african/critique-of-ethnophilosophy)
 - `s-african-achebe-chi` (african/igbo)
+
+### european (2)
+
+- `s-sd1-clausewitz-politics-friction` (european/military/clausewitz)
+- `s-sd1-machiavelli-virtu-fortuna` (european/political/machiavelli)
 
 ### mesoamerican (2)
 

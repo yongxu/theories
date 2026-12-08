@@ -794,3 +794,13 @@ roots = ["ExchangeLawRepresentation"]
 name = "TransitionGluingSplit"
 srcDir = "transition-gluing-split"
 roots = ["TransitionGluingSplit"]
+
+[[lean_lib]]
+name = "BecomingPalomarFacade"
+srcDir = "becoming-palomar-facade"
+roots = ["BecomingPalomarFacade"]
+
+[[lean_lib]]
+name = "NativeStructuralBridges"
+srcDir = "native-structural-bridges"
+roots = ["NativeStructuralBridges"]

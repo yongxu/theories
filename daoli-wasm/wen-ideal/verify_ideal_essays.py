@@ -2,12 +2,13 @@
 """
 verify_ideal_essays.py — WEN8 Zero-Noise Showcase Essays Verifier
 ==================================================================
-Verifies all 5 WEN8 showcase essays under `daoli-wasm/wen-ideal/篇章/`:
+Verifies all 6 WEN8/WEN9 showcase essays under `daoli-wasm/wen-ideal/篇章/`:
   1. `验界简篇.wen`  -> `WenIdealExport/FirewallIdealExport.lean`    & `WenIdealEquiv/FirewallIdealEquiv.lean`
   2. `观盲简篇.wen`  -> `WenIdealExport/ModalIdealExport.lean`       & `WenIdealEquiv/ModalIdealEquiv.lean`
   3. `存耗简篇.wen`  -> `WenIdealExport/PersistenceIdealExport.lean` & `WenIdealEquiv/PersistenceIdealEquiv.lean`
   4. `合阻简篇.wen`  -> `WenIdealExport/GluingIdealExport.lean`     & `WenIdealEquiv/GluingIdealEquiv.lean`
   5. `展开简篇.wen`  -> `WenIdealExport/DiagonalIdealExport.lean`    & `WenIdealEquiv/DiagonalIdealEquiv.lean`
+  6. `缝环简篇.wen`  -> `WenIdealExport/SeamLoopIdealExport.lean`    & `WenIdealEquiv/SeamLoopIdealEquiv.lean`
 
 Checks:
   * Zero explicit `.{...}` universe subscripts in all 5 showcase essays.
@@ -50,7 +51,10 @@ ESSAYS = [
     ("存耗简篇", "PersistenceIdealExport", "PersistenceIdealEquiv", "Persistence_ideal_all"),
     ("合阻简篇", "GluingIdealExport", "GluingIdealEquiv", "Gluing_ideal_all"),
     ("展开简篇", "DiagonalIdealExport", "DiagonalIdealEquiv", "Diagonal_ideal_all"),
+    ("缝环简篇", "SeamLoopIdealExport", "SeamLoopIdealEquiv", "SeamLoop_ideal_all"),
 ]
+DEFAULT_KERNEL_MAX_ALLOC = 16 * 1024 * 1024
+CEILING_KERNEL_MAX_ALLOC = 128 * 1024 * 1024
 
 FORBIDDEN_PRELUDE_REDEFS = (
     "Exists",
@@ -145,7 +149,13 @@ def audit_essay_source(name: str, src: str) -> None:
         check(not re.search(pat, src), f"{name}.wen redefines prelude symbol `{sym}`")
 
 
-def run_wasm_pipeline(elab_wasm: Path, kernel_wasm: Path, wen_kernel_wasm: Path) -> list[dict]:
+def run_wasm_pipeline(
+    elab_wasm: Path,
+    kernel_wasm: Path,
+    wen_kernel_wasm: Path,
+    *,
+    max_alloc_bytes: int | None = None,
+) -> list[dict]:
     node_bin = os.environ.get("NODE_BIN", "node")
     payload = []
     suxu = SUXU_PATH.read_text(encoding="utf-8")
@@ -199,23 +209,46 @@ function invokeRaw(mod, op, buf) {
   return Buffer.from(new Uint8Array(inst.memory.buffer, Number(res >> 32n), Number(res & 0xffffffffn)));
 }
 function u32le(n) { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b; }
-function verifyOp1(mod, cert, goal) {
+function budgetHeader(maxAlloc) {
+  const b = Buffer.alloc(20);
+  b.writeUInt32LE(500000 >>> 0, 0);
+  b.writeUInt32LE(8192 >>> 0, 4);
+  b.writeUInt32LE(5000000 >>> 0, 8);
+  b.writeUInt32LE(256 >>> 0, 12);
+  b.writeUInt32LE((maxAlloc >>> 0), 16);
+  return b;
+}
+function verifyKernel(mod, cert, goal, maxAlloc) {
+  if (maxAlloc && maxAlloc !== 16 * 1024 * 1024) {
+    const frame = Buffer.concat([budgetHeader(maxAlloc), u32le(cert.length), cert, u32le(goal.length), goal]);
+    return JSON.parse(td.decode(invokeRaw(mod, 5, frame)));
+  }
   const frame = Buffer.concat([Buffer.alloc(16), u32le(cert.length), cert, u32le(goal.length), goal]);
   return JSON.parse(td.decode(invokeRaw(mod, 1, frame)));
 }
-function exportOp2(mod, cert) {
-  const j = JSON.parse(td.decode(invokeRaw(mod, 2, cert)));
-  if (!j.ok) throw new Error(`op2 failed: ${JSON.stringify(j)}`);
+function exportKernel(mod, cert, maxAlloc) {
+  let j;
+  if (maxAlloc && maxAlloc !== 16 * 1024 * 1024) {
+    const frame = Buffer.concat([budgetHeader(maxAlloc), u32le(cert.length), cert]);
+    j = JSON.parse(td.decode(invokeRaw(mod, 6, frame)));
+  } else {
+    j = JSON.parse(td.decode(invokeRaw(mod, 2, cert)));
+  }
+  if (!j.ok) throw new Error(`kernel export failed: ${JSON.stringify(j)}`);
   return j.lean4;
 }
 
 const results = [];
 for (const item of cfg.essays) {
-  const req = Buffer.from(JSON.stringify({
+  const reqObj = {
     entry: item.name,
     modules: { "素序": cfg.suxu, [item.name]: item.src },
     export_lean4: false,
-  }), "utf8");
+  };
+  if (cfg.max_alloc_bytes !== null && cfg.max_alloc_bytes !== undefined) {
+    reqObj.budget = { max_alloc_bytes: cfg.max_alloc_bytes };
+  }
+  const req = Buffer.from(JSON.stringify(reqObj), "utf8");
   const j = JSON.parse(td.decode(invokeRaw(elabMod, 1, req)));
   if (!j.ok) throw new Error(`${item.name} op1 failed: ${j.code} ${j.detail}`);
   if (j.goal_origin !== "daoli-goal") throw new Error(`${item.name} goal_origin=${j.goal_origin}`);
@@ -233,12 +266,12 @@ for (const item of cfg.essays) {
   const cert2 = invokeRaw(elabMod, 2, req);
   if (!cert.equals(cert2)) throw new Error(`${item.name} op1/op2 dcert mismatch`);
   const goal = Buffer.from(j.goal_dcert);
-  const dk1 = verifyOp1(dkMod, cert, goal);
-  const wk1 = verifyOp1(wkMod, cert, goal);
+  const dk1 = verifyKernel(dkMod, cert, goal, cfg.max_alloc_bytes);
+  const wk1 = verifyKernel(wkMod, cert, goal, cfg.max_alloc_bytes);
   if (!dk1.ok || !wk1.ok) throw new Error(`${item.name} kernel failure: dk=${JSON.stringify(dk1)} wk=${JSON.stringify(wk1)}`);
-  const leanDk = exportOp2(dkMod, cert);
-  const leanWk = exportOp2(wkMod, cert);
-  if (leanDk !== leanWk) throw new Error(`${item.name} dual-kernel op2 export divergence`);
+  const leanDk = exportKernel(dkMod, cert, cfg.max_alloc_bytes);
+  const leanWk = exportKernel(wkMod, cert, cfg.max_alloc_bytes);
+  if (leanDk !== leanWk) throw new Error(`${item.name} dual-kernel export divergence`);
   const onDisk = fs.readFileSync(item.export_path, "utf8");
   if (onDisk !== leanDk) throw new Error(`${item.name} disk export stale at ${item.export_path}`);
   results.push({
@@ -248,6 +281,8 @@ for (const item of cfg.essays) {
     decls: `${j.cone_pruned_decls}/${j.total_decls}`,
     cert_bytes: cert.length,
     goal_bytes: goal.length,
+    alloc_bytes: dk1.alloc_bytes ?? j.alloc_bytes ?? 0,
+    max_alloc_bytes: j.max_alloc_bytes ?? cfg.max_alloc_bytes ?? (16 * 1024 * 1024),
     safely_omitted: j.omission_report.safely_omitted_count,
     omitted_u: j.omission_report.omitted_universe_params,
     scope_binders: j.omission_report.scope_binders,
@@ -264,6 +299,7 @@ console.log(JSON.stringify(results));
                 "wen_kernel_wasm": str(wen_kernel_wasm),
                 "frozen_sha256": FROZEN_KERNEL_SHA256,
                 "frozen_size": FROZEN_KERNEL_SIZE,
+                "max_alloc_bytes": max_alloc_bytes,
                 "suxu": suxu,
                 "essays": payload,
             }
@@ -357,6 +393,14 @@ def run_live_lean() -> None:
 
 def main() -> int:
     no_lean = "--no-lean" in sys.argv or os.environ.get("EXACT_LEAN") == "0"
+    max_alloc_bytes: int | None = None
+    if "--max-alloc-bytes" in sys.argv:
+        idx = sys.argv.index("--max-alloc-bytes")
+        raw_val = int(sys.argv[idx + 1])
+        max_alloc_bytes = max(256, min(raw_val, CEILING_KERNEL_MAX_ALLOC))
+    elif "--budgeted" in sys.argv:
+        max_alloc_bytes = 32 * 1024 * 1024
+
     elab_wasm = find_wasm(
         [
             "target/wasm32-unknown-unknown/release/daoli_elab_wasm.wasm",
@@ -371,7 +415,7 @@ def main() -> int:
     )
     wen_kernel_wasm = find_wasm(["web/dist/wen-kernel.wasm"])
 
-    results = run_wasm_pipeline(elab_wasm, kernel_wasm, wen_kernel_wasm)
+    results = run_wasm_pipeline(elab_wasm, kernel_wasm, wen_kernel_wasm, max_alloc_bytes=max_alloc_bytes)
     for _, exp_stem, eq_stem, root_thm in ESSAYS:
         audit_equiv_file(eq_stem, exp_stem, root_thm)
 
@@ -380,7 +424,7 @@ def main() -> int:
 
     print(
         f"PASS verify_ideal_essays ({'no-lean' if no_lean else 'live-lean'}): "
-        f"{len(results)}/5 essays verified via {elab_wasm.relative_to(REPO_ROOT) if elab_wasm.is_relative_to(REPO_ROOT) else elab_wasm}"
+        f"{len(results)}/{len(ESSAYS)} essays verified via {elab_wasm.relative_to(REPO_ROOT) if elab_wasm.is_relative_to(REPO_ROOT) else elab_wasm}"
     )
     for row in results:
         print(" ", json.dumps(row, ensure_ascii=False))

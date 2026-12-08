@@ -111,8 +111,8 @@ DUP_DECL_PATTERNS = {
 
 SCOPE = (
     "Formal Theory (`理 ⊢`) Lean 4 verification of unified `DiscreteCausalSpacetime` (`PGS1a`, "
-    "absorbing `CFP10A` + `CFP11A` + `CFP13A`) across three zero-axiom Init-only L1 submodules "
-    "(`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`) plus root "
+    "absorbing `CFP10A` + `CFP11A` + `CFP13A` + `PF3` KR-suppression/`P_2D_6`) across four zero-axiom Init-only L1 submodules "
+    "(`CausalOrderAndProperTime`, `ContinuumPreGeometry`, `BusemannSplittingAndRadar`, `CausalSetSuppressionAndFiberSplit`) plus root "
     "synthesis module (`DiscreteCausalSpacetime.lean`). Formalizes finite `CausalChain`s and "
     "computable Lorentzian `properTime` with `properTime_reverse_triangle`, `CausalIso` invariance, "
     "Malament order-alone blindness vs. Alexandrov conformal volume separation, carrier-blind WEP vs. "
@@ -232,11 +232,35 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "DiscreteCausalSpacetime.CausalSetSuppressionAndFiberSplit",
+        "rel": "discrete-causal-spacetime/DiscreteCausalSpacetime/CausalSetSuppressionAndFiberSplit.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "DiscreteCausalSpacetime.sparseBipartitePoset_height_le_two",
+            "DiscreteCausalSpacetime.sparseBipartitePoset_interval_pos_zero",
+            "DiscreteCausalSpacetime.sparseBipartitePoset_linkCount",
+            "DiscreteCausalSpacetime.linearChainPoset_linkCount",
+            "DiscreteCausalSpacetime.linearChainPoset_interval1_and_three_chain",
+            "DiscreteCausalSpacetime.p2d6_link_budget_fiber_split",
+            "DiscreteCausalSpacetime.p2d6_link_budget_cannot_certify",
+            "DiscreteCausalSpacetime.p2d6_interval_widening_resolves",
+            "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_threshold",
+            "DiscreteCausalSpacetime.loomis_carlip_kr_suppression_at_two",
+            "DiscreteCausalSpacetime.loomis_carlip_kr_vs_manifold_boltzmann_gap",
+            "DiscreteCausalSpacetime.linearChainPoset_no_spacelike",
+            "DiscreteCausalSpacetime.diamondGrid2D_hasSpacelikePair",
+            "DiscreteCausalSpacetime.kr_suppression_insufficient_for_higher_dim",
+            "DiscreteCausalSpacetime.causal_suppression_prefix_never_certifies",
+            "DiscreteCausalSpacetime.causal_suppression_not_entails_normative",
+        }),
+    },
+    {
         "mod": "DiscreteCausalSpacetime",
         "rel": "discrete-causal-spacetime/DiscreteCausalSpacetime.lean",
         "layer": "L1",
         "expected": frozenset({
             "DiscreteCausalSpacetime.discreteCausalSpacetimeLaw_holds",
+            "DiscreteCausalSpacetime.discreteCausalSpacetime_suppression_law_holds",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_prefix_never_certifies",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_not_entails_normative",
             "DiscreteCausalSpacetime.discrete_causal_spacetime_unrestricted_countermodel",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `CoAlignmentGrandUnification` (`Row AF2 + AF4`, 6 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1 + SD2`, 8 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -102,25 +102,29 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1`) across "
-    "seven zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1 + SD2`) across "
+    "eight zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, "
     "`NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, "
-    "`VerifiedGuardRefinement`, `VerifiedArithmeticBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). "
+    "`VerifiedGuardRefinement`, `VerifiedArithmeticBridge`, `StrategicStruggleSeamBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). "
     "Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency "
     "(`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, "
     "`era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian "
     "co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, "
     "`pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), "
-    "and verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, "
+    "verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, "
     "`vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector "
-    "`rfl` parity theorems for Checks #9-#12). "
+    "`rfl` parity theorems for Checks #9-#12), and SD2 strategic-struggle seam bridge "
+    "(`sssb_coalignment_pulls_back_strategic_struggle_bridge`, `sssb_unified_coalignment_carrier_bridge`, "
+    "`sssb_unshielded_wartime_selection_breaks_post_victory_viability`, `sssb_coupled_ooda_and_blotto_failure_walls`, "
+    "`sssb_finite_prefix_never_certifies_strategic_or_seam_safety`, "
+    "`sssb_unified_strategic_coalignment_not_entails_unrestricted`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, "
     "training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden "
     "breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T "
-    "failures (`验 ⊭`); co-alignment and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); "
-    "single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, and low "
-    "budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight."
+    "failures (`验 ⊭`); co-alignment, strategic-struggle, and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); "
+    "single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, unshielded "
+    "wartime selection, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight."
 )
 
 COMPILER_SUFFIXES = (
@@ -263,6 +267,19 @@ MODULE_SPECS = [
             "CoAlignmentGrandUnification.pcgt_golden_taint_path_pass_rfl",
             "CoAlignmentGrandUnification.pcgt_golden_cleared_allow_rfl",
             "CoAlignmentGrandUnification.pcgt_golden_overflow_reject_rfl",
+        }),
+    },
+    {
+        "mod": "CoAlignmentGrandUnification.StrategicStruggleSeamBridge",
+        "rel": "coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "CoAlignmentGrandUnification.sssb_coalignment_pulls_back_strategic_struggle_bridge",
+            "CoAlignmentGrandUnification.sssb_unified_coalignment_carrier_bridge",
+            "CoAlignmentGrandUnification.sssb_unshielded_wartime_selection_breaks_post_victory_viability",
+            "CoAlignmentGrandUnification.sssb_coupled_ooda_and_blotto_failure_walls",
+            "CoAlignmentGrandUnification.sssb_finite_prefix_never_certifies_strategic_or_seam_safety",
+            "CoAlignmentGrandUnification.sssb_unified_strategic_coalignment_not_entails_unrestricted",
         }),
     },
     {
@@ -935,7 +952,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "CoAlignmentGrandUnification",
         "bridge_module": "CoAlignmentGrandUnification",
-        "row": "AF2+AF4",
+        "row": "AF2+AF4+PCGT1+SD2",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

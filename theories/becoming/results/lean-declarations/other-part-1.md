@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Other formal studies, all parts](../lean-declarations/other.md) · [part 2](../lean-declarations/other-part-2.md)
 
-## Other formal studies, part 1 of 2
+## Other formal studies, part 1 of 3
 
 <a id="module-43075ae4b968"></a>
 

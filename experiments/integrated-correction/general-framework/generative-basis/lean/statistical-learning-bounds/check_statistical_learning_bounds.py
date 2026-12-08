@@ -20,7 +20,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5, "
+    "StatisticalLearningBounds (Frontier F1, Row WF0 + Row I67 + Row SLB2 + Row SLB4 + Row SLB5 + Row TAD1, "
     "L2-statistical-learning over Mathlib): "
     "VCRademacher (Sauer-Shelah, signed empirical Rademacher & Massart finite bound, VC expected "
     "and high-probability uniform convergence on finite measurable subfamilies, Wall A unbounded VC "
@@ -70,7 +70,12 @@ SCOPE = (
     "NagarajanKolterWall (high-dimensional SGD twin-sample uniform-convergence vacuity wall and "
     "slb5_ThreeWallBoundarySynthesis); FiniteWidthNTKAndBenignOverfitting (matrix concentration, "
     "Weyl lambda_min & finite-width NTK trajectory/generalization bounds, benign overfitting "
-    "excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); and import-only root "
+    "excess-risk decomposition & vanishing variance, and R_k(Sigma)=O(n) wall); "
+    "AttentionTrainingAndICL (Tarzanagh single-layer Softmax Attention-SVM score-gradient alignment, "
+    "KKT stationarity & suboptimal token local KKT wall, linear attention 1-step GD equivalence, "
+    "zero-weight-update continuous ICL hijack FiberSplit wall, and two-layer causal induction-head "
+    "Stage-1 previous-token gradient alignment, Stage-2 exact bigram copy, and 1-layer bigram "
+    "FiberSplit impossibility wall); and import-only root "
     "StatisticalLearningBounds. Outside the proof: empirical correspondence, non-iid data, "
     "uncountable unmeasurable suprema, universal deep nonconvex trajectory convergence across "
     "arbitrary architectures, rich-regime general-distribution rates, and non-smooth multi-eigenvalue EoS, "
@@ -100,6 +105,7 @@ SUBMODULES = [
     "StatisticalLearningBounds.FiniteStepSGDStability",
     "StatisticalLearningBounds.NagarajanKolterWall",
     "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting",
+    "StatisticalLearningBounds.AttentionTrainingAndICL",
 ]
 
 ISOLATION_RULES = {
@@ -397,6 +403,16 @@ REQUIRED_DECLARATIONS = {
         "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_vanishing_variance_upper_bound",
         "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_WallWitness",
         "StatisticalLearningBounds.FiniteWidthNTKAndBenignOverfitting.benignOverfitting_small_effective_rank_wall",
+    ],
+    "StatisticalLearningBounds.AttentionTrainingAndICL": [
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_softmax_score_grad_alignment",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_locally_optimal_token_svm_kkt",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.attnTrain_suboptimal_token_local_kkt_wall",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_linear_attn_eq_one_step_gd",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_zero_weight_update_continuous_hijack_wall",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage1_prev_token_alignment",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_stage2_induction_copy_exact",
+        "StatisticalLearningBounds.AttentionTrainingAndICL.iclHead_single_layer_cannot_solve_bigram_wall",
     ],
 }
 

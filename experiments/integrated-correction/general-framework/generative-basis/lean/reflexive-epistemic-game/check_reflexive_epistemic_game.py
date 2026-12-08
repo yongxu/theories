@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1`: 7 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2`: 11 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -95,10 +95,12 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1`) "
-    "across seven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1 + SD2`) "
+    "across eleven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
     "`BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, "
-    "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
+    "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`, `SequentialCoalitionAndBargaining`, "
+    "`MultiFrontBlottoAndEndogenousProtraction`, `BayesianSignalingBrinkmanshipAndCoupledOODA`, "
+    "`EndogenousVictorSelectionAndSpineBridge`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
     "Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
     "(L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), "
     "refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors "
@@ -129,6 +131,26 @@ SCOPE = (
     "`bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus "
     "`验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, "
     "`strategic_win_rate_not_entails_normative_good`). "
+    "Row SD2 deepens SD1 with United Front concession bands and 2-round alternating bargaining "
+    "(`united_front_feasible_iff_concession_band`, `excessive_isolation_burden_fails_wall`, "
+    "`neglected_swing_defects_to_principal_wall`, `sequential_bargaining_patience_advantage`, "
+    "`sequential_lianheng_pivotal_order_dominates`, `bargaining_dominance_not_entails_orientation`), "
+    "multi-front `2*m+1` Colonel Blotto vs. reactive mobile-reserve blocking, endogenous space-logistics "
+    "protraction, On Practice active-probe error decay, and qualitative antagonism "
+    "(`blotto_majority_win_with_global_inferiority`, `mobile_reserve_blocks_blotto_concentration_wall`, "
+    "`logistic_overextension_flips_principal_aspect_iff`, `two_level_protraction_endogenous_reversal`, "
+    "`capitulation_zero_resistance_collapses_wall`, `passive_theory_blind_to_practice_split`, "
+    "`active_practice_probe_reduces_model_error`, `finite_practice_cycles_never_certify_final_truth`, "
+    "`qualitative_contradiction_antagonism_iff`), discrete Bayesian signaling, stochastic Schelling brinkmanship, "
+    "and state-mutating coupled OODA interference with invariant fallback guards "
+    "(`discrete_bayesian_separating_equilibrium_iff`, `pooling_feint_equilibrium_under_weak_separation`, "
+    "`brinkmanship_risk_extracts_concession`, `bilateral_brinkmanship_expected_ruin_threshold`, "
+    "`coupled_ooda_tempo_invalidates_stale_plan`, `invariant_guard_limits_ooda_disruption`), and endogenous "
+    "wartime survival selection eroding error channels vs. `AirGapCut`-shielded sunset and carrier-independent "
+    "CoAlignment bridge (`wartime_selection_endogenously_erodes_error_channel`, "
+    "`endogenous_dragon_capture_from_survival_selection`, `shielded_sunset_channel_escapes_endogenous_capture`, "
+    "`strategic_struggle_alignment_bridge_of_carrier`, `strategic_struggle_alignment_bridge_canonical`, "
+    "`strategic_bridge_not_entails`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
     "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
     "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
@@ -263,6 +285,68 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness",
             "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
             "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/SequentialCoalitionAndBargaining.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_feasible_iff_concession_band",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.united_front_band_nonempty_iff",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.excessive_isolation_burden_fails_wall",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.neglected_swing_defects_to_principal_wall",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_bargaining_patience_advantage",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.sequential_lianheng_pivotal_order_dominates",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.seq_bargain_mechanics_param_indep",
+            "ReflexiveEpistemicGame.SequentialCoalitionAndBargaining.bargaining_dominance_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/MultiFrontBlottoAndEndogenousProtraction.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.blotto_majority_win_with_global_inferiority",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.mobile_reserve_blocks_blotto_concentration_wall",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.logistic_overextension_flips_principal_aspect_iff",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.two_level_protraction_endogenous_reversal",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.capitulation_zero_resistance_collapses_wall",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.passive_theory_blind_to_practice_split",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.active_practice_probe_reduces_model_error",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.finite_practice_cycles_never_certify_final_truth",
+            "ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction.qualitative_contradiction_antagonism_iff",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/BayesianSignalingBrinkmanshipAndCoupledOODA.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.discrete_bayesian_separating_equilibrium_iff",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.pooling_feint_equilibrium_under_weak_separation",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.signaling_separation_vs_pooling_witness",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.brinkmanship_risk_extracts_concession",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.bilateral_brinkmanship_expected_ruin_threshold",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.concrete_bilateral_brinkmanship_witness",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_tempo_invalidates_stale_plan",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.coupled_ooda_interference_witness",
+            "ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA.invariant_guard_limits_ooda_disruption",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/EndogenousVictorSelectionAndSpineBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.wartime_selection_endogenously_erodes_error_channel",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.endogenous_dragon_capture_from_survival_selection",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.shielded_sunset_channel_escapes_endogenous_capture",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.canonical_endogenous_dragon_capture",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_of_carrier",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_struggle_alignment_bridge_canonical",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_param_indep",
+            "ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge.strategic_bridge_not_entails",
         }),
     },
     {
@@ -865,7 +949,7 @@ def main() -> int:
         "schema_version": 3,
         "package": PACKAGE,
         "bridge_module": PACKAGE,
-        "row": "RB1",
+        "row": "RB1+SD1+SD2",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

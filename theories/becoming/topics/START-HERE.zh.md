@@ -14,8 +14,8 @@
 
 ## 2. 三条已证机制（及各自止步之处）
 
-1. **优化压低目标看不见的条件。** 在权衡余地（`room`）下，沿可见信号递增的最优解会把每个未耦合条件压到允许范围的最低处（[记录](../results/records/what-an-optimum-does-beyond-what-couples-in.md)）。*止步于：* 权衡是显式前提，定理不替人作价值判断。
-2. **只按已偏好份额重设的规则可能锁死。** 在无噪模型的三条前提下，自重设规则可进入**自盲吸锁**，未读损失再大也不松动（[记录](../results/records/closed-capture.md)）。*止步于：* 噪声与开放反馈可打破锁定，现实系统须实测。
+1. **优化压低未耦合进目标的条件。** 在权衡余地（`room`）下，沿所耦合信号递增的最优解会把每个不对其造成差别的条件压到允许范围的最低处（[记录](../results/records/what-an-optimum-does-beyond-what-couples-in.md)）。*止步于：* 权衡是显式前提，定理不替人作价值判断。
+2. **只按已偏好份额重设的回路可保持不变而锁死。** 在无噪模型的三条前提下，自重设回路可进入**自盲吸锁**，不对其造成差别的损失再大也不松动（[记录](../results/records/closed-capture.md)）。*止步于：* 噪声与开放反馈可打破该不变区，现实系统须实测。
 3. **警报慢过储备耗竭，就来不及转向。** 世界每步最多变 `d`、读数滞后 `a` 步，无噪最坏误差恰为 `d·a`（[记录](../results/records/the-cost-of-acting-on-old-readings.md)）。在 6 单位储备见证（`sharedFacadePlant`，每步耗 `2`、底线 `1`）上，读储备监视器第 `1` 步切换并恒保安全，所有仅观表象的可靠监视器直到第 `3` 步都盲目归零（[`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L830-L888)）。*止步于：* 存活需要切换后余裕与安全兜底。
 
 ## 3. 实测发生了什么
@@ -36,4 +36,4 @@
 
 ## 5. 下一步
 
-[经纬活镜总览（四柱主干 + 情境工具箱）](../LIVING-LENSES.zh.md) · [形式数学核（15–20 分钟主干）](../KERNEL.zh.md) · [内核模块总索引](../results/KERNEL-INDEX.md) · [对齐护轨基础](../ALIGNMENT-FOUNDATION.zh.md) · [三层双极 × 多元谐和总纲](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。
+[经纬活镜总览（四柱主干 + 情境工具箱）](../LIVING-LENSES.zh.md) · [形式数学核（15–20 分钟主干）](../KERNEL.zh.md) · [内核模块总索引](../results/KERNEL-INDEX.md) · [对齐护轨基础](../ALIGNMENT-FOUNDATION.zh.md) · [策略斗争与博弈动力学](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [三层双极 × 多元谐和总纲](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [1 小时审计](HUMAN-AUDIT-GUIDE.zh.md) · [全部检验](../../../TESTS.zh.md) · [参与共建](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution)（[公共域](../../../COMMONS.md)）。

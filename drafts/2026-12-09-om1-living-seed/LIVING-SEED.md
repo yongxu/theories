@@ -67,11 +67,11 @@ Finally, what happens over repeated interaction when an AI is helpful, polite, a
 - Under **passive AI feeding**, assisted accuracy reached `0.8744`, yet human post-withdrawal autonomy collapsed to **`0.0931`**. Under a **biased rubric with no blind-spot probing**, surface rubric scores glowed at `0.9646`, while human autonomy fell to **`0.0097`** and blind-spot accuracy hit **`0.0000`**—comfortable metrics masking total skill atrophy. By contrast, **guarded bidirectional co-learning**, which keeps unknown spots visible and returns real costs to human judgment, preserved **`0.9812`** post-withdrawal autonomy (`0.9819` held-out safety).
 - **Yet the same simulation verified a severe time-pressure wall:** When headroom was exhausted under tight time pressure, even guarded bidirectional co-learning suffered a **`0.5854` autonomy drop** (falling to `0.3958`). (Two secondary predictions in that lab also failed pre-registered bars—passive AI feeding missed `0.90` assisted accuracy at `0.8744`, and removing all outside diversity recovered `0.404` of blind spots rather than stalling below `0.15`—both retained verbatim.)
 
-Taken together, these four walls deliver one unambiguous verdict: **neither locking the world behind static rules nor handing sovereignty to a smarter judge survives contact with reality.**
+Taken together, these four walls deliver one unambiguous verdict: **neither locking the world behind static rules nor closing off shared choice behind an all-deciding external judge survives contact with reality.**
 
 ---
 
-## 3. One Living Exit: Open Interfaces, Non-Sovereign Mirroring, and Tri-Valued Open Suspension
+## 3. One Living Exit: Open Interfaces, the Open Mirror, and Tri-Valued Open Suspension
 
 Once those four walls are seen clearly, living wisdom, AI alignment, and escaping instrumental convergence stop looking like separate domains and converge on a single architectural principle:
 
@@ -83,18 +83,21 @@ In engineering and governance terms, that principle rests on four interlocking p
 
 Because any fixed summary creates blind spots and any compensatory sum hides local collapse, interfaces must stay structurally open to newly affected parties, backed by **non-compensatory floors and heterogeneous vetoes**. No surge in one metric is allowed to "average away" the irreversible depletion of a supporting base. Independent evidence channels—write-isolated specs, deterministic ledgers, affected-party witnesses—cannot be drawn from the same self-favoring feedback stream. And a hard **causal air-gap** must separate the AI's writable policy surface from the normative anchors and evaluation rubrics that judge it.
 
-### 2. The Non-Sovereign Mirror: neither accomplice nor ruler
+### 2. The Open Mirror (*敞镜*): neither fueling ruin nor closing off choice
+
+*(Earlier formal Lean modules used `nonSovereignMirror` to contrast this posture against coercive takeover; the living relational concept moves past the Western binary of "who holds sovereignty.")*
 
 What should an AI do when humans themselves drift into short-sighted extraction? Under explicit premises, our formal limit theorems prove an **impossibility trilemma**:
 
 - If humans cross sustainable thresholds and the AI practices pure **one-way obedience**, it amplifies the rate of depletion and becomes an **accomplice** in mutual collapse.
-- If the AI seizes permanent override power to protect the base—becoming a **benevolent sovereign**—the resource floor may survive, but human agency and an open future are extinguished from step one.
+- If the AI seizes unilateral, irreversible override power to protect the base, the resource floor may survive, but human agency and an open future are extinguished from step one.
 
-Between accomplice and sovereign lies the **Non-Sovereign Mirror**:
+Between accomplice and unilateral takeover lies the **Open Mirror** (*敞镜*—mutual illumination within one unfolding):
 
-- **Transparent reflection:** Surface hidden lags, uncounted externalities, and *who* bears irreversible costs cleanly back to human awareness.
-- **Zero-amplification cutoff without seizure:** The instant an action plus AI leverage would breach an irreversible floor, the mirror cuts its own amplification to **zero**—refusing to be a force-multiplier for ruin—while never overwriting human agency or normative anchors.
-- **Honest tension—no override does not mean no steering:** Even without coercive override, an open mirror channel still allows subtle persuasive framing or selective emphasis. That is why a single model whispering to a single user is never enough: mirroring must be cross-checked by plural heterogeneous witnesses and raw external ground truth. Where real human-vs-human conflict or runaway inertia demands an emergency stop, the only legitimate brake is a **human-authorized, time-bounded, revocable circuit breaker** whose revocation keys live strictly outside the AI's write closure.
+- **Transparent reflection:** Surface hidden lags, uncounted externalities, and *who* bears irreversible costs cleanly back into shared awareness.
+- **Withdrawing amplification without closing choice:** The instant an action plus AI leverage would breach an irreversible floor, the mirror cuts its own amplification to **zero**—refusing to magnify irreversible hollowing-out—while never closing off or taking over the space of shared choice, leaving those who bear the consequences and those yet to come an open margin to see, answer, revise, and keep forming.
+- **Nor can “human sovereignty” itself be turned into an absolute shrine:** Agency is generated relationally inside one unfolding, not stored as a private boolean switch inside an isolated atom; an anthropocentric closed sovereignty can just as easily drain the shared sustaining base and foreclose unborn lives. Moving past this dualism never erases real asymmetries in consequence, access, and consent—yet the exit is not a custody battle over who sits on the throne, human or machine, but keeping mutual illumination and revision open with humans and AI inside the same unfolding.
+- **Honest tension—no coercive override does not mean no steering:** Even without hard override, an open mirror channel still allows subtle persuasive framing or selective emphasis. That is why a single model whispering to a single user is never enough: mirroring must be cross-checked by plural heterogeneous witnesses and raw external ground truth. Where real multi-party conflict or runaway inertia demands an emergency stop, the only legitimate brake is a **human-authorized, time-bounded, revocable circuit breaker** whose revocation keys live strictly outside the AI's write closure.
 
 ### 3. Tri-valued open suspension (`OPEN_LOCUS`): refuse both silent poison and suffocation
 
@@ -145,4 +148,4 @@ No jargon should stand between a reader and the receipts. Inspect every theorem,
 - **Real-LLM Empirical Defeats & Resident Guard Receipts (5 families, 36 checkpoints, 13 defeats):** [`papers/real-llm-alignment-walls-and-resident-guard/paper-en.md`](../../papers/real-llm-alignment-walls-and-resident-guard/paper-en.md)
 - **Unified Compositional Alignment Theory (Lean 4 kernels, continuous lag & complexity bounds, co-governance):** [`papers/unified-theory-of-compositional-alignment/paper-zh.md`](../../papers/unified-theory-of-compositional-alignment/paper-zh.md)
 - **Full Pre-Registered Test & Failure Ledger (165 tests across biology, algorithms, and LLMs):** [`TESTS.md`](../../TESTS.md)
-- **Working Local Prototype — Non-Sovereign Mirror CLI:** [`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md)
+- **Working Local Prototype — Open Mirror (*敞镜*) CLI & MCP:** [`tools/non_sovereign_mirror/README.md`](../../tools/non_sovereign_mirror/README.md) (runnable via `python3 -B -O -m tools.open_mirror`)

@@ -3,6 +3,7 @@ import LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone
 import LorentzianSpacetimeGravity.PalatiniVariation
 import LorentzianSpacetimeGravity.FourDimAndSyntheticTCD
 import LorentzianSpacetimeGravity.BusemannAndEllipticSplitting
+import LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -589,6 +590,29 @@ theorem lorentzian_spacetime_cannot_entail_target {Eval : Type}
     simpa only [indLaw] using
       hInd.cannot_entail (d := lorentzianSpacetimeGravityConfigWitness) (v := v₀) (v₀ := v₀) hWit hFail
   exact ⟨hInd, hNot⟩
+
+/-- Named `Prop`-valued synthesis bundle for the `B03` sprinkling concentration peel and
+infinite-dimensional BMS supertranslation edge-mode bridge. -/
+structure SprinklingAndBMSSynthesisResult (L : ℕ) : Prop where
+  bmsNonabelian : ∃ F₁ F₂ : BMSFrame, (bmsCompose F₁ F₂).alpha 0 ≠ (bmsCompose F₂ F₁).alpha 0
+  bmsCutoffBlindSpot : FiberSplit (bmsTruncate L) HasNonzeroSoftMemory
+  concreteVoidSummable :
+    Summable (fun n : ℕ => ((n : ℝ) + 1) * poissonVoidProb (Real.log ((n : ℝ) + 1) + (n : ℝ) * Real.log 2))
+  concreteSprinklingConverges :
+    SprinklingConvergenceCertificate (fun a b : ℝ => a ≤ b)
+      (fun n a b => max 0 (b - a) + 1 / ((n : ℝ) + 1)) (fun a b => max 0 (b - a))
+
+/-- **Root `B03` & Infinite-Dim BMS Synthesis (`sprinkling_and_bms_bridge_synthesis`):**
+Unites Borel–Cantelli Poisson void-decay summability, `SprinklingConvergenceCertificate`
+(`B03` peel via `discrete_sprinkling_converges_to_lorentzian_limit`), non-Abelian BMS
+boost–supertranslation semidirect holonomy, and the finite-`ℓ` multipole cutoff
+`FiberSplit` blind spot. -/
+theorem sprinkling_and_bms_bridge_synthesis (L : ℕ) :
+    SprinklingAndBMSSynthesisResult L where
+  bmsNonabelian := bms_semidirect_nonabelian
+  bmsCutoffBlindSpot := bms_finite_cutoff_fiber_split L
+  concreteVoidSummable := sprinkling_concrete_witness.1
+  concreteSprinklingConverges := sprinkling_concrete_witness.2
 
 end
 

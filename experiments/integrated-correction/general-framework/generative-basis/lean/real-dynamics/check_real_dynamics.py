@@ -17,8 +17,9 @@ SUBMODULES = [
     'RealDynamics.OperationalDichotomy',
     'RealDynamics.FrobeniusResidual',
     'RealDynamics.ContinuousLyapunovLaSalle',
+    'RealDynamics.ContinuousSoftmaxAttention',
 ]
-SCOPE = 'Consolidated Layer-2 real-valued alignment dynamics, regime band convergence over NNReal, 2x2 moving-feature eigenspace bounds, operational residual pass-through dichotomy, matrix Frobenius residual geometry, and continuous-time LaSalle invariance and Yoshizawa converse Lyapunov theorems (`RealDynamics`). What is not proved here (Rule 2): empirical Lipschitz/inertia estimation or non-convex SGD trajectory convergence (in ConstructiveSynthesis).'
+SCOPE = 'Consolidated Layer-2 real-valued alignment dynamics, regime band convergence over NNReal, 2x2 moving-feature eigenspace bounds, operational residual pass-through dichotomy, matrix Frobenius residual geometry, continuous-time LaSalle invariance and Yoshizawa converse Lyapunov theorems, and continuous softmax attention collapse/pass-through/suffocation dynamics (`RealDynamics`). What is not proved here (Rule 2): empirical Lipschitz/inertia/temperature/logit-gap identification or non-convex SGD trajectory convergence (in ConstructiveSynthesis).'
 
 
 def main(argv: list[str] | None = None) -> None:

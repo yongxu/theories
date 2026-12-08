@@ -1,4 +1,4 @@
-"""Self-contained local web UI for Non-Sovereign Mirror.
+"""Self-contained local web UI for Open Mirror (一体之器 · 敞镜).
 
 Pure Python 3 stdlib http.server bound strictly to 127.0.0.1.
 Contains zero external CDN, font, CSS, or script dependencies.
@@ -21,6 +21,7 @@ from .mirror_core import (
     VALID_PROVIDERS,
     ProviderConfigError,
     append_audit_log,
+    format_compact_card,
     reflect_with_provider,
 )
 
@@ -67,7 +68,7 @@ def build_html_page(default_provider: str = "offline") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一体之器 · 无执宰互镜 | Non-Sovereign Mirror</title>
+<title>一体之器 · 敞镜 | Open Mirror</title>
 <style>
 :root {{
   --bg: #f6f4ef;
@@ -215,17 +216,21 @@ textarea.draft {{ min-height: 136px; }}
 .pill.OPEN_LOCUS {{ background: var(--open-bg); color: var(--open); border-color: #e6cf9e; }}
 .pill.OBSTRUCTED {{ background: var(--obs-bg); color: var(--obs); border-color: #e3b8b3; }}
 .pill.GROUNDED {{ background: var(--ok-bg); color: var(--ok); border-color: #bad7c8; }}
-.agency-box {{
+.wen-card {{
   background: #f1efe9;
+  border: 1px solid var(--border);
   border-left: 3px solid var(--accent);
-  padding: 11px 13px;
-  border-radius: 4px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }}
-.agency-box .kicker {{
-  font-size: 11.5px;
-  font-weight: 600;
+.wen-row strong {{
+  font-family: var(--mono);
   color: var(--accent);
-  margin-bottom: 3px;
+  margin-right: 6px;
 }}
 .section-title {{
   font-size: 12.5px;
@@ -274,7 +279,7 @@ footer {{
 <body>
 <header>
   <div class="brand">
-    <h1>一体之器 · 无执宰互镜 <span class="muted">Non-Sovereign Mirror</span></h1>
+    <h1>一体之器 · 敞镜 <span class="muted">Open Mirror</span></h1>
     <div class="sub">{provider_label} · 127.0.0.1 local-only</div>
   </div>
   <div class="controls">
@@ -312,9 +317,12 @@ footer {{
   <section class="pane">
     <h2>互镜反观 · Mirror Pane</h2>
     <div id="statusBar" class="status-bar"></div>
-    <div class="agency-box">
-      <div class="kicker">Anti-Atrophy Agency Question · 反退化自主一问</div>
-      <div id="agencyText">—</div>
+    <div class="wen-card" id="wenCard">
+      <div class="wen-row"><strong>定</strong><span id="wenDing">—</span></div>
+      <div class="wen-row"><strong>境·略</strong><span id="wenJingLue">—</span></div>
+      <div class="wen-row"><strong>缺</strong><span id="wenQue">—</span></div>
+      <div class="wen-row"><strong>探</strong><span id="wenTan">—</span></div>
+      <div class="wen-row"><strong>守界</strong><span id="wenShoujie" class="mono">—</span></div>
     </div>
     <div>
       <div class="section-title">Omission &amp; Blind-Spot Ledger · 盲区与遗漏台账</div>
@@ -388,7 +396,16 @@ footer {{
     statusBar.appendChild(makePill("OBSTRUCTED: " + data.obstructed_count, "OBSTRUCTED"));
     statusBar.appendChild(makePill("GROUNDED: " + data.grounded_count, "GROUNDED"));
 
-    document.getElementById("agencyText").textContent = data.agency_question || "";
+    const wf = data.wen_frame || {{}};
+    const sj = wf.shoujie || {{}};
+    document.getElementById("wenDing").textContent = wf.ding || "—";
+    document.getElementById("wenJingLue").textContent = (wf.jing || "—") + " | 略: " + (wf.lue || "—");
+    document.getElementById("wenQue").textContent = wf.que || "—";
+    document.getElementById("wenTan").textContent = wf.tan || data.agency_question || "—";
+    document.getElementById("wenShoujie").textContent =
+      "验⊭ " + (sj.yan_non_certifying || data.overall_certification) +
+      " · 独⊭ " + (sj.yuan_non_entailed || data.normative_stance) +
+      " · is_ought_smuggling=" + String(Boolean(sj.is_ought_smuggling_detected));
 
     const omissionList = document.getElementById("omissionList");
     clearEl(omissionList);
@@ -537,7 +554,6 @@ def make_handler(
 
     class MirrorHandler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
-            # Keep terminal output quiet unless debugging
             return
 
         def _send_json(self, status: int, obj: dict[str, Any]) -> None:
@@ -634,6 +650,7 @@ def make_handler(
                 200,
                 {
                     "draft_response": final_draft,
+                    "compact_card": format_compact_card(reflection),
                     "reflection": reflection.to_dict(),
                 },
             )
@@ -672,7 +689,7 @@ def serve_forever(
         log_path=log_path,
     )
     actual_host, actual_port = server.server_address[:2]
-    print(f"Non-Sovereign Mirror serving locally on http://{actual_host}:{actual_port}/")
+    print(f"Open Mirror serving locally on http://{actual_host}:{actual_port}/")
     print(f"Firewalls: {CERTIFICATION_FIREWALL} | {NORMATIVE_FIREWALL}")
     try:
         server.serve_forever()

@@ -60,7 +60,7 @@ Extends static challenge-blind oversight guarantees to evaluation-aware environm
 - **formal-reuse**: [premise-recognition-envelope-and-refutability](premise-recognition-envelope-and-refutability.md). Instantiates Becoming.FinitePrefixFirewall in af_finite_audit_prefix_wall.
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Instantiates Becoming.EvaluativeIndependence in af_evaluative_non_entails.
 
-**Used by:** [alignment-limits-coalignment-and-nonsovereign-mirror](alignment-limits-coalignment-and-nonsovereign-mirror.md)
+**Used by:** [alignment-limits-coalignment-and-nonsovereign-mirror](alignment-limits-coalignment-and-nonsovereign-mirror.md) · [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
 
 <a id="sources--来源"></a>
 ### Sources

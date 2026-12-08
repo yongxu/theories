@@ -51,8 +51,9 @@ Following [`TESTS.md`](../../../TESTS.md) and [`HUMAN-AUDIT-GUIDE.md`](HUMAN-AUD
 
 ---
 
-## 4. Live Watchlist (`PAL1` Lead Tracking)
+## 4. Landed Companion Tracks & Follow-Up Queue (`PAL1` Closeout)
 
-Active parallel tracks monitored for downward integration into `palomar/` and this matrix once they land on `main`:
-1. **`TGS1` (`TransitionGluingSplit`):** State-bijective transition-gluing blindness (`交胶裂`), unstabilized irreversible monoid obstructions (`实身无逆`), closed-finite positive slack necessity (`闭限无极`), and paired antisymmetric / codimension probes (`反偶破盲`).
-2. **`WEN7` / `WFB1` / `ISO1` / `PCGT1`:** Four-Pillar generative core consolidation, 34-primitive finite basis refinement, `WorldModelLanguage` subtraction folding, and `Op 16` proof-carrying guard trace.
+- **Landed on `main`:**
+  1. **`TGS1` (`TransitionGluingSplit`, `order: 329`, `HC-TRAIN-188`):** [TRANSITION-GLUING-SPLIT.md](TRANSITION-GLUING-SPLIT.md) and [`TransitionGluingSplit.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean) (`76` theorems, `0` axioms, `LAB-TGS-v1` `10/10` PASS / `4/4` walls) — state-bijective transition-gluing blindness (`交胶裂`), unstabilized irreversible monoid obstructions (`实身无逆`), closed-finite positive slack necessity (`闭限无极`), and paired antisymmetric / codimension probes (`反偶破盲`).
+  2. **`WEN7` / `WEN8` / `WFB1` / `FSK1` / `SLB5` (`HC-TRAIN-186`–`189`):** Four-Pillar generative core consolidation, Ideal Wen (`34`-primitive `B_0`), `DaoliGrammar` finite-basis refinement, 60-minute human cold-read rehearsal kit, and finite-width non-asymptotic generalization bounds.
+- **Queued / Next Follow-Ups:** `AFP1` (unified-workspace companion `BecomingPalomarFacade` + Apache-2.0 external formal-proof archive, queued in `pending/`) and `SubCoreFold` (`80631e97`).

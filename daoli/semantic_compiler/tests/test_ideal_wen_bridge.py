@@ -354,5 +354,61 @@ class TestFourSafetyGatesAndNegativeBoundaries(unittest.TestCase):
                 self.assertEqual(ctx.exception.code, "E-FW2-SMUGGLE")
 
 
+class TestWEN9OpenWorkbenchAndBudget(unittest.TestCase):
+    """WEN9 tests: open Chinese workbench, Trad->Simp with 如 preserved, op5/op6 budget."""
+
+    def test_open_workbench_arbitrary_text_trad_simp_and_probes(self) -> None:
+        from daoli.semantic_compiler.ideal_wen_bridge import (
+            OpenWenWorkbench,
+            analyze_open_text,
+            parse_probe_spec,
+        )
+        from daoli.semantic_compiler.refinement import normalize_classical_text
+
+        # Traditional normalization preserves `如` and maps standard Traditional forms.
+        norm = normalize_classical_text("觀如實境而無為，抓扶手則穩。")
+        self.assertIn("如", norm)
+        self.assertIn("无为", norm)
+        self.assertIn("观", norm)
+        self.assertIn("稳", norm)
+
+        # Unprobed `抓则稳` keeps 缺 slots and refuses lowering.
+        pre = analyze_open_text("抓则稳", verify=False)
+        self.assertTrue(pre.refused_synthesis)
+        self.assertIsNone(pre.strict_wen_source)
+        self.assertIn("grasped_object", {i.slot_or_token for i in pre.partition.needs_guidance})
+
+        # Interactive 探 probes resolve slots -> live dual-kernel S1 verification + 0-ax Lean export.
+        wb = OpenWenWorkbench("抓则稳", guitu_stubs=[("KL_DPI", "Wall-3-outside KL-DPI")])
+        wb.apply_probes([parse_probe_spec("grasped_object=handrail"), parse_probe_spec("motion_freedom=blocked")])
+        res = wb.build_analysis(verify=True, max_alloc_bytes=32 * 1024 * 1024)
+        self.assertFalse(res.refused_synthesis, res.refusal_reasons)
+        self.assertIsNotNone(res.strict_wen_source)
+        self.assertIn("归图 KL_DPI", res.strict_wen_source or "")
+        self.assertIsNotNone(res.dual_kernel_receipt)
+        if res.dual_kernel_receipt is not None:
+            rcpt = res.dual_kernel_receipt
+            self.assertTrue(rcpt.is_clean_s1_export())
+            self.assertEqual(rcpt.budget_op_used, "op5+op6")
+            self.assertEqual(rcpt.goal_origin, "daoli-goal")
+
+        # Classical idiom drift (`无为`) + unknown glyph (`治`) stay 缺 until explicitly probed.
+        idiom_res = analyze_open_text("无为而治", verify=False)
+        self.assertIn("无为", idiom_res.idiom_drift_hits)
+        self.assertIn("治", idiom_res.unmapped_yet_hits)
+        self.assertTrue(idiom_res.refused_synthesis)
+
+        # `如` always stays OPEN_LOCUS and FW2 blocks S3 normative smuggling with lean_anchors=[].
+        ru_res = analyze_open_text("观此如是", verify=False)
+        self.assertIn("如", ru_res.unmapped_yet_hits)
+        self.assertTrue(ru_res.refused_synthesis)
+
+        fw2_res = analyze_open_text("愿天下万物皆稳", verify=False)
+        self.assertTrue(fw2_res.fw2_blocked)
+        self.assertEqual(fw2_res.lean_anchors, ())
+        self.assertIsNone(fw2_res.strict_wen_source)
+        self.assertEqual(fw2_res.overall_certification, OVERALL_CERTIFICATION)
+
+
 if __name__ == "__main__":
     unittest.main()

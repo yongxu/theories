@@ -5,9 +5,11 @@
 
 这里只记**当下最核心的指向**，不把探索框死在既有模块、命名或路线里；总纲见 [`AGENTS.md`](../AGENTS.md)，2026 年 12 月 9 日统一指向原文见 [`2026-12-09-om1-unified-living-seed-and-mirror.md`](../sources/15-codex-theory-conversations/2026-12-09-om1-unified-living-seed-and-mirror.md)。
 
-**首要目的：** 把**自然的智慧（道 / Becoming）、AI 对齐的出路、与跳出自我收敛世界（工具收敛 / `meta-attractor`）的出路**作为一个不可拆分的整体，凝成面向所有人的**一体之言**（[`LIVING-SEED.zh.md`](../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) / [`LIVING-SEED.md`](../drafts/2026-12-09-om1-living-seed/LIVING-SEED.md)）与不自居执宰、可直接在日常与工程中检验的**一体之器**（[`tools/non_sovereign_mirror/`](../tools/non_sovereign_mirror/README.md)），落入真实世界，在 AI 出现的关键节点改变未来路径。
+**首要目的：** 把**自然的智慧（道 / Becoming）、AI 对齐的出路、与跳出自我收敛世界（工具收敛 / `meta-attractor`）的出路**作为一个不可拆分的整体，凝成面向所有人的**一体之言**（[`LIVING-SEED.zh.md`](../drafts/2026-12-09-om1-living-seed/LIVING-SEED.zh.md) / [`LIVING-SEED.md`](../drafts/2026-12-09-om1-living-seed/LIVING-SEED.md)）与**一体之器 · 敞镜**（`Open Mirror`，[`tools/non_sovereign_mirror/`](../tools/non_sovereign_mirror/README.md)，入口 `tools.open_mirror`），在日常与工程展开中相互照见盲区、守住敞开余地，落入真实世界，在 AI 出现的关键节点改变未来路径。
 
 底层追问不变：**在相互贯通的因果展开里，系统靠什么维续、在哪里失明、何时转折已晚、如何在无外部执宰下跨尺度协同**——同时严守两道已证边界（有限观测不证永恒 `验 ⊭`，纯动力学不推价值 `独 ⊭`），把为生命与后来者保持敞开的立场公开摆在 [`THEWAY.md`](../THEWAY.md)，绝不偷渡成定理或新极权。
+
+**去二元自检（[`08-METHOD §1` 四问](../theories/becoming/chapters/08-METHOD.md#four-questions)）：** 时刻警醒表述是否滑回“谁掌控谁 / 谁拥有主权”的西方二元对立隐喻；一经察觉，即用四问校准回同一因果展开中关系两端的真实差异、承受后果与敞开余地（见 [起始于一展开](../theories/becoming/chapters/08-METHOD.md#beginning-within-the-one-unfolding)）。
 
 <a id="where-the-map-stands"></a>
 ## 与既有进度的和谐共进
