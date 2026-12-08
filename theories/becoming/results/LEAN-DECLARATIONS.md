@@ -12,8 +12,8 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 | Topic | Entries | theorem/lemma occurrences |
 |---|---:|---:|
-| [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,857 |
-| [Becoming instances and applications](lean-declarations/becoming-ring.md) | 19 | 1,090 |
+| [Becoming pure core](lean-declarations/becoming-core.md) | 599 | 27,865 |
+| [Becoming instances and applications](lean-declarations/becoming-ring.md) | 20 | 1,187 |
 | [Becoming active periphery](lean-declarations/becoming-periphery.md) | 733 | 16,189 |
 | [The ethics and the generative direction](lean-declarations/ethics.md) | 139 | 2,533 |
 | [Valuation development and liangzhi](lean-declarations/valuation.md) | 19 | 202 |
@@ -301,6 +301,7 @@ rg -n 'theorem_name' theories/becoming/results/lean-declarations/
 | [ConnectedGenerativeModel.lean](lean-declarations/core-part-1.md#module-5fa095440b41) | Generative core and relational structure |
 | [ConnectedModel.lean](lean-declarations/core-part-1.md#module-5c73c09dd045) | Generative core and relational structure |
 | [ConnectionistRecovery.lean](lean-declarations/ethics-part-1.md#module-4b3906aa71e1) | The ethics and the generative direction |
+| [ConnectivityInstances.lean](lean-declarations/becoming-ring.md#module-2451568092c3) | Becoming instances and applications |
 | [ConnesCocycleAndKMSStrip.lean](lean-declarations/becoming-periphery-part-9.md#module-b849b3167769) | Becoming active periphery |
 | [ConsequenceDuality.lean](lean-declarations/core-part-1.md#module-cb48109db1d1) | Generative core and relational structure |
 | [ConsequenceInquiry.lean](lean-declarations/abstraction.md#module-6c65c55bbb0f) | Abstraction, applicability and constitution |

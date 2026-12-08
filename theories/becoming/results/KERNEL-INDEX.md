@@ -8,23 +8,23 @@
 
 ## 1. Zero-Axiom Core Topology (`Becoming/`, `Init`-only)
 
-- **Receipt UTC:** `20261207T135142.020061Z` (`leanprover/lean4:v4.30.0-rc2`)
-- **Total `Becoming.*` files:** `615` (`487,626` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `148` · **1-importer leaves:** `133`
+- **Receipt UTC:** `20261208T000344.430853Z` (`leanprover/lean4:v4.30.0-rc2`)
+- **Total `Becoming.*` files:** `616` (`488,815` LOC) · **`Becoming.Kernel.*`:** `6` files · **0-importer leaves:** `135` · **1-importer leaves:** `137`
 
 | Logical Layer | Files | Role in `Seeing the Way` |
 |---|---:|---|
 | `mother_kernel` | `24` | `Becoming.Kernel.*` + high-fan-in (`>= 19` importers) structural hubs |
-| `core_developments` | `424` | Mid-tier theorems & multi-step relational machinery |
+| `core_developments` | `438` | Mid-tier theorems & multi-step relational machinery |
 | `bridges_and_adapters` | `9` | Thin adapters & cross-carrier connectors |
 | `witnesses_and_instances` | `37` | Sharpness counterexamples, finite plants, runs, and witnesses |
-| `standalone_unmapped_yet` | `120` | Independent zero-importer domain developments preserved under Rule 2 |
+| `standalone_unmapped_yet` | `107` | Independent zero-importer domain developments preserved under Rule 2 |
 | `legacy_debt` | `1` | `Becoming.LegacyPrelude` compatibility tail queued for Rule 4 retirement |
 
 ## 2. Top Mother Hubs & Core Pillars
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `265` (`27+238`) | `67` / `87` | `737` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `265` (`27+238`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
 | `Becoming.FinitePrefixFirewall` | `mother_kernel` | `106` (`4+102`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.EvaluativeIndependence` | `mother_kernel` | `103` (`5+98`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.Viability` | `mother_kernel` | `99` (`11+88`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
@@ -66,7 +66,7 @@
 
 - **`Becoming.LegacyPrelude`:** `73` LOC shim still imported by `52` modules.
 - **Files omitted from `Becoming.lean` root:** `1` (`Becoming.FallibleInquiry`)
-- **Zero-importer & zero-record-binding leaves (`148`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BalancedRuin`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CascadeError`, `Becoming.CatalyticDiagonal` ...
+- **Zero-importer & zero-record-binding leaves (`135`):** `Becoming.ActivationCapacity`, `Becoming.ActiveReading`, `Becoming.AffectedPartyVerification`, `Becoming.Alternatives`, `Becoming.AnsweredBreach`, `Becoming.AssurancePlans`, `Becoming.AttractionRuns`, `Becoming.BlanketWeights`, `Becoming.Carriers`, `Becoming.CatalyticDiagonal`, `Becoming.CatalyticOpenComposition`, `Becoming.CausalConeScopeBridge` ...
 
 | Monolith Core Files (`>= 3,500` LOC) | LOC | Record Bindings | Source |
 |---|---:|---:|---|

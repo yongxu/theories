@@ -906,7 +906,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "1dea5fad87af797f58a76d534061c86414d577f3c0140c98be729e17b29a6102",
+      "sha256": "af0f730621659b7260dae7ad3439da724b19039ea338fc371efa71757c45d2ab",
       "declarations": []
     },
     {
@@ -1627,7 +1627,7 @@
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/u4-one-root-to-its-edge/REVIEW-U4C-LIFTING-2026-12-07.md",
       "role": "review",
-      "sha256": "50e958ade37c3d2a54541ea6ca52d11f9900bb8b9cb2a00f252b38a1e2456432",
+      "sha256": "fe417930cefcc0da01e4d6b11f6bf707432f11c94992cea853b33762236b11da",
       "declarations": []
     }
   ],

@@ -5107,7 +5107,7 @@ Definitions and types:
 <a id="module-bf75b660ff87"></a>
 
 <details>
-<summary>Modal.lean — 87 explicit declarations</summary>
+<summary>Modal.lean — 98 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) · [Theory](../../KERNEL.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/group-theory-survey-2026-12-01/SURVEY.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/README.md) · Core receipt: core layer, bytes as checked
 
@@ -5184,6 +5184,14 @@ Imports: `GenerativeCore`
 | [Becoming.Kernel.Modal.not_not_relClosure_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L699) | 699 |
 | [Becoming.Kernel.Modal.lfp_box_nonrecurrent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L711) | 711 |
 | [Becoming.Kernel.Modal.lfp_box_closure_nonrecurrent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L727) | 727 |
+| [Becoming.Kernel.Modal.not_closed_of_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L745) | 745 |
+| [Becoming.Kernel.Modal.closed_not_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L752) | 752 |
+| [Becoming.Kernel.Modal.closed_iff_not_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L758) | 758 |
+| [Becoming.Kernel.Modal.not_closed_iff_not_not_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L767) | 767 |
+| [Becoming.Kernel.Modal.fiberSplit_iff_not_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L833) | 833 |
+| [Becoming.Kernel.Modal.fiberSplit_map_coarsen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L847) | 847 |
+| [Becoming.Kernel.Modal.fiberSplit_refutes_reads_off](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L855) | 855 |
+| [Becoming.Kernel.Modal.fiberSplit_refutes_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L863) | 863 |
 
 Definitions and types:
 
@@ -5207,6 +5215,9 @@ Definitions and types:
 - `def` [Becoming.Kernel.Modal.Lfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L628) (L628)
 - `def` [Becoming.Kernel.Modal.relClosure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L681) (L681)
 - `def` [Becoming.Kernel.Modal.seqRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L685) (L685)
+- `def` [Becoming.Kernel.Modal.FiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L740) (L740)
+- `def` [Becoming.Kernel.Modal.findFiberWitnessFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L773) (L773)
+- `def` [Becoming.Kernel.Modal.findFiberWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean#L802) (L802)
 
 </details>
 

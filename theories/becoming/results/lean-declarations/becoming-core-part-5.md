@@ -2524,7 +2524,7 @@ Imports: `Becoming.SelectionPace`, `Becoming.SelectionHorizon`
 | [Becoming.LineageInflow.founder_powers_le_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L500) | 500 |
 | [Becoming.LineageInflow.two_pow_le_founder_powers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L520) | 520 |
 | [Becoming.LineageInflow.standing_within_stock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L539) | 539 |
-| [Becoming.LineageInflow.lowering_of_founder_budget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L549) | 549 |
+| [Becoming.LineageInflow.lowering_of_founder_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L549) | 549 |
 | [Becoming.LineageInflow.standing_and_upkeep_within_inflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L567) | 567 |
 | [Becoming.LineageInflow.standing_within_inflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L581) | 581 |
 | [Becoming.LineageInflow.growth_within_inflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/LineageInflow.lean#L596) | 596 |

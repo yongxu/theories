@@ -2576,12 +2576,12 @@ Imports: `Becoming.Exhaustion`, `Becoming.DrawnBeyond`, `Becoming.RunTurns`, `Be
 
 | Theorem or lemma | Line |
 |---|---:|
-| [Becoming.Reversal.funded_turn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L39) | 39 |
+| [Becoming.Reversal.capped_turn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L39) | 39 |
 | [Becoming.Reversal.course_balances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L178) | 178 |
 | [Becoming.Reversal.drawing_accounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L193) | 193 |
-| [Becoming.Reversal.paid_fall_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L207) | 207 |
+| [Becoming.Reversal.take_fall_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L207) | 207 |
 | [Becoming.Reversal.cycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L244) | 244 |
-| [Becoming.Reversal.two_rest_cost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L344) | 344 |
+| [Becoming.Reversal.two_rest_pushes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L344) | 344 |
 | [Becoming.Reversal.two_rest_stays](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L414) | 414 |
 | [Becoming.Reversal.frozen_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L428) | 428 |
 | [Becoming.Reversal.rises_until_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L440) | 440 |
@@ -2598,7 +2598,7 @@ Definitions and types:
 - `structure` [Becoming.Reversal.State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L139) (L139)
 - `def` [Becoming.Reversal.start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L145) (L145)
 - `def` [Becoming.Reversal.draw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L147) (L147)
-- `def` [Becoming.Reversal.paidTake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L150) (L150)
+- `def` [Becoming.Reversal.activeTake](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L150) (L150)
 - `def` [Becoming.Reversal.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L153) (L153)
 - `def` [Becoming.Reversal.refill](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L160) (L160)
 - `abbrev` [Becoming.Reversal.course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Reversal.lean#L163) (L163)

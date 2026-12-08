@@ -1,7 +1,7 @@
 {
  "about": "MV: the shared laws each law of a record rests on, by the Lean dependencies of its declarations, computed by tools/research/shared_laws.py from the measure (measure_grammar.py) and the checker cache. A measurement of Lean dependency only. Generated: edit nothing here; rerun the generator after a core landing or a change to a record's laws, COVERAGE.json, the measure, the dump or this generator.",
- "core_receipt": "20261207T135142.020061Z",
- "core_sources_sha256": "304356f30faa87cc99a6f57901044a94ea2ef9c9fc2c3d2b8ac7f8e5c5f09d68",
+ "core_receipt": "20261208T000344.430853Z",
+ "core_sources_sha256": "98178f56be913ffd3f5ca9d12c8b52411bda231bd8ca48979a2990fc2891ed5f",
  "from_dump": false,
  "inputs_sha256": {
   "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/ou3b-master-laws-on-the-grammar/measure_grammar.py": "438b65fe8bc281ab9796cfbff00af7db8441123a5aba8f3779f7c08586b443c7",
@@ -53514,7 +53514,7 @@
      "Becoming.PolyComposition.hide_closed_absorb",
      "Becoming.PolyComposition.hide_closed_lax_kernel",
      "Becoming.OpenComposition.hidePreCapInt",
-     "Becoming.OpenComposition.hidePostBudgetInt",
+     "Becoming.OpenComposition.hidePostAllowanceInt",
      "Becoming.OpenComposition.hide_caps_within",
      "Becoming.OpenComposition.hide_silent_warn_forces_zero",
      "Becoming.OpenComposition.InterfaceContract.hide"
@@ -56827,7 +56827,7 @@
     "declarations": [
      "Becoming.exists_outside_of_total_lt",
      "Becoming.Flow.Balances.rise_draws_beyond",
-     "Becoming.Flow.Balances.rise_paid_from_beyond",
+     "Becoming.Flow.Balances.rise_drawn_from_beyond",
      "Becoming.Flow.Balances.rise_takes_beyond",
      "Becoming.Flow.Gainless.rise_takes_beyond"
     ],
@@ -66795,8 +66795,8 @@
      "Becoming.OwnStores.first_steady",
      "Becoming.OwnStores.second_steady",
      "Becoming.OwnStores.steady",
-     "Becoming.OwnStores.second_store_spent",
-     "Becoming.OwnStores.second_spent",
+     "Becoming.OwnStores.second_store_emptied",
+     "Becoming.OwnStores.second_emptied",
      "Becoming.OwnStores.needs_first",
      "Becoming.OwnStores.not_needs_second"
     ],
@@ -82923,7 +82923,7 @@
    {
     "law": 24,
     "declarations": [
-     "Becoming.Optimum.Skew.cost",
+     "Becoming.Optimum.Skew.penalty",
      "Becoming.Optimum.Skew.order",
      "Becoming.Optimum.Skew.two",
      "Becoming.Optimum.Skew.nearing",
@@ -88026,7 +88026,7 @@
    {
     "law": 1,
     "declarations": [
-     "Becoming.Reversal.funded_turn"
+     "Becoming.Reversal.capped_turn"
     ],
     "shared_laws": [
      "balance"
@@ -88038,7 +88038,7 @@
     "law": 2,
     "declarations": [
      "Becoming.Reversal.drawing_accounts",
-     "Becoming.Reversal.paid_fall_iff"
+     "Becoming.Reversal.take_fall_iff"
     ],
     "shared_laws": [],
     "grammar": false,
@@ -88060,7 +88060,7 @@
    {
     "law": 4,
     "declarations": [
-     "Becoming.Reversal.two_rest_cost",
+     "Becoming.Reversal.two_rest_pushes",
      "Becoming.Reversal.two_rest_stays"
     ],
     "shared_laws": [
@@ -94494,7 +94494,7 @@
   ],
   "lean_check": {
    "toolchain": "leanprover/lean4:v4.30.0-rc2",
-   "modules_sha256": "56b5455798b2e5592b02fe544cbc156a986a96207ea24ba89f821b63a30785e3",
+   "modules_sha256": "2aabd293244191cc74a154a9ecc9110f07c552ff2992471d835f4d7a9aa24a4f",
    "check_sha256": "8c4d057d09b0c2504c698148ae9d5d81de88a0b3d35777e9eb9d97a7ed200f92",
    "ran": true
   },

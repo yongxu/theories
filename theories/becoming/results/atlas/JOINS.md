@@ -29,8 +29,8 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
 | Live theorem records the atlas's dynamics do not cite | 306 of 786 |
-| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,864 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,037 of 9,531 |
+| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,865 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,037 of 9,569 |
 | Live hypotheses, and their distinct wordings | 1,991, 1,895 |
 | Wisdoms with no law | 0 |
 | Teachings with no counterpart | 128 |
@@ -758,13 +758,13 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 
 ## The atlas and the theory graph
 
-The theory graph has 3,864 nodes (1,724 text, 816 result, 666 section, 614 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 255 of 262 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
+The theory graph has 3,865 nodes (1,724 text, 816 result, 666 section, 615 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 255 of 262 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,864 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,037 `formal-reuse` edges (of 9,531 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,865 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,037 `formal-reuse` edges (of 9,569 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
-The core run lists 40,617 declarations. The atlas's dynamics name 4,310, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,426 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,575 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
+The core run lists 40,776 declarations. The atlas's dynamics name 4,310, of which 3,590 are in the core run's list and the rest in the periphery (the atlas render checks that each is declared in a live Lean file). Of the 4,426 times a dynamic names a declaration, 26 name one that none of the dynamic's own records lists, so the declaration joins the dynamic to no record; 421 of the declarations named are listed by more than one record. The records list 36,575 declarations, 29,469 of them by the core run's name. The Lean catalogue (`lean-index.json`) is loaded in the index the command writes and not read here: the same render writes it later, so a page reading it would lag a render.
 
 ## Ambiguous joins
 

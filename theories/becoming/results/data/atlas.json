@@ -8433,7 +8433,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Drift"
+     ],
      "modules_through": []
     }
    }
@@ -9667,7 +9669,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Drift"
+     ]
     }
    }
   },
@@ -11631,7 +11635,8 @@
     "behind": {
      "modules_here": [],
      "modules_through": [
-      "Becoming.RelativePosition"
+      "Becoming.RelativePosition",
+      "Becoming.SetPointOptimum"
      ]
     }
    }
@@ -13165,7 +13170,9 @@
      "modules_here": [
       "Becoming.Optimum"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.SetPointOptimum"
+     ]
     }
    }
   },
@@ -13669,7 +13676,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.SetPointOptimum"
+     ],
      "modules_through": []
     }
    }
@@ -16966,7 +16975,9 @@
      "modules_here": [
       "Becoming.Optimum"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.UnifiedDrawdown"
+     ]
     }
    }
   },
@@ -17357,7 +17368,7 @@
    "declarations": [
     "Becoming.Flow.Balances.gives_more_of_rise",
     "Becoming.Flow.Balances.rise_draws_beyond",
-    "Becoming.Flow.Balances.rise_paid_from_beyond",
+    "Becoming.Flow.Balances.rise_drawn_from_beyond",
     "Becoming.Flow.favours_reaching_beyond",
     "Becoming.Flow.Balances.rise_draws_beyond_inflow",
     "Becoming.Flow.favours_reaching_beyond_inflow",
@@ -17596,7 +17607,7 @@
      ]
     },
     {
-     "law": "Becoming.Flow.Balances.rise_paid_from_beyond",
+     "law": "Becoming.Flow.Balances.rise_drawn_from_beyond",
      "takes": [
       "k3-balance",
       "card-listed",
@@ -17834,7 +17845,7 @@
     }
    ],
    "uses_between_proofs": {
-    "read": 25,
+    "read": 24,
     "uses": [],
     "chains": [],
     "used_by": [
@@ -17887,18 +17898,25 @@
      }
     ],
     "not_read": {
-     "theorems_of_the_receipt_without_row": [],
+     "theorems_of_the_receipt_without_row": [
+      "Becoming.Flow.Balances.rise_drawn_from_beyond"
+     ],
      "receipt_declarations_not_theorems": [],
      "not_in_the_receipt_as_written": []
     },
     "no_row": {
-     "in_modules_behind": [],
+     "in_modules_behind": [
+      "Becoming.Flow.Balances.rise_drawn_from_beyond"
+     ],
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.SelectionReach"
+     ],
      "modules_through": [
-      "Becoming.Optimum"
+      "Becoming.Optimum",
+      "Becoming.SetPointOptimum"
      ]
     }
    }
@@ -19974,7 +19992,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.OptimumSeason"
+     ],
      "modules_through": [
       "Becoming.Optimum"
      ]
@@ -21883,7 +21903,9 @@
      "modules_here": [
       "Becoming.DeadlineCore"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.UnifiedDrawdown"
+     ]
     }
    }
   },
@@ -28053,8 +28075,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
-     "modules_through": []
+     "modules_here": [
+      "Becoming.ReadingLoop"
+     ],
+     "modules_through": [
+      "Becoming.HeldForReading"
+     ]
     }
    }
   },
@@ -28344,7 +28370,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.LumpedSeeking"
+     ],
      "modules_through": []
     }
    }
@@ -28545,7 +28573,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.HeldForReading"
+     ],
      "modules_through": []
     }
    }
@@ -29173,7 +29203,11 @@
      "modules_here": [
       "Becoming.Testing"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ActiveInquiryLoop",
+      "Becoming.ListingValuation",
+      "Becoming.ReadingLoop"
+     ]
     }
    }
   },
@@ -29475,6 +29509,7 @@
     },
     "behind": {
      "modules_here": [
+      "Becoming.ReadingLoop",
       "Becoming.Viability"
      ],
      "modules_through": []
@@ -31393,7 +31428,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ActiveInquiryLoop"
+     ]
     }
    }
   },
@@ -33043,7 +33080,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.ListingValuation"
+     ],
      "modules_through": []
     }
    }
@@ -39611,7 +39650,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Entropy"
+     ],
      "modules_through": []
     }
    }
@@ -40461,7 +40502,9 @@
      "modules_here": [
       "Becoming.Closing"
      ],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.ActiveInquiryLoop"
+     ]
     }
    }
   },
@@ -44250,9 +44293,12 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Counting"
+     ],
      "modules_through": [
-      "Becoming.Flow"
+      "Becoming.Flow",
+      "Becoming.Resolution"
      ]
     }
    }
@@ -44548,7 +44594,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Entropy"
+     ],
      "modules_through": []
     }
    }
@@ -45107,7 +45155,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Resolution"
+     ],
      "modules_through": []
     }
    }
@@ -47076,7 +47126,9 @@
     },
     "behind": {
      "modules_here": [
-      "Becoming.Flow"
+      "Becoming.Flow",
+      "Becoming.Identity",
+      "Becoming.Population"
      ],
      "modules_through": []
     }
@@ -47570,7 +47622,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Population"
+     ],
      "modules_through": []
     }
    }
@@ -53202,7 +53256,9 @@
     },
     "behind": {
      "modules_here": [
-      "Becoming.Flow"
+      "Becoming.Flow",
+      "Becoming.Identity",
+      "Becoming.Population"
      ],
      "modules_through": [
       "Becoming.Amounts"
@@ -53729,7 +53785,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Resolution"
+     ],
      "modules_through": [
       "Becoming.Amounts"
      ]
@@ -61230,7 +61288,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.Weightings"
+     ],
      "modules_through": []
     }
    }
@@ -62134,6 +62194,7 @@
       "Becoming.PacedStock"
      ],
      "modules_through": [
+      "Becoming.UnifiedDrawdown",
       "Becoming.Viability"
      ]
     }
@@ -62618,6 +62679,7 @@
     "behind": {
      "modules_here": [],
      "modules_through": [
+      "Becoming.OpenComposition",
       "Becoming.Viability"
      ]
     }
@@ -63281,8 +63343,11 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.OpenComposition"
+     ],
      "modules_through": [
+      "Becoming.ActiveInquiryLoop",
       "Becoming.Viability"
      ]
     }
@@ -63901,8 +63966,11 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.UnifiedDrawdown"
+     ],
      "modules_through": [
+      "Becoming.OpenComposition",
       "Becoming.Significance",
       "Becoming.Viability"
      ]
@@ -65050,8 +65118,10 @@
      "modules_here": [],
      "modules_through": [
       "Becoming.ClosedCapture",
+      "Becoming.OpenComposition",
       "Becoming.PacedStock",
       "Becoming.Significance",
+      "Becoming.UnifiedDrawdown",
       "Becoming.Viability"
      ]
     }
@@ -66111,6 +66181,7 @@
     "behind": {
      "modules_here": [],
      "modules_through": [
+      "Becoming.ActiveInquiryLoop",
       "Becoming.Viability"
      ]
     }
@@ -66546,7 +66617,9 @@
      "other": []
     },
     "behind": {
-     "modules_here": [],
+     "modules_here": [
+      "Becoming.ActiveInquiryLoop"
+     ],
      "modules_through": [
       "Becoming.Viability"
      ]
@@ -67018,7 +67091,9 @@
     },
     "behind": {
      "modules_here": [],
-     "modules_through": []
+     "modules_through": [
+      "Becoming.Weightings"
+     ]
     }
    }
   },
@@ -68475,6 +68550,7 @@
      "modules_here": [],
      "modules_through": [
       "Becoming.ClosedCapture",
+      "Becoming.OpenComposition",
       "Becoming.PacedStock"
      ]
     }
@@ -92320,7 +92396,7 @@
    "kind": "hypothesis of a law",
    "lean": [
     "Becoming.Flow.Balances.rise_draws_beyond",
-    "Becoming.Flow.Balances.rise_paid_from_beyond",
+    "Becoming.Flow.Balances.rise_drawn_from_beyond",
     "Becoming.Flow.favours_reaching_beyond",
     "Becoming.Flow.Balances.rise_draws_beyond_inflow",
     "Becoming.Flow.favours_reaching_beyond_inflow",
@@ -223122,23 +223198,40 @@
   "binds_receipt": false,
   "modules_behind": [
    "Becoming",
+   "Becoming.ActiveInquiryLoop",
    "Becoming.Amounts",
+   "Becoming.AnsweredBreach",
    "Becoming.Boundaries",
    "Becoming.CatalyticDiagonal",
    "Becoming.CatalyticOpenComposition",
+   "Becoming.CausalGrowth",
+   "Becoming.Change",
    "Becoming.ClosedCapture",
    "Becoming.Closing",
+   "Becoming.ConnectivityInstances",
    "Becoming.Context",
+   "Becoming.Counting",
    "Becoming.DeadlineCore",
    "Becoming.DeliveryThroughBranches",
+   "Becoming.DescriptionComplexity",
+   "Becoming.Dispatch",
    "Becoming.DivisionAcrossConditions",
+   "Becoming.Drift",
    "Becoming.EndogenousDetectionRace",
+   "Becoming.Entropy",
    "Becoming.Evolution",
    "Becoming.Experiment",
    "Becoming.Flow",
+   "Becoming.FoundedWholes",
+   "Becoming.FoundedWholesCases",
+   "Becoming.FoundedWholesLimits",
    "Becoming.Frame",
    "Becoming.GaleNetwork",
+   "Becoming.Gluing",
    "Becoming.GrammarLaws",
+   "Becoming.HeldForReading",
+   "Becoming.Hysteresis",
+   "Becoming.Identity",
    "Becoming.JointKeeping",
    "Becoming.Junctures",
    "Becoming.Kernel.DissipativeOpen",
@@ -223147,16 +223240,29 @@
    "Becoming.Labelled",
    "Becoming.Laws",
    "Becoming.Learning",
+   "Becoming.LeftOfRenewal",
+   "Becoming.LineageInflow",
+   "Becoming.ListingValuation",
+   "Becoming.LumpedSeeking",
+   "Becoming.NeededParts",
    "Becoming.OneEndWhateverOrder",
+   "Becoming.OpenComposition",
    "Becoming.Optimum",
+   "Becoming.OptimumSeason",
    "Becoming.OrderNormal",
    "Becoming.PacedStock",
    "Becoming.PinwheelTwoThree",
    "Becoming.PoolResponse",
+   "Becoming.Population",
    "Becoming.Premises",
+   "Becoming.Presence",
+   "Becoming.Quantum",
+   "Becoming.ReadingLoop",
    "Becoming.RelativePosition",
    "Becoming.Remainder",
    "Becoming.Reproduction",
+   "Becoming.Resolution",
+   "Becoming.Reversal",
    "Becoming.RootForms",
    "Becoming.RootForms.BoundariesAndCensus",
    "Becoming.RootForms.Connected",
@@ -223164,13 +223270,19 @@
    "Becoming.RootForms.Persistence",
    "Becoming.RootForms.Processes",
    "Becoming.SelectionHorizon",
+   "Becoming.SelectionPace",
+   "Becoming.SelectionReach",
+   "Becoming.SetPointOptimum",
    "Becoming.SharedCodes",
    "Becoming.Significance",
    "Becoming.StandpointReports",
    "Becoming.Stock",
    "Becoming.Tail",
    "Becoming.Testing",
+   "Becoming.UnifiedDrawdown",
+   "Becoming.UnitsOfSelection",
    "Becoming.Viability",
+   "Becoming.Weightings",
    "Becoming.Withholding"
   ]
  }
