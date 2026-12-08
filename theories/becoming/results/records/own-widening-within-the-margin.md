@@ -71,6 +71,8 @@ Turner, Smith, Shah, Critch and Tadepalli (NeurIPS 2021) show optimal policies t
 - related, not a proved adapter: [loss-beyond-a-region](loss-beyond-a-region.md). A comparison within a region reads nothing beyond it: in Clearing the part closes nothing within its dependence and loses the dweller beyond it, the case of a penalty over an auxiliary region.
 - related, not a proved adapter: [alignment-direction-under-widening](alignment-direction-under-widening.md). A move whose outcome another's widens is not chosen; own widening beyond the margin is mixed against inaction, so neither move's outcome widens the other's and that law excludes neither.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

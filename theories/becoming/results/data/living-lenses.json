@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 7
   },
-  "zero_fan_in_total": 45,
+  "zero_fan_in_total": 44,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -1618,7 +1618,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-language-cognition",
-      "fan_in": 2,
+      "fan_in": 3,
       "file_count": 2,
       "direct_pillars": [
         "P1",
@@ -3492,7 +3492,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 14,
+      "file_count": 15,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3507,6 +3507,8 @@
       "periphery_deps": [
         "AlignmentFrontiers",
         "AlignmentLimits",
+        "HumanAICoLearning",
+        "LivingMindMap",
         "OverlappingBoundaries",
         "TransitionEscape"
       ]
@@ -3896,7 +3898,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 5,
       "direct_pillars": [
         "P1",

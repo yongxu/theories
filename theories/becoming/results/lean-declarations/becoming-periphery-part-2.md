@@ -3851,5 +3851,67 @@ Definitions and types:
 
 </details>
 
+<a id="module-53282b571b3f"></a>
+
+<details>
+<summary>ComputationalArrow.lean — 43 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean) · [Theory](../../topics/COMPUTATIONAL-ARROW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean`
+
+Imports: `ComputationalArrow.DescriptionBridge`, `ComputationalArrow.CompositionalScaffolding`, `ComputationalArrow.CausalLoopAndNonlinearCollapse`, `ComputationalArrow.TwoArrowsOfTime`, `CausalFlowPhysics`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ComputationalArrow.bitsOfNat_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L84) | 84 |
+| [ComputationalArrow.natOfBits_lt_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L88) | 88 |
+| [ComputationalArrow.bitsOfNat_natOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L99) | 99 |
+| [ComputationalArrow.bitsOfFin_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L122) | 122 |
+| [ComputationalArrow.exists_bitsOfFin_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L126) | 126 |
+| [ComputationalArrow.prefixSat_iff_verifier_sat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L140) | 140 |
+| [ComputationalArrow.pow_two_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L156) | 156 |
+| [ComputationalArrow.worst_case_owf_implies_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L162) | 162 |
+| [ComputationalArrow.average_case_owf_implies_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L167) | 167 |
+| [ComputationalArrow.np_hardness_refutes_poly_deutsch_ctc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L186) | 186 |
+| [ComputationalArrow.np_hardness_refutes_poly_postselection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L225) | 225 |
+| [ComputationalArrow.np_hardness_refutes_poly_nonlinear_amp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L270) | 270 |
+| [ComputationalArrow.open_unfolding_independent_of_np_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L307) | 307 |
+| [ComputationalArrow.expTrace_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L341) | 341 |
+| [ComputationalArrow.switchToPoly_polyBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L344) | 344 |
+| [ComputationalArrow.switchToPoly_not_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L352) | 352 |
+| [ComputationalArrow.switchToExp_superPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L355) | 355 |
+| [ComputationalArrow.prefixOf_expTrace_eq_switchToPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L371) | 371 |
+| [ComputationalArrow.prefixOf_zero_eq_switchToExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L378) | 378 |
+| [ComputationalArrow.finite_benchmark_prefix_cannot_certify_superpoly_hardness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L389) | 389 |
+| [ComputationalArrow.sound_hardness_monitor_passes_hidden_poly_shortcut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L404) | 404 |
+| [ComputationalArrow.finite_benchmark_prefix_cannot_certify_poly_solver](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L413) | 413 |
+| [ComputationalArrow.joint_two_arrows_empirical_prefix_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L436) | 436 |
+| [ComputationalArrow.computational_arrow_firewall_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L534) | 534 |
+| [ComputationalArrow.computational_arrow_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L543) | 543 |
+
+Definitions and types:
+
+- `def` [ComputationalArrow.NPHardnessPostulate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L70) (L70)
+- `def` [ComputationalArrow.bitsOfNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L74) (L74)
+- `def` [ComputationalArrow.natOfBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L79) (L79)
+- `def` [ComputationalArrow.bitsOfFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L119) (L119)
+- `def` [ComputationalArrow.prefixVerifier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L134) (L134)
+- `def` [ComputationalArrow.PolyDeutschCTCRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L174) (L174)
+- `def` [ComputationalArrow.PolyPostSelectionRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L213) (L213)
+- `def` [ComputationalArrow.PolyNonlinearAmpRealizable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L258) (L258)
+- `abbrev` [ComputationalArrow.BenchmarkTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L323) (L323)
+- `def` [ComputationalArrow.SuperPolyTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L326) (L326)
+- `def` [ComputationalArrow.expTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L330) (L330)
+- `def` [ComputationalArrow.switchToPoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L334) (L334)
+- `def` [ComputationalArrow.switchToExp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L338) (L338)
+- `abbrev` [ComputationalArrow.JointTwoArrowTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L426) (L426)
+- `def` [ComputationalArrow.JointTwoArrowPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L429) (L429)
+- `structure` [ComputationalArrow.ComputationalArrowSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L464) (L464)
+- `structure` [ComputationalArrow.TwoArrowLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L472) (L472)
+- `def` [ComputationalArrow.computationalArrowWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/computational-arrow/ComputationalArrow.lean#L507) (L507)
+
+</details>
+
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 1](../lean-declarations/becoming-periphery-part-1.md) · [part 3](../lean-declarations/becoming-periphery-part-3.md)
 

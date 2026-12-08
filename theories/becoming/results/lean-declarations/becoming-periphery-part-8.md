@@ -11,21 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 11
 
-<a id="module-3a557563df07"></a>
-
-<details>
-<summary>ScaleCondensation.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensation.lean`
-
-Imports: `OpenOntology.ScaleCondensationTheory`, `OpenOntology.ScaleCondensationWitnesses`, `OpenOntology.ScaleCondensationWalls`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
 <a id="module-c8e9eb461820"></a>
 
 <details>
@@ -4624,6 +4609,36 @@ Definitions and types:
 - `def` [QuantumDeepFoundations.rightDiamondSubalgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L795) (L795)
 - `def` [QuantumDeepFoundations.bipartiteDiamondNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L820) (L820)
 - `def` [QuantumDeepFoundations.leftBitFlipChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/SpatialCollapseAndMicrocausality.lean#L865) (L865)
+
+</details>
+
+<a id="module-2a02ba7b8301"></a>
+
+<details>
+<summary>QuantumFrontierFoundations.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean`
+
+Imports: `QuantumFrontierFoundations.RelaxedPBR`, `QuantumFrontierFoundations.AlgebraicQFTAndModularFlow`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `QuantumFrontierFoundations.QuantitativeFirewallEnvelopes`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumFrontierFoundations.quantumFrontierLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L141) | 141 |
+| [QuantumFrontierFoundations.quantumFrontierLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L186) | 186 |
+| [QuantumFrontierFoundations.quantum_frontier_empirical_correspondence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L196) | 196 |
+| [QuantumFrontierFoundations.quantum_frontier_zero_collapse_uncertifiable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L220) | 220 |
+| [QuantumFrontierFoundations.quantum_frontier_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L252) | 252 |
+| [QuantumFrontierFoundations.quantum_frontier_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L261) | 261 |
+| [QuantumFrontierFoundations.quantum_frontier_guard_requires_external_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L276) | 276 |
+
+Definitions and types:
+
+- `structure` [QuantumFrontierFoundations.QuantumFrontierConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L82) (L82)
+- `structure` [QuantumFrontierFoundations.QuantumFrontierLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L109) (L109)
+- `def` [QuantumFrontierFoundations.quantumFrontierConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L170) (L170)
+- `def` [QuantumFrontierFoundations.quantumFrontierEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-frontier-foundations/QuantumFrontierFoundations.lean#L239) (L239)
 
 </details>
 
