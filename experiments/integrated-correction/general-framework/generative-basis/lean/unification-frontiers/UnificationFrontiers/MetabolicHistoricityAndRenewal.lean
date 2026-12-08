@@ -251,17 +251,16 @@ def dc2_gracefulRetireProc : Process dc2_LineageShellState Unit where
 2. `{ s | (dc2_handoffEnvelope s).withinEnvelope }` is `Modal.Closed` under `dc2_gracefulRetireProc`,
    certifying macro `Modal.Gfp` viability across every finite trace via
    `BipolarOpenTower.FourWall.unified_four_wall_certifies_gfp`. -/
-theorem dc2_graceful_retirement_restores_macro_sheng
-    (hPosFloor : ∀ s : dc2_LineageShellState, 0 < s.floor)
-    (hInit : ∀ s : dc2_LineageShellState, s.floor ≤ s.reserve) :
+theorem dc2_graceful_retirement_restores_macro_sheng :
     (∀ s : dc2_LineageShellState, s.floor + 1 ≤ s.reserve →
       ((∃ s', dc2_gracefulRetireProc.step s () s') ↔
         (s.retireThresh ≤ s.shellAge ∧
          s.handoffUpkeep ≤ (dc2_handoffEnvelope s).headroom - 1))) ∧
     (∀ s s', dc2_gracefulRetireProc.step s () s' →
       s'.shellAlive = false ∧ 0 < s'.newLineages ∧ 0 < s'.macroSheng) ∧
-    (Closed (procStepRel dc2_gracefulRetireProc) (fun s => (dc2_handoffEnvelope s).withinEnvelope) ∧
-     (∀ s, (dc2_handoffEnvelope s).withinEnvelope →
+    (Closed (procStepRel dc2_gracefulRetireProc)
+        (fun s => (dc2_handoffEnvelope s).withinEnvelope ∧ 0 < s.floor ∧ s.floor ≤ s.reserve) ∧
+     (∀ s, (dc2_handoffEnvelope s).withinEnvelope → 0 < s.floor → s.floor ≤ s.reserve →
        Gfp (guardBoxOp (procStepRel dc2_gracefulRetireProc)
          (fun z => (dc2_handoffEnvelope z).floor ≤ (dc2_handoffEnvelope z).remainingReserve)) s)) := by
   have hStepIff : ∀ s : dc2_LineageShellState, s.floor + 1 ≤ s.reserve →
@@ -269,11 +268,12 @@ theorem dc2_graceful_retirement_restores_macro_sheng
         (s.retireThresh ≤ s.shellAge ∧
          s.handoffUpkeep ≤ (dc2_handoffEnvelope s).headroom - 1)) := by
     intro s hBase
+    have hInitS : s.floor ≤ s.reserve := Nat.le_trans (Nat.le_succ s.floor) hBase
     have hBaseHead : 1 ≤ (dc2_handoffEnvelope s).headroom :=
       Naturals.le_sub_of_add_le hBase
     have hEnvIff : (dc2_handoffEnvelope s).withinEnvelope ↔
         s.handoffUpkeep ≤ (dc2_handoffEnvelope s).headroom - 1 := by
-      have hHead := unified_four_wall_totalDraw_le_headroom_iff (dc2_handoffEnvelope s) (hInit s)
+      have hHead := unified_four_wall_totalDraw_le_headroom_iff (dc2_handoffEnvelope s) hInitS
       have hTot : (dc2_handoffEnvelope s).totalDraw = 1 + s.handoffUpkeep := by
         show 1 + s.handoffUpkeep + 0 * 0 + 0 = 1 + s.handoffUpkeep
         rw [Nat.zero_mul, Nat.add_zero]
@@ -290,14 +290,24 @@ theorem dc2_graceful_retirement_restores_macro_sheng
     intro s s' ⟨_, _, hEq⟩
     rw [hEq]
     exact ⟨rfl, Nat.zero_lt_succ s.newLineages, Nat.zero_lt_succ s.macroSheng⟩
-  have hStat : ∀ s u s', dc2_gracefulRetireProc.step s u s' →
-      (dc2_handoffEnvelope s).withinEnvelope → (dc2_handoffEnvelope s').withinEnvelope := by
-    intro s _ s' ⟨_, hEnv, hEq⟩ _
+  have hClosed : Closed (procStepRel dc2_gracefulRetireProc)
+      (fun s => (dc2_handoffEnvelope s).withinEnvelope ∧ 0 < s.floor ∧ s.floor ≤ s.reserve) := by
+    intro s ⟨_, hPos, hInit⟩ t ⟨_, _, hEnv, hEq⟩
     rw [hEq]
-    exact hEnv
-  have hGfp := unified_four_wall_certifies_gfp dc2_gracefulRetireProc dc2_handoffEnvelope
-    hPosFloor hInit hStat
-  exact ⟨hStepIff, hOut, ⟨hGfp.1, hGfp.2.1⟩⟩
+    exact ⟨hEnv, hPos, hInit⟩
+  have hSound : ∀ s,
+      ((dc2_handoffEnvelope s).withinEnvelope ∧ 0 < s.floor ∧ s.floor ≤ s.reserve) →
+      (dc2_handoffEnvelope s).floor ≤ (dc2_handoffEnvelope s).remainingReserve :=
+    fun s ⟨hEnv, hPos, hInit⟩ =>
+      Eq.subst (motive := fun r => (dc2_handoffEnvelope s).floor ≤ r)
+        (dc2_handoffEnvelope s).remainingReserve_eq_seq_sub
+        ((unified_four_wall_headroom_iff (dc2_handoffEnvelope s) hPos hInit).mp hEnv)
+  have hPost : PostFixed
+      (guardBoxOp (procStepRel dc2_gracefulRetireProc)
+        (fun z => (dc2_handoffEnvelope z).floor ≤ (dc2_handoffEnvelope z).remainingReserve))
+      (fun s => (dc2_handoffEnvelope s).withinEnvelope ∧ 0 < s.floor ∧ s.floor ≤ s.reserve) :=
+    (postFixed_guardBoxOp_iff (procStepRel dc2_gracefulRetireProc) _ _).mpr ⟨hSound, hClosed⟩
+  exact ⟨hStepIff, hOut, ⟨hClosed, fun s hEnv hPos hInit => gfp_greatest hPost s ⟨hEnv, hPos, hInit⟩⟩⟩
 
 /-- Concrete `Type 0` initial senescent state comparing immortal lock vs graceful retirement + handoff. -/
 def dc2_canonicalSenescentState : dc2_LineageShellState where

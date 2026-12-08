@@ -165,26 +165,29 @@ theorem dc_frictionless_soil_erodes_loss_sensitivity (soil : dc_OrientationSoil)
   exact ⟨hFormula, hLt, hNot⟩
 
 /-- **Grounded Soil Preserves Sensitivity (`dc_grounded_soil_preserves_sensitivity_gfp`, `0` axioms):**
-When `erosionRate ≤ groundingSupport`, `dc_soilGrounded` is `Modal.Closed` under `dc_soilProc` and
-lies inside eternal `Modal.Gfp`. -/
-theorem dc_grounded_soil_preserves_sensitivity_gfp
-    (hRestored : ∀ s : dc_OrientationSoil, s.erosionRate ≤ s.groundingSupport) :
-    Closed (procStepRel dc_soilProc) dc_soilGrounded ∧
-    (∀ s, dc_soilGrounded s → Gfp (guardBoxOp (procStepRel dc_soilProc) dc_soilGrounded) s) := by
-  have hClosed : Closed (procStepRel dc_soilProc) dc_soilGrounded := by
-    intro s hs t ⟨_, ht⟩
+When `erosionRate ≤ groundingSupport` holds on `s`, `dc_soilGrounded s ∧ s.erosionRate ≤ s.groundingSupport`
+is `Modal.Closed` under `dc_soilProc` and lies inside eternal `Modal.Gfp`. -/
+theorem dc_grounded_soil_preserves_sensitivity_gfp :
+    Closed (procStepRel dc_soilProc)
+      (fun s => dc_soilGrounded s ∧ s.erosionRate ≤ s.groundingSupport) ∧
+    (∀ s, dc_soilGrounded s → s.erosionRate ≤ s.groundingSupport →
+      Gfp (guardBoxOp (procStepRel dc_soilProc) dc_soilGrounded) s) := by
+  have hClosed : Closed (procStepRel dc_soilProc)
+      (fun s => dc_soilGrounded s ∧ s.erosionRate ≤ s.groundingSupport) := by
+    intro s ⟨hs, hEro⟩ t ⟨_, ht⟩
     subst ht
-    have hEro := hRestored s
+    refine ⟨?_, hEro⟩
     show s.frictionFloor ≤ (s.sensitivity + s.groundingSupport) - s.erosionRate
     have hAdd : s.sensitivity + s.erosionRate ≤ s.sensitivity + s.groundingSupport :=
       Nat.add_le_add_left hEro s.sensitivity
     have hLeNext : s.sensitivity ≤ (s.sensitivity + s.groundingSupport) - s.erosionRate :=
       Naturals.le_sub_of_add_le (Nat.add_comm s.erosionRate s.sensitivity ▸ hAdd)
     exact Nat.le_trans hs hLeNext
-  have hPost : PostFixed (guardBoxOp (procStepRel dc_soilProc) dc_soilGrounded) dc_soilGrounded :=
-    (postFixed_guardBoxOp_iff (procStepRel dc_soilProc) dc_soilGrounded dc_soilGrounded).mpr
-      ⟨fun _ h => h, hClosed⟩
-  exact ⟨hClosed, fun s hs => gfp_greatest hPost s hs⟩
+  have hPost : PostFixed (guardBoxOp (procStepRel dc_soilProc) dc_soilGrounded)
+      (fun s => dc_soilGrounded s ∧ s.erosionRate ≤ s.groundingSupport) :=
+    (postFixed_guardBoxOp_iff (procStepRel dc_soilProc) dc_soilGrounded _).mpr
+      ⟨fun _ h => h.1, hClosed⟩
+  exact ⟨hClosed, fun s hs hEro => gfp_greatest hPost s ⟨hs, hEro⟩⟩
 
 /-! ## 2. First-Class Moving Cut (`域 <-> 我`) Structure -/
 
