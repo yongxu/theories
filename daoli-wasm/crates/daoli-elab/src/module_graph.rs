@@ -33,7 +33,7 @@ use daoli_kernel::{
 
 use crate::ast::{SDecl, SEff, SModule};
 use crate::bundle::{
-    decl_name, derive_goal_bytes, expr_uses_m53, finish_proof, goal_err_to_elab, CompiledProof,
+    decl_name, derive_pruned_goal_bytes, expr_uses_m53, finish_proof, goal_err_to_elab, CompiledProof,
 };
 use crate::elab::{elaborate_module_ext, ImportSeed};
 use crate::error::ElabError;
@@ -430,7 +430,7 @@ pub fn compile_module_graph(
             ));
         } else if let Some(bytes) = &dcert {
             // Library certificates are replayed too, so emitted cache artifacts are verified.
-            let goal = derive_goal_bytes(bytes)?;
+            let goal = derive_pruned_goal_bytes(bytes)?;
             daoli_kernel::verify_dcert_against_goal_bundle(bytes, &goal, &mut KernelBudget::default())?;
         }
 
@@ -494,7 +494,7 @@ pub fn compile_module_graph(
                 && graph_uses_elab_only_m53(&order, &parsed) =>
         {
             let _ = e;
-            let goal_bytes = derive_goal_bytes(&dcert_bytes)?;
+            let goal_bytes = derive_pruned_goal_bytes(&dcert_bytes)?;
             (goal_bytes, elab_root_name, "elaborated-statement")
         }
         Err(e) => return Err(goal_err_to_elab(e)),

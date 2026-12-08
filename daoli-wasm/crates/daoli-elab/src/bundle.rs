@@ -118,7 +118,7 @@ pub(crate) fn finish_proof(
 
 /// Goal bundle = the certificate with the root theorem's proof erased (`Term::prop()`
 /// placeholder, as `daoli-smt` does); definitions keep their bodies.
-pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+fn derive_goal_bytes_inner(dcert_bytes: &[u8], prune_to_root: bool) -> Result<Vec<u8>, ElabError> {
     let mut budget = KernelBudget::default();
     let (mut bundle, _) = decode_dcert(dcert_bytes, &mut budget)?;
     let root_id = bundle.root_id;
@@ -129,8 +129,20 @@ pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError
             }
         }
     }
-    bundle.decls = crate::module_graph::prune_bundle_to_root(root_id, &bundle.decls);
+    if prune_to_root {
+        bundle.decls = crate::module_graph::prune_bundle_to_root(root_id, &bundle.decls);
+    }
     Ok(encode_dcert(&bundle, &mut budget)?)
+}
+
+pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+    derive_goal_bytes_inner(dcert_bytes, false)
+}
+
+/// Pruned goal bundle for `module_graph` library replay and `elaborated-statement` fallback,
+/// preserving exact 3-surface `goal_dcert` parity in single-file `compile_and_verify`.
+pub(crate) fn derive_pruned_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+    derive_goal_bytes_inner(dcert_bytes, true)
 }
 
 fn tactics_use_m53(tacs: &[STactic]) -> bool {
