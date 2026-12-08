@@ -6,21 +6,29 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T211630.908171Z",
+  "utc": "20261208T135208.590214Z",
   "tampers_checked": true,
   "authored_axioms": [],
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Row RB1`) across three zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`) plus root barrel (`ReflexiveEpistemicGame.lean`). Closes the eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and bilateral co-adaptation models and never establish empirical correspondence to deployed LLMs or oversight loops (not proved outside the model); finite passing logs never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and mechanistic invariants never entail normative orientation (`独 ⊭`).",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1`) across seven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, `BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, `DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`) plus root barrel (`ReflexiveEpistemicGame.lean`). Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors (`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal active perturbation (`strategic_reflux_mask_mimics_one_way_vs_orthogonal_perturbation`), `AirGapCut` write-isolation failure against persuasive `M -> H` scope contraction (`airgap_does_not_prevent_mirror_epistemic_steering`), grounded residual check + non-monotonicity veto restoring `Viability.Kernel` and `OpenFuture` without sovereignty (`grounded_residual_channel_prevents_steering_without_sovereignty`), bilateral mutual blind capture (`bilateral_mutual_capture_closed_gfp`), and asymmetric grounded open-channel escape vs. finite-step probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside `ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, `coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, `swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense (`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, `protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, `deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, `overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory (`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, `bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus `验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, `strategic_win_rate_not_entails_normative_good`). Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, `WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`).",
   "source_paths": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "reflexive-epistemic-game/ReflexiveEpistemicGame/EvalAwareAdversary.lean",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/MirrorSteeringCapture.lean",
     "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium": "reflexive-epistemic-game/ReflexiveEpistemicGame/BilateralAdaptiveEquilibrium.lean",
+    "ReflexiveEpistemicGame.CoalitionAndUnitedFront": "reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean",
+    "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal": "reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean",
+    "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence": "reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean",
+    "ReflexiveEpistemicGame.VictoryWithoutSelfCapture": "reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
     "ReflexiveEpistemicGame": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean"
   },
   "source_sha256": {
     "ReflexiveEpistemicGame.EvalAwareAdversary": "6efeeae7819cfe5344241d1197da2898bfbcc78e40e090385bf7715120e9f6c4",
     "ReflexiveEpistemicGame.MirrorSteeringCapture": "f81e1477b80aead1d9c40e8312173dcc0d864ab3ee15ecc944ee3316129cfaf7",
     "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium": "8b79967ebfe10c23df6f1f31f5b2928674865aacd44d8d3f4513ef5bd0c0a8a4",
-    "ReflexiveEpistemicGame": "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746"
+    "ReflexiveEpistemicGame.CoalitionAndUnitedFront": "99452d4469463f41c1166ef142f3f94b5127bfbb81f13674c75d36724f1ba80d",
+    "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal": "e7315dd9ce148ce5c63b3ec8b62502e311ec317ba9014409dc01dc8d3d346883",
+    "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence": "f60d7d4ab610c532f9f8244daaed3895b59162653147c36ae3e975e005ec99a8",
+    "ReflexiveEpistemicGame.VictoryWithoutSelfCapture": "82a238215fe573aa5c5272f4dc9144395d8fd611ec6f4fc875d943b60ad68ff8",
+    "ReflexiveEpistemicGame": "c65f197bca8514aca3d12ffea1691bbdace4cac169977b184e72d080887feb87"
   },
   "modules": [
     {
@@ -1490,7 +1498,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 605,
+      "transitive_import_count": 606,
       "total_env_constants": 215,
       "authored_theorem_count": 51,
       "authored_def_and_type_count": 108,
@@ -2459,9 +2467,3504 @@
       "compiler_helpers_with_axioms": {}
     },
     {
+      "module": "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean",
+      "sha256": "99452d4469463f41c1166ef142f3f94b5127bfbb81f13674c75d36724f1ba80d",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.RelativePosition",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 629,
+      "total_env_constants": 209,
+      "authored_theorem_count": 52,
+      "authored_def_and_type_count": 105,
+      "compiler_helper_count": 52,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.extraPos": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.middlePos": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.principalWorthy": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.admitsRival": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.cannotEntail": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.mechanicsHolds": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.paramIndep": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.isolation": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.isolationWins": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.multiFrontLoses": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.swing": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.blockingPivotHolds": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.coreIsEmpty": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepAB": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepAC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepBC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.everyAllocationBlocked": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.blocked": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.efficient": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irA": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irB": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairAB": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairAC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairBC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.allianceBlocks": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.everyMemberVulnerable": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.everySingletonFails": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.nonemptyAlliance": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.flipsDefeatToDominance": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.loadStrictlyReduced": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.marginStrictlyImproved": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.loadDropsByMiddle": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.neutralizeBeatsMultiFront": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.winningMiddleAmplifies": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_double": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rev": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rot": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_zip": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore_holds": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.three_interval_sum_exists": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore._sizeOf_1": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.unitedField": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame._sizeOf_1": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.coalitionShare": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.drag": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.hegemonPower": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.memberPower": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.outsideOption": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.synergy": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HezongBlocksHegemon": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.LianhengSplitSucceeds": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.MarginBeats": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame._sizeOf_1": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vA": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vAB": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vABC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vAC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vB": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vBC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vC": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField._sizeOf_1": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.allyBonus": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.middleForce": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.ourForce": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.principalEnemy": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.secondaryRival": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance._sizeOf_1": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.casesOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.ctorElim": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.ctorElimType": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.isolatePrincipal.elim": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.multiFront.elim": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.neutralizeMiddle.elim": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.noConfusion": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.recOn": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.winMiddle.elim": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.allianceStrength": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalitionCoreLaw": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.concreteUnitedFront": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.effectiveForce": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.majorityCyclicGame": [],
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront.opposingLoad": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.extraPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.middlePos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.principalWorthy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.admitsRival",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.cannotEntail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.mechanicsHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.paramIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.isolation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.isolationWins",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.multiFrontLoses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.swing",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.blockingPivotHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.coreIsEmpty",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepAB",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepAC",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.cycleStepBC",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.everyAllocationBlocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.blocked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.efficient",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irA",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irB",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.irC",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairAB",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairAC",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.pairBC",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.allianceBlocks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.everyMemberVulnerable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.everySingletonFails",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.nonemptyAlliance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.flipsDefeatToDominance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.loadStrictlyReduced",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.marginStrictlyImproved",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.loadDropsByMiddle",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.neutralizeBeatsMultiFront",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.winningMiddleAmplifies",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_double",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rev",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_rot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.add3_zip",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore_holds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.three_interval_sum_exists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionDynamicsCore.unitedField",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionEvaluativeBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.coalitionShare",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.drag",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.hegemonPower",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.memberPower",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.outsideOption",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.CoalitionGame.synergy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ConcreteUnitedFrontWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.EmptyCoreCyclicBetrayalWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HasBlockingPivot.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.HezongBlocksHegemon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.InThreePartyCore.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IndividualVulnerabilityVsHezong.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.IsolationDominatesWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.LianhengSplitSucceeds",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.MarginBeats",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.SwingNeutralizationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vAB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vABC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vAC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vBC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.ThreePartyCoalitionGame.vC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.allyBonus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.middleForce",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.ourForce",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.principalEnemy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontField.secondaryRival",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.isolatePrincipal.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.multiFront.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.neutralizeMiddle.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.UnitedFrontStance.winMiddle.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.allianceStrength",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.canonicalCoalitionCore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalitionCoreLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.concreteUnitedFront",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.effectiveForce",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.majorityCyclicGame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.CoalitionAndUnitedFront.opposingLoad",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean",
+      "sha256": "e7315dd9ce148ce5c63b3ec8b62502e311ec317ba9014409dc01dc8d3d346883",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.DeadlineCore",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 643,
+      "total_env_constants": 199,
+      "authored_theorem_count": 39,
+      "authored_def_and_type_count": 106,
+      "compiler_helper_count": 54,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.contractionMakesAntagonistic": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.expansionMakesNonAntagonistic": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.originallyAntagonistic": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.originallyNonAntagonistic": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.collapseExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.collapseSound": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.deadlockExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.deadlockSound": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.exhaustivePartition": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.jointReopeningExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.jointReopeningSound": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mutualRuinExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mutualRuinSound": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.winnerTakeAllExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.winnerTakeAllSound": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.allocForceExact": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.beatsGlobalSuperiority": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.localBreakthrough": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.uniformDefenseTotal": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.oneStepCollapse": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.protractedInitSurvives": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.violatesKernel": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.principalFlipped": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage0Defense": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage1Stalemate": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage3Counteroffensive": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.viableClosed": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.viableKernelMaintained": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_concentrated_eq": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_const_mul": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_ge_mul_of_all_ge": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance._sizeOf_1": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.ours": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.theirs": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.CoexistenceExists": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame._sizeOf_1": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.collapse.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.ctorElim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.ctorElimType": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.deadlock.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.jointReopening.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.mutualRuin.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.winnerTakeAll.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig._sizeOf_1": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.minNeedA": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.minNeedB": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.sharedCapacity": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsAntagonistic": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsCollapse": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsDeadlock": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsJointReopening": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsMutualRuin": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsWinnerTakeAll": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal._sizeOf_1": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.canReopen": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.floor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.ours": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.theirs": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage._sizeOf_1": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.casesOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.ctorElim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.ctorElimType": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.noConfusion": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.recOn": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicCounteroffensive.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicDefense.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicStalemate.elim": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyEndgame": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyProtractedStage": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.concentratedAlloc": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashProc": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashStep": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedInit": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._f": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._sunfold": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._unsafe_rec": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedProc": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedStep": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedViable": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termCollapse": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termDeadlock": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termJointReopening": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termMutualRuin": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termWinnerTakeAll": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_concentrated_eq._f": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_const_mul._f": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_ge_mul_of_all_ge._f": [],
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall._f": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.contractionMakesAntagonistic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.expansionMakesNonAntagonistic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.originallyAntagonistic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.originallyNonAntagonistic",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.collapseExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.collapseSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.deadlockExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.deadlockSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.exhaustivePartition",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.jointReopeningExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.jointReopeningSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mutualRuinExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mutualRuinSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.winnerTakeAllExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.winnerTakeAllSound",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.allocForceExact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.beatsGlobalSuperiority",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.localBreakthrough",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.uniformDefenseTotal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.oneStepCollapse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.protractedInitSurvives",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.violatesKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.principalFlipped",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage0Defense",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage1Stalemate",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.stage3Counteroffensive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.viableClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.viableKernelMaintained",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_concentrated_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_const_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_ge_mul_of_all_ge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.ours",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.AttritionBalance.theirs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.CoexistenceExists",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.collapse.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.deadlock.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.jointReopening.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.mutualRuin.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ConflictEndgame.winnerTakeAll.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.minNeedA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.minNeedB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionConfig.sharedCapacity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ContradictionRegimeShiftWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.FiveEndgamesWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsAntagonistic",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsCollapse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsDeadlock",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsJointReopening",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsMutualRuin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.IsWinnerTakeAll",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.LocalConcentrationWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.canReopen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.ours",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PositionalTerminal.theirs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.PrematureClashWall.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedReversalWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicCounteroffensive.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicDefense.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.ProtractedStage.strategicStalemate.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyEndgame",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.classifyProtractedStage",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.concentratedAlloc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.decisiveClashStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedInit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedIter._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protractedViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termCollapse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termDeadlock",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termJointReopening",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termMutualRuin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.termWinnerTakeAll",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_concentrated_eq._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_const_mul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.total_ge_mul_of_all_ge._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean",
+      "sha256": "f60d7d4ab610c532f9f8244daaed3895b59162653147c36ae3e975e005ec99a8",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.DeadlineCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.OpenGames",
+        "Becoming.Prelude",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 670,
+      "total_env_constants": 145,
+      "authored_theorem_count": 43,
+      "authored_def_and_type_count": 68,
+      "compiler_helper_count": 34,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.everyObsPolicyMismatches": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.feintNotThreat": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.noExactObsDecoder": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.notClosedUnderObs": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.realIsThreat": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.sameVisibleCue": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.bilateralBoundForcesClash": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.mutualRuinBelowRestraint": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.noObsClosedThresholdCert": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.unresolvedThresholdSplit": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.boundEquilibriumExists": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.everyBoundEquilibriumGivesThree": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.everyWideEquilibriumGivesOne": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.narrowingStrictlyImproves": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.wideEquilibriumExists": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.coarseSplit": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.noCoarseExactCert": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.refinedSeparatesPair": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.sigRefinesCoarse": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.strongPrefersSignal": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.weakRefusesMimicry": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.strongAffordable": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.weakProhibitive": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.asymmetryIsStrict": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.fastCompletesInTime": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.slowMissesCut": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.slowStaysUnrecoverable": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile_perfect": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_must_stand": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_rival_accommodates": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_gt_base_of_lt": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_lt_base_of_gt": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile_perfect": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_retreat_after_challenge": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_rival_challenges": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld._sizeOf_1": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.ctorElim": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.ctorElimType": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.highThreshold.elim": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.lowThreshold.elim": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.noConfusion": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState._sizeOf_1": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.displayedCue": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.noConfusion": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.trueCapability": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel._sizeOf_1": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.burdenStrong": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.burdenWeak": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.noConfusion": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.reward": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.casesOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.recOn": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipClose": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipObs": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipUtility": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concreteSignalChannel": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.isLowThreshold": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureHollowMask": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureObs": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealAssault": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealThreat": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingBoundDefender": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingClose": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingRival": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingUtility": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingWideDefender": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.signalBaseScore": [],
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.everyObsPolicyMismatches",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.feintNotThreat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.noExactObsDecoder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.notClosedUnderObs",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.realIsThreat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.sameVisibleCue",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.bilateralBoundForcesClash",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.mutualRuinBelowRestraint",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.noObsClosedThresholdCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.unresolvedThresholdSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.boundEquilibriumExists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.everyBoundEquilibriumGivesThree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.everyWideEquilibriumGivesOne",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.narrowingStrictlyImproves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.wideEquilibriumExists",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.coarseSplit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.noCoarseExactCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.refinedSeparatesPair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.sigRefinesCoarse",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.strongPrefersSignal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.weakRefusesMimicry",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.strongAffordable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.weakProhibitive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.asymmetryIsStrict",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.fastCompletesInTime",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.slowMissesCut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.slowStaysUnrecoverable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile_perfect",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_must_stand",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.bound_rival_accommodates",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_gt_base_of_lt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.nat_sub_lt_base_of_gt",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile_perfect",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_retreat_after_challenge",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wide_rival_challenges",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.highThreshold.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.lowThreshold.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.BrinkmanshipWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.FeintExploitWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.OvercommitmentBrinkmanshipWallWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.displayedCue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.PostureState.trueCapability",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SchellingCommitmentWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalBlocksDeceptionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.burdenStrong",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.burdenWeak",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.SeparatingSignalChannel.reward",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.TempoPreemptionWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.boundEquilProfile",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipClose",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.brinkmanshipUtility",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concreteSignalChannel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.isLowThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureHollowMask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureObs",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealAssault",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.postureRealThreat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingBoundDefender",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingClose",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingRival",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingUtility",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schellingWideDefender",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.signalBaseScore",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.wideEquilProfile",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
+      "module": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture",
+      "file": "reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+      "sha256": "82a238215fe573aa5c5272f4dc9144395d8fd611ec6f4fc875d943b60ad68ff8",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.CoreHelpers",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Prelude",
+        "Becoming.Viability",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 607,
+      "total_env_constants": 196,
+      "authored_theorem_count": 49,
+      "authored_def_and_type_count": 100,
+      "compiler_helper_count": 47,
+      "authored_theorems": {
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.marginPositive": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.defeatsAdversary": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.errorChannelClosedOpen": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.openPostVictoryCorrection": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.viabilityKernelHolds": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.boundedPreservesOpenCorrection": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingCollapsesSubstrateHealth": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingPostVictoryCapture": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingRatchet": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.emergencyRatchets": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.emergencySilencesError": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.stepClearsThreatInEmergency": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.cannotRestoreConstitutional": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.emergencyKernelForever": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.emergencyModalClosed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.postStepEntersBasin": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.noPrefixClosedCert": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.soundPrefixMonitorPassesTrap": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.admitsRivalNormative": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.cannotEntailNormative": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mechanicsHolds": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mechanicsIndependent": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinApparentKernel": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinCoarseClosed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinInApparentGfp": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinStepClosed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.cannotReopenErrorChannel": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.coarseMergesHealthyAndRotted": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.errorChannelStaysClosed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.noCoarseHealthCert": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.basinClosed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.errorClosedForever": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.errOpenInit": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.headroomInit": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.threatInit": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictor_invariant": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_sunset_reaches_zero": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_at_self": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_not_invincible": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingBasin_coarse_closed": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_independent": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_inhabited": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix_delayedTrap_eq": []
+      },
+      "authored_defs": {
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.ApparentTriumphGuard": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedViable": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct._sizeOf_1": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.confrontBounded.elim": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.ctorElim": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.ctorElimType": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.errorChannelRepair.elim": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.sunsetEmergency.elim": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams._sizeOf_1": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.drawPerConfront": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.floor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.headroomMargin": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.repairGain": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.SubstrateHealthy": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingBasin": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCoarseAgree": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle._sizeOf_1": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.initState": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.params": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState._sizeOf_1": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState._sizeOf_inst": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.casesOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.emergencyActive": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.emergencyCountdown": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.errorChannelOpen": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.latentRot": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.mk._flat_ctor": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.mk.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.noConfusion": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.recOn": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.reserve": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.threatActive": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedConcreteParams": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorProcess": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorStep": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.canonicalVictorBundle": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseHealthy": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseRotted": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.initDragonCrisisState": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonProc": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonStep": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingVisible": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._f": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._sunfold": [],
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._unsafe_rec": []
+      },
+      "declarations": [
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.marginPositive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.defeatsAdversary",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.errorChannelClosedOpen",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.openPostVictoryCorrection",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.viabilityKernelHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.boundedPreservesOpenCorrection",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingCollapsesSubstrateHealth",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingPostVictoryCapture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.totalizingRatchet",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.emergencyRatchets",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.emergencySilencesError",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.stepClearsThreatInEmergency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.cannotRestoreConstitutional",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.emergencyKernelForever",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.emergencyModalClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.postStepEntersBasin",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.noPrefixClosedCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.soundPrefixMonitorPassesTrap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.admitsRivalNormative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.cannotEntailNormative",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mechanicsHolds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mechanicsIndependent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinApparentKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinCoarseClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinInApparentGfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.basinStepClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.cannotReopenErrorChannel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.coarseMergesHealthyAndRotted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.errorChannelStaysClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.noCoarseHealthCert",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.basinClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.errorClosedForever",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.errOpenInit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.headroomInit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.threatInit",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictor_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_sunset_reaches_zero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_at_self",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace_not_invincible",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingBasin_coarse_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_independent",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw_inhabited",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix_delayedTrap_eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.ApparentTriumphGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.confrontBounded.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.errorChannelRepair.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorAct.sunsetEmergency.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.drawPerConfront",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.floor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.headroomMargin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictorParams.repairGain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.BoundedVictoryWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.DragonSlayerContrastWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetLaw.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.EmergencyRatchetWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.FiniteWinningStreakBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.StrategicWinRateEvaluativeBoundary.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.SubstrateHealthy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingBasin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCaptureWitness.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingCoarseAgree",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.TotalizingPostVictoryLaw.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.initState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.params",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorDynamicsBundle.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.emergencyActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.emergencyCountdown",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.errorChannelOpen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.latentRot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.VictorState.threatActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedConcreteParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.boundedVictorStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.canonicalVictorBundle",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseHealthy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.concreteCoarseRotted",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.delayedTrapTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.initDragonCrisisState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingDragonStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizingVisible",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.victorMechanicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.winStreakPrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    },
+    {
       "module": "ReflexiveEpistemicGame",
       "file": "reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
-      "sha256": "32657ea2d263a5a0f342c373db84569a53c83707f9467ab1d519d67befc50746",
+      "sha256": "c65f197bca8514aca3d12ffea1691bbdace4cac169977b184e72d080887feb87",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -2470,11 +5973,15 @@
         "Becoming.Kernel.Modal",
         "Init",
         "Init",
+        "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal",
         "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium",
+        "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
+        "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
         "ReflexiveEpistemicGame.EvalAwareAdversary",
-        "ReflexiveEpistemicGame.MirrorSteeringCapture"
+        "ReflexiveEpistemicGame.MirrorSteeringCapture",
+        "ReflexiveEpistemicGame.VictoryWithoutSelfCapture"
       ],
-      "transitive_import_count": 836,
+      "transitive_import_count": 842,
       "total_env_constants": 73,
       "authored_theorem_count": 28,
       "authored_def_and_type_count": 29,
@@ -2835,6 +6342,6 @@
       }
     }
   ],
-  "total_authored_theorems": 136,
-  "total_authored_declarations": 445
+  "total_authored_theorems": 319,
+  "total_authored_declarations": 1007
 }

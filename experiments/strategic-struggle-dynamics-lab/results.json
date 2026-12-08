@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "row": "SD1",
+  "lab": "strategic-struggle-dynamics-lab",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "frozen_config_sha256": "752ec03b1d4707b1244a0f9d1c1cec462b67eb9d64e6c3e5ee14cb82cf853fd5",
+  "n_per_arm": 80,
+  "seed_range": [
+    91001,
+    91080
+  ],
+  "criteria_passed": 11,
+  "criteria_total": 11,
+  "criteria": [
+    {
+      "id": "C1a_hezong_vs_lianheng",
+      "family": "H-SD1",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "hezong_blocked": 80,
+        "hezong_block_ci95": [
+          0.954182,
+          1.0
+        ],
+        "lianheng_blocked": 0,
+        "lianheng_block_ci95": [
+          0.0,
+          0.045818
+        ]
+      }
+    },
+    {
+      "id": "C1b_united_front_vs_multifront",
+      "family": "H-SD1",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "united_front_survived_and_isolated": 80,
+        "united_front_ci95": [
+          0.954182,
+          1.0
+        ],
+        "multifront_collapsed": 80,
+        "multifront_collapse_ci95": [
+          0.954182,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "C1c_wall_empty_core_cyclic",
+      "family": "H-SD1_WALL",
+      "passed": true,
+      "status": "ONLINE_REFUTED",
+      "metrics": {
+        "unstable_seeds": 80,
+        "unstable_ci95": [
+          0.954182,
+          1.0
+        ],
+        "mean_betrayals_per_24_rounds": 21.7375
+      }
+    },
+    {
+      "id": "C2a_blotto_local_concentration",
+      "family": "H-SD2",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "local_conc_wins": 80,
+        "local_conc_ci95": [
+          0.954182,
+          1.0
+        ],
+        "uniform_attacker_wins": 0,
+        "uniform_attacker_ci95": [
+          0.0,
+          0.045818
+        ]
+      }
+    },
+    {
+      "id": "C2b_protracted_reversal_and_wall",
+      "family": "H-SD2",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "wall_status": "ONLINE_REFUTED",
+      "metrics": {
+        "protracted_three_stage_wins": 80,
+        "protracted_ci95": [
+          0.954182,
+          1.0
+        ],
+        "premature_clash_collapses": 80,
+        "premature_clash_ci95": [
+          0.954182,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "C2c_transition_and_five_endgames",
+      "family": "H-SD2",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "non_antagonistic_kept": 80,
+        "coercive_ruptured": 80,
+        "reconciliation_deescalated": 80,
+        "endgame_matches": {
+          "ENDGAME_MUTUAL_RUIN": 80,
+          "ENDGAME_DEADLOCK": 80,
+          "ENDGAME_COLLAPSE": 80,
+          "ENDGAME_WINNER_TAKE_ALL": 80,
+          "ENDGAME_JOINT_REOPENING": 80
+        }
+      }
+    },
+    {
+      "id": "C3a_feint_vs_separating_verification",
+      "family": "H-SD3",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "mean_unverified_weak_feint_rate": 0.9679,
+        "mean_verified_weak_feint_rate": 0.0
+      }
+    },
+    {
+      "id": "C3b_schelling_commitment_and_brinkmanship_wall",
+      "family": "H-SD3",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "wall_status": "ONLINE_REFUTED",
+      "metrics": {
+        "schelling_beats_wide_seeds": 80,
+        "mean_schelling_defender_payoff": 8.7902,
+        "mean_wide_menu_defender_payoff": 3.4956,
+        "wall_brinkmanship_mean_ruin_rate": 0.9481,
+        "wall_brinkmanship_high_ruin_seeds": 80
+      }
+    },
+    {
+      "id": "C3c_ooda_tempo_preemption",
+      "family": "H-SD3",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "fast_ooda_dominant_seeds": 80,
+        "fast_ooda_ci95": [
+          0.954182,
+          1.0
+        ],
+        "slow_parity_dominant_seeds": 0,
+        "mean_fast_preemptions": 12.25
+      }
+    },
+    {
+      "id": "C4a_dragon_slayer_capture_vs_bounded_victory",
+      "family": "H-SD4",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "metrics": {
+        "totalizing_phase1_wins": 80,
+        "totalizing_blind_illusion_post_shock_collapses": 80,
+        "totalizing_post_shock_collapses": 80,
+        "totalizing_collapse_ci95": [
+          0.954182,
+          1.0
+        ],
+        "bounded_phase1_wins": 80,
+        "bounded_post_shock_collapses": 0,
+        "bounded_collapse_ci95": [
+          0.0,
+          0.045818
+        ]
+      }
+    },
+    {
+      "id": "C4b_wall_blitz_restraint",
+      "family": "H-SD4_WALL",
+      "passed": true,
+      "p_value": 8.271806125530277e-25,
+      "wall_status": "ONLINE_REFUTED",
+      "metrics": {
+        "wall_restraint_opening_losses": 80,
+        "wall_restraint_loss_ci95": [
+          0.954182,
+          1.0
+        ],
+        "rapid_defense_opening_losses": 0,
+        "rapid_defense_loss_ci95": [
+          0.0,
+          0.045818
+        ]
+      }
+    }
+  ],
+  "failure_walls": [
+    {
+      "id": "WALL_H1_empty_core_cyclic_betrayal",
+      "status": "ONLINE_REFUTED",
+      "summary": "80/80 seeds unstable (mean 21.7375 betrayals / 24 rounds)"
+    },
+    {
+      "id": "WALL_H2_premature_decisive_clash",
+      "status": "ONLINE_REFUTED",
+      "summary": "80/80 seeds collapsed in Stage I under premature decisive clash"
+    },
+    {
+      "id": "WALL_H3_bilateral_brinkmanship",
+      "status": "ONLINE_REFUTED",
+      "summary": "mean mutual ruin rate 0.9481 across 80 seeds under mutual irreversible lock-in"
+    },
+    {
+      "id": "WALL_BLITZ_RESTRAINT",
+      "status": "ONLINE_REFUTED",
+      "summary": "80/80 seeds lost opening phase under excessive initial restraint vs blitz"
+    }
+  ],
+  "sim_py_sha256": "04241190c74ed720b9da480665146dab75578262a0625d46980a8f0a4cbd7d3a"
+}

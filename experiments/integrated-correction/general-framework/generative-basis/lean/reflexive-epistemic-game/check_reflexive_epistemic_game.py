@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Row RB1`: 3 L1 0-axiom submodules + root).
+"""Hardened `-B -O`-safe verifier for `ReflexiveEpistemicGame` (`Rows RB1 + SD1`: 7 L1 0-axiom submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -95,10 +95,11 @@ MARKET_WORDS = frozenset({
 CHAR_LITERAL = re.compile(r"(?<![\w'])'(?:[^'\\\n]|\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|[^\n]))'")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Row RB1`) "
-    "across three zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
-    "`BilateralAdaptiveEquilibrium`) plus root barrel (`ReflexiveEpistemicGame.lean`). Closes the "
-    "eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `ReflexiveEpistemicGame` (`Rows RB1 + SD1`) "
+    "across seven zero-axiom Init-only L1 submodules (`EvalAwareAdversary`, `MirrorSteeringCapture`, "
+    "`BilateralAdaptiveEquilibrium`, `CoalitionAndUnitedFront`, `AsymmetricAttritionAndReversal`, "
+    "`DeceptionCommitmentAndDeterrence`, `VictoryWithoutSelfCapture`) plus root barrel (`ReflexiveEpistemicGame.lean`). "
+    "Row RB1 closes eval-awareness and `M -> H` mirror epistemic-steering open boundaries of `AlignmentLimits.lean` "
     "(L45-48): proves separable-probe blackbox monitor defeat (`eval_aware_separable_probe_defeats_blackbox_monitor`), "
     "refutation via quotient-indistinguishable probes or coupled `DiscreteDissipative` conservation anchors "
     "(`indistinguishable_probe_or_coupled_anchor_breaks_eval_awareness`), passive reflux masking vs. orthogonal "
@@ -110,11 +111,29 @@ SCOPE = (
     "probe arms-race collapse (`open_channel_escapes_capture_vs_arms_race_drains_reserve`), united inside "
     "`ReflexiveBoundaryMasterWitness` alongside explicit `验 ⊭` (`reflexive_model_world_finite_prefix_boundary`) "
     "and `独 ⊭` (`reflexive_evaluative_param_indep_boundary`, `reflexive_evaluative_not_entails`). "
+    "Row SD1 formalizes strategic struggle, coalition, and asymmetric game dynamics: Zhanguoce Hezong/Lianheng "
+    "and 3-party cooperative core (`hezong_blocks_hegemon_iff`, `lianheng_bribe_breaks_coalition_iff`, "
+    "`coalition_core_nonempty_iff_no_blocking_pivot`, `empty_core_cyclic_betrayal_witness`), Mao United Front "
+    "isolation and swing neutralization (`principal_enemy_isolation_dominates_multi_front`, "
+    "`swing_neutralization_strictly_improves_margin`), discrete Blotto local concentration vs. uniform defense "
+    "(`local_concentration_beats_uniform_defense`, `uniform_defense_thin_everywhere_wall`), 3-stage Protracted War "
+    "reversal and premature clash wall (`principal_aspect_flip_iff_net_attrition_gap`, "
+    "`protracted_reversal_three_stage_witness`, `premature_decisive_clash_loses_wall`), contradiction transition "
+    "and five positional endgames (`contradiction_antagonism_transition_iff`, `positional_conflict_five_endgames_witness`), "
+    "incomplete-information feints vs. burdened separating signals (`feint_exploits_fiber_split`, "
+    "`deception_blocked_by_burdened_separating_signal`), Schelling self-binding option removal vs. bilateral "
+    "brinkmanship mutual ruin (`schelling_option_removal_strictly_improves_equilibrium`, "
+    "`overcommitment_brinkmanship_mutual_ruin_wall`), OODA tempo preemption (`tempo_asymmetry_preempts_slow_responder`), "
+    "and totalizing victory `Modal.Closed`/`Gfp` self-capture vs. bounded open-correction victory "
+    "(`totalizing_victory_locks_victor_into_closed_gfp`, `emergency_exception_ratchets_capture`, "
+    "`bounded_victory_preserves_viability_and_open_correction`, `dragon_slayer_contrast_witness`), plus "
+    "`验 ⊭` (`finite_winning_streak_cannot_certify_invincibility`) and `独 ⊭` (`coalition_dominance_not_entails_orientation`, "
+    "`strategic_win_rate_not_entails_normative_good`). "
     "Limitations & failure walls (Rule 2): theorems hold strictly inside discrete `Init`-only transition, "
-    "`WriteGraph`, `DiscreteDissipative`, and bilateral co-adaptation models and never establish empirical "
-    "correspondence to deployed LLMs or oversight loops (not proved outside the model); finite passing logs "
-    "never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); and mechanistic invariants "
-    "never entail normative orientation (`独 ⊭`)."
+    "`WriteGraph`, `DiscreteDissipative`, and finite game models and never establish empirical "
+    "correspondence to deployed LLMs, geopolitical alliances, or historical conflicts (not proved outside the model); "
+    "finite passing logs or winning streaks never certify eternal viability (`验 ⊭`, `NEVER_CERTIFIED_BY_FINITE_LOGS`); "
+    "and strategic dominance or mechanistic invariants never entail normative orientation (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -183,6 +202,67 @@ MODULE_SPECS = [
             "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.open_channel_escapes_capture_vs_arms_race_drains_reserve",
             "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_bilateral_contrast_witness",
             "ReflexiveEpistemicGame.BilateralAdaptiveEquilibrium.concrete_open_repairs_hazard_into_viable_band",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.CoalitionAndUnitedFront",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/CoalitionAndUnitedFront.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation",
+            "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/AsymmetricAttritionAndReversal.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift",
+            "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/DeceptionCommitmentAndDeterrence.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder",
+            "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness",
+        }),
+    },
+    {
+        "mod": "ReflexiveEpistemicGame.VictoryWithoutSelfCapture",
+        "rel": "reflexive-epistemic-game/ReflexiveEpistemicGame/VictoryWithoutSelfCapture.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
+            "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good",
         }),
     },
     {
