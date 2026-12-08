@@ -6,13 +6,14 @@ import AlignmentDeepFrontiers.NonConvexTrainingDynamics
 import AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds
 import AlignmentDeepFrontiers.CollusionResistantCoGovernance
 import AlignmentDeepFrontiers.ContinuumAlignmentBridge
+import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction
 
 /-!
-# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1`) — L2 Mathlib Deep Alignment Frontiers
+# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1`) — L2 Mathlib Deep Alignment Frontiers
 
 Standard-Mathlib (`Classical.choice`, `Quot.sound`, `propext`) L2 root barrel (`0` custom axioms,
 `0` `UniversalKernel`, `0` `sorry`, `0` `private`/`lemma`/`class`/`instance`, `-DwarningAsError=true`)
-uniting all eight submodules of `AlignmentDeepFrontiers`:
+uniting all nine submodules of `AlignmentDeepFrontiers`:
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
@@ -67,4 +68,22 @@ uniting all eight submodules of `AlignmentDeepFrontiers`:
    continuous `[0, M₂]^N` reciprocal-gate unique Nash equilibrium × Byzantine `3 * c < n` co-governance
    vs supermajority collapse (`cab_continuous_reciprocal_gate_byzantine_band`,
    `cab_continuous_gate_vs_supermajority_collapse`), plus `验 ⊭` and `独 ⊭`.
+9. `AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction` (`rei_` prefix — `REI1`, `order: 326`,
+   `L1-L3-constructive` rank ≤ 5):
+   Three-cut embedded self-modification kernel invariance (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`)
+   vs. guard-tamper, probe self-decoupling dynamic `FiberSplit`, & effector-bypass walls (`rei_three_cut_sharpness`),
+   zero-assumption constructive fuel-bounded Quine (`cap + 2` overhead, `rei_quine_beats_bounded_verifier`)
+   + stratified bounded derivability consistency vs. self-improvement budget decay & zero-overhead Löb collapse
+   (`rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`,
+   `rei_zero_overhead_collapses_to_lob_wall`), exact 2-agent reflective oracle existence via rank-1
+   `Becoming.GridFixedPoint` (`rei_two_agent_reflective_oracle_exists`) + eval-auditor unique `(1/2, 1/2)`
+   & coordination blind-equilibrium multiplicity (`rei_eval_auditor_unique_reflective_eq_and_det_wall`,
+   `rei_reflective_blind_equilibrium_multiplicity_wall`), finite-horizon bounded logical induction market
+   via rank-3 `ProbabilityCore.DonskerVaradhan` (`rei_modus_ponens_coherence_round_bound`,
+   `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`), 4-node embedded `FinDAGSCM`
+   Newcomb/Lesion exact observational `FiberSplit` + CDT/EDT/FDT separation + counterfactual extortion
+   immunity & 3 irreducible `OPEN_LOCUS` regimes (`rei_cdt_edt_fdt_exact_three_way_separation`,
+   `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`),
+   plus Double Lock `验 ⊭` (`rei_double_lock_prefix_and_quine_boundary`), `独 ⊭`
+   (`rei_reflective_dynamics_not_entails_normative`), and `AF4` L1 bridge (`rei_master_synthesis`).
 -/

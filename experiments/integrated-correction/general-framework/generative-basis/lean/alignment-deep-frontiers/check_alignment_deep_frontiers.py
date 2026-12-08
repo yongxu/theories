@@ -88,12 +88,14 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1`) across "
-    "eight standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1`) across "
+    "nine standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
     "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
-    "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`) plus 0-decl root barrel "
-    "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5 plus AF3 Deep-Water "
-    "1-3 in continuous, circuit, and repeated-game spaces: superposition 1/(1-rho) lag & Pareto ablation "
+    "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, "
+    "`ReflectiveEquilibriaAndInduction`) plus 0-decl root barrel "
+    "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water "
+    "1-3, CAB1 continuum alignment bridge, and REI1 embedded reflective equilibria & bounded logical induction: "
+    "superposition 1/(1-rho) lag & Pareto ablation "
     "wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), "
     "continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), "
     "white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, "
@@ -105,21 +107,32 @@ SCOPE = (
     "dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary "
     "(`ccdb_parity_deception_forces_depth_horizon`, "
     "`ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, "
-    "`ccdb_crypto_precommit_plus_full_depth_probe_boundary`), and t-of-n key capture, Byzantine threshold "
+    "`ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold "
     "band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE "
     "(`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, "
-    "`crcg_skin_in_game_rotating_veto_aps_ppe`), and AF2/AF3 x IT12E x spectral-cone continuum alignment bridge "
+    "`crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge "
     "(`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, "
     "`cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, "
     "`cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, "
     "`cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, "
-    "`cab_continuum_bridge_not_entails_unrestricted`). "
+    "`cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / "
+    "stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS "
+    "(`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, "
+    "`rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, "
+    "`rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, "
+    "`rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, "
+    "`rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, "
+    "`rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, "
+    "`rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, "
+    "`rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, "
+    "`rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
     "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
     "against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); "
     "uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early "
-    "cuts, and c >= t or delta < delta* breaks co-governance."
+    "cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, "
+    "reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets."
 )
 
 COMPILER_SUFFIXES = (
@@ -273,6 +286,38 @@ MODULE_SPECS = [
             "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_gate_vs_supermajority_collapse",
             "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_finite_prefix_never_certifies_continuum_bridge",
             "AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuum_bridge_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_joint_cut_preserves_kernel_for_arbitrary_self_mod",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_guard_writable_self_tamper_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_probe_writable_self_decoupling_fiberSplit_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_effector_bypass_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_cut_sharpness",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_beats_bounded_verifier",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_quine_instantiates_lawvere_gap",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_stratified_bounded_soundness_consistent",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_self_improvement_chain_budget_decay_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_zero_overhead_collapses_to_lob_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_two_agent_reflective_oracle_exists",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_eval_auditor_unique_reflective_eq_and_det_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_blind_equilibrium_multiplicity_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_market_regret_le_sqrt",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_modus_ponens_coherence_round_bound",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_negation_coherence_round_bound",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_unbounded_diagonal_trader_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_newcomb_lesion_exact_obs_indistinguishable",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_cdt_edt_fdt_exact_three_way_separation",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_three_irreducible_open_locus_regimes",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_penalizing_open_locus_metacapture_wall",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_double_lock_prefix_and_quine_boundary",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_dynamics_not_entails_normative",
+            "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_master_synthesis",
         }),
     },
     {
@@ -697,10 +742,15 @@ open Lean Elab Command in
     }
 
 
-def run_tampers(force_static_only: bool = False) -> bool:
+def run_tampers(force_static_only: bool = False, extra_lean_path: Path | None = None) -> bool:
     tamper_script = HERE / "test_alignment_deep_frontiers_tampers.py"
     require(tamper_script.exists(), f"Missing tamper suite {tamper_script}")
     env = dict(os.environ)
+    if extra_lean_path is not None:
+        existing_extra = env.get("ADF_EXTRA_LEAN_PATH", "")
+        env["ADF_EXTRA_LEAN_PATH"] = (
+            f"{extra_lean_path}{os.pathsep}{existing_extra}" if existing_extra else str(extra_lean_path)
+        )
     if force_static_only:
         env["EXACT_LEAN"] = "0"
     else:
@@ -826,8 +876,10 @@ def main() -> int:
             total_thms += audit["authored_theorem_count"]
             total_defs += audit["authored_def_and_type_count"]
 
-    check_anti_drift_on_package(lean_files)
-    tampers_ok = False if args.skip_tampers else run_tampers(force_static_only=False)
+        check_anti_drift_on_package(lean_files)
+        tampers_ok = False if args.skip_tampers else run_tampers(
+            force_static_only=False, extra_lean_path=shared_dir
+        )
 
     if args.check_only:
         require(out_path.exists(), f"--check-only requires existing receipt {out_path}")
@@ -852,7 +904,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "AlignmentDeepFrontiers",
         "bridge_module": "AlignmentDeepFrontiers",
-        "row": "AF2+AF3+CAB1",
+        "row": "AF2+AF3+CAB1+REI1",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,
