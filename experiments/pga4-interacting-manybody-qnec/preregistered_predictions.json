@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "study": "PGA4 Track 1: Interacting Many-Body Emergent Metric, Bethe-Ansatz Null-Ray QNEC, Schwinger U(1) Confinement & 2+1D Z2 Gauge Edge-Mode Splitting",
+  "epistemic_note": "Frozen BEFORE running final full sweeps per AGENTS.md Rule 2. All defeated predictions are preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "parameters": {
+    "xxz_ed_check_L": 10,
+    "xxz_primary_L": 32,
+    "xxz_scaling_L": 64,
+    "xxz_deltas": [0.0, 0.5, 1.0, 2.0],
+    "xxz_qnec_deltas": [0.0, 0.5, 1.0],
+    "xxz_chi_primary": 48,
+    "xxz_chi_convergence": 64,
+    "xxz_dmrg_sweeps": 5,
+    "xxz_wp_k0_over_pi": 0.25,
+    "xxz_wp_sigma": 2.5,
+    "xxz_qnec_h_scales": [1, 2, 4],
+    "xxz_tebd_steps": 12,
+    "xxz_continuity_dt": 0.04,
+    "mfi_L": 32,
+    "mfi_chi": 48,
+    "mfi_hx": 1.05,
+    "mfi_hz": 0.5,
+    "tfim_hx": 1.0,
+    "tfim_hz": 0.0,
+    "mfi_wp_k0_over_pi": -0.35,
+    "mfi_wp_sigma": 2.5,
+    "schwinger_ed_Ls": [12, 16],
+    "schwinger_dmrg_L": 32,
+    "schwinger_chi": 48,
+    "schwinger_J": 1.0,
+    "schwinger_mass": 0.05,
+    "schwinger_couplings": [0.0, 0.5, 1.5],
+    "schwinger_quench_t_max": 3.0,
+    "z2_hs": [0.0, 0.2, 0.8],
+    "z2_Jp": 1.0,
+    "metric_i_cut_primary": 1e-5,
+    "metric_i_cut_sweep": [1e-3, 1e-5, 1e-7],
+    "qnec_tol": 1e-3
+  },
+  "predictions": [
+    {
+      "id": "P_MB_XXZ_CONV",
+      "area": "xxz_ed_dmrg_tebd_continuity",
+      "claim": "At L=10 across all Delta in {0.0, 0.5, 1.0, 2.0}, 2-site DMRG matches exact Sz=0 ED ground energy and mid-bond entropy within 1e-8; across L=32 (all Delta) and L=64 (Delta=0.5), TEBD2 satisfies exact 3-site interacting bond energy continuity max|d<h>/dt - (J_E[b-1] - J_E[b])| < 1e-3 and L=64 chi=64 lowers/preserves chi=48 variational ground energy within 1e-10.",
+      "success_criterion": "For all Delta in {0.0, 0.5, 1.0, 2.0}: |E_dmrg - E_ed| < 1e-8 and |S_mid_dmrg - S_mid_ed| < 1e-8 at L=10; continuity max error < 1e-3 at L=32 and L=64 (Delta=0.5); E_dmrg(L=64, chi=64, Delta=0.5) <= E_dmrg(L=64, chi=48, Delta=0.5) + 1e-10.",
+      "defeater": "DMRG/ED discrepancy >= 1e-8, continuity conservation error >= 1e-3, or variational bond convergence violation."
+    },
+    {
+      "id": "P_MB_XXZ_METRIC",
+      "area": "xxz_emergent_mi_metric",
+      "claim": "At L=32 (all Delta) and L=64 (Delta=0.5) with threshold I_cut=1e-5, the critical Luttinger-liquid regime (Delta in {0.0, 0.5, 1.0}) produces connected sparse MI graphs with 0 disconnected pairs, 0.0 triangle violations, and sublinear logarithmic distance scaling corr_log1d > 0.90 and corr_log1d > corr_1d; conversely, entering the gapped Ising-Neel phase at Delta=2.0 strongly suppresses distance-10 MI (< 0.25 * I(Delta=0.5)) and flips the L=32 distance correlation toward linear (corr_1d > corr_log1d) at I_cut=1e-7.",
+      "success_criterion": "At L=32 Delta in {0.0, 0.5, 1.0} and L=64 Delta=0.5 (I_cut=1e-5): disconnected_pairs == 0, triangle_violation_rate == 0.0, corr_log1d > 0.90, and corr_log1d > corr_1d; and at L=32: I(mid, mid+10; Delta=2.0) < 0.25 * I(mid, mid+10; Delta=0.5) with corr_1d(Delta=2.0, I_cut=1e-7) > corr_log1d(Delta=2.0, I_cut=1e-7).",
+      "defeater": "Any critical regime fragments or violates triangle inequalities at I_cut=1e-5, loses logarithmic scaling, or gapped Delta=2.0 fails to suppress long-range MI and switch correlation scaling."
+    },
+    {
+      "id": "P_MB_XXZ_QNEC",
+      "area": "xxz_bethe_spinon_null_ray_qnec",
+      "claim": "Resolving the SW2 L<=10 limitation across L=32 (Delta in {0.0, 0.5, 1.0}) and L=64 (Delta=0.5) with Bethe-ansatz spinon velocity v_s(Delta) = pi*sqrt(1-Delta^2)/(2*arccos(Delta)) (v_s(1)=pi/2) and exact interacting 3-site energy current J_E: a right-moving S^z wavepacket (k0=+0.25*pi, sigma=2.5) exhibits UV h=1 QNEC violations (> 1e-3) from antiferromagnetic dimerization, satisfies vacuum-subtracted Fejer-smeared QNEC at same-sublattice scale h=2 both spatially and along the true spacetime null ray du=2h=4 (max_residual <= 1e-3), and violates QNEC (> 1e-3) against opposite-chirality T_--.",
+      "success_criterion": "For all Delta in {0.0, 0.5, 1.0} at L=32 and Delta=0.5 at L=64: spatial h=1 max_res > 1e-3, spatial h=2 max_res <= 1e-3, spacetime null-ray h=2 (du=4) max_res <= 1e-3, and opposite-chirality h=2 max_res(T_--) > 1e-3.",
+      "defeater": "Nonlinear spinon dispersion, interaction dressing beyond Luttinger-liquid CFT, or finite bond dimension breaks either spatial or spacetime null-ray QNEC (> 1e-3) at h=2 across Delta or L=64."
+    },
+    {
+      "id": "P_MB_MFI_CHAOS",
+      "area": "chaotic_mixed_field_ising_non_saturation",
+      "claim": "At L=32 (chi=48), chaotic gapped Mixed-Field Ising (hx=1.05, hz=0.5) satisfies TEBD2 bond energy continuity (< 1e-3), suppresses long-range mutual information exponentially compared to integrable critical TFIM control (I_MFI(mid, mid+10) < 0.25 * I_TFIM(mid, mid+10)), and under a localized right-moving Z_j wavepacket preserves vacuum-subtracted QNEC along effective causal velocity v_eff=2*hx at h=2 (<= 1e-3) while remaining strictly non-saturated (max_interior(2*pi*<T_++>_h - Delta_h^2 dS) > 0.05) due to nonzero mass gap and non-integrability.",
+      "success_criterion": "At L=32: MFI continuity max error < 1e-3, I_MFI(mid, mid+10) < 0.25 * I_TFIM(mid, mid+10), MFI wavepacket spatial h=2 max_res <= 1e-3, and peak non-saturation slack > 0.05.",
+      "defeater": "Massive non-integrable wavepacket dispersion or massive-field backreaction breaks MFI spatial h=2 QNEC (> 1e-3) or fails MI suppression."
+    },
+    {
+      "id": "P_MB_SCHWINGER_CONFINEMENT",
+      "area": "schwinger_u1_confinement_ed_and_dmrg",
+      "claim": "In 1+1D Lattice Schwinger U(1) across g/J in {0.0, 0.5, 1.5} (J=1.0, m=0.05): L=32 DMRG matches L=12 Q=0 sparse ED to < 1e-10; at both L=16 ED (N=12870) and L=32 DMRG, increasing confinement monotonically opens the mass gap (gap(1.5) > gap(0.5) > gap(0.0) at L=16 ED), suppresses half-chain entanglement (S_half(1.5) < S_half(0.5) < S_half(0.0)), and suppresses distance-10 MI at L=32 (< 0.10 * I(g=0)); under exact Krylov expmv evolution on L=16 ED of a neutral dipole quench, strong confinement (g/J=1.5) suppresses energy-packet variance at t=3.0 (< 0.5 * variance(g=0)).",
+      "success_criterion": "|E_dmrg(L=12, g=0.5) - E_ed(L=12, g=0.5)| < 1e-10; gap(L=16): g=1.5 > g=0.5 > g=0.0; S_half(L=32): g=1.5 < g=0.5 < g=0.0; I(mid,mid+10; L=32, g=1.5) < 0.10 * I(mid,mid+10; L=32, g=0.0); L=16 quench sigma_E^2(t=3.0; g=1.5) < 0.5 * sigma_E^2(t=3.0; g=0.0).",
+      "defeater": "Any non-monotonicity in gap, entanglement, or confinement variance suppression."
+    },
+    {
+      "id": "P_MB_Z2_TOPOLOGICAL",
+      "area": "z2_2plus1d_topological_to_confined_transition",
+      "claim": "In 2+1D Z2 lattice gauge theory across h in {0.0, 0.2, 0.8} (3x3 planar 512-state dual ED and 2x3 torus 128-state Gauss-reduced ED): at h=0.0, the 2x3 torus exhibits exact 4-fold topological ground-state degeneracy (E3 - E0 < 1e-10, excited gap E4 - E0 > 3.5), which splits slightly at h=0.2 < h_c (E1 - E0 < 0.05) and opens into a non-degenerate gapped confined phase at h=0.8 > h_c (E1 - E0 > 1.0); simultaneously, the 3x3 planar 2x2 Wilson loop <W_2x2> drops monotonically across confinement (> 0.99 at h=0 -> > 0.65 at h=0.2 -> < 0.05 at h=0.8).",
+      "success_criterion": "2x3 torus: (E3 - E0)(h=0) < 1e-10, (E4 - E0)(h=0) > 3.5, (E1 - E0)(h=0.2) < 0.05, (E1 - E0)(h=0.8) > 1.0; 3x3 planar: <W_2x2>(h=0) > 0.99, <W_2x2>(h=0.2) > 0.65, <W_2x2>(h=0.8) < 0.05.",
+      "defeater": "Topological degeneracy breakdown, wrong gap ordering across h_c, or failure of planar Wilson loop decay."
+    },
+    {
+      "id": "P_MB_Z2_EDGE_SPLIT",
+      "area": "z2_gauge_edge_mode_center_fiber_split",
+      "claim": "On the 2x3 Z2 torus embedded in the full 2^12=4096 link Hilbert space partitioned into a 6-link cylinder plaquette strip A, the Soni-Trivedi electric-center decomposition S_ext(A) == H_edge(p_bdry) + S_distill(A) holds to < 1e-10 across all h in {0.0, 0.2, 0.8}; across the confinement transition, classical boundary edge-mode Shannon entropy H_edge remains large in the deconfined phase (> 1.0 at h=0, 0.2) and retains quantum distillable entanglement (S_distill(0.2) > 0.5), whereas confinement collapses distillable entanglement (S_distill(0.8) < 0.2 * S_distill(0.2)), witnessing the gauge-center FiberSplit.",
+      "success_criterion": "|S_ext - (H_edge + S_distill)| < 1e-10 for all h in {0.0, 0.2, 0.8}; H_edge(0.0) > 1.0, H_edge(0.2) > 1.0, S_distill(0.2) > 0.5, and S_distill(0.8) < 0.2 * S_distill(0.2).",
+      "defeater": "Identity deviation >= 1e-10, or failure of distillable entanglement collapse under electric confinement."
+    }
+  ]
+}
