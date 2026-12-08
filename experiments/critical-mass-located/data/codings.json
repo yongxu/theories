@@ -1,0 +1,281 @@
+{
+  "layout": "cmt-codings-1",
+  "games": [
+    {
+      "game_id": "dv_o1chn7_g1",
+      "study_id": "dv_o1chn7",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 115,
+            "SH": 69,
+            "HS": 87,
+            "HH": 100
+          },
+          "status_quo": "Brown",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 0,
+            "SH": 0,
+            "HS": 0,
+            "HH": 0
+          },
+          "status_quo": "H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        }
+      }
+    },
+    {
+      "game_id": "dv_o1chn7_g2",
+      "study_id": "dv_o1chn7",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 115,
+            "SH": 69,
+            "HS": 87,
+            "HH": 100
+          },
+          "status_quo": "Brown",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": false,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 28,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 0,
+            "SH": 0,
+            "HS": 0,
+            "HH": 0
+          },
+          "status_quo": "H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": false,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        }
+      }
+    },
+    {
+      "game_id": "dv_o1chn7_g3",
+      "study_id": "dv_o1chn7",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 115,
+            "SH": 69,
+            "HS": 87,
+            "HH": 100
+          },
+          "status_quo": "Dirty",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 0,
+            "SH": 0,
+            "HS": 0,
+            "HH": 0
+          },
+          "status_quo": "H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": false,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        }
+      }
+    },
+    {
+      "game_id": "dv_o1chn7_g4",
+      "study_id": "dv_o1chn7",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 115,
+            "SH": 69,
+            "HS": 87,
+            "HH": 100
+          },
+          "status_quo": "Dirty",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": false,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 28,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 0,
+            "SH": 0,
+            "HS": 0,
+            "HH": 0
+          },
+          "status_quo": "H is staying in the initial stable status-quo network; the provided excerpt does not report numeric payoffs.",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": false,
+          "feedback_own_payoff": true,
+          "independent_groups": true,
+          "group_size": 3,
+          "rounds": 7,
+          "shift_of": null
+        }
+      }
+    },
+    {
+      "game_id": "osf_r97g5_g1",
+      "study_id": "osf_r97g5",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 200.0,
+            "SH": 0.0,
+            "HS": 100.0,
+            "HH": 100.0
+          },
+          "status_quo": "Option B",
+          "matching": "fixed partners",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": false,
+          "independent_groups": true,
+          "group_size": 2,
+          "rounds": 1,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 200,
+            "SH": 0,
+            "HS": 100,
+            "HH": 100
+          },
+          "status_quo": "Option B: the safe action that yields 100 points regardless of the partner's choice.",
+          "matching": "random pairs",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": false,
+          "independent_groups": true,
+          "group_size": 2,
+          "rounds": 1,
+          "shift_of": null
+        }
+      }
+    },
+    {
+      "game_id": "dv_8ligq5_g1",
+      "study_id": "dv_8ligq5",
+      "codings": {
+        "A": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 100,
+            "SH": 0,
+            "HS": 50,
+            "HH": 50
+          },
+          "status_quo": "Yellow",
+          "matching": "random pairs",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": false,
+          "independent_groups": true,
+          "group_size": 2,
+          "rounds": 1,
+          "shift_of": null
+        },
+        "B": {
+          "two_actions_symmetric": true,
+          "payoff": {
+            "SS": 100,
+            "SH": 0,
+            "HS": 50,
+            "HH": 50
+          },
+          "status_quo": "Yellow: guaranteed payoff of 50 tokens regardless of counterpart's choice",
+          "matching": "random pairs",
+          "constant_parameters": true,
+          "committed_members": false,
+          "communication": false,
+          "first_game_of_group": true,
+          "feedback_own_payoff": false,
+          "independent_groups": true,
+          "group_size": 2,
+          "rounds": 1,
+          "shift_of": null
+        }
+      }
+    }
+  ]
+}
