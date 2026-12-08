@@ -67,21 +67,20 @@ theorem stageShift_fixes_top (n : Nat) : stageShift n n = n :=
   congrArg (fun b => match b with | true => n + 1 | false => n) (natBlt_irrefl n)
 
 /-- Witness of a non-empty proper forward-invariant subset inside finite stage `0..n`. -/
-structure NsbStageInvariantWitness (n : Nat) : Prop where
-  subset : Nat → Prop
-  hasMember : ∃ k, k ≤ n ∧ subset k
-  avoidsMember : ∃ k, k ≤ n ∧ ¬ subset k
-  forwardInv : ∀ k, subset k → subset (stageShift n k)
+structure NsbStageInvariantWitness (n : Nat) (S : Nat → Prop) : Prop where
+  hasMember : ∃ k, k ≤ n ∧ S k
+  avoidsMember : ∃ k, k ≤ n ∧ ¬ S k
+  forwardInv : ∀ k, S k → S (stageShift n k)
 
 /-- **Every Finite Stage Has a Non-Empty Proper Invariant Subset (`nsb_finite_stage_has_nontrivial_invariant`, `0` axioms):**
 Inside finite window `0..n` for `n ≥ 1`, singleton `{ n }` is non-empty, avoids `0 ≤ n`,
 and is forward-invariant under `stageShift n`. -/
 theorem nsb_finite_stage_has_nontrivial_invariant (n : Nat) (hn : 1 ≤ n) :
-    NsbStageInvariantWitness n :=
+    ∃ S : Nat → Prop, NsbStageInvariantWitness n S :=
   ⟨fun k => k = n,
-   ⟨n, Nat.le_refl n, rfl⟩,
-   ⟨0, Nat.zero_le n, fun h => Nat.ne_of_lt hn h⟩,
-   fun _ hk => hk ▸ stageShift_fixes_top n⟩
+   ⟨⟨n, Nat.le_refl n, rfl⟩,
+    ⟨0, Nat.zero_le n, fun h => Nat.ne_of_lt hn h⟩,
+    fun _ hk => hk ▸ stageShift_fixes_top n⟩⟩
 
 /-- Constructive two-sided discrete chain `⋯ ↔ neg 1 ↔ neg 0 ↔ pos 0 ↔ pos 1 ↔ ⋯` (`0` axioms). -/
 inductive BilateralIdx : Type

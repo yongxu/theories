@@ -6,26 +6,30 @@
   },
   "contract_count": 20,
   "counts": {
-    "def": 33,
-    "theorem": 59,
-    "total": 102,
-    "type": 10
+    "def": 38,
+    "theorem": 60,
+    "total": 116,
+    "type": 18
   },
   "modules": {
     "NativeStructuralBridges": {
       "authored": {
+        "NativeStructuralBridges.NsbSixPillarBundle": {
+          "axioms": [],
+          "kind": "structure"
+        },
         "NativeStructuralBridges.nsb_all_six_native_structural_pillars": {
           "axioms": [],
           "kind": "theorem"
         },
-        "NativeStructuralBridges.nsb_dual_firewall_guard": {
+        "NativeStructuralBridges.nsb_dual_nonentailment_guard": {
           "axioms": [],
           "kind": "theorem"
         }
       },
       "authored_def_count": 0,
       "authored_theorem_count": 2,
-      "authored_type_count": 0,
+      "authored_type_count": 1,
       "file": "native-structural-bridges/NativeStructuralBridges.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -44,7 +48,7 @@
         "NativeStructuralBridges.LocalityAndComplexityFirewalls",
         "NativeStructuralBridges.LimitSubspaceAndTruncation"
       ],
-      "sha256": "1b1101ddfa4edbdb1866a684699dca8538215e672f7e52743d372b2c9b25309e",
+      "sha256": "d608c91089e625aa03b1461526eb8a442165fb3dde057b987d8b6aec0c2b4847",
       "union_axioms": []
     },
     "NativeStructuralBridges.ConeCompositionObstruction": {
@@ -54,6 +58,10 @@
           "kind": "structure"
         },
         "NativeStructuralBridges.ConeCompositionObstruction.MarginState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "NativeStructuralBridges.ConeCompositionObstruction.NsbRelaxedSquareCountermodel": {
           "axioms": [],
           "kind": "structure"
         },
@@ -108,7 +116,7 @@
       },
       "authored_def_count": 5,
       "authored_theorem_count": 6,
-      "authored_type_count": 3,
+      "authored_type_count": 4,
       "file": "native-structural-bridges/NativeStructuralBridges/ConeCompositionObstruction.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -117,7 +125,7 @@
         "Becoming.Kernel.Modal",
         "Becoming.Kernel.FiniteCounting"
       ],
-      "sha256": "8129ecf33f6ed3c62a92a379ca4c7079a33a5d5030c1d947c60116291531c309",
+      "sha256": "18276e38da5e1346066804e35eac606062d0b03922b07737344f944429437cb7",
       "union_axioms": []
     },
     "NativeStructuralBridges.CyclicPermanence": {
@@ -195,6 +203,10 @@
           "axioms": [],
           "kind": "inductive"
         },
+        "NativeStructuralBridges.LimitSubspaceAndTruncation.NsbStageInvariantWitness": {
+          "axioms": [],
+          "kind": "structure"
+        },
         "NativeStructuralBridges.LimitSubspaceAndTruncation.TruncationState": {
           "axioms": [],
           "kind": "structure"
@@ -234,7 +246,7 @@
       },
       "authored_def_count": 6,
       "authored_theorem_count": 11,
-      "authored_type_count": 2,
+      "authored_type_count": 3,
       "file": "native-structural-bridges/NativeStructuralBridges/LimitSubspaceAndTruncation.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -243,7 +255,7 @@
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "b2b2dd53d8db8cc35b3408811e35647b1c3815ef2203d37bb347dcd8b5fe6bf3",
+      "sha256": "32cd58b60f50f107e0914ae9df5b35fd6aa71b28e55448c455b2e447f4effda6",
       "union_axioms": []
     },
     "NativeStructuralBridges.LocalityAndComplexityFirewalls": {
@@ -251,6 +263,18 @@
         "NativeStructuralBridges.LocalityAndComplexityFirewalls.DependsOnlyOn": {
           "axioms": [],
           "kind": "def"
+        },
+        "NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbArithSeparationModel": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbShallowParityModel": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "NativeStructuralBridges.LocalityAndComplexityFirewalls.NsbSubexpSatModel": {
+          "axioms": [],
+          "kind": "structure"
         },
         "NativeStructuralBridges.LocalityAndComplexityFirewalls.arithVpNeVnpLaw": {
           "axioms": [],
@@ -317,9 +341,9 @@
           "kind": "def"
         }
       },
-      "authored_def_count": 9,
-      "authored_theorem_count": 20,
-      "authored_type_count": 0,
+      "authored_def_count": 13,
+      "authored_theorem_count": 21,
+      "authored_type_count": 3,
       "file": "native-structural-bridges/NativeStructuralBridges/LocalityAndComplexityFirewalls.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -328,11 +352,15 @@
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "c798c624704a9954bc456b2000bd4aff4b0f9199f407d346dc3049ffcb0aaede",
+      "sha256": "bad2443ee29ccf72a093c29b56f96f2810c75a40d15f99e7d30f1f0d60a4d1be",
       "union_axioms": []
     },
     "NativeStructuralBridges.MemorySampleFunnel": {
       "authored": {
+        "NativeStructuralBridges.MemorySampleFunnel.NsbMemoryQuotientObstruction": {
+          "axioms": [],
+          "kind": "structure"
+        },
         "NativeStructuralBridges.MemorySampleFunnel.bitStreamComponent": {
           "axioms": [],
           "kind": "def"
@@ -372,7 +400,7 @@
       },
       "authored_def_count": 2,
       "authored_theorem_count": 8,
-      "authored_type_count": 0,
+      "authored_type_count": 1,
       "file": "native-structural-bridges/NativeStructuralBridges/MemorySampleFunnel.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -383,11 +411,15 @@
         "Becoming.Kernel.FiniteCounting",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "84d4f0441bbf612c619452103b7259c6465a044e5e3fe140ab6e82d2ecdd0730",
+      "sha256": "76a9582970d74a783334fd01c2cf8aedd71261d20bf2cdd1262f587341ccd353",
       "union_axioms": []
     },
     "NativeStructuralBridges.SwitchingAndNonuniqueness": {
       "authored": {
+        "NativeStructuralBridges.SwitchingAndNonuniqueness.AdmissibleConservedRun": {
+          "axioms": [],
+          "kind": "def"
+        },
         "NativeStructuralBridges.SwitchingAndNonuniqueness.BranchState": {
           "axioms": [],
           "kind": "inductive"
@@ -399,6 +431,10 @@
         "NativeStructuralBridges.SwitchingAndNonuniqueness.HasPastFutureSwitching": {
           "axioms": [],
           "kind": "def"
+        },
+        "NativeStructuralBridges.SwitchingAndNonuniqueness.NsbDivergentConservedRuns": {
+          "axioms": [],
+          "kind": "structure"
         },
         "NativeStructuralBridges.SwitchingAndNonuniqueness.SysConjugacy": {
           "axioms": [],
@@ -449,9 +485,9 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 7,
+      "authored_def_count": 8,
       "authored_theorem_count": 5,
-      "authored_type_count": 3,
+      "authored_type_count": 4,
       "file": "native-structural-bridges/NativeStructuralBridges/SwitchingAndNonuniqueness.lean",
       "header_imports": [
         "Becoming.Prelude",
@@ -461,7 +497,7 @@
         "Becoming.Kernel.DissipativeOpen",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "56eeffc9e79762eee9d2b35ade579ff03f49cd50fda039df36f14fc650b04b4e",
+      "sha256": "e6312cfb509fc2827479dcad69380c33749593088460b7c003f373eb055e172a",
       "union_axioms": []
     }
   },
@@ -479,13 +515,13 @@
     "NativeStructuralBridges.SwitchingAndNonuniqueness": "native-structural-bridges/NativeStructuralBridges/SwitchingAndNonuniqueness.lean"
   },
   "source_sha256": {
-    "NativeStructuralBridges": "1b1101ddfa4edbdb1866a684699dca8538215e672f7e52743d372b2c9b25309e",
-    "NativeStructuralBridges.ConeCompositionObstruction": "8129ecf33f6ed3c62a92a379ca4c7079a33a5d5030c1d947c60116291531c309",
+    "NativeStructuralBridges": "d608c91089e625aa03b1461526eb8a442165fb3dde057b987d8b6aec0c2b4847",
+    "NativeStructuralBridges.ConeCompositionObstruction": "18276e38da5e1346066804e35eac606062d0b03922b07737344f944429437cb7",
     "NativeStructuralBridges.CyclicPermanence": "85884aa7c561446a46c5be9d2410c5f84788c86921442dcf2280ae8987896370",
-    "NativeStructuralBridges.LimitSubspaceAndTruncation": "b2b2dd53d8db8cc35b3408811e35647b1c3815ef2203d37bb347dcd8b5fe6bf3",
-    "NativeStructuralBridges.LocalityAndComplexityFirewalls": "c798c624704a9954bc456b2000bd4aff4b0f9199f407d346dc3049ffcb0aaede",
-    "NativeStructuralBridges.MemorySampleFunnel": "84d4f0441bbf612c619452103b7259c6465a044e5e3fe140ab6e82d2ecdd0730",
-    "NativeStructuralBridges.SwitchingAndNonuniqueness": "56eeffc9e79762eee9d2b35ade579ff03f49cd50fda039df36f14fc650b04b4e"
+    "NativeStructuralBridges.LimitSubspaceAndTruncation": "32cd58b60f50f107e0914ae9df5b35fd6aa71b28e55448c455b2e447f4effda6",
+    "NativeStructuralBridges.LocalityAndComplexityFirewalls": "bad2443ee29ccf72a093c29b56f96f2810c75a40d15f99e7d30f1f0d60a4d1be",
+    "NativeStructuralBridges.MemorySampleFunnel": "76a9582970d74a783334fd01c2cf8aedd71261d20bf2cdd1262f587341ccd353",
+    "NativeStructuralBridges.SwitchingAndNonuniqueness": "e6312cfb509fc2827479dcad69380c33749593088460b7c003f373eb055e172a"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -502,7 +538,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T195846.079344Z",
+  "utc": "20261208T202221.656409Z",
   "zero_axiom_modules": [
     "NativeStructuralBridges.MemorySampleFunnel",
     "NativeStructuralBridges.CyclicPermanence",

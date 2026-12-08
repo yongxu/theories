@@ -13,8 +13,8 @@ Rather than vendoring incompatible upstream `Mathlib` / Lean `v4.33`–`v4.34` p
 ## Key Deliverables
 
 - Lean package: `experiments/integrated-correction/general-framework/generative-basis/lean/native-structural-bridges/`:
-  - `NativeStructuralBridges.lean` + 6 focused submodules (`MemorySampleFunnel`, `CyclicPermanence`, `SwitchingAndNonuniqueness`, `ConeCompositionObstruction`, `LocalityAndComplexityFirewalls`, `LimitSubspaceAndTruncation`) — `59` theorems, `33` defs, `10` types (`102` decls), 100% `#print axioms = []`
+  - `NativeStructuralBridges.lean` + 6 focused submodules (`MemorySampleFunnel`, `CyclicPermanence`, `SwitchingAndNonuniqueness`, `ConeCompositionObstruction`, `LocalityAndComplexityFirewalls`, `LimitSubspaceAndTruncation`) — `60` theorems, `38` defs, `18` types (`116` decls), 100% `#print axioms = []`
   - `Challenge.lean.template` (Palomar-style `20`-contract template)
-  - `check_native_structural_bridges.py`, `test_native_structural_bridges_tampers.py` (`positive_control` + `5/5` tamper rejections), `native-structural-bridges-verification.json` (`receipt_sha256: 7d932a8b5cafe34d7b4ebfd17e5025145c3c70bc6bb03fa4c43e5779541a1705`), `README.md`
+  - `check_native_structural_bridges.py`, `test_native_structural_bridges_tampers.py` (`positive_control` + `5/5` tamper rejections), `native-structural-bridges-verification.json` (`receipt_sha256: d4a93f6ea0b7bac11cb48a2900ea48355091f997189d16570ce9ca45c29a8413`), `README.md`
 - Bilingual topic synthesis: `theories/becoming/topics/NATIVE-STRUCTURAL-BRIDGES{.zh}.md`
 - Workboard row: `_process/board/rows/AFP2.md` (`order: 339`, wiring 3 Lean manifest hotspots deferred to `HC1`)
