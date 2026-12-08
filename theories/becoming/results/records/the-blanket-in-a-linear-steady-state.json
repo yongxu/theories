@@ -472,12 +472,18 @@
       "role": "receipt",
       "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
+      "role": "receipt",
+      "sha256": "52c523db752c1cfa12492287af07101a0f59cc184865d74d22f0a2a6af99089d",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "sha256_pointer": "/source_sha256/LinearBlankets",
       "success_pointer": "/status",
       "success_value": "passed"

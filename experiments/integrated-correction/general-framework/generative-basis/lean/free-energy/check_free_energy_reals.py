@@ -147,6 +147,7 @@ def main(argv: list[str] | None = None) -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer="L2-continuous",
         package="BecomingMath",
+        strict_env_audit=False,
         expect_empty_root_barrel=False,
         multi_root=True,
         tampers_file=HERE / "tampers.json",

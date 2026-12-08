@@ -214,12 +214,18 @@
         "Becoming.RobustInternalModel.resonant_plant_wall",
         "Becoming.RobustInternalModel.unreachable_output_wall"
       ]
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
+      "role": "receipt",
+      "sha256": "19455c264322bc25f18f915a2a7e5d6baaebd3faea073c02bfebfef46035ed0b",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "sha256_pointer": "/source_sha256/RobustInternalModel",
       "success_pointer": "/status",
       "success_value": "passed"

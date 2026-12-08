@@ -363,7 +363,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "role": "integration",
-      "sha256": "4e41ced6a459540e2f205968e2d7d53313249141cd6aae8a33cae3233ba1915c"
+      "sha256": "363676cf82c206150f4cf929178a7ba3cc9ed0a5a1998c051722123885825d63"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -395,12 +395,18 @@
       "role": "receipt",
       "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
       "declarations": []
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
+      "role": "receipt",
+      "sha256": "52c523db752c1cfa12492287af07101a0f59cc184865d74d22f0a2a6af99089d",
+      "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/cells-under-noise-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "sha256_pointer": "/source_sha256/CellsUnderNoise",
       "success_pointer": "/status",
       "success_value": "passed"

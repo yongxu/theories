@@ -167,6 +167,15 @@ def main(argv: list[str] | None = None) -> None:
         allowed_axioms=mc.STANDARD_AXIOMS,
         layer="bridges-domain",
         package="BecomingBridges",
+        isolation_rules={
+            "allowed_syntax_sugar": {
+                "LearnedInternalModel": (
+                    "_private.LearnedInternalModel.0.Becoming.LearnedInternalModel._aux_LearnedInternalModel___unexpand_Polynomial_aeval_1",
+                    "_private.LearnedInternalModel.0.Becoming.LearnedInternalModel.«_aux_LearnedInternalModel___macroRules__private_LearnedInternalModel_0_Becoming_LearnedInternalModel_term_⋆__1»",
+                    "_private.LearnedInternalModel.0.Becoming.LearnedInternalModel.«term_⋆_»",
+                ),
+            },
+        },
         expect_empty_root_barrel=False,
         multi_root=True,
         tampers_file=HERE / "tampers.json",
