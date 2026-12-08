@@ -288,7 +288,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "12b1531053c54fea4d6d14e4eff8b0c3e620484c42073b5dabe7f1e564f442c6",
+      "sha256": "adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896",
       "declarations": []
     },
     {
@@ -314,7 +314,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "842b7e468f87e5a86b20e643814ec12aa7a16bd0d5339509d2376a956f76a4d8"
+      "sha256": "dc7670c3cfc0b0ab5a789533e40317eb3e980c6ce4f2ddb12b12282f75d9812b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

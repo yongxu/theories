@@ -178,7 +178,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/check_observational_channels.py",
       "role": "integration",
-      "sha256": "d9851b08e64e6b01949567d6842594dc6d9be2c7619339294af65939582c29c6"
+      "sha256": "9b2f69c9fdff78cd862fca5b2cfdd3deac6d83317ed9e9984129e9f31e4f2093"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/development/lean-unification-u6-2026-11-24/NOTE.md",
@@ -253,7 +253,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/observational-channels-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "842b7e468f87e5a86b20e643814ec12aa7a16bd0d5339509d2376a956f76a4d8"
+      "sha256": "dc7670c3cfc0b0ab5a789533e40317eb3e980c6ce4f2ddb12b12282f75d9812b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/probability-core/probability-core-verification.json",

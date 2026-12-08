@@ -153,12 +153,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/representation/representation-verification.json",
       "role": "receipt",
-      "sha256": "12b1531053c54fea4d6d14e4eff8b0c3e620484c42073b5dabe7f1e564f442c6"
+      "sha256": "adc29bfc78ec372dcacb59b92faa9469fe5e3f1a05c5198dbe26ac032ed69896"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
-      "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
+      "sha256": "8b634dc0362b9c0ecaf0a2cb618658eb9961d92bcbe300bca6449523dbcd3f63"
     },
     {
       "path": "theories/becoming/history/THE-THEORY-OF-BECOMING.md",

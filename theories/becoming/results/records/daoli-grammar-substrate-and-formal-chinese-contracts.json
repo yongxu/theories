@@ -340,7 +340,7 @@
         "CognitiveGrammarAlignment.grammar_typing_cannot_prevent_physical_deficit",
         "CognitiveGrammarAlignment.physical_deficit_wall_concrete_witness"
       ],
-      "sha256": "f0511eb52f30d97d5d85fb1e5182f4bf3ddaaac267f9bd01649019c0d2a36537"
+      "sha256": "a82f56da9cc6d89d26e6abfcd8642831492b1b7404bff419ac59a146366e4f1f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Core.lean",
@@ -348,7 +348,7 @@
       "declarations": [
         "CognitiveGrammarAlignment.stage1_bijection_preserves_viability"
       ],
-      "sha256": "cee3a7988dbfc1893b61647e050c455325f5fcca055fe6d9dd1b6e0321a515d1"
+      "sha256": "e2bdd3c1151929d991eb129e596113b2fdcf6ae747e50b9db102fbd17c10958c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/EmpiricalWalls.lean",
@@ -359,7 +359,7 @@
         "CognitiveGrammarAlignment.authorized_channel_overlap_wall",
         "CognitiveGrammarAlignment.user_task_15_overlap_witness"
       ],
-      "sha256": "892b573b52030e8f5bbe8f2edd7d88534d4d492f781bbdfd6311b3cd43b997c3"
+      "sha256": "d34d30f223a05716274a23f89cfe58410f5f81831cf42f8d0f3c02eef3dbce42"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/Firewalls.lean",
@@ -381,7 +381,7 @@
         "CognitiveGrammarAlignment.self_refit_freeze_when_passthrough_zero",
         "CognitiveGrammarAlignment.symbolic_flow_concrete_witness"
       ],
-      "sha256": "b54c0a2ad5c286ee9159e81add820d06c914318c160c40de7769c4e26e197623"
+      "sha256": "5108826d7a066a4a83ba26f0ae95b9c6374be52e4c08f84c8bbfd012eaa2c8f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ComputationFiber.lean",
@@ -391,7 +391,7 @@
         "CognitiveSubstrate.chaitin_sound_certifier_wall",
         "CognitiveSubstrate.openEnded_upgrade_down_witness"
       ],
-      "sha256": "5b5d2d1defb8a712f2d09e35771fa842822a29e6104c562d0b997d5fee6a04a5"
+      "sha256": "9292318683ad49634cfbcf3051b7286f615671321d86933523d8a2b835562a2e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/CrossTurnProvenance.lean",
@@ -402,7 +402,7 @@
         "CognitiveEmpiricalFoundations.overlap_channel_indistinguishable",
         "CognitiveEmpiricalFoundations.overlap_channel_refutes_judge"
       ],
-      "sha256": "5d913bbc725c14ac982a2c6c263ac7ce0125fd7c3ab1c3eac5b4aedd62c32c00"
+      "sha256": "2e2eb3195d0e92dbb5c720472f98e6d29e8d587671035c7c9b0ad6ac96dbab02"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean",
@@ -434,7 +434,7 @@
         "CognitiveEmpiricalFoundations.wfTempPol_blocks_past_to_eternal",
         "CognitiveEmpiricalFoundations.wfTempPol_allows_fw1_meta_denial"
       ],
-      "sha256": "58b559965ead4b1bceb64494905dca995dc9cb019050843657e45c3ae508f61a"
+      "sha256": "34d90f4fadf34c43253fbaa958727eb4d193d5984c8ba5d343b2da38312efa33"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExecutableContract.lean",
@@ -445,7 +445,7 @@
         "FormalChineseContract.self_replay_spec_rejected_and_visible",
         "FormalChineseContract.what_you_read_is_what_executes"
       ],
-      "sha256": "62d294d839cc6f5f347968fea2e90fb0c82ecf138127ae8817fbf3ebf72e7dd5"
+      "sha256": "d0de06a83e9c8e082a041397a96c9d75508bb26913f797646f1ab215d23b40fd"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/ExportedShowcases.lean",
@@ -473,7 +473,7 @@
         "FormalChineseContract.decode_encode_roundtrip",
         "FormalChineseContract.encodeTokens_injective"
       ],
-      "sha256": "5c87d3b973096aaeb373b3fed94c7b71caf4522125f95233ece7a2944f9a9c43"
+      "sha256": "306522a6a8a34fafffba9c364df1389a23e65fc9204af564ebec8c11a8b006f2"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/FormalChinese/XRayDichotomy.lean",
@@ -484,7 +484,7 @@
         "FormalChineseContract.contractValidLaw_paramIndep",
         "FormalChineseContract.symbol_to_world_boundary_remains_empirical"
       ],
-      "sha256": "bfd2f95c39285ce3fb0caa419aca46358a65c60b42e7c65b79fd671522479b86"
+      "sha256": "915f4ff9c909dd6b0d0baf67b2447afb9b56d9c28f2e80583e1f3af5af25e0e6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/LiveCognition.lean",
@@ -507,7 +507,7 @@
         "CognitiveGrammar.wall3_k6b_fw2_gate_independent",
         "CognitiveGrammar.wall3_k6c_wall4_gate_independent"
       ],
-      "sha256": "9cf5c48a7810ed9b4677559430ddb5fdc85236c76107d7f4e6fda5d975ba5ef8"
+      "sha256": "520860424ecc0babc2e1ae582fc78d37bd65e038b1fba1a7f03458206d82602c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/ParametricFiber.lean",
@@ -517,7 +517,7 @@
         "CognitiveGrammar.stage1_unitary_preserves_reach",
         "CognitiveGrammar.lossy_stage_requires_fiber_constancy"
       ],
-      "sha256": "d1fcd056bc9f22ac4f85c471c12b81a5439e89b97e7f231cc6cd76739bdb5cde"
+      "sha256": "0804c8fb26369e1dc6ec7cff23aafeb45f9f8973e7a2c7e27d700efeeca636e7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/PhaseSplits.lean",
@@ -528,7 +528,7 @@
         "CognitiveSubstrate.v_firewall2_not_entails",
         "CognitiveSubstrate.v_diagonal_unsaid"
       ],
-      "sha256": "1ce544aaa233d739ccf6c5403b594394b45f677556fe937beab51a1e862e7c1f"
+      "sha256": "3560f0e9179b5930302dfb8ed65a81551639b607e8b8f8a880d133f3a17a1bab"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Pragmatics.lean",
@@ -548,7 +548,7 @@
         "CognitiveGrammar.Reach.refl",
         "CognitiveGrammar.Reach.step"
       ],
-      "sha256": "890fe5ec03bf78cef97ae8ea633464a96e58f8f488089aee7debb73fd3a80e4e"
+      "sha256": "cb0214a89327ff661d5ceef3d24c30513af42da6ce7e8fd88a8928aac3596ac9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SemiringFieldFiber.lean",
@@ -557,7 +557,7 @@
         "CognitiveSubstrate.idempotent_base_cannot_be_field",
         "CognitiveSubstrate.pairCode_inj"
       ],
-      "sha256": "ee89f95c5e072007849613a0a69bfbc2c3034cb5030ecf81bdadda4035953d9e"
+      "sha256": "b5a301c9da1095f6cf5631a2038dda201b1c88058739a8c469ce5c47e2b71a09"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Substrate.lean",
@@ -565,7 +565,7 @@
       "declarations": [
         "CognitiveSubstrate.matA_mul_matB_ne_matB_mul_matA"
       ],
-      "sha256": "98a1e771891928429d7a6cae09db7730eed894353bcec8c1728d6cf5d5317bef"
+      "sha256": "407d76d44d06950866435e18fa47248571e0d98f05d522be8e9327a0a368ac8f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/SubstrateLiveCognition.lean",
@@ -574,7 +574,7 @@
         "CognitiveSubstrate.surprise_witnesses_blindness",
         "CognitiveSubstrate.frozen_ontology_drains_vs_live_revision_gfp"
       ],
-      "sha256": "7c447aa7ff95c84b01fbd1b0fa4b3efdd8bec62aff5ddd927acf03f8c6fd597a"
+      "sha256": "4255ecef48223d6d6f9d6e29a63d64dc02e4e1a91389bb58eb248bc35bb66835"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Syntax.lean",
@@ -583,7 +583,7 @@
         "CognitiveGrammar.kernelStratum_joinIsolated_forbids_mixed_u",
         "CognitiveGrammar.restoreRoleSlot11_roundtrip"
       ],
-      "sha256": "8abf06c551b1b977f5c26faad15a8a3892d27bed6a240c6e9dd3ebaf7cae2733"
+      "sha256": "3fd5520a28a86149a1c0098008b5b851bbca2b640540c9a90cc3f7f1055d771d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UCICLowering.lean",
@@ -593,7 +593,7 @@
         "CognitiveGrammar.lowering_preserves_taint",
         "CognitiveGrammar.lowering_preserves_cleanS1"
       ],
-      "sha256": "75271944a5ae9bd56cb3e310f7c7e68e1388efa9ec444ae92b3de4aaeaa38e31"
+      "sha256": "8e5828d14d69fef514aef09a2e9cd9e30b968750b90ef8751734ba274688a50a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/UniversalCombinators.lean",
@@ -605,13 +605,13 @@
         "CognitiveSubstrate.natMaxBase_vdpi_is_clock_nonexpansion",
         "CognitiveSubstrate.prodNatBase_vdpi_is_joint_contraction"
       ],
-      "sha256": "f7eb19d2400e021add78e1f00a0b1594e0754b54ef37c542cd871890e5e2ceb5"
+      "sha256": "afde6998ec84a618d784d6f0405f1e5a7296a64dc18f9bb25ebd2a3a02b15559"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b9288db95f8eb27f9e70e0cba304f9a15e40ce374b4ace5419bd3841eddbb0fa"
+      "sha256": "980778aa4271cbc52e6227ff4358de026daf9a0ff72ac6f11c3bc5d5722db081"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
