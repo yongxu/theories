@@ -1,0 +1,88 @@
+引 素序;
+
+-- 存耗简篇（WEN8 Zero-Noise Showcase: Becoming.Kernel.DissipativeOpen & Modal.Gfp）
+-- 复用 `素序.wen` 的 `Prod`/`Exists`/`Le` 与算术引理，无显式宇宙下标。
+
+境 {S : Type u} 曰 {
+  定 MonotoneOp (F : (S 则 命) 则 (S 则 命)) : 命 曰
+    凡 (P Q : S 则 命), (凡 (x : S), P x 则 Q x) 则 (凡 (x : S), F P x 则 F Q x)。
+
+  定 PostFixed (F : (S 则 命) 则 (S 则 命)) (P : S 则 命) : 命 曰
+    凡 (x : S), P x 则 F P x。
+
+  定 Gfp (F : (S 则 命) 则 (S 则 命)) (x : S) : 命 曰
+    Exists (函 (P : S 则 命) => PostFixed F P 而 P x)。
+
+  律 gfp_greatest (F : (S 则 命) 则 (S 则 命)) (P : S 则 命)
+      (hp : PostFixed F P) (x : S) (hx : P x) : Gfp F x 证 {
+    确 ⟨P, ⟨hp, hx⟩⟩;
+  };
+
+  律 gfp_postfixed (F : (S 则 命) 则 (S 则 命)) (hm : MonotoneOp F) :
+      PostFixed F (Gfp F) 证 {
+    入 x hx;
+    确 ex_elim hx (函 P hp =>
+      hm P (Gfp F) (函 y hy => gfp_greatest F P (fstP hp) y hy) x ((fstP hp) x (sndP hp)));
+  };
+
+  律 gfp_fixed (F : (S 则 命) 则 (S 则 命)) (hm : MonotoneOp F) (x : S) :
+      Gfp F x ↔ F (Gfp F) x 证 {
+    立;
+    入 hg;
+    确 gfp_postfixed F hm x hg;
+    入 hfg;
+    确 gfp_greatest F (F (Gfp F)) (函 y hy => hm (Gfp F) (F (Gfp F)) (gfp_postfixed F hm) y hy) x hfg;
+  };
+
+  定 guardBoxOp (R : S 则 S 则 命) (g P : S 则 命) (x : S) : 命 曰
+    g x 而 (凡 (y : S), R x y 则 P y)。
+
+  律 guardBoxOp_mono (R : S 则 S 则 命) (g : S 则 命) :
+      MonotoneOp (guardBoxOp R g) 证 {
+    入 P Q h x hx;
+    立;
+    确 fstP hx;
+    入 y hr;
+    确 h y (sndP hx y hr);
+  };
+
+  律 gfp_step_viability (R : S 则 S 则 命) (g : S 则 命) (x : S)
+      (hv : Gfp (guardBoxOp R g) x) :
+      g x 而 (凡 (y : S), R x y 则 Gfp (guardBoxOp R g) y) 证 {
+    确 fstP (gfp_fixed (guardBoxOp R g) (guardBoxOp_mono R g) x) hv;
+  };
+}
+
+定 IsOrderedScale {V : Type u} (rel : V 则 V 则 命) : 命 曰
+  (凡 (v : V), rel v v) 而 (凡 (a b c : V), rel a b 则 rel b c 则 rel a c)。
+
+定 DiscreteDissipative {S : Type u} {V : Type v}
+    (rel : V 则 V 则 命) (obs : S 则 V) (R : S 则 S 则 命) : 命 曰
+  凡 (x y : S), R x y 则 rel (obs y) (obs x)。
+
+定 CoupledPair {S : Type u} {V : Type v}
+    (rel : V 则 V 则 命) (obs : S 则 V) (R : S 则 S 则 命) (v0 : V) (x : S) : 命 曰
+  rel v0 (obs x) 而 Gfp (guardBoxOp R (函 (s : S) => rel v0 (obs s))) x。
+
+律 neutral_pair_gfp_viability {S : Type u} {V : Type v}
+    (rel : V 则 V 则 命) (obs : S 则 V) (R : S 则 S 则 命) (v0 : V) (x : S)
+    (hp : CoupledPair rel obs R v0 x) :
+    rel v0 (obs x) 而 (凡 (y : S), R x y 则 Gfp (guardBoxOp R (函 (s : S) => rel v0 (obs s))) y) 证 {
+  立;
+  确 fstP hp;
+  确 sndP (gfp_step_viability R (函 (s : S) => rel v0 (obs s)) x (sndP hp));
+};
+
+律 Persistence_ideal_all {S : Type u} {V : Type v}
+    (rel : V 则 V 则 命) (obs : S 则 V) (R : S 则 S 则 命) (F : (S 则 命) 则 (S 则 命))
+    (g : S 则 命) (v0 : V) (x : S) :
+    (MonotoneOp F 则 (Gfp F x ↔ F (Gfp F) x))
+    而 ((Gfp (guardBoxOp R g) x 则 g x 而 (凡 (y : S), R x y 则 Gfp (guardBoxOp R g) y))
+    而 (CoupledPair rel obs R v0 x 则 rel v0 (obs x) 而 (凡 (y : S), R x y 则 Gfp (guardBoxOp R (函 (s : S) => rel v0 (obs s))) y))) 证 {
+  立;
+  入 hm;
+  确 gfp_fixed F hm x;
+  立;
+  确 gfp_step_viability R g x;
+  确 neutral_pair_gfp_viability rel obs R v0 x;
+};

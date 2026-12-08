@@ -429,7 +429,7 @@
     {
       "path": "theories/becoming/chapters/03-KNOWING.md",
       "role": "statement",
-      "sha256": "38e9b31ee0a288198791b787765ac05adc8a14747e14ac1384b4d131fc818bfc"
+      "sha256": "f6bbbc7e4c521b15f270662da13fe5dc1be8d22a1af861aebe03fbea531b7ca9"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FreeEnergyCounting.lean",

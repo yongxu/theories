@@ -1,6 +1,6 @@
 # 独立 60 分钟外部人工审计指南
 
-[English](HUMAN-AUDIT-GUIDE.md) · [首页](../../../README.zh.md) · **人工审计指南** · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [形式数学核](../KERNEL.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [一页](../ONE-PAGE.zh.md) · [成果登记（英文）](../../../RESULTS.md) · [检验](../../../TESTS.zh.md) · [审查包](../review/README.zh.md)
+[English](HUMAN-AUDIT-GUIDE.md) · [首页](../../../README.zh.md) · **人工审计指南** · [溯源矩阵](PROVENANCE.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [形式数学核](../KERNEL.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [一页](../ONE-PAGE.zh.md) · [成果登记（英文）](../../../RESULTS.md) · [检验](../../../TESTS.zh.md) · [审查包](../review/README.zh.md)
 
 *在新检出的仓库中，约用 **60 分钟**即可复核[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)所据的证明、运行时检查和失败案例。*
 
@@ -8,11 +8,25 @@
 
 | 步骤 | 耗时 | 你将直接核验的内容 |
 |---|---:|---|
+| [第零步](#step-0) | 约 3 分钟 | 零导入、`≤100` 行极简挑战接口 [Challenge.lean](../../../palomar/Challenge.lean)（`12` 条核心定理）对 `Solution.lean` 的零公理核验（`verify_palomar.py`）+ 经典先例／原创新意／失败边界 [PROVENANCE.zh.md](PROVENANCE.zh.md) |
 | [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,776` 声明／`28,622` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`140/140`，`0` 过期） |
 | [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`10` 项检查、`20` 示例、`13` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `512` 项核心单元 + `188` 项端到端 = `700` 项测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
+
+---
+
+<a id="step-0"></a>
+## 第零步（约 3 分钟）—— Palomar 极简挑战门面与溯源矩阵
+
+在深入 `619` 模块闭包之前，先在一屏之内通读零导入、不超过 `100` 行的全部核心命题 [Challenge.lean](../../../palomar/Challenge.lean)（`96 ≤ 100` 行、`12` 条核心定理），并对照 [PROVENANCE.zh.md](PROVENANCE.zh.md) 分清古典先例、核心收束与实证失败边界（接口说明见 [palomar/README.md](../../../palomar/README.md)）。
+
+```bash
+python3 -B -O palomar/verify_palomar.py
+```
+
+核对输出中的 `"status": "passed"`、`"axioms": []`、`"theorems_verified": 12`、`"comparator_status": "PASSED"` 以及 `2/2` 篡改拒收（`challenge_flipped_conclusion` 与 `solution_sorry_injection`）。
 
 ---
 
