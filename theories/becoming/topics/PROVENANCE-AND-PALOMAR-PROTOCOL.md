@@ -64,10 +64,10 @@ Synthesized from [`palomar-and-ym-methodology/ANALYSIS.md`](../../../sources/ai-
 
 Constructed by `@palomar-engineer` at [`experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md) (`Apache-2.0` attributed to `PalomarRegistry/PalomarTemplate` commit `2891de4c48955af824969a263d31b25e7a9a1406`):
 
-- **Toolchain & Hygiene:** Pinned to **`leanprover/lean4:v4.30.0-rc2`**, **`Init`-only** (zero Mathlib), **`permitted_axioms: []`**, **`enable_nanoda: true`**, `Challenge.lean` (`121` lines), `Solution.lean` (`141` lines), zero duplicate definitions, zero `MARKET_WORDS` (`cost`, `charge`, `credit`, `pay`, `price`).
-- **Verified Build & Axiom Output:** `LEAN_NUM_THREADS=2 lake build` exited `0` (13 jobs, `-DwarningAsError=true` on `GenerativeCore`, `BecomingKernel`, and `Solution`), `lake env lean -DwarningAsError=true Solution.lean` exited `0`, and all 14 theorems returned `does not depend on any axioms` (`#print axioms` = `[]`) with exact `Challenge`/`Solution` type and universe equality:
+- **Toolchain & Hygiene:** Pinned to **`leanprover/lean4:v4.30.0-rc2`** inside the unified `lean/` workspace (zero nested `lakefile.toml`), **`Init`-only** (zero Mathlib), **`permitted_axioms: []`**, **`enable_nanoda: true`**, `Challenge.lean.template` (`121` lines), `BecomingPalomarFacade.lean` (`141` lines), zero duplicate definitions, zero `MARKET_WORDS` (`cost`, `charge`, `credit`, `pay`, `price`).
+- **Verified Build & Axiom Output:** Unified `check_becoming_palomar_facade.py --with-tampers` passed (`lean v4.30.0-rc2 -DwarningAsError=true`, `5/5` negative tamper rejections + positive control, receipt `becoming-palomar-facade-verification.json` SHA-256 `f141437b...`), and all 14 theorems returned `does not depend on any axioms` (`#print axioms` = `[]`) with exact `Challenge.lean.template`/`BecomingPalomarFacade.lean` signature equality:
 
-| Pillar / Gate | `BecomingPalomar.*` Facade Theorem (`Challenge.lean` / `Solution.lean`) | Underlying `Becoming.*` Module |
+| Pillar / Gate | `BecomingPalomar.*` Facade Theorem (`Challenge.lean.template` / `BecomingPalomarFacade.lean`) | Underlying `Becoming.*` Module |
 |---|---|---|
 | **`P1` (Observation & Closure)** | `p1_fiberSplit_refutes_closed_cert`, `p1_fiberSplit_map_coarsen`, `p1_exactSummary_iff_fibers` | `Becoming.Kernel.Modal` |
 | **`P2` (Persistence & Dissipation)** | `p2_gfp_step_viability`, `p2_cyclic_scale_pair_dissipative_invariant`, `p2_absorbing_radius_transfer` | `Becoming.Kernel.{Modal, DissipativeOpen, Enriched}` |

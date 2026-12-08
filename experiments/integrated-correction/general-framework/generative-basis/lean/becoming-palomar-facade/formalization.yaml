@@ -50,8 +50,8 @@ automation:
     - method: "agent"
       models: ["Antigravity / multi-agent swarm"]
       framework: "Lean 4 v4.30.0-rc2 + lake"
-      tool_setup: "Zero-axiom Init-only Lake facade referencing Becoming kernel modules."
-  notes: "Challenge.lean states the 14 contract theorems; Solution.lean proves them directly from Becoming.* with zero axioms."
+      tool_setup: "Zero-axiom Init-only BecomingPalomarFacade inside unified Lean workspace (standalone Palomar Challenge.lean.template contract)."
+  notes: "Challenge.lean.template states the 14 contract theorems; BecomingPalomarFacade.lean proves them directly from Becoming.* with zero axioms."
 
 fidelity:
   divergences: >-
@@ -62,7 +62,7 @@ review:
   status: "self-assessed-and-swarm-verified"
   reviewers:
     - "Becoming adversarial swarm verifier"
-  notes: "Verified via `LEAN_NUM_THREADS=2 lake build` (-DwarningAsError=true on Solution and kernel libs), `#print axioms` = [], and exact Challenge/Solution type matching."
+  notes: "Verified via unified `check_becoming_palomar_facade.py --with-tampers` (`lean v4.30.0-rc2 -DwarningAsError=true`), 14/14 `#print axioms` = [], 6/6 tamper controls, and exact Challenge.lean.template / BecomingPalomarFacade.lean signature matching."
 
 alignment:
   namespace: "BecomingPalomar"

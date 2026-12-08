@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "Challenge.lean.template",
+  "solution_module": "BecomingPalomarFacade",
   "theorem_names": [
     "BecomingPalomar.p1_fiberSplit_refutes_closed_cert",
     "BecomingPalomar.p1_fiberSplit_map_coarsen",

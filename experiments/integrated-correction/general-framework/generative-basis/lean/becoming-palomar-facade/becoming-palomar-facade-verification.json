@@ -1,0 +1,118 @@
+{
+  "allowed_axioms": [],
+  "checker_files": {
+    "check_becoming_palomar_facade.py": "346b70632387a7163fc78128dbb3173bd8d5164e6955bd0307a49de1801ff62a",
+    "test_becoming_palomar_facade_tampers.py": "183c7a4666f20c74fda46801c988a3f1918e41a2abc239a36734a3af14d39be0"
+  },
+  "counts": {
+    "def": 0,
+    "theorem": 14,
+    "total": 14,
+    "type": 0
+  },
+  "modules": {
+    "BecomingPalomarFacade": {
+      "authored": {
+        "BecomingPalomar.firewall_param_indep_cannot_entail": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.firewall_param_indep_cannot_entail_dep": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.firewall_verify_agree_refutes_exact_classifier": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.firewall_verify_sound_prefix_monitor_passes_bad": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p1_exactSummary_iff_fibers": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p1_fiberSplit_map_coarsen": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p1_fiberSplit_refutes_closed_cert": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p2_absorbing_radius_transfer": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p2_cyclic_scale_pair_dissipative_invariant": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p2_gfp_step_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p3_monotone_scalar_collapse": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p3_total_refutes_crossed_relations": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p4_gap_unsaid": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BecomingPalomar.p4_unfolds_never_returns": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 0,
+      "authored_theorem_count": 14,
+      "authored_type_count": 0,
+      "file": "becoming-palomar-facade/BecomingPalomarFacade.lean",
+      "header_imports": [
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Enriched",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.FinitePrefixFirewall"
+      ],
+      "sha256": "5be58d78be81dcf68a0f0fb6528006c3a637aa958c280004a9a581076a98e28a",
+      "union_axioms": []
+    }
+  },
+  "package": "BecomingPalomarFacade",
+  "row": "AFP1",
+  "schema_version": 3,
+  "scope": "BecomingPalomarFacade (Row AFP1, 0-axiom Init-only L1-discrete transverse-bridge): Palomar-format Challenge/Solution contract facade (attributed to PalomarRegistry/PalomarTemplate, Apache-2.0) exposing 14 headline theorems directly from Becoming.Kernel.{Modal, DissipativeOpen, Enriched, Diagonal} and Becoming.FinitePrefixFirewall across P1 (quotient blindness, window coarsening, exact contextual summaries), P2 (Modal.Gfp step viability, carrier-polymorphic cyclic dissipative invariance, VSimulation absorbing radius transfer), P3 (crossed-context anti-ranking, monotone scalar collapse), P4 (Lawvere diagonal unsaid, open unfolding non-return), and Dual Non-Entailment firewalls (FinitePrefixFirewall and ParamIndep.cannot_entail). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on real systems; eternal certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or normative entailment from pure dynamics.",
+  "source_paths": {
+    "BecomingPalomarFacade": "becoming-palomar-facade/BecomingPalomarFacade.lean"
+  },
+  "source_sha256": {
+    "BecomingPalomarFacade": "5be58d78be81dcf68a0f0fb6528006c3a637aa958c280004a9a581076a98e28a"
+  },
+  "status": "passed",
+  "tampers_checked": true,
+  "tests": {
+    "challenge_solution_signature_alignment": "passed",
+    "compile_warning_as_error": "passed",
+    "gate3b_gate3c_static": "passed",
+    "positive_control": "passed",
+    "tamper_custom_axiom_rejected": "passed",
+    "tamper_market_word_rejected": "passed",
+    "tamper_propext_rejected": "passed",
+    "tamper_signature_mismatch_rejected": "passed",
+    "tamper_sorry_rejected": "passed",
+    "zero_axiom_audit": "passed"
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261208T193130.423279Z",
+  "zero_axiom_modules": [
+    "BecomingPalomarFacade"
+  ]
+}
