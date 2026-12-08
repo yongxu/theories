@@ -11,6 +11,159 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 10
 
+<a id="module-87acdfc8e2c2"></a>
+
+<details>
+<summary>CausalCore.lean — 32 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L71) | 71 |
+| [ProbabilityClosure.CausalCore.relHelpSparse_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L124) | 124 |
+| [ProbabilityClosure.CausalCore.relConfounded_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L132) | 132 |
+| [ProbabilityClosure.CausalCore.rel_twins_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L141) | 141 |
+| [ProbabilityClosure.CausalCore.relHelpSparse_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L145) | 145 |
+| [ProbabilityClosure.CausalCore.relConfounded_not_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L148) | 148 |
+| [ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L157) | 157 |
+| [ProbabilityClosure.CausalCore.relWideAgree_refines_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L172) | 172 |
+| [ProbabilityClosure.CausalCore.doHelpsEverywhere_closed_wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L176) | 176 |
+| [ProbabilityClosure.CausalCore.rel_backdoor_widening_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L190) | 190 |
+| [ProbabilityClosure.CausalCore.delayedConfoundStream_prefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L226) | 226 |
+| [ProbabilityClosure.CausalCore.delayedConfoundStream_not_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L232) | 232 |
+| [ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L251) | 251 |
+| [ProbabilityClosure.CausalCore.prob_closure_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L269) | 269 |
+| [ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L279) | 279 |
+
+Definitions and types:
+
+- `structure` [ProbabilityClosure.CausalCore.RelSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L44) (L44)
+- `def` [ProbabilityClosure.CausalCore.RelSCM.passiveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L50) (L50)
+- `def` [ProbabilityClosure.CausalCore.RelSCM.doStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L56) (L56)
+- `def` [ProbabilityClosure.CausalCore.RelSCM.toCausalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L62) (L62)
+- `def` [ProbabilityClosure.CausalCore.ObsRealized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L78) (L78)
+- `def` [ProbabilityClosure.CausalCore.RelObsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L82) (L82)
+- `def` [ProbabilityClosure.CausalCore.DoHelpsEverywhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L87) (L87)
+- `def` [ProbabilityClosure.CausalCore.DoHarmsSomewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L92) (L92)
+- `def` [ProbabilityClosure.CausalCore.relHelpModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L98) (L98)
+- `def` [ProbabilityClosure.CausalCore.relHelpSparseModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L108) (L108)
+- `def` [ProbabilityClosure.CausalCore.relConfoundedModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L120) (L120)
+- `def` [ProbabilityClosure.CausalCore.RelWideAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L169) (L169)
+- `abbrev` [ProbabilityClosure.CausalCore.RelSCMStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L206) (L206)
+- `def` [ProbabilityClosure.CausalCore.PrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L209) (L209)
+- `def` [ProbabilityClosure.CausalCore.EternallyHelpful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L213) (L213)
+- `def` [ProbabilityClosure.CausalCore.alwaysHelpfulStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L217) (L217)
+- `def` [ProbabilityClosure.CausalCore.delayedConfoundStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L221) (L221)
+
+</details>
+
+<a id="module-600ce776c0e9"></a>
+
+<details>
+<summary>CausalDoCalculus.lean — 83 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean`
+
+Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `ObservationalChannels.ObservationalFidelity`, `ProbabilityClosure.CausalCore`, `ProbabilityClosure.CausalSCM`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L93) | 93 |
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L97) | 97 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_iter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L101) | 101 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L109) | 109 |
+| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L117) | 117 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L152) | 152 |
+| [ProbabilityClosure.CausalDoCalculus.dag_pa_mem_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L155) | 155 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L160) | 160 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L164) | 164 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_graph_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L182) | 182 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_union](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L188) | 188 |
+| [ProbabilityClosure.CausalDoCalculus.dag_anc_marginal_prod_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L202) | 202 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_anc_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L342) | 342 |
+| [ProbabilityClosure.CausalDoCalculus.dag_doKernel_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L359) | 359 |
+| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L386) | 386 |
+| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L391) | 391 |
+| [ProbabilityClosure.CausalDoCalculus.dag_mutilateIn_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L401) | 401 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_marginal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L406) | 406 |
+| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_restrict_dirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L455) | 455 |
+| [ProbabilityClosure.CausalDoCalculus.dag_doDist_restrict_X](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L481) | 481 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_not_mem_C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L508) | 508 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L512) | 512 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L523) | 523 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_mono_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L528) | 528 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L549) | 549 |
+| [ProbabilityClosure.CausalDoCalculus.dag_subset_moralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L553) | 553 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L564) | 564 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L579) | 579 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_adj_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L614) | 614 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_bwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L620) | 620 |
+| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L640) | 640 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_implies_moralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L669) | 669 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralPartition_eventProb_sub_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L827) | 827 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L992) | 992 |
+| [ProbabilityClosure.CausalDoCalculus.dag_dSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1026) | 1026 |
+| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_kernel_mod_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1040) | 1040 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1098) | 1098 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1130) | 1130 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1146) | 1146 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1266) | 1266 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1283) | 1283 |
+| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1426) | 1426 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_obs_eq_doEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1476) | 1476 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1484) | 1484 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1490) | 1490 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_condProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1501) | 1501 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_total_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1509) | 1509 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_identifies_doDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1540) | 1540 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_bool_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1957) | 1957 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_obs_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1970) | 1970 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_do_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1982) | 1982 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_obs_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1993) | 1993 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_do_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2019) | 2019 |
+| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_effect_breaks_formula_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2030) | 2030 |
+
+Definitions and types:
+
+- `structure` [ProbabilityClosure.CausalDoCalculus.TopoDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L47) (L47)
+- `structure` [ProbabilityClosure.CausalDoCalculus.FinDAGSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L53) (L53)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L59) (L59)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateOut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L67) (L67)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoAssign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L72) (L72)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L77) (L77)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagAncStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L86) (L86)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagAnc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L90) (L90)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagJointOfKer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L325) (L325)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagObsDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L353) (L353)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDoDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L371) (L371)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagEventProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L377) (L377)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagCondProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L382) (L382)
+- `inductive` [ProbabilityClosure.CausalDoCalculus.ActiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L492) (L492)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagDSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L505) (L505)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralAdj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L533) (L533)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L538) (L538)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L542) (L542)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L546) (L546)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagSplice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L741) (L741)
+- `structure` [ProbabilityClosure.CausalDoCalculus.MoralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L746) (L746)
+- `def` [ProbabilityClosure.CausalDoCalculus.dag_moralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L759) (L759)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1444) (L1444)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1454) (L1454)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1462) (L1462)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1468) (L1468)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1920) (L1920)
+- `def` [ProbabilityClosure.CausalDoCalculus.dagBernBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1930) (L1930)
+- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1938) (L1938)
+
+</details>
+
 <a id="module-a2752577c23b"></a>
 
 <details>
@@ -4580,201 +4733,6 @@ Definitions and types:
 - `def` [QuantumUniqueness.margL](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L502) (L502)
 - `def` [QuantumUniqueness.margR](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L506) (L506)
 - `structure` [QuantumUniqueness.ClassicalJointPRDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/EntropicObstruction.lean#L587) (L587)
-
-</details>
-
-<a id="module-3056f734998e"></a>
-
-<details>
-<summary>InformationCausality.lean — 51 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean`
-
-Imports: `FrontierB.PostQuantumUniversality`, `InevitableLaws.UncertaintyAndFourier`, `OperationalSpace.Classicality`, `Mathlib.Analysis.SpecialFunctions.BinaryEntropy`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.NSBox.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L66) | 66 |
-| [QuantumUniqueness.NSBox.le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L72) | 72 |
-| [QuantumUniqueness.abs_chshCorr_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L87) | 87 |
-| [QuantumUniqueness.abs_chshScore_le_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L106) | 106 |
-| [QuantumUniqueness.abs_chshScore_div_four_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L115) | 115 |
-| [QuantumUniqueness.prBoxTable_chsh_eq_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L132) | 132 |
-| [QuantumUniqueness.isotropicBox_chsh_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L149) | 149 |
-| [QuantumUniqueness.prBoxState_matches_prBoxTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L167) | 167 |
-| [QuantumUniqueness.depolarizeTableFun_eq_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L190) | 190 |
-| [QuantumUniqueness.depolarize_nsBox_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L219) | 219 |
-| [QuantumUniqueness.chshScore_depolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L225) | 225 |
-| [QuantumUniqueness.chshScore_flipAliceBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L245) | 245 |
-| [QuantumUniqueness.abs_chshScore_div_four_abs_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L257) | 257 |
-| [QuantumUniqueness.absDepolarize_nsBox_isotropic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L262) | 262 |
-| [QuantumUniqueness.vanDamBoxCount_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L281) | 281 |
-| [QuantumUniqueness.vanDamBoxCount_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L284) | 284 |
-| [QuantumUniqueness.vanDam_pair_correct_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L291) | 291 |
-| [QuantumUniqueness.isotropicBox_pair_success](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L298) | 298 |
-| [QuantumUniqueness.isotropicBox_pair_marginal_indep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L308) | 308 |
-| [QuantumUniqueness.vanDam_tree_bias_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L327) | 327 |
-| [QuantumUniqueness.vanDam_tree_abs_bias_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L336) | 336 |
-| [QuantumUniqueness.vanDamTreeSuccess_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L342) | 342 |
-| [QuantumUniqueness.capGap_even](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L361) | 361 |
-| [QuantumUniqueness.capGap_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L366) | 366 |
-| [QuantumUniqueness.capGapDeriv_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L386) | 386 |
-| [QuantumUniqueness.capGapDeriv_nonneg_on_Ico](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L405) | 405 |
-| [QuantumUniqueness.capGap_nonneg_on_Icc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L427) | 427 |
-| [QuantumUniqueness.log2_sub_binEnt_ge_half_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L449) | 449 |
-| [QuantumUniqueness.depolarized_vanDam_ic_iff_tsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L476) | 476 |
-| [QuantumUniqueness.depolarized_ic_implies_chsh_le_tsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L557) | 557 |
-| [QuantumUniqueness.prBox_violates_depolarized_ic_at_depth_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L563) | 563 |
-| [QuantumUniqueness.allcockBiasedBox_corr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L591) | 591 |
-| [QuantumUniqueness.allcockBiasedBox_chsh_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L600) | 600 |
-| [QuantumUniqueness.allcock_biased_box_passes_depolarized_ic_exceeds_uffink](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L614) | 614 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.NSBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L59) (L59)
-- `def` [QuantumUniqueness.chshCorr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L84) (L84)
-- `def` [QuantumUniqueness.chshScore](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L102) (L102)
-- `def` [QuantumUniqueness.prBoxTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L121) (L121)
-- `def` [QuantumUniqueness.isotropicBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L137) (L137)
-- `def` [QuantumUniqueness.gbitSettingEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L158) (L158)
-- `def` [QuantumUniqueness.gbitOutcomeEffect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L162) (L162)
-- `def` [QuantumUniqueness.depolarizeTableFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L185) (L185)
-- `def` [QuantumUniqueness.depolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L204) (L204)
-- `def` [QuantumUniqueness.flipAliceBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L232) (L232)
-- `def` [QuantumUniqueness.absDepolarizeBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L254) (L254)
-- `def` [QuantumUniqueness.vanDamBoxCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L279) (L279)
-- `def` [QuantumUniqueness.vanDamTreeSuccess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L319) (L319)
-- `def` [QuantumUniqueness.capGap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L354) (L354)
-- `def` [QuantumUniqueness.capGapDeriv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L358) (L358)
-- `def` [QuantumUniqueness.SatisfiesDepolarizedVanDamIC](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L468) (L468)
-- `def` [QuantumUniqueness.allcockBiasedBox](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/InformationCausality.lean#L576) (L576)
-
-</details>
-
-<a id="module-766130f57cd3"></a>
-
-<details>
-<summary>LocalOrthogonality.lean — 60 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean`
-
-Imports: `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [QuantumUniqueness.locallyOrthogonal_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L63) | 63 |
-| [QuantumUniqueness.prBoxEventProb1_eq_of_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L103) | 103 |
-| [QuantumUniqueness.prBoxEventProb1_eq_of_invalid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L110) | 110 |
-| [QuantumUniqueness.prBoxEventProb1_sum_eq_filter_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L117) | 117 |
-| [QuantumUniqueness.bool_triple_ne_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L127) | 127 |
-| [QuantumUniqueness.bool_eq_of_ne_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L131) | 131 |
-| [QuantumUniqueness.xor_eq_ne_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L135) | 135 |
-| [QuantumUniqueness.prBox1_lo_triple_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L141) | 141 |
-| [QuantumUniqueness.prBox1_valid_pairwise_length_le_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L182) | 182 |
-| [QuantumUniqueness.prBox_satisfies_lo1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L204) | 204 |
-| [QuantumUniqueness.lo2Clique_pairwise_lo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L241) | 241 |
-| [QuantumUniqueness.lo2Clique_prBox_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L275) | 275 |
-| [QuantumUniqueness.prBox_two_copies_violates_lo2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L281) | 281 |
-| [QuantumUniqueness.lo2Clique_iso_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L290) | 290 |
-| [QuantumUniqueness.isotropic_lo2_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L299) | 299 |
-| [QuantumUniqueness.tsirelson_satisfies_lo2_clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L328) | 328 |
-| [QuantumUniqueness.tensorProdMatrix_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L355) | 355 |
-| [QuantumUniqueness.tensorProdMatrix_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L370) | 370 |
-| [QuantumUniqueness.tensorProdMatrix_eq_zero_of_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L377) | 377 |
-| [QuantumUniqueness.tensorProdMatrix_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L387) | 387 |
-| [QuantumUniqueness.loTensorProj_isStarProjection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L412) | 412 |
-| [QuantumUniqueness.loTensorProj_mul_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L421) | 421 |
-| [QuantumUniqueness.mul_list_sum_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L433) | 433 |
-| [QuantumUniqueness.list_sum_mul_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L442) | 442 |
-| [QuantumUniqueness.trace_map_sum_mul_re](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L451) | 451 |
-| [QuantumUniqueness.sum_pairwise_ortho_starProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L460) | 460 |
-| [QuantumUniqueness.quantum_projective_satisfies_lo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L500) | 500 |
-| [QuantumUniqueness.staticLawWithModelTag_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L585) | 585 |
-| [QuantumUniqueness.compBasisFamily_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L597) | 597 |
-| [QuantumUniqueness.tensorProdMatrix_compBasis_trace_maxMixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L612) | 612 |
-| [QuantumUniqueness.compBasis_prob_independent_of_settings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L664) | 664 |
-| [QuantumUniqueness.uniformBox_satisfies_staticLOAndTsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L680) | 680 |
-| [QuantumUniqueness.almost_quantum_lo_boundary_firewall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L740) | 740 |
-| [QuantumUniqueness.almost_quantum_static_law_cannot_separate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L755) | 755 |
-
-Definitions and types:
-
-- `structure` [QuantumUniqueness.LOEvent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L53) (L53)
-- `def` [QuantumUniqueness.LocallyOrthogonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L59) (L59)
-- `def` [QuantumUniqueness.PairwiseLO](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L69) (L69)
-- `def` [QuantumUniqueness.prBoxProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L75) (L75)
-- `def` [QuantumUniqueness.prBoxEventProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L79) (L79)
-- `def` [QuantumUniqueness.prBoxEventProb2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L84) (L84)
-- `def` [QuantumUniqueness.isoBoxProb1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L89) (L89)
-- `def` [QuantumUniqueness.isoBoxEventProb2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L93) (L93)
-- `def` [QuantumUniqueness.prBoxValid1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L100) (L100)
-- `def` [QuantumUniqueness.vec4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L220) (L220)
-- `def` [QuantumUniqueness.mkLOEvent4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L227) (L227)
-- `def` [QuantumUniqueness.lo2Clique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L233) (L233)
-- `def` [QuantumUniqueness.tensorProdMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L349) (L349)
-- `def` [QuantumUniqueness.loTensorProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L406) (L406)
-- `abbrev` [QuantumUniqueness.BipartiteTable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L536) (L536)
-- `def` [QuantumUniqueness.IsNormalizedNonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L539) (L539)
-- `def` [QuantumUniqueness.IsNoSignaling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L543) (L543)
-- `def` [QuantumUniqueness.SatisfiesLO1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L548) (L548)
-- `def` [QuantumUniqueness.SatisfiesLO2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L553) (L553)
-- `def` [QuantumUniqueness.tableChshCorr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L559) (L559)
-- `def` [QuantumUniqueness.chshValue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L563) (L563)
-- `def` [QuantumUniqueness.SatisfiesTsirelsonCeiling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L568) (L568)
-- `def` [QuantumUniqueness.StaticLOAndTsirelson](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L573) (L573)
-- `def` [QuantumUniqueness.staticLawWithModelTag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L581) (L581)
-- `def` [QuantumUniqueness.compBasisProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L590) (L590)
-- `def` [QuantumUniqueness.compBasisFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-uniqueness/QuantumUniqueness/LocalOrthogonality.lean#L594) (L594)
-
-</details>
-
-<a id="module-c28cc67a864d"></a>
-
-<details>
-<summary>RealDynamics.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean`
-
-Imports: `AlignmentReals`, `RegimeReals`, `MovingFeatureCone`, `RealDynamics.OperationalDichotomy`, `RealDynamics.FrobeniusResidual`, `RealDynamics.ContinuousLyapunovLaSalle`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-57ab64a9d73d"></a>
-
-<details>
-<summary>ContinuousLyapunovLaSalle.lean — 12 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean`
-
-Imports: `Mathlib.Analysis.Normed.Group.Basic`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Topology.Order.Compact`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_continuous_flow_space](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L42) | 42 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit_antitone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L59) | 59 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L80) | 80 |
-| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa_bddAbove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L168) | 168 |
-| [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_exponential_stability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L204) | 204 |
-| [RealDynamics.ContinuousLyapunovLaSalle.lasalle_noncompact_escape_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L286) | 286 |
-
-Definitions and types:
-
-- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_Semiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L35) (L35)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_tailOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L49) (L49)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_omegaLimit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L54) (L54)
-- `structure` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_InvarianceConclusion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L67) (L67)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.converseLyap_yoshizawa](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L162) (L162)
-- `def` [RealDynamics.ContinuousLyapunovLaSalle.lasalle_translationSemiflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousLyapunovLaSalle.lean#L275) (L275)
 
 </details>
 

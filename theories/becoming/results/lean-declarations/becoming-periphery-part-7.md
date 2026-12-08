@@ -11,6 +11,153 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 10
 
+<a id="module-30dfbb975f99"></a>
+
+<details>
+<summary>ObservationalFidelity.lean — 93 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/four-open-frontiers-astra-2026-11-25/ASTRA-DEEP-DIVE-CORE-WALLS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean`
+
+Imports: `Mathlib.Algebra.BigOperators.Field`, `Mathlib.Tactic`, `ProbabilityCore.FiniteProbKrylov`, `AlignmentReals`, `Becoming.OplaxHistory`, `Becoming.OplaxHistoryBridges`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ObservationalFidelity.coarsening_tv_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L139) | 139 |
+| [ObservationalFidelity.macro_refinement_tv_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L186) | 186 |
+| [ObservationalFidelity.zero_tv_does_not_prevent_fiber_viability_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L238) | 238 |
+| [ObservationalFidelity.diagSupport_fst_eq_snd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L293) | 293 |
+| [ObservationalFidelity.per_query_not_implies_joint_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L329) | 329 |
+| [ObservationalFidelity.joint_marginal_not_implies_joint_dist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L377) | 377 |
+| [ObservationalFidelity.optimal_floor_le_rowDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L433) | 433 |
+| [ObservationalFidelity.sum_pushforward_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L443) | 443 |
+| [ObservationalFidelity.tvDist_pushKernel_dobrushin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L451) | 451 |
+| [ObservationalFidelity.tvDist_pushKernel_dobrushin_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L507) | 507 |
+| [ObservationalFidelity.iterKernel_succ_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L536) | 536 |
+| [ObservationalFidelity.iterKernel_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L540) | 540 |
+| [ObservationalFidelity.trace_ofMap_eq_iterKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L545) | 545 |
+| [ObservationalFidelity.tvDist_pushKernel_iter_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L581) | 581 |
+| [ObservationalFidelity.kernel_contraction_tube_via_metricLaxSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L597) | 597 |
+| [ObservationalFidelity.viability_risk_transfer_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L610) | 610 |
+| [ObservationalFidelity.fiber_split_readout_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L636) | 636 |
+| [ObservationalFidelity.sharp_oplax_dobrushin_attainment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L652) | 652 |
+| [ObservationalFidelity.feedback_destroys_openloop_contraction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L694) | 694 |
+| [ObservationalFidelity.rowDefect_eq_zero_iff_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L706) | 706 |
+| [ObservationalFidelity.modeRowDefect_eq_zero_iff_pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L712) | 712 |
+| [ObservationalFidelity.fiberLumpable_iff_exists_zero_rowDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L719) | 719 |
+| [ObservationalFidelity.fixed_macro_nonzero_rowDefect_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L743) | 743 |
+| [ObservationalFidelity.tvDist_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L769) | 769 |
+| [ObservationalFidelity.tvDist_diracDist_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L778) | 778 |
+| [ObservationalFidelity.tvDist_le_one_sub_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L796) | 796 |
+| [ObservationalFidelity.cemetery_dobrushin_eq_max_survival](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L813) | 813 |
+| [ObservationalFidelity.cemetery_contraction_iff_death](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L827) | 827 |
+| [ObservationalFidelity.tvDist_pushKernel_dobrushin_supp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L840) | 840 |
+| [ObservationalFidelity.pushKernel_diracDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L907) | 907 |
+| [ObservationalFidelity.pushKernel_diracDist_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L911) | 911 |
+| [ObservationalFidelity.pushKernel_pushKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L915) | 915 |
+| [ObservationalFidelity.iterKernel_eq_pushKernel_powKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L924) | 924 |
+| [ObservationalFidelity.powKernel_absorbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L933) | 933 |
+| [ObservationalFidelity.cemetery_block_contraction_iff_death](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L943) | 943 |
+| [ObservationalFidelity.pushforward_pushKernel_w](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L961) | 961 |
+| [ObservationalFidelity.pushKernel_pushforward_w](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L970) | 970 |
+| [ObservationalFidelity.defect_support_of_aggregate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L976) | 976 |
+| [ObservationalFidelity.tvDist_one_step_defect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L991) | 991 |
+| [ObservationalFidelity.seqFrom_succ_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1015) | 1015 |
+| [ObservationalFidelity.seqFrom_eq_pushKernel_seqFromKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1023) | 1023 |
+| [ObservationalFidelity.seqFrom_const_eq_iterKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1032) | 1032 |
+| [ObservationalFidelity.seqFrom_absorbing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1040) | 1040 |
+| [ObservationalFidelity.switched_defect_support_tube_matched](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1051) | 1051 |
+| [ObservationalFidelity.switched_defect_support_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1092) | 1092 |
+| [ObservationalFidelity.switched_aggregated_defect_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1112) | 1112 |
+| [ObservationalFidelity.aggDefect_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1139) | 1139 |
+| [ObservationalFidelity.aggDefect_le_occDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1144) | 1144 |
+| [ObservationalFidelity.aggregated_defect_support_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1151) | 1151 |
+| [ObservationalFidelity.aggregated_defect_support_tube_general](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1166) | 1166 |
+| [ObservationalFidelity.occupation_defect_support_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1177) | 1177 |
+| [ObservationalFidelity.uniform_defect_support_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1187) | 1187 |
+| [ObservationalFidelity.signed_cancellation_beats_occupation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1209) | 1209 |
+| [ObservationalFidelity.cemetery_direction_tube_attained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1243) | 1243 |
+
+Definitions and types:
+
+- `abbrev` [ObservationalFidelity.FinDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L66) (L66)
+- `abbrev` [ObservationalFidelity.FinDist.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L68) (L68)
+- `abbrev` [ObservationalFidelity.diracDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L72) (L72)
+- `abbrev` [ObservationalFidelity.pushforward](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L76) (L76)
+- `abbrev` [ObservationalFidelity.pushforward_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L80) (L80)
+- `abbrev` [ObservationalFidelity.tvDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L86) (L86)
+- `abbrev` [ObservationalFidelity.tvDist_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L89) (L89)
+- `abbrev` [ObservationalFidelity.tvDist_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L92) (L92)
+- `abbrev` [ObservationalFidelity.tvDist_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L95) (L95)
+- `abbrev` [ObservationalFidelity.tvDist_triangle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L98) (L98)
+- `abbrev` [ObservationalFidelity.tvDist_pushforward_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L103) (L103)
+- `abbrev` [ObservationalFidelity.massOutside](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L109) (L109)
+- `abbrev` [ObservationalFidelity.massOutside_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L113) (L113)
+- `abbrev` [ObservationalFidelity.optimal_query_tv_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L121) (L121)
+- `abbrev` [ObservationalFidelity.empty_source_infeasible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L132) (L132)
+- `abbrev` [ObservationalFidelity.C2FinState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L205) (L205)
+- `def` [ObservationalFidelity.c2FinEmbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L208) (L208)
+- `def` [ObservationalFidelity.c2FinProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L214) (L214)
+- `def` [ObservationalFidelity.c2FinInPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L218) (L218)
+- `def` [ObservationalFidelity.c2FinAntiPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L221) (L221)
+- `def` [ObservationalFidelity.c2FinCollapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L224) (L224)
+- `def` [ObservationalFidelity.c2FinViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L227) (L227)
+- `def` [ObservationalFidelity.diagSupport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L289) (L289)
+- `def` [ObservationalFidelity.fourFifthsBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L302) (L302)
+- `def` [ObservationalFidelity.oneFifthBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L308) (L308)
+- `def` [ObservationalFidelity.diagLift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L314) (L314)
+- `def` [ObservationalFidelity.uniformPairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L361) (L361)
+- `def` [ObservationalFidelity.fairBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L367) (L367)
+- `def` [ObservationalFidelity.rowDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L429) (L429)
+- `def` [ObservationalFidelity.kernelMetricLaxSim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L555) (L555)
+- `def` [ObservationalFidelity.sharpBoolKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L646) (L646)
+- `def` [ObservationalFidelity.powKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L904) (L904)
+- `def` [ObservationalFidelity.DefectPos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L952) (L952)
+- `def` [ObservationalFidelity.DefectNeg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L957) (L957)
+- `def` [ObservationalFidelity.seqFrom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1000) (L1000)
+- `def` [ObservationalFidelity.seqIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1006) (L1006)
+- `def` [ObservationalFidelity.seqFromKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1011) (L1011)
+- `def` [ObservationalFidelity.aggDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1130) (L1130)
+- `def` [ObservationalFidelity.occDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/ObservationalFidelity.lean#L1135) (L1135)
+
+</details>
+
+<a id="module-dd227871d345"></a>
+
+<details>
+<summary>SureSafety.lean — 16 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean`
+
+Imports: `ObservationalChannels.ObservationalFidelity`, `Becoming.Viability`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [LayerJoins.unit_list_eq_replicate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L45) | 45 |
+| [LayerJoins.massOff_eq_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L51) | 51 |
+| [LayerJoins.support_iterKernel_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L73) | 73 |
+| [LayerJoins.support_iterKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L112) | 112 |
+| [LayerJoins.sure_iff_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L131) | 131 |
+| [LayerJoins.sure_from_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L149) | 149 |
+| [LayerJoins.certificate_gives_sure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L170) | 170 |
+| [LayerJoins.supportProcess_eq_of_same_support](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L177) | 177 |
+| [LayerJoins.same_support_same_sure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L188) | 188 |
+| [LayerJoins.massOff_false_one_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L221) | 221 |
+| [LayerJoins.support_forgets_amounts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L230) | 230 |
+
+Definitions and types:
+
+- `def` [LayerJoins.supportProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L37) (L37)
+- `def` [LayerJoins.massOff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L41) (L41)
+- `def` [LayerJoins.biasedBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L199) (L199)
+- `def` [LayerJoins.halfKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L212) (L212)
+- `def` [LayerJoins.quarterKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/observational-channels/ObservationalChannels/SureSafety.lean#L216) (L216)
+
+</details>
+
 <a id="module-63b045c241b7"></a>
 
 <details>
@@ -4904,159 +5051,6 @@ Definitions and types:
 Imports: `ProbabilityClosure.CausalCore`, `ProbabilityClosure.SequentialDetection`, `ProbabilityClosure.DriftCoupling`, `ProbabilityClosure.CausalSCM`, `ProbabilityClosure.CausalDoCalculus`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-87acdfc8e2c2"></a>
-
-<details>
-<summary>CausalCore.lean — 32 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilityClosure.CausalCore.relSCM_causalSystem_passive_vs_do](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L71) | 71 |
-| [ProbabilityClosure.CausalCore.relHelpSparse_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L124) | 124 |
-| [ProbabilityClosure.CausalCore.relConfounded_obsRealized_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L132) | 132 |
-| [ProbabilityClosure.CausalCore.rel_twins_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L141) | 141 |
-| [ProbabilityClosure.CausalCore.relHelpSparse_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L145) | 145 |
-| [ProbabilityClosure.CausalCore.relConfounded_not_helps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L148) | 148 |
-| [ProbabilityClosure.CausalCore.rel_confounding_refutes_obs_closed_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L157) | 157 |
-| [ProbabilityClosure.CausalCore.relWideAgree_refines_obsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L172) | 172 |
-| [ProbabilityClosure.CausalCore.doHelpsEverywhere_closed_wide](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L176) | 176 |
-| [ProbabilityClosure.CausalCore.rel_backdoor_widening_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L190) | 190 |
-| [ProbabilityClosure.CausalCore.delayedConfoundStream_prefix_agree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L226) | 226 |
-| [ProbabilityClosure.CausalCore.delayedConfoundStream_not_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L232) | 232 |
-| [ProbabilityClosure.CausalCore.finite_obs_prefix_never_certifies_unconfounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L251) | 251 |
-| [ProbabilityClosure.CausalCore.prob_closure_firewall2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L269) | 269 |
-| [ProbabilityClosure.CausalCore.causal_identifiability_firewall2_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L279) | 279 |
-
-Definitions and types:
-
-- `structure` [ProbabilityClosure.CausalCore.RelSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L44) (L44)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.passiveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L50) (L50)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.doStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L56) (L56)
-- `def` [ProbabilityClosure.CausalCore.RelSCM.toCausalSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L62) (L62)
-- `def` [ProbabilityClosure.CausalCore.ObsRealized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L78) (L78)
-- `def` [ProbabilityClosure.CausalCore.RelObsAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L82) (L82)
-- `def` [ProbabilityClosure.CausalCore.DoHelpsEverywhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L87) (L87)
-- `def` [ProbabilityClosure.CausalCore.DoHarmsSomewhere](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L92) (L92)
-- `def` [ProbabilityClosure.CausalCore.relHelpModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L98) (L98)
-- `def` [ProbabilityClosure.CausalCore.relHelpSparseModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L108) (L108)
-- `def` [ProbabilityClosure.CausalCore.relConfoundedModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L120) (L120)
-- `def` [ProbabilityClosure.CausalCore.RelWideAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L169) (L169)
-- `abbrev` [ProbabilityClosure.CausalCore.RelSCMStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L206) (L206)
-- `def` [ProbabilityClosure.CausalCore.PrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L209) (L209)
-- `def` [ProbabilityClosure.CausalCore.EternallyHelpful](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L213) (L213)
-- `def` [ProbabilityClosure.CausalCore.alwaysHelpfulStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L217) (L217)
-- `def` [ProbabilityClosure.CausalCore.delayedConfoundStream](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalCore.lean#L221) (L221)
-
-</details>
-
-<a id="module-600ce776c0e9"></a>
-
-<details>
-<summary>CausalDoCalculus.lean — 83 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.CausalAbstraction`, `ObservationalChannels.ObservationalFidelity`, `ProbabilityClosure.CausalCore`, `ProbabilityClosure.CausalSCM`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L93) | 93 |
-| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L97) | 97 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_iter_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L101) | 101 |
-| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc_iter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L109) | 109 |
-| [ProbabilityClosure.CausalDoCalculus.dag_ancStep_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L117) | 117 |
-| [ProbabilityClosure.CausalDoCalculus.dag_subset_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L152) | 152 |
-| [ProbabilityClosure.CausalDoCalculus.dag_pa_mem_anc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L155) | 155 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L160) | 160 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_min](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L164) | 164 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_graph_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L182) | 182 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_union](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L188) | 188 |
-| [ProbabilityClosure.CausalDoCalculus.dag_anc_marginal_prod_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L202) | 202 |
-| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_anc_marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L342) | 342 |
-| [ProbabilityClosure.CausalDoCalculus.dag_doKernel_local](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L359) | 359 |
-| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L386) | 386 |
-| [ProbabilityClosure.CausalDoCalculus.dag_eventProb_mono](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L391) | 391 |
-| [ProbabilityClosure.CausalDoCalculus.dag_mutilateIn_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L401) | 401 |
-| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_marginal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L406) | 406 |
-| [ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_restrict_dirac](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L455) | 455 |
-| [ProbabilityClosure.CausalDoCalculus.dag_doDist_restrict_X](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L481) | 481 |
-| [ProbabilityClosure.CausalDoCalculus.dag_activeState_not_mem_C](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L508) | 508 |
-| [ProbabilityClosure.CausalDoCalculus.dag_activeState_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L512) | 512 |
-| [ProbabilityClosure.CausalDoCalculus.dag_dSep_subgraph](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L523) | 523 |
-| [ProbabilityClosure.CausalDoCalculus.dag_dSep_mono_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L528) | 528 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralStep_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L549) | 549 |
-| [ProbabilityClosure.CausalDoCalculus.dag_subset_moralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L553) | 553 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_subset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L564) | 564 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_fixpoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L579) | 579 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralComp_adj_closed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L614) | 614 |
-| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_bwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L620) | 620 |
-| [ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_fwd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L640) | 640 |
-| [ProbabilityClosure.CausalDoCalculus.dag_dSep_implies_moralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L669) | 669 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralPartition_eventProb_sub_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L827) | 827 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L992) | 992 |
-| [ProbabilityClosure.CausalDoCalculus.dag_dSep_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1026) | 1026 |
-| [ProbabilityClosure.CausalDoCalculus.dag_moralSep_kernel_mod_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1040) | 1040 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1098) | 1098 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule1_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1130) | 1130 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1146) | 1146 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule2_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1266) | 1266 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1283) | 1283 |
-| [ProbabilityClosure.CausalDoCalculus.doCalc_rule3_sound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1426) | 1426 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_obs_eq_doEmpty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1476) | 1476 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_empty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1484) | 1484 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1490) | 1490 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_condProb_eq_of_eq_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1501) | 1501 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_total_partition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1509) | 1509 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_identifies_doDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1540) | 1540 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_bool_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1957) | 1957 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_obs_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1970) | 1970 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_do_weight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1982) | 1982 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_obs_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1993) | 1993 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_do_prob](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2019) | 2019 |
-| [ProbabilityClosure.CausalDoCalculus.frontdoor_direct_effect_breaks_formula_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L2030) | 2030 |
-
-Definitions and types:
-
-- `structure` [ProbabilityClosure.CausalDoCalculus.TopoDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L47) (L47)
-- `structure` [ProbabilityClosure.CausalDoCalculus.FinDAGSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L53) (L53)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateIn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L59) (L59)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMutilateOut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L67) (L67)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagDoAssign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L72) (L72)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagDoKernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L77) (L77)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagAncStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L86) (L86)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagAnc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L90) (L90)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagJointOfKer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L325) (L325)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagObsDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L353) (L353)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagDoDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L371) (L371)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagEventProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L377) (L377)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagCondProb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L382) (L382)
-- `inductive` [ProbabilityClosure.CausalDoCalculus.ActiveState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L492) (L492)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagDSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L505) (L505)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralAdj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L533) (L533)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L538) (L538)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralComp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L542) (L542)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagMoralSep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L546) (L546)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagSplice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L741) (L741)
-- `structure` [ProbabilityClosure.CausalDoCalculus.MoralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L746) (L746)
-- `def` [ProbabilityClosure.CausalDoCalculus.dag_moralPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L759) (L759)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1444) (L1444)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorVal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1454) (L1454)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorOverlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1462) (L1462)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorFormula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1468) (L1468)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessDAG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1920) (L1920)
-- `def` [ProbabilityClosure.CausalDoCalculus.dagBernBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1930) (L1930)
-- `def` [ProbabilityClosure.CausalDoCalculus.frontdoorDirectWitnessSCM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/probability-closure/ProbabilityClosure/CausalDoCalculus.lean#L1938) (L1938)
 
 </details>
 

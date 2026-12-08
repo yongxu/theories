@@ -616,12 +616,12 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
       "role": "integration",
-      "sha256": "31c33a5820565222814c3ad2b3d3288453b9b34660737727ce9e281049e3c31d"
+      "sha256": "2ecaab70e49eacdc25298ccca85504d4c4e68c83056b742f9230d639d25c465e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
-      "sha256": "b8d41718ca68be266c2f8540b8dc30dce516cc7cdb67da0b85a00976ad844649"
+      "sha256": "aba31f5997096b376b93085322568b1f64cfb1206bc5926df6a03127e8b50291"
     },
     {
       "path": "experiments/cgg-empirical-falsification/README.md",
