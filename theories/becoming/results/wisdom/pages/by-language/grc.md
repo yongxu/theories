@@ -21,12 +21,12 @@
 | [greek/medicine/galenic](../by-system/greek.md) | 2 | 2 | 2 |
 | [greek/medicine/hippocratic](../by-system/greek.md) | 8 | 8 | 8 |
 | [greek/neoplatonic](../by-system/greek.md) | 2 | 2 | 2 |
-| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 47 |
+| [greek/peripatetic](../by-system/greek.md) | 43 | 43 | 48 |
 | [greek/platonic](../by-system/greek.md) | 21 | 23 | 23 |
 | [greek/platonic/commentary](../by-system/greek.md) | 3 | 3 | 3 |
 | [greek/presocratic/eleatic](../by-system/greek.md) | 5 | 5 | 5 |
 | [greek/presocratic/empedoclean](../by-system/greek.md) | 1 | 1 | 1 |
-| [greek/presocratic/heraclitean](../by-system/greek.md) | 12 | 12 | 12 |
+| [greek/presocratic/heraclitean](../by-system/greek.md) | 12 | 12 | 13 |
 | [greek/presocratic/milesian](../by-system/greek.md) | 1 | 1 | 1 |
 | [greek/pyrrhonist](../by-system/greek.md) | 6 | 6 | 7 |
 | [greek/stoic/epictetan](../by-system/greek.md) | 2 | 2 | 2 |
@@ -486,6 +486,15 @@ Original text owed
 - [graded-significance-and-priority](../graded-significance-and-priority.md) · **divergence** · not read by a second reader — Bringing treatment of distant people nearer while differences of degree remain.
 
 
+## [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md)
+
+<span lang="grc-Grek">ἁρμονίη ὅκωσπερ τόξου καὶ λύρης</span>
+
+- `s-greek-heraclitus-b51` · independent line `s-greek-heraclitus-b51` · [greek/presocratic/heraclitean](../by-system/greek.md)
+- Source: Heraclitus, Fragments, DK 22 B51 (the attunement of bow and lyre), H. Diels, Fragmente der Vorsokratiker, Bibliotheca Augustana
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · **checked** by a second reader — ἁρμονίη ὅκωσπερ τόξου καὶ λύρης
+
+
 ## [identification-where-bounded](../identification-where-bounded.md)
 
 <span lang="grc-Grek">ἀβέβαιος ἔσται ἡ ἐπαγωγή</span>
@@ -541,6 +550,15 @@ Original text owed
 - `s-greek-aristotle-akrasia` · independent line `s-greek-aristotle-akrasia` · [greek/peripatetic](../by-system/greek.md)
 - Source: Aristotle, Nicomachean Ethics, VII.2–3, 1145b–1147b, W. D. Ross, English translation, Internet Classics Archive
 - [loops-within-what-a-law-reads](../loops-within-what-a-law-reads.md) · **scope** · **checked** by a second reader — Since we speak of knowing in two ways, having knowledge without using it and using it, it will make a difference whether one acts wrongly having knowledge but not exercising it or exercising it; the first does not seem strange (VII.3, 1146b31-35), read with 1147a1-3: nothing prevents one who has both premises from acting against knowledge, using the universal and not the particular. It meets L1 and L3 as consequences: a level the law does not read is coupled with strength zero, and what nothing reads is carried nowhere, two courses differing only there going alike.
+
+
+## [non-possessive-support](../non-possessive-support.md)
+
+<span lang="grc-Grek">τάς τε κτήσεις κοινὰς εἶναι βέλ- τιον καὶ τὰς χρήσεις</span>
+
+- `s-greek-aristotle-common-property` · independent line `s-greek-aristotle-common-property` · [greek/peripatetic](../by-system/greek.md)
+- Source: Aristotle, Politics, II.5, Benjamin Jowett, English translation, Internet Classics Archive
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — τάς τε κτήσεις κοινὰς εἶναι βέλτιον καὶ τὰς χρήσεις
 
 
 ## [one-move-covering](../one-move-covering.md)

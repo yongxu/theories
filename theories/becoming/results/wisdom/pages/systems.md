@@ -6,20 +6,20 @@
 
 | System family | Sub-systems | Languages | Independent lines | Sayings | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- | --- |
-| [lineage](by-system/lineage.md) | 17 | 2 | 857 | 857 | 15 | 21 |
+| [lineage](by-system/lineage.md) | 17 | 2 | 857 | 857 | 17 | 24 |
 | [tradition](by-system/tradition.md) | 7 | 1 | 205 | 205 | 1 | 2 |
-| [science](by-system/science.md) | 25 | 4 | 172 | 179 | 20 | 35 |
-| [greek](by-system/greek.md) | 20 | 1 | 143 | 148 | 61 | 153 |
-| [abrahamic](by-system/abrahamic.md) | 35 | 9 | 130 | 171 | 63 | 174 |
-| [chinese](by-system/chinese.md) | 56 | 4 | 108 | 126 | 48 | 156 |
+| [science](by-system/science.md) | 25 | 4 | 172 | 179 | 21 | 36 |
+| [greek](by-system/greek.md) | 20 | 1 | 143 | 148 | 63 | 155 |
+| [abrahamic](by-system/abrahamic.md) | 35 | 9 | 130 | 171 | 64 | 175 |
+| [chinese](by-system/chinese.md) | 56 | 4 | 108 | 126 | 51 | 160 |
 | [indian](by-system/indian.md) | 26 | 5 | 97 | 162 | 32 | 170 |
 | [buddhist](by-system/buddhist.md) | 16 | 5 | 51 | 75 | 27 | 78 |
 | [rosetta](by-system/rosetta.md) | 4 | 2 | 48 | 202 | 12 | 202 |
 | [indigenous](by-system/indigenous.md) | 19 | 4 | 39 | 40 | 21 | 38 |
-| [ai-alignment](by-system/ai-alignment.md) | 4 | 3 | 31 | 31 | 5 | 33 |
+| [ai-alignment](by-system/ai-alignment.md) | 4 | 3 | 31 | 31 | 8 | 36 |
 | [philosophy](by-system/philosophy.md) | 6 | 2 | 26 | 26 | 6 | 27 |
 | [african](by-system/african.md) | 14 | 5 | 23 | 30 | 10 | 26 |
-| [cybernetics](by-system/cybernetics.md) | 2 | 1 | 22 | 22 | 4 | 23 |
+| [cybernetics](by-system/cybernetics.md) | 2 | 1 | 22 | 22 | 6 | 25 |
 | [roman](by-system/roman.md) | 10 | 2 | 21 | 22 | 13 | 22 |
 | [economics](by-system/economics.md) | 6 | 1 | 13 | 13 | 5 | 14 |
 | [japanese](by-system/japanese.md) | 8 | 4 | 12 | 13 | 7 | 14 |

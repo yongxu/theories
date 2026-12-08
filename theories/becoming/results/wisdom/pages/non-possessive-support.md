@@ -6,7 +6,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 4 | 2 | 3 | 1 | 0 | 0 | 4 | 0 | 1 of 5 |
+| 8 | 7 | 4 | 6 | 1 | 0 | 0 | 7 | 0 | 4 of 8 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -40,6 +40,32 @@ An independent line counts sayings that come from one another (translation, comm
   - rendering (eng, Jewish Publication Society of America (1917)): <span lang="eng">thou shalt neither sow thy field, nor prune thy vineyard.</span>
   - **divergence**: "In the seventh year shall be a sabbath of solemn rest for the land, a sabbath unto the LORD: thou shalt neither sow thy field, nor prune thy vineyard" (25:4): six years of yield interleaved with a year in which the land is not worked. It meets the law's matter: giving interleaved with rest keeps a giver's reserve within its cone, where continuous giving can exhaust it. — The verse gives a command and grounds it as a sabbath to the LORD; it states no exhaustion or recovery of the soil. The law proves that a rest-interleaved duty cycle within its cone keeps giver and receiver above their floors and that continuous giving can exhaust the giver (its witness); it does not say that land is to rest, nor on which calendar. Verses 5-7 add that the aftergrowth is not harvested as usual but is food for owner, servants, hired worker, settler, cattle and wild beasts. Version 7 re-read r-ur3-02: The prohibition on sowing and pruning marks a sabbath for the land, whereas the reserve calculation would require a quantified surplus and shortfall before predicting any benefit from that calendar. (read by UR-L02 (Claude Opus))
   - not read by a second reader
+
+### English (`eng`)
+
+#### cybernetics/community-protocols
+
+- <span lang="eng-Latn">Forking preserves lineage without granting the source continuing control</span>  
+  theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, 21st c. CE, project corpus through 2026; stored, verbatim; saying `s-cybernetics-sty-fork-without-amnesia`, independent line s-cybernetics-sty-fork-without-amnesia
+  - **divergence**: Forking preserves lineage without granting the source continuing control. — Step 1: speaks to NonPossessiveSupport (possessive_vs_enabling_coupled_reserve_fiber_split, openInterface_preserves_internal_autonomy, indispensability_trap_vs_self_effacing_handoff), which separates enabling autonomy surviving exit from possessive control. Step 2-3: claiming generally that forking preserves lineage in distributed software/communities without continuing source control asserts a broader socio-technical regularity than the discrete care-cone theorem proves: divergence. (read by Antigravity (Row FM3, 8 Dec 2026))
+  - **checked** by a second reader
+
+#### lineage/theway
+
+- <span lang="eng-Latn">And plurality is not merely something that harmony must accommodate. It is what makes richer forms of harmony possible.</span>  
+  THEWAY.md, line 25, 27 November 2026; stored, verbatim; saying `s-lineage-theway-plurality-enables`, independent line s-lineage-theway-plurality-enables
+  - **divergence**: plurality is... what makes richer forms of harmony possible. — Step 1: speaks directly to NonPossessiveSupport (assimilation_collapses_while_plurality_survives, plural_mixed_preferences_coexist_viably), where preserving complementary plural ontologies avoids collapse while homogenization fails. Step 2-3: 'richer forms of harmony' introduces an evaluative/undefinable qualitative comparison outside bare survival cones (独 ⊭): divergence. (read by Antigravity (Row FM3, 8 Dec 2026))
+  - **checked** by a second reader
+
+### Ancient Greek (to 1453) (`grc`)
+
+#### greek/peripatetic
+
+- <span lang="grc-Grek">τάς τε κτήσεις κοινὰς εἶναι βέλ- τιον καὶ τὰς χρήσεις</span>  
+  Aristotle, Politics, II.5, 4th century BCE; stored, verbatim through `raw` at `ws-even`; saying `s-greek-aristotle-common-property`, independent line s-greek-aristotle-common-property
+  - rendering (eng, Benjamin Jowett): <span lang="eng">the use of it common</span>
+  - **divergence**: τάς τε κτήσεις κοινὰς εἶναι βέλτιον καὶ τὰς χρήσεις. — Step 1: speaks to NonPossessiveSupport (symmetric_careFieldGate_admits_vulnerability_and_blocks_predation, plural_mixed_preferences_coexist_viably), which shows how pooled surplus supports vulnerable members without predation. Step 2-3: Aristotle asserts normatively that common property/use is 'better' (βέλτιον), which dynamics never entails (独 ⊭): divergence. (read by Antigravity (Row FM3, 8 Dec 2026))
+  - **checked** by a second reader
 
 ### Latin (`lat`)
 

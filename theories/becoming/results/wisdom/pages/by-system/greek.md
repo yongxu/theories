@@ -18,12 +18,12 @@
 | greek/medicine/galenic | 2 | 2 | 2 |
 | greek/medicine/hippocratic | 8 | 8 | 8 |
 | greek/neoplatonic | 2 | 2 | 2 |
-| greek/peripatetic | 43 | 43 | 47 |
+| greek/peripatetic | 43 | 43 | 48 |
 | greek/platonic | 21 | 23 | 23 |
 | greek/platonic/commentary | 3 | 3 | 3 |
 | greek/presocratic/eleatic | 5 | 5 | 5 |
 | greek/presocratic/empedoclean | 1 | 1 | 1 |
-| greek/presocratic/heraclitean | 12 | 12 | 12 |
+| greek/presocratic/heraclitean | 12 | 12 | 13 |
 | greek/presocratic/milesian | 1 | 1 | 1 |
 | greek/pyrrhonist | 6 | 6 | 7 |
 | greek/stoic/epictetan | 2 | 2 | 2 |
@@ -438,6 +438,7 @@ Original text owed
 
 - `s-greek-aristotle-common-property` · independent line `s-greek-aristotle-common-property` · [grc](../by-language/grc.md)
 - Source: Aristotle, Politics, II.5, Benjamin Jowett, English translation, Internet Classics Archive
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — τάς τε κτήσεις κοινὰς εἶναι βέλτιον καὶ τὰς χρήσεις
 - No counterpart · **no-counterpart** · **checked** by a second reader — Aristotle judges it better for possessions to be privately owned and made common in their use.
 
 <span lang="grc-Grek">ἥ τε λεγομένη αὐτάρκεια περὶ τὴν θεωρητικὴν μάλιστʼ ἂν εἴη·</span>
@@ -882,6 +883,7 @@ Original text owed
 
 - `s-greek-heraclitus-b51` · independent line `s-greek-heraclitus-b51` · [grc](../by-language/grc.md)
 - Source: Heraclitus, Fragments, DK 22 B51 (the attunement of bow and lyre), H. Diels, Fragmente der Vorsokratiker, Bibliotheca Augustana
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · **checked** by a second reader — ἁρμονίη ὅκωσπερ τόξου καὶ λύρης
 - No counterpart · **no-counterpart** · not read by a second reader — The simultaneous opposed pulls that make the bow or lyre work.
 
 <span lang="grc-Grek">βασιλεύς</span>

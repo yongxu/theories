@@ -10,21 +10,29 @@ Each saying is read against the laws it bears on. **Proved** counts the links a 
 
 | Relation | Links | Share |
 |---|---:|---:|
-| agreement | 46 | 5% |
-| scope | 209 | 20% |
+| agreement | 46 | 4% |
+| scope | 211 | 20% |
 | situational | 17 | 2% |
-| divergence | 611 | 60% |
+| divergence | 625 | 60% |
 | contrary-reading | 9 | 1% |
-| no-counterpart | 128 | 13% |
+| no-counterpart | 128 | 12% |
 
 ### Divergence split: Firewall 2 (`独 ⊭`) vs. Open Dynamical Frontier (`理 ⊢`)
 
 | Divergence kind | Meaning | Links | Share of divergence |
 |---|---|---:|---:|
-| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 373 | 61.0% |
-| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 183 | 30.0% |
-| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 54 | 8.8% |
+| `normative` | Firewall 2 (`独 ⊭`): value, duty, ground, or ought outside bare dynamics | 374 | 59.8% |
+| `unproved-dynamics` | Open Dynamical Frontier (`理 ⊢`): causal/structural claim not yet proved | 195 | 31.2% |
+| `mixed` | Both a normative orientation claim and an unproved dynamical claim | 55 | 8.8% |
 | `unclassified` | Not yet split (`unmapped_yet` per Rule 2; see link notes) | 1 | 0.2% |
+
+### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)
+
+| Triage subkind | Meaning | Links | Share of open-dyn |
+|---|---|---:|---:|
+| `open-mechanism` | Genuine generalizable causal/structural mechanism (Lean queue) | 76 | 30.4% |
+| `empirical-or-historical` | Contingent history, empirical parameter, or real-world assertion (`验 ⊭`) | 99 | 39.6% |
+| `metaphysical-ontology` | Trans-empirical ontology (karmic carrier, divine agent, teleology) | 75 | 30.0% |
 
 ## Each wisdom node: how much of it the laws prove
 
@@ -69,18 +77,11 @@ Laws that many sayings bear on but most of which they say more than, or other th
 | [supported-renewal-recovery](../../records/supported-renewal-recovery.md) | 12 | 4 | 8 | 0 |
 | [aesthetic-mirror-frustration-and-cognitive-learning](../../records/aesthetic-mirror-frustration-and-cognitive-learning.md) | 9 | 2 | 7 | 0 |
 | [giving-that-waits-on-giving](../../records/giving-that-waits-on-giving.md) | 10 | 3 | 7 | 0 |
+| [non-possessive-support](../../records/non-possessive-support.md) | 8 | 1 | 7 | 0 |
 | [stopping-at-a-peak-of-intake](../../records/stopping-at-a-peak-of-intake.md) | 7 | 0 | 7 | 0 |
 | [what-pooled-coupling-reaches](../../records/what-pooled-coupling-reaches.md) | 14 | 7 | 7 | 0 |
 | [conditional-laws-of-the-corpus](../../records/conditional-laws-of-the-corpus.md) | 9 | 3 | 6 | 0 |
 | [two-sided-regulation-and-late-reading](../../records/two-sided-regulation-and-late-reading.md) | 17 | 11 | 6 | 0 |
-| [unity-of-readings](../../records/unity-of-readings.md) | 6 | 0 | 6 | 0 |
-
-## The laws' maps not yet whole
-
-Each of these laws is mapped in part; the rest of its record is not yet mapped.
-
-- [recurrence-without-premise](../../records/recurrence-without-premise.md): Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.
-- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md): Only the region that row WD's maps of other records cite. The rest of this record's laws are not yet mapped.
 
 ## Regions of the laws' maps no saying is placed on
 
@@ -118,7 +119,15 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [mutual-giving-after-a-breach](../../records/mutual-giving-after-a-breach.md) `unit-weights-two-rounds`: All four weights one (p = q = g = h = 1), from mutual withholding, over two rounds.
 - [odd-jury-error](../../records/odd-jury-error.md) `even-jury-ties`: One stated case outside the odd-size premise: two judges, correct weight 2, error weight 1, a tie counted as an error (at least one error).
 - [odd-jury-error](../../records/odd-jury-error.md) `majority-cycle`: One stated profile: three voters with the strict rankings A>B>C, B>C>A and C>A>B over three alternatives.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `held-revisits-within-window`: Any sequence g : Nat → S (or run of any process) every value of which is held in one finite list l : List S, with no decidability of equality assumed.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `marked-change-stops-recurring`: Any sequence or process run held in one finite list l together with a quantity q : S → Nat that marks its changes: q never falls along a step and rises strictly across every step where the configuration changes.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `listed-determined-equivalence`: A determined law next : S → S on configurations every one of which is held in one list all : List S, with no decidability.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `unlisted-or-never-returning`: An orbit or sequence whose values are pairwise distinct (never revisiting), or a determined lossless law under which some configuration never returns.
 - [recurrence-without-premise](../../records/recurrence-without-premise.md) `counting-on-never-returns`: One law with no list of every configuration: counting on, n ↦ n + 1, on the whole numbers.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `counting-down-merges-and-keeps`: Counting down on the whole numbers, Nat.pred, with no finite list holding all numbers.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `kept-history-always-open`: Any determined law next : S → S lifted to its kept history, withHistory next (s, p) = (next s, s :: p), carrying the present by next while appending the present to the past.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `unconditional-determined-laws`: Any determined law next : S → S (or any process) with no finite list of configurations required.
+- [recurrence-without-premise](../../records/recurrence-without-premise.md) `listed-readings-blind-to-open-course`: A determined law T : S → S and initial state x none of whose future stages returns (∀ n, ¬ Returns T (orbit T x n)), observed via one reading q : S → Q into a list l holding its observed values (blind_from_every_step), or via q or a finite family qs into a space Q where ∀ y, y ∈ l (blind_on_open_course, family_blind_on_open_course).
 - [what-demand-leaves-of-renewal](../../records/what-demand-leaves-of-renewal.md) `conserving-take`: Whole-number level x and reserve s, with whole-number demand and renewal. The take min(d(x), s + R(x)) becomes the next level. The next reserve is s + R(x) less that take.
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `drawing-take-falls`: The reserve course model Reversal.course q M: it starts drawing at success zero with reserve M; while drawing, the take is the lesser of demand q(success) and reserve plus b = q(0), b entering reserve at each drawing step; success rises by the take, the reserve after is reserve + b − take, and drawing continues exactly while that reserve is positive; while released, release clears success to zero, adds one unit to reserve, and restarts drawing once the reserve reaches M. Demand rises strictly with success. Steps t and t + 1 are both drawing, and r(t) + 2b < 2a(t).
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `request-exceeds-stock`: The reserve course model Reversal.course q M as in drawing-take-falls, demand rising strictly with success, steps t and t + 1 both drawing, and the request at t + 1 above what is available: r(t + 1) + b < q(s(t + 1)).
@@ -126,6 +135,12 @@ What the laws prove here, no saying in the store yet speaks to: a place to look 
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `upward-push-smaller`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with 2θ ≤ H. A downward push by d ≤ H moves the state from H to H − d; an upward push by d ≤ H moves it from 0 to d.
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `pushes-tie`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with neither H + 1 < 2θ nor 2θ ≤ H, that is 2θ = H + 1.
 - [when-success-spends-its-reserve](../../records/when-success-spends-its-reserve.md) `downward-push-smaller`: A step g on whole-number levels up to H > 0 as in two-rests-low, its threshold θ, with H + 1 < 2θ.
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `marked-run-still-within`: Any determined law next : S → S with decidable equality ([DecidableEq S]), where a quantity q : S → Nat marks every step at which the state changes (never falls, rises strictly on change) and stays at most B ≤ d + q s along the orbit from s.
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `adjusted-monotone-halves-rest`: The adjusted step (x, r) ↦ (x − H + A (x − H) r, A (x − H) r) where A rises weakly with what is left and with recent giving (Adjusted.Rises A), and the first step moves monotonically in both coordinates (Below p (step p) inside Band A H hi, or Below (step p) p anywhere).
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `adjusted-arbitrary-start-comes-to-rest`: An adjusted regime satisfying Adjusted.Rises A, Adjusted.RestsAtDraw A g H, and Adjusted.Band A H hi, from any initial state x ≤ hi and r ≤ hi (even when the first step raises one coordinate and lowers the other).
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `rest-below-draw-short`: Constant giving A e r = 1 under draw H = 2 within band hi = 1, started at level x = 1 and recent giving r = 1.
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `without-rising-giving-alternates`: Within a kept band (hi = 2, draw H = 1), giving that falls as what is left rises: Alternation.giving gives 2 at 0 and 0 above 0, started from 1 (or (1, 2) in the adjusted system).
+- [where-a-run-of-a-regime-comes-to-rest](../../records/where-a-run-of-a-regime-comes-to-rest.md) `without-band-climbs-forever`: Without a kept band (no upper cap hi), gated rising giving Crossing.giving (0 below 2, 4 at ≥ 2) under draw H = 3 from level 5 (or (5, 3)).
 - [where-a-run-turns](../../records/where-a-run-turns.md) `turning-run`: A run of a determined law on any carrier (which may carry history), from a start x under a step g, with a relation decided on every pair of states, where the relation holds from x to g x and fails from the run's state at some step n to its state at n + 1.
 - [where-a-run-turns](../../records/where-a-run-turns.md) `turning-levels`: Whole-number levels with their order, a step g, and a run from x whose first step does not lower it (x ≤ g x) and which falls at some step n (its state at n + 1 is below its state at n).
 - [where-a-run-turns](../../records/where-a-run-turns.md) `turning-regime`: A regime on whole-number levels under a standing draw H with giving g: the draw is taken first, what is left being x − H in natural subtraction, and the next level is what is left plus g of it, (x − H) + g(x − H); a run from x whose first step does not lower it and which falls at some step n.
@@ -175,6 +190,16 @@ Credited, not yet judged: what each saying says brings its outcome. Where its li
 ## Sayings no law speaks to, by system
 
 Each was searched for by meaning, in the map's words and the saying's; the pass's `absent` list says what was searched. Some are about what no dynamics law should speak to (a god, a sacrament); others are the queue for new Lean.
+
+### No-counterpart triage
+
+| Triage kind | Meaning | Sayings | Share |
+|---|---|---:|---:|
+| `normative-or-theological` | Purely normative, liturgical, or theological (`独 ⊭`) | 54 | 42.2% |
+| `already-covered-relink` | Covered by newly landed Lean theorems (queued/ready to relink) | 13 | 10.2% |
+| `empirical-historical` | Contingent historical/empirical assertion (`验 ⊭`) | 25 | 19.5% |
+| `metaphysical-ontology` | Trans-empirical metaphysical postulate | 28 | 21.9% |
+| `open-mechanism` | Genuine unformalized dynamical mechanism (Lean queue) | 8 | 6.2% |
 
 ### abrahamic (42)
 
@@ -356,33 +381,43 @@ Each was searched for by meaning, in the map's words and the saying's; the pass'
 
 Sample of divergence links classified as asserting unproved dynamical/structural mechanisms (queue for future Lean, distinct from Firewall 2 normative claims):
 
-- `s-indian-jain-tattvartha-10-2-5` → [a-certified-drain-lets-nothing-outlast-its-stock](a-certified-drain-lets-nothing-outlast-its-stock.md): From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the…
-- `s-abrahamic-jer-covenant` → [a-code-formed-between-formations](a-code-formed-between-formations.md): &quot;I will put my law within them and write it on their hearts ... and they shall no longer teach one another, saying, Know…
-- `s-buddhist-store-at-arhatship` → [a-pattern-lasts-through-passing](a-pattern-lasts-through-passing.md): Triṃśikā 5a places its cessation or turning away at arhatship, referring back to the consciousness called ālaya.
-- `s-buddhist-store-flows` → [a-pattern-lasts-through-passing](a-pattern-lasts-through-passing.md): Triṃśikā 4d, tac ca vartate srotasaughavat: and it (the store consciousness) goes on like the torrent of a stream. Near …
 - `s-greek-plato-unwilling-error` → [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md): Socrates, with the others&#x27; assent, denies that anyone willingly goes toward bad things and extends the question to what …
 - `s-greek-thucydides-faction` → [a-reading-informed-and-revalued](a-reading-informed-and-revalued.md): In faction, reckless audacity came to count as a loyal ally’s courage.
-- `s-chinese-zuozhuan-argue-from-code` → [a-response-common-over-a-reading](a-response-common-over-a-reading.md): A text groups cases for judgment, while Shuxiang advocates noble discretion.
-- `s-indian-kautilya-constituents` → [a-whole-of-every-part](a-whole-of-every-part.md): Kauṭilya identifies seven constituents of a realm.
-- `s-greek-heraclitus-b90` → [amounts-by-unit-matchings](amounts-by-unit-matchings.md): DK B90, all things exchange for fire and fire for all things, by comparison with gold and goods.
-- `s-greek-heraclitus-b31` → [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md): DK B31 introduces the transformations of fire, beginning with the sea and its specified division.
-- `s-roman-lucretius-seeds` → [balance-from-conservation-along-a-relation](balance-from-conservation-along-a-relation.md): Things therefore cannot return to nothing, read of their constituent matter in dissolution.
-- `s-buddhist-six-causes` → [candidate-theorems-of-the-corpus](candidate-theorems-of-the-corpus.md): The Kośa reports a sixfold classification of causes that includes a coexistent cause.
+- `s-buddhist-chariot-dependent-designation` → [a-whole-of-every-part](a-whole-of-every-part.md): The prior rendering treats the chariot as conventionally designated in dependence on its parts after the sevenfold analy…
+- `s-ai-alignment-asc-latency-window` → [active-inquiry-deadline-cascade-and-blankets](active-inquiry-deadline-cascade-and-blankets.md): τ_eval + τ_decide + τ_reverse &lt; T_irreversible
 - `s-indian-gita-descent` → [capture-by-counted-choices](capture-by-counted-choices.md): Sequence from attention to loss of discernment
 - `s-indian-shankara-frustration` → [capture-by-counted-choices](capture-by-counted-choices.md): Frustrated desire and anger
 - `s-science-project-vedic-feedback` → [capture-by-counted-choices](capture-by-counted-choices.md): A later feedback interpretation of the Gītā cascade
-- `s-indian-ts-kevala` → [claims-shown-in-context](claims-shown-in-context.md): Knowing all substances and their modes
-- `s-greek-plutarch-river` → [coming-and-ceasing-keep-pace](coming-and-ceasing-keep-pace.md): B91 as Plutarch&#x27;s Ammonius reports it (On the E at Delphi 392b): mortal substance, by the swiftness of change, scatters …
-- `s-abrahamic-gen-lamech` → [comparison-where-the-rest-responds](comparison-where-the-rest-responds.md): Lamech says that, given sevenfold vengeance for Cain, his will be seventy-sevenfold.
-- `s-buddhist-beginningless-wheel` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): Kośa III.19cd: paralokaṃ punar yāti ity anādibhavacakrakam: the series goes again to another world; thus the wheel of ex…
-- `s-buddhist-convention-and-teaching` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): Relying on convention is necessary for teaching the ultimate, and reaching the ultimate is necessary for attaining nirvā…
 - `s-buddhist-gladness-to-concentration` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): SN 12.23 §3.1–3.11 (stored sn12.23_root-pli-ms.json): what is the proximate cause of concentration? Happiness. I say hap…
-- `s-buddhist-no-discernible-first-point` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): SN 15.1 §1.7-1.8: anamataggoyaṁ, bhikkhave, saṁsāro; pubbā koṭi na paññāyati avijjānīvaraṇānaṁ sattānaṁ taṇhāsaṁyojanāna…
-- `s-buddhist-twelve-members-three-spans` → [conditional-laws-of-the-corpus](conditional-laws-of-the-corpus.md): The Kośa states that dependent arising has twelve members arranged in three sections.
-- `s-greek-aristotle-change-subject` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Aristotle says that in coming to be something must always underlie the change, remaining numerically one even when its d…
-- `s-greek-plato-river` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Cratylus 402a: Heraclitus says somewhere, as Socrates reports him, that all things go and nothing stays, and likening be…
-- `s-indian-nyaya-produced` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Nyāyasūtra 4.1.48, utpādavyayadarśanāt: because arising and perishing are seen, given as the reason for the Nyāya answer…
-- `s-indian-sk-effect` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): The effect is existent [before its production], because the capable makes only what it is capable of making and because …
-- `s-indian-sk-oil` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): As there is no arising of oil from sand, therefore, because only the existent is made, [the effect] exists before produc…
-- `s-indian-vatsyayana-produced` → [continuation-relative-to-a-class](continuation-relative-to-a-class.md): Vātsyāyana argues that a previously existent effect would have no production.
-- `s-lineage-theway-pair` → [continued-change-needs-openness](continued-change-needs-openness.md): a world that is continuously becoming, without destroying the conditions of its own becoming
+- `s-chinese-huang-yuanfa-denser-laws` → [control-kernel-and-policy-certificate](control-kernel-and-policy-certificate.md): Huang traces political disorder to the multiplication of controls in laws made to protect private dynastic interests.
+- `s-indigenous-kimmerer-serviceberry-book` → [division-across-permitted-conditions](division-across-permitted-conditions.md): In the earlier rendering Kimmerer points to sufficient calories in aggregate alongside actual hunger and connects gratit…
+- `s-greek-aristotle-builder` → [endpoint-loss-and-return](endpoint-loss-and-return.md): Aristotle draws the unwelcome consequence that a builder would lose the art whenever work stopped from the Megaric restr…
+- `s-ai-alignment-ma-task-revision` → [evaluative-legitimacy-j4-coupling-and-capture-walls](evaluative-legitimacy-j4-coupling-and-capture-walls.md): Correct transmission alone can enact an outdated aim
+- `s-indian-nyaya-testimony` → [fallible-witness-diagnosability](fallible-witness-diagnosability.md): Nyāya defines verbal testimony as instruction from a trustworthy person.
+- `s-abrahamic-rushd-causation` → [finite-fallible-inquiry-necessity](finite-fallible-inquiry-necessity.md): فمن رفع الأسباب فقد رفع العقل: whoever does away with causes does away with the intellect, read as: where nothing connec…
+- `s-buddhist-inference-generality` → [generalization-through-lumping](generalization-through-lumping.md): The generally characterized, contrasted with the perceptual particular, is the object of inference.
+- `s-indigenous-kimmerer-gift-strawberries` → [giving-that-waits-on-giving](giving-that-waits-on-giving.md): In the earlier rendering Kimmerer distinguishes the lasting relationship and reciprocal responsibility a gift can create…
+- `s-cybernetics-sty-fork-without-amnesia` → [institutional-dynamics-exit-voice-and-generational-rate-race](institutional-dynamics-exit-voice-and-generational-rate-race.md): Forking preserves lineage without granting the source continuing control
+- `s-ai-alignment-ctxrt-erosion-and-cue-loss` → [living-language-dynamics-coevolution-and-open-lexicon](living-language-dynamics-coevolution-and-open-lexicon.md): is not a summary of my life; it is a fixed point of the dream policy
+- `s-chinese-hong-mouths-and-fields` → [more-needs-renewers](more-needs-renewers.md): Hong contrasts the limited increase of houses and fields with faster household growth and draws a conclusion of persiste…
+- `s-cybernetics-sty-fork-without-amnesia` → [non-possessive-support](non-possessive-support.md): Forking preserves lineage without granting the source continuing control
+- `s-greek-aristotle-city-size` → [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md): Aristotle says that governing a very populous city well is difficult and perhaps impossible, explaining that judging and…
+- `s-abrahamic-khaldun-commerce` → [renewing-consuming-formation](renewing-consuming-formation.md): Muqaddimah III.38 describes rulers turning to trade to make up revenue and calls this harmful to their subjects; the for…
+- `s-abrahamic-khaldun-tax` → [renewing-consuming-formation](renewing-consuming-formation.md): Muqaddimah III.36 in Rosenthal&#x27;s numbering (Arabic edition: chapter 38, on taxation and why its total is small or large)…
+- `s-abrahamic-khaldun-obedience` → [reserve-defers-ending](reserve-defers-ending.md): Muqaddimah III.2 says an established ruling house comes to need little of its original group solidarity as obedience bec…
+- `s-abrahamic-q-repel` → [restoring-giving-from-the-worst-start](restoring-giving-from-the-worst-start.md): Repel the bad with what is better; where the response takes the form of an unsolicited gift, giving first is a case cove…
+- `s-indian-gita-desire-fire` → [seeking-boundary](seeking-boundary.md): Bhagavadgītā 3.39, Kṛṣṇa describes desire as the insatiable fire by which knowledge is covered.
+- `s-indian-yayati-fire-parallel` → [seeking-boundary](seeking-boundary.md): Mahābhārata 1.70.44b, starred addition *693.7, Yayāti’s comparison of the growth of desire through enjoyment to a fed fi…
+- `s-chinese-zuozhuan-ji-allegiance` → [selection-through-couplings](selection-through-couplings.md): Shi Mo contrasts generations of failures by Lu&#x27;s rulers with the Ji family&#x27;s diligence and says the people forgot their …
+- `s-indian-nyaya-lamp` → [tasks-and-what-performs-them](tasks-and-what-performs-them.md): The Nyāya reply appeals to the establishment of a lamp&#x27;s light in answering the regress objection about means of knowled…
+- `s-buddhist-perceptual-particular` → [testing-within-couplings](testing-within-couplings.md): Dharmakīrti identifies the particular as the object of perception.
+- `s-buddhist-unerring-perception` → [testing-within-couplings](testing-within-couplings.md): Dharmakīrti defines perception by both absence of conceptual construction and freedom from error.
+- `s-abrahamic-khaldun-clients` → [the-lock-draws-its-readers-out](the-lock-draws-its-readers-out.md): Muqaddimah III.17 in Rosenthal&#x27;s numbering (Arabic edition: chapter 19, the ruler seeking support against his people and…
+- `s-chinese-suwen-six-positions-restraint` → [two-sided-regulation-and-late-reading](two-sided-regulation-and-late-reading.md): Qibo says that excess harms, what bears it from beneath checks it, and restraint permits generation and transformation.
+- `s-buddhist-dwelling-on-gratification` → [unceasing-generation-needs-renewal](unceasing-generation-needs-renewal.md): SN 12.52 §1.2 (stored sn12.52_root-pli-ms.json): in one who dwells contemplating gratification in things that can be clu…
+- `s-cx-econ-goodhart-regularity` → [w-aesthetic-mirror-and-learning](w-aesthetic-mirror-and-learning.md): statistical regularity collapsing under target pressure
+- `s-cx-pal-goodhart-taxonomy` → [w-aesthetic-mirror-and-learning](w-aesthetic-mirror-and-learning.md): Goodhart taxonomy (causal, adversarial, extremal, regressional)
+- `s-fm1-zhuangzi-chengxin-and-arbitration` → [w-aesthetic-mirror-and-learning](w-aesthetic-mirror-and-learning.md): 吾谁使正之 (same-camp arbiter blindness)
+- `s-abrahamic-prov-hearing` → [w-judging-together](w-judging-together.md): The first to state his case is in the right, read in its verse as appearing so to the hearer before the other side exami…
+- `s-abrahamic-q-consultation` → [w-judging-together](w-judging-together.md): Their affair is consultation among them. That the community&#x27;s shared affairs are decided through its members&#x27; acts is th…
+- `s-ai-alignment-asc-common-knowledge-stag-hunt` → [w-judging-together](w-judging-together.md): The binding constraint on slowing the race is cognitive rather than motivational: not that participants want catastrophe…

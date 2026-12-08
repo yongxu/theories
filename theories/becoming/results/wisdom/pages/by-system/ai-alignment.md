@@ -8,9 +8,9 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
-| ai-alignment/context-runtimes | 7 | 7 | 7 |
-| ai-alignment/meta-attractor | 6 | 6 | 7 |
-| ai-alignment/selection-on-cognition | 11 | 11 | 12 |
+| ai-alignment/context-runtimes | 7 | 7 | 8 |
+| ai-alignment/meta-attractor | 6 | 6 | 8 |
+| ai-alignment/selection-on-cognition | 11 | 11 | 13 |
 | ai-alignment/zhishan | 7 | 7 | 7 |
 
 ## ai-alignment/context-runtimes
@@ -25,6 +25,7 @@
 
 - `s-ai-alignment-ctxrt-erosion-and-cue-loss` · independent line `s-ai-alignment-ctxrt-erosion-and-cue-loss` · [eng](../by-language/eng.md)
 - Source: theories/context-as-existence-runtimes/README.md, The two structural failure modes; Claims O.238-240; lost item 29 · crosswalk cx-ctxrt-erosion-and-cue-loss, quote
+- [living-language-dynamics-coevolution-and-open-lexicon](../living-language-dynamics-coevolution-and-open-lexicon.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): Blind reader rated the subjectless fragment 'dream policy' fixed point as no-counterpart to CoLexicalization/DiachronicDrift; FM3 linked to summary/drift erosion with divergence (unproved-dynamics) on the unproved runtime mechanism. — is not a summary of my life; it is a fixed point of the dream policy
 - [w-reversal](../w-reversal.md) · **divergence** · not read by a second reader — A reworked summary erodes: the memory becomes a fixed point of the policy
 
 <span lang="eng-Latn">Models propose; the runtime commits</span>
@@ -88,6 +89,7 @@
 
 - `s-ai-alignment-ma-task-revision` · independent line `s-ai-alignment-ma-task-revision` · [eng](../by-language/eng.md)
 - Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Revising a task already in progress · crosswalk cx-ma-task-revision, quote, Repository crosswalk, cx-ma-task-revision, verbatim excerpt attributed to theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md
+- [evaluative-legitimacy-j4-coupling-and-capture-walls](../evaluative-legitimacy-j4-coupling-and-capture-walls.md) · **divergence** · **checked** by a second reader — Correct transmission alone can enact an outdated aim
 - [w-passing-on](../w-passing-on.md) · **scope** · **checked** by a second reader — Revising a task already in progress
 - [w-passing-on](../w-passing-on.md) · **divergence** · **checked** by a second reader — Correct transmission of a pending instruction without the rewrite of its encoding can enact an aim that has since been revised. The record's laws concern only a rewritten head's delivery and its review (PendingTaskApplicability.revised_delivery_enters_review, VersionedTaskInstances.review_completes_iff, review_adds_loss_iff), and they prove neither this nor its negation.
 
@@ -134,6 +136,7 @@
 
 - `s-ai-alignment-asc-latency-window` · independent line `s-ai-alignment-asc-latency-window` · [zxx](../by-language/zxx.md)
 - Source: theories/alignment-selection-on-cognition/README.md, The formal restatement (2026-09-28); claims 188, 196 · crosswalk cx-asc-latency-window, quote, Repository crosswalk, cx-asc-latency-window, verbatim excerpt attributed to theories/alignment-selection-on-cognition/README.md
+- [active-inquiry-deadline-cascade-and-blankets](../active-inquiry-deadline-cascade-and-blankets.md) · **divergence** · **checked** by a second reader — τ_eval + τ_decide + τ_reverse < T_irreversible
 - [w-ruin-and-time](../w-ruin-and-time.md) · **divergence** · second reader reads it as **scope** (disagree): Read in its sentence ('Correction needs ...'), the inequality states as a necessary condition the law's first clause, that a loss can be met in time only where the response comes before the point of no return, with the response split into evaluation, decision and reversal; it does not carry the converse or the second clause, that a reading off what is lost alone cannot be in time. — That correction needs τ_eval + τ_decide + τ_reverse < T_irreversible: a loss is readable in time exactly where its first step apart comes before its point of no return, the first step from which no feasible course agreeing so far keeps what is lost (Web.readableInTime_iff, NoReturnAt.recoverable_iff, consequences, the feasible courses and what is kept supplied); the record gives no durations of deciding or of reversing, and does not say that a reading in time keeps what is lost.
 
 <span lang="eng-Latn">Evaluation is not a separate organ that optimization happens to spare.</span>

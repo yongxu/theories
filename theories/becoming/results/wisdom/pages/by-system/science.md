@@ -23,7 +23,7 @@
 | science/historical-dynamics | 1 | 1 | 0 |
 | science/irrigation-modeling | 1 | 1 | 1 |
 | science/linguistics/sanskrit-grammar | 1 | 1 | 1 |
-| science/mathematics/combinatorics | 1 | 1 | 1 |
+| science/mathematics/combinatorics | 1 | 1 | 2 |
 | science/mathematics/kinship | 1 | 1 | 0 |
 | science/medicine/clinical-trials | 1 | 1 | 1 |
 | science/physiology/allostasis | 1 | 1 | 1 |
@@ -660,6 +660,7 @@ Original withheld (copyright)
 
 - `s-science-hall-eligible-subsets` · independent line `s-science-hall-eligible-subsets` · [eng](../by-language/eng.md)
 - Source: Philip Hall, On Representatives of Subsets, Theorem 1, p. 27, the condition for a complete system of distinct representatives., Journal of the London Mathematical Society 10 (1935), 26–30, paper reproduced in PDF
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — Hall's subset condition for a complete system of distinct representatives
 - No counterpart · **no-counterpart** · not read by a second reader
 
 

@@ -25,11 +25,11 @@
 | [african/ubuntu/metz](../by-system/african.md) | 2 | 2 | 0 |
 | [african/ubuntu/restorative-justice](../by-system/african.md) | 1 | 1 | 1 |
 | [african/yoruba/ifa](../by-system/african.md) | 3 | 3 | 3 |
-| [ai-alignment/context-runtimes](../by-system/ai-alignment.md) | 7 | 7 | 7 |
-| [ai-alignment/meta-attractor](../by-system/ai-alignment.md) | 6 | 6 | 7 |
+| [ai-alignment/context-runtimes](../by-system/ai-alignment.md) | 7 | 7 | 8 |
+| [ai-alignment/meta-attractor](../by-system/ai-alignment.md) | 6 | 6 | 8 |
 | [ai-alignment/selection-on-cognition](../by-system/ai-alignment.md) | 9 | 9 | 10 |
 | [ai-alignment/zhishan](../by-system/ai-alignment.md) | 4 | 4 | 4 |
-| [cybernetics/community-protocols](../by-system/cybernetics.md) | 12 | 12 | 13 |
+| [cybernetics/community-protocols](../by-system/cybernetics.md) | 12 | 12 | 15 |
 | [cybernetics/community-swarms](../by-system/cybernetics.md) | 10 | 10 | 10 |
 | [economics/cooperative-infrastructure](../by-system/economics.md) | 5 | 5 | 5 |
 | [economics/growth](../by-system/economics.md) | 1 | 1 | 1 |
@@ -57,7 +57,7 @@
 | [indigenous/standing-rock-sioux](../by-system/indigenous.md) | 1 | 1 | 0 |
 | [japanese/mottainai](../by-system/japanese.md) | 1 | 1 | 0 |
 | [japanese/satoyama](../by-system/japanese.md) | 1 | 1 | 1 |
-| [lineage/theway](../by-system/lineage.md) | 19 | 19 | 21 |
+| [lineage/theway](../by-system/lineage.md) | 19 | 19 | 24 |
 | [mesoamerican/maya/calendar-education](../by-system/mesoamerican.md) | 1 | 1 | 1 |
 | [philosophy/ecological-critique-of-growth](../by-system/philosophy.md) | 1 | 1 | 1 |
 | [philosophy/human-solutions-museum](../by-system/philosophy.md) | 2 | 2 | 2 |
@@ -81,7 +81,7 @@
 | [science/historical-dynamics](../by-system/science.md) | 1 | 1 | 0 |
 | [science/irrigation-modeling](../by-system/science.md) | 1 | 1 | 1 |
 | [science/linguistics/sanskrit-grammar](../by-system/science.md) | 1 | 1 | 1 |
-| [science/mathematics/combinatorics](../by-system/science.md) | 1 | 1 | 1 |
+| [science/mathematics/combinatorics](../by-system/science.md) | 1 | 1 | 2 |
 | [science/medicine/clinical-trials](../by-system/science.md) | 1 | 1 | 1 |
 | [science/physiology/allostasis](../by-system/science.md) | 1 | 1 | 1 |
 | [science/physiology/homeostasis](../by-system/science.md) | 1 | 3 | 3 |
@@ -165,6 +165,12 @@ Original withheld (copyright)
 - Source: Robin Wall Kimmerer, The Serviceberry: Abundance and Reciprocity in the Natural World, CBS News excerpt, Juneberries, gratitude and the distinction between perceived scarcity and actual hunger., 2024 book excerpt released by CBS News
 - [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **divergence** · **checked** by a second reader — In the earlier rendering Kimmerer points to sufficient calories in aggregate alongside actual hunger and connects gratitude with a sense of sufficiency.
 
+Original withheld (copyright)
+
+- `s-science-hall-eligible-subsets` · independent line `s-science-hall-eligible-subsets` · [science/mathematics/combinatorics](../by-system/science.md)
+- Source: Philip Hall, On Representatives of Subsets, Theorem 1, p. 27, the condition for a complete system of distinct representatives., Journal of the London Mathematical Society 10 (1935), 26–30, paper reproduced in PDF
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — Hall's subset condition for a complete system of distinct representatives
+
 
 ## [endpoint-loss-and-return](../endpoint-loss-and-return.md)
 
@@ -208,6 +214,15 @@ Original withheld (copyright)
 - [evaluative-independence-universal](../evaluative-independence-universal.md) · **divergence** · second reader could not judge (Text withheld for copyright with no rendering supplied.) — Ecological widening of the self
 
 
+## [evaluative-legitimacy-j4-coupling-and-capture-walls](../evaluative-legitimacy-j4-coupling-and-capture-walls.md)
+
+<span lang="eng-Latn">Correct transmission alone can enact an outdated aim</span>
+
+- `s-ai-alignment-ma-task-revision` · independent line `s-ai-alignment-ma-task-revision` · [ai-alignment/meta-attractor](../by-system/ai-alignment.md)
+- Source: theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md, Revising a task already in progress · crosswalk cx-ma-task-revision, quote, Repository crosswalk, cx-ma-task-revision, verbatim excerpt attributed to theories/meta-attractor/COLLECTIVE-DESTRUCTIVE-ATTRACTORS.md
+- [evaluative-legitimacy-j4-coupling-and-capture-walls](../evaluative-legitimacy-j4-coupling-and-capture-walls.md) · **divergence** · **checked** by a second reader — Correct transmission alone can enact an outdated aim
+
+
 ## [eventual-widening](../eventual-widening.md)
 
 <span lang="eng-Latn">It is toward an ever-richer capacity for becoming together.</span>
@@ -239,6 +254,30 @@ Original withheld (copyright)
 - `s-indigenous-kimmerer-gift-strawberries` · independent line `s-indigenous-kimmerer-gift-strawberries` · [indigenous/citizen-potawatomi/kimmerer](../by-system/indigenous.md)
 - Source: Robin Wall Kimmerer, Braiding Sweetgrass, “The Gift of Strawberries,” pp. 25–27, the grandmother’s knitted socks and the continuing relationship created by a gift., Milkweed Editions, 2013
 - [giving-that-waits-on-giving](../giving-that-waits-on-giving.md) · **divergence** · not read by a second reader — In the earlier rendering Kimmerer distinguishes the lasting relationship and reciprocal responsibility a gift can create from the settlement of a purchase.
+
+
+## [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md)
+
+<span lang="eng-Latn">Here, 和 is generative. It is not simply a desirable state of affairs.</span>
+
+- `s-lineage-theway-he-is-generative` · independent line `s-chinese-guoyu-zhengyu-harmony` · [lineage/theway](../by-system/lineage.md)
+- Source: THEWAY.md, line 33
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence: '和 is generative' goes beyond specific slack/co-creation witnesses, and 'desirable state of affairs' presupposes an evaluative axis separated by cut3_mechanics_not_entails_hao_mei_shan (FM3 tagged unproved-dynamics, blind reader tagged mixed).) — Here, 和 is generative. It is not simply a desirable state of affairs.
+
+<span lang="eng-Latn">Harmony, in this sense, is not the reduction of difference. It is a quality of the relationship between differences.</span>
+
+- `s-lineage-theway-quality-of-relation` · independent line `s-lineage-theway-quality-of-relation` · [lineage/theway](../by-system/lineage.md)
+- Source: THEWAY.md, line 23
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · second reader reads it as **scope** (disagree): Blind reader viewed the characterization of harmony as a quality of relationship between differences as scoped directly to luan_he_tong_three_way_separation and xie_vs_he_separation; FM3 keeps divergence (unproved-dynamics) conservatively for the broader conceptual definition. — Harmony, in this sense, is not the reduction of difference. It is a quality of the relationship between differences.
+
+
+## [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md)
+
+<span lang="eng-Latn">Forking preserves lineage without granting the source continuing control</span>
+
+- `s-cybernetics-sty-fork-without-amnesia` · independent line `s-cybernetics-sty-fork-without-amnesia` · [cybernetics/community-protocols](../by-system/cybernetics.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, Repository crosswalk, cx-sty-fork-without-amnesia, verbatim excerpt attributed to theories/spirit-space-token-and-yi-substrate/README.md
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — Forking preserves lineage without granting the source continuing control
 
 
 ## [interventional-causal-abstraction-and-goodhart](../interventional-causal-abstraction-and-goodhart.md)
@@ -280,6 +319,15 @@ Original withheld (copyright)
 - [keeping-widening-is-generation-losing-nothing](../keeping-widening-is-generation-losing-nothing.md) · **divergence** · **checked** by a second reader — Let what has not yet come into being arise, without severing that from which becoming arises
 
 
+## [living-language-dynamics-coevolution-and-open-lexicon](../living-language-dynamics-coevolution-and-open-lexicon.md)
+
+<span lang="eng-Latn">is not a summary of my life; it is a fixed point of the dream policy</span>
+
+- `s-ai-alignment-ctxrt-erosion-and-cue-loss` · independent line `s-ai-alignment-ctxrt-erosion-and-cue-loss` · [ai-alignment/context-runtimes](../by-system/ai-alignment.md)
+- Source: theories/context-as-existence-runtimes/README.md, The two structural failure modes; Claims O.238-240; lost item 29 · crosswalk cx-ctxrt-erosion-and-cue-loss, quote
+- [living-language-dynamics-coevolution-and-open-lexicon](../living-language-dynamics-coevolution-and-open-lexicon.md) · **divergence** · second reader reads it as **no-counterpart** (disagree): Blind reader rated the subjectless fragment 'dream policy' fixed point as no-counterpart to CoLexicalization/DiachronicDrift; FM3 linked to summary/drift erosion with divergence (unproved-dynamics) on the unproved runtime mechanism. — is not a summary of my life; it is a fixed point of the dream policy
+
+
 ## [loss-beyond-a-region](../loss-beyond-a-region.md)
 
 <span lang="eng-Latn">Something that appears harmonious at one scale may be destructive at another. Something that appears disruptive at one scale may enable a richer harmony at another.</span>
@@ -293,6 +341,21 @@ Original withheld (copyright)
 - `s-lineage-theway-within-a-boundary` · independent line `s-lineage-theway-within-a-boundary` · [lineage/theway](../by-system/lineage.md)
 - Source: THEWAY.md, line 89
 - [loss-beyond-a-region](../loss-beyond-a-region.md) · **divergence** · relation adopted from the second reader by the link's owner (That understanding within a boundary does not suffice speaks to the law (a smaller region leaves more beyond it, and nothing lies beyond only the whole), but it is asserted of harmony, a notion no law defines.) — cannot be understood solely from within a particular boundary
+
+
+## [non-possessive-support](../non-possessive-support.md)
+
+<span lang="eng-Latn">Forking preserves lineage without granting the source continuing control</span>
+
+- `s-cybernetics-sty-fork-without-amnesia` · independent line `s-cybernetics-sty-fork-without-amnesia` · [cybernetics/community-protocols](../by-system/cybernetics.md)
+- Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, Repository crosswalk, cx-sty-fork-without-amnesia, verbatim excerpt attributed to theories/spirit-space-token-and-yi-substrate/README.md
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — Forking preserves lineage without granting the source continuing control
+
+<span lang="eng-Latn">And plurality is not merely something that harmony must accommodate. It is what makes richer forms of harmony possible.</span>
+
+- `s-lineage-theway-plurality-enables` · independent line `s-lineage-theway-plurality-enables` · [lineage/theway](../by-system/lineage.md)
+- Source: THEWAY.md, line 25
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — plurality is... what makes richer forms of harmony possible
 
 
 ## [not-going-out-of-a-region](../not-going-out-of-a-region.md)

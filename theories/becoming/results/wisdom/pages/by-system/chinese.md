@@ -43,7 +43,7 @@
 | chinese/philosophy/fan-zhen | 1 | 1 | 1 |
 | chinese/poetry/zhou-odes | 5 | 6 | 10 |
 | chinese/political-thought/gu-yanwu | 3 | 3 | 3 |
-| chinese/political-thought/huang-zongxi | 7 | 7 | 8 |
+| chinese/political-thought/huang-zongxi | 7 | 7 | 10 |
 | chinese/political-thought/liu-zongyuan | 1 | 1 | 1 |
 | chinese/proverbial/hongloumeng | 1 | 1 | 1 |
 | chinese/proverbial/prudence | 1 | 1 | 1 |
@@ -52,9 +52,9 @@
 | chinese/proverbial/yijing | 1 | 1 | 2 |
 | chinese/reformist/tan-sitong | 1 | 1 | 1 |
 | chinese/ritual/monthly-ordinances | 1 | 1 | 1 |
-| chinese/statecraft/hong-liangji | 1 | 1 | 1 |
+| chinese/statecraft/hong-liangji | 1 | 1 | 2 |
 | chinese/statecraft/qin/five-powers | 1 | 1 | 1 |
-| chinese/statecraft/qingzhong | 4 | 4 | 9 |
+| chinese/statecraft/qingzhong | 4 | 4 | 10 |
 | chinese/statecraft/remonstrance | 2 | 2 | 2 |
 | chinese/statecraft/salt-and-iron/literati | 2 | 2 | 2 |
 | chinese/statecraft/salt-and-iron/official | 2 | 2 | 2 |
@@ -740,12 +740,14 @@ Original text owed
 
 - `s-chinese-huang-ming-double-service` · independent line `s-chinese-huang-ming-double-service` · [lzh](../by-language/lzh.md)
 - Source: 明夷待訪錄, 田制三, Single Whip and returning labor duties, V3Q02:116
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未幾而里甲之值年者，雜役仍復紛然。
 - No counterpart · **no-counterpart** · not read by a second reader — Previously consolidated service obligations are demanded again.
 
 <span lang="lzh-Hant">相沿至宋，未嘗減庸、調於租內，而復斂丁身錢米。後世安之，謂兩稅，租也；丁身，庸、調也；豈知其為重出之賦乎？</span>
 
 - `s-chinese-huang-song-double-levy` · independent line `s-chinese-huang-song-double-levy` · [lzh](../by-language/lzh.md)
 - Source: 明夷待訪錄, 田制三, Tang consolidation and Song reassessment, V3Q02:115
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未嘗減庸、調於租內，而復斂丁身錢米……相沿至宋……後世安之……豈知其為重出之賦乎？
 - [what-a-total-keeps](../what-a-total-keeps.md) · **scope** · not read by a second reader — After an earlier charge is folded into a total, its identity can disappear.
 - No counterpart · **no-counterpart** · not read by a second reader — The increase in a standing assessment when an old charge is folded into its base and then charged again.
 
@@ -853,6 +855,7 @@ Original text owed
 
 - `s-chinese-hong-mouths-and-fields` · independent line `s-chinese-hong-mouths-and-fields` · [lzh](../by-language/lzh.md)
 - Source: 洪亮吉《治平篇》, 卷施閣文甲集一, 意言·治平篇, Chinese Text Project, 洪北江詩文集, 卷施閣文甲集一, 意言; transcription as read for the crosswalk
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — 是田與屋之數常處其不足而户與口之數常處其有餘也
 - [more-needs-renewers](../more-needs-renewers.md) · **divergence** · not read by a second reader — Hong contrasts the limited increase of houses and fields with faster household growth and draws a conclusion of persistent shortage.
 
 
@@ -877,6 +880,7 @@ Original text owed
 
 - `s-chinese-guanzi-held-grain` · independent line `s-chinese-guanzi-held-grain` · [lzh](../by-language/lzh.md)
 - Source: 管子, 國蓄 73, V3M04:23
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — 計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。
 - [what-a-total-keeps](../what-a-total-keeps.md) · **agreement** · not read by a second reader — Equal totals can conceal the loss of an individual ration.
 - [division-by-exclusive-footprints](../division-by-exclusive-footprints.md) · **scope** · not read by a second reader — Distinct accessible units in an allocation already achieved.
 - [balance-from-conservation-along-a-relation](../balance-from-conservation-along-a-relation.md) · **scope** · not read by a second reader — Reachable stocks and the difference between a path and delivery by a deadline.

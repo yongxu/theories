@@ -7,12 +7,12 @@
 | Language (ISO 639-3) | Independent lines | Sayings | Systems | Wisdoms | Links |
 | --- | --- | --- | --- | --- | --- |
 | [Undetermined (und)](by-language/und.md) | 1191 | 1191 | 32 | 3 | 9 |
-| [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 63 | 302 |
-| [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 67 | 167 |
-| [Literary Chinese (lzh)](by-language/lzh.md) | 117 | 136 | 61 | 55 | 169 |
+| [English (eng)](by-language/eng.md) | 246 | 309 | 85 | 68 | 310 |
+| [Ancient Greek (to 1453) (grc)](by-language/grc.md) | 153 | 160 | 24 | 69 | 169 |
+| [Literary Chinese (lzh)](by-language/lzh.md) | 117 | 136 | 61 | 58 | 173 |
 | [Sanskrit (san)](by-language/san.md) | 109 | 179 | 25 | 36 | 186 |
 | [Ancient Hebrew (hbo)](by-language/hbo.md) | 54 | 70 | 7 | 28 | 74 |
-| [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 29 | 56 |
+| [Standard Arabic (arb)](by-language/arb.md) | 49 | 56 | 12 | 30 | 57 |
 | [Chinese (zho)](by-language/zho.md) | 48 | 100 | 4 | 12 | 100 |
 | [Latin (lat)](by-language/lat.md) | 32 | 39 | 15 | 21 | 40 |
 | [Pali (pli)](by-language/pli.md) | 22 | 27 | 4 | 11 | 28 |
@@ -34,7 +34,7 @@
 | [Judeo-Arabic (jrb)](by-language/jrb.md) | 2 | 2 | 1 | 1 | 2 |
 | [Russian (rus)](by-language/rus.md) | 2 | 2 | 1 | 1 | 2 |
 | [Jewish Babylonian Aramaic (ca. 200-1200 CE) (tmr)](by-language/tmr.md) | 2 | 2 | 1 | 3 | 3 |
-| [No linguistic content (zxx)](by-language/zxx.md) | 2 | 2 | 2 | 2 | 2 |
+| [No linguistic content (zxx)](by-language/zxx.md) | 2 | 2 | 2 | 3 | 3 |
 | [Akan (aka)](by-language/aka.md) | 1 | 1 | 1 | 1 | 1 |
 | [Persian (fas)](by-language/fas.md) | 1 | 1 | 1 | 1 | 1 |
 | [Gujarati (guj)](by-language/guj.md) | 1 | 1 | 1 | 0 | 1 |

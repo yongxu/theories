@@ -29,7 +29,7 @@
 | abrahamic/islamic/falsafa | 1 | 1 | 1 |
 | abrahamic/islamic/hadith | 7 | 7 | 7 |
 | abrahamic/islamic/hanbali | 1 | 1 | 1 |
-| abrahamic/islamic/history | 9 | 9 | 9 |
+| abrahamic/islamic/history | 9 | 9 | 10 |
 | abrahamic/islamic/imami | 1 | 1 | 0 |
 | abrahamic/islamic/jurisprudence | 6 | 8 | 8 |
 | abrahamic/islamic/kalam | 1 | 1 | 2 |
@@ -756,6 +756,7 @@ Original withheld (copyright)
 
 - `s-abrahamic-khaldun-dynasty` · independent line `s-abrahamic-khaldun-dynasty` · [arb](../by-language/arb.md)
 - Source: Ibn Khaldūn, al-Muqaddimah, III.12, Franz Rosenthal, The Muqaddimah (1958)
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — usually does not exceed three generations (each forty years)
 - [w-reversal](../w-reversal.md) · **divergence** · not read by a second reader — Dynastic success changes the habits and solidarity on which rule depended.
 
 <span lang="arb-Arab" dir="rtl">فإذا استقرّت الرّئاسة في أهل النّصاب المخصوص بالملك في الدّولة وتوارثوه واحدا بعد آخر في أعقاب كثيرين ودول متعاقبة نسيت النّفوس شأن الأوّليّة</span>

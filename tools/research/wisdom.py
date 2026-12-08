@@ -1427,6 +1427,31 @@ def check_folders(folders, others, reg, root, rep):
             if (sid, wid) not in div_pairs:
                 rep.err(os.path.join(store_dir, 'divergence_kinds'),
                         f'divergence_kinds entry ({sid}, {wid}) does not match any relation=="divergence" link')
+    triage_rows = load_frontier_triage(store_dir, reg, rep)
+    if triage_rows:
+        open_dyn_pairs = set()
+        no_cp_sayings = set()
+        for rows in list(rows_by.values()) + list(extra.values()):
+            for _, d in rows['links']:
+                if not isinstance(d, dict) or is_crosswalk_link(d):
+                    continue
+                rel = d.get('relation')
+                if rel == 'no-counterpart' and isinstance(d.get('saying'), str):
+                    no_cp_sayings.add(d['saying'])
+                elif rel == 'divergence':
+                    w = d.get('wisdom')
+                    for x in ([w] if isinstance(w, str) or w is None else w):
+                        if isinstance(x, str):
+                            dk = d.get('divergence_kind') or (div_kinds.get((d.get('saying'), x)) or {}).get('divergence_kind')
+                            if dk in ('unproved-dynamics', 'mixed'):
+                                open_dyn_pairs.add((d.get('saying'), x))
+        for (sid, wid, ttype), row in triage_rows.items():
+            if ttype == 'dynamics' and (sid, wid) not in open_dyn_pairs:
+                rep.err(os.path.join(store_dir, 'frontier_triage'),
+                        f'frontier_triage dynamics entry ({sid}, {wid}) does not match any unproved-dynamics/mixed divergence link')
+            elif ttype == 'no-counterpart' and sid not in no_cp_sayings:
+                rep.err(os.path.join(store_dir, 'frontier_triage'),
+                        f'frontier_triage no-counterpart entry ({sid}) does not match any relation=="no-counterpart" link')
     return rows_by
 
 
@@ -1479,6 +1504,8 @@ CREATE TABLE wisdom_node (id TEXT PRIMARY KEY, name_en TEXT NOT NULL, name_zh TE
   register TEXT);
 CREATE TABLE wisdom_node_case (wisdom TEXT NOT NULL, record TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('states', 'case', 'part')),
   read TEXT, why TEXT, PRIMARY KEY (wisdom, record));
+CREATE TABLE wisdom_frontier_triage (saying TEXT NOT NULL, wisdom TEXT NOT NULL DEFAULT '', triage_type TEXT NOT NULL CHECK (triage_type IN ('dynamics', 'no-counterpart')),
+  kind TEXT NOT NULL, owner TEXT, reason TEXT, PRIMARY KEY (saying, wisdom, triage_type));
 CREATE INDEX wisdom_saying_lang ON wisdom_saying(lang, system);
 CREATE INDEX wisdom_text_key ON wisdom_saying(text_key) WHERE text_key IS NOT NULL;
 CREATE INDEX wisdom_passage ON wisdom_saying(work, locator);
@@ -1602,7 +1629,62 @@ def load_divergence_kinds(store=STORE, reg=None, rep=None):
     return out
 
 
-def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None, div_kinds=None):
+def load_frontier_triage(store=STORE, reg=None, rep=None):
+    """Sidecar frontier triage classifications from frontier_triage/*.jsonl, keyed by (saying, wisdom, triage_type)."""
+    out = {}
+    d = os.path.join(store, 'frontier_triage')
+    if not os.path.isdir(d):
+        return out
+    dyn_allowed = set((reg or {}).get('dynamics_subkinds') or ('open-mechanism', 'empirical-or-historical', 'metaphysical-ontology'))
+    nc_allowed = set((reg or {}).get('no_counterpart_kinds') or (
+        'normative-or-theological', 'already-covered-relink', 'empirical-historical', 'metaphysical-ontology', 'open-mechanism'
+    ))
+    local_rep = rep if rep is not None else Report()
+    for fname in sorted(os.listdir(d)):
+        if not fname.endswith('.jsonl'):
+            continue
+        path = os.path.join(d, fname)
+        for where, row in read_jsonl(path, local_rep):
+            if not isinstance(row, dict):
+                local_rep.err(where, 'frontier_triage entry must be a JSON object')
+                continue
+            sid = row.get('saying')
+            ttype = row.get('triage_type')
+            wid = row.get('wisdom') or ''
+            kind = row.get('kind')
+            owner = row.get('owner')
+            reason = row.get('reason')
+            if not isinstance(sid, str) or not sid:
+                local_rep.err(where, 'frontier_triage entry missing saying')
+                continue
+            if ttype not in ('dynamics', 'no-counterpart'):
+                local_rep.err(where, f'frontier_triage triage_type {ttype!r} must be dynamics or no-counterpart')
+                continue
+            if ttype == 'dynamics' and (not isinstance(wid, str) or not wid):
+                local_rep.err(where, 'frontier_triage dynamics entry missing wisdom')
+                continue
+            if ttype == 'no-counterpart' and wid:
+                local_rep.err(where, 'frontier_triage no-counterpart entry must not specify wisdom')
+                continue
+            allowed = dyn_allowed if ttype == 'dynamics' else nc_allowed
+            if kind not in allowed:
+                local_rep.err(where, f'frontier_triage kind {kind!r} not in {sorted(allowed)}')
+                continue
+            if not isinstance(owner, str) or not owner.strip():
+                local_rep.err(where, 'frontier_triage entry missing owner')
+                continue
+            if not isinstance(reason, str) or not reason.strip():
+                local_rep.err(where, 'frontier_triage entry missing non-empty reason')
+                continue
+            key = (sid, wid, ttype)
+            if key in out:
+                local_rep.err(where, f'duplicate frontier_triage entry for {key}')
+                continue
+            out[key] = row
+    return out
+
+
+def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None, div_kinds=None, frontier_triage=None):
     """Fill the wisdom tables into an open SQLite connection (the map's index, or a file of its own)."""
     div_allowed = reg.get('divergence_kinds') or ('normative', 'unproved-dynamics', 'mixed')
     conn.executescript(SCHEMA.format(forms=_q(reg['forms']), bases=_q(reg['bases']), withheld=_q(reg['withheld']),
@@ -1771,6 +1853,9 @@ def index_tables(conn, rows_by, reg, recs, checks=None, maps=None, wisdoms=None,
         conn.execute('INSERT OR IGNORE INTO wisdom_lang VALUES (?,?)', (c, (reg.get('iso639') or {}).get(c)))
     for sid, lid in lines_of(said, derivs).items():
         conn.execute('UPDATE wisdom_saying SET line_id = ? WHERE id = ?', (lid, sid))
+    for (sid, wid, ttype), trow in (frontier_triage or {}).items():
+        conn.execute('INSERT OR REPLACE INTO wisdom_frontier_triage VALUES (?,?,?,?,?,?)',
+                     (sid, wid, ttype, trow.get('kind'), trow.get('owner'), trow.get('reason')))
     conn.commit()
 
 
@@ -1787,7 +1872,8 @@ def index_store(conn, root=ROOT):
     if report.errors:
         raise ValueError(report.errors[0])
     index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store),
-                 maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store, reg))
+                 maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store, reg),
+                 frontier_triage=load_frontier_triage(store, reg))
 
 
 SEMITIC_MARKS = re.compile('[\u0591-\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]')
@@ -2119,6 +2205,28 @@ def frontier_page(conn):
         for k, desc in kind_desc:
             c = div_counts.get(k, 0)
             out.append(f'| `{k}` | {desc} | {c} | {100 * c / div_total:.1f}% |')
+        dyn_triage_rows = conn.execute(
+            "SELECT COALESCE(t.kind, 'untriaged'), COUNT(*) "
+            "FROM wisdom_link l "
+            "LEFT JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') AND t.triage_type = 'dynamics' "
+            "WHERE l.relation = 'divergence' AND l.divergence_kind IN ('unproved-dynamics', 'mixed') "
+            "GROUP BY 1"
+        ).fetchall()
+        dyn_triage_counts = dict(dyn_triage_rows)
+        dyn_triage_total = sum(dyn_triage_counts.values())
+        if dyn_triage_total > 0 and any(k != 'untriaged' for k in dyn_triage_counts):
+            out += ['', '### Open Dynamical Frontier triage (`理 ⊢` vs. `验 ⊭` vs. metaphysical)', '',
+                    '| Triage subkind | Meaning | Links | Share of open-dyn |', '|---|---|---:|---:|']
+            subkind_desc = (
+                ('open-mechanism', 'Genuine generalizable causal/structural mechanism (Lean queue)'),
+                ('empirical-or-historical', 'Contingent history, empirical parameter, or real-world assertion (`验 ⊭`)'),
+                ('metaphysical-ontology', 'Trans-empirical ontology (karmic carrier, divine agent, teleology)'),
+                ('untriaged', 'Not yet triaged (`unmapped_yet`)'),
+            )
+            for k, desc in subkind_desc:
+                c = dyn_triage_counts.get(k, 0)
+                if c > 0 or k != 'untriaged':
+                    out.append(f'| `{k}` | {desc} | {c} | {100 * c / dyn_triage_total:.1f}% |')
     curated_standing = {
         wid: (reg if st == 'no-law' and reg in ('normative', 'translation') else st)
         for wid, st, reg in conn.execute('SELECT id, standing, register FROM wisdom_node').fetchall()
@@ -2163,6 +2271,30 @@ def frontier_page(conn):
     out += ['', '## Sayings no law speaks to, by system', '',
             'Each was searched for by meaning, in the map\'s words and the saying\'s; the pass\'s `absent` list says what was searched. '
             'Some are about what no dynamics law should speak to (a god, a sacrament); others are the queue for new Lean.', '']
+    nc_triage_rows = conn.execute(
+        "SELECT COALESCE(t.kind, 'untriaged'), COUNT(*) "
+        "FROM wisdom_link l "
+        "LEFT JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = '' AND t.triage_type = 'no-counterpart' "
+        "WHERE l.relation = 'no-counterpart' GROUP BY 1"
+    ).fetchall()
+    nc_triage_counts = dict(nc_triage_rows)
+    nc_triage_total = sum(nc_triage_counts.values())
+    if nc_triage_total > 0 and any(k != 'untriaged' for k in nc_triage_counts):
+        out += ['### No-counterpart triage', '',
+                '| Triage kind | Meaning | Sayings | Share |', '|---|---|---:|---:|']
+        nc_desc = (
+            ('normative-or-theological', 'Purely normative, liturgical, or theological (`独 ⊭`)'),
+            ('already-covered-relink', 'Covered by newly landed Lean theorems (queued/ready to relink)'),
+            ('empirical-historical', 'Contingent historical/empirical assertion (`验 ⊭`)'),
+            ('metaphysical-ontology', 'Trans-empirical metaphysical postulate'),
+            ('open-mechanism', 'Genuine unformalized dynamical mechanism (Lean queue)'),
+            ('untriaged', 'Not yet triaged (`unmapped_yet`)'),
+        )
+        for k, desc in nc_desc:
+            c = nc_triage_counts.get(k, 0)
+            if c > 0 or k != 'untriaged':
+                out.append(f'| `{k}` | {desc} | {c} | {100 * c / nc_triage_total:.1f}% |')
+        out.append('')
     rows = conn.execute('SELECT s.system, s.id, s.text FROM wisdom_link l JOIN wisdom_saying s ON s.id = l.saying '
                         "WHERE l.relation = 'no-counterpart' ORDER BY s.system, s.id").fetchall()
     by_root = {}
@@ -2174,11 +2306,21 @@ def frontier_page(conn):
             t = ' '.join((text or '').split())
             out.append(f'- `{sid}` ({system})' + (f': {_html.escape(t[:90])}{"…" if len(t) > 90 else ""}' if t else ''))
         out.append('')
-    unproved_rows = conn.execute(
-        "SELECT l.saying, l.wisdom, l.is_record, l.part, l.note FROM wisdom_link l "
-        "WHERE l.relation = 'divergence' AND l.divergence_kind = 'unproved-dynamics' "
-        "ORDER BY l.wisdom, l.saying LIMIT 30"
-    ).fetchall()
+    has_dyn_triage = conn.execute("SELECT COUNT(*) FROM wisdom_frontier_triage WHERE triage_type = 'dynamics'").fetchone()[0] > 0
+    if has_dyn_triage:
+        unproved_rows = conn.execute(
+            "SELECT l.saying, l.wisdom, l.is_record, l.part, l.note "
+            "FROM wisdom_link l "
+            "JOIN wisdom_frontier_triage t ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') AND t.triage_type = 'dynamics' "
+            "WHERE l.relation = 'divergence' AND t.kind = 'open-mechanism' "
+            "ORDER BY l.wisdom, l.saying LIMIT 40"
+        ).fetchall()
+    else:
+        unproved_rows = conn.execute(
+            "SELECT l.saying, l.wisdom, l.is_record, l.part, l.note FROM wisdom_link l "
+            "WHERE l.relation = 'divergence' AND l.divergence_kind = 'unproved-dynamics' "
+            "ORDER BY l.wisdom, l.saying LIMIT 30"
+        ).fetchall()
     if unproved_rows:
         out += ['## Open dynamical frontier (`unproved-dynamics` divergences)', '',
                 'Sample of divergence links classified as asserting unproved dynamical/structural mechanisms (queue for future Lean, distinct from Firewall 2 normative claims):', '']
@@ -2726,7 +2868,8 @@ def cmd_find(argv, default_root=ROOT):
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
         store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
         index_tables(conn, rows_by, reg, record_ids(root) or set(), checks={}, maps=load_maps(root),
-                     wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg))
+                     wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg),
+                     frontier_triage=load_frontier_triage(store_dir, reg))
         sids = search(conn, a.query, limit=a.limit)
         print(f'Store sayings matching {a.query!r}: {len(sids)}')
         for sid in sids:
@@ -2867,9 +3010,110 @@ def cmd_land(argv, default_root=ROOT):
         conn = sqlite3.connect(':memory:')
         rows_by = check_folders(store_passes(passes_dir), [], reg, root, Report())
         index_tables(conn, rows_by, reg, record_ids(root) or set(), checks=second_reads(store_dir),
-                     maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg))
+                     maps=load_maps(root), wisdoms=load_wisdoms(root), div_kinds=load_divergence_kinds(store_dir, reg),
+                     frontier_triage=load_frontier_triage(store_dir, reg))
         n_pages = write_pages(pages_dir, conn, root)
     print(f'Landed {a.read_id} at {dest} ({n_pages} pages updated)')
+    return 0
+
+
+def cmd_frontier_audit(argv, default_root=ROOT):
+    ap = argparse.ArgumentParser(prog='wisdom.py frontier-audit',
+                                 description='Cross-check periphery-manifest / theorem records against wisdom/ open-mechanism queue.')
+    ap.add_argument('--repo', default=default_root)
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args(argv)
+    root = os.path.abspath(a.repo or default_root)
+    conn = sqlite3.connect(':memory:')
+    try:
+        index_store(conn, root=root)
+        div_counts = dict(conn.execute(
+            "SELECT COALESCE(divergence_kind, 'unclassified'), COUNT(*) FROM wisdom_link WHERE relation = 'divergence' GROUP BY 1"
+        ).fetchall())
+        dyn_triage = dict(conn.execute(
+            "SELECT COALESCE(t.kind, 'untriaged'), COUNT(*) "
+            "FROM wisdom_link l LEFT JOIN wisdom_frontier_triage t "
+            "ON t.saying = l.saying AND t.wisdom = COALESCE(l.wisdom, '') AND t.triage_type = 'dynamics' "
+            "WHERE l.relation = 'divergence' AND l.divergence_kind IN ('unproved-dynamics', 'mixed') GROUP BY 1"
+        ).fetchall())
+        nc_triage = dict(conn.execute(
+            "SELECT COALESCE(t.kind, 'untriaged'), COUNT(*) "
+            "FROM wisdom_link l LEFT JOIN wisdom_frontier_triage t "
+            "ON t.saying = l.saying AND t.wisdom = '' AND t.triage_type = 'no-counterpart' "
+            "WHERE l.relation = 'no-counterpart' GROUP BY 1"
+        ).fetchall())
+        partial_maps = [r for r, in conn.execute("SELECT record FROM wisdom_map WHERE partial_en IS NOT NULL ORDER BY record").fetchall()]
+        recheck_count = 0
+        passes_dir = os.path.join(root, os.path.relpath(PASSES, ROOT))
+        for pdir in store_passes(passes_dir):
+            rp = os.path.join(pdir, 'read.json')
+            if os.path.isfile(rp):
+                recheck_count += len(_json(rp).get('recheck') or [])
+
+        # Records referenced anywhere in wisdom/
+        linked_recs = {r for r, in conn.execute("SELECT DISTINCT wisdom FROM wisdom_link WHERE is_record = 1").fetchall()}
+        linked_recs |= {r for r, in conn.execute("SELECT DISTINCT record FROM wisdom_link_case").fetchall()}
+        linked_recs |= {r for r, in conn.execute("SELECT DISTINCT record FROM wisdom_node_case").fetchall()}
+        linked_recs |= {r for r, in conn.execute("SELECT DISTINCT record FROM wisdom_crosswalk_target WHERE record IS NOT NULL").fetchall()}
+        linked_recs |= {r for r, in conn.execute("SELECT DISTINCT record FROM wisdom_map").fetchall()}
+
+        # Check all theorem records vs wisdom references & periphery manifest
+        rec_dir = os.path.join(root, 'theories', 'becoming', 'results', 'records')
+        all_recs = {}
+        unlinked_recent = []
+        if os.path.isdir(rec_dir):
+            for fname in sorted(os.listdir(rec_dir)):
+                if not fname.endswith('.json'):
+                    continue
+                rid = fname[:-5]
+                d = _json(os.path.join(rec_dir, fname))
+                all_recs[rid] = d
+                if d.get('kind') == 'theorem' and d.get('status') in ('recorded-checked', 'recorded') and rid not in linked_recs:
+                    rev = str(d.get('reviewed_at_utc') or '')
+                    if rev.startswith('2026-12'):
+                        unlinked_recent.append(rid)
+
+        manifest_path = os.path.join(root, 'experiments', 'integrated-correction', 'general-framework', 'generative-basis', 'lean', 'periphery-manifest.json')
+        unrecorded_active_pkgs = []
+        if os.path.isfile(manifest_path):
+            m = _json(manifest_path)
+            mods = m.get('modules', []) if isinstance(m, dict) else []
+            ref_texts = ' '.join(
+                json.dumps(r.get('references', []), ensure_ascii=False) + ' ' + str(r.get('canonical_source', ''))
+                for r in all_recs.values()
+            )
+            for mod in mods:
+                if not isinstance(mod, dict):
+                    continue
+                role = str(mod.get('role', ''))
+                if 'compat' in role or 'archived' in role:
+                    continue
+                src = str(mod.get('source', ''))
+                if src and src not in ref_texts:
+                    unrecorded_active_pkgs.append(mod.get('module'))
+
+        payload = {
+            'divergence_kinds': div_counts,
+            'open_dynamics_triage': dyn_triage,
+            'no_counterpart_triage': nc_triage,
+            'partial_maps': partial_maps,
+            'recheck_items': recheck_count,
+            'unlinked_dec_2026_theorem_records': unlinked_recent,
+            'unrecorded_active_periphery_modules': unrecorded_active_pkgs,
+        }
+        if a.json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print('=== Wisdom Frontier Audit ===')
+            print('divergence_kinds:', div_counts)
+            print('open_dynamics_triage:', dyn_triage)
+            print('no_counterpart_triage:', nc_triage)
+            print('partial_maps:', len(partial_maps), partial_maps)
+            print('recheck_items:', recheck_count)
+            print('unlinked_dec_2026_theorem_records:', len(unlinked_recent), unlinked_recent[:15])
+            print('unrecorded_active_periphery_modules:', len(unrecorded_active_pkgs), unrecorded_active_pkgs[:15])
+    finally:
+        conn.close()
     return 0
 
 
@@ -2883,6 +3127,8 @@ def main(argv=None):
         return cmd_second_read(argv[1:])
     if argv and argv[0] == 'land':
         return cmd_land(argv[1:])
+    if argv and argv[0] == 'frontier-audit':
+        return cmd_frontier_audit(argv[1:])
     if not argv or argv[0] not in ('check', 'pages', 'index'):
         argv = ['check'] + argv          # the study folder's old form: validate_sayings.py <folder> [--with ...]
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
@@ -2911,7 +3157,7 @@ def main(argv=None):
         conn = sqlite3.connect(target)
         store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
         index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root),
-                     div_kinds=load_divergence_kinds(store_dir, reg))
+                     div_kinds=load_divergence_kinds(store_dir, reg), frontier_triage=load_frontier_triage(store_dir, reg))
         if a.command == 'pages':
             if not a.out and not a.folders and not a.repo and a.registry == REGISTRY:
                 a.out = PAGES
@@ -2925,7 +3171,7 @@ def main(argv=None):
         conn = sqlite3.connect(':memory:')       # the committed pages must be what the store writes now
         store_dir = os.path.join(root, os.path.relpath(STORE, ROOT))
         index_tables(conn, rows_by, reg, record_ids(root) or set(), maps=load_maps(root), wisdoms=load_wisdoms(root),
-                     div_kinds=load_divergence_kinds(store_dir, reg))
+                     div_kinds=load_divergence_kinds(store_dir, reg), frontier_triage=load_frontier_triage(store_dir, reg))
         stale = pages_behind(conn, os.path.join(root, os.path.relpath(PAGES, ROOT)), root)
         if stale:
             rep.err(os.path.relpath(PAGES, ROOT), f'{len(stale)} pages are behind the store (e.g. {", ".join(stale[:3])}): '

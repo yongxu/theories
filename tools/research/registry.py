@@ -485,8 +485,10 @@ class Sources:
                 self.listed[key] = _ELABORATED_CACHE[ekey]
             else:
                 data = self.receipt(path)
-                val = frozenset(d.get('name') for m in data.get('modules', []) if isinstance(m, dict) and m.get('module') == module
-                                for d in m.get('declarations', []) if isinstance(d, dict))
+                val = frozenset(d.get('name') for m in data.get('modules', [])
+                                if isinstance(m, dict) and m.get('module') == module
+                                and isinstance(m.get('declarations'), list)
+                                for d in m['declarations'] if isinstance(d, dict))
                 self.listed[key] = val
                 if ekey is not None:
                     _ELABORATED_CACHE[ekey] = val
@@ -1716,9 +1718,9 @@ def affected_ids(records, changed):
                 or (shared and r.get('standard_boundaries')) or (families and r.get('_law_family'))
                 or (measured and (r.get('laws') or r['id'] in holders)) or (edge and any(d in edge for d in law_names(r)))}
     # A changed record's producers list it under "Used by" on their pages.
-    selected |= {e['id'] for r in records if r['id'] in selected for e in r['dependencies']}
+    selected |= {e['id'] for r in records if r['id'] in selected for e in r.get('dependencies', [])}
     while True:
-        more = {r['id'] for r in records if any(e['id'] in selected for e in r['dependencies'])}
+        more = {r['id'] for r in records if any(e['id'] in selected for e in r.get('dependencies', []))}
         if more <= selected:
             return selected
         selected |= more

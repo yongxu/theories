@@ -47,13 +47,13 @@
 | [chinese/philosophy/fan-zhen](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/poetry/zhou-odes](../by-system/chinese.md) | 5 | 6 | 10 |
 | [chinese/political-thought/gu-yanwu](../by-system/chinese.md) | 3 | 3 | 3 |
-| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 8 |
+| [chinese/political-thought/huang-zongxi](../by-system/chinese.md) | 7 | 7 | 10 |
 | [chinese/political-thought/liu-zongyuan](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/reformist/tan-sitong](../by-system/chinese.md) | 1 | 1 | 1 |
 | [chinese/ritual/monthly-ordinances](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/statecraft/hong-liangji](../by-system/chinese.md) | 1 | 1 | 1 |
+| [chinese/statecraft/hong-liangji](../by-system/chinese.md) | 1 | 1 | 2 |
 | [chinese/statecraft/qin/five-powers](../by-system/chinese.md) | 1 | 1 | 1 |
-| [chinese/statecraft/qingzhong](../by-system/chinese.md) | 4 | 4 | 9 |
+| [chinese/statecraft/qingzhong](../by-system/chinese.md) | 4 | 4 | 10 |
 | [chinese/statecraft/remonstrance](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/salt-and-iron/literati](../by-system/chinese.md) | 2 | 2 | 2 |
 | [chinese/statecraft/salt-and-iron/official](../by-system/chinese.md) | 2 | 2 | 2 |
@@ -226,6 +226,15 @@
 - `s-chinese-huang-yuanfa-enabling-laws` · independent line `s-chinese-huang-yuanfa-enabling-laws` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
 - Source: 明夷待訪錄, 原法, V3Q02:41
 - [control-kernel-and-policy-certificate](../control-kernel-and-policy-certificate.md) · **scope** · not read by a second reader — Those who argue say there are governing men and no governing laws; I say there are governing laws and only then governing men. Read with Huang's reason in the next sentences (laws that fetter the realm's hands and feet leave even a capable man unable to act), it meets the record's first and second laws, consequences: a state is in the kernel exactly when some policy among the allowed acts keeps the guard, and the kernel grows with the allowed acts; no chooser, however able, keeps the guard where the allowed acts admit no keeping policy.
+
+
+## [division-across-permitted-conditions](../division-across-permitted-conditions.md)
+
+<span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>
+
+- `s-chinese-guanzi-held-grain` · independent line `s-chinese-guanzi-held-grain` · [chinese/statecraft/qingzhong](../by-system/chinese.md)
+- Source: 管子, 國蓄 73, V3M04:23
+- [division-across-permitted-conditions](../division-across-permitted-conditions.md) · **scope** · **checked** by a second reader — 計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。
 
 
 ## [division-by-exclusive-footprints](../division-by-exclusive-footprints.md)
@@ -405,6 +414,15 @@
 - `s-chinese-nanjing-five-checks-on-excess` · independent line `s-chinese-nanjing-five-checks-on-excess` · [chinese/medicine/nanjing](../by-system/chinese.md)
 - Source: Nanjing, Difficulty 75, the checks on wood, fire, earth, metal and water, Text of the difficulties in Hua Shou, Nanjing benyi, juan xia, Chinese Wikisource
 - [gluing-under-parity](../gluing-under-parity.md) · **scope** · not read by a second reader — Wood checks earth, completing a cycle with two generative links read as like and one restraint read as unlike.
+
+
+## [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md)
+
+<span lang="lzh-Hant">是田與屋之數常處其不足而户與口之數常處其有餘也</span>
+
+- `s-chinese-hong-mouths-and-fields` · independent line `s-chinese-hong-mouths-and-fields` · [chinese/statecraft/hong-liangji](../by-system/chinese.md)
+- Source: 洪亮吉《治平篇》, 卷施閣文甲集一, 意言·治平篇, Chinese Text Project, 洪北江詩文集, 卷施閣文甲集一, 意言; transcription as read for the crosswalk
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — 是田與屋之數常處其不足而户與口之數常處其有餘也
 
 
 ## [interventional-causal-abstraction-and-goodhart](../interventional-causal-abstraction-and-goodhart.md)
@@ -1094,6 +1112,21 @@
 - `s-chinese-shijing-wenwang-command` · independent line `s-chinese-mengzi-cites-wenwang` · [chinese/poetry/zhou-odes](../by-system/chinese.md)
 - Source: 詩經, 大雅·文王, stanza 4, Chinese Wikisource, 詩經, received Mao text of 大雅·文王
 - [what-the-dynamics-leave-open](../what-the-dynamics-leave-open.md) · **divergence** · not read by a second reader — Shangdi’s command obliges a ruling house.
+
+
+## [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md)
+
+<span lang="lzh-Hant">未幾而里甲之值年者，雜役仍復紛然。</span>
+
+- `s-chinese-huang-ming-double-service` · independent line `s-chinese-huang-ming-double-service` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 田制三, Single Whip and returning labor duties, V3Q02:116
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未幾而里甲之值年者，雜役仍復紛然。
+
+<span lang="lzh-Hant">相沿至宋，未嘗減庸、調於租內，而復斂丁身錢米。後世安之，謂兩稅，租也；丁身，庸、調也；豈知其為重出之賦乎？</span>
+
+- `s-chinese-huang-song-double-levy` · independent line `s-chinese-huang-song-double-levy` · [chinese/political-thought/huang-zongxi](../by-system/chinese.md)
+- Source: 明夷待訪錄, 田制三, Tang consolidation and Song reassessment, V3Q02:115
+- [when-clearing-receipts-raises-the-assessment](../when-clearing-receipts-raises-the-assessment.md) · **divergence** · **checked** by a second reader — 未嘗減庸、調於租內，而復斂丁身錢米……相沿至宋……後世安之……豈知其為重出之賦乎？
 
 
 ## [when-to-inquire-and-when-to-respond](../when-to-inquire-and-when-to-respond.md)
