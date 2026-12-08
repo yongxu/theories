@@ -39,7 +39,7 @@
     },
     "unification_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
-      "sha256": "7a519e09a30ee84fdd7bb104d2733de5e9f90dfd405bf5268e57480437e5d1ad"
+      "sha256": "d3667e33994b315190d243f595d078badd0bd70824645805a7baf81222341a70"
     },
     "coalignment_grand_unification": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/coalignment-grand-unification-verification.json",
@@ -341,7 +341,7 @@
       "kind": "theorem",
       "full_name": "UnificationFrontiers.unified_frontier_individuation_and_backedge_recovers_gfp",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
-      "line": 113,
+      "line": 125,
       "axioms": []
     },
     {
@@ -350,7 +350,7 @@
       "kind": "theorem",
       "full_name": "UnificationFrontiers.unified_frontier_scope_condensation_and_necessity_synthesis",
       "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
-      "line": 176,
+      "line": 188,
       "axioms": []
     },
     {
