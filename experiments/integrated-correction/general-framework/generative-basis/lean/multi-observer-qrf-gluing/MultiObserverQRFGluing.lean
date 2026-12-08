@@ -1,5 +1,6 @@
 import MultiObserverQRFGluing.RelationalGluingCore
 import MultiObserverQRFGluing.CLPWMultiObserverBridge
+import MultiObserverQRFGluing.NonAbelianQRFHolonomy
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -31,7 +32,17 @@ with concrete CLPW Type II crossed-product gravitational dressing on `L2Real` an
      `gluingDefect ≥ |G * Phi_ABC|` (`curved_gravitational_dressing_gluing_nogo`),
    - Approximate `eps_QRF` gluing corridor folded into `CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem`
      (`qrfCorridorMotherSystem`, `qrf_mother_system_corridor_and_fiber_split`).
-3. **Root Synthesis & Non-Overclaim `ParamIndep` Boundaries:**
+3. **`MultiObserverQRFGluing.NonAbelianQRFHolonomy` (`0`-Axiom Core + Mathlib `Std 3` $SU(2)$):**
+   - `0`-axiom non-Abelian 1-cocycle gauge covariance (`nonabelian_qrf_gauge_covariance`,
+     `nonabelian_qrf_cycle_holonomy_conj_invariant`, `nonabelian_qrf_cech_cocycle_gluing_iff`) and
+     Abelianization blindness (`nonabelian_commutator_abelianization_fiber_split`,
+     `d3_abelianization_blind_to_commutator_holonomy`),
+   - Exact $SU(2)$ Pauli exponential via `HasDerivAt` (`su2_exp_formula`), strong-coupling unitary
+     saturation ceiling `‖U - 1‖ ≤ 2` (`su2_unitary_saturation_ceiling`, explaining `P_QRF_2`),
+     irreducible quadratic $O(G^2 |\phi_1 \phi_2|)$ BCH curvature (`su2_bch_quadratic_curvature_hasDerivAt`),
+     and zero-flux `(σ_x, σ_y, σ_z)` triangle obstruction (`pauli_triangle_zero_flux_nonabelian_obstruction`,
+     `pqrf6_concrete_balanced_flux_defeat`, explaining `P_QRF_6`), folded into `nonAbelianQRFMotherSystem`.
+4. **Root Synthesis & Non-Overclaim `ParamIndep` Boundaries:**
    - `MultiObserverQRFGluingConfig`, `MultiObserverQRFGluingLaw`, `multiObserverQRFGluingLaw_holds`,
      `multiObserverQRFGluingLaw_inhabited`,
    - Wall 1 (`multi_observer_qrf_cannot_entail_4d_continuum_qft`),
@@ -75,12 +86,23 @@ structure MultiObserverQRFGluingConfig where
   clpw : MultiObserverCLPWConfig
   bareShift : Int
 
+def MultiObserverCLPWConfig.toNonAbelianSU2QRFConfig (cfg : MultiObserverCLPWConfig) :
+    NonAbelianSU2QRFConfig where
+  G := cfg.G
+  hG := cfg.hG
+  alg := cfg.alg
+  crossedData := cfg.crossedData
+  cShift := cfg.cShift
+
 set_option genSizeOfSpec false in
 /-- Joint structural law uniting the `0`-axiom relational Čech/anti-scalarity/fiber-split core
-with the CLPW `MotherSystem` corridor and `ParamIndep` clock-shift invariance. -/
+and non-Abelian gauge-covariant `D₃` core with the CLPW & $SU(2)$ `MotherSystem` corridors and
+`ParamIndep` clock-shift invariance. -/
 structure MultiObserverQRFGluingLaw (cfg : MultiObserverQRFGluingConfig) : Prop where
   coreBundle : RelationalGluingCoreBundle
+  nonAbelianCore : NonAbelianCoreBundle
   motherSummary : QRFMotherCorridorSummary cfg.clpw
+  nonAbelianMother : NonAbelianQRFMotherSummary cfg.clpw.toNonAbelianSU2QRFConfig
   clpwParamIndep : ParamIndep CrossedProductDynamicsLaw
   crossedLawHolds : CrossedProductDynamicsLaw cfg.clpw.crossedData cfg.clpw.cShift
   holonomyDefectBound :
@@ -90,7 +112,9 @@ structure MultiObserverQRFGluingLaw (cfg : MultiObserverQRFGluingConfig) : Prop 
 theorem multiObserverQRFGluingLaw_holds (cfg : MultiObserverQRFGluingConfig) :
     MultiObserverQRFGluingLaw cfg where
   coreBundle := relationalGluingCoreBundle_holds
+  nonAbelianCore := nonAbelianCoreBundle_holds
   motherSummary := qrf_mother_system_corridor_and_fiber_split cfg.clpw
+  nonAbelianMother := nonabelian_qrf_mother_system_fiber_split cfg.clpw.toNonAbelianSU2QRFConfig
   clpwParamIndep := crossed_product_law_paramIndep
   crossedLawHolds := crossed_product_law_holds cfg.clpw.crossedData cfg.clpw.cShift
   holonomyDefectBound hBare := cfg.clpw.gluingDefect_ge_holonomy_of_bare_flat hBare

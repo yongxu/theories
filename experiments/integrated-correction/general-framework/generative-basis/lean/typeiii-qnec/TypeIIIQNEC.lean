@@ -1,6 +1,7 @@
 import TypeIIIQNEC.HalfSidedModularInclusion
 import TypeIIIQNEC.ConnesCocycleAndKMSStrip
 import TypeIIIQNEC.ArakiQNECAndCLPWBridge
+import TypeIIIQNEC.RaychaudhuriCLPWBackreaction
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -32,9 +33,8 @@ built strictly downward from `QuantumFrontierFoundations`, `CFP9AnalyticFrontier
    finite UV-stable Araki QNEC vs. linear slice von Neumann divergence
    (`powersCylinder_vonNeumannEntropy_diverges` vs. `arakiRelEnt_localPerturb_eq`),
    stress-tensor QNEC equivalence `S_rel'' ≥ 0 ↔ S_out'' ≤ 2π ⟨T_kk⟩`, CLPW `Type III → Type II`
-   QFC bridge `S_gen_II'' ≤ 0` invariant under `cShift`, and three countermodels (ANEC violation,
-   curved null shear, and Type III no-trace obstruction vs. Araki/WH1 survival).
-
+   QFC bridge `S_gen_II'' ≤ 0` invariant under `cShift`, and three countermodels (ANEC violation, curved null shear, Type III no-trace vs. Araki/WH1).
+4. **`TypeIIIQNEC.RaychaudhuriCLPWBackreaction`:** Derives `(area/(4G))''` from null Raychaudhuri + Einstein balance (peeling `C03`), stationary-cut QFC, expansion countermodel, & Wall 2 `ParamIndep`.
 **Explicit Scope, Limitations & Open Frontiers (`Not proved`):**
 - **Not proved — 4D interacting constructive QFT existence:** Neither HSMI/Powers `R_λ` modular
   inclusion nor Araki QNEC proves or entails the existence of non-trivial 4D interacting
@@ -53,8 +53,8 @@ built strictly downward from `QuantumFrontierFoundations`, `CFP9AnalyticFrontier
   (`finite_cut_prefix_cannot_certify_typeIII_qnec`).
 - **Is–Ought Boundary (`独 ⊭`):** Via `OperationalSpace.metaethical_firewall_universal` and
   `Becoming.Kernel.Modal.ParamIndep`, descriptive Type III QNEC / HSMI / CLPW laws never entail
-  `Becoming.Unrestricted` or any normative orientation
-  (`typeIII_qnec_evaluative_non_entails`, `typeIII_qnec_cannot_entail_target`).
+  `Becoming.Unrestricted` or any normative orientation (`typeIII_qnec_evaluative_non_entails`,
+  `typeIII_qnec_cannot_entail_target`).
 -/
 
 namespace TypeIIIQNEC

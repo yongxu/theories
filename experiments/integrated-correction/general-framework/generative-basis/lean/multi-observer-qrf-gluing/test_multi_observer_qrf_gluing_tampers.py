@@ -17,7 +17,7 @@ import check_multi_observer_qrf_gluing as check
 
 PRELUDE = '''import MultiObserverQRFGluing
 open MultiObserverQRFGluing Becoming.Kernel.Modal Becoming.Kernel.Enriched OperationalSpace
-open QuantumFrontierFoundations TypeIIIQNEC CFP9AnalyticFrontiers
+open QuantumFrontierFoundations TypeIIIQNEC CFP9AnalyticFrontiers QuantumOperatorLayer
 '''
 
 # Phase-2 semantic-wall probes anchored to committed MultiObserverQRFGluing theorem signatures.
@@ -46,6 +46,23 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''intro ⟨P, hSafe⟩
   exact superposed_causal_branches_anti_scalarity.1 P hSafe''',
         '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'nonabelian_abelianization_fiber_wall': (
+        '''∃ d : Bool → Prop, ∀ st, nonAbelianTriGlues d3QRFGroup st ↔ d (abelianFluxSum d3AbelianHom st)''',
+        '''exact d3_abelianization_blind_to_commutator_holonomy.2.1''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'nonabelian_zero_flux_pauli_gluing_wall': (
+        '''∀ G : ℝ, 0 < G → G < 1 →
+          su2PauliTriangleLoop 1 1 1 G (4 / 5) (3 / 5) (-7 / 5) = 1''',
+        '''intro h
+  exact (pqrf6_concrete_balanced_flux_defeat 1 1 1
+    isUnitary_one isUnitary_one isUnitary_one).2.2.1
+    (h (1 / 2) (by norm_num) (by norm_num))''',
+        '''intro G _ _
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
     'wall1_continuum_qft_non_entailment_wall': (
