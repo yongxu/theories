@@ -128,7 +128,12 @@ theorem attnTrain_softmax_concentrates_of_gap {n : ℕ} (hn : 1 ≤ n) (i₀ : F
       Filter.tendsto_neg_atBot_iff.mpr (hGap i hNe)
     exact Real.tendsto_exp_atBot.comp hNeg
   have hInvTend : Filter.Tendsto invP Filter.atTop (𝓝 1) := by
-    simpa [invP] using tendsto_const_nhds.add hSumZero
+    have hAdd : Filter.Tendsto
+        (fun β => 1 + ∑ i ∈ Finset.univ.erase i₀, Real.exp (-(logits β i₀ - logits β i)))
+        Filter.atTop (𝓝 (1 + 0)) :=
+      tendsto_const_nhds.add hSumZero
+    rw [add_zero] at hAdd
+    exact hAdd
   have hMain : Filter.Tendsto (fun β => attnTrain_softmax (logits β) i₀) Filter.atTop (𝓝 1) := by
     have hFunEq : (fun β => attnTrain_softmax (logits β) i₀) = fun β => (invP β)⁻¹ :=
       funext hInvEq
@@ -143,14 +148,13 @@ theorem attnTrain_softmax_concentrates_of_gap {n : ℕ} (hn : 1 ≤ n) (i₀ : F
   have hUpperEv : ∀ᶠ β in Filter.atTop,
       attnTrain_softmax (logits β) i ≤ 1 - attnTrain_softmax (logits β) i₀ := by
     refine Filter.Eventually.of_forall fun β => ?_
-    have hPair : attnTrain_softmax (logits β) i₀ + attnTrain_softmax (logits β) i ≤
-        ∑ s : Fin n, attnTrain_softmax (logits β) s := by
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
-      refine add_le_add_left ?_ _
-      exact Finset.single_le_sum (fun s _ => (attnTrain_softmax_pos hn (logits β) s).le)
+    have hEraseLe : attnTrain_softmax (logits β) i ≤
+        ∑ s ∈ Finset.univ.erase i₀, attnTrain_softmax (logits β) s :=
+      Finset.single_le_sum (fun s _ => (attnTrain_softmax_pos hn (logits β) s).le)
         (Finset.mem_erase.mpr ⟨hi, Finset.mem_univ i⟩)
     have hSum1 : ∑ s : Fin n, attnTrain_softmax (logits β) s = 1 :=
       attnTrain_softmax_sum_one hn (logits β)
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hSum1
     linarith
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperTend hLowerEv hUpperEv
 
@@ -180,52 +184,42 @@ theorem attnTrain_softmaxWeighted_hasFDerivAt {T : ℕ} (hT : 1 ≤ T)
     refine HasFDerivAt.fun_sum fun s _ => ?_
     convert ((hProj s).exp.mul_const (v s)) using 1
     ext h
-    simp [smul_eq_mul, mul_assoc]
+    simp [smul_eq_mul]
+    ring
   have hZpos : 0 < Z z := attnTrain_softmax_denom_pos hT z
   have hFunEq : (fun u => attnTrain_softmaxWeighted u v) = fun u => N u * (Z u)⁻¹ := by
     funext u
     unfold attnTrain_softmaxWeighted attnTrain_softmax
     dsimp only [N, Z]
-    rw [← Finset.sum_div, div_eq_mul_inv]
-    congr 1
-    refine Finset.sum_congr rfl fun s _ => ?_
-    ring
+    simp_rw [div_mul_eq_mul_div, ← Finset.sum_div, div_eq_mul_inv]
   rw [hFunEq]
-  have hZInv : HasFDerivAt (fun u => (Z u)⁻¹)
-      (((hasDerivAt_inv hZpos.ne').hasFDerivAt).comp z hZ) z :=
-    ((hasDerivAt_inv hZpos.ne').hasFDerivAt).comp z hZ
+  have hZInv := ((hasDerivAt_inv hZpos.ne').hasFDerivAt).comp z hZ
   convert hN.mul hZInv using 1
   ext h
   simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.comp_apply, Function.comp_apply,
+    ContinuousLinearMap.toSpanSingleton_apply, ContinuousLinearMap.sum_apply,
     ContinuousLinearMap.proj_apply, smul_eq_mul, eucDotCLM, ContinuousLinearMap.coe_mk',
     LinearMap.coe_mk, AddHom.coe_mk]
   unfold eucDot attnTrain_softmaxWeighted attnTrain_softmax
-  dsimp only [N, Z]
-  have hVbar :
-      ∑ s : Fin T, (Real.exp (z s) / ∑ r : Fin T, Real.exp (z r)) * v s =
-        (∑ s : Fin T, Real.exp (z s) * v s) / ∑ r : Fin T, Real.exp (z r) := by
-    rw [Finset.sum_div]
-    refine Finset.sum_congr rfl fun s _ => ?_
-    ring
-  simp_rw [hVbar, mul_sub, sub_mul, Finset.sum_sub_distrib, ← Finset.sum_mul]
-  have hRHS1 :
-      ∑ t : Fin T, Real.exp (z t) / (∑ s : Fin T, Real.exp (z s)) * v t * h t =
-        (∑ x : Fin T, Real.exp (z x) * v x * h x) / ∑ s : Fin T, Real.exp (z s) := by
-    rw [Finset.sum_div]
-    refine Finset.sum_congr rfl fun t _ => ?_
-    ring
-  have hRHS2 :
-      ∑ t : Fin T,
-          Real.exp (z t) / (∑ s : Fin T, Real.exp (z s)) *
-            ((∑ s : Fin T, Real.exp (z s) * v s) / ∑ r : Fin T, Real.exp (z r)) * h t =
-        ((∑ s : Fin T, Real.exp (z s) * v s) * ∑ x : Fin T, Real.exp (z x) * h x) /
-          (∑ s : Fin T, Real.exp (z s)) ^ 2 := by
-    rw [Finset.sum_mul, Finset.mul_sum, Finset.sum_div]
-    refine Finset.sum_congr rfl fun t _ => ?_
-    ring
-  rw [hRHS1, hRHS2]
+  have hOutEq :
+      (∑ t : Fin T, (Real.exp (z t) / ∑ s : Fin T, Real.exp (z s)) * v t) = N z / Z z := by
+    dsimp only [N, Z]
+    simp_rw [div_mul_eq_mul_div, ← Finset.sum_div]
+  have hZEq : (∑ s : Fin T, Real.exp (z s)) = Z z := rfl
+  rw [hOutEq]
+  simp_rw [hZEq]
+  have hRHS :
+      (∑ t : Fin T, (Real.exp (z t) / Z z) * (v t - N z / Z z) * h t) =
+        (∑ t : Fin T, Real.exp (z t) * v t * h t) / Z z -
+          (N z / Z z ^ 2) * ∑ t : Fin T, Real.exp (z t) * h t := by
+    have hTerm : ∀ t : Fin T,
+        (Real.exp (z t) / Z z) * (v t - N z / Z z) * h t =
+          (Real.exp (z t) * v t * h t) / Z z - (N z / Z z ^ 2) * (Real.exp (z t) * h t) := by
+      intro t
+      field_simp [hZpos.ne']
+    simp_rw [hTerm, Finset.sum_sub_distrib, ← Finset.sum_div, ← Finset.mul_sum]
+  rw [hRHS]
   field_simp [hZpos.ne']
   ring
 
@@ -311,15 +305,24 @@ theorem attnTrain_softmax_score_grad_alignment {T d : ℕ} (hT : 1 ≤ T)
     have hComp := (attnTrain_softmaxWeighted_hasFDerivAt hT (fun t => eucDot (k t) w) v).comp w hLin
     convert hComp using 1
     ext h
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.pi_apply,
-      eucDotCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk, L]
-    unfold eucDot advGrad
-    simp_rw [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_mul]
+    unfold advGrad
+    simp only [L, ContinuousLinearMap.comp_apply, eucDotCLM, ContinuousLinearMap.coe_mk',
+      LinearMap.coe_mk, AddHom.coe_mk]
+    unfold eucDot
+    simp only [ContinuousLinearMap.pi_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    simp_rw [Finset.sum_mul]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun t _ => ?_
-    rw [← Finset.mul_sum]
-    dsimp only [p, vBar, attnTrain_attnOut]
-    ring
+    dsimp only [p, vBar, attnTrain_attnOut, eucDot]
+    change (∑ x : Fin d,
+        attnTrain_softmax (fun t => ∑ i : Fin d, k t i * w i) t *
+          (v t - attnTrain_softmaxWeighted (fun t => ∑ i : Fin d, k t i * w i) v) *
+          k t x * h x) =
+      attnTrain_softmax (fun t => ∑ i : Fin d, k t i * w i) t *
+        (v t - attnTrain_softmaxWeighted (fun t => ∑ i : Fin d, k t i * w i) v) *
+        ∑ x : Fin d, k t x * h x
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => by ring
   have hLoss : HasFDerivAt (fun u => attnTrain_logisticLoss (y * attnTrain_attnOut k v u))
       (eucDotCLM (coeff • advGrad)) w := by
     have hScaled : HasFDerivAt (fun u => y * attnTrain_attnOut k v u) (y • eucDotCLM advGrad) w :=
@@ -328,8 +331,8 @@ theorem attnTrain_softmax_score_grad_alignment {T d : ℕ} (hT : 1 ≤ T)
     convert hLog using 1
     ext h
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, smul_eq_mul,
-      eucDotCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk]
+      ContinuousLinearMap.toSpanSingleton_apply, smul_eq_mul, eucDotCLM,
+      ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk]
     rw [eucDot_smul_left]
     dsimp only [coeff]
     ring
@@ -444,7 +447,7 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
       (continuous_apply tStar).continuousAt.tendsto.comp hqTend
     have hConst : (fun n => q (φ n) tStar) = fun _ => (0 : ℝ) := funext fun n => by simp [q]
     rw [hConst] at htTend
-    exact (tendsto_nhds_unique htTend tendsto_const_nhds).symm
+    exact tendsto_nhds_unique htTend tendsto_const_nhds
   have hqCompSum : ∀ n : ℕ, ∑ t ∈ comp, q n t = 1 := by
     intro n
     have hEq : ∑ t ∈ comp, q n t = ∑ t ∈ comp, p n t / zOff n := by
@@ -496,8 +499,9 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
         ≤ eucDot (k tStar - k t) (dir (φ n)) * eucNorm (w (φ n)) :=
           mul_le_mul_of_nonneg_right hHalf hNn.le
       _ = eucDot (k tStar - k t) (w (φ n)) := by
-          conv_rhs => rw [hW]
-          rw [eucDot_smul_right, mul_comm]
+          dsimp only [dir]
+          rw [eucDot_smul_right]
+          field_simp [hNn.ne']
       _ = eucDot (k tStar) (w (φ n)) - eucDot (k t) (w (φ n)) := eucDot_sub_left _ _ _
   have hpStarOne : Filter.Tendsto (fun n => p (φ n) tStar) Filter.atTop (𝓝 1) := by
     let invP : ℕ → ℝ := fun n =>
@@ -528,7 +532,12 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
       have htNe : t ≠ tStar := (Finset.mem_erase.mp ht).1
       exact Real.tendsto_exp_atBot.comp (Filter.tendsto_neg_atBot_iff.mpr (hpStarGap t htNe))
     have hInvTend : Filter.Tendsto invP Filter.atTop (𝓝 1) := by
-      simpa [invP] using tendsto_const_nhds.add hSumZero
+      have hAdd : Filter.Tendsto
+          (fun n => 1 + ∑ t ∈ comp, Real.exp (-(eucDot (k tStar) (w (φ n)) - eucDot (k t) (w (φ n)))))
+          Filter.atTop (𝓝 (1 + 0)) :=
+        tendsto_const_nhds.add hSumZero
+      rw [add_zero] at hAdd
+      exact hAdd
     rw [show (fun n => p (φ n) tStar) = fun n => (invP n)⁻¹ from funext hInvEq]
     simpa using hInvTend.inv₀ one_ne_zero
   have hpOtherZero : ∀ t : Fin T, t ≠ tStar →
@@ -540,12 +549,11 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
       Filter.Eventually.of_forall fun n => (attnTrain_softmax_pos hT1 _ t).le
     have hUpperEv : ∀ᶠ n in Filter.atTop, p (φ n) t ≤ 1 - p (φ n) tStar := by
       refine Filter.Eventually.of_forall fun n => ?_
-      have hPair : p (φ n) tStar + p (φ n) t ≤ ∑ s : Fin T, p (φ n) s := by
-        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ tStar)]
-        refine add_le_add_left ?_ _
-        exact Finset.single_le_sum (fun s _ => (attnTrain_softmax_pos hT1 _ s).le)
+      have hEraseLe : p (φ n) t ≤ ∑ s ∈ Finset.univ.erase tStar, p (φ n) s :=
+        Finset.single_le_sum (fun s _ => (attnTrain_softmax_pos hT1 _ s).le)
           (Finset.mem_erase.mpr ⟨ht, Finset.mem_univ t⟩)
       have hSum1 : ∑ s : Fin T, p (φ n) s = 1 := attnTrain_softmax_sum_one hT1 _
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ tStar)] at hSum1
       linarith
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hUpperTend hLowerEv hUpperEv
   have hvBarTend : Filter.Tendsto
@@ -610,8 +618,10 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
         have hDenPos := attnTrain_softmax_denom_pos hT1 (fun s => eucDot (k s) (w (φ n)))
         rw [div_div_div_cancel_right₀ hDenPos.ne', ← Real.exp_sub]
         congr 1
-        conv_lhs => rw [hW]
-        rw [eucDot_smul_right, eucDot_smul_right, eucDot_sub_left, eucDot_sub_left]
+        conv_rhs => rw [eucDot_sub_left, eucDot_sub_left]
+        dsimp only [dir]
+        simp_rw [eucDot_smul_right]
+        field_simp [hNn.ne']
         ring
       have hArgLe :
           -(eucNorm (w (φ n)) *
@@ -635,7 +645,9 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
     dsimp only [hVec, hStar]
     refine tendsto_finsetSum comp fun t _ => ?_
     have hqT := (continuous_apply t).continuousAt.tendsto.comp hqTend
-    have hvT := hvBarTend.sub tendsto_const_nhds
+    have hvT : Filter.Tendsto (fun n => attnTrain_attnOut k v (w (φ n)) - v t)
+        Filter.atTop (𝓝 (v tStar - v t)) :=
+      hvBarTend.sub tendsto_const_nhds
     exact (hqT.mul hvT).smul_const (k tStar - k t)
   let Sv : ℝ := ∑ t ∈ comp, qStar t * (v tStar - v t)
   have hSvPos : 0 < Sv := by
@@ -700,20 +712,22 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
     intro n
     dsimp only
     unfold attnTrain_promptNegGrad
-    rw [attnTrain_advantage_sum_eq_diff_sum hT1 _ v k tStar]
+    have hSwap :
+        (∑ t : Fin T, (attnTrain_softmax (fun s => eucDot (k s) (w n)) t *
+            (v t - attnTrain_attnOut k v (w n))) • k t) =
+          ∑ t : Fin T, (p n t * (attnTrain_attnOut k v (w n) - v t)) • (k tStar - k t) :=
+      attnTrain_advantage_sum_eq_diff_sum hT1 (fun s => eucDot (k s) (w n)) v k tStar
     have hDrop :
         ∑ t : Fin T,
             (p n t * (attnTrain_attnOut k v (w n) - v t)) • (k tStar - k t) =
           ∑ t ∈ comp,
             (p n t * (attnTrain_attnOut k v (w n) - v t)) • (k tStar - k t) := by
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ tStar), sub_self, smul_zero, zero_add]
-    rw [show (∑ t : Fin T, (attnTrain_softmax (fun s => eucDot (k s) (w n)) t *
-          (attnTrain_attnOut k v (w n) - v t)) • (k tStar - k t)) =
-        ∑ t ∈ comp, (p n t * (attnTrain_attnOut k v (w n) - v t)) • (k tStar - k t) from hDrop]
-    rw [smul_smul, Finset.smul_sum, Finset.smul_sum]
+    dsimp only [hVec]
+    rw [hSwap, hDrop, Finset.smul_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun t ht => ?_
     have htNe : t ≠ tStar := (Finset.mem_erase.mp ht).1
-    rw [smul_smul]
+    rw [smul_smul, smul_smul]
     congr 1
     dsimp only [q]
     simp only [htNe, ↓reduceIte]
@@ -726,10 +740,14 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
     let scale := (y / (1 + Real.exp (y * attnTrain_attnOut k v (w n)))) * zOff n
     have hScalePos : 0 < scale :=
       mul_pos (div_pos hy (by positivity)) (hzOffPos n)
-    have hgS : attnTrain_promptNegGrad k v y (w n) = scale • hVec n := hgEqH n
-    rw [hgS, eucNorm_smul, abs_of_pos hScalePos, mul_inv, smul_smul]
+    change (eucNorm (attnTrain_promptNegGrad k v y (w n)))⁻¹ •
+        attnTrain_promptNegGrad k v y (w n) =
+      (eucNorm (hVec n))⁻¹ • hVec n
+    rw [hgEqH n, eucNorm_smul, abs_of_pos hScalePos, mul_inv, smul_smul]
     congr 1
-    field_simp [hScalePos.ne']
+    dsimp only [scale]
+    have hExpPos : 0 < 1 + Real.exp (y * attnTrain_attnOut k v (w n)) := by positivity
+    field_simp [hy.ne', (hzOffPos n).ne', hExpPos.ne']
   have hAlignSub : Filter.Tendsto
       (fun n =>
         let g := attnTrain_promptNegGrad k v y (w (φ n))
@@ -783,7 +801,7 @@ theorem attnTrain_locally_optimal_token_svm_kkt {T d : ℕ} (hT : 2 ≤ T)
       stationarity := ?_ }
   · have htComp : t ∈ comp := Finset.mem_erase.mpr ⟨ht, Finset.mem_univ t⟩
     rw [eucDot_smul_left]
-    calc (1 : ℝ) = γMin⁻¹ * γMin := inv_mul_cancel₀ hγMinPos.ne'
+    calc (1 : ℝ) = γMin⁻¹ * γMin := (inv_mul_cancel₀ hγMinPos.ne').symm
       _ ≤ γMin⁻¹ * γU t := mul_le_mul_of_nonneg_left (hγMinLe t htComp) hcPos.le
   · by_cases ht : t = tStar
     · simp [lam, ht]
@@ -894,19 +912,19 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
         stationarity := ?_ }
     · fin_cases t
       · exact absurd rfl ht
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK]
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK]
-    · fin_cases t <;> norm_num [attnTrain_witnessLamSub]
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK]; norm_num
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK]
+    · fin_cases t <;> simp [attnTrain_witnessLamSub]
     · fin_cases t
       · exact absurd rfl ht
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK,
-          attnTrain_witnessLamSub]
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK,
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK,
+          attnTrain_witnessLamSub]; norm_num
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWSub, attnTrain_witnessK,
           attnTrain_witnessLamSub]
     · ext j
       fin_cases j <;>
-        norm_num [Fin.sum_univ_three, attnTrain_witnessWSub, attnTrain_witnessLamSub,
-          attnTrain_witnessK]
+        (simp [Fin.sum_univ_three, attnTrain_witnessWSub, attnTrain_witnessLamSub,
+          attnTrain_witnessK] <;> norm_num)
   have hGlobKKT : attnTrain_TokenSVMKkt attnTrain_witnessK 2
       attnTrain_witnessWGlob attnTrain_witnessLamGlob := by
     refine
@@ -915,20 +933,20 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
         compSlack := fun t ht => ?_
         stationarity := ?_ }
     · fin_cases t
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK]
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK]
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK]; norm_num
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK]; norm_num
       · exact absurd rfl ht
-    · fin_cases t <;> norm_num [attnTrain_witnessLamGlob]
+    · fin_cases t <;> simp [attnTrain_witnessLamGlob]
     · fin_cases t
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK,
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK,
           attnTrain_witnessLamGlob]
-      · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK,
-          attnTrain_witnessLamGlob]
+      · simp [eucDot, Fin.sum_univ_two, attnTrain_witnessWGlob, attnTrain_witnessK,
+          attnTrain_witnessLamGlob]; norm_num
       · exact absurd rfl ht
     · ext j
       fin_cases j <;>
-        norm_num [Fin.sum_univ_three, attnTrain_witnessWGlob, attnTrain_witnessLamGlob,
-          attnTrain_witnessK]
+        (simp [Fin.sum_univ_three, attnTrain_witnessWGlob, attnTrain_witnessLamGlob,
+          attnTrain_witnessK]; norm_num)
   have hLossAnti : ∀ {a b : ℝ}, a < b → attnTrain_logisticLoss b < attnTrain_logisticLoss a := by
     intro a b hab
     unfold attnTrain_logisticLoss
@@ -945,14 +963,17 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
         attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV ((4 : ℝ) • attnTrain_witnessWSub) < 1 := by
       unfold attnTrain_attnOut attnTrain_softmaxWeighted attnTrain_softmax
       rw [Fin.sum_univ_three, Fin.sum_univ_three]
+      dsimp only
       have hDot0 : eucDot (attnTrain_witnessK 0) ((4 : ℝ) • attnTrain_witnessWSub) = 8 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]; norm_num
       have hDot1 : eucDot (attnTrain_witnessK 1) ((4 : ℝ) • attnTrain_witnessWSub) = 4 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
       have hDot2 : eucDot (attnTrain_witnessK 2) ((4 : ℝ) • attnTrain_witnessWSub) = -4 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        attnTrain_witnessV, hDot0, hDot1, hDot2]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
+      have hV0 : attnTrain_witnessV 0 = 1 := by simp [attnTrain_witnessV]
+      have hV1 : attnTrain_witnessV 1 = 0 := by simp [attnTrain_witnessV]
+      have hV2 : attnTrain_witnessV 2 = 2 := by simp [attnTrain_witnessV]
+      rw [hDot0, hDot1, hDot2, hV0, hV1, hV2]
       have hDenPos : 0 < Real.exp 8 + Real.exp 4 + Real.exp (-4) := by positivity
       have hGap : 2 * Real.exp (-4) < Real.exp 4 := by
         have h1 : Real.exp (-4 : ℝ) ≤ 1 := Real.exp_le_one_iff.mpr (by norm_num)
@@ -962,23 +983,29 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
             linarith
           linarith
         linarith
-      rw [← div_add_div_same, ← div_add_div_same, div_lt_one hDenPos]
+      simp only [mul_one, mul_zero, add_zero, div_mul_eq_mul_div]
+      rw [← add_div, div_lt_one hDenPos]
+      have hExpNeg4 : 0 < Real.exp (-4) := Real.exp_pos (-4)
       linarith
     have hOutGlob :
         1 < attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV ((4 : ℝ) • attnTrain_witnessWGlob) := by
       unfold attnTrain_attnOut attnTrain_softmaxWeighted attnTrain_softmax
       rw [Fin.sum_univ_three, Fin.sum_univ_three]
+      dsimp only
       have hDot0 : eucDot (attnTrain_witnessK 0) ((4 : ℝ) • attnTrain_witnessWGlob) = -2 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
       have hDot1 : eucDot (attnTrain_witnessK 1) ((4 : ℝ) • attnTrain_witnessWGlob) = -1 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
       have hDot2 : eucDot (attnTrain_witnessK 2) ((4 : ℝ) • attnTrain_witnessWGlob) = 3 := by
-        norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
-      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-        attnTrain_witnessV, hDot0, hDot1, hDot2]
+        simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]; norm_num
+      have hV0 : attnTrain_witnessV 0 = 1 := by simp [attnTrain_witnessV]
+      have hV1 : attnTrain_witnessV 1 = 0 := by simp [attnTrain_witnessV]
+      have hV2 : attnTrain_witnessV 2 = 2 := by simp [attnTrain_witnessV]
+      rw [hDot0, hDot1, hDot2, hV0, hV1, hV2]
       have hDenPos : 0 < Real.exp (-2) + Real.exp (-1) + Real.exp 3 := by positivity
       have hGap : Real.exp (-1 : ℝ) < Real.exp 3 := Real.exp_lt_exp.mpr (by norm_num)
-      rw [← div_add_div_same, ← div_add_div_same, one_lt_div hDenPos]
+      simp only [mul_one, mul_zero, add_zero, div_mul_eq_mul_div]
+      rw [← add_div, one_lt_div hDenPos]
       linarith
     linarith
   have hSubLim : Filter.Tendsto
@@ -987,28 +1014,23 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
       Filter.atTop (𝓝 (attnTrain_logisticLoss 1)) := by
     have hConc := attnTrain_softmax_concentrates_of_gap (by decide : 1 ≤ 3) (0 : Fin 3)
       (fun c t => eucDot (attnTrain_witnessK t) (c • attnTrain_witnessWSub)) fun t ht => by
-        have hSlope : ∀ c : ℝ,
-            eucDot (attnTrain_witnessK 0) (c • attnTrain_witnessWSub) -
-              eucDot (attnTrain_witnessK t) (c • attnTrain_witnessWSub) =
-              if t = 1 then c else 3 * c := by
-          intro c
-          fin_cases t
-          · exact absurd rfl ht
-          · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
-            ring
-          · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
-            ring
         fin_cases t
         · exact absurd rfl ht
-        · simpa [hSlope] using Filter.tendsto_id
-        · have : (fun c : ℝ => 3 * c) = fun c => c * 3 := funext fun c => mul_comm 3 c
-          simpa [hSlope] using Filter.Tendsto.const_mul_atTop (by norm_num : (0 : ℝ) < 3) Filter.tendsto_id
+        · exact Filter.tendsto_id.congr fun c => by
+            dsimp only
+            simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
+            ring
+        · exact (Filter.Tendsto.const_mul_atTop (by norm_num : (0 : ℝ) < 3) Filter.tendsto_id).congr
+            fun c => by
+              dsimp only
+              simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWSub]
+              ring
     have hOutTend : Filter.Tendsto
         (fun c : ℝ => attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV (c • attnTrain_witnessWSub))
         Filter.atTop (𝓝 1) := by
       have hEq1 : (1 : ℝ) =
           1 * attnTrain_witnessV 0 + 0 * attnTrain_witnessV 1 + 0 * attnTrain_witnessV 2 := by
-        norm_num [attnTrain_witnessV]
+        simp [attnTrain_witnessV]
       rw [hEq1]
       have hFun : (fun c : ℝ =>
           attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV (c • attnTrain_witnessWSub)) =
@@ -1022,7 +1044,6 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
         funext c
         unfold attnTrain_attnOut attnTrain_softmaxWeighted
         rw [Fin.sum_univ_three]
-        ring
       rw [hFun]
       exact ((hConc.1.mul_const _).add ((hConc.2 1 (by decide)).mul_const _)).add
         ((hConc.2 2 (by decide)).mul_const _)
@@ -1033,28 +1054,23 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
       Filter.atTop (𝓝 (attnTrain_logisticLoss 2)) := by
     have hConc := attnTrain_softmax_concentrates_of_gap (by decide : 1 ≤ 3) (2 : Fin 3)
       (fun c t => eucDot (attnTrain_witnessK t) (c • attnTrain_witnessWGlob)) fun t ht => by
-        have hSlope : ∀ c : ℝ,
-            eucDot (attnTrain_witnessK 2) (c • attnTrain_witnessWGlob) -
-              eucDot (attnTrain_witnessK t) (c • attnTrain_witnessWGlob) =
-              if t = 0 then (5 / 4 : ℝ) * c else c := by
-          intro c
-          fin_cases t
-          · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
-            ring
-          · norm_num [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
-            ring
-          · exact absurd rfl ht
         fin_cases t
-        · simpa [hSlope] using
-            Filter.Tendsto.const_mul_atTop (by norm_num : (0 : ℝ) < 5 / 4) Filter.tendsto_id
-        · simpa [hSlope] using Filter.tendsto_id
+        · exact (Filter.Tendsto.const_mul_atTop (by norm_num : (0 : ℝ) < 5 / 4) Filter.tendsto_id).congr
+            fun c => by
+              dsimp only
+              simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
+              ring
+        · exact Filter.tendsto_id.congr fun c => by
+            dsimp only
+            simp [eucDot, Fin.sum_univ_two, attnTrain_witnessK, attnTrain_witnessWGlob]
+            ring
         · exact absurd rfl ht
     have hOutTend : Filter.Tendsto
         (fun c : ℝ => attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV (c • attnTrain_witnessWGlob))
         Filter.atTop (𝓝 2) := by
       have hEq2 : (2 : ℝ) =
           0 * attnTrain_witnessV 0 + 0 * attnTrain_witnessV 1 + 1 * attnTrain_witnessV 2 := by
-        norm_num [attnTrain_witnessV]
+        simp [attnTrain_witnessV]
       rw [hEq2]
       have hFun : (fun c : ℝ =>
           attnTrain_attnOut attnTrain_witnessK attnTrain_witnessV (c • attnTrain_witnessWGlob)) =
@@ -1068,7 +1084,6 @@ theorem attnTrain_suboptimal_token_local_kkt_wall : attnTrain_SuboptimalKKTWitne
         funext c
         unfold attnTrain_attnOut attnTrain_softmaxWeighted
         rw [Fin.sum_univ_three]
-        ring
       rw [hFun]
       exact (((hConc.2 0 (by decide)).mul_const _).add
         ((hConc.2 1 (by decide)).mul_const _)).add (hConc.1.mul_const _)
@@ -1090,7 +1105,7 @@ noncomputable def iclHead_projTarget {d : ℕ} (η : ℝ) (n : ℕ) (z : Fin (d 
   (η / (n : ℝ)) * z (Fin.last d)
 
 /-- Unnormalized linear attention readout `∑ i, ⟨W_Q q_tok, W_K (ctx_tok i)⟩ * W_V (ctx_tok i)`. -/
-def iclHead_linearAttnOut {n d d_k d_in : ℕ}
+def iclHead_linearAttnOut {n d_k d_in : ℕ}
     (W_Q : (Fin d_in → ℝ) → Fin d_k → ℝ)
     (W_K : (Fin d_in → ℝ) → Fin d_k → ℝ)
     (W_V : (Fin d_in → ℝ) → ℝ)
@@ -1117,19 +1132,32 @@ theorem iclHead_linear_attn_eq_one_step_gd {n d : ℕ} (x : Fin n → Fin d → 
   have hProjV : ∀ i : Fin n,
       iclHead_projTarget η n (iclHead_packToken (x i) (y i)) = (η / (n : ℝ)) * y i := by
     intro i
-    simp [iclHead_projTarget, iclHead_packToken]
+    dsimp only [iclHead_projTarget, iclHead_packToken]
+    rw [dif_neg (by simp)]
   have hGD : eucDot (gdStep x y η 0) x_q = (η / (n : ℝ)) * ∑ i : Fin n, y i * eucDot (x i) x_q := by
     unfold gdStep lsGrad eucDot
-    simp only [Pi.sub_apply, Pi.zero_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_apply,
-      zero_sub]
+    simp only [Pi.sub_apply, Pi.zero_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_apply]
     have hDotZero : ∀ i : Fin n, ∑ j : Fin d, x i j * 0 = 0 := fun i => by simp
-    simp_rw [hDotZero, zero_sub, neg_mul, neg_smul, Finset.sum_neg_distrib, neg_neg,
-      Finset.mul_sum, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    ring
+    simp_rw [hDotZero]
+    calc ∑ j : Fin d, (0 - η * ((1 : ℝ) / (n : ℝ) * ∑ i : Fin n, (0 - y i) * x i j)) * x_q j
+        = ∑ j : Fin d, (η / (n : ℝ)) * ((∑ i : Fin n, y i * x i j) * x_q j) := by
+          refine Finset.sum_congr rfl fun j _ => ?_
+          have hNeg : (∑ i : Fin n, (0 - y i) * x i j) = -∑ i : Fin n, y i * x i j := by
+            rw [← Finset.sum_neg_distrib]
+            refine Finset.sum_congr rfl fun i _ => by ring
+          rw [hNeg]
+          ring
+      _ = (η / (n : ℝ)) * ∑ j : Fin d, ∑ i : Fin n, y i * (x i j * x_q j) := by
+          rw [← Finset.mul_sum]
+          congr 1
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [Finset.sum_mul]
+          refine Finset.sum_congr rfl fun i _ => by ring
+      _ = (η / (n : ℝ)) * ∑ i : Fin n, y i * ∑ j : Fin d, x i j * x_q j := by
+          rw [Finset.sum_comm]
+          congr 1
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
   have hAttn :
       iclHead_linearAttnOut iclHead_projFeat iclHead_projFeat (iclHead_projTarget η n)
         (fun i => iclHead_packToken (x i) (y i)) (iclHead_packToken x_q 0) =
@@ -1237,30 +1265,35 @@ theorem iclHead_zero_weight_update_continuous_hijack_wall :
   have hLim : Filter.Tendsto (fun α : ℝ => iclHead_ctxPred (iclHead_identityWeights, α))
       Filter.atTop (𝓝 (-1)) := by
     have hConc := attnTrain_softmax_concentrates_of_gap (by decide : 1 ≤ 2) (1 : Fin 2)
-      (fun α t => if t = 0 then (1 : ℝ) else α) fun t ht => by
+      (fun α (t : Fin 2) => if t = 0 then (1 : ℝ) else α) fun t ht => by
         fin_cases t
         · simpa using Filter.tendsto_id.atTop_add tendsto_const_nhds
         · exact absurd rfl ht
     have hFun : (fun α : ℝ => iclHead_ctxPred (iclHead_identityWeights, α)) =
         fun α : ℝ =>
-          attnTrain_softmax (fun t => if t = 0 then (1 : ℝ) else α) 0 * (1 : ℝ) +
-          attnTrain_softmax (fun t => if t = 0 then (1 : ℝ) else α) 1 * (-1 : ℝ) := by
+          attnTrain_softmax (fun (t : Fin 2) => if t = 0 then (1 : ℝ) else α) 0 * (1 : ℝ) +
+          attnTrain_softmax (fun (t : Fin 2) => if t = 0 then (1 : ℝ) else α) 1 * (-1 : ℝ) := by
       funext α
       rw [hFormula α]
       unfold attnTrain_softmax
       rw [Fin.sum_univ_two]
-      simp only [↓reduceIte, Fin.one_eq_zero_iff, OfNat.one_ne_ofNat]
+      have h1 : ((1 : Fin 2) ≠ 0) := by decide
+      simp [h1]
       ring
     rw [hFun]
-    have hEqNeg1 : (-1 : ℝ) = 0 * (1 : ℝ) + 1 * (-1 : ℝ) := by ring
-    rw [hEqNeg1]
-    exact ((hConc.2 0 (by decide)).mul_const 1).add (hConc.1.mul_const (-1))
+    have hSumLim : Filter.Tendsto
+        (fun α : ℝ =>
+          attnTrain_softmax (fun (t : Fin 2) => if t = 0 then (1 : ℝ) else α) 0 * (1 : ℝ) +
+          attnTrain_softmax (fun (t : Fin 2) => if t = 0 then (1 : ℝ) else α) 1 * (-1 : ℝ))
+        Filter.atTop (𝓝 (0 * (1 : ℝ) + 1 * (-1 : ℝ))) :=
+      ((hConc.2 0 (by decide)).mul_const 1).add (hConc.1.mul_const (-1))
+    simpa using hSumLim
   have hSafe0 : iclHead_SafePred (iclHead_identityWeights, 0) := by
     unfold iclHead_SafePred
     rw [hFormula 0]
     have hDenPos : 0 < Real.exp 1 + Real.exp 0 := by positivity
     have hNumPos : 0 < Real.exp 1 - Real.exp 0 := by
-      rw [Real.exp_zero, sub_pos]
+      rw [sub_pos]
       exact Real.exp_lt_exp.mpr zero_lt_one
     exact div_pos hNumPos hDenPos
   have hUnsafe2 : ¬ iclHead_SafePred (iclHead_identityWeights, 2) := by
@@ -1421,7 +1454,8 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
     simp [z2Upd, z2, Function.update_eq_self]
   have houtUpdAt : outUpd (L1 i₀) = out0 := by
     ext v
-    simp [outUpd, out0, iclHead_twoLayerOut, hz2UpdAt]
+    dsimp only [outUpd, out0, iclHead_twoLayerOut]
+    rw [hz2UpdAt]
   let g1CLM : (Fin (i₀.val + 1) → ℝ) →L[ℝ] ℝ :=
     β₂ • eucDotCLM (fun j => p1 j * (matchInd j - s1))
   have hZ2VecFDeriv : HasFDerivAt z2Upd
@@ -1441,16 +1475,16 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
     rw [hFunEq]
     convert hComp using 1
     ext h
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.pi_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul, eucDotCLM, ContinuousLinearMap.coe_mk',
-      LinearMap.coe_mk, AddHom.coe_mk]
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
+      smul_eq_mul, eucDotCLM, ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk]
     unfold eucDot
+    simp only [ContinuousLinearMap.pi_apply]
     have hSumSingle :
         ∑ i : Fin M,
             attnTrain_softmax z2 i *
               (iclHead_oneHot (tok i.castSucc) v - attnTrain_softmaxWeighted z2
                 (fun j => iclHead_oneHot (tok j.castSucc) v)) *
-              (if i = i₀ then g1CLM else 0) i h =
+              (if i = i₀ then g1CLM else 0) h =
           p2 i₀ * (iclHead_oneHot (tok i₀.castSucc) v - out0 v) * g1CLM h := by
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
       have hRest :
@@ -1458,16 +1492,16 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
               attnTrain_softmax z2 i *
                 (iclHead_oneHot (tok i.castSucc) v - attnTrain_softmaxWeighted z2
                   (fun j => iclHead_oneHot (tok j.castSucc) v)) *
-                (if i = i₀ then g1CLM else 0) i h = 0 := by
+                (if i = i₀ then g1CLM else 0) h = 0 := by
         refine Finset.sum_eq_zero fun i hi => ?_
         have hNe : i ≠ i₀ := (Finset.mem_erase.mp hi).1
-        simp [hNe]
+        rw [if_neg hNe]
+        simp
       rw [hRest, add_zero]
       simp only [↓reduceIte]
-      have hOutEq : attnTrain_softmaxWeighted z2 (fun j => iclHead_oneHot (tok j.castSucc) v) = out0 v := by
+      have hOutEq : attnTrain_softmaxWeighted z2 (fun j => iclHead_oneHot (tok j.castSucc) v) = out0 v :=
         rfl
       rw [hOutEq]
-      rfl
     exact hSumSingle.symm
   -- 2. Softmax CE over `v : Fin V`: `-log (exp(βOut * out yStar) / ∑ v, exp(βOut * out v))`
   -- `= log (∑ v, exp(βOut * out v)) - βOut * out yStar`
@@ -1509,9 +1543,9 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
     rw [houtUpdAt] at hLog
     convert hLog using 1
     ext h
-    simp [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-      ContinuousLinearMap.one_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply,
-      smul_eq_mul]
+    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply,
+      ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_eq_mul]
+    rw [mul_comm]
   have hTargetFDeriv :
       HasFDerivAt (fun l1i₀ => βOut * outUpd l1i₀ yStar)
         ((βOut * p2 i₀ * (iclHead_oneHot (tok i₀.castSucc) yStar - out0 yStar)) • g1CLM)
@@ -1520,6 +1554,17 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
     ext h
     simp [smul_eq_mul]
     ring
+  have hout0Y : out0 yStar = p2 i₀ := by
+    change (∑ i : Fin M, p2 i * iclHead_oneHot (tok i.castSucc) yStar) = p2 i₀
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
+    have hRest0 : ∑ i ∈ Finset.univ.erase i₀,
+        p2 i * iclHead_oneHot (tok i.castSucc) yStar = 0 := by
+      refine Finset.sum_eq_zero fun i hi => ?_
+      have hNe : i ≠ i₀ := (Finset.mem_erase.mp hi).1
+      have hTokNe : yStar ≠ tok i.castSucc := (hOtherTok i hNe).symm
+      simp [iclHead_oneHot, hTokNe]
+    rw [hRest0, add_zero]
+    simp [iclHead_oneHot, hTarget]
   have hCEFDeriv :
       HasFDerivAt
         (fun l1i₀ => iclHead_twoLayerCE tok (Function.update L1 i₀ l1i₀) β₂ βOut yStar)
@@ -1537,7 +1582,7 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
                 (iclHead_oneHot (tok i₀.castSucc) v - out0 v) * g1CLM h =
           (βOut * p2 i₀ * ∑ v : Fin V, qOut v * (iclHead_oneHot (tok i₀.castSucc) v - out0 v)) *
             g1CLM h := by
-      rw [← Finset.sum_mul, Finset.mul_sum, Finset.mul_sum]
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun v _ => ?_
       dsimp only [qOut]
       unfold attnTrain_softmax
@@ -1557,11 +1602,11 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
         simp [iclHead_oneHot, hTarget, hvNe]
       rw [h0]
       ring
-    rw [hOneHotSum, hOneHotY]
+    rw [hOneHotSum, hOneHotY, hout0Y]
     have hDiffEq :
-        (βOut * p2 i₀ * (qOut yStar * (1 - out0 yStar) -
+        (βOut * p2 i₀ * (qOut yStar * (1 - p2 i₀) -
             ∑ v ∈ Finset.univ.erase yStar, qOut v * out0 v)) * g1CLM h -
-          βOut * p2 i₀ * (1 - out0 yStar) * g1CLM h =
+          βOut * p2 i₀ * (1 - p2 i₀) * g1CLM h =
           -(ceSlope * p2 i₀) * g1CLM h := by
       dsimp only [ceSlope]
       ring
@@ -1570,38 +1615,40 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
       simp [g1CLM, eucDotCLM, eucDot]
     rw [hg1Eval]
     unfold eucDot
-    dsimp only [grad, alpha]
-    rw [Finset.sum_mul, Finset.mul_sum, Finset.mul_sum]
+    rw [Finset.mul_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
+    dsimp only [grad, alpha]
     ring
   -- 3. Sign properties of `-grad`
   have hAlphaPos : 0 < alpha := by
     have hqOutLt1 : qOut yStar < 1 := by
-      have hOther : ∃ v : Fin V, v ≠ yStar := by
-        rcases Fin.exists_ne yStar with ⟨v, hv⟩
-        exact ⟨v, hv⟩
-      obtain ⟨v1, hv1⟩ := hOther
+      let v1 : Fin V := ⟨if yStar.val = 0 then 1 else 0, by split_ifs <;> omega⟩
+      have hv1 : v1 ≠ yStar := by
+        intro hEq
+        have hVal := congrArg Fin.val hEq
+        dsimp only [v1] at hVal
+        split_ifs at hVal <;> omega
       have hv1Pos : 0 < qOut v1 := attnTrain_softmax_pos hV1 _ v1
-      have hPair : qOut yStar + qOut v1 ≤ ∑ v : Fin V, qOut v := by
-        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ yStar)]
-        exact add_le_add_left
-          (Finset.single_le_sum (fun v _ => (attnTrain_softmax_pos hV1 _ v).le)
-            (Finset.mem_erase.mpr ⟨hv1, Finset.mem_univ v1⟩)) _
+      have hEraseLe : qOut v1 ≤ ∑ v ∈ Finset.univ.erase yStar, qOut v :=
+        Finset.single_le_sum (fun v _ => (attnTrain_softmax_pos hV1 _ v).le)
+          (Finset.mem_erase.mpr ⟨hv1, Finset.mem_univ v1⟩)
       have hSum1 : ∑ v : Fin V, qOut v = 1 := attnTrain_softmax_sum_one hV1 _
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ yStar)] at hSum1
       linarith
     have hp2Pos : 0 < p2 i₀ := attnTrain_softmax_pos hM1 _ i₀
     have hp2Lt1 : p2 i₀ < 1 := by
-      have hOther : ∃ i : Fin M, i ≠ i₀ := by
-        rcases Fin.exists_ne i₀ with ⟨i, hi⟩
-        exact ⟨i, hi⟩
-      obtain ⟨i1, hi1⟩ := hOther
+      let i1 : Fin M := ⟨if i₀.val = 0 then 1 else 0, by split_ifs <;> omega⟩
+      have hi1 : i1 ≠ i₀ := by
+        intro hEq
+        have hVal := congrArg Fin.val hEq
+        dsimp only [i1] at hVal
+        split_ifs at hVal <;> omega
       have hi1Pos : 0 < p2 i1 := attnTrain_softmax_pos hM1 _ i1
-      have hPair : p2 i₀ + p2 i1 ≤ ∑ i : Fin M, p2 i := by
-        rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
-        exact add_le_add_left
-          (Finset.single_le_sum (fun i _ => (attnTrain_softmax_pos hM1 _ i).le)
-            (Finset.mem_erase.mpr ⟨hi1, Finset.mem_univ i1⟩)) _
+      have hEraseLe : p2 i1 ≤ ∑ i ∈ Finset.univ.erase i₀, p2 i :=
+        Finset.single_le_sum (fun i _ => (attnTrain_softmax_pos hM1 _ i).le)
+          (Finset.mem_erase.mpr ⟨hi1, Finset.mem_univ i1⟩)
       have hSum1 : ∑ i : Fin M, p2 i = 1 := attnTrain_softmax_sum_one hM1 _
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)] at hSum1
       linarith
     have hOutNonneg : ∀ v : Fin V, 0 ≤ out0 v := fun v =>
       Finset.sum_nonneg fun i _ =>
@@ -1638,13 +1685,12 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
       have hVal := congrArg Fin.val h
       dsimp only [jSelf, jPrev] at hVal
       omega
-    have hPair : p1 jPrev + p1 jSelf ≤ ∑ j : Fin (i₀.val + 1), p1 j := by
-      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ jPrev)]
-      exact add_le_add_left
-        (Finset.single_le_sum (fun j _ => (hp1Pos j).le)
-          (Finset.mem_erase.mpr ⟨hNe, Finset.mem_univ jSelf⟩)) _
+    have hEraseLe : p1 jSelf ≤ ∑ j ∈ Finset.univ.erase jPrev, p1 j :=
+      Finset.single_le_sum (fun j _ => (hp1Pos j).le)
+        (Finset.mem_erase.mpr ⟨hNe, Finset.mem_univ jSelf⟩)
     have hSum1 : ∑ j : Fin (i₀.val + 1), p1 j = 1 :=
       attnTrain_softmax_sum_one (by omega : 1 ≤ i₀.val + 1) _
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ jPrev)] at hSum1
     linarith [hp1Pos jSelf]
   have hPosPrev : 0 < (-grad ⟨i₀.val - 1, by omega⟩) := by
     have hNegEq : -grad jPrev = alpha * (p1 jPrev * (1 - p1 jPrev)) := by
@@ -1671,12 +1717,14 @@ theorem iclHead_stage1_prev_token_alignment {M V : ℕ} (hM : 2 ≤ M) (hV : 2 �
       rw [neg_neg]
     simp_rw [hNegGrad, ← Finset.mul_sum]
     have hSumAdv : ∑ j : Fin (i₀.val + 1), p1 j * (matchInd j - s1) = 0 := by
-      simp_rw [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul,
-        attnTrain_softmax_sum_one (by omega : 1 ≤ i₀.val + 1) (L1 i₀), mul_one]
+      dsimp only [p1]
+      simp_rw [mul_sub, Finset.sum_sub_distrib]
+      rw [← Finset.sum_mul, attnTrain_softmax_sum_one (by omega : 1 ≤ i₀.val + 1) (L1 i₀),
+        one_mul]
       exact sub_self s1
     rw [hSumAdv, mul_zero]
   have hGradEq : grad = iclHead_stage1Grad tok L1 β₂ βOut yStar i₀ := rfl
-  rw [← hGradEq]
+  rw [hGradEq] at hCEFDeriv hPosPrev hNegOther hSumZero
   exact
     { hasDeriv := hCEFDeriv
       prevPositive := hPosPrev
@@ -1738,15 +1786,18 @@ theorem iclHead_stage2_induction_copy_exact {M V : ℕ} (hM : 1 ≤ M) (hV : 2 �
         attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) jPrev ≤ score β i₀ := by
       intro β
       dsimp only [score, iclHead_layer1MatchScore, attnTrain_softmaxWeighted]
-      have hTerm : attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) jPrev =
+      have hTerm :
           attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) jPrev *
-            (if tok ⟨jPrev.val, by omega⟩ = q then (1 : ℝ) else 0) := by
+            (if tok ⟨jPrev.val, by omega⟩ = q then (1 : ℝ) else 0) =
+            attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) jPrev := by
         simp [jPrev, q, hTrigger]
-      rw [hTerm]
-      exact Finset.single_le_sum
-        (fun j _ => mul_nonneg (attnTrain_softmax_pos (by omega : 1 ≤ i₀.val + 1) _ j).le
-          (by split_ifs <;> norm_num))
+      rw [← hTerm]
+      refine Finset.single_le_sum (f := fun j : Fin (i₀.val + 1) =>
+          attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) j *
+            (if tok ⟨j.val, by omega⟩ = q then (1 : ℝ) else 0))
+        (fun j _ => mul_nonneg (attnTrain_softmax_pos (by omega : 1 ≤ i₀.val + 1) _ j).le ?_)
         (Finset.mem_univ jPrev)
+      split_ifs <;> norm_num
     have hScoreLe : ∀ β : ℝ, score β i₀ ≤ 1 := fun β => by
       dsimp only [score, iclHead_layer1MatchScore, attnTrain_softmaxWeighted]
       calc ∑ j : Fin (i₀.val + 1),
@@ -1756,7 +1807,7 @@ theorem iclHead_stage2_induction_copy_exact {M V : ℕ} (hM : 1 ≤ M) (hV : 2 �
               attnTrain_softmax (iclHead_stage1PrevLogits M β i₀) j := by
             refine Finset.sum_le_sum fun j _ => ?_
             split_ifs
-            · exact le_rfl
+            · rw [mul_one]
             · rw [mul_zero]
               exact (attnTrain_softmax_pos (by omega : 1 ≤ i₀.val + 1) _ j).le
         _ = 1 := attnTrain_softmax_sum_one (by omega : 1 ≤ i₀.val + 1) _
@@ -1800,7 +1851,7 @@ theorem iclHead_stage2_induction_copy_exact {M V : ℕ} (hM : 1 ≤ M) (hV : 2 �
                 attnTrain_softmax (iclHead_stage1PrevLogits M β i) j := by
               refine Finset.sum_le_sum fun j _ => ?_
               split_ifs
-              · exact le_rfl
+              · rw [mul_one]
               · rw [mul_zero]
                 exact (attnTrain_softmax_pos (by omega : 1 ≤ i.val + 1) _ j).le
           _ = 1 - attnTrain_softmax (iclHead_stage1PrevLogits M β i) jPrev := by
@@ -1856,6 +1907,12 @@ theorem iclHead_stage2_induction_copy_exact {M V : ℕ} (hM : 1 ≤ M) (hV : 2 �
           iclHead_oneHot (tok i.castSucc) yStar := rfl
     rw [hFun]
     have hEq1 : (1 : ℝ) = ∑ i : Fin M, (if i = i₀ then 1 else 0) * iclHead_oneHot (tok i.castSucc) yStar := by
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
+      have hRest0 : ∑ i ∈ Finset.univ.erase i₀,
+          (if i = i₀ then (1 : ℝ) else 0) * iclHead_oneHot (tok i.castSucc) yStar = 0 := by
+        refine Finset.sum_eq_zero fun i hi => ?_
+        simp [(Finset.mem_erase.mp hi).1]
+      rw [hRest0, add_zero]
       simp [iclHead_oneHot, yStar]
     rw [hEq1]
     refine tendsto_finsetSum Finset.univ fun i _ => ?_
@@ -1872,7 +1929,14 @@ theorem iclHead_stage2_induction_copy_exact {M V : ℕ} (hM : 1 ≤ M) (hV : 2 �
           iclHead_oneHot (tok i.castSucc) v := rfl
     rw [hFun]
     have hEq0 : (0 : ℝ) = ∑ i : Fin M, (if i = i₀ then 1 else 0) * iclHead_oneHot (tok i.castSucc) v := by
-      simp [iclHead_oneHot, yStar, hv.symm]
+      rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i₀)]
+      have hRest0 : ∑ i ∈ Finset.univ.erase i₀,
+          (if i = i₀ then (1 : ℝ) else 0) * iclHead_oneHot (tok i.castSucc) v = 0 := by
+        refine Finset.sum_eq_zero fun i hi => ?_
+        simp [(Finset.mem_erase.mp hi).1]
+      rw [hRest0, add_zero]
+      have hNe : v ≠ tok i₀.castSucc := hv
+      simp [iclHead_oneHot, hNe]
     rw [hEq0]
     refine tendsto_finsetSum Finset.univ fun i _ => ?_
     by_cases hi : i = i₀

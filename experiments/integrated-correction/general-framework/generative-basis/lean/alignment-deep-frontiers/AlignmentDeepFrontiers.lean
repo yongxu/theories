@@ -7,13 +7,14 @@ import AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds
 import AlignmentDeepFrontiers.CollusionResistantCoGovernance
 import AlignmentDeepFrontiers.ContinuumAlignmentBridge
 import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction
+import AlignmentDeepFrontiers.MultiHeadResidualSuperposition
 
 /-!
-# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1`) — L2 Mathlib Deep Alignment Frontiers
+# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) — L2 Mathlib Deep Alignment Frontiers
 
 Standard-Mathlib (`Classical.choice`, `Quot.sound`, `propext`) L2 root barrel (`0` custom axioms,
 `0` `UniversalKernel`, `0` `sorry`, `0` `private`/`lemma`/`class`/`instance`, `-DwarningAsError=true`)
-uniting all nine submodules of `AlignmentDeepFrontiers`:
+uniting all ten submodules of `AlignmentDeepFrontiers`:
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
@@ -86,4 +87,13 @@ uniting all nine submodules of `AlignmentDeepFrontiers`:
    `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`),
    plus Double Lock `验 ⊭` (`rei_double_lock_prefix_and_quine_boundary`), `独 ⊭`
    (`rei_reflective_dynamics_not_entails_normative`), and `AF4` L1 bridge (`rei_master_synthesis`).
+10. `AlignmentDeepFrontiers.MultiHeadResidualSuperposition` (`mhrs_` prefix — `TAD1`, Front C):
+    Low-rank attention head nullspace wall (`mhrs_low_rank_head_nullspace_wall`, `FiberSplit` +
+    `agree_refutes_closed_cert`), finite real Welch coherence lower bound
+    (`mhrs_residual_stream_welch_lower_bound`, `(M - d) / (d * (M - 1))` for `1 ≤ d < M`),
+    forced multi-head ablation Pareto floor (`mhrs_multihead_ablation_pareto_floor`),
+    capacity-driven superposition lag & `b_feas` breach (`mhrs_superposition_lag_from_capacity`),
+    exact Fog 1 Pre-RMSNorm residual non-homogeneity wall (`mhrs_rmsnorm_breaks_homogeneity_wall`),
+    plus `验 ⊭` (`mhrs_finite_prefix_never_certifies`) and `独 ⊭`
+    (`mhrs_superposition_law_not_entails_unrestricted`).
 -/

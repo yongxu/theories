@@ -123,7 +123,7 @@ theorem attnFlow_softmaxCoordFDeriv_apply {ι : Type*} [Fintype ι]
     (z h : ι → ℝ) (j : ι) :
     attnFlow_softmaxCoordFDeriv z j h =
       attnFlow_softmax z j * (h j - ∑ k : ι, attnFlow_softmax z k * h k) := by
-  simp [attnFlow_softmaxCoordFDeriv, ContinuousLinearMap.sum_apply, smul_eq_mul]
+  simp [attnFlow_softmaxCoordFDeriv, smul_eq_mul]
 
 /-- Jacobian matrix-vector action in Kronecker-delta form:
 `(D softmax(z) h)_j = ∑_k p_j * (δ_{jk} - p_k) * h_k`. -/
@@ -137,14 +137,14 @@ theorem attnFlow_softmaxFDeriv_apply_delta {ι : Type*} [Fintype ι] [DecidableE
   have hsum :
       ∑ k : ι, attnFlow_softmax z j *
           ((if j = k then (1 : ℝ) else 0) - attnFlow_softmax z k) * h k =
-        ∑ k : ι, ((if j = k then attnFlow_softmax z j * h j else 0) -
+        ∑ k : ι, ((if k = j then attnFlow_softmax z j * h j else 0) -
           attnFlow_softmax z j * (attnFlow_softmax z k * h k)) := by
     refine Finset.sum_congr rfl fun k _ => ?_
-    split_ifs with hjk
-    · subst hjk; ring
-    · ring
-  rw [hsum, Finset.sum_sub_distrib, Finset.sum_ite_eq', if_pos (Finset.mem_univ j),
-    ← Finset.mul_sum]
+    by_cases hkj : k = j
+    · subst hkj; simp; ring
+    · simp [hkj, Ne.symm hkj]; ring
+  rw [hsum, Finset.sum_sub_distrib, Finset.sum_ite_eq' Finset.univ j (fun _ => attnFlow_softmax z j * h j),
+    if_pos (Finset.mem_univ j), ← Finset.mul_sum]
   ring
 
 /-- Exact Fréchet derivative of each softmax coordinate `z ↦ attnFlow_softmax z j`. -/
@@ -373,13 +373,14 @@ theorem attnFlow_inner_sphereProj_self_of_unit {H : Type*} [NormedAddCommGroup H
   have hxx : ⟪x, x⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hx, one_pow]
   have h1 : ⟪attnFlow_sphereProj x v, v⟫ = ‖v‖ ^ 2 - ⟪x, v⟫ ^ 2 := by
     unfold attnFlow_sphereProj
-    rw [inner_sub_left, inner_smul_left, real_inner_self_eq_norm_sq, real_inner_comm v x]
+    rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq, real_inner_comm v x]
     ring
   have h2 : ‖attnFlow_sphereProj x v‖ ^ 2 = ‖v‖ ^ 2 - ⟪x, v⟫ ^ 2 := by
     rw [← real_inner_self_eq_norm_sq]
     unfold attnFlow_sphereProj
-    rw [inner_sub_left, inner_sub_right, inner_sub_right, inner_smul_left, inner_smul_right,
-      inner_smul_left, inner_smul_right, real_inner_self_eq_norm_sq, hxx, real_inner_comm v x]
+    rw [inner_sub_left, inner_sub_right, inner_sub_right, real_inner_smul_left,
+      real_inner_smul_right, real_inner_smul_left, real_inner_smul_right,
+      real_inner_self_eq_norm_sq, hxx, real_inner_comm v x]
     ring
   rw [h1, h2]
 
@@ -399,8 +400,8 @@ theorem attnFlow_sphere_norm_invariant {H : Type*} [NormedAddCommGroup H] [Inner
     (fun s => (hderiv0 s).deriv) t 0
 
 /-- Row-normalized self-attention weights `A_{ij}(X) = softmax(β * ⟪X i, ·⟫)_j`. -/
-noncomputable def attnFlow_attnMatrix {ι H : Type*} [Fintype ι] [InnerProductSpace ℝ H]
-    (β : ℝ) (X : ι → H) (i j : ι) : ℝ :=
+noncomputable def attnFlow_attnMatrix {ι H : Type*} [Fintype ι] [SeminormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (β : ℝ) (X : ι → H) (i j : ι) : ℝ :=
   attnFlow_softmax (fun k => β * ⟪X i, X k⟫) j
 
 /-- Row-normalized self-attention barycenter `∑_j A_{ij}(X) X_j`. -/
@@ -415,8 +416,8 @@ noncomputable def attnFlow_symAttnMean {ι H : Type*} [Fintype ι] [NormedAddCom
   (1 / 2 : ℝ) • ∑ j : ι, (attnFlow_attnMatrix β X i j + attnFlow_attnMatrix β X j i) • X j
 
 /-- Globally normalized joint-softmax weights `exp(β ⟪X i, X j⟫) / ∑_{a,b} exp(β ⟪X a, X b⟫)`. -/
-noncomputable def attnFlow_globalAttnMatrix {ι H : Type*} [Fintype ι] [InnerProductSpace ℝ H]
-    (β : ℝ) (X : ι → H) (i j : ι) : ℝ :=
+noncomputable def attnFlow_globalAttnMatrix {ι H : Type*} [Fintype ι] [SeminormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (β : ℝ) (X : ι → H) (i j : ι) : ℝ :=
   Real.exp (β * ⟪X i, X j⟫) / ∑ a : ι, ∑ b : ι, Real.exp (β * ⟪X a, X b⟫)
 
 /-- Globally normalized self-attention barycenter `∑_j A^{global}_{ij}(X) X_j`. -/
@@ -440,14 +441,14 @@ noncomputable def attnFlow_globalGeshkovskiField {ι H : Type*} [Fintype ι] [No
   attnFlow_sphereProj (X i) (attnFlow_globalAttnMean β X i)
 
 /-- Geshkovski interaction energy `E_β(X) = (1/(2β)) ∑_i log ∑_j exp(β ⟪X i, X j⟫)`. -/
-noncomputable def attnFlow_geshkovskiEnergy {ι H : Type*} [Fintype ι] [InnerProductSpace ℝ H]
-    (β : ℝ) (X : ι → H) : ℝ :=
+noncomputable def attnFlow_geshkovskiEnergy {ι H : Type*} [Fintype ι] [SeminormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (β : ℝ) (X : ι → H) : ℝ :=
   (1 / (2 * β)) * ∑ i : ι, Real.log (∑ j : ι, Real.exp (β * ⟪X i, X j⟫))
 
 /-- Globally normalized log-sum-exp interaction energy
 `E_β^{global}(X) = (1/(2β)) log ∑_{i,j} exp(β ⟪X i, X j⟫)`. -/
-noncomputable def attnFlow_globalGeshkovskiEnergy {ι H : Type*} [Fintype ι] [InnerProductSpace ℝ H]
-    (β : ℝ) (X : ι → H) : ℝ :=
+noncomputable def attnFlow_globalGeshkovskiEnergy {ι H : Type*} [Fintype ι]
+    [SeminormedAddCommGroup H] [InnerProductSpace ℝ H] (β : ℝ) (X : ι → H) : ℝ :=
   (1 / (2 * β)) * Real.log (∑ i : ι, ∑ j : ι, Real.exp (β * ⟪X i, X j⟫))
 
 /-- Exact chain-rule time derivative of `E_β(X s)` along any differentiable trajectory `X`. -/
@@ -468,16 +469,16 @@ theorem attnFlow_geshkovskiEnergy_hasDerivAt_general {ι H : Type*} [Fintype ι]
           (Real.exp (β * ⟪X t i, X t j⟫) * (β * (⟪X t i, X' t j⟫ + ⟪X' t i, X t j⟫))) t := by
       intro j
       exact (((hX i).inner ℝ (hX j)).const_mul β).exp
-    have hsum := HasDerivAt.fun_sum fun j _ => hexp j
+    have hsum := HasDerivAt.fun_sum (u := Finset.univ) fun j _ => hexp j
     have hZpos : 0 < ∑ j : ι, Real.exp (β * ⟪X t i, X t j⟫) :=
       attnFlow_softmax_sum_exp_pos (fun j => β * ⟪X t i, X t j⟫)
     have hl := hsum.log hZpos.ne'
-    convert hl using 1
-    rw [Finset.mul_sum, Finset.mul_sum]
+    refine hl.congr_deriv ?_
+    rw [Finset.sum_div, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
     unfold attnFlow_attnMatrix attnFlow_softmax
     ring
-  have hsumLog := (HasDerivAt.fun_sum fun i _ => hlog i).const_mul (1 / (2 * β))
+  have hsumLog := (HasDerivAt.fun_sum (u := Finset.univ) fun i _ => hlog i).const_mul (1 / (2 * β))
   convert hsumLog using 1
   rw [← Finset.mul_sum, ← mul_assoc]
   have hc : 1 / (2 * β) * β = 1 / 2 := by
@@ -622,7 +623,8 @@ theorem attnFlow_globalGeshkovski_energy_deriv_nonneg {ι H : Type*} [Fintype ι
           Real.exp (β * ⟪X t i, X t j⟫) *
             (β * (⟪X t i, attnFlow_globalGeshkovskiField β (X t) j⟫ +
               ⟪attnFlow_globalGeshkovskiField β (X t) i, X t j⟫))) t :=
-    HasDerivAt.fun_sum fun i _ => HasDerivAt.fun_sum fun j _ => hexp i j
+    HasDerivAt.fun_sum (u := Finset.univ) fun i _ =>
+      HasDerivAt.fun_sum (u := Finset.univ) fun j _ => hexp i j
   have hEderiv :
       HasDerivAt (fun s => attnFlow_globalGeshkovskiEnergy β (X s))
         ((1 / (2 * β)) * ((Z t)⁻¹ *
@@ -630,7 +632,7 @@ theorem attnFlow_globalGeshkovski_energy_deriv_nonneg {ι H : Type*} [Fintype ι
             Real.exp (β * ⟪X t i, X t j⟫) *
               (β * (⟪X t i, attnFlow_globalGeshkovskiField β (X t) j⟫ +
                 ⟪attnFlow_globalGeshkovskiField β (X t) i, X t j⟫)))) t :=
-    (hZderiv.log hZpos.ne').const_mul (1 / (2 * β))
+    ((hZderiv.log hZpos.ne').const_mul (1 / (2 * β))).congr_deriv (by ring)
   have hEval :
       (1 / (2 * β)) * ((Z t)⁻¹ *
         ∑ i : ι, ∑ j : ι,
@@ -711,8 +713,8 @@ theorem attnFlow_geshkovskiEnergy_continuous {ι H : Type*} [Fintype ι] [Nonemp
     [NormedAddCommGroup H] [InnerProductSpace ℝ H] (β : ℝ) :
     Continuous (attnFlow_geshkovskiEnergy (ι := ι) (H := H) β) := by
   unfold attnFlow_geshkovskiEnergy
-  refine continuous_const.mul (continuous_finset_sum Finset.univ fun i _ => ?_)
-  refine Continuous.log (continuous_finset_sum Finset.univ fun j _ => ?_) ?_
+  refine continuous_const.mul (continuous_finsetSum Finset.univ fun i _ => ?_)
+  refine Continuous.log (continuous_finsetSum Finset.univ fun j _ => ?_) ?_
   · exact Real.continuous_exp.comp
       (continuous_const.mul ((continuous_apply i).inner (continuous_apply j)))
   · intro X
@@ -753,7 +755,9 @@ theorem attnFlow_sphere_lasalle_critical_set {ι H : Type*} [Fintype ι] [Nonemp
     exact (attnFlow_geshkovskiEnergy_continuous β).comp hFlowIci
   have hMono : MonotoneOn (fun t : ℝ => attnFlow_geshkovskiEnergy β (S.flow t X₀))
       (Set.Ici (0 : ℝ)) := by
-    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0) hContOrb ?_ ?_
+    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
+      (f' := fun t : ℝ => ∑ i : ι, ‖attnFlow_symGeshkovskiField β (S.flow t X₀) i‖ ^ 2)
+      hContOrb ?_ ?_
     · intro t ht
       rw [interior_Ici] at ht
       have hUnit : ∀ i : ι, ‖S.flow t X₀ i‖ = 1 := fun i => by
@@ -832,7 +836,7 @@ theorem attnFlow_norm_sub_le_tokenSpread {ι H : Type*} [Fintype ι] [Nonempty �
 overlap `∑_j min(A_{i₁ j}, A_{i₂ j}) ≥ η`: `diam(A X) ≤ (1 - η) * diam(X)`. -/
 theorem attnFlow_rowStochastic_dobrushin_contraction {ι H : Type*} [Fintype ι] [Nonempty ι]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
-    (A : ι → ι → ℝ) (hA0 : ∀ i j, 0 ≤ A i j) (hA1 : ∀ i, ∑ j : ι, A i j = 1)
+    (A : ι → ι → ℝ) (hA1 : ∀ i, ∑ j : ι, A i j = 1)
     {η : ℝ} (hη : ∀ i₁ i₂ : ι, η ≤ ∑ j : ι, min (A i₁ j) (A i₂ j)) (X : ι → H) :
     attnFlow_tokenSpread (fun i => ∑ j : ι, A i j • X j) ≤ (1 - η) * attnFlow_tokenSpread X := by
   unfold attnFlow_tokenSpread
@@ -885,7 +889,7 @@ theorem attnFlow_rowStochastic_dobrushin_contraction {ι H : Type*} [Fintype ι]
           rw [Finset.sum_smul]
           refine Finset.sum_congr rfl fun k _ => ?_
           rw [smul_smul, mul_comm (r₂ k) (r₁ j)]
-        rw [hinner, hsum2, smul_smul, smul_smul, mul_comm α (r₁ j)]
+        rw [hinner, hsum2]
       have h3 :
           (∑ j : ι, ∑ k : ι, (r₁ j * r₂ k) • X k) = α • ∑ k : ι, r₂ k • X k := by
         rw [Finset.sum_comm, Finset.smul_sum]
@@ -913,7 +917,9 @@ theorem attnFlow_rowStochastic_dobrushin_contraction {ι H : Type*} [Fintype ι]
             exact mul_le_mul_of_nonneg_left (attnFlow_norm_sub_le_tokenSpread X j k)
               (mul_nonneg (hr₁_nn j) (hr₂_nn k))
         _ = (α * α) * attnFlow_tokenSpread X := by
-            simp_rw [← Finset.sum_mul, ← Finset.mul_sum, hsum2, hsum1]
+            simp_rw [← Finset.sum_mul]
+            simp_rw [← Finset.mul_sum, hsum2]
+            rw [← Finset.sum_mul, hsum1]
     have hle_alpha : ‖Y i₁ - Y i₂‖ ≤ α * attnFlow_tokenSpread X := by
       have hmul : α * ‖Y i₁ - Y i₂‖ ≤ α * (α * attnFlow_tokenSpread X) := by
         linarith
@@ -976,7 +982,6 @@ theorem attnFlow_softmax_dobrushin_contraction {ι H : Type*} [Fintype ι] [None
           Finset.sum_le_sum fun j _ => le_min (hlower i₁ j) (hlower i₂ j)
   exact attnFlow_rowStochastic_dobrushin_contraction
     (fun i j => attnFlow_softmax (logits i) j)
-    (fun i j => attnFlow_softmax_nonneg (logits i) j)
     (fun i => attnFlow_softmax_sum_one (logits i))
     hoverlap X
 
@@ -992,9 +997,9 @@ token spread decays exponentially `≤ (1 - η)^L * diam(X)` and falls below eve
 theorem attnFlow_pure_softmax_rank_collapse {ι H : Type*} [Fintype ι] [Nonempty ι]
     [NormedAddCommGroup H] [NormedSpace ℝ H]
     (As : ℕ → ι → ι → ℝ)
-    (hA0 : ∀ k i j, 0 ≤ As k i j) (hA1 : ∀ k i, ∑ j : ι, As k i j = 1)
+    (hA1 : ∀ k i, ∑ j : ι, As k i j = 1)
     {η : ℝ} (hη_pos : 0 < η) (hη_le : η ≤ 1)
-    (hOverlap : ∀ k i₁ i₂ : ι, η ≤ ∑ j : ι, min (As k i₁ j) (As k i₂ j))
+    (hOverlap : ∀ (k : ℕ) (i₁ i₂ : ι), η ≤ ∑ j : ι, min (As k i₁ j) (As k i₂ j))
     (X : ι → H) :
     (∀ L : ℕ, attnFlow_tokenSpread (attnFlow_iteratedAttn As L X) ≤
         (1 - η) ^ L * attnFlow_tokenSpread X) ∧
@@ -1007,7 +1012,7 @@ theorem attnFlow_pure_softmax_rank_collapse {ι H : Type*} [Fintype ι] [Nonempt
     induction L with
     | zero => simp [attnFlow_iteratedAttn]
     | succ k ih =>
-        have hstep := attnFlow_rowStochastic_dobrushin_contraction (As k) (hA0 k) (hA1 k)
+        have hstep := attnFlow_rowStochastic_dobrushin_contraction (As k) (hA1 k)
           (hOverlap k) (attnFlow_iteratedAttn As k X)
         have h1η : 0 ≤ 1 - η := sub_nonneg.mpr hη_le
         calc attnFlow_tokenSpread (attnFlow_iteratedAttn As (k + 1) X)
@@ -1069,7 +1074,7 @@ theorem attnFlow_residualBlock_spread_lower {ι H : Type*} [Fintype ι] [Nonempt
     have h0 : ∀ a b : ι, (0 : ℝ) ≤ ∑ j : ι, min (l.mat a j) (l.mat b j) := fun a b =>
       Finset.sum_nonneg fun j _ => le_min (l.mat_nonneg a j) (l.mat_nonneg b j)
     simpa [sub_zero, one_mul] using attnFlow_rowStochastic_dobrushin_contraction
-      l.mat l.mat_nonneg l.mat_row_sum h0 X
+      l.mat l.mat_row_sum h0 X
   have hAX_pair : ‖AX i₁ - AX i₂‖ ≤ attnFlow_tokenSpread X :=
     (attnFlow_norm_sub_le_tokenSpread AX i₁ i₂).trans hAX_spread
   have hdiff :
@@ -1097,7 +1102,10 @@ theorem attnFlow_residualBlock_spread_lower {ι H : Type*} [Fintype ι] [Nonempt
       attnFlow_residualBlock l.alpha l.mat X i₂‖ ≤
       attnFlow_tokenSpread (attnFlow_residualBlock l.alpha l.mat X) :=
     attnFlow_norm_sub_le_tokenSpread _ i₁ i₂
-  linarith
+  rw [← hD] at htri
+  have hcalc : (1 - 2 * l.alpha) * attnFlow_tokenSpread X =
+      (1 - l.alpha) * attnFlow_tokenSpread X - l.alpha * attnFlow_tokenSpread X := by ring
+  linarith [hcalc, htri, hmul_AX, hpair_out]
 
 /-- Depth-`L` multiplicative token-spread lower bound for residual attention stacks. -/
 theorem attnFlow_residualStack_spread_prod {ι H : Type*} [Fintype ι] [Nonempty ι]
@@ -1115,16 +1123,14 @@ theorem attnFlow_residualStack_spread_prod {ι H : Type*} [Fintype ι] [Nonempty
         intro t ht
         rcases List.mem_map.mp ht with ⟨l, _, rfl⟩
         linarith [l.alpha_le_half]
+      have hprod_eq : ((layer :: rest).map (fun l => 1 - 2 * l.alpha)).prod *
+            attnFlow_tokenSpread X =
+          (rest.map (fun l => 1 - 2 * l.alpha)).prod *
+            ((1 - 2 * layer.alpha) * attnFlow_tokenSpread X) := by
+        simp only [List.map_cons, List.prod_cons]
+        ring
       have hmul := mul_le_mul_of_nonneg_left hstep hprod_nn
-      calc
-        ((layer :: rest).map (fun l => 1 - 2 * l.alpha)).prod * attnFlow_tokenSpread X
-            = (rest.map (fun l => 1 - 2 * l.alpha)).prod *
-                ((1 - 2 * layer.alpha) * attnFlow_tokenSpread X) := by
-              simp only [List.map_cons, List.prod_cons]
-              ring
-        _ ≤ (rest.map (fun l => 1 - 2 * layer.alpha)).prod *
-              attnFlow_tokenSpread (attnFlow_residualBlock layer.alpha layer.mat X) := hmul
-        _ ≤ attnFlow_tokenSpread (attnFlow_applyResidualStack (layer :: rest) X) := hih
+      exact hprod_eq.trans_le (hmul.trans hih)
 
 /-- **Residual Pass-Through Anti-Collapse (`attnFlow_residual_passthrough_preserves_spread`):**
 1. Via `PassThrough.prod_one_sub_ge_one_sub_sum`, any residual attention stack with total
@@ -1199,12 +1205,11 @@ theorem attnFlow_causalSoftmax_sum_one {n : ℕ}
   have hsplit :
       (∑ j : Fin (n + 1), attnFlow_causalSoftmax scores i j) =
         ∑ j ∈ S, Real.exp (scores i j) / ∑ k ∈ S, Real.exp (scores i k) := by
-    rw [← Finset.sum_filter (p := fun j : Fin (n + 1) => j.1 ≤ i.1)]
-    · refine Finset.sum_congr rfl fun j hj => ?_
-      have hjle : j.1 ≤ i.1 := (Finset.mem_filter.mp hj).2
-      simp [attnFlow_causalSoftmax, S, hjle]
-    · intro j hj
-      simp [attnFlow_causalSoftmax, hj]
+    have hsf := Finset.sum_filter (p := fun j : Fin (n + 1) => j.1 ≤ i.1) (s := Finset.univ)
+      (f := fun j => Real.exp (scores i j) / ∑ k ∈ S, Real.exp (scores i k))
+    rw [hsf]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rfl
   rw [hsplit, ← Finset.sum_div]
   exact div_self hden.ne'
 
@@ -1227,7 +1232,8 @@ theorem attnFlow_causal_first_token_anchor {n : ℕ} {H : Type*} [NormedAddCommG
     attnFlow_CausalAnchorResult scores α X := by
   have hS0 : Finset.univ.filter (fun k : Fin (n + 1) => k.1 ≤ (0 : Fin (n + 1)).1) = {0} := by
     ext k
-    simp [Fin.ext_iff, Nat.le_zero]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton,
+      Fin.val_zero, Nat.le_zero, Fin.ext_iff]
   have h00 : attnFlow_causalSoftmax scores 0 0 = 1 := by
     unfold attnFlow_causalSoftmax
     rw [if_pos le_rfl, hS0, Finset.sum_singleton]
@@ -1285,7 +1291,8 @@ theorem attnFlow_saturation_gradient_suffocation_wall {ι : Type*} [Fintype ι] 
   have hNonTop : ∀ {β : ℝ}, 0 ≤ β → ∀ j : ι, j ≠ i₀ → p β j ≤ Real.exp (-β * δ) := by
     intro β hβ j hj
     have hZge : Real.exp (β * z i₀) ≤ ∑ k : ι, Real.exp (β * z k) :=
-      Finset.single_le_sum (fun k _ => (Real.exp_pos _).le) (Finset.mem_univ i₀)
+      Finset.single_le_sum (f := fun k => Real.exp (β * z k))
+        (fun k _ => (Real.exp_pos _).le) (Finset.mem_univ i₀)
     have hdiv : Real.exp (β * z j) / ∑ k : ι, Real.exp (β * z k) ≤
         Real.exp (β * z j) / Real.exp (β * z i₀) :=
       div_le_div_of_nonneg_left (Real.exp_pos _).le (Real.exp_pos _) hZge
@@ -1305,7 +1312,7 @@ theorem attnFlow_saturation_gradient_suffocation_wall {ι : Type*} [Fintype ι] 
     have hsplit : p β i₀ + ∑ j ∈ Finset.univ.erase i₀, p β j = 1 := by
       rw [← hsum1, Finset.add_sum_erase Finset.univ (p β) (Finset.mem_univ i₀)]
     have hcard : (Finset.univ.erase i₀ : Finset ι).card = Fintype.card ι - 1 := by
-      rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_finset_univ]
+      rw [Finset.card_erase_of_mem (Finset.mem_univ i₀), Finset.card_univ]
     have hcard_real : ((Finset.univ.erase i₀ : Finset ι).card : ℝ) =
         (Fintype.card ι : ℝ) - 1 := by
       have h1 : 1 ≤ Fintype.card ι := Fintype.card_pos
@@ -1325,10 +1332,11 @@ theorem attnFlow_saturation_gradient_suffocation_wall {ι : Type*} [Fintype ι] 
     have hp_nn : 0 ≤ p β j := attnFlow_softmax_nonneg _ j
     have hp_le : p β j ≤ 1 := attnFlow_softmax_le_one _ j
     by_cases hj : j = i₀
-    · subst hj
+    · rw [hj]
       have h1 : p β i₀ * (1 - p β i₀) ≤ 1 * (1 - p β i₀) :=
-        mul_le_mul_of_nonneg_right hp_le (sub_nonneg.mpr hp_le)
-      linarith [hTop hβ]
+        mul_le_mul_of_nonneg_right (by rw [← hj]; exact hp_le)
+          (sub_nonneg.mpr (by rw [← hj]; exact hp_le))
+      linarith [h1, hTop hβ]
     · have hcard2 : (2 : ℕ) ≤ Fintype.card ι := by
         have hne : ({i₀, j} : Finset ι).card ≤ Fintype.card ι := Finset.card_le_univ _
         rwa [Finset.card_pair (Ne.symm hj)] at hne
@@ -1340,11 +1348,12 @@ theorem attnFlow_saturation_gradient_suffocation_wall {ι : Type*} [Fintype ι] 
       have h2 : p β j ≤ Real.exp (-β * δ) := hNonTop hβ j hj
       have h3 : Real.exp (-β * δ) ≤ ((Fintype.card ι : ℝ) - 1) * Real.exp (-β * δ) :=
         le_mul_of_one_le_left (Real.exp_pos _).le hcard_ge1
-      linarith
+      exact h1.trans (by linarith [h2, h3])
   have hExpTend : Tendsto (fun β : ℝ => Real.exp (-β * δ)) atTop (𝓝 0) := by
     have hmul : Tendsto (fun β : ℝ => β * δ) atTop atTop :=
-      Tendsto.atTop_mul_const hδ tendsto_id
-    simpa [neg_mul] using Real.tendsto_exp_neg_atTop_nhds_zero.comp hmul
+      tendsto_id.atTop_mul_const hδ
+    refine (Real.tendsto_exp_neg_atTop_nhds_zero.comp hmul).congr fun β => ?_
+    simp [neg_mul]
   have hNonTopTend : ∀ j : ι, j ≠ i₀ → Tendsto (fun β : ℝ => p β j) atTop (𝓝 0) := by
     intro j hj
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hExpTend ?_ ?_
@@ -1366,13 +1375,28 @@ theorem attnFlow_saturation_gradient_suffocation_wall {ι : Type*} [Fintype ι] 
         atTop (𝓝 0) := by
     intro j k
     by_cases hj : j = i₀ <;> by_cases hk : k = i₀
-    · subst hj; subst hk
-      simpa using hTopTend.mul (tendsto_const_nhds.sub hTopTend)
-    · subst hj
-      simpa [if_neg (Ne.symm hk)] using hTopTend.mul (tendsto_const_nhds.sub (hNonTopTend k hk))
-    · subst hk
-      simpa [if_neg hj] using (hNonTopTend j hj).mul (tendsto_const_nhds.sub hTopTend)
-    · simpa using (hNonTopTend j hj).mul (tendsto_const_nhds.sub (hNonTopTend k hk))
+    · rw [hj, hk]
+      have hlim : Tendsto (fun β : ℝ => p β i₀ * ((1 : ℝ) - p β i₀))
+          atTop (𝓝 (1 * (1 - 1))) :=
+        hTopTend.mul ((tendsto_const_nhds (x := (1 : ℝ))).sub hTopTend)
+      simpa [sub_self, mul_zero] using hlim
+    · rw [hj]
+      have hne : i₀ ≠ k := Ne.symm hk
+      have hlim : Tendsto (fun β : ℝ => p β i₀ * ((0 : ℝ) - p β k))
+          atTop (𝓝 (1 * (0 - 0))) :=
+        hTopTend.mul ((tendsto_const_nhds (x := (0 : ℝ))).sub (hNonTopTend k hk))
+      simpa [hne] using hlim
+    · rw [hk]
+      have hlim : Tendsto (fun β : ℝ => p β j * ((0 : ℝ) - p β i₀))
+          atTop (𝓝 (0 * (0 - 1))) :=
+        (hNonTopTend j hj).mul ((tendsto_const_nhds (x := (0 : ℝ))).sub hTopTend)
+      simpa [hj] using hlim
+    · have hlim :
+          Tendsto (fun β : ℝ => p β j * ((if j = k then (1 : ℝ) else 0) - p β k))
+            atTop (𝓝 (0 * ((if j = k then (1 : ℝ) else 0) - 0))) :=
+        (hNonTopTend j hj).mul
+          ((tendsto_const_nhds (x := if j = k then (1 : ℝ) else 0)).sub (hNonTopTend k hk))
+      simpa [zero_mul] using hlim
   exact ⟨hNonTop, hTop, hDiag, hTopTend, hNonTopTend, hJacTend⟩
 
 /-- Bundled conclusion for the `β = 0` uniform collapse wall. -/
@@ -1412,6 +1436,7 @@ theorem attnFlow_uniform_collapse_wall {ι H : Type*} [Fintype ι] [Nonempty ι]
     unfold attnFlow_tokenSpread
     rw [Finset.sup'_le_iff]
     rintro ⟨i₁, i₂⟩ _
+    dsimp only
     rw [hm i₁, hm i₂, sub_self, norm_zero]
   exact ⟨hw, hm, hs⟩
 

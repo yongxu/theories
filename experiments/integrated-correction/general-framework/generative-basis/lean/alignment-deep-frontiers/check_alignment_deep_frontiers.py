@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3`, 7 L2 Mathlib submodules + root).
+"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`, 10 L2 Mathlib submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -88,13 +88,14 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1`) across "
-    "nine standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) across "
+    "ten standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
     "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
     "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, "
-    "`ReflectiveEquilibriaAndInduction`) plus 0-decl root barrel "
+    "`ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`) plus 0-decl root barrel "
     "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water "
-    "1-3, CAB1 continuum alignment bridge, and REI1 embedded reflective equilibria & bounded logical induction: "
+    "1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, "
+    "and TAD1 Front C multi-head residual superposition: "
     "superposition 1/(1-rho) lag & Pareto ablation "
     "wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), "
     "continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), "
@@ -125,7 +126,12 @@ SCOPE = (
     "`rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, "
     "`rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, "
     "`rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, "
-    "`rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`). "
+    "`rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`), and TAD1 Front C "
+    "multi-head residual superposition, Welch coherence floor, forced ablation Pareto wall, & Pre-RMSNorm "
+    "non-homogeneity boundary (`mhrs_low_rank_head_nullspace_wall`, "
+    "`mhrs_residual_stream_welch_lower_bound`, `mhrs_multihead_ablation_pareto_floor`, "
+    "`mhrs_superposition_lag_from_capacity`, `mhrs_rmsnorm_breaks_homogeneity_wall`, "
+    "`mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
     "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
@@ -318,6 +324,20 @@ MODULE_SPECS = [
             "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_double_lock_prefix_and_quine_boundary",
             "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_reflective_dynamics_not_entails_normative",
             "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction.rei_master_synthesis",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.MultiHeadResidualSuperposition",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_low_rank_head_nullspace_wall",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_residual_stream_welch_lower_bound",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_multihead_ablation_pareto_floor",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_lag_from_capacity",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_breaks_homogeneity_wall",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_finite_prefix_never_certifies",
+            "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted",
         }),
     },
     {
@@ -904,7 +924,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "AlignmentDeepFrontiers",
         "bridge_module": "AlignmentDeepFrontiers",
-        "row": "AF2+AF3+CAB1+REI1",
+        "row": "AF2+AF3+CAB1+REI1+TAD1",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,

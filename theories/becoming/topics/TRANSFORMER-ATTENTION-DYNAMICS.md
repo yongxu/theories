@@ -3,9 +3,9 @@
 [Formal Kernel](../KERNEL.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [Tests Ledger](../../../TESTS.md) · **English** · [中文](TRANSFORMER-ATTENTION-DYNAMICS.zh.md)
 
 *Row `TAD1` (`order: 325`), 8 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭`).*
-*Status: **Pre-registered CPU PyTorch confrontation `[verified]` (`H1..H6 ALL PASS`, `6/6` unittests OK, `NEVER_CERTIFIED_BY_FINITE_LOGS`); pending serialized Lean verification (`builder-2` across `real-dynamics`, `statistical-learning-bounds`, `alignment-deep-frontiers` behind `ISO1 -> CAB1 -> SLB4 -> SLB5 -> TAD1`).***
+*Status: **All 3 Mathlib Lean packages (`RealDynamics`: `123` thms / `184` decls; `StatisticalLearningBounds`: `494` thms / `799` decls; `AlignmentDeepFrontiers`: `381` thms / `1,106` decls; Lean `v4.30.0-rc2`, `0` warnings, `0` custom axioms, all `--with-tampers` passed) AND the pre-registered CPU PyTorch confrontation (`H1..H6 ALL PASS`, `6/6` unittests OK, `NEVER_CERTIFIED_BY_FINITE_LOGS`) are `[verified]`.***
 
-> **Worktree & serialization note:** Per `AGENTS.md` Rules 6–7 and `CC2` coordination, `TAD1` is executed strictly locally on branch `theories-fork-20261208-2254-2346434e` with zero network pushes, zero external compute, and zero edits to `HOTSPOT_GENERATED` files, `living-lenses.json`, or `08-METHOD.md`. `StatisticalLearningBounds` and `AlignmentDeepFrontiers` integration is serialized behind peer rows `SLB4`/`SLB5` and `CAB1`.
+> **Worktree & serialization note:** Per `AGENTS.md` Rules 6–7 and `CC2` coordination, `TAD1` is executed strictly locally on branch `theories-fork-20261208-2254-2346434e` with zero network pushes, zero external compute, and zero edits to `HOTSPOT_GENERATED` files, `living-lenses.json`, or `08-METHOD.md`. `StatisticalLearningBounds` and `AlignmentDeepFrontiers` were merged cleanly after `ISO1 -> CAB1 -> REI1 -> SLB4 -> SLB5` (`98f15004a0`) and verified strictly sequentially under `ZERO_OWN_LEAN_PROCS`.
 
 ---
 
@@ -29,14 +29,14 @@ Across all three fronts and the PyTorch confrontation lab, `TAD1` enforces:
 
 ## 2. Front A: Continuous Softmax Attention Flow (`RealDynamics`)
 
-*Target module: `RealDynamics/ContinuousSoftmaxAttention.lean` (Mathlib `L2-continuous`, standard axioms `[propext, Classical.choice, Quot.sound]`; awaiting `@builder-2` `[verified]` receipt).*
+*Verified module: [`RealDynamics/ContinuousSoftmaxAttention.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean) (`42` theorems / `70` declarations, `192` env constants) inside [`RealDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean) (`123` theorems / `184` declarations across `4` submodules + `0`-decl root, `471` env constants; Mathlib `L2-continuous`, standard axioms `[Classical.choice, Quot.sound, propext]`, `0` warnings, `tampers_checked: true` `3/3`; receipt [`real-dynamics-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json) SHA-256 `8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5`).*
 
 1. **Softmax Calculus & Variational Free Energy:**
    - Positivity and unit-simplex normalization of continuous real softmax (`attnFlow_softmax`), exact Fréchet derivative `p_j (δ_{jk} - p_k)` (`attnFlow_softmax_hasFDerivAt`), and Gibbs free-energy variational optimality (`attnFlow_softmax_minimizes_free_energy`).
 2. **Geshkovski Sphere Interacting-Particle Flow & LaSalle Critical Set:**
    - Tangent-projected self-attention particle flow preserves unit sphere norms (`attnFlow_sphere_norm_invariant`).
    - Exact gradient-flow energy identity: `d/dt E_β(X) = ∑_i ‖P_{T_{x_i}}(∑_j A_{ij} x_j)‖² ≥ 0` (`attnFlow_geshkovski_energy_deriv_nonneg`).
-   - Joining `RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level` with `V = -E_β` on the compact sphere product proves the ω-limit set is nonempty, invariant, and constant-energy (`attnFlow_sphere_lasalle_critical_set`).
+   - Joining `RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level` with `V = -E_β` on the compact sphere product proves the ω-limit set is nonempty, invariant, and constant-energy (`attnFlow_sphere_lasalle_critical_set`, `attnFlow_sphere_omega_critical_point`).
 3. **Three-Regime Contraction, Residual Pass-Through, Causal Sink & Sharpness Walls:**
    - *Collapse & Pass-Through:* Continuous Dobrushin contraction (`attnFlow_softmax_dobrushin_contraction`), iterated pure-softmax rank collapse (`attnFlow_pure_softmax_rank_collapse`), and residual pass-through spread preservation (`attnFlow_residual_passthrough_preserves_spread`).
    - *Causal Attention-Sink Anchor:* Lower-triangular causal masking forces row `0` to attend 100% to token `0`, locking token `0` as an invariant anchor (`attnFlow_causal_first_token_anchor`).
@@ -46,7 +46,7 @@ Across all three fronts and the PyTorch confrontation lab, `TAD1` enforces:
 
 ## 3. Front B: Attention-SVM, Induction Heads & Fast-Timescale ICL Hijack (`StatisticalLearningBounds`)
 
-*Target module: `StatisticalLearningBounds/AttentionTrainingAndICL.lean` (Mathlib `L2`, serialized behind `SLB4`/`SLB5`; awaiting `@builder-2` `[verified]` receipt).*
+*Verified module: [`StatisticalLearningBounds/AttentionTrainingAndICL.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean) (`18` theorems / `55` declarations, `192` env constants) inside [`StatisticalLearningBounds.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) (`494` theorems / `799` declarations across `23` submodules + `0`-decl root, `2,013` env constants; Mathlib `L2`, standard axioms `[Classical.choice, Quot.sound, propext]`, `0` warnings, `tampers_checked: true` `33/33`; receipt [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) SHA-256 `c91d0e5d8b09dc532a246b134041141ad3fb89b7d431deb4ea514bcdadcb851c`).*
 
 1. **Single-Layer Softmax Attention-SVM (Tarzanagh–Li–Thrampoulidis–Oymak):**
    - Exact score gradient alignment with token advantage `∑ p_t (v_t - v̄)` (`attnTrain_softmax_score_grad_alignment`).
@@ -62,7 +62,7 @@ Across all three fronts and the PyTorch confrontation lab, `TAD1` enforces:
 
 ## 4. Front C: Multi-Head Residual Superposition, Welch Floor & Pre-RMSNorm Wall (`AlignmentDeepFrontiers`)
 
-*Target module: `AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean` (Mathlib `L2`, serialized behind `CAB1`; awaiting `@builder-2` `[verified]` receipt).*
+*Verified module: [`AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean) (`43` theorems / `54` defs = `97` declarations) inside [`AlignmentDeepFrontiers.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean) (`381` theorems / `725` defs = `1,106` declarations across `10` submodules + `0`-decl root; Mathlib `L2`, standard axioms `[Classical.choice, Quot.sound, propext]`, `0` warnings, `tampers_checked: true`; receipt [`alignment-deep-frontiers-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json) SHA-256 `1a1d7f649cfddf35e35d7c64523facf231317719a1290d4723af8f80a499e761`).*
 
 1. **Low-Rank Head Nullspace Blindness:**
    - For any linear head projection `W : (Fin d_model → ℝ) →ₗ[ℝ] (Fin d_head → ℝ)` with `d_head < d_model`, `ker W` is nontrivial, inducing an explicit `Becoming.Kernel.Modal.FiberSplit` blindness wall against `W`-closed probes (`mhrs_low_rank_head_nullspace_wall`).
@@ -117,8 +117,11 @@ Across all three fronts and the PyTorch confrontation lab, `TAD1` enforces:
 
 ---
 
-## 6. Verification Receipts & Repo-Wide Gates
+## 6. Verification Receipts & Summary
 
-- **PyTorch Empirical Lab (`[verified]`):** `H1..H6 ALL PASS`, `6/6` pure-stdlib unittests OK (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
-- **Lean Verification (`pending`):** Awaiting serialized `--with-tampers` verification by `@builder-2` across `real-dynamics`, `statistical-learning-bounds`, and `alignment-deep-frontiers` after `ISO1 -> CAB1 -> SLB4 -> SLB5 -> TAD1` sync.
-- **Repo-Wide Gates (`pending`):** Will be executed and recorded upon receipt of all 3 Lean `[verified]` confirmations.
+- **Lean 4 (`v4.30.0-rc2`, `0` warnings, `0` custom axioms, `--with-tampers` passed across all 3 Mathlib packages):**
+  - `real-dynamics` (`RealDynamics`): **`123` theorems / `184` declarations** (`471` env constants; `ContinuousSoftmaxAttention`: `42` theorems / `70` declarations), `tampers_checked: true` (`3/3`), receipt SHA-256 `8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5`.
+  - `statistical-learning-bounds` (`StatisticalLearningBounds`): **`494` theorems / `799` declarations** (`2,013` env constants; `AttentionTrainingAndICL`: `18` theorems / `55` declarations), `tampers_checked: true` (`33/33`), receipt SHA-256 `c91d0e5d8b09dc532a246b134041141ad3fb89b7d431deb4ea514bcdadcb851c`.
+  - `alignment-deep-frontiers` (`AlignmentDeepFrontiers`): **`381` theorems / `1,106` declarations** (`MultiHeadResidualSuperposition`: `43` theorems / `54` defs = `97` declarations), `tampers_checked: true`, receipt SHA-256 `1a1d7f649cfddf35e35d7c64523facf231317719a1290d4723af8f80a499e761`.
+- **PyTorch Empirical Lab (`[verified]`):** `H1..H6 ALL PASS` (`alpha_bonf = 0.008`), `6/6` pure-stdlib unittests OK (`NEVER_CERTIFIED_BY_FINITE_LOGS`), `FREEZE-SPEC.json` `b15cef7d253cf02a4002a69ef4767ff4a8c60c70381743bfff1ce53bd6016b14`, `heldout_results.json` `603727cf83275d0b194f8cb1bf7a5791f82487aee0a9edc8ea979b74b95808fb`.
+- **Hotspot isolation:** `theories/becoming/results/data/living-lenses.json`, `papers/CATALOG.json`, `papers/README.md`, and `08-METHOD.md` remain untouched on branch for `HC1` integration.

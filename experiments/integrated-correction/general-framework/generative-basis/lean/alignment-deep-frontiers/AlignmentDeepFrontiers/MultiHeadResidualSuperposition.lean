@@ -125,7 +125,8 @@ theorem mhrs_low_rank_head_nullspace_wall {d_model d_head : ℕ} (hd : d_head < 
     simp
   refine ⟨v, ⟨hvNe, hWv, hPosSq, hShift, ⟨v, 0, hAgree, hPosSq, hNo⟩, ?_⟩⟩
   intro cert hClosed
-  exact agree_refutes_closed_cert hAgree hPosSq hNo cert hClosed
+  exact agree_refutes_closed_cert (Agree := fun x y => W x = W y) (PropU := fun x => 0 < x ⬝ᵥ v)
+    hAgree hPosSq hNo cert hClosed
 
 /-! ## Section 2: Finite Real Welch Coherence Lower Bound (`mhrs_residual_stream_welch_lower_bound`) -/
 
@@ -231,7 +232,7 @@ theorem mhrs_residual_stream_welch_lower_bound {M d : ℕ} (hd : 1 ≤ d) (hdM :
   have hPair : ∃ i j : Fin M,
       i ≠ j ∧ ((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1)) ≤ (u i ⬝ᵥ u j) ^ 2 := by
     by_contra hNone
-    push_neg at hNone
+    push Not at hNone
     have hRowLt : ∀ i : Fin M,
         ∑ j ∈ Finset.univ.erase i, (u i ⬝ᵥ u j) ^ 2 < ((M : ℝ) - (d : ℝ)) / (d : ℝ) := by
       intro i
@@ -246,7 +247,7 @@ theorem mhrs_residual_stream_welch_lower_bound {M d : ℕ} (hd : 1 ≤ d) (hdM :
             < ∑ _j ∈ Finset.univ.erase i,
                 ((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1)) :=
               Finset.sum_lt_sum_of_nonempty hNE
-                (fun j hj => hNone i j (Finset.mem_erase.mp hj).1)
+                (fun j hj => hNone i j (Finset.mem_erase.mp hj).1.symm)
         _ = ((M : ℝ) - 1) * (((M : ℝ) - (d : ℝ)) / ((d : ℝ) * ((M : ℝ) - 1))) := by
               rw [Finset.sum_const, nsmul_eq_mul, hCard]
         _ = ((M : ℝ) - (d : ℝ)) / (d : ℝ) := by
@@ -410,6 +411,7 @@ theorem mhrs_superposition_lag_from_capacity {M d : ℕ} (hd : 1 ≤ d) (hdM : d
   dsimp only at hLag
   refine ⟨i, j, φ_safe, ρ, hne, ?_⟩
   refine ⟨hUnitSafe, hu j, hDotEq, hWelchSqrt, hRho1, hAmpGe, hLag.1, hLag.2.1, ?_⟩
+  dsimp only
   intro hΔ hM hex
   exact (hLag.2.2 hΔ hM).2.2 hex
 

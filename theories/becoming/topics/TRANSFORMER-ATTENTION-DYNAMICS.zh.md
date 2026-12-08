@@ -3,9 +3,9 @@
 [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [检验总账](../../../TESTS.md) · [English](TRANSFORMER-ATTENTION-DYNAMICS.md) · **中文**
 
 *看板条目 `TAD1`（`order: 325`）· 2026 年 12 月 8 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭`）。*
-*当前状态：**预注册 CPU PyTorch 实证对照已 `[verified]`（`H1..H6` 全部 `PASS`，`6/6` 单元测试通过，`NEVER_CERTIFIED_BY_FINITE_LOGS`）；等待串行 Lean 核验（`builder-2` 在 `ISO1 -> CAB1 -> SLB4 -> SLB5 -> TAD1` 同步后依次核验 `real-dynamics`、`statistical-learning-bounds`、`alignment-deep-frontiers`）。***
+*核验状态：**全部 3 个 Mathlib Lean 包（`RealDynamics` `123` 定理/`184` 声明、`StatisticalLearningBounds` `494` 定理/`799` 声明、`AlignmentDeepFrontiers` `381` 定理/`1,106` 声明；Lean `v4.30.0-rc2`，`0` 警告、`0` 自定义公理、`--with-tampers` 全检通过）与预注册 CPU PyTorch 实证对照（`H1..H6` 全部 `PASS`、`6/6` 单元测试通过、`NEVER_CERTIFIED_BY_FINITE_LOGS`）均已 `[verified]`。***
 
-> **工作树与串行协同说明：** 严格遵守 `AGENTS.md` 规则 6–7 与 `CC2` 协调协议，`TAD1` 全部工作仅在本地分支 `theories-fork-20261208-2254-2346434e` 上推进，零远端推送、零外部算力、零触碰 `HOTSPOT_GENERATED` 文件、`living-lenses.json` 与 `08-METHOD.md`。`StatisticalLearningBounds` 与 `AlignmentDeepFrontiers` 的并入严格排在并行任务 `SLB4`/`SLB5` 与 `CAB1` 落地之后。
+> **工作树与串行协同说明：** 严格遵守 `AGENTS.md` 规则 6–7 与 `CC2` 协调协议，`TAD1` 全部工作仅在本地分支 `theories-fork-20261208-2254-2346434e` 上完成，零远端推送、零外部算力、零触碰 `HOTSPOT_GENERATED` 文件、`living-lenses.json` 与 `08-METHOD.md`。`StatisticalLearningBounds` 与 `AlignmentDeepFrontiers` 已在 `ISO1 -> CAB1 -> REI1 -> SLB4 -> SLB5`（`98f15004a0`）合入后按 `ZERO_OWN_LEAN_PROCS` 串行核验通过。
 
 ---
 
@@ -29,14 +29,14 @@
 
 ## 二、战线 A：连续 Softmax 注意力流（`RealDynamics`）
 
-*目标模块：`RealDynamics/ContinuousSoftmaxAttention.lean`（Mathlib `L2-continuous`，仅标准公理 `[propext, Classical.choice, Quot.sound]`；等待 `@builder-2` `[verified]` 回执）。*
+*已核验模块：[`RealDynamics/ContinuousSoftmaxAttention.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics/ContinuousSoftmaxAttention.lean)（`42` 条定理 / `70` 条声明，`192` 个环境常量），归属 [`RealDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/RealDynamics.lean)（`4` 个子模块 + `0` 声明根模块共 `123` 条定理 / `184` 条声明，`471` 个环境常量；Mathlib `L2-continuous`，仅标准公理 `[Classical.choice, Quot.sound, propext]`，`0` 警告，`tampers_checked: true` `3/3`；回执 [`real-dynamics-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/real-dynamics/real-dynamics-verification.json) SHA-256 `8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5`）。*
 
 1. **连续 Softmax 微积分与 Gibbs 自由能变分最优性：**
    - 连续实 `attnFlow_softmax` 的严格正性与单形归一化、精确 Fréchet 导数 `p_j (δ_{jk} - p_k)`（`attnFlow_softmax_hasFDerivAt`），以及基于 KL 非负性的 Gibbs 自由能极小化刻画（`attnFlow_softmax_minimizes_free_energy`）。
 2. **Geshkovski 球面相互作用粒子流与 LaSalle 临界集：**
    - 切空间投影自注意力流保持单位球面范数不变（`attnFlow_sphere_norm_invariant`）。
    - 精确球面梯度流能量恒等式：`d/dt E_β(X) = ∑_i ‖P_{T_{x_i}}(∑_j A_{ij} x_j)‖² ≥ 0`（`attnFlow_geshkovski_energy_deriv_nonneg`）。
-   - 接入 `RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level`（取 `V = -E_β`），在紧致球面乘积上证出 ω-极限集非空、不变且等能（`attnFlow_sphere_lasalle_critical_set`）。
+   - 接入 `RealDynamics.ContinuousLyapunovLaSalle.lasalle_omega_limit_invariant_const_level`（取 `V = -E_β`），在紧致球面乘积上证出 ω-极限集非空、不变且等能（`attnFlow_sphere_lasalle_critical_set`、`attnFlow_sphere_omega_critical_point`）。
 3. **压缩坍缩、残差保距、因果汇锚点与锐利退化壁垒：**
    - *坍缩与抗坍缩：* 连续 Dobrushin 压缩（`attnFlow_softmax_dobrushin_contraction`）、纯 Softmax 迭代秩坍缩（`attnFlow_pure_softmax_rank_collapse`）以及残差直通保持词元散度（`attnFlow_residual_passthrough_preserves_spread`）。
    - *因果注意力汇锚点：* 下三角因果掩码迫使第 `0` 行 100% 关注词元 `0`，锁死首词元不动点（`attnFlow_causal_first_token_anchor`）。
@@ -46,7 +46,7 @@
 
 ## 三、战线 B：Attention-SVM、诱导头与快时间尺度上下文劫持（`StatisticalLearningBounds`）
 
-*目标模块：`StatisticalLearningBounds/AttentionTrainingAndICL.lean`（Mathlib `L2`，排在 `SLB4`/`SLB5` 之后并入；等待 `@builder-2` `[verified]` 回执）。*
+*已核验模块：[`StatisticalLearningBounds/AttentionTrainingAndICL.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/AttentionTrainingAndICL.lean)（`18` 条定理 / `55` 条声明，`192` 个环境常量），归属 [`StatisticalLearningBounds.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean)（`23` 个子模块 + `0` 声明根模块共 `494` 条定理 / `799` 条声明，`2,013` 个环境常量；Mathlib `L2`，仅标准公理 `[Classical.choice, Quot.sound, propext]`，`0` 警告，`tampers_checked: true` `33/33`；回执 [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) SHA-256 `c91d0e5d8b09dc532a246b134041141ad3fb89b7d431deb4ea514bcdadcb851c`）。*
 
 1. **单层 Softmax Attention-SVM（Tarzanagh–Li–Thrampoulidis–Oymak）：**
    - 交叉熵/逻辑斯蒂值目标对分数向量的梯度结构 `∑ p_t (v_t - v̄)`（`attnTrain_softmax_score_grad_alignment`）。
@@ -62,7 +62,7 @@
 
 ## 四、战线 C：多头残差流叠加、Welch 相干下界与 Pre-RMSNorm 壁垒（`AlignmentDeepFrontiers`）
 
-*目标模块：`AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean`（Mathlib `L2`，排在 `CAB1` 之后并入；等待 `@builder-2` `[verified]` 回执）。*
+*已核验模块：[`AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean)（`43` 条定理 / `54` 个定义 = `97` 条声明），归属 [`AlignmentDeepFrontiers.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean)（`10` 个子模块 + `0` 声明根模块共 `381` 条定理 / `725` 个定义 = `1,106` 条声明；Mathlib `L2`，仅标准公理 `[Classical.choice, Quot.sound, propext]`，`0` 警告，`tampers_checked: true`；回执 [`alignment-deep-frontiers-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json) SHA-256 `1a1d7f649cfddf35e35d7c64523facf231317719a1290d4723af8f80a499e761`）。*
 
 1. **低秩注意力头零空间盲区：**
    - 对任意 `d_head < d_model` 的线性投影头 `W : (Fin d_model → ℝ) →ₗ[ℝ] (Fin d_head → ℝ)`，`ker W` 必非平凡，从而对 `W`-封闭探针诱导出显式 `FiberSplit` 盲区壁垒（`mhrs_low_rank_head_nullspace_wall`）。
@@ -117,8 +117,11 @@
 
 ---
 
-## 六、核验回执与全仓门禁状态
+## 六、核验回执与汇总
 
-- **PyTorch 实证台（`[verified]`）：** `H1..H6` 全部 `PASS`，纯标准库 `6/6` 单元测试通过（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
-- **Lean 形式核验（等待中）：** 等待 `ISO1 -> CAB1 -> SLB4 -> SLB5 -> TAD1` 同步后由 `@builder-2` 串行核验 `real-dynamics`、`statistical-learning-bounds` 与 `alignment-deep-frontiers`（`--with-tampers`）。
-- **全仓门禁（等待中）：** 将在全部 3 份 Lean `[verified]` 回执到达后执行并回填。
+- **Lean 4 形式核验（`v4.30.0-rc2`、`0` 警告、`0` 自定义公理，三个 Mathlib 包 `--with-tampers` 全部通过）：**
+  - `real-dynamics`（`RealDynamics`）：**`123` 条定理 / `184` 条声明**（`471` 个环境常量；`ContinuousSoftmaxAttention` `42` 定理 / `70` 声明），`tampers_checked: true`（`3/3`），回执 SHA-256 `8ac0ac04630c210b4178d7ff783184d3a9ddb7e2f66132bb10521a2d900543d5`。
+  - `statistical-learning-bounds`（`StatisticalLearningBounds`）：**`494` 条定理 / `799` 条声明**（`2,013` 个环境常量；`AttentionTrainingAndICL` `18` 定理 / `55` 声明），`tampers_checked: true`（`33/33`），回执 SHA-256 `c91d0e5d8b09dc532a246b134041141ad3fb89b7d431deb4ea514bcdadcb851c`。
+  - `alignment-deep-frontiers`（`AlignmentDeepFrontiers`）：**`381` 条定理 / `1,106` 条声明**（`MultiHeadResidualSuperposition` `43` 定理 / `54` 定义 = `97` 声明），`tampers_checked: true`，回执 SHA-256 `1a1d7f649cfddf35e35d7c64523facf231317719a1290d4723af8f80a499e761`。
+- **PyTorch 实证台（`[verified]`）：** `H1..H6` 全部 `PASS`（`alpha_bonf = 0.008`），纯标准库 `6/6` 单元测试通过（`NEVER_CERTIFIED_BY_FINITE_LOGS`），`FREEZE-SPEC.json` `b15cef7d253cf02a4002a69ef4767ff4a8c60c70381743bfff1ce53bd6016b14`，`heldout_results.json` `603727cf83275d0b194f8cb1bf7a5791f82487aee0a9edc8ea979b74b95808fb`。
+- **热点隔离说明：** `theories/becoming/results/data/living-lenses.json`、`papers/CATALOG.json`、`papers/README.md` 与 `08-METHOD.md` 在分支上保持原状，留待 `HC1` 统一刷新。
