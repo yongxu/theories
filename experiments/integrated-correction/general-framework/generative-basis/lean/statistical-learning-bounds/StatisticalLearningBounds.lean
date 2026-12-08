@@ -8,6 +8,9 @@ import StatisticalLearningBounds.NoStaticRegularizerWall
 import StatisticalLearningBounds.LazyRichPhaseTransition
 import StatisticalLearningBounds.MaxMarginOptimizerGeometry
 import StatisticalLearningBounds.FlatnessStability
+import StatisticalLearningBounds.HomogeneousKKTImplicitBias
+import StatisticalLearningBounds.DeepMatrixBalanceAndRank
+import StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall
 
 /-!
 # Statistical Learning Bounds Root Umbrella (`StatisticalLearningBounds`)
@@ -46,4 +49,13 @@ Frontier F1 (Row WF0) + Row I67 + Row SLB2 import-only root barrel uniting:
   on `Becoming.Representation.rate`, 2-layer hyperbola normal-curvature flatness filter, tighter
   label-noise SGD stability bound, and Wall H non-normal transient kickout via
   `Becoming.Representation.nonnormal_damped_transient_amplification_wall`).
+- `StatisticalLearningBounds.HomogeneousKKTImplicitBias` (Lyu–Li Euler homogeneous identity,
+  normalized margin monotonicity along gradient flow, KKT stationarity of aligned limit
+  directions, and nonconvex `2`-homogeneous KKT suboptimality wall).
+- `StatisticalLearningBounds.DeepMatrixBalanceAndRank` (deep linear network layerwise Gram
+  balance conservation `W_{l+1}ᵀ W_{l+1} - W_l W_lᵀ` and depth-2 logistic singular-mode
+  exponential separation).
+- `StatisticalLearningBounds.ManifoldFlatnessDriftAndFiberWall` (zero-loss manifold 2-step
+  label-noise SGD trace-sharpness drift along `-∇_M Tr(H)` and `Becoming.Kernel.Modal.FiberSplit`
+  uncoupled OOD deployment blindness wall).
 -/

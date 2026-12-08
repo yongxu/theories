@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """InfiniteDimOperational wrapper (calls `module_checker.run_package_check`, supports `--with-tampers`).
 
-Machine-checks the 6 InfiniteDimOperational modules (MeasureAndCStarBase, MeasureDonskerVaradhan,
-InfiniteDimNoBroadcasting, ExergyWillemsBridge, HighDimProbAndSmoothing, CompactGroupHaarAndPolar)
-+ import-only root umbrella InfiniteDimOperational under `leanprover/lean4:v4.30.0-rc2` with
-strict environment auditing and zero bare `assert`.
+Machine-checks the 8 Frontier H1 / DFC1 / FP1 modules (MeasureAndCStarBase, MeasureDonskerVaradhan,
+InfiniteDimNoBroadcasting, ExergyWillemsBridge, FiniteTimeDissipationAndLandauer,
+PoincareKacAndUltrafilterTail, HighDimProbAndSmoothing, CompactGroupHaarAndPolar) + import-only root
+umbrella InfiniteDimOperational under `leanprover/lean4:v4.30.0-rc2` with strict environment auditing
+and zero bare `assert`.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ if str(LEAN_ROOT) not in sys.path:
 import module_checker as mc  # noqa: E402
 
 SCOPE = (
-    "InfiniteDimOperational (Frontier H1 / Row WF0, 6-module Mathlib package + import-only root): "
+    "InfiniteDimOperational (Frontier H1 / DFC1 / FP1, 8-module Mathlib package + import-only root): "
     "MeasureAndCStarBase (NormedBaseSpace, signedMeasureBaseNormSpace total-variation identity, "
     "Markov-kernel Jordan pushforward TV-DPI, finite discrete simplex recovery, CStarHermSpan spectral "
     "order, positive functional norm identity, B(l2(N, C)) unital positive DPI, and halved effect bound), "
@@ -31,7 +32,13 @@ SCOPE = (
     "endpoint, and concrete l2(N, C) spatial composite witnesses), ExergyWillemsBridge "
     "(Becoming.EntropyProduction stores to OperationalSpace.Willems.CyclicNetwork & finite-time taking "
     "bound, KL-exergy Willems dissipativity on the invariant finite-KL subtype, IFT tilted KL identity "
-    "& exponential tail, plus 4 sharp boundary walls), HighDimProbAndSmoothing (quantitative Hoeffding "
+    "& exponential tail, plus 4 sharp boundary walls), FiniteTimeDissipationAndLandauer "
+    "(Item 6: log-mean flux inequality, discrete one-step & multi-step finite-time TSL under bounded "
+    "dynamical activity, spine bridge to DestroysAtLeast & ExergyWillemsBridge stock bound, "
+    "finite-bath quadratic Pinsker KL bound & strict Landauer deficit, and quasi-static vanishing wall), "
+    "PoincareKacAndUltrafilterTail (Poincare recurrence via Conservative, Kac return-time sum & "
+    "ergodic equality, infinite-measure Z-shift counterexample wall, and freeTailRule ultrafilter "
+    "equivalence via Ultrafilter.exists_le Filter.cofinite), HighDimProbAndSmoothing (quantitative Hoeffding "
     "sums & empirical-mean tails, heterogeneous product McDiarmid bounded-difference concentration, "
     "Gaussian heat-kernel Lipschitz & C^2 smoothing errors, quantitative Berry-Esseen CDF smoothing, "
     "Lindeberg third-moment bound, inductive FTC charFun Taylor & Gaussian UV-cutoff envelopes, and "
@@ -42,7 +49,7 @@ SCOPE = (
     "AFModularTower inductive-limit modular flow + Connes cocycle transitivity & thermal qubit witness, "
     "plus FinitePrefixFirewall / ParamIndep walls). Outside the proof: full 4D Yang-Mills continuum "
     "mass gap, general unbounded non-AF Type III Tomita-Takesaki construction without the polar "
-    "interface, empirical correspondence (Rule 2), and normative orientation (Firewall 2 not_entails)."
+    "interface, empirical correspondence (Rule 2), and normative orientation (Firewall 2 ParamIndep)."
 )
 
 SUBMODULES = [
@@ -50,6 +57,8 @@ SUBMODULES = [
     "InfiniteDimOperational.MeasureDonskerVaradhan",
     "InfiniteDimOperational.InfiniteDimNoBroadcasting",
     "InfiniteDimOperational.ExergyWillemsBridge",
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer",
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail",
     "InfiniteDimOperational.HighDimProbAndSmoothing",
     "InfiniteDimOperational.CompactGroupHaarAndPolar",
 ]
@@ -96,6 +105,27 @@ REQUIRED_DECLARATIONS = {
         "InfiniteDimOperational.singular_measure_kl_top_wall",
         "InfiniteDimOperational.landauer_reversible_erasure_wall",
         "InfiniteDimOperational.dense_halving_no_fixed_quantum_wall",
+    ),
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer": (
+        "InfiniteDimOperational.tsl_log_mean_flux_ineq",
+        "InfiniteDimOperational.MarkovFlux",
+        "InfiniteDimOperational.tsl_one_step_tv_bound",
+        "InfiniteDimOperational.tsl_multi_step_bound",
+        "InfiniteDimOperational.tsl_yields_positive_floor_and_stock_bound",
+        "InfiniteDimOperational.finiteBath_kl_quad_aux",
+        "InfiniteDimOperational.finiteBath_pinsker_kl_lower",
+        "InfiniteDimOperational.finiteBath_landauer_strict_deficit",
+        "InfiniteDimOperational.tsl_quasistatic_limit_vanishes_wall",
+    ),
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail": (
+        "InfiniteDimOperational.poincare_recurrence_ae",
+        "InfiniteDimOperational.kac_return_time_sum_eq_swept",
+        "InfiniteDimOperational.kac_return_time_le_univ",
+        "InfiniteDimOperational.kac_ergodic_return_time_eq_univ",
+        "InfiniteDimOperational.poincare_infinite_measure_shift_wall",
+        "InfiniteDimOperational.ChangedByNoSingle",
+        "InfiniteDimOperational.ultrafilterTail_finite_forces_constant",
+        "InfiniteDimOperational.ultrafilterTail_nonconstant_iff_infinite",
     ),
     "InfiniteDimOperational.HighDimProbAndSmoothing": (
         "InfiniteDimOperational.hoeffding_indep_sum_upper_tail",

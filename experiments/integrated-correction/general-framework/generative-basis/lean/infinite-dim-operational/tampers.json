@@ -9,6 +9,8 @@
         "InfiniteDimOperational.MeasureDonskerVaradhan",
         "InfiniteDimOperational.InfiniteDimNoBroadcasting",
         "InfiniteDimOperational.ExergyWillemsBridge",
+        "InfiniteDimOperational.FiniteTimeDissipationAndLandauer",
+        "InfiniteDimOperational.PoincareKacAndUltrafilterTail",
         "InfiniteDimOperational.HighDimProbAndSmoothing",
         "InfiniteDimOperational.CompactGroupHaarAndPolar",
         "InfiniteDimOperational"
