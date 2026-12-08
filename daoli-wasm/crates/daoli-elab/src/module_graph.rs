@@ -35,7 +35,7 @@ use crate::ast::{SDecl, SEff, SModule};
 use crate::bundle::{
     decl_name, derive_pruned_goal_bytes, expr_uses_m53, finish_proof, goal_err_to_elab, CompiledProof,
 };
-use crate::elab::{elaborate_module_ext, ImportSeed};
+use crate::elab::{elaborate_module_ext_detailed, ImportSeed, OmissionReport};
 use crate::error::ElabError;
 use crate::surface::parse_module;
 
@@ -212,6 +212,28 @@ pub fn compile_module_graph(
     guitu: &[String],
     export_lean: bool,
 ) -> Result<GraphProof, ElabError> {
+    compile_module_graph_detailed(entry, modules, cache, guitu, export_lean).map_err(|(e, _)| e)
+}
+
+/// Detailed multi-module graph compiler returning `OmissionReport` even on `E-OPEN-LOCUS`.
+pub fn compile_module_graph_detailed(
+    entry: &str,
+    modules: &BTreeMap<String, String>,
+    cache: &BTreeMap<String, CacheEntry>,
+    guitu: &[String],
+    export_lean: bool,
+) -> Result<GraphProof, (ElabError, Option<OmissionReport>)> {
+    compile_module_graph_inner(entry, modules, cache, guitu, export_lean)
+}
+
+fn compile_module_graph_inner(
+    entry: &str,
+    modules: &BTreeMap<String, String>,
+    cache: &BTreeMap<String, CacheEntry>,
+    guitu: &[String],
+    export_lean: bool,
+) -> Result<GraphProof, (ElabError, Option<OmissionReport>)> {
+    let mut graph_report = OmissionReport::default();
     // 1. Parse the import closure.
     let mut parsed: BTreeMap<String, SModule> = BTreeMap::new();
     let mut work = alloc::vec![String::from(entry)];
@@ -220,18 +242,24 @@ pub fn compile_module_graph(
             continue;
         }
         if parsed.len() >= MAX_MODULES {
-            return Err(ElabError::LimitExceeded("E-LIMIT:MODULES"));
+            return Err((ElabError::LimitExceeded("E-LIMIT:MODULES"), None));
         }
         let src = modules.get(&name).ok_or_else(|| {
-            ElabError::UnknownModule(format!("引 module '{}' not found in module map", name))
+            (
+                ElabError::UnknownModule(format!("引 module '{}' not found in module map", name)),
+                None,
+            )
         })?;
         if !guitu.is_empty() && name != entry && !guitu.iter().any(|g| *g == name) {
-            return Err(ElabError::UnknownModule(format!(
-                "module '{}' is outside the declared guitu roster",
-                name
-            )));
+            return Err((
+                ElabError::UnknownModule(format!(
+                    "module '{}' is outside the declared guitu roster",
+                    name
+                )),
+                None,
+            ));
         }
-        let m = parse_module(src)?;
+        let m = parse_module(src).map_err(|e| (e, None))?;
         for (dep, _) in imports_of(&m) {
             if !parsed.contains_key(&dep) {
                 work.push(dep);
@@ -241,7 +269,7 @@ pub fn compile_module_graph(
     }
 
     // 2. Topological order with cycle detection.
-    let order = topo_order(entry, &parsed)?;
+    let order = topo_order(entry, &parsed).map_err(|e| (e, None))?;
 
     // 3. Elaborate in order.
     let mut exports: BTreeMap<String, Exports> = BTreeMap::new();
@@ -266,38 +294,54 @@ pub fn compile_module_graph(
         let deps = imports_of(module);
         for (dep, ack) in &deps {
             let ex = exports.get(dep).ok_or_else(|| {
-                ElabError::UnknownModule(format!("引 module '{}' not elaborated", dep))
+                (
+                    ElabError::UnknownModule(format!("引 module '{}' not elaborated", dep)),
+                    Some(graph_report.clone()),
+                )
             })?;
             let ack_t = match ack {
-                Some(se) => Some(ack_to_taint(se)?),
+                Some(se) => Some(ack_to_taint(se).map_err(|e| (e, Some(graph_report.clone())))?),
                 None => None,
             };
             let reading_import = ex.is_reading || ack_t.as_ref().is_some_and(|t| t.is_reading_u());
             if reading_import && !is_reading {
-                return Err(ElabError::ReadImport(format!(
-                    "[U] reading module '{}' imported into non-reading module '{}'",
-                    dep, name
-                )));
+                return Err((
+                    ElabError::ReadImport(format!(
+                        "[U] reading module '{}' imported into non-reading module '{}'",
+                        dep, name
+                    )),
+                    Some(graph_report),
+                ));
             }
             if let Some(t) = &ack_t {
                 if ex.is_reading && !t.is_reading_u() {
-                    return Err(ElabError::TaintDrop(format!(
-                        "引 {} acknowledges {:?}, lowering a [U] reading module",
-                        dep, t.stratum
-                    )));
+                    return Err((
+                        ElabError::TaintDrop(format!(
+                            "引 {} acknowledges {:?}, lowering a [U] reading module",
+                            dep, t.stratum
+                        )),
+                        Some(graph_report),
+                    ));
                 }
                 if !t.is_reading_u() && !ex.taint.le_taint(t) {
-                    return Err(ElabError::TaintDrop(format!(
-                        "引 {} acknowledges {:?} below the module's own taint {:?}",
-                        dep, t, ex.taint
-                    )));
+                    return Err((
+                        ElabError::TaintDrop(format!(
+                            "引 {} acknowledges {:?} below the module's own taint {:?}",
+                            dep, t, ex.taint
+                        )),
+                        Some(graph_report),
+                    ));
                 }
                 if !t.is_reading_u() {
-                    import_taint = import_taint.join(t)?;
+                    import_taint = import_taint
+                        .join(t)
+                        .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
                 }
             }
             if !ex.is_reading {
-                import_taint = import_taint.join(&ex.taint)?;
+                import_taint = import_taint
+                    .join(&ex.taint)
+                    .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
             }
             for d in &ex.seed.decls {
                 let key = decl_key(d);
@@ -305,10 +349,13 @@ pub fn compile_module_graph(
                     seed.decls.push(d.clone());
                 } else if let Some(prev) = seed.decls.iter().find(|p| decl_key(p) == key) {
                     if prev != d {
-                        return Err(ElabError::TypeMismatch(format!(
-                            "conflicting declaration #{} across imports of '{}'",
-                            key, name
-                        )));
+                        return Err((
+                            ElabError::TypeMismatch(format!(
+                                "conflicting declaration #{} across imports of '{}'",
+                                key, name
+                            )),
+                            Some(graph_report),
+                        ));
                     }
                 }
             }
@@ -327,7 +374,13 @@ pub fn compile_module_graph(
             seed.tc.merge(&ex.seed.tc);
         }
 
-        let elab = elaborate_module_ext(module, None, None, Some(&seed))?;
+        let elab = elaborate_module_ext_detailed(module, None, None, Some(&seed)).map_err(
+            |(e, mod_rep)| {
+                graph_report.merge(&mod_rep);
+                (e, Some(graph_report.clone()))
+            },
+        )?;
+        graph_report.merge(&elab.omission_report);
         floor = floor.max(elab.state.next_const_id);
 
         // Monotone module taint: own declarations joined with every import.
@@ -341,7 +394,9 @@ pub fn compile_module_graph(
                 _ => continue,
             };
             if !eff.is_reading_u() && eff.eff_vars.is_empty() {
-                taint = taint.join(eff)?;
+                taint = taint
+                    .join(eff)
+                    .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
             }
         }
 
@@ -364,7 +419,8 @@ pub fn compile_module_graph(
                         decls: emitted_decls,
                     },
                     &mut budget,
-                )?;
+                )
+                .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
                 (Some(bytes), Some(rn))
             }
             None => (None, None),
@@ -374,34 +430,46 @@ pub fn compile_module_graph(
         let mut cache_hit = false;
         if let Some(ce) = cache.get(name) {
             if ce.dcert.len() < 6 + 32 || &ce.dcert[..6] != b"DCERT\x01" {
-                return Err(ElabError::CacheCorrupt(format!(
-                    "cache entry for '{}' lacks the DCERT\\x01 magic",
-                    name
-                )));
+                return Err((
+                    ElabError::CacheCorrupt(format!(
+                        "cache entry for '{}' lacks the DCERT\\x01 magic",
+                        name
+                    )),
+                    Some(graph_report),
+                ));
             }
             if ce.dcert[ce.dcert.len() - 32..] != ce.sha256 {
-                return Err(ElabError::CacheCorrupt(format!(
-                    "cache entry for '{}': recorded sha256 {} does not match the certificate trailer",
-                    name,
-                    hex32(&ce.sha256)
-                )));
+                return Err((
+                    ElabError::CacheCorrupt(format!(
+                        "cache entry for '{}': recorded sha256 {} does not match the certificate trailer",
+                        name,
+                        hex32(&ce.sha256)
+                    )),
+                    Some(graph_report),
+                ));
             }
             if let Err(e) = decode_dcert(&ce.dcert, &mut KernelBudget::default()) {
-                return Err(ElabError::CacheCorrupt(format!(
-                    "cache entry for '{}' fails DCERT decoding: {}",
-                    name,
-                    e.code()
-                )));
+                return Err((
+                    ElabError::CacheCorrupt(format!(
+                        "cache entry for '{}' fails DCERT decoding: {}",
+                        name,
+                        e.code()
+                    )),
+                    Some(graph_report),
+                ));
             }
             if ce.digest == digest {
                 match &dcert {
                     Some(fresh) if *fresh == ce.dcert => cache_hit = true,
                     _ => {
-                        return Err(ElabError::CacheCorrupt(format!(
-                            "cache entry for '{}' matches the source digest {} but not the recompiled certificate",
-                            name,
-                            hex32(&digest)
-                        )))
+                        return Err((
+                            ElabError::CacheCorrupt(format!(
+                                "cache entry for '{}' matches the source digest {} but not the recompiled certificate",
+                                name,
+                                hex32(&digest)
+                            )),
+                            Some(graph_report),
+                        ))
                     }
                 }
             }
@@ -409,16 +477,22 @@ pub fn compile_module_graph(
 
         if name == entry {
             let root_id = elab.root_id.ok_or_else(|| {
-                ElabError::MissingGoalRoot(format!(
-                    "entry module '{}' contains no theorem or definition root",
-                    entry
-                ))
+                (
+                    ElabError::MissingGoalRoot(format!(
+                        "entry module '{}' contains no theorem or definition root",
+                        entry
+                    )),
+                    Some(graph_report.clone()),
+                )
             })?;
             let bytes = dcert.clone().ok_or_else(|| {
-                ElabError::MissingGoalRoot(format!(
-                    "entry module '{}' contains no theorem or definition root",
-                    entry
-                ))
+                (
+                    ElabError::MissingGoalRoot(format!(
+                        "entry module '{}' contains no theorem or definition root",
+                        entry
+                    )),
+                    Some(graph_report.clone()),
+                )
             })?;
             let (total_decls, cone_pruned_decls) = entry_stats.unwrap_or((0, 0));
             entry_out = Some((
@@ -430,8 +504,14 @@ pub fn compile_module_graph(
             ));
         } else if let Some(bytes) = &dcert {
             // Library certificates are replayed too, so emitted cache artifacts are verified.
-            let goal = derive_pruned_goal_bytes(bytes)?;
-            daoli_kernel::verify_dcert_against_goal_bundle(bytes, &goal, &mut KernelBudget::default())?;
+            let goal =
+                derive_pruned_goal_bytes(bytes).map_err(|e| (e, Some(graph_report.clone())))?;
+            daoli_kernel::verify_dcert_against_goal_bundle(
+                bytes,
+                &goal,
+                &mut KernelBudget::default(),
+            )
+            .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
         }
 
         artifacts.push(ModuleArtifact {
@@ -471,17 +551,24 @@ pub fn compile_module_graph(
 
     let (elab_root_id, dcert_bytes, elab_root_name, total_decls, cone_pruned_decls) =
         entry_out.ok_or_else(|| {
-            ElabError::MissingGoalRoot(String::from("entry module was not elaborated"))
+            (
+                ElabError::MissingGoalRoot(String::from("entry module was not elaborated")),
+                Some(graph_report.clone()),
+            )
         })?;
     let mut g_budget = KernelBudget::default();
     let (goal_bytes, root_name, goal_origin) = match daoli_goal::encode_goal_graph(entry, modules) {
         Ok(goal_bytes) => {
-            let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut g_budget)?;
+            let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut g_budget)
+                .map_err(|e| (ElabError::from(e), Some(graph_report.clone())))?;
             let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
             if goal_bundle.root_id != elab_root_id
                 || goal_root_name.as_deref() != Some(elab_root_name.as_str())
             {
-                return Err(ElabError::Kernel(KernelError::CertRootGoalMismatch));
+                return Err((
+                    ElabError::Kernel(KernelError::CertRootGoalMismatch),
+                    Some(graph_report),
+                ));
             }
             (
                 goal_bytes,
@@ -494,10 +581,11 @@ pub fn compile_module_graph(
                 && graph_uses_elab_only_m53(&order, &parsed) =>
         {
             let _ = e;
-            let goal_bytes = derive_pruned_goal_bytes(&dcert_bytes)?;
+            let goal_bytes = derive_pruned_goal_bytes(&dcert_bytes)
+                .map_err(|er| (er, Some(graph_report.clone())))?;
             (goal_bytes, elab_root_name, "elaborated-statement")
         }
-        Err(e) => return Err(goal_err_to_elab(e)),
+        Err(e) => return Err((goal_err_to_elab(e), Some(graph_report))),
     };
     let proof = finish_proof(
         dcert_bytes,
@@ -505,7 +593,9 @@ pub fn compile_module_graph(
         root_name,
         export_lean,
         goal_origin,
-    )?;
+        graph_report,
+    )
+    .map_err(|e| (e, None))?;
     Ok(GraphProof {
         entry: String::from(entry),
         order,

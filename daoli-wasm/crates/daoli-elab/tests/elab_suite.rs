@@ -1317,3 +1317,98 @@ fn wen7_module_graph_daoli_goal_cone_pruning_and_m53_tactics() {
     assert_eq!(g_tc.proof.goal_origin, "elaborated-statement");
     kernel_replay(&g_tc.proof);
 }
+
+#[test]
+fn wen8_ideal_omission_b0_automation_and_open_locus() {
+    use daoli_elab::bundle::compile_and_verify_detailed;
+    use daoli_elab::module_graph::compile_module_graph_detailed;
+    use std::collections::BTreeMap;
+
+    // 1. Zero `.{u,v}` subscripts + `境`/`凡`/`或`/`则`/`而`(Prop & Type)/`不` + unsplit `不透明`/`不通`/`而且` + `推`/`化`
+    let ideal_src = r#"
+序。
+构 Prod {X : Type u} {Y : Type v} : Type (max u v) 曰 fst : X、snd : Y。
+境 {A : Type u} {B : Type v} (不通 : A 则 命) (而且 : A 则 B 则 命) 曰 {
+  不透明 定 虚核 (a : A) : 命 曰 不 (不通 a)。
+  定 护核 (a : A) (b : B) : 命 曰 不 (不通 a) 而 而且 a b。
+  定 选对 (a : A) (b : B) : A 而 B 曰 ⟨a, b⟩。
+  律 自守 (a a' : A) (b : B) (h : 不 (不通 a) 而 (a = a' 而 而且 a b)) :
+    不 (不通 a) 而 而且 a' b 证 {
+    推;
+    立;
+    化;
+    化;
+  };
+  律 选反 (a : A) (b : B) :
+    Prod.fst (选对 a b) = a 则 Prod.snd (选对 a b) = b 证 {
+    入 _;
+    化;
+  };
+}
+"#;
+    let cp = compile_and_verify_detailed(ideal_src, None, false)
+        .expect("WEN8 ideal single-module should compile");
+    assert_eq!(cp.goal_origin, "daoli-goal");
+    assert!(cp.omission_report.safely_omitted_count > 0);
+    assert!(cp.omission_report.omitted_universe_params > 0);
+    assert!(cp.omission_report.scope_binders > 0);
+    assert!(cp.omission_report.needs_guidance.is_empty());
+    kernel_replay(&cp);
+
+    // 2. Multi-module graph with `境` + auto-universes + `凡`/`则`/`而`/`或`/`不` + `推`
+    let mut mods = BTreeMap::new();
+    mods.insert(
+        "Core".to_string(),
+        r#"
+序。
+境 (S : Type u) (P Q : S 则 命) 曰 {
+  定 合态 (x : S) : 命 曰 P x 而 Q x。
+  定 选态 (x : S) : 命 曰 P x 或 不 (Q x)。
+}
+"#
+        .to_string(),
+    );
+    mods.insert(
+        "Main".to_string(),
+        r#"
+引 Core;
+律 合推态 (S : Type u) (P Q : S 则 命) (x x' : S)
+  (h : 合态 S P Q x 而 x = x') : 合态 S P Q x' 证 {
+  推;
+};
+"#
+        .to_string(),
+    );
+    let gp = compile_module_graph_detailed("Main", &mods, &BTreeMap::new(), &[], false)
+        .expect("WEN8 multi-module graph should compile");
+    assert_eq!(gp.proof.goal_origin, "daoli-goal");
+    assert!(gp.proof.omission_report.safely_omitted_count > 0);
+    kernel_replay(&gp.proof);
+
+    // 3. `E-OPEN-LOCUS` on unresolved hole (`缺` / `如` / `_`)
+    let (err_hole, rep_hole) = compile_and_verify_detailed(
+        "序。\n律 缺证 (P Q : 命) : P 则 Q 证 { 入 hp; 确 缺 };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert!(err_hole.detail().contains("E-OPEN-LOCUS"));
+    let rep_hole = rep_hole.expect("E-OPEN-LOCUS should carry OmissionReport");
+    assert!(!rep_hole.needs_guidance.is_empty());
+    assert_eq!(rep_hole.needs_guidance[0].code, "E-OPEN-LOCUS");
+
+    // 4. Bare `当` forbidden (`FW2-DANG-LEAK`) & explicit `.{v}` rejects unbound `u`
+    let (err_dang, _) =
+        compile_and_verify_detailed("序。\n律 禁当 (P : 命) : 当 证 { 自反 };", None, false)
+            .unwrap_err();
+    assert_eq!(err_dang.code(), "E-ELAB-SYNTAX");
+    assert!(err_dang.detail().contains("FW2-DANG-LEAK"));
+
+    let (err_explicit_u, _) = compile_and_verify_detailed(
+        "序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(err_explicit_u.code(), "E-ELAB-UNKNOWN-IDENT");
+}

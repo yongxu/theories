@@ -1,0 +1,425 @@
+{
+  "schema": "wen-b0-surface-mapping-v1",
+  "version": "1.0.0",
+  "source_basis": "drafts/2026-12-08-wen-finite-basis/basis_table.json",
+  "target_surfaces": [
+    "spec/surface_keywords.json",
+    "daoli-wasm/crates/daoli-spec/src/keywords_gen.rs",
+    "daoli-wasm/crates/daoli-goal/src/lex.rs",
+    "daoli-wasm/crates/daoli-goal/src/types.rs",
+    "daoli-wasm/crates/daoli-elab/src/surface.rs",
+    "daoli-wasm/crates/daoli-elab/src/elab.rs"
+  ],
+  "reserved_invariants": {
+    "daoli_elab_tactics_untouched": ["入", "施", "拆", "立", "推", "反", "引", "用", "证", "改写", "重写", "自反", "化", "分", "得", "链", "算"],
+    "daoli_goal_split_tokens": ["即", "且", "或", "非", "则", "即且仅即", "同于", "偏定", "偏术", "当且仅当"],
+    "forbidden_bare_tokens": {
+      "当": "FW2-DANG-LEAK: unsplit `当` forbidden in daoli-goal/src/lex.rs (only `当且仅当` allowed)"
+    },
+    "non_splitting_hanzi_identifiers_preserved": ["数之归", "然否之归", "不透明", "偏定"],
+    "zero_collisions_verified": true
+  },
+  "omission_tri_partition_and_probe": {
+    "states": {
+      "定": {
+        "b0_id": "B0_26",
+        "mode": "Keep",
+        "role": "Preserved constraint tag (fiber-splitting within active 境/域 scope)",
+        "lowering": "Materializes explicit hypothesis / binder in daoli-elab goal; decl-head `定` stays Kw::Def without conflict"
+      },
+      "略": {
+        "b0_id": "B0_28",
+        "mode": "Omit",
+        "role": "Scope-guarded safe omission; invalidated on 境/域 shift",
+        "lowering": "Recorded in `omission_report.omitted` with scope witness; triggers re-check if domain context changes"
+      },
+      "缺": {
+        "b0_id": "B0_29",
+        "mode": "OpenLocus",
+        "role": "Typed NeedsGuidance / OPEN_LOCUS slot for unknown glyphs or missing premises",
+        "lowering": "Rejects silent defaulting; emits structured `E-OPEN-LOCUS` diagnostic in daoli_elab_wasm"
+      }
+    },
+    "probe": {
+      "b0_id": "B0_30",
+      "glyph": "探",
+      "role": "Monotonic guidance probe resolving `缺` (`E-OPEN-LOCUS`) into `定` or `略` or explicit term binding"
+    }
+  },
+  "primitives": [
+    {
+      "id": "B0_01",
+      "glyph": "不",
+      "cluster_id": "C1_he",
+      "role_en": "Propositional/predicate negation",
+      "daoli_goal_surface": "¬ / 非 (suffix `→ DFalse`)",
+      "daoli_elab_target": "Expr::Not / Pi(..., DFalse)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none (not split in lex.rs; preserves `不透明`)",
+      "lowering_rule": "Lower negation connective `不 P` to `P → DFalse` (`dnot`); do not register bare `不` as lexer splitter"
+    },
+    {
+      "id": "B0_02",
+      "glyph": "而",
+      "cluster_id": "C1_he",
+      "role_en": "Symmetric conjunction, situation-sieve intersection & product",
+      "daoli_goal_surface": "∧ / 且 (Prop) or × / Prod (Type)",
+      "daoli_elab_target": "DAnd / Prod",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower Prop conjunction to `DAnd` and Type pairing to `Prod` / `×`"
+    },
+    {
+      "id": "B0_03",
+      "glyph": "或",
+      "cluster_id": "C1_he",
+      "role_en": "Constructive disjunction and sum-branch union",
+      "daoli_goal_surface": "∨ / 或",
+      "daoli_elab_target": "DOr / Sum",
+      "lexer_class": "split_kw",
+      "reserved_collision_check": "none (already Tok::Or in daoli-goal/src/lex.rs)",
+      "lowering_rule": "Direct map to `DOr` (Prop) or tagged disjoint sum `型` (Type)"
+    },
+    {
+      "id": "B0_04",
+      "glyph": "凡",
+      "cluster_id": "C1_he",
+      "role_en": "Dependent universal quantification & conditional implication (Π)",
+      "daoli_goal_surface": "∀ / 凡 (binders), → / -> / 即 (arrow)",
+      "daoli_elab_target": "Kw::Forall (expr.forall) / Pi",
+      "lexer_class": "elab_keyword",
+      "reserved_collision_check": "none (already Kw::Forall in surface_keywords.json)",
+      "lowering_rule": "Direct map to dependent Π-binder `∀`; conditional implication uses `→` / `即`, never `当`"
+    },
+    {
+      "id": "B0_05",
+      "glyph": "之",
+      "cluster_id": "C1_he",
+      "role_en": "Asymmetric single-carrier subtype refinement (▷)",
+      "daoli_goal_surface": "▷ / 构 ... 曰 val:B、ok:P val",
+      "daoli_elab_target": "Kw::Struct (decl.struct) / Sigma-carrier",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "role_disjoint: preserved inside compound names (`数之归`, `然否之归`); never bare split char",
+      "lowering_rule": "Lower refinement `B ▷ P` / `Subtype B P` to single-constructor `构` with carrier field `val : B` and witness field `ok : P val`"
+    },
+    {
+      "id": "B0_06",
+      "glyph": "者",
+      "cluster_id": "C1_he",
+      "role_en": "Role-typed abstraction & bearer comprehension (Lam)",
+      "daoli_goal_surface": "λ / (x : T) => body",
+      "daoli_elab_target": "Expr::Lam",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower role-typed bearer comprehension `者` to explicit `λ (x : T) => body`"
+    },
+    {
+      "id": "B0_07",
+      "glyph": "以",
+      "cluster_id": "C1_he",
+      "role_en": "Directed role-typed application & instrumental mediation (App)",
+      "daoli_goal_surface": "(f a) / 以 ... 证",
+      "daoli_elab_target": "Expr::App",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "role_disjoint: distinct from `以证` (`Kw::ByProof`)",
+      "lowering_rule": "Lower instrumental application `以` to kernel `App` node; `以证` stays proof-mode introducer"
+    },
+    {
+      "id": "B0_08",
+      "glyph": "同",
+      "cluster_id": "C1_he",
+      "role_en": "Identity and extensional equality",
+      "daoli_goal_surface": "= / 同于",
+      "daoli_elab_target": "DEq / Eq",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none (`同于` already mapped to `=` in lex.rs)",
+      "lowering_rule": "Lower propositional identity `同` to `DEq` (`=`); eq-transport lowers to `eq_subst`/`eq_symm`/`eq_trans`"
+    },
+    {
+      "id": "B0_09",
+      "glyph": "分",
+      "cluster_id": "C1_he",
+      "role_en": "Contextual factorization & quotient fiber partition",
+      "daoli_goal_surface": "FiberViabilitySplit / 分纤",
+      "daoli_elab_target": "TacticHead Kw::Cases (tactic-only); quotient split lowers to Exists/DAnd",
+      "lexer_class": "tactic_only",
+      "reserved_collision_check": "role_disjoint: `分` is Kw::Cases inside `证 ... 终` tactics only; quotient form uses `FiberViabilitySplit` / `分纤`",
+      "lowering_rule": "In tactic position `分` remains `Kw::Cases`; in semantic expression position quotient partition expands to fiber predicate"
+    },
+    {
+      "id": "B0_10",
+      "glyph": "迭",
+      "cluster_id": "C1_he",
+      "role_en": "Inductive & coinductive fixed-point recursion (Lfp / Gfp)",
+      "daoli_goal_surface": "型 / *_之归 (eliminator recursion)",
+      "daoli_elab_target": "Kw::Inductive (decl.inductive) + rec",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower inductive/coinductive recursion `迭` to `型` + `.rec` eliminator (`数之归`, `List之归`)"
+    },
+    {
+      "id": "B0_11",
+      "glyph": "量",
+      "cluster_id": "C1_he",
+      "role_en": "Additive Presburger measure & ordered-scale counting",
+      "daoli_goal_surface": "数 / Le / OrderedScale",
+      "daoli_elab_target": "DNat / Le / decl.scale (`尺`)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower additive discrete measure `量` to `DNat` (`数`), `Le` (`<=`), and scale carrier `尺`"
+    },
+    {
+      "id": "B0_12",
+      "glyph": "体",
+      "cluster_id": "C2_dong",
+      "role_en": "Bounded substrate carrier / dynamic reification",
+      "daoli_goal_surface": "域 / 构 / 型 (Type u)",
+      "daoli_elab_target": "decl.domain (`域`) / Type u",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower substrate carrier `体` to `域` / `构` carrier sort"
+    },
+    {
+      "id": "B0_13",
+      "glyph": "际",
+      "cluster_id": "C2_dong",
+      "role_en": "One-step directed causal transition relation",
+      "daoli_goal_surface": "Step : S → S → Prop / step : S → Act → S",
+      "daoli_elab_target": "decl.sys (`系`) transition field / `函`",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower one-step transition `际` to `系` transition arrow or typed `函`"
+    },
+    {
+      "id": "B0_14",
+      "glyph": "观",
+      "cluster_id": "C2_dong",
+      "role_en": "P1 passive channel observation / projection map",
+      "daoli_goal_surface": "映 obs : S → Obs / tracePrefix",
+      "daoli_elab_target": "decl.map (`映`) / `函`",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower passive observation `观` to projection `映` (`S → Obs`) and prefix map `tracePrefix`"
+    },
+    {
+      "id": "B0_15",
+      "glyph": "使",
+      "cluster_id": "C2_dong",
+      "role_en": "P1 active causal intervention (do-operator)",
+      "daoli_goal_surface": "Act → S → S / switchStep",
+      "daoli_elab_target": "decl.fn (`函`)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower active intervention `使` to action-indexed transition `Act → S → S`"
+    },
+    {
+      "id": "B0_16",
+      "glyph": "储",
+      "cluster_id": "C2_dong",
+      "role_en": "P2 internal reserve / storage potential",
+      "daoli_goal_surface": "res : S → 数 / PlantState.sub",
+      "daoli_elab_target": "decl.struct field (`构` field) / `函`",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower substrate reserve `储` to nonnegative measure field `res : S → 数`"
+    },
+    {
+      "id": "B0_17",
+      "glyph": "耗",
+      "cluster_id": "C2_dong",
+      "role_en": "P2 irreversible step draw / dissipation",
+      "daoli_goal_surface": "drainStep : 数 → S → S / sub",
+      "daoli_elab_target": "decl.fn (`函`)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower step dissipation `耗` to bounded subtraction `sub` / `drainStep`"
+    },
+    {
+      "id": "B0_18",
+      "glyph": "补",
+      "cluster_id": "C2_dong",
+      "role_en": "P2 external boundary inflow / replenishment",
+      "daoli_goal_surface": "dadd / safeStep / inflow : E → M",
+      "daoli_elab_target": "decl.fn (`函`)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower replenishment `补` to additive inflow `dadd` / restoring transition"
+    },
+    {
+      "id": "B0_19",
+      "glyph": "合",
+      "cluster_id": "C2_dong",
+      "role_en": "P3 cross-boundary channel gluing & feedback coupling",
+      "daoli_goal_surface": "耦 / monitorLoopStep",
+      "daoli_elab_target": "decl.pair (`耦`) / feedback loop `函`",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower boundary coupling `合` to `耦` or closed-loop feedback combinator"
+    },
+    {
+      "id": "B0_20",
+      "glyph": "化",
+      "cluster_id": "C2_dong",
+      "role_en": "P4 cross-carrier / cross-type morphism",
+      "daoli_goal_surface": "映 (morphism decl) / A → B",
+      "daoli_elab_target": "decl.map (`映`) / TacticHead Kw::Simp (tactic-only)",
+      "lexer_class": "tactic_only",
+      "reserved_collision_check": "role_disjoint: bare `化` is Kw::Simp inside tactics only; P4 carrier morphisms lower to `映`/`函`",
+      "lowering_rule": "In tactic position `化` remains `Kw::Simp`; in carrier expressions `化` lowers to typed `映` morphism"
+    },
+    {
+      "id": "B0_21",
+      "glyph": "展",
+      "cluster_id": "C2_dong",
+      "role_en": "P4 open carrier unfolding & dimension-lifting expansion",
+      "daoli_goal_surface": "unfold / 数之归 orbit expansion",
+      "daoli_elab_target": "decl.inductive (`型`) / orbit `函`",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower open unfolding `展` to step-indexed orbit recursion (`数之归`)"
+    },
+    {
+      "id": "B0_22",
+      "glyph": "此",
+      "cluster_id": "C2_dong",
+      "role_en": "In-flow de se focal locus coordinate",
+      "daoli_goal_surface": "focal locus parameter in 域 / 境",
+      "daoli_elab_target": "Context implicit binder in 域",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower indexical `此` to focal locus argument resolved from active `域`/`境` frame"
+    },
+    {
+      "id": "B0_23",
+      "glyph": "彼",
+      "cluster_id": "C2_dong",
+      "role_en": "In-flow external peer locus coordinate",
+      "daoli_goal_surface": "peer locus parameter in 域 / 境",
+      "daoli_elab_target": "Context implicit binder in 域",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower indexical `彼` to external peer argument in coupled `域`/`境` frame"
+    },
+    {
+      "id": "B0_24",
+      "glyph": "今",
+      "cluster_id": "C2_dong",
+      "role_en": "In-flow present temporal coordinate (now)",
+      "daoli_goal_surface": "t : 数 (present horizon index)",
+      "daoli_elab_target": "DNat step index in 域",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower temporal coordinate `今` to explicit step index `t : 数`"
+    },
+    {
+      "id": "B0_25",
+      "glyph": "己",
+      "cluster_id": "C2_dong",
+      "role_en": "In-flow reflexive agent-self coordinate",
+      "daoli_goal_surface": "self : S (reflexive state coordinate)",
+      "daoli_elab_target": "Context binder in 域",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower reflexive coordinate `己` to agent-self state parameter inside `域`/`境`"
+    },
+    {
+      "id": "B0_26",
+      "glyph": "定",
+      "cluster_id": "C3_mingque",
+      "role_en": "Preserved constraint tag (fiber-splitting in active scope)",
+      "daoli_goal_surface": "DeclHead `定` (Kw::Def) or omission_report mode `Keep`",
+      "daoli_elab_target": "Kw::Def (decl.fn) / OmissionMode::Keep",
+      "lexer_class": "decl_head_or_omission_tag",
+      "reserved_collision_check": "role_disjoint: DeclHead `定` stays Kw::Def (`偏定` untouched); tri-state `定` lives in `境`/omission_report metadata",
+      "lowering_rule": "At declaration head `定` compiles definition; inside `境` constraint tags `定` forces explicit premise retention"
+    },
+    {
+      "id": "B0_27",
+      "glyph": "境",
+      "cluster_id": "C3_mingque",
+      "role_en": "Situation scope frame binding omission validity",
+      "daoli_goal_surface": "域 ... 曰 { ... } ... 出域",
+      "daoli_elab_target": "Kw::Domain (`域`) + Kw::EndDomain (`出域`)",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower `境` scope frame to `域`...`出域` block plus Wave-2 `omission_report` scope guard"
+    },
+    {
+      "id": "B0_28",
+      "glyph": "略",
+      "cluster_id": "C3_mingque",
+      "role_en": "Scope-guarded safe-omission state with shift invalidation",
+      "daoli_goal_surface": "omission_report mode `Omit` inside 境",
+      "daoli_elab_target": "OmissionMode::Omit (zero-TCB elaboration metadata)",
+      "lexer_class": "omission_tag",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Marks condition as safely omitted under `境` invariant; invalidates and triggers re-elaboration on scope shift"
+    },
+    {
+      "id": "B0_29",
+      "glyph": "缺",
+      "cluster_id": "C3_mingque",
+      "role_en": "Typed OPEN_LOCUS / NeedsGuidance slot for unknown glyphs & structural underspecification",
+      "daoli_goal_surface": "E-OPEN-LOCUS (`缺` / `？` hole)",
+      "daoli_elab_target": "Diagnostic E-OPEN-LOCUS / OmissionMode::OpenLocus",
+      "lexer_class": "omission_tag",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Forbids silent defaulting; emits structured `E-OPEN-LOCUS` (`NeedsGuidance`) in `daoli_elab_wasm` JSON"
+    },
+    {
+      "id": "B0_30",
+      "glyph": "探",
+      "cluster_id": "C3_mingque",
+      "role_en": "Active guidance probe resolving NeedsGuidance monotonically",
+      "daoli_goal_surface": "Guidance probe resolving `E-OPEN-LOCUS`",
+      "daoli_elab_target": "Wave-2 monotonic guidance refinement -> (定 | 略 | term)",
+      "lexer_class": "omission_tag",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Resolves `缺` slot monotonically by adding explicit constraint (`定`), guarded omission (`略`), or witness term"
+    },
+    {
+      "id": "B0_31",
+      "glyph": "验",
+      "cluster_id": "C4_shoujie",
+      "role_en": "Wall 1 empirical finite-window gate (NEVER_CERTIFIED_BY_FINITE_LOGS)",
+      "daoli_goal_surface": "测 / 监 (S2 finite-horizon monitor & undecided verdict .u/.f)",
+      "daoli_elab_target": "decl.claim (`测`) / decl.monitor (`监`) at S2",
+      "lexer_class": "non_splitting_ident_macro",
+      "reserved_collision_check": "none",
+      "lowering_rule": "Lower empirical gate `验` to `测`/`监` (`S2`), capped at `UndecidedValue.u | .f` (never `.t`)"
+    },
+    {
+      "id": "B0_32",
+      "glyph": "愿",
+      "cluster_id": "C4_shoujie",
+      "role_en": "Wall 2 normative stance gate (S3 empty_dyn, zero lean_anchors)",
+      "daoli_goal_surface": "愿 (S3 offer decl)",
+      "daoli_elab_target": "Kw::Offer (decl.offer) at S3",
+      "lexer_class": "elab_keyword",
+      "reserved_collision_check": "none (already Kw::Offer in surface_keywords.json with forbid_lean_anchors=true)",
+      "lowering_rule": "Direct map to `Kw::Offer` (`S3`); `forbid_lean_anchors=true` enforced by stratum firewall"
+    },
+    {
+      "id": "B0_33",
+      "glyph": "称",
+      "cluster_id": "C4_shoujie",
+      "role_en": "Wall 4 strict downward stratification gate (Quote_n)",
+      "daoli_goal_surface": "称 (META stratified meta-quote)",
+      "daoli_elab_target": "wall4.quote (`称`) at META",
+      "lexer_class": "elab_keyword",
+      "reserved_collision_check": "none (already wall4.quote in surface_keywords.json)",
+      "lowering_rule": "Direct map to `Quote_n` (`称`, `META`), enforcing strict downward level stratification"
+    },
+    {
+      "id": "B0_34",
+      "glyph": "读",
+      "cluster_id": "C4_shoujie",
+      "role_en": "Isolated non-importable reading stratum (U)",
+      "daoli_goal_surface": "读 (U non-importable reading decl)",
+      "daoli_elab_target": "Kw::Reading (decl.reading) at U",
+      "lexer_class": "elab_keyword",
+      "reserved_collision_check": "none (already Kw::Reading in surface_keywords.json)",
+      "lowering_rule": "Direct map to `Kw::Reading` (`U`), isolated and non-importable into `S1`/`S2`"
+    }
+  ]
+}

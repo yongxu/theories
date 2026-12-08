@@ -167,7 +167,7 @@ fn new_dec(toks: Vec<Tok>, next_id: ConstId) -> Dec {
 }
 
 fn is_scan_decl_head(dec: &Dec, idx: usize) -> bool {
-    dec.is_decl_head_at(idx)
+    dec.is_decl_head_ideal(idx)
         || matches!(
             dec.toks.get(idx),
             Some(Tok::Id(w)) if matches!(w.as_str(), "引" | "import" | "导入" | "止")
