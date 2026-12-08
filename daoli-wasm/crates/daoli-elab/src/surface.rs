@@ -870,6 +870,9 @@ impl Parser {
         if self.eat_kw(Kw::EndDomain) {
             return Ok(SDecl::EndDomain);
         }
+        if self.eat_id("归图") {
+            return self.parse_guitu();
+        }
 
         let mut totality = Totality::Total;
         let mut transparent = true;
@@ -1288,6 +1291,46 @@ impl Parser {
             name.clone()
         };
         Ok(SDecl::Reading { id, name, summary })
+    }
+
+    fn parse_guitu(&mut self) -> Result<SDecl, ElabError> {
+        let name = self.expect_ident()?;
+        let (level_params, eff_params) = self.parse_decl_params()?;
+        let declared_eff = self.try_parse_eff_bracket()?;
+        let params = self.parse_binders()?;
+        let ty = if self.eat_type_sep() {
+            self.parse_expr()?
+        } else {
+            SExpr::Sort(SLevel::Succ(Box::new(SLevel::Zero)))
+        };
+        if !self.eat_sym(Sym::ColonEq) && !self.eat_kw(Kw::Where) {
+            return self.err("expected ':=' or '曰' in 归图 declaration");
+        }
+        let (stub_desc, val_fallback) = if self.eat_id("域桩") {
+            self.expect_sym(Sym::LParen)?;
+            let desc = match self.bump() {
+                TokKind::Str(s) => s,
+                _ => {
+                    return Err(ElabError::TypeMismatch(String::from(
+                        "E-GUITU-UNANCHORED: 域桩 expects a string summary",
+                    )))
+                }
+            };
+            self.expect_sym(Sym::RParen)?;
+            (Some(desc), None)
+        } else {
+            (None, Some(self.parse_expr()?))
+        };
+        Ok(SDecl::Guitu {
+            name,
+            level_params,
+            eff_params,
+            declared_eff,
+            params,
+            ty,
+            stub_desc,
+            val_fallback,
+        })
     }
 
     fn parse_decl_params(&mut self) -> Result<(Vec<String>, Vec<String>), ElabError> {
@@ -1943,6 +1986,21 @@ impl Parser {
     }
 
     fn parse_atom(&mut self) -> Result<SExpr, ElabError> {
+        let mut base = self.parse_atom_base()?;
+        while *self.peek() == TokKind::Sym(Sym::Dot)
+            && matches!(
+                self.toks.get(self.pos + 1).map(|t| &t.kind),
+                Some(TokKind::Ident(_) | TokKind::Quoted(_))
+            )
+        {
+            self.bump();
+            let field = self.expect_ident()?;
+            base = SExpr::Proj(Box::new(base), field);
+        }
+        Ok(base)
+    }
+
+    fn parse_atom_base(&mut self) -> Result<SExpr, ElabError> {
         if self.eat_kw(Kw::Prop) {
             return Ok(SExpr::Sort(SLevel::Zero));
         }

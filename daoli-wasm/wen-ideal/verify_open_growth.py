@@ -149,6 +149,36 @@ const fOp1 = JSON.parse(invokeUtf8(frozenW, 1, payload));
 const sOp1 = JSON.parse(invokeUtf8(selfW, 1, payload));
 const fOp2 = JSON.parse(invokeUtf8(frozenW, 2, dcert));
 const sOp2 = JSON.parse(invokeUtf8(selfW, 2, dcert));
+
+const bMaxAlloc = 32 * 1024 * 1024;
+const payload5 = Buffer.alloc(20 + 4 + dcert.length + 4 + goal.length);
+payload5.writeUInt32LE(500000, 0);
+payload5.writeUInt32LE(8192, 4);
+payload5.writeUInt32LE(5000000, 8);
+payload5.writeUInt32LE(256, 12);
+payload5.writeUInt32LE(bMaxAlloc, 16);
+payload5.writeUInt32LE(dcert.length, 20);
+dcert.copy(payload5, 24);
+payload5.writeUInt32LE(goal.length, 24 + dcert.length);
+goal.copy(payload5, 28 + dcert.length);
+
+const payload6 = Buffer.alloc(20 + 4 + dcert.length);
+payload6.writeUInt32LE(500000, 0);
+payload6.writeUInt32LE(8192, 4);
+payload6.writeUInt32LE(5000000, 8);
+payload6.writeUInt32LE(256, 12);
+payload6.writeUInt32LE(bMaxAlloc, 16);
+payload6.writeUInt32LE(dcert.length, 20);
+dcert.copy(payload6, 24);
+
+frozenW.inst.exports.daoli_reset();
+selfW.inst.exports.daoli_reset();
+const fOp5 = JSON.parse(invokeUtf8(frozenW, 5, payload5));
+const sOp5 = JSON.parse(invokeUtf8(selfW, 5, payload5));
+frozenW.inst.exports.daoli_reset();
+selfW.inst.exports.daoli_reset();
+const fOp6 = JSON.parse(invokeUtf8(frozenW, 6, payload6));
+const sOp6 = JSON.parse(invokeUtf8(selfW, 6, payload6));
 const savedExport = fs.readFileSync(exportPath, "utf8");
 
 console.log(JSON.stringify({
@@ -168,9 +198,13 @@ console.log(JSON.stringify({
   },
   frozen_op1: fOp1,
   selfhost_op1: sOp1,
+  op5_frozen_ok: Boolean(fOp5.ok),
+  op5_selfhost_ok: Boolean(sOp5.ok),
+  op5_root_sha_match: fOp5.ok && sOp5.ok && fOp5.root_id === fOp1.root_id && fOp5.sha256 === sOp5.sha256,
   op2_frozen_ok: Boolean(fOp2.ok),
   op2_selfhost_ok: Boolean(sOp2.ok),
   op2_byte_identical: fOp2.lean4 === sOp2.lean4,
+  op6_byte_identical: Boolean(fOp6.ok) && Boolean(sOp6.ok) && fOp6.lean4 === sOp6.lean4 && fOp6.lean4 === fOp2.lean4,
   op2_matches_saved: fOp2.lean4 === savedExport,
   op2_bytes: fOp2.lean4 ? fOp2.lean4.length : 0,
   op2_sha256_match: fOp2.sha256 === sOp2.sha256,
@@ -218,6 +252,10 @@ console.log(JSON.stringify({
         fail(f"frozen alloc_bytes exceeded 16 MiB budget: {f1.get('alloc_bytes')}")
     if not (info["op2_frozen_ok"] and info["op2_selfhost_ok"] and info["op2_byte_identical"]):
         fail(f"op 2 export mismatch: {info}")
+    if not (info["op5_frozen_ok"] and info["op5_selfhost_ok"] and info["op5_root_sha_match"]):
+        fail(f"op 5 budgeted parity failed: {info}")
+    if not info["op6_byte_identical"]:
+        fail(f"op 6 budgeted export mismatch: {info}")
     if not info["op2_matches_saved"]:
         fail("OpenGrowthSeamLoopExport.lean is out of sync with live op 2 export")
 

@@ -118,8 +118,36 @@ if (wenImports.length !== 0) {
 assertZeroFloats(wenKernelBytes, 'wen-kernel.wasm');
 const wenKernelSha256 = sha256Hex(wenKernelBytes);
 
-function verifySource(source) {
-  const elabRaw = invokeWasm(elabMod, 1, JSON.stringify({ source, verify_dcert: true, export_lean4: false }));
+function budgetHeader(maxAllocBytes) {
+  const b = Buffer.alloc(20);
+  b.writeUInt32LE(2000000 >>> 0, 0);
+  b.writeUInt32LE(16384 >>> 0, 4);
+  b.writeUInt32LE(20000000 >>> 0, 8);
+  b.writeUInt32LE(1024 >>> 0, 12);
+  b.writeUInt32LE(maxAllocBytes >>> 0, 16);
+  return b;
+}
+
+function verifySource(source, maxAllocBytes) {
+  const useBudgeted = Number.isInteger(maxAllocBytes) && maxAllocBytes > 0;
+  const clampedMaxAlloc = useBudgeted
+    ? Math.max(256, Math.min(maxAllocBytes, 128 * 1024 * 1024))
+    : 16 * 1024 * 1024;
+  const elabReq = {
+    source,
+    verify_dcert: true,
+    export_lean4: false,
+  };
+  if (useBudgeted) {
+    elabReq.budget = {
+      max_steps: 2000000,
+      max_level_branches: 16384,
+      max_traversals: 20000000,
+      max_depth: 1024,
+      max_alloc_bytes: clampedMaxAlloc,
+    };
+  }
+  const elabRaw = invokeWasm(elabMod, 1, JSON.stringify(elabReq));
   const elabRes = JSON.parse(utf8.decode(elabRaw));
   if (!elabRes.ok) {
     return { ok: false, stage: 'elab', error: elabRes };
@@ -129,10 +157,12 @@ function verifySource(source) {
   }
   const cert = Buffer.from(elabRes.dcert);
   const goal = Buffer.from(elabRes.goal_dcert);
-  const frame = Buffer.concat([Buffer.alloc(16), u32le(cert.length), cert, u32le(goal.length), goal]);
+  const verifyOp = useBudgeted ? 5 : 1;
+  const hdr = useBudgeted ? budgetHeader(clampedMaxAlloc) : Buffer.alloc(16);
+  const frame = Buffer.concat([hdr, u32le(cert.length), cert, u32le(goal.length), goal]);
 
-  const frozenOp1 = JSON.parse(utf8.decode(invokeWasm(frozenMod, 1, frame)));
-  const wenOp1 = JSON.parse(utf8.decode(invokeWasm(wenMod, 1, frame)));
+  const frozenOp1 = JSON.parse(utf8.decode(invokeWasm(frozenMod, verifyOp, frame)));
+  const wenOp1 = JSON.parse(utf8.decode(invokeWasm(wenMod, verifyOp, frame)));
   const op1Parity = (
     frozenOp1.ok === true &&
     wenOp1.ok === true &&
@@ -145,9 +175,19 @@ function verifySource(source) {
     return { ok: false, stage: 'op1_parity', frozenOp1, wenOp1 };
   }
 
-  const frozenOp2 = JSON.parse(utf8.decode(invokeWasm(frozenMod, 2, cert)));
-  const wenOp2A = JSON.parse(utf8.decode(invokeWasm(wenMod, 2, cert)));
-  const wenOp2B = JSON.parse(utf8.decode(invokeWasm(wenMod, 2, cert)));
+  let frozenOp2;
+  let wenOp2A;
+  let wenOp2B;
+  if (useBudgeted) {
+    const expFrame = Buffer.concat([hdr, u32le(cert.length), cert]);
+    frozenOp2 = JSON.parse(utf8.decode(invokeWasm(frozenMod, 6, expFrame)));
+    wenOp2A = JSON.parse(utf8.decode(invokeWasm(wenMod, 6, expFrame)));
+    wenOp2B = JSON.parse(utf8.decode(invokeWasm(wenMod, 6, expFrame)));
+  } else {
+    frozenOp2 = JSON.parse(utf8.decode(invokeWasm(frozenMod, 2, cert)));
+    wenOp2A = JSON.parse(utf8.decode(invokeWasm(wenMod, 2, cert)));
+    wenOp2B = JSON.parse(utf8.decode(invokeWasm(wenMod, 2, cert)));
+  }
 
   const op2Deterministic = (wenOp2A.ok === wenOp2B.ok) && (wenOp2A.lean4 === wenOp2B.lean4);
   const op2ByteIdentical = (wenOp2A.ok === frozenOp2.ok) && (wenOp2A.lean4 === frozenOp2.lean4);
@@ -169,6 +209,9 @@ function verifySource(source) {
     dcert_sha256: wenOp1.sha256,
     root_id: wenOp1.root_id,
     steps: wenOp1.steps,
+    alloc_bytes: frozenOp1.alloc_bytes ?? elabRes.alloc_bytes ?? 0,
+    max_alloc_bytes: elabRes.max_alloc_bytes ?? (useBudgeted ? clampedMaxAlloc : 16 * 1024 * 1024),
+    budget_op_used: useBudgeted ? 'op5+op6' : 'op1+op2',
     frozen_kernel_bytes: frozenBytes.length,
     frozen_kernel_sha256: frozenSha,
     wen_kernel_bytes: wenKernelBytes.length,
@@ -201,7 +244,7 @@ process.stdin.on('data', (chunk) => {
     let out;
     try {
       const req = JSON.parse(line);
-      out = { id: req.id ?? null, ...verifySource(String(req.source || '')) };
+      out = { id: req.id ?? null, ...verifySource(String(req.source || ''), req.max_alloc_bytes ?? null) };
     } catch (err) {
       out = { ok: false, stage: 'exception', error: String(err?.message ?? err) };
     }
@@ -363,6 +406,9 @@ class DualKernelReceipt:
     lean4_zero_propext: bool
     lean4_zero_choice: bool
     lean4_zero_mathlib: bool
+    alloc_bytes: int = 0
+    max_alloc_bytes: int = 16 * 1024 * 1024
+    budget_op_used: str = "op1+op2"
     certification: str = OVERALL_CERTIFICATION
 
     def is_clean_s1_export(self) -> bool:
@@ -411,6 +457,9 @@ class DualKernelReceipt:
             "lean4_zero_propext": self.lean4_zero_propext,
             "lean4_zero_choice": self.lean4_zero_choice,
             "lean4_zero_mathlib": self.lean4_zero_mathlib,
+            "alloc_bytes": self.alloc_bytes,
+            "max_alloc_bytes": self.max_alloc_bytes,
+            "budget_op_used": self.budget_op_used,
             "certification": self.certification,
         }
 
@@ -480,7 +529,15 @@ class DualKernelVerifier:
         self.timeout_seconds: int = int(timeout_seconds)
         self.target_dir: Path = resolve_wasm_target_dir(self.repo_root)
         self.frozen_path: Path = self.target_dir / "wasm32-unknown-unknown" / "release" / "daoli_kernel_wasm.wasm"
-        self.elab_path: Path = self.target_dir / "wasm32-unknown-unknown" / "release" / "daoli_elab_wasm.wasm"
+        local_elab_candidates = (
+            self.repo_root / "daoli-wasm" / "target" / "wasm32-unknown-unknown" / "release" / "daoli_elab_wasm.wasm",
+            self.repo_root / "daoli-wasm" / "web" / "dist" / "daoli_elab_wasm.wasm",
+            self.target_dir / "wasm32-unknown-unknown" / "release" / "daoli_elab_wasm.wasm",
+        )
+        self.elab_path: Path = next(
+            (cand for cand in local_elab_candidates if cand.is_file()),
+            local_elab_candidates[-1],
+        )
         self.stage2_path: Path = self.target_dir / "phase4b" / "wen-stage2.wasm"
         self.bundle_path: Path = self.repo_root / "daoli-wasm" / "wen-kernel" / "bundle.mjs"
         self.triangle_path: Path = self.repo_root / "daoli-wasm" / "wen-kernel" / "triangle_verify.mjs"
@@ -595,10 +652,14 @@ class DualKernelVerifier:
         finally:
             sel.close()
 
-    def verify_source(self, source: str) -> DualKernelReceipt:
+    def verify_source(self, source: str, *, max_alloc_bytes: int | None = None) -> DualKernelReceipt:
         """Compile ``source`` with ``daoli_elab_wasm`` and verify parity across both kernels."""
         if not isinstance(source, str) or not source.strip():
             raise ValueError("verify_source requires non-empty strict .wen source")
+        req_obj: dict[str, Any] = {"id": None, "source": source}
+        if max_alloc_bytes is not None:
+            clamped = max(256, min(int(max_alloc_bytes), 128 * 1024 * 1024))
+            req_obj["max_alloc_bytes"] = clamped
         with self._lock:
             self._verify_frozen_kernel_integrity()
             proc = self._proc
@@ -607,8 +668,9 @@ class DualKernelVerifier:
             if proc.stdin is None:
                 raise RuntimeError("Dual-kernel Node stdin closed")
             self._seq += 1
+            req_obj["id"] = self._seq
             req = json.dumps(
-                {"id": self._seq, "source": source},
+                req_obj,
                 ensure_ascii=False,
                 separators=(",", ":"),
             ).encode("utf-8") + b"\n"
@@ -647,6 +709,9 @@ class DualKernelVerifier:
             lean4_zero_propext=bool(payload["lean4_zero_propext"]),
             lean4_zero_choice=bool(payload["lean4_zero_choice"]),
             lean4_zero_mathlib=bool(payload["lean4_zero_mathlib"]),
+            alloc_bytes=int(payload.get("alloc_bytes", 0)),
+            max_alloc_bytes=int(payload.get("max_alloc_bytes", 16 * 1024 * 1024)),
+            budget_op_used=str(payload.get("budget_op_used", "op1+op2")),
         )
         if not receipt.is_clean_s1_export():
             raise RuntimeError(f"Dual-kernel export violated S1 0-axiom gate: {receipt.to_dict()}")
@@ -667,10 +732,15 @@ def get_shared_dual_kernel_verifier() -> DualKernelVerifier:
         return _SHARED_VERIFIER
 
 
-def verify_wen_dual_kernel(source: str, *, verifier: DualKernelVerifier | None = None) -> DualKernelReceipt:
+def verify_wen_dual_kernel(
+    source: str,
+    *,
+    verifier: DualKernelVerifier | None = None,
+    max_alloc_bytes: int | None = None,
+) -> DualKernelReceipt:
     """Verify strict ``.wen`` source across ``daoli_elab_wasm``, frozen kernel, and ``wen-kernel.wasm``."""
     client = verifier if verifier is not None else get_shared_dual_kernel_verifier()
-    return client.verify_source(source)
+    return client.verify_source(source, max_alloc_bytes=max_alloc_bytes)
 
 
 def _collect_fw2_and_u_tokens(basis_table: BasisTable) -> tuple[frozenset[str], frozenset[str]]:
@@ -1622,6 +1692,415 @@ def build_safety_boundary_scenarios() -> dict[str, dict[str, Any]]:
     }
 
 
+def _build_open_situation(
+    expr: ComposedExpression,
+    probes: Sequence[ProbeAnswer] = (),
+    situation_vars: Mapping[str, Sequence[Any]] | None = None,
+) -> SituationModel:
+    """Build a deterministic finite discrete ``SituationModel`` for arbitrary open text."""
+    probe_map = {p.target_slot: p for p in probes}
+    dims: dict[str, tuple[Any, ...]] = {}
+
+    for slot in expr.omitted_candidates:
+        vals: list[Any] = []
+        if situation_vars and slot in situation_vars:
+            vals.extend(situation_vars[slot])
+        p = probe_map.get(slot)
+        if p is not None and p.condition is not None:
+            fc = p.condition.get_constraint(slot)
+            if fc is not None and fc.allowed:
+                for av in sorted(fc.allowed, key=repr):
+                    if av not in vals:
+                        vals.append(av)
+            elif fc is not None and fc.min_val is not None:
+                if fc.min_val not in vals:
+                    vals.append(fc.min_val)
+        if not vals:
+            vals.extend(["framed", "unframed"])
+        elif len(vals) == 1:
+            vals.append("__alt_unframed__" if vals[0] != "__alt_unframed__" else "__alt_2__")
+        dims[slot] = tuple(vals[:4])
+
+    for cl in expr.clauses:
+        for idiom in cl.idiom_drift_tokens:
+            k = f"idiom:{idiom}"
+            if k not in dims:
+                dims[k] = ("calibrated", "raw_ambiguous")
+
+    nuisance_key = "nuisance_surface_style"
+    if not dims:
+        dims["context_scope"] = ("bounded",)
+        worlds = (
+            SituationWorld("w_bounded_a", {"context_scope": "bounded", nuisance_key: "dense"}, "VIABLE"),
+            SituationWorld("w_bounded_b", {"context_scope": "bounded", nuisance_key: "sparse"}, "VIABLE"),
+        )
+        return SituationModel("open_text_situation", "open_text", worlds)
+
+    target_vals = {k: vs[0] for k, vs in dims.items()}
+    worlds_list: list[SituationWorld] = [
+        SituationWorld("w_ok_a", {**target_vals, nuisance_key: "a"}, "VIABLE"),
+        SituationWorld("w_ok_b", {**target_vals, nuisance_key: "b"}, "VIABLE"),
+    ]
+    first_dim = next(iter(dims))
+    alt_val = dims[first_dim][1] if len(dims[first_dim]) > 1 else "__alt__"
+    worlds_list.append(
+        SituationWorld(
+            "w_counter_collapse",
+            {**target_vals, first_dim: alt_val, nuisance_key: "a"},
+            "COLLAPSE",
+        )
+    )
+    return SituationModel("open_text_situation", "open_text", tuple(worlds_list))
+
+
+def parse_probe_spec(spec: str) -> ProbeAnswer:
+    """Parse ``slot=value``, ``idiom:词=sense``, or ``unmapped:字=note`` into ``ProbeAnswer``."""
+    if not isinstance(spec, str) or "=" not in spec:
+        raise ValueError(f"Expected KEY=VALUE probe specification, got {spec!r}")
+    key_raw, val_raw = spec.split("=", 1)
+    key = key_raw.strip()
+    val = val_raw.strip()
+    if not key or not val:
+        raise ValueError(f"Probe specification must have non-empty key and value: {spec!r}")
+    if key.startswith("unmapped:"):
+        tok = key.split(":", 1)[1].strip()
+        return ProbeAnswer(
+            target_slot=f"unmapped_yet:{tok}",
+            mark_resolved_unmapped=f"unmapped_yet:{tok}",
+            note=val,
+        )
+    if key.startswith("idiom:"):
+        idiom = key.split(":", 1)[1].strip()
+        cond = SituationCondition.eq(f"idiom:{idiom}", val)
+        return ProbeAnswer(
+            target_slot=f"idiom_drift:{idiom}",
+            calibrated_idiom_condition=cond,
+            note=val,
+        )
+    try:
+        parsed_val: Any = int(val)
+    except ValueError:
+        parsed_val = val
+    return ProbeAnswer(
+        target_slot=key,
+        condition=SituationCondition.eq(key, parsed_val),
+        note=f"{key}={val}",
+    )
+
+
+def _synthesize_open_wen_source(
+    *,
+    raw_text: str,
+    normalized_text: str,
+    partition: TriPartitionResult,
+    probes: Sequence[ProbeAnswer] = (),
+    guitu_stubs: Sequence[tuple[str, str]] = (),
+) -> str:
+    """Synthesize a strict ``WEN9`` `.wen` module from an open text's resolved tri-partition."""
+    preserved_slots = [i.slot_or_token for i in partition.preserved if not i.slot_or_token.startswith("probe:")]
+    omitted_slots = [i.slot_or_token for i in partition.safely_omitted]
+    field_defs: list[str] = ["  tag : 数"]
+    for idx, slot in enumerate(preserved_slots[:8], start=1):
+        field_defs.append(f"  slot_{idx}_{_sanitize_ident(slot)} : 数")
+    for idx, p in enumerate(probes[:8], start=1):
+        field_defs.append(f"  probe_{idx}_{_sanitize_ident(p.target_slot)} : 数")
+    fields_src = "、\n".join(field_defs)
+
+    guitu_lines: list[str] = []
+    for sym, desc in guitu_stubs:
+        clean_sym = _sanitize_ident(sym)
+        clean_desc = str(desc).replace('"', "'").replace("\n", " ").strip() or "external domain outside Wall 3"
+        guitu_lines.append(f'归图 {clean_sym} : Type 0 曰 域桩("{clean_desc}")。')
+    guitu_block = ("\n".join(guitu_lines) + "\n") if guitu_lines else ""
+
+    lit_count = len(preserved_slots) + len(probes) + 1
+    nat_lit = _wen_nat_literal(min(lit_count, 8))
+    norm_comment = normalized_text.replace("\n", " ").strip()[:120]
+    omitted_comment = ", ".join(omitted_slots) if omitted_slots else "none"
+    return (
+        f"// WEN9 Open-Text Strict Synthesis: {norm_comment}\n"
+        f"// safely_omitted={omitted_comment}\n"
+        "序。\n"
+        f"{guitu_block}"
+        "构 OpenFrame : Type 0 曰\n"
+        f"{fields_src}。\n\n"
+        f"定 frameWeight : 数 曰 {nat_lit}。\n"
+        "境 (a b c : 数) (f : OpenFrame) 曰 {\n"
+        "  律 open_chain_invariant (h1 : a = b) (h2 : b = c) :\n"
+        "      (c 同于 a) ∧ (f.tag 同于 f.tag) 证 {\n"
+        "    立;\n"
+        "    推;\n"
+        "    自反;\n"
+        "  };\n"
+        "}\n"
+        "律 open_synthesis_root (a b c : 数) (f : OpenFrame) (h1 : a = b) (h2 : b = c) :\n"
+        "    (frameWeight 同于 frameWeight) ∧ ((c 同于 a) ∧ (f.tag 同于 f.tag)) 证 {\n"
+        "  立;\n"
+        "  自反;\n"
+        "  确 open_chain_invariant a b c f h1 h2;\n"
+        "};\n"
+    )
+
+
+@dataclass(frozen=True, slots=True)
+class OpenTextAnalysis:
+    """Result of analyzing and optionally synthesizing arbitrary Chinese/classical text."""
+
+    raw_text: str
+    normalized_text: str
+    idiom_drift_hits: tuple[str, ...]
+    unmapped_yet_hits: tuple[str, ...]
+    fw2_blocked: bool
+    fw2_hits: tuple[str, ...]
+    lean_anchors: tuple[str, ...]
+    partition: TriPartitionResult
+    refused_synthesis: bool
+    refusal_reasons: tuple[str, ...]
+    strict_wen_source: str | None
+    dual_kernel_receipt: DualKernelReceipt | None
+    overall_certification: str = OVERALL_CERTIFICATION
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "raw_text": self.raw_text,
+            "normalized_text": self.normalized_text,
+            "idiom_drift_hits": list(self.idiom_drift_hits),
+            "unmapped_yet_hits": list(self.unmapped_yet_hits),
+            "fw2_blocked": self.fw2_blocked,
+            "fw2_hits": list(self.fw2_hits),
+            "lean_anchors": list(self.lean_anchors),
+            "partition": self.partition.to_dict(),
+            "refused_synthesis": self.refused_synthesis,
+            "refusal_reasons": list(self.refusal_reasons),
+            "strict_wen_source": self.strict_wen_source,
+            "dual_kernel_receipt": (
+                self.dual_kernel_receipt.to_dict() if self.dual_kernel_receipt is not None else None
+            ),
+            "overall_certification": self.overall_certification,
+        }
+
+
+class OpenWenWorkbench:
+    """Interactive classical/Chinese -> ``(定|略|缺)`` -> ``探`` -> strict ``.wen`` workbench."""
+
+    def __init__(
+        self,
+        raw_text: str,
+        *,
+        situation: SituationModel | None = None,
+        situation_vars: Mapping[str, Sequence[Any]] | None = None,
+        initial_probes: Sequence[ProbeAnswer | str] = (),
+        guitu_stubs: Sequence[tuple[str, str]] = (),
+        basis_table: BasisTable | None = None,
+        verifier: DualKernelVerifier | None = None,
+    ) -> None:
+        if not isinstance(raw_text, str) or not raw_text.strip():
+            raise ValueError("OpenWenWorkbench requires non-empty text")
+        _reject_float_recursive(situation_vars or {}, "situation_vars")
+        self.raw_text: str = raw_text
+        self.normalized_text: str = normalize_classical_text(raw_text)
+        self.basis_table: BasisTable = basis_table if basis_table is not None else load_default_basis_table()
+        self.verifier: DualKernelVerifier | None = verifier
+        self.guitu_stubs: tuple[tuple[str, str], ...] = tuple((str(s), str(d)) for s, d in guitu_stubs)
+
+        parsed_probes = tuple(
+            p if isinstance(p, ProbeAnswer) else parse_probe_spec(p) for p in initial_probes
+        )
+        self.probes: list[ProbeAnswer] = []
+        self.expr: ComposedExpression = parse_wen_expression(
+            self.raw_text,
+            expr_id="open_workbench",
+            basis_table=self.basis_table,
+        )
+        self.situation_vars = situation_vars
+        self._auto_situation: bool = situation is None
+        self.situation: SituationModel = (
+            situation
+            if situation is not None
+            else _build_open_situation(self.expr, parsed_probes, situation_vars=situation_vars)
+        )
+        self.scope_guard: ScopeGuard = ScopeGuard(self.situation, self.expr.explicit_condition)
+        for slot in self.expr.omitted_candidates:
+            is_req = any(slot in cl.required_slots for cl in self.expr.clauses)
+            self.scope_guard.register_omission(slot, is_required_frame_slot=is_req)
+        self.current_partition: TriPartitionResult = analyze_tri_partition(
+            self.expr,
+            self.situation,
+            scope_guard=self.scope_guard,
+        )
+        if parsed_probes:
+            self.apply_probes(parsed_probes)
+
+    def apply_probes(self, probes: Sequence[ProbeAnswer | str]) -> GuidanceResolutionReport:
+        """Apply monotone ``探`` probe answers inside ``境``."""
+        converted = tuple(p if isinstance(p, ProbeAnswer) else parse_probe_spec(p) for p in probes)
+        if not converted:
+            raise ValueError("apply_probes requires at least one probe")
+        self.probes.extend(converted)
+        if self._auto_situation:
+            self.situation = _build_open_situation(
+                self.expr,
+                self.probes,
+                situation_vars=self.situation_vars,
+            )
+            self.scope_guard = ScopeGuard(self.situation, self.expr.explicit_condition)
+            for slot in self.expr.omitted_candidates:
+                is_req = any(slot in cl.required_slots for cl in self.expr.clauses)
+                self.scope_guard.register_omission(slot, is_required_frame_slot=is_req)
+        guidance_inputs = tuple(
+            p.to_guidance_input() for p in (self.probes if self._auto_situation else converted)
+        )
+        report = resolve_guidance(self.expr, self.situation, guidance_inputs, scope_guard=None)
+        if not report.monotone_narrowing_verified:
+            raise RuntimeError("Non-monotone guidance update in OpenWenWorkbench")
+
+        resolved_unmapped = {
+            p.mark_resolved_unmapped.removeprefix("unmapped_yet:")
+            for p in converted
+            if p.mark_resolved_unmapped
+        }
+        resolved_idioms = {
+            p.target_slot.removeprefix("idiom_drift:")
+            for p in converted
+            if p.calibrated_idiom_condition is not None
+        }
+        self.expr = ComposedExpression(
+            expr_id=self.expr.expr_id,
+            raw_text=self.expr.raw_text,
+            clauses=tuple(
+                ClauseSpec(
+                    clause_id=cl.clause_id,
+                    raw_text=cl.raw_text,
+                    condition=cl.condition,
+                    basis_glyphs=cl.basis_glyphs,
+                    required_slots=cl.required_slots,
+                    unmapped_tokens=tuple(t for t in cl.unmapped_tokens if t not in resolved_unmapped),
+                    idiom_drift_tokens=tuple(t for t in cl.idiom_drift_tokens if t not in resolved_idioms),
+                    fw2_normative_tokens=cl.fw2_normative_tokens,
+                    local_frame_condition=cl.local_frame_condition,
+                    joint_effect_condition=cl.joint_effect_condition,
+                )
+                for cl in self.expr.clauses
+            ),
+            composition_op=self.expr.composition_op,
+            omitted_candidates=self.expr.omitted_candidates,
+            explicit_condition=report.resolved_partition.composed_condition,
+        )
+        self.scope_guard.preserved_cond = report.resolved_partition.composed_condition
+        probed_slots = {p.target_slot for p in converted}
+        preserved_fields = set(report.resolved_partition.composed_condition.constrained_fields())
+        for slot in self.expr.omitted_candidates:
+            existing = self.scope_guard.records.get(slot)
+            if (
+                existing is not None
+                and existing.elevated_from is PartitionBucket.SAFELY_OMITTED
+                and slot not in probed_slots
+                and slot not in preserved_fields
+            ):
+                continue
+            is_req = any(slot in cl.required_slots for cl in self.expr.clauses)
+            self.scope_guard.register_omission(slot, is_required_frame_slot=is_req)
+        self.current_partition = analyze_tri_partition(
+            self.expr,
+            self.situation,
+            scope_guard=self.scope_guard,
+        )
+        return report
+
+    def shift_situation(self, new_situation: SituationModel) -> tuple[OmissionRecord, ...]:
+        """Execute ``σ -> σ'`` shift, elevating violated ``略`` slots into ``缺``."""
+        self._auto_situation = False
+        elevated = self.scope_guard.transition_situation(new_situation)
+        self.situation = new_situation
+        self.current_partition = analyze_tri_partition(
+            self.expr,
+            new_situation,
+            scope_guard=self.scope_guard,
+        )
+        return elevated
+
+    def build_analysis(
+        self,
+        *,
+        verify: bool = False,
+        max_alloc_bytes: int | None = None,
+    ) -> OpenTextAnalysis:
+        """Analyze tri-partition + FW2 gates and optionally synthesize & dual-kernel verify."""
+        fw2_blocked, fw2_hits, fw2_reason = detect_normative_or_reading_smuggling(
+            self.raw_text,
+            basis_table=self.basis_table,
+        )
+        idiom_hits = tuple(
+            tok for cl in self.expr.clauses for tok in cl.idiom_drift_tokens
+        )
+        unmapped_hits = tuple(
+            tok for cl in self.expr.clauses for tok in cl.unmapped_tokens
+        )
+        refusals: list[str] = []
+        if fw2_blocked:
+            refusals.append(fw2_reason)
+        if self.current_partition.needs_guidance:
+            slots = [i.slot_or_token for i in self.current_partition.needs_guidance]
+            refusals.append(f"Unresolved 缺 slots require 探 probe resolution: {slots}")
+
+        refused = bool(refusals)
+        strict_wen: str | None = None
+        receipt: DualKernelReceipt | None = None
+        if not refused:
+            strict_wen = _synthesize_open_wen_source(
+                raw_text=self.raw_text,
+                normalized_text=self.normalized_text,
+                partition=self.current_partition,
+                probes=self.probes,
+                guitu_stubs=self.guitu_stubs,
+            )
+            if verify:
+                receipt = verify_wen_dual_kernel(
+                    strict_wen,
+                    verifier=self.verifier,
+                    max_alloc_bytes=max_alloc_bytes,
+                )
+
+        return OpenTextAnalysis(
+            raw_text=self.raw_text,
+            normalized_text=self.normalized_text,
+            idiom_drift_hits=idiom_hits,
+            unmapped_yet_hits=unmapped_hits,
+            fw2_blocked=fw2_blocked,
+            fw2_hits=fw2_hits,
+            lean_anchors=(),
+            partition=self.current_partition,
+            refused_synthesis=refused,
+            refusal_reasons=tuple(refusals),
+            strict_wen_source=strict_wen,
+            dual_kernel_receipt=receipt,
+            overall_certification=OVERALL_CERTIFICATION,
+        )
+
+
+def analyze_open_text(
+    text: str,
+    *,
+    situation: SituationModel | None = None,
+    situation_vars: Mapping[str, Sequence[Any]] | None = None,
+    probes: Sequence[ProbeAnswer | str] = (),
+    guitu_stubs: Sequence[tuple[str, str]] = (),
+    verify: bool = False,
+    max_alloc_bytes: int | None = None,
+    verifier: DualKernelVerifier | None = None,
+) -> OpenTextAnalysis:
+    """One-shot entry point for open classical/Chinese -> ``探`` -> strict ``.wen`` synthesis."""
+    wb = OpenWenWorkbench(
+        text,
+        situation=situation,
+        situation_vars=situation_vars,
+        initial_probes=probes,
+        guitu_stubs=guitu_stubs,
+        verifier=verifier,
+    )
+    return wb.build_analysis(verify=verify, max_alloc_bytes=max_alloc_bytes)
+
+
 __all__ = [
     "DualKernelReceipt",
     "DualKernelVerifier",
@@ -1630,13 +2109,17 @@ __all__ = [
     "IdealWenRefinementSession",
     "IdealWenScenario",
     "LadderResult",
+    "OpenTextAnalysis",
+    "OpenWenWorkbench",
     "ProbeAnswer",
     "SafetyGateVerdict",
+    "analyze_open_text",
     "build_four_pillar_scenarios",
     "build_safety_boundary_scenarios",
     "detect_normative_or_reading_smuggling",
     "get_shared_dual_kernel_verifier",
     "lower_to_strict_wen",
+    "parse_probe_spec",
     "resolve_wasm_target_dir",
     "run_ideal_wen_ladder",
     "verify_wen_dual_kernel",

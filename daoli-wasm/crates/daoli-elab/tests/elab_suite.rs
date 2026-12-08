@@ -1412,3 +1412,111 @@ fn wen8_ideal_omission_b0_automation_and_open_locus() {
     .unwrap_err();
     assert_eq!(err_explicit_u.code(), "E-ELAB-UNKNOWN-IDENT");
 }
+
+#[test]
+fn wen9_wave2_dot_proj_eq_chain_guitu_and_budget() {
+    use daoli_elab::bundle::compile_and_verify_detailed_with_budget;
+    use daoli_kernel::KernelBudget;
+
+    // 1. Postfix dot-projection (`s.sub`, `(Pair.mk a b).fst`, chained `w.loop.sub`),
+    // implicit universes without `.{...}` on `数之归`/`List`, and stronger `推`/`化`
+    // (equality chains, reverse equalities, struct projection reduction, `congrArg`).
+    // Split checks to pinpoint exact theorem if anything fails
+    let cases = [
+        ("pred_list", r#"
+序。
+型 List (α : Type u) : Type u 曰 nil : List α、cons (hd : α) (tl : List α) : List α。
+定 pred (n : 数) : 数 曰 数之归 (函 (_ : 数) => 数) 零 (函 (k _ : 数) => k) n。
+定 singleList (n : 数) : List 数 曰 List.cons 数 n (List.nil 数)。
+律 ok (a : 数) : pred (继 a) 同于 a ∧ singleList a 同于 singleList a 证 { 立; 自反; 自反 };
+"#),
+        ("dot_proj", r#"
+序。
+构 Pair {A : Type u} {B : Type v} : Type (max u v) 曰 fst : A、snd : B。
+构 Loop : Type 0 曰 sub : 数、switched : 然否。
+构 Wrap : Type 0 曰 inner : Loop。
+境 (a b : 数) (s1 : Loop) (w : Wrap) 曰 {
+  律 dot_ok : (Pair.mk a b).fst 同于 a ∧ (w.inner.sub 同于 (Loop.sub w.inner) ∧ s1.sub 同于 Loop.sub s1) 证 { 立; 化; 立; 自反; 自反 };
+}
+"#),
+        ("c1_rev_fwd", "序。\n构 Loop : Type 0 曰 sub : 数、switched : 然否。\n境 (a b c : 数) 曰 { 律 c1 (h1 : a = b) (h2 : b = c) : c 同于 a 证 { 推 }; }\n"),
+        ("c2_rev_simp", "序。\n构 Loop : Type 0 曰 sub : 数、switched : 然否。\n境 (a b c : 数) 曰 { 律 c2 (h1 : a = b) (h2 : b = c) : c 同于 a 证 { 化 }; }\n"),
+        ("c3_congr_fwd", "序。\n境 (a b : 数) 曰 { 律 c3 (h : a = b) : 继 a 同于 继 b 证 { 推 }; }\n"),
+        ("c4_proj_simp", "序。\n构 Loop : Type 0 曰 sub : 数、switched : 然否。\n境 (s1 s2 : Loop) 曰 { 律 c4 (h : s1 = s2) : s1.sub 同于 s2.sub 证 { 化 }; }\n"),
+    ];
+    for (cname, csrc) in cases {
+        let _ = compile_and_verify_detailed_with_budget(csrc, None, false, None)
+            .unwrap_or_else(|e| panic!("case '{}' failed: {:?}", cname, e));
+    }
+
+    let src = r#"
+序。
+构 Pair {A : Type u} {B : Type v} : Type (max u v) 曰 fst : A、snd : B。
+构 Loop : Type 0 曰 sub : 数、switched : 然否。
+构 Wrap : Type 0 曰 inner : Loop。
+型 List (α : Type u) : Type u 曰 nil : List α、cons (hd : α) (tl : List α) : List α。
+
+定 pred (n : 数) : 数 曰 数之归 (函 (_ : 数) => 数) 零 (函 (k _ : 数) => k) n。
+定 singleList (n : 数) : List 数 曰 List.cons 数 n (List.nil 数)。
+
+境 (a b c : 数) (s1 s2 : Loop) (w : Wrap) 曰 {
+  律 pred_succ : pred (继 a) 同于 a 证 { 自反 };
+  律 list_nonempty : singleList a 同于 singleList a 证 { 自反 };
+  律 proj_mk_fst : (Pair.mk a b).fst 同于 a 证 { 化 };
+  律 chain_rev_fwd (h1 : a = b) (h2 : b = c) : c 同于 a 证 { 推 };
+  律 chain_rev_simp (h1 : a = b) (h2 : b = c) : c 同于 a 证 { 化 };
+  律 congr_succ_fwd (h : a = b) : 继 a 同于 继 b 证 { 推 };
+  律 congr_proj_simp (h : s1 = s2) : s1.sub 同于 s2.sub 证 { 化 };
+  律 nested_dot_refl : w.inner.sub 同于 (Loop.sub w.inner) 证 { 自反 };
+}
+"#;
+    daoli_goal::encode_goal_bundle(src).expect("daoli-goal encode_goal_bundle on WEN9 src");
+    let mut big_budget = KernelBudget::default();
+    big_budget.max_alloc_bytes = 64 * 1024 * 1024;
+    let cp = compile_and_verify_detailed_with_budget(src, None, true, Some(&big_budget))
+        .expect("WEN9 dot-proj + implicit univ + 推/化 should compile");
+    assert_eq!(cp.goal_origin, "daoli-goal");
+    assert_eq!(cp.max_alloc_bytes, 64 * 1024 * 1024);
+    assert!(cp.lean4.is_some());
+    kernel_replay(&cp);
+
+    // 2. Tiny budget fails cleanly with E-LIMIT:MEMORY_BUDGET
+    let mut tiny = KernelBudget::default();
+    tiny.max_alloc_bytes = 256;
+    let (tiny_err, _) =
+        compile_and_verify_detailed_with_budget(src, None, false, Some(&tiny)).unwrap_err();
+    assert_eq!(tiny_err.code(), "E-LIMIT:MEMORY_BUDGET");
+
+    // 3. First-class `归图` stub declaration in `daoli-elab` matching `daoli-goal`
+    let guitu_src = r#"
+序。
+归图 Hilbert : Type 0 曰 域桩("内积完备线性空间")。
+律 stub_ok (x : Hilbert) : x 同于 x 证 { 自反 };
+"#;
+    let gcp = compile_and_verify_detailed_with_budget(guitu_src, None, false, None)
+        .expect("归图 stub module should elaborate and verify with daoli-goal");
+    assert_eq!(gcp.goal_origin, "daoli-goal");
+    assert_eq!(gcp.omission_report.guitu_stubs.len(), 1);
+    assert_eq!(gcp.omission_report.guitu_stubs[0].symbol, "Hilbert");
+    assert_eq!(gcp.omission_report.guitu_stubs[0].stratum, "S1");
+    kernel_replay(&gcp);
+
+    // Negative `归图`: empty 域桩 summary rejected & non-ASCII symbol rejected
+    let (empty_desc_err, _) = compile_and_verify_detailed_with_budget(
+        "序。\n归图 BadStub : Type 0 曰 域桩(\"\")。",
+        None,
+        false,
+        None,
+    )
+    .unwrap_err();
+    assert!(empty_desc_err.detail().contains("E-GUITU-UNANCHORED"));
+
+    let (han_sym_err, _) = compile_and_verify_detailed_with_budget(
+        "序。\n归图 错桩 : Type 0 曰 域桩(\"x\")。",
+        None,
+        false,
+        None,
+    )
+    .unwrap_err();
+    assert!(han_sym_err.detail().contains("E-GUITU-MISSING"));
+}

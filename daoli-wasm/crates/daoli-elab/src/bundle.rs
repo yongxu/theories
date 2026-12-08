@@ -12,11 +12,39 @@ use daoli_kernel::{
 
 use crate::ast::{SDecl, SExpr, SModule, STactic};
 use crate::elab::{
-    elaborate_module_ext_detailed, ElabContext, OmissionReport,
+    elaborate_module_ext_detailed_with_budget, ElabContext, OmissionReport,
 };
 use crate::error::ElabError;
 use crate::surface::{parse_expr, parse_module};
 use crate::unify::{term_to_eterm, ElabState};
+
+pub const CEILING_MAX_STEPS: u64 = 200_000_000;
+pub const CEILING_MAX_LEVEL_BRANCHES: u64 = 16_777_216;
+pub const CEILING_MAX_TRAVERSALS: u64 = 2_000_000_000;
+pub const CEILING_MAX_ALLOC_BYTES: u64 = 128 * 1024 * 1024;
+pub const CEILING_MAX_DEPTH: u32 = 2_048;
+
+pub fn clamp_kernel_budget(opt: Option<&KernelBudget>) -> KernelBudget {
+    let mut b = KernelBudget::default();
+    if let Some(req) = opt {
+        if req.max_steps > 0 {
+            b.max_steps = req.max_steps.min(CEILING_MAX_STEPS);
+        }
+        if req.max_level_branches > 0 {
+            b.max_level_branches = req.max_level_branches.min(CEILING_MAX_LEVEL_BRANCHES);
+        }
+        if req.max_traversals > 0 {
+            b.max_traversals = req.max_traversals.min(CEILING_MAX_TRAVERSALS);
+        }
+        if req.max_alloc_bytes > 0 {
+            b.max_alloc_bytes = req.max_alloc_bytes.min(CEILING_MAX_ALLOC_BYTES);
+        }
+        if req.max_depth > 0 {
+            b.max_depth = req.max_depth.min(CEILING_MAX_DEPTH);
+        }
+    }
+    b
+}
 
 #[derive(Clone, Debug)]
 pub struct CompiledProof {
@@ -26,6 +54,8 @@ pub struct CompiledProof {
     pub dcert_bytes: Vec<u8>,
     pub goal_bytes: Vec<u8>,
     pub verified: VerifiedCert,
+    pub alloc_bytes: u64,
+    pub max_alloc_bytes: u64,
     pub lean4: Option<String>,
     /// Where the goal bundle came from: `"daoli-goal"` (independent statement decoder),
     /// `"caller"` (caller-supplied goal), or `"elaborated-statement"` (M5.3 syntax the
@@ -50,7 +80,18 @@ pub fn compile_and_verify_detailed(
     caller_goal_bytes: Option<&[u8]>,
     export_lean: bool,
 ) -> Result<CompiledProof, (ElabError, Option<OmissionReport>)> {
-    let mut budget = KernelBudget::default();
+    compile_and_verify_detailed_with_budget(source, caller_goal_bytes, export_lean, None)
+}
+
+/// Budget-configurable variant of [`compile_and_verify_detailed`] (clamped safely to frozen kernel ceilings).
+pub fn compile_and_verify_detailed_with_budget(
+    source: &str,
+    caller_goal_bytes: Option<&[u8]>,
+    export_lean: bool,
+    budget_opt: Option<&KernelBudget>,
+) -> Result<CompiledProof, (ElabError, Option<OmissionReport>)> {
+    let base_budget = clamp_kernel_budget(budget_opt);
+    let mut budget = base_budget.clone();
 
     let (dcert_bytes, goal_bytes, root_name, goal_origin, omission_report) =
         if let Some(goal_bytes) = caller_goal_bytes {
@@ -58,8 +99,14 @@ pub fn compile_and_verify_detailed(
             (c, g, n, "caller", rep)
         } else {
             let module = parse_module(source).map_err(|e| (e, None))?;
-            let m = elaborate_module_ext_detailed(&module, None, None, None)
-                .map_err(|(e, rep)| (e, Some(rep)))?;
+            let m = elaborate_module_ext_detailed_with_budget(
+                &module,
+                None,
+                None,
+                None,
+                Some(&base_budget),
+            )
+            .map_err(|(e, rep)| (e, Some(rep)))?;
             let root_id = m.root_id.ok_or_else(|| {
                 (
                     ElabError::MissingGoalRoot(String::from(
@@ -109,32 +156,38 @@ pub fn compile_and_verify_detailed(
             }
         };
 
-    finish_proof(
+    finish_proof_with_budget(
         dcert_bytes,
         goal_bytes,
         root_name,
         export_lean,
         goal_origin,
         omission_report,
+        Some(&base_budget),
     )
     .map_err(|e| (e, None))
 }
 
 /// Independent kernel replay (ZERO TCB expansion) + optional Lean 4 export.
-pub(crate) fn finish_proof(
+pub(crate) fn finish_proof_with_budget(
     dcert_bytes: Vec<u8>,
     goal_bytes: Vec<u8>,
     root_name: String,
     export_lean: bool,
     goal_origin: &'static str,
     omission_report: OmissionReport,
+    budget_opt: Option<&KernelBudget>,
 ) -> Result<CompiledProof, ElabError> {
-    let mut v_budget = KernelBudget::default();
+    let base_budget = clamp_kernel_budget(budget_opt);
+    let mut v_budget = base_budget.clone();
     let (verified, env) =
         verify_dcert_against_goal_bundle(&dcert_bytes, &goal_bytes, &mut v_budget)?;
+    let alloc_bytes = v_budget.alloc_bytes;
+    let max_alloc_bytes = v_budget.max_alloc_bytes;
 
     let lean4 = if export_lean && verified.root_eff.is_clean_s1() {
-        match export_env_to_lean4_with_budget(&env, verified.root_id, &mut v_budget) {
+        let mut e_budget = base_budget;
+        match export_env_to_lean4_with_budget(&env, verified.root_id, &mut e_budget) {
             Ok(code) => Some(code),
             Err(KernelError::OfferLeanAnchor | KernelError::TaintDrop) => None,
             Err(err) => return Err(err.into()),
@@ -150,6 +203,8 @@ pub(crate) fn finish_proof(
         dcert_bytes,
         goal_bytes,
         verified,
+        alloc_bytes,
+        max_alloc_bytes,
         lean4,
         goal_origin,
         omission_report,
@@ -206,7 +261,10 @@ fn tactics_use_m53(tacs: &[STactic]) -> bool {
 pub(crate) fn expr_uses_m53(e: &SExpr) -> bool {
     match e {
         SExpr::By(t) => tactics_use_m53(t),
-        SExpr::Pi { cod: b, .. } | SExpr::Lam { body: b, .. } | SExpr::Not(b) => expr_uses_m53(b),
+        SExpr::Pi { cod: b, .. }
+        | SExpr::Lam { body: b, .. }
+        | SExpr::Not(b)
+        | SExpr::Proj(b, _) => expr_uses_m53(b),
         SExpr::App(a, b)
         | SExpr::Eq(a, b)
         | SExpr::And(a, b)
@@ -270,11 +328,12 @@ fn compile_against_goal(
             .iter()
             .any(|d| matches!(d, SDecl::Def { .. }))
         {
-            let m = elaborate_module_ext_detailed(
+            let m = elaborate_module_ext_detailed_with_budget(
                 &module,
                 Some(&vocab_env),
                 Some(goal_bundle.root_id),
                 None,
+                Some(budget),
             )
             .map_err(|(e, rep)| (e, Some(rep)))?;
             let root_id = m.root_id.ok_or_else(|| {
@@ -402,6 +461,7 @@ fn compile_against_goal(
         omitted_implicit_binders: ectx.omitted_implicit_uses,
         scope_binders: 0,
         needs_guidance: Vec::new(),
+        guitu_stubs: Vec::new(),
     };
     rep.recompute_total();
 

@@ -1,0 +1,111 @@
+引 素序;
+
+-- 缝环简篇（WEN9 Wave 2 Showcase: Becoming.SeamLoop 闭环切换与不可分辨总线）
+-- 复用 `素序.wen`；零显式宇宙下标；以 `e.field` 投影、`境` 与 `eq_subst`/`归` 证闭环切换与安全保持。
+
+境 {U : Type u} (Agree : U 则 U 则 命) (PropU : U 则 命) 曰 {
+  律 agree_refutes_factorizing_cert (u1 u2 : U)
+      (hAgree : Agree u1 u2) (hYes : PropU u1) (hNo : 不 (PropU u2))
+      (cert : U 则 命) (hResp : 凡 (x y : U), Agree x y 则 cert x 则 cert y) :
+      ((凡 (u : U), cert u 则 PropU u) 则 不 (cert u1))
+      而 (((凡 (u : U), PropU u 则 cert u) 则 cert u2)
+      而 不 ((凡 (u : U), PropU u 则 cert u) 而 (凡 (u : U), cert u 则 PropU u))) 证 {
+    立;
+    入 hs hc;
+    确 hNo (hs u2 (hResp u1 u2 hAgree hc));
+    立;
+    入 hc;
+    确 hResp u1 u2 hAgree (hc u1 hYes);
+    入 hb;
+    确 hNo ((sndP hb) u2 (hResp u1 u2 hAgree ((fstP hb) u1 hYes)));
+  };
+}
+
+构 Plant (S : Type) : Type 曰
+  res : S 则 数、
+  drainStep : 数 则 S 则 S、
+  switchStep : S 则 S、
+  safeStep : S 则 S。
+
+构 LoopState (S : Type) (Obs : Type) : Type 曰
+  plant : S、
+  switched : 然否、
+  obs : Obs。
+
+定 boolCond {A : Type} (b : 然否) (fCase tCase : A) : A 曰
+  然否之归 (函 (_ : 然否) => A) fCase tCase b。
+
+境 {S : Type} {Obs : Type} (P : Plant S) (readObs : S 则 Obs) (refutes : Obs 则 然否) 曰 {
+  定 loopStep (k : 数) (st : LoopState S Obs) : LoopState S Obs 曰
+    boolCond st.switched
+      (boolCond (refutes st.obs)
+        (@LoopState.mk S Obs (P.drainStep k st.plant) 否 (readObs (P.drainStep k st.plant)))
+        (@LoopState.mk S Obs (P.switchStep st.plant) 然 (readObs (P.switchStep st.plant))))
+      (@LoopState.mk S Obs (P.safeStep st.plant) 然 (readObs (P.safeStep st.plant)))。
+
+  定 loopOrbit (s0 : S) (t : 数) : LoopState S Obs 曰
+    数之归 (函 (_ : 数) => LoopState S Obs)
+      (@LoopState.mk S Obs s0 否 (readObs s0))
+      (函 (k : 数) (st : LoopState S Obs) => loopStep P readObs refutes k st)
+      t。
+
+  律 loopStep_post_safe (k floor : 数) (st : LoopState S Obs)
+      (hSafePres : 凡 (s : S), Le floor (P.res s) 则 Le floor (P.res (P.safeStep s)))
+      (hSw : st.switched 同于 然) (hFl : Le floor (P.res st.plant)) :
+      (loopStep P readObs refutes k st).switched 同于 然 ∧ Le floor (P.res (loopStep P readObs refutes k st).plant) 证 {
+    确 @eq_subst 然否 (函 b =>
+      (boolCond b
+        (boolCond (refutes st.obs)
+          (@LoopState.mk S Obs (P.drainStep k st.plant) 否 (readObs (P.drainStep k st.plant)))
+          (@LoopState.mk S Obs (P.switchStep st.plant) 然 (readObs (P.switchStep st.plant))))
+        (@LoopState.mk S Obs (P.safeStep st.plant) 然 (readObs (P.safeStep st.plant)))).switched 同于 然 ∧
+      Le floor (P.res (boolCond b
+        (boolCond (refutes st.obs)
+          (@LoopState.mk S Obs (P.drainStep k st.plant) 否 (readObs (P.drainStep k st.plant)))
+          (@LoopState.mk S Obs (P.switchStep st.plant) 然 (readObs (P.switchStep st.plant))))
+        (@LoopState.mk S Obs (P.safeStep st.plant) 然 (readObs (P.safeStep st.plant)))).plant))
+      然 st.switched (eq_symm hSw) ⟨自同 然, hSafePres st.plant hFl⟩;
+  };
+
+  律 loopOrbit_post_safe (s0 : S) (floor t0 : 数)
+      (hSafePres : 凡 (s : S), Le floor (P.res s) 则 Le floor (P.res (P.safeStep s)))
+      (hSw : (loopOrbit P readObs refutes s0 t0).switched 同于 然)
+      (hFloor : Le floor (P.res (loopOrbit P readObs refutes s0 t0).plant)) (d : 数) :
+      (loopOrbit P readObs refutes s0 (加 t0 d)).switched 同于 然 ∧
+      Le floor (P.res (loopOrbit P readObs refutes s0 (加 t0 d)).plant) 证 {
+    归 d;
+    · 确 eq_subst (函 z => (loopOrbit P readObs refutes s0 z).switched 同于 然 ∧ Le floor (P.res (loopOrbit P readObs refutes s0 z).plant))
+        (eq_symm (da_zero t0)) ⟨hSw, hFloor⟩;
+    · 拆 ih 曰 ⟨hSwD, hFlD⟩;
+      确 eq_subst (函 z => (loopOrbit P readObs refutes s0 z).switched 同于 然 ∧ Le floor (P.res (loopOrbit P readObs refutes s0 z).plant))
+        (eq_symm (da_succ t0 d))
+        (loopStep_post_safe P readObs refutes (加 t0 d) floor (loopOrbit P readObs refutes s0 (加 t0 d)) hSafePres hSwD hFlD);
+  };
+}
+
+律 SeamLoop_ideal_all {U : Type u} {S : Type} {Obs : Type}
+    (Agree : U 则 U 则 命) (PropU : U 则 命) (u1 u2 : U) (cert : U 则 命)
+    (P : Plant S) (readObs : S 则 Obs) (refutes : Obs 则 然否)
+    (k floor t0 d : 数) (s0 : S) (st : LoopState S Obs) :
+    (Agree u1 u2 则 PropU u1 则 不 (PropU u2) 则 (凡 (x y : U), Agree x y 则 cert x 则 cert y) 则
+      ((凡 (u : U), cert u 则 PropU u) 则 不 (cert u1))
+      而 (((凡 (u : U), PropU u 则 cert u) 则 cert u2)
+      而 不 ((凡 (u : U), PropU u 则 cert u) 而 (凡 (u : U), cert u 则 PropU u))))
+    ∧ (((凡 (s : S), Le floor (P.res s) 则 Le floor (P.res (P.safeStep s))) 则
+        st.switched 同于 然 则 Le floor (P.res st.plant) 则
+        (loopStep P readObs refutes k st).switched 同于 然 ∧
+        Le floor (P.res (loopStep P readObs refutes k st).plant))
+    ∧ ((凡 (s : S), Le floor (P.res s) 则 Le floor (P.res (P.safeStep s))) 则
+        (loopOrbit P readObs refutes s0 t0).switched 同于 然 则
+        Le floor (P.res (loopOrbit P readObs refutes s0 t0).plant) 则
+        (loopOrbit P readObs refutes s0 (加 t0 d)).switched 同于 然 ∧
+        Le floor (P.res (loopOrbit P readObs refutes s0 (加 t0 d)).plant))) 证 {
+  立;
+  入 ha hy hn hr;
+  确 agree_refutes_factorizing_cert Agree PropU u1 u2 ha hy hn cert hr;
+  立;
+  入 hs hsw hfl;
+  确 loopStep_post_safe P readObs refutes k floor st hs hsw hfl;
+  入 hs hsw hfl;
+  确 loopOrbit_post_safe P readObs refutes s0 floor t0 hs hsw hfl d;
+};

@@ -27,6 +27,8 @@
 git clone https://github.com/yongxu/theories.git
 cd theories
 python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed
+python3 -B tools/daoli.py guitu --check
+python3 -B tools/daoli.py wen-refine --text "抓则稳" --probe grasped_object=handrail --probe motion_freedom=blocked --verify
 # 然后按 60 分钟审计指南逐项运行：
 #   theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md
 # 或一键运行非 Lean 自动化干跑预演：

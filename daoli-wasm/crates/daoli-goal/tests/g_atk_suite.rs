@@ -902,3 +902,25 @@ fn wen8_goal_showcase_essays_compile() {
     }
     assert!(errs.is_empty(), "daoli-goal failures: {:?}", errs);
 }
+
+#[test]
+fn wen9_goal_dot_proj_and_guitu_parity() {
+    use daoli_goal::USER_ID_FLOOR;
+
+    let src = r#"
+序。
+构 Loop : Type 0 曰 sub : 数、switched : 然否。
+构 Wrap : Type 0 曰 inner : Loop。
+定 pred (n : 数) : 数 曰 数之归 (函 (_ : 数) => 数) 零 (函 (k _ : 数) => k) n。
+归图 Hilbert : Type 0 曰 域桩("内积完备线性空间")。
+境 (s : Loop) (w : Wrap) (x : Hilbert) 曰 {
+  律 goal_dot : s.sub 同于 (Loop.sub s) 证 { 自反 };
+  律 goal_nested : w.inner.sub 同于 (Loop.sub w.inner) 证 { 自反 };
+  律 goal_paren : (Wrap.mk s).inner.switched 同于 s.switched 证 { 自反 };
+  律 goal_guitu : x 同于 x 证 { 自反 };
+}
+"#;
+    let bytes = encode_goal_bundle(src).expect("WEN9 dot-proj + 归图 goal bundle");
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= USER_ID_FLOOR);
+}

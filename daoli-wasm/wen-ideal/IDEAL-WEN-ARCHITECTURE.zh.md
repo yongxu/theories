@@ -137,4 +137,17 @@ EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O daoli-wasm/wen-ideal/verify
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/research.py links --paths daoli-wasm/wen-ideal/IDEAL-WEN-ARCHITECTURE.zh.md
 ```
 
-完整校验逻辑见 [verify_open_growth.py](verify_open_growth.py)。
+* 第 5 轮：`OP 5`/`OP 6` 自检与 Wave 2 完结锚点见 [verify_open_growth.py](verify_open_growth.py) 与 [verify_ideal_essays.py](verify_ideal_essays.py)。
+
+---
+
+## WEN9 Wave 2 完结收口（2026-12-09 已落地）
+
+在保持冻结内核 [daoli_kernel_wasm.wasm](../web/dist/daoli_kernel_wasm.wasm)（`178,251 B`，SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`）**零字节修改**的前提下，Wave 2 全部 6 项收口已实证合入：
+
+1. **零 TCB 详尽器语法与自动推演升级（`daoli-elab` + `daoli-goal`）：** 支持记录后缀投影 `e.field`、递归子与构造子免 `.{...}` 隐式宇宙泛化、以及更强的 `推` / `化`（等式链与逆等式、`congrArg` 全等提升、记录投影归约）。
+2. **`6/6` 零噪声示范篇章实证通过 Lean 4.30（`0` 公理）：** 新增第 6 篇 [缝环简篇.wen](篇章/缝环简篇.wen) 与 0 公理等价桥 [SeamLoopIdealEquiv.lean](../wen-equivalence/WenIdealEquiv/SeamLoopIdealEquiv.lean)，`verify_ideal_essays.py` 经双核重放及实机 Lean `v4.30.0-rc2`（`-DwarningAsError=true`）全数 `6/6` 通过。
+3. **安全突破 `16 MiB` 单束上限（`op 5` / `op 6`，最高 `128 MiB`）：** 在 `daoli-elab` / `daoli-elab-wasm`、Python 双核桥与 Node 检验套中打通可配置 `KernelBudget`；[test_wen9_budget_and_guitu.mjs](../tests/test_wen9_budget_and_guitu.mjs) 实测 `36,587,095 B`（`> 32 MiB`）多模块包在默认 `op 1` 触发 `E-LIMIT`，并在 `64 MiB` `op 5` + `op 6` 下与 `wen-kernel.wasm` 及冻结内核字节一致导出（`215,110 B`）。
+4. **开放经典／自然中文交互工作台（`tools/daoli.py wen-refine`）：** 扩充繁体→简体正则化（严格保持 `如` 不改写）与古典惯用偏移词表（如 `无为`、`万物`、`因果`、`缘起` 等），支持任意文本 → `(定 | 略 | 缺)` 三分 → 多轮 `探` 交互消解 → 动态生成严格 `.wen` 并通过双核实时校验（`S3`/`U` 坚守 `lean_anchors = []` 与 `NEVER_CERTIFIED_BY_FINITE_LOGS`）。
+5. **Wall-3 之外 `归图` 注册表与反模型（`spec/guitu_registry.json` + `tools/daoli.py guitu`）：** 注册 `OperationalSpace` KL-DPI、`QuantumOperatorLayer` Kraus、`StatisticalLearningBounds` NTK、`CatClosure` SheafGluing、`Physics` EntropyProduction、`MMB` ExpressiveMinimality 6 个宿主域（全部核对在盘 Lean 定理锚点、显式公理清单、可执行精确有理数反模型及双核 WASM 存根编译）。
+
