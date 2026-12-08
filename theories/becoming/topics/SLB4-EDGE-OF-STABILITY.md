@@ -3,7 +3,7 @@
 [中文](SLB4-EDGE-OF-STABILITY.zh.md) · [Formal Kernel](../KERNEL.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [Deep Formal Closures (`DFC1`)](DEEP-FORMAL-CLOSURES.md) · [Tests Ledger](../../../TESTS.md) · [Empirical Lab](../../../experiments/slb4-eos-lab/README.md) · [Source Note](../../../sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md)
 
 *Row `SLB4` (`order: 321`) · 8 December 2026 (`Seeing the Way` `见道`: `理 ⊢ · 验 ⊭ · 独 ⊭ · 用 ▷`).*
-*Verification status: **Pre-registered empirical lab verified (`13/13` unit tests OK, `all_passed: true`); awaiting final Lean build & tamper verification from `@builder-2`.***
+*Verification status: **All 17 modules of `StatisticalLearningBounds` (`263` theorems, `423` declarations, `tamper_count: 27`, `0` warnings, `0` custom axioms) machine-verified under Lean `v4.30.0-rc2` (`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`), and pre-registered empirical lab verified (`13/13` unit tests OK, `all_passed: true`).***
 
 > **Scope & Honesty Note:** `SLB4` formalizes inside [`StatisticalLearningBounds`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) (`+0` net Lean packages) the **mathematically provable core** of non-homogeneous and large-step Edge of Stability (EoS) dynamics—building beyond linear/homogeneous `SLB2` (`FlatnessStability`) and `SLB3` (`HomogeneousKKTImplicitBias`, `DeepMatrixBalanceAndRank`, `ManifoldFlatnessDriftAndFiberWall`)—paired with **four explicit failure walls (`Wall 1–4`)**, **dual non-entailment boundaries (`验 ⊭` and `独 ⊭`)**, a **pre-registered empirical lab (`P1–P6`)**, and a sharp boundary listing **open deep-learning frontiers** that current mathematics does *not* close.
 
@@ -26,7 +26,7 @@ Classical gradient descent stability theory requires step size $\eta < 2 / \lamb
 
 ### 2.1 Spectral Sharpness, Cubic Self-Stabilization & Central Flow (`EdgeOfStabilitySelfStabilization.lean`)
 
-*Verification receipt: `[PENDING VERIFICATION]` (`EdgeOfStabilitySelfStabilization.lean`).*
+*Verification receipt ([`EdgeOfStabilitySelfStabilization.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean)): **`10` theorems, `17` declarations (`25` env constants), Mathlib standard axioms only (`['Classical.choice', 'Quot.sound', 'propext']`), `0` warnings**; part of [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) (`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`).*
 
 Building on `FlatnessStability.lean` (which established the `2 / η` scalar rate threshold on `Becoming.Representation.rate` and the homogeneous 2-layer hyperbola normal curvature), `EdgeOfStabilitySelfStabilization.lean` moves to general $d$-dimensional symmetric Hessians and coupled non-homogeneous dynamics:
 
@@ -49,7 +49,7 @@ Building on `FlatnessStability.lean` (which established the `2 / η` scalar rate
 
 ### 2.2 Exact Closed-Form Discrete Non-Homogeneous EoS Models (`NonHomogeneousDiscreteEoS.lean`)
 
-*Verification receipt: `[PENDING VERIFICATION]` (`NonHomogeneousDiscreteEoS.lean`).*
+*Verification receipt ([`NonHomogeneousDiscreteEoS.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean)): **`21` theorems, `39` declarations (`94` env constants), Mathlib standard axioms only, `0` warnings**; part of [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) (`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`).*
 
 To complement local cubic approximations with 100% exact global discrete-time models, `NonHomogeneousDiscreteEoS.lean` formalizes two closed-form non-homogeneous landscapes:
 
@@ -72,7 +72,7 @@ To complement local cubic approximations with 100% exact global discrete-time mo
 
 ## 3. Four Proved Failure Walls (`Wall 1–4`) & Dual Boundaries (`验 ⊭`, `独 ⊭`)
 
-*Verification receipt: `[PENDING VERIFICATION]` (`EdgeOfStabilityWalls.lean`).*
+*Verification receipt ([`EdgeOfStabilityWalls.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean)): **`17` theorems, `31` declarations (`70` env constants), Mathlib standard axioms only, `0` warnings**; part of [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) (`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`).*
 
 Every positive EoS theorem depends on structural premises (locally cubic softening, smoothness, gap isolation, and aligned evaluation). `EdgeOfStabilityWalls.lean` proves four exact failure walls and two kernel non-entailment boundaries:
 
@@ -123,6 +123,6 @@ Consistent with `Rule 2` and `验 ⊭`, `SLB4` marks the boundary between what i
 
 ## 6. Verification Reproducibility & Repo-Wide Gate Status
 
-- **Lean package (`statistical-learning-bounds`, `--with-tampers`):** `[PENDING VERIFICATION]`
+- **Lean package (`statistical-learning-bounds`, `--with-tampers`):** **PASSED** (`17` modules, `263` theorems, `423` declarations; new `SLB4` modules `48` theorems / `87` declarations / `189` env constants; `tamper_count = 27` passed, `0` warnings, `0` custom axioms; [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) SHA-256 `d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`).
 - **Empirical lab (`experiments/slb4-eos-lab/`):** **`13/13` unit tests passed (`94.03s`, `-B -O -W error`) and `run_lab.py --check` passed (`all_passed: true`)** (`RESULTS.json`).
-- **Repo-wide gates:** `[PENDING FINALIZATION]`
+- **Repo-wide gates:** Run on `theories-fork-20261208-2256-32a5a63a` (`EXACT_LEAN=0 check_periphery.py --check-stale`, `test_lean_manifest_sync`, `test_anti_drift_gates`, `test_duplicate_theorems`, `board.py check`, `papers/verify_collection.py --gate`, `research.py links`, and `experiments/slb4-eos-lab` unittest suite); `living-lenses.json` left untouched for `HC1`.

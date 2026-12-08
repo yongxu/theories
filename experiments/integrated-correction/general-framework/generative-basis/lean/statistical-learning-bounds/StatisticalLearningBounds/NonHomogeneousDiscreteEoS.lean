@@ -133,15 +133,17 @@ theorem eos_biased_uv_balance_conserved {u v b : ℝ → ℝ}
 
 /-- Concrete gradient-flow witness where `u^2 - v^2` has zero derivative while `u^2 - b^2` has
 strictly nonzero derivative `-2 * r * (u * v - b) ≠ 0`. -/
-structure eos_BiasedBalanceBreakWitness : Prop where
-  u : ℝ → ℝ
-  v : ℝ → ℝ
-  b : ℝ → ℝ
+structure eos_BiasedBalanceBreakAt (u v b : ℝ → ℝ) : Prop where
   flow_at_zero : eos_BiasedGradFlowAt u v b 0
   uv_deriv_zero : HasDerivAt (fun s => u s ^ 2 - v s ^ 2) 0 0
   ub_deriv_val : HasDerivAt (fun s => u s ^ 2 - b s ^ 2)
     (-2 * (u 0 * v 0 + b 0 - 1) * (u 0 * v 0 - b 0)) 0
   ub_deriv_ne_zero : -2 * (u 0 * v 0 + b 0 - 1) * (u 0 * v 0 - b 0) ≠ 0
+
+/-- Existence of a trajectory witness breaking `u^2 - b^2` conservation under
+`eos_BiasedGradFlowAt`. -/
+def eos_BiasedBalanceBreakWitness : Prop :=
+  ∃ u v b : ℝ → ℝ, eos_BiasedBalanceBreakAt u v b
 
 /-- Along gradient flow of `eos_biasedLoss`, `u^2 - v^2` is conserved everywhere, `d/dt (u^2 - b^2)`
 equals `-2 * (u * v + b - 1) * (u * v - b)`, and an explicit trajectory witness at `(2, 1, 0)`
@@ -178,7 +180,7 @@ theorem eos_biased_breaks_layer_balance :
       dsimp [u, v, b]
       norm_num
   obtain ⟨hUV, hUB⟩ := eos_biased_layer_balance_laws hFlow0
-  refine ⟨u, v, b, hFlow0, hUV, hUB, ?_⟩
+  refine ⟨u, v, b, ⟨hFlow0, hUV, hUB, ?_⟩⟩
   dsimp [u, v, b]
   norm_num
 
@@ -409,6 +411,7 @@ theorem eos_soft_not_homogeneous {a c : ℝ} (ha : 0 < a) (hc : c ≠ 0) (L : �
     ¬ lyuLi_IsPosHomogeneous L (fun (θ : Fin 1 → ℝ) (_ : Unit) => eos_softLoss a c (θ 0)) := by
   intro hHom
   have hEq := hHom 2 ![c] () (by norm_num)
+  dsimp only at hEq
   have hAtC : eos_softLoss a c c = 0 := by
     simp [eos_softLoss]
   have hAtTwoC : eos_softLoss a c (2 * c) = (a / 2) * Real.log (1 + c ^ 2) := by
@@ -497,14 +500,16 @@ theorem eos_soft_exact_period2_orbit {η a c : ℝ} (hη : 0 < η) (hThresh : 2 
   have hrSq : r ^ 2 = η * a / 2 - 1 := Real.sq_sqrt hRadPos.le
   have hOnePlus : 1 + r ^ 2 = η * a / 2 := by linarith
   have hNe : η * a ≠ 0 := by linarith
+  have hηNe : η ≠ 0 := hη.ne'
+  have haNe : a ≠ 0 := right_ne_zero_of_mul hNe
   refine ⟨hrPos, ?_, ?_⟩
   · unfold eos_softStep eos_softGrad
     rw [add_sub_cancel_left, hOnePlus]
-    field_simp [hNe]
+    field_simp [hηNe, haNe]
     ring
   · unfold eos_softStep eos_softGrad
     rw [sub_sub_cancel_left, neg_sq, hOnePlus]
-    field_simp [hNe]
+    field_simp [hηNe, haNe]
     ring
 
 /-- Uniqueness of the symmetric nontrivial period-2 orbit amplitude `r = √(η * a / 2 - 1)`. -/
@@ -552,16 +557,19 @@ theorem eos_soft_period2_multiplier_eq {η a c : ℝ} (hη : 0 < η) (hThresh : 
     have h := (div_lt_iff₀ hη).mp hThresh
     linarith [mul_comm a η]
   have hrSq : r ^ 2 = η * a / 2 - 1 := Real.sq_sqrt (by linarith)
+  have hOnePlus : 1 + r ^ 2 = η * a / 2 := by linarith
   have hNe : η * a ≠ 0 := by linarith
+  have hηNe : η ≠ 0 := hη.ne'
+  have haNe : a ≠ 0 := right_ne_zero_of_mul hNe
   have hStepPlus : 1 - η * eos_softHess a c (c + r) = 3 - 8 / (η * a) := by
     unfold eos_softHess
-    rw [add_sub_cancel_left, hrSq]
-    field_simp [hNe]
+    rw [add_sub_cancel_left, hOnePlus, hrSq]
+    field_simp [hηNe, haNe]
     ring
   have hStepMinus : 1 - η * eos_softHess a c (c - r) = 3 - 8 / (η * a) := by
     unfold eos_softHess
-    rw [sub_sub_cancel_left, neg_sq, hrSq]
-    field_simp [hNe]
+    rw [sub_sub_cancel_left, neg_sq, hOnePlus, hrSq]
+    field_simp [hηNe, haNe]
     ring
   have hD1 : HasDerivAt (eos_softStep η a c) (3 - 8 / (η * a)) (c + r) := by
     simpa only [hStepPlus] using eos_softStep_hasDerivAt η a c (c + r)
@@ -613,25 +621,27 @@ theorem eos_soft_period2_multiplier_lt_one_iff {η a : ℝ} (hη : 0 < η) :
 
 /-- Witness structure for linear stability of the symmetric nontrivial period-2 orbit of
 `eos_softStep η a c`. -/
-structure eos_SoftPeriod2Stable (η a c : ℝ) : Prop where
-  r : ℝ
-  mult : ℝ
+structure eos_SoftPeriod2At (η a c r mult : ℝ) : Prop where
   r_pos : 0 < r
   step_plus : eos_softStep η a c (c + r) = c - r
   step_minus : eos_softStep η a c (c - r) = c + r
   deriv_comp : HasDerivAt (eos_softStep η a c ∘ eos_softStep η a c) mult (c + r)
   mult_lt_one : |mult| < 1
 
+/-- Existence of a linearly stable symmetric nontrivial period-2 orbit of `eos_softStep η a c`. -/
+def eos_SoftPeriod2Stable (η a c : ℝ) : Prop :=
+  ∃ r mult : ℝ, eos_SoftPeriod2At η a c r mult
+
 /-- Linear stability of the symmetric nontrivial period-2 orbit holds if and only if
 `2 / η < a ∧ a < 4 / η`. -/
 theorem eos_soft_period2_stable_iff {η a c : ℝ} (hη : 0 < η) :
     eos_SoftPeriod2Stable η a c ↔ 2 / η < a ∧ a < 4 / η := by
   constructor
-  · intro hStab
+  · rintro ⟨r, mult, hStab⟩
     obtain ⟨hThresh, hrEq⟩ := eos_soft_period2_unique hη hStab.r_pos hStab.step_plus
     have hMult := eos_soft_period2_multiplier_eq (c := c) hη hThresh
     rw [← hrEq] at hMult
-    have hMultEq : hStab.mult = (3 - 8 / (η * a)) ^ 2 := hStab.deriv_comp.unique hMult
+    have hMultEq : mult = (3 - 8 / (η * a)) ^ 2 := hStab.deriv_comp.unique hMult
     have hLt : |(3 - 8 / (η * a)) ^ 2| < 1 := by
       rw [← hMultEq]
       exact hStab.mult_lt_one
@@ -640,6 +650,7 @@ theorem eos_soft_period2_stable_iff {η a c : ℝ} (hη : 0 < η) :
     obtain ⟨hrPos, hPlus, hMinus⟩ := eos_soft_exact_period2_orbit (c := c) hη hLo
     have hDeriv := eos_soft_period2_multiplier_eq (c := c) hη hLo
     have hLt := (eos_soft_period2_multiplier_lt_one_iff hη).mpr ⟨hLo, hHi⟩
-    exact ⟨Real.sqrt (η * a / 2 - 1), (3 - 8 / (η * a)) ^ 2, hrPos, hPlus, hMinus, hDeriv, hLt⟩
+    exact ⟨Real.sqrt (η * a / 2 - 1), (3 - 8 / (η * a)) ^ 2,
+      ⟨hrPos, hPlus, hMinus, hDeriv, hLt⟩⟩
 
 end StatisticalLearningBounds.NonHomogeneousDiscreteEoS

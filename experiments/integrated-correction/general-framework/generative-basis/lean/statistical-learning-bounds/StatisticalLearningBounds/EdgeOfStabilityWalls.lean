@@ -192,7 +192,7 @@ theorem eos_relu_not_differentiableAt_zero :
   have hSeqPlusWithin :
       Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) Filter.atTop (𝓝[≠] (0 : ℝ)) :=
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hSeqPlusZero
-      (Filter.Eventually.of_forall fun n => by positivity)
+      (Filter.Eventually.of_forall fun n => ne_of_gt (by positivity))
   have hSeqMinusZero : Filter.Tendsto (fun n : ℕ => -((n : ℝ) + 1)⁻¹) Filter.atTop (𝓝 (0 : ℝ)) := by
     simpa using hSeqPlusZero.neg
   have hSeqMinusWithin :
@@ -229,7 +229,7 @@ theorem eos_biasedReluLoss_not_differentiableAt_zero :
   have hSeqPlusWithin :
       Filter.Tendsto (fun n : ℕ => ((n : ℝ) + 1)⁻¹) Filter.atTop (𝓝[≠] (0 : ℝ)) :=
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ hSeqPlusZero
-      (Filter.Eventually.of_forall fun n => by positivity)
+      (Filter.Eventually.of_forall fun n => ne_of_gt (by positivity))
   have hSeqMinusZero : Filter.Tendsto (fun n : ℕ => -((n : ℝ) + 1)⁻¹) Filter.atTop (𝓝 (0 : ℝ)) := by
     simpa using hSeqPlusZero.neg
   have hSeqMinusWithin :
@@ -425,7 +425,9 @@ theorem eos_prefix_twin_cannot_certify_asymptotic_wall (N : ℕ) :
   have hSplit : FiberSplit (eos_prefixObs N) eos_trajBounded :=
     ⟨fun _ => 0, eos_prefixTwin N, hAgree, hBounded, hUnbounded⟩
   exact ⟨hSplit, fiberSplit_refutes_reads_off hSplit,
-    fun cert hClosed => (agree_refutes_closed_cert hAgree hBounded hUnbounded cert hClosed).2.2⟩
+    fun cert hClosed =>
+      (agree_refutes_closed_cert (Agree := fun x y => eos_prefixObs N x = eos_prefixObs N y)
+        hAgree hBounded hUnbounded cert hClosed).2.2⟩
 
 /-- Purely dynamical EoS flatness predicate `(η, S) ↦ 0 < η ∧ S < 2 / η`, lifted to ignore an
 evaluative choice `v : V`. -/
@@ -493,7 +495,7 @@ theorem eos_slb4_synthesis : eos_SLB4Synthesis where
   central_flow_eq_proj := fun η g gS hgS =>
     (eos_central_flow_effective_drift η g gS hgS).1
   biased_not_homog := eos_biased_not_homogeneous
-  biased_breaks_balance := eos_biased_breaks_layer_balance
+  biased_breaks_balance := eos_biased_breaks_layer_balance.2.2
   soft_period2_stable := fun hη => eos_soft_period2_stable_iff hη
   wall1_hard_blowup := fun hη hSharp hγ hxNe K =>
     (eos_hardening_cubic_blowup_wall hη hSharp hγ).2.2 hxNe K

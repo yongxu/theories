@@ -3,7 +3,7 @@
 [English](SLB4-EDGE-OF-STABILITY.md) · [形式内核](../KERNEL.zh.md) · [08-METHOD §8](../chapters/08-METHOD.md#known-results) · [深度形式化闭合（`DFC1`）](DEEP-FORMAL-CLOSURES.zh.md) · [检验总账](../../../TESTS.md) · [实证实验台](../../../experiments/slb4-eos-lab/README.md) · [原始提问](../../../sources/15-codex-theory-conversations/2026-12-08-slb4-nonhomogeneous-edge-of-stability.md)
 
 *看板条目 `SLB4`（`order: 321`）· 2026 年 12 月 8 日（`Seeing the Way / 见道`：`理 ⊢ · 验 ⊭ · 独 ⊭ · 用 ▷`）。*
-*核验状态：**预注册实证实验台已通过核验（`13/13` 单元测试通过，`all_passed: true`）；等待 `@builder-2` 完成 Lean 全包编译与篡改测试核验。***
+*核验状态：**`StatisticalLearningBounds` 全包 `17` 个模块（`263` 条定理、`423` 条声明、`tamper_count: 27`、`0` 警告、`0` 自定义公理）已在 Lean `v4.30.0-rc2` 下机器核验通过（`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`），且预注册实证实验台已通过核验（`13/13` 单元测试通过，`all_passed: true`）。***
 
 > **范围与诚实声明：** `SLB4` 在既有包 [`StatisticalLearningBounds`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) 内（净新增 Lean 包 `+0`）闭合当前数学界可严格证明的非齐次与大步长 **稳定边缘（Edge of Stability, EoS）** 核心机制——承接并超越线性/齐次前提下的 `SLB2`（`FlatnessStability`）与 `SLB3`（`HomogeneousKKTImplicitBias`、`DeepMatrixBalanceAndRank`、`ManifoldFlatnessDriftAndFiberWall`）——同时配套 **四堵形式化反例壁垒（`Wall 1–4`）**、**双非蕴涵边界（`验 ⊭` 与 `独 ⊭`）**、**预注册实证实验台（`P1–P6`）**，并明确标出当前数学尚未闭合的 **深度学习开放前沿**。
 
@@ -26,7 +26,7 @@
 
 ### 2.1 谱锐度、局部三次自稳定与 Central Flow（`EdgeOfStabilitySelfStabilization.lean`）
 
-*核验回执：`[PENDING VERIFICATION]`（`EdgeOfStabilitySelfStabilization.lean`）。*
+*核验回执（[`EdgeOfStabilitySelfStabilization.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilitySelfStabilization.lean)）：**`10` 条定理、`17` 条声明（`25` 个环境常量），仅 Mathlib 标准公理（`['Classical.choice', 'Quot.sound', 'propext']`），`0` 警告**；归档于 [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json)（`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`）。*
 
 承接 `FlatnessStability.lean`（基于 `Becoming.Representation.rate` 证出 $2/\eta$ 线性标量阈值及双层双曲流形法向曲率），`EdgeOfStabilitySelfStabilization.lean` 将理论推进到一般 $d$ 维实对称 Hessian 与非齐次耦合动力学：
 
@@ -48,7 +48,7 @@
 
 ### 2.2 精确闭式离散非齐次 EoS 模型（`NonHomogeneousDiscreteEoS.lean`）
 
-*核验回执：`[PENDING VERIFICATION]`（`NonHomogeneousDiscreteEoS.lean`）。*
+*核验回执（[`NonHomogeneousDiscreteEoS.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/NonHomogeneousDiscreteEoS.lean)）：**`21` 条定理、`39` 条声明（`94` 个环境常量），仅 Mathlib 标准公理，`0` 警告**；归档于 [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json)（`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`）。*
 
 为补充局部三次展开，提供 100% 精确闭式的全局离散非齐次模型，`NonHomogeneousDiscreteEoS.lean` 形式化以下两类基本景观：
 
@@ -71,7 +71,7 @@
 
 ## 三、四堵形式化壁垒（`Wall 1–4`）与双非蕴涵边界（`验 ⊭`、`独 ⊭`）
 
-*核验回执：`[PENDING VERIFICATION]`（`EdgeOfStabilityWalls.lean`）。*
+*核验回执（[`EdgeOfStabilityWalls.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/EdgeOfStabilityWalls.lean)）：**`17` 条定理、`31` 条声明（`70` 个环境常量），仅 Mathlib 标准公理，`0` 警告**；归档于 [`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json)（`sha256: d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`）。*
 
 每条正面 EoS 定理均强依赖具体结构前提（软化非硬化、光滑可微、主特征间隙隔离与训练-部署耦合）。`EdgeOfStabilityWalls.lean` 证出四堵反例壁垒与两条内核非蕴涵边界：
 
@@ -122,6 +122,6 @@
 
 ## 六、可复现核验与全仓门禁状态
 
-- **Lean 包（`statistical-learning-bounds`，`--with-tampers`）：** `[PENDING VERIFICATION]`
+- **Lean 包（`statistical-learning-bounds`，`--with-tampers`）：** **通过**（`17` 个模块、`263` 条定理、`423` 条声明；`SLB4` 新三模块合计 `48` 条定理 / `87` 条声明 / `189` 个环境常量；`tamper_count = 27` 全部通过，`0` 警告，`0` 自定义公理；[`statistical-learning-bounds-verification.json`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json) SHA-256 `d2745c5f73c753b57c93a7017313f1653c890d798bb966c774a6d9d7fa842be9`）。
 - **实证实验台（`experiments/slb4-eos-lab/`）：** **`13/13` 单元测试通过（`94.03s`，`-B -O -W error`），`run_lab.py --check` 返回 `all_passed: true`**（`RESULTS.json`）。
-- **全仓门禁：** `[PENDING FINALIZATION]`
+- **全仓门禁：** 已在 `theories-fork-20261208-2256-32a5a63a` 上运行（`EXACT_LEAN=0 check_periphery.py --check-stale`、`test_lean_manifest_sync`、`test_anti_drift_gates`、`test_duplicate_theorems`、`board.py check`、`papers/verify_collection.py --gate`、`research.py links` 与 `experiments/slb4-eos-lab` 单元测试）；`living-lenses.json` 按 `HC1` 规范保持原状未动。

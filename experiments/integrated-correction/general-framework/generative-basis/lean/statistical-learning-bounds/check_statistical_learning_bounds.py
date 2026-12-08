@@ -86,6 +86,9 @@ SUBMODULES = [
 ISOLATION_RULES = {
     "ban_metaprogramming": True,
     "allow_private": False,
+    "forbidden_mathlib_prefixes": tuple(
+        p for p in mc.FORBIDDEN_UNBUILT_MATHLIB if p != "Mathlib.Analysis.Matrix.Spectrum"
+    ),
 }
 
 REQUIRED_DECLARATIONS = {

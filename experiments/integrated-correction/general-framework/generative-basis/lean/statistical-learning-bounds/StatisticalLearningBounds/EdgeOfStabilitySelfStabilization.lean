@@ -78,16 +78,16 @@ theorem eos_sharpness_ge_rayleigh {d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ)
   let b := hH.eigenvectorBasis
   let x : EuclideanSpace ℝ (Fin d) := WithLp.toLp 2 u
   have hBi : ∀ i : Fin d,
-      ⟪b i, WithLp.toLp 2 (H *ᵥ u)⟫_ℝ = hH.eigenvalues i * ⟪b i, x⟫_ℝ := by
+      ⟪b i, WithLp.toLp 2 (H *ᵥ u)⟫ = hH.eigenvalues i * ⟪b i, x⟫ := by
     intro i
-    have h1 : ⟪b i, WithLp.toLp 2 (H *ᵥ u)⟫_ℝ = eucDot ⇑(b i) (H *ᵥ u) := by
+    have h1 : ⟪b i, WithLp.toLp 2 (H *ᵥ u)⟫ = eucDot ⇑(b i) (H *ᵥ u) := by
       have hEq : WithLp.toLp 2 ⇑(b i) = b i := rfl
       rw [← hEq, toLp_inner_eq_eucDot]
-    have h2 : eucDot ⇑(b i) u = ⟪b i, x⟫_ℝ := by
+    have h2 : eucDot ⇑(b i) u = ⟪b i, x⟫ := by
       have hEq : WithLp.toLp 2 ⇑(b i) = b i := rfl
       rw [← toLp_inner_eq_eucDot, hEq]
     rw [h1, hAdj, hH.mulVec_eigenvectorBasis i, eucDot_smul_left, h2]
-  have hQuad : eucDot u (H *ᵥ u) = ∑ i : Fin d, hH.eigenvalues i * ⟪b i, x⟫_ℝ ^ 2 := by
+  have hQuad : eucDot u (H *ᵥ u) = ∑ i : Fin d, hH.eigenvalues i * ⟪b i, x⟫ ^ 2 := by
     rw [← toLp_inner_eq_eucDot u (H *ᵥ u), ← b.sum_inner_mul_inner x (WithLp.toLp 2 (H *ᵥ u))]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [hBi i, real_inner_comm x (b i)]
@@ -96,10 +96,10 @@ theorem eos_sharpness_ge_rayleigh {d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ)
     unfold Matrix.IsHermitian.eigenvalues eos_sharpness
     exact hH.eigenvalues₀_antitone (Fin.mk_le_mk.mpr (Nat.zero_le _))
   calc eucDot u (H *ᵥ u)
-      = ∑ i : Fin d, hH.eigenvalues i * ⟪b i, x⟫_ℝ ^ 2 := hQuad
-    _ ≤ ∑ i : Fin d, eos_sharpness H hH hd * ⟪b i, x⟫_ℝ ^ 2 :=
+      = ∑ i : Fin d, hH.eigenvalues i * ⟪b i, x⟫ ^ 2 := hQuad
+    _ ≤ ∑ i : Fin d, eos_sharpness H hH hd * ⟪b i, x⟫ ^ 2 :=
         Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hEigLe i) (sq_nonneg _)
-    _ = eos_sharpness H hH hd * ∑ i : Fin d, ⟪b i, x⟫_ℝ ^ 2 :=
+    _ = eos_sharpness H hH hd * ∑ i : Fin d, ⟪b i, x⟫ ^ 2 :=
         (Finset.mul_sum _ _ _).symm
     _ = eos_sharpness H hH hd := by
         rw [b.sum_sq_inner_right x, eucSpace_norm_eq_eucNorm u, hu, one_pow, mul_one]
@@ -113,7 +113,9 @@ theorem eos_sharpness_eq_top_eigval {d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ)
       eucNorm u = 1 ∧
       H *ᵥ u = eos_sharpness H hH hd • u ∧
       eucDot u (H *ᵥ u) = eos_sharpness H hH hd := by
-  let i₀ : Fin d := Fintype.equivOfCardEq (Fintype.card_fin d) ⟨0, by simpa using hd⟩
+  let e : Fin (Fintype.card (Fin d)) ≃ Fin d :=
+    Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin d)))
+  let i₀ : Fin d := e ⟨0, by simpa using hd⟩
   let u : Fin d → ℝ := ⇑(hH.eigenvectorBasis i₀)
   have hUnit : eucNorm u = 1 := by
     rw [← eucSpace_norm_eq_eucNorm u]
@@ -121,7 +123,8 @@ theorem eos_sharpness_eq_top_eigval {d : ℕ} (H : Matrix (Fin d) (Fin d) ℝ)
     exact hH.eigenvectorBasis.orthonormal.1 i₀
   have hEig : hH.eigenvalues i₀ = eos_sharpness H hH hd := by
     unfold Matrix.IsHermitian.eigenvalues eos_sharpness
-    simp [i₀]
+    rw [show (Fintype.equivOfCardEq (Fintype.card_fin (Fintype.card (Fin d)))).symm i₀ =
+      ⟨0, by simpa using hd⟩ from e.symm_apply_apply _]
   have hMulVec : H *ᵥ u = eos_sharpness H hH hd • u := by
     rw [← hEig]
     exact hH.mulVec_eigenvectorBasis i₀
@@ -149,10 +152,12 @@ theorem eos_cubic_sharpness_deriv {d : ℕ} (T : Fin d → Fin d → Fin d → �
     (hdH : ∀ i j : Fin d, dH i j = eucDot (T i j) v) :
     eucDot u (dH *ᵥ u) = eucDot (eos_sharpnessGrad T u) v := by
   unfold eucDot eos_sharpnessGrad
-  simp only [Matrix.mulVec, dotProduct, hdH, Finset.mul_sum, Finset.sum_mul]
-  calc ∑ i : Fin d, ∑ j : Fin d, u i * ((∑ k : Fin d, T i j k * v k) * u j)
+  simp only [Matrix.mulVec, dotProduct, hdH]
+  calc ∑ i : Fin d, u i * ∑ j : Fin d, (∑ k : Fin d, T i j k * v k) * u j
       = ∑ i : Fin d, ∑ j : Fin d, ∑ k : Fin d, (u i * T i j k * u j) * v k := by
-          refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => ?_
           rw [Finset.sum_mul, Finset.mul_sum]
           refine Finset.sum_congr rfl fun k _ => by ring
     _ = ∑ i : Fin d, ∑ k : Fin d, ∑ j : Fin d, (u i * T i j k * u j) * v k := by
@@ -180,7 +185,7 @@ theorem eos_top_eigval_deriv_eq_cubic {d : ℕ}
     rw [← eucNorm_sq, hUnit t, one_pow]
   have hLamEq : ∀ t : ℝ, lam t = eucDot (u t) (H t *ᵥ u t) := fun t => by
     rw [hEig t, eucDot_smul_right]
-    change lam t * eucSqNorm (u t) = lam t
+    change lam t = lam t * eucSqNorm (u t)
     rw [hSq1 t, mul_one]
   have hNormDeriv : HasDerivAt (fun t => ∑ i : Fin d, u t i * u t i)
       (∑ i : Fin d, (du i * u t₀ i + u t₀ i * du i)) t₀ :=
@@ -251,7 +256,6 @@ theorem eos_top_eigval_deriv_eq_cubic {d : ℕ}
       (∑ i : Fin d, ∑ j : Fin d, u t₀ i * dH i j * u t₀ j) +
       (∑ i : Fin d, ∑ j : Fin d, u t₀ i * H t₀ i j * du j) := by
     simp_rw [add_mul, Finset.sum_add_distrib]
-    ring
   rw [hDerivVal, hSplit, hLeftZero, hMid, hRightZero, zero_add, add_zero]
 
 /-- Specialization of `eos_top_eigval_deriv_eq_cubic` to `eos_sharpness (H t) (hH t) hd`. -/
@@ -355,11 +359,10 @@ theorem eos_self_stabilization_restores_below_threshold {d : ℕ} (S₀ η : ℝ
     exact mul_pos (half_pos hη) hSqPos
   have hStepS : ∀ t : ℕ, S (t + 1) - S t = c - b * (x t) ^ 2 := fun t => by
     dsimp only [S, x, c, b]
-    have hEqTraj : traj (t + 1) = eos_cubicStep S₀ η gS gPerp ((traj t).1, (traj t).2) := by
-      change eos_cubicStep S₀ η gS gPerp (traj t) = _
-      simp [Prod.eta]
+    have hEqTraj : traj (t + 1) = eos_cubicStep S₀ η gS gPerp ((traj t).1, (traj t).2) := rfl
     have h1 := (eos_cubic_self_stabilization_step S₀ η hη gS gPerp (traj t).1 (traj t).2).1
-    simpa [hEqTraj] using h1
+    rw [← hEqTraj] at h1
+    linarith
   have hStepX : ∀ t : ℕ, x (t + 1) = (1 - η * S t) * x t := fun t => rfl
   have hExistsLe : ∃ t : ℕ, S t ≤ 2 / η := by
     by_contra hNotLe
@@ -473,8 +476,8 @@ theorem eos_self_stabilization_restores_below_threshold {d : ℕ} (S₀ η : ℝ
   have hTLe : S T ≤ 2 / η := Nat.find_spec hExistsLe
   have hTNeZero : T ≠ 0 := by
     intro hZero
-    have hS0Le : S 0 ≤ 2 / η := hZero ▸ hTLe
-    exact lt_asymm hAbove hS0Le
+    have hS0Le : S 0 ≤ 2 / η := by simpa [hZero] using hTLe
+    exact not_le_of_gt hAbove hS0Le
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero hTNeZero
   have hBeforeAbove : ∀ k : ℕ, k ≤ m → 2 / η < S k := by
     intro k hk
@@ -494,7 +497,7 @@ theorem eos_self_stabilization_restores_below_threshold {d : ℕ} (S₀ η : ℝ
           linarith [mul_comm (S k) η]
         exact mul_ne_zero (by linarith) (ih (by omega))
     exact hAllNe m le_rfl
-  have hTm1Le : S (m + 1) ≤ 2 / η := hm ▸ hTLe
+  have hTm1Le : S (m + 1) ≤ 2 / η := by simpa [hm] using hTLe
   rcases lt_or_eq_of_le hTm1Le with hStrict | hEq
   · exact ⟨m + 1, hStrict⟩
   · have hSm : 2 / η < S m := hBeforeAbove m le_rfl
@@ -503,9 +506,7 @@ theorem eos_self_stabilization_restores_below_threshold {d : ℕ} (S₀ η : ℝ
     have hStepGrowth :=
       (eos_cubic_self_stabilization_step S₀ η hη gS gPerp (x m) (traj m).2).2 hSm hXmNe
     have hXm1AbsGt : |x m| < |x (m + 1)| := by
-      have hEqTraj : traj (m + 1) = eos_cubicStep S₀ η gS gPerp ((traj m).1, (traj m).2) := by
-        change eos_cubicStep S₀ η gS gPerp (traj m) = _
-        simp [Prod.eta]
+      have hEqTraj : traj (m + 1) = eos_cubicStep S₀ η gS gPerp ((traj m).1, (traj m).2) := rfl
       simpa [x, hEqTraj] using hStepGrowth.2.1
     have hXmSqLt : (x m) ^ 2 < (x (m + 1)) ^ 2 := by
       nlinarith [sq_abs (x m), sq_abs (x (m + 1)), abs_nonneg (x m)]
@@ -622,8 +623,7 @@ theorem eos_central_flow_strict_loss_descent {d : ℕ} (L : (Fin d → ℝ) → 
     change eucDot gS g - eucDot gS g / eucSqNorm gS * eucSqNorm gS = 0
     rw [div_mul_cancel₀ _ hSqNe, sub_self]
   have hDotGP : eucDot g p = eucSqNorm p := by
-    have h1 : eucSqNorm p = eucDot p p := rfl
-    nth_rw 1 [show p = g - (eucDot gS g / eucSqNorm gS) • gS from rfl] at h1
+    have h1 : eucSqNorm p = eucDot (g - (eucDot gS g / eucSqNorm gS) • gS) p := rfl
     rw [eucDot_sub_left, eucDot_smul_left, hOrthP, mul_zero, sub_zero] at h1
     exact h1.symm
   have hDotNeg : eucDot g vCF < 0 := by
