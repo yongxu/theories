@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **3,218 `.lean` paths and 2,843 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **3,237 `.lean` paths and 2,862 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **3,218 `.lean` paths and 2,843 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 2,024 |
+| Working source | 2,043 |
 
-The working-source and audit entries contain **57,464 explicit theorem/lemma occurrences** and 89,793 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **58,577 explicit theorem/lemma occurrences** and 91,667 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -52,7 +52,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 | [Concern and shared activity](#group-concern) | 15 |
 | [Organizational formation through revisable evaluation](#group-shared) | 66 |
 | [Generative core and relational structure](#group-core) | 193 |
-| [Other formal studies](#group-other) | 79 |
+| [Other formal studies](#group-other) | 98 |
 
 <a id="group-becoming-core"></a>
 
@@ -2194,6 +2194,25 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [delegated_umegaki](../../../daoli-wasm/tests/delegated_umegaki.lean) · [Names](lean-declarations/other.md#module-e6d09b454c8e) | 1 | 0 | No direct documentation link found |
 | [finite_modal_oracle](../../../daoli-wasm/tests/finite_modal_oracle.lean) · [Names](lean-declarations/other.md#module-4de07b2b44de) | 1 | 4 | No direct documentation link found |
 | [finite_modal_refutation](../../../daoli-wasm/tests/finite_modal_refutation.lean) · [Names](lean-declarations/other.md#module-adc2d04dd62f) | 1 | 2 | No direct documentation link found |
+| [DiagonalEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/DiagonalEquiv.lean) · [Names](lean-declarations/other.md#module-fd82e5d06164) | 79 | 46 | No direct documentation link found |
+| [DissipativeOpenEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/DissipativeOpenEquiv.lean) · [Names](lean-declarations/other.md#module-f99686d41fc1) | 47 | 31 | No direct documentation link found |
+| [EnrichedEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/EnrichedEquiv.lean) · [Names](lean-declarations/other.md#module-e3d04a0c1649) | 77 | 52 | No direct documentation link found |
+| [FirewallEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/FirewallEquiv.lean) · [Names](lean-declarations/other.md#module-ea3c42ffdf40) | 28 | 16 | No direct documentation link found |
+| [ModalEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/ModalEquiv.lean) · [Names](lean-declarations/other.md#module-42baed96ee73) | 180 | 104 | No direct documentation link found |
+| [PredicateIterationEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/PredicateIterationEquiv.lean) · [Names](lean-declarations/other.md#module-a1dc913ccbc0) | 99 | 61 | No direct documentation link found |
+| [ViabilityEquiv](../../../daoli-wasm/wen-equivalence/WenEquivalence/ViabilityEquiv.lean) · [Names](lean-declarations/other.md#module-11782e773da6) | 125 | 64 | No direct documentation link found |
+| [DiagonalExport](../../../daoli-wasm/wen-equivalence/WenExport/DiagonalExport.lean) · [Names](lean-declarations/other.md#module-032400e4292c) | 38 | 24 | No direct documentation link found |
+| [DissipativeOpenExport](../../../daoli-wasm/wen-equivalence/WenExport/DissipativeOpenExport.lean) · [Names](lean-declarations/other.md#module-81446f1eabca) | 27 | 35 | No direct documentation link found |
+| [EnrichedExport](../../../daoli-wasm/wen-equivalence/WenExport/EnrichedExport.lean) · [Names](lean-declarations/other.md#module-f57ace06eac3) | 51 | 32 | No direct documentation link found |
+| [FirewallExport](../../../daoli-wasm/wen-equivalence/WenExport/FirewallExport.lean) · [Names](lean-declarations/other.md#module-2b9aa232c155) | 10 | 8 | No direct documentation link found |
+| [ModalExport](../../../daoli-wasm/wen-equivalence/WenExport/ModalExport.lean) · [Names](lean-declarations/other.md#module-538c26f5eb21) | 60 | 30 | No direct documentation link found |
+| [PredicateIterationExport](../../../daoli-wasm/wen-equivalence/WenExport/PredicateIterationExport.lean) · [Names](lean-declarations/other.md#module-0038dba36163) | 43 | 21 | No direct documentation link found |
+| [ViabilityExport](../../../daoli-wasm/wen-equivalence/WenExport/ViabilityExport.lean) · [Names](lean-declarations/other.md#module-889d62fb8fb0) | 41 | 38 | No direct documentation link found |
+| [BoundedSoundnessExport](../../../daoli-wasm/wen-equivalence/WenMetaExport/BoundedSoundnessExport.lean) · [Names](lean-declarations/other.md#module-9778986eb97a) | 32 | 37 | No direct documentation link found |
+| [ErasurePreservationExport](../../../daoli-wasm/wen-equivalence/WenMetaExport/ErasurePreservationExport.lean) · [Names](lean-declarations/other.md#module-189271dbb068) | 29 | 36 | No direct documentation link found |
+| [LevelAlgebraExport](../../../daoli-wasm/wen-equivalence/WenMetaExport/LevelAlgebraExport.lean) · [Names](lean-declarations/other.md#module-09c1ff0d5da6) | 59 | 37 | No direct documentation link found |
+| [TaintNonInterferenceExport](../../../daoli-wasm/wen-equivalence/WenMetaExport/TaintNonInterferenceExport.lean) · [Names](lean-declarations/other.md#module-68b9434c8b2a) | 51 | 41 | No direct documentation link found |
+| [WenKernelSpecExport](../../../daoli-wasm/wen-equivalence/WenMetaExport/WenKernelSpecExport.lean) · [Names](lean-declarations/other.md#module-59a1285a4308) | 37 | 43 | No direct documentation link found |
 | [Export](../../../experiments/continuation-after-handoff/lean/Export.lean) · [Names](lean-declarations/other.md#module-6c1fd9e1dba5) | 0 | 7 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [HandoffPolicy](../../../experiments/continuation-after-handoff/lean/HandoffPolicy.lean) · [Names](lean-declarations/other.md#module-1680ef6cd5e8) | 0 | 17 | [Package notes](../../../experiments/README.md) · No direct module-documentation link found |
 | [OperationalBound](../../../experiments/continuation-after-handoff/lean/OperationalBound.lean) · [Names](lean-declarations/other.md#module-667b028bf1ab) | 7 | 6 | [Package notes](../../../experiments/README.md) |
@@ -2246,7 +2265,7 @@ Conceptual entry: [GENERATIVE-GROUNDING](../history/GENERATIVE-GROUNDING.md) (ea
 | [TwoRoundGrid](../../../experiments/wenli-reading-transfer/TwoRoundGrid.lean) · [Names](lean-declarations/other.md#module-143ecd3aed3c) | 3 | 11 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [TwoRoundResponse](../../../experiments/wenli-reading-transfer/TwoRoundResponse.lean) · [Names](lean-declarations/other.md#module-3f7ba2898947) | 2 | 2 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
 | [WholeReading](../../../experiments/wenli-reading-transfer/WholeReading.lean) · [Names](lean-declarations/other.md#module-89f448de7125) | 6 | 9 | [Package notes](../../../experiments/wenli-reading-transfer/README.md) |
-| [Dump](../../../tools/lean_to_dcert/Dump.lean) · [Names](lean-declarations/other.md#module-32cdeb7712e1) | 0 | 45 | No direct documentation link found |
+| [Dump](../../../tools/lean_to_dcert/Dump.lean) · [Names](lean-declarations/other.md#module-32cdeb7712e1) | 0 | 50 | No direct documentation link found |
 | [boundary_check](../../../tools/research/boundary_check.lean) · [Names](lean-declarations/other.md#module-9c753b6e9d67) | 0 | 35 | [Study](../../../_process/research/2026-10-05-repository-reconciliation/architecture/mv/BOUNDARY-FIELD.md) |
 
 <a id="更新目录--refresh-the-catalogue"></a>

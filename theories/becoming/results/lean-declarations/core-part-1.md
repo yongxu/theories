@@ -1648,10 +1648,10 @@ Definitions and types:
 - `def` [Daoli.DSL.Glyphs.unifiedWen18Heads](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L44) (L44)
 - `def` [Daoli.DSL.Glyphs.unmappedYetGlyphs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L47) (L47)
 - `def` [Daoli.DSL.Glyphs.unifiedWenKeywords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L50) (L50)
-- `def` [Daoli.DSL.Glyphs.surfaceExtensions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L101) (L101)
-- `def` [Daoli.DSL.Glyphs.fw2ForbiddenTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L108) (L108)
-- `def` [Daoli.DSL.Glyphs.isForbiddenLeanAnchorStratum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L111) (L111)
-- `def` [Daoli.DSL.Glyphs.lookupWenKeyword?](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L119) (L119)
+- `def` [Daoli.DSL.Glyphs.surfaceExtensions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L106) (L106)
+- `def` [Daoli.DSL.Glyphs.fw2ForbiddenTokens](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L113) (L113)
+- `def` [Daoli.DSL.Glyphs.isForbiddenLeanAnchorStratum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L116) (L116)
+- `def` [Daoli.DSL.Glyphs.lookupWenKeyword?](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compiler-target/DaoliDSL/Glyphs.lean#L124) (L124)
 
 </details>
 
