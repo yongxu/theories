@@ -102,13 +102,45 @@ def find_wasm(rel_candidates: list[str]) -> Path:
     raise FileNotFoundError(f"Could not locate wasm among {rel_candidates}")
 
 
+def check(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(msg)
+
+
+def strip_lean_comments(src: str) -> str:
+    # Strip `-- ...` line comments and nested `/- ... -/` block comments.
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    depth = 0
+    while i < n:
+        if depth == 0 and src.startswith("--", i):
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if src.startswith("/-", i):
+            depth += 1
+            i += 2
+            continue
+        if depth > 0 and src.startswith("-/", i):
+            depth -= 1
+            i += 2
+            continue
+        if depth == 0:
+            out.append(src[i])
+        elif src[i] == "\n":
+            out.append("\n")
+        i += 1
+    return "".join(out)
+
+
 def audit_essay_source(name: str, src: str) -> None:
-    assert re.search(r"^\s*引\s+素序\s*[;；]", src, re.M), f"{name}.wen must start with `引 素序;`"
-    assert ".{" not in src, f"{name}.wen must contain ZERO explicit `.{{u,v}}` universe subscripts"
-    assert not re.search(r"(?<![当且仅])当(?![且仅])", src), f"{name}.wen contains forbidden bare `当`"
+    check(re.search(r"^\s*引\s+素序\s*[;；]", src, re.M) is not None, f"{name}.wen must start with `引 素序;`")
+    check(".{" not in src, f"{name}.wen must contain ZERO explicit `.{{u,v}}` universe subscripts")
+    check(not re.search(r"(?<![当且仅])当(?![且仅])", src), f"{name}.wen contains forbidden bare `当`")
     for sym in FORBIDDEN_PRELUDE_REDEFS:
         pat = rf"(?:型|构|定|律|inductive|structure|def|theorem)\s+{re.escape(sym)}\b"
-        assert not re.search(pat, src), f"{name}.wen redefines prelude symbol `{sym}`"
+        check(not re.search(pat, src), f"{name}.wen redefines prelude symbol `{sym}`")
 
 
 def run_wasm_pipeline(elab_wasm: Path, kernel_wasm: Path, wen_kernel_wasm: Path) -> list[dict]:
@@ -119,7 +151,7 @@ def run_wasm_pipeline(elab_wasm: Path, kernel_wasm: Path, wen_kernel_wasm: Path)
         src = (CHAPTER_DIR / f"{name}.wen").read_text(encoding="utf-8")
         audit_essay_source(name, src)
         exp_path = EXPORT_DIR / f"{exp_stem}.lean"
-        assert exp_path.exists(), f"Missing exported Lean file: {exp_path}"
+        check(exp_path.exists(), f"Missing exported Lean file: {exp_path}")
         payload.append(
             {
                 "name": name,
@@ -243,17 +275,18 @@ console.log(JSON.stringify(results));
 
 def audit_equiv_file(equiv_stem: str, export_stem: str, root_thm: str) -> None:
     p = EQUIV_DIR / f"{equiv_stem}.lean"
-    assert p.exists(), f"Missing Equiv file: {p}"
+    check(p.exists(), f"Missing Equiv file: {p}")
     txt = p.read_text(encoding="utf-8")
-    assert "set_option autoImplicit false" in txt, f"{equiv_stem}.lean missing autoImplicit false"
-    assert f"import WenIdealExport.{export_stem}" in txt, f"{equiv_stem}.lean missing export import"
-    assert "/Users/" not in txt, f"{equiv_stem}.lean leaks /Users/ path"
-    bad = FORBIDDEN_EQUIV_RE.findall(txt)
-    assert not bad, f"{equiv_stem}.lean uses forbidden tokens: {bad}"
-    assert re.search(r"theorem\s+\w+_wen_witness\b", txt), f"{equiv_stem}.lean missing _wen_witness"
-    assert re.search(r"theorem\s+\w+_becoming_witness\b", txt), f"{equiv_stem}.lean missing _becoming_witness"
-    assert re.search(r"theorem\s+\w+_equiv\b", txt), f"{equiv_stem}.lean missing _equiv"
-    assert f"#print axioms {root_thm}" in txt, f"{equiv_stem}.lean missing `#print axioms {root_thm}`"
+    check("/Users/" not in txt, f"{equiv_stem}.lean leaks /Users/ path")
+    code = strip_lean_comments(txt)
+    check("set_option autoImplicit false" in code, f"{equiv_stem}.lean missing autoImplicit false")
+    check(f"import WenIdealExport.{export_stem}" in code, f"{equiv_stem}.lean missing export import")
+    bad = FORBIDDEN_EQUIV_RE.findall(code)
+    check(not bad, f"{equiv_stem}.lean uses forbidden tokens: {bad}")
+    check(re.search(r"theorem\s+\w+_wen_witness\b", code) is not None, f"{equiv_stem}.lean missing _wen_witness")
+    check(re.search(r"theorem\s+\w+_becoming_witness\b", code) is not None, f"{equiv_stem}.lean missing _becoming_witness")
+    check(re.search(r"theorem\s+\w+_equiv\b", code) is not None, f"{equiv_stem}.lean missing _equiv")
+    check(f"#print axioms {root_thm}" in code, f"{equiv_stem}.lean missing `#print axioms {root_thm}`")
 
 
 def main() -> int:
