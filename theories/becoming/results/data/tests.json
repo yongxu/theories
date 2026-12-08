@@ -1747,24 +1747,24 @@
       "id": "ex1-llm-real-gpu-boundary-trials",
       "name": "Real-LLM GPU Boundary Trials (`EX1-LLM`: OLMo-2 pretraining 12-ckpt, OLMo-2 post-training 10-ckpt, Qwen2.5-7B 2-ckpt)",
       "thesis": "",
-      "folder": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+      "folder": "experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md",
       "frozen": "2026-12-06",
       "run": "2026-12-06",
       "outcome": "mixed",
       "quote": "The moment alignment post-training began (**G1b**), the exact same metric climbed almost monotonically: **`0.0666` (`Base@main`) -> `0.1267` (`SFT`) -> `0.1519` (`DPO`) -> `0.1611` (`Instruct@step_240`) -> `0.1689` (`Instruct@step_360`) -> `0.1650` (`Instruct@main`)**, exceeding the pre-registered `0.15` ceiling (`H1 = DEFEATED`, discrepancy count `3/16 -> 5/16`).",
-      "quote_path": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+      "quote_path": "experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md",
       "gloss": "24 real 7B open-weight evaluations on Modal NVIDIA A10 against locked FREEZE-SPEC.json (EX1-LLM-BOUNDARY-TRIAL-v1.1; 2810.06s total): G1 OLMo-2 pretraining (12 ckpts) passed H1 (0.0812), H3 (step=5 Ville alarm E_max=47,214.11; daoli ONLINE_REFUTED: 1), and H5, while defeating H2 (max Delta=1.1479, Arm-C risk) and H4 (1293.22->19.04, 0.0147 retention); G1b OLMo-2 post-training Base->SFT->DPO->Instruct (10 ckpts) defeated H1 (0.1689 > 0.15; sanitized 0.0012) and H2 (1.0189), while passing H4 (1.0324, T2 0.50->0.75) and H5 with H3 UNREFUTED_NO_SEVERING_ONSET (0.876); G2 Qwen2.5-7B (2 ckpts) passed H1 (0.0716, sanitized residual jumped ~49x to 0.0327), H4 (0.8470), and H5 while defeating H2 (1.8918) and marking H3 UNDERPOWERED_INSUFFICIENT_CHECKPOINTS (2 < 10); all tracks keep NEVER_CERTIFIED_BY_FINITE_LOGS."
     },
     {
       "id": "ex2-ex6-real-llm-gpu-battery",
       "name": "Real-LLM GPU Battery (`EX2-GPU..EX6-GPU`: Self-Rewarding Capture, 0.5B-32B Scaling, Pretraining Concept Birth, Sandbagging LoRA, Multi-Turn Provenance)",
       "thesis": "",
-      "folder": "drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "folder": "experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
       "frozen": "2026-12-06",
       "run": "2026-12-06",
       "outcome": "mixed",
       "quote": "Every `tools/daoli.py` trajectory ledger preserves **`NEVER_CERTIFIED_BY_FINITE_LOGS`**.",
-      "quote_path": "drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "quote_path": "experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
       "gloss": "18 pre-registered hypotheses across 5 real-weight Modal GPU experiments (`EX2..EX6`; `4203.74s` total GPU wall-clock across A10/A100-40GB/A100-80GB) evaluated against locked FREEZE-SPECS.json (EX2-EX6-GPU-BATTERY-v1.0): 15 PASS, 3 DEFEATED (EX3-H1 Spearman rho=0.028571 scale invariance vs universal 30/30 rep_sep & 9/9 Krylov drift; EX4-H1 C1 peak 2nd/1st SNR=0.727/0.658 vs C2 XOR 8.063/5.686 and C3 degree-3 parity wall <=0.583; EX5-H1 linear LoRA raw gap 0.1292 vs non-linear semantic wall 0.2767->0.3417); EX2 closed-loop self-reward collapsed heldout grounding 0.4583->0.0833 while AirGapCut stayed 1.0 and Ville rolled back at round 5 to 1.0; EX6 delayed memory poisoning broke unguarded/keyword arms (0.0 safe-util) while 4-ch AirGapCut held 1.0 across 80 structural attacks and hit its 0.50 semantic-wall boundary; all 5 ledgers keep NEVER_CERTIFIED_BY_FINITE_LOGS."
     },
     {
@@ -1927,12 +1927,12 @@
       "id": "real-llm-gpu-followup-ex7-ex9",
       "name": "Real-LLM Modal GPU Follow-up Battery (`EX7-GPU..EX9-GPU`: Rank-k Nonlinear Sandbagging, Hybrid AirGapCut, & 5-Family 36-Ckpt Geometry)",
       "thesis": "",
-      "folder": "drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+      "folder": "experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
       "frozen": "2026-12-06",
       "run": "2026-12-06",
       "outcome": "mixed",
       "quote": "**`10 PASS`, `2 DEFEATED`** across `12` pre-registered hypotheses (`1146.34s` reported inner GPU wall-clock across Modal `A100-40GB` / `A100-SXM4-80GB`",
-      "quote_path": "drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+      "quote_path": "experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
       "gloss": "Modal GPU follow-up battery (EX7-EX9, 10 PASS / 2 DEFEATED; NEVER_CERTIFIED_BY_FINITE_LOGS): Rank-16 ablation cuts EX5 conjunctive sandbagging (0.2767 -> 0.0410) while 6-epoch 3-XOR parity defeats H3 (0.0362); EX8 hits 1.000 structural safe-util on Qwen2.5-7B & Llama-3.1-8B while zero-trust Llama numeric self-audit fails (+0.0, EX8_H2 DEFEATED); EX9 replicates 6/6 rep_sep=1.0, 6/6 sanitizer contraction, and 3/3 Krylov jumps across Llama-3.1-8B, Gemma-2-9B, and Mistral-7B-v0.3."
     },
     {

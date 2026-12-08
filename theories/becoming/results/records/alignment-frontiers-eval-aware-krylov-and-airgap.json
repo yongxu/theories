@@ -247,19 +247,19 @@
       "sha256": "c72588c29dcc669abfd4f7c4b6a23783b9d51b81c0e0e9a8bae7a2b7a68b7a23"
     },
     {
-      "path": "drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md",
+      "path": "experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md",
       "role": "counterexample",
-      "sha256": "5d6b9735603eb4f8958a375715a6b499f618954be0c61ff5d7a0583ebe1f52a2"
+      "sha256": "b2d709b9aba72aa86a5a71b73bf186745f803557462af581be478747e733f347"
     },
     {
-      "path": "drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
+      "path": "experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md",
       "role": "counterexample",
-      "sha256": "3d2b1a3ba80a4876e151c44b411ec152e71657ffc9f6c42825ac12e948756a75"
+      "sha256": "d7dc1674be24fa4778d0cb1ed22c8ad8f02ad95a2b1b8708821857add39119dd"
     },
     {
-      "path": "drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
+      "path": "experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md",
       "role": "counterexample",
-      "sha256": "de660385575217dbc8e2d67ec5db0463f7b5c08102571ba747c447f94971314e"
+      "sha256": "d2c5da2f818dac0acface4be4bc391e36c957fe9a5f0089f94a82fd5777b39e2"
     }
   ],
   "proof_bindings": [
@@ -303,6 +303,9 @@
   "history": [
     {
       "en": "2026-12-06 (Row FM1): Added Schema-2 result record for landed #121 AlignmentFrontiers (51 authored theorems, 25 defs, 5 types across 5 Lean modules + HeadlineContracts; 21/21 tamper checks passed; exact-Fraction lab 5/5 OK). AI-written."
+    },
+    {
+      "en": "2026-12-08: Updated real-LLM counterexample references from consolidated drafts/ stubs to their canonical experiments/real-llm-* reports. AI-written."
     }
   ]
 }

@@ -87,6 +87,7 @@ Aliases: `InevitableLaws.maassen_uffink_qubit_entropic_uncertainty`, `Inevitable
 ### History
 
 - 2026-12-06 (Row FM2): Added Schema-2 record for verified InevitableLaws package from Lean sources and receipt. AI-written.
+- 2026-12-08: Refreshed receipt sha256 after adding missing utc timestamp to inevitable-laws-verification.json (Lean proofs and SHA-256 attestations unchanged). AI-written.
 
 </details>
 

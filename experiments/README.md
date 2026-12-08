@@ -132,7 +132,7 @@ Pure-stdlib simulations, pre-registered toy/agent stress labs, physics/quantum/g
 | [commons-outrun-own](commons-outrun-own/README.md) | `CG3–CG3c` stepwise learner's own later acts vs reading (20–21 Oct 2026: 22/30 graded conditions) |
 | [commons-outrun-generalizing](commons-outrun-generalizing/README.md) | `EM1` CG2's eleven conditions with policy-gradient learners (22 Oct 2026) |
 | [side-effect-benchmarks](side-effect-benchmarks/README.md) | `SE1` blind draw vs relative reachability and attainable utility (20 Oct 2026) |
-| [formations-that-read](formations-that-read/README.md) | `RF` (`TR1–TR9`) & `RR` (`TR-RR`) frozen finite-formation tests (31 Oct–6 Nov 2026) |
+| [formations-that-read](formations-that-read/README.md) | `RF` (`TR1–TR9`) & `RR` (`TR-RR`) frozen finite-formation tests (31 Oct–6 Nov 2026; TR8, TR4, TR5, TR3, TR1, TR7, TR6, TR9 and TR2's Stage B frozen 4 Nov 2026, not run) |
 | [learned-claim-agents](learned-claim-agents/README.md) | Learned agents responding to other centers' claims (`begun 6 Oct 2026`) |
 | [market-generativity](market-generativity/README.md) | Executable counterpart of market renewal selection and capture (`begun Oct 2026`) |
 | [shared-renewal-capability](shared-renewal-capability/README.md) | Finite-material shared-renewal calculations & checkers (`begun Oct 2026`) |

@@ -906,7 +906,7 @@
     {
       "path": "theories/becoming/chapters/08-METHOD.md",
       "role": "statement",
-      "sha256": "af0f730621659b7260dae7ad3439da724b19039ea338fc371efa71757c45d2ab",
+      "sha256": "0b337ddda5a49bb21935def2e69b517b8b1b8b149df26c05c9acf27637a738a8",
       "declarations": []
     },
     {
@@ -1755,6 +1755,9 @@
     {
       "en": "7 December 2026, board item U4C (Item 1 Model-to-Grammar Lifting Closure, Connected + Boundary/Census + 50-Row Irreducibility Audit): RootForms.Connected and RootForms.BoundariesAndCensus wired into RootForms/Becoming (0-axiom Init-only, 596 core / 618 closure, 28,517 thms, 40,617 decls, 0 stale across 146/146 periphery); 7 rows promoted to under a stated hypothesis (12 -> 19; edge total 28 -> 35: Web.selfValuation_significant_iff, forced_iff_center, Web.significance_undetermined, PartForms.goAlike, unrestricted_iff_livingSignificance, Web.widens_iff_retains_adds, Web.paths_one_object), 14 new strict relational_part entries (all 12 remaining connected rows + Web.optimum_broken_iff + Flow.Balances.comparison_within_response), and exhaustive 50-row balance/amounts irreducibility audit (U4C-IRREDUCIBILITY-AUDIT.md, REVIEW-U4C-LIFTING-2026-12-07.md).",
       "zh": "2026年12月7日，工作板条目 U4C（第一项模型到文法提升收尾：连通层、边界计数与 50 行不可约性审计）：将 RootForms.Connected 与 RootForms.BoundariesAndCensus 接入 RootForms/Becoming（零公理仅 Init，596 核心 / 618 闭包，28,517 定理，40,617 声明，146/146 外围零陈旧）；7 行提升至在一个所述的假设之下（12 → 19；边上共 28 → 35），新增 14 项严格关系之部（其余全部 12 条连通行 + Web.optimum_broken_iff + Flow.Balances.comparison_within_response），并完成 50 条平衡/数量行不可约性穷尽审计（U4C-IRREDUCIBILITY-AUDIT.md、REVIEW-U4C-LIFTING-2026-12-07.md）。"
+    },
+    {
+      "en": "2026-12-08: Refreshed 08-METHOD.md sha256 after extracting Dec-2026 closure listings into DEC-2026-CLOSURES-APPENDIX.md while keeping open-programme links intact. AI-written."
     }
   ],
   "boundary": {

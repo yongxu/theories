@@ -116,8 +116,8 @@ class TestRSB4DynamicBecomingChecker(unittest.TestCase):
         self.assertEqual(info["discovery"], "dynamic-lakefile-and-becoming-lean")
         self.assertTrue(info["static_core_matches_dynamic"])
         self.assertEqual(len(info["kernel_modules"]), 9)
-        self.assertEqual(info["core_count"], 591)
-        self.assertEqual(info["closure_count"], 613)
+        self.assertEqual(info["core_count"], 596)
+        self.assertEqual(info["closure_count"], 619)
         self.assertIn("becoming/test_core_kernel_i_rule9.py", info["tamper_suites"])
 
     def test_discover_spine_graph_handles_synthetic_new_module(self) -> None:

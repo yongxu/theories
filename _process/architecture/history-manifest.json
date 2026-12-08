@@ -116,6 +116,34 @@
       "raw": "_process/architecture/history/37a9dc7c5fa9fc00/finite-branching-relational-recovery.md",
       "reading": "_process/architecture/history/37a9dc7c5fa9fc00/finite-branching-relational-recovery.reading.md",
       "reading_sha256": "5d2bc74a19ffceb9ecb837b170ca4dc0bcc7357c96c2dc5e8ad22584ff61e18d"
+    },
+    "theories/LINEAGE.md": {
+      "original": "theories/LINEAGE.md",
+      "sha256": "91eeca61d391729ca8c9f55174b57971ff4b1d411b4de16aa358a7f9ce6ca280",
+      "raw": "_process/architecture/history/91eeca61d391729c/LINEAGE.md",
+      "reading": "_process/architecture/history/91eeca61d391729c/LINEAGE.reading.md",
+      "reading_sha256": "5a0c791a0984be6a8c8f5c67dbb21b833eefc2ead44f063553e31a93d739e597"
+    },
+    "theories/LINEAGE.zh.md": {
+      "original": "theories/LINEAGE.zh.md",
+      "sha256": "c12ee0c193abb73ef841cd499bb1ff313da6f3f36e24aba6fa666a79346e4800",
+      "raw": "_process/architecture/history/c12ee0c193abb73e/LINEAGE.zh.md",
+      "reading": "_process/architecture/history/c12ee0c193abb73e/LINEAGE.zh.reading.md",
+      "reading_sha256": "e720ff2359f71766529989399d7f476d81dee15fc43743cba86fcea61568a59c"
+    },
+    "theories/becoming/daoli/WISDOM-KERNEL.md": {
+      "original": "theories/becoming/daoli/WISDOM-KERNEL.md",
+      "sha256": "ae2c3ffb8eb1e3be8d4312c9de65a224bc4ad838e62aff1dbedf811b71be81ca",
+      "raw": "_process/architecture/history/ae2c3ffb8eb1e3be/WISDOM-KERNEL.md",
+      "reading": "_process/architecture/history/ae2c3ffb8eb1e3be/WISDOM-KERNEL.reading.md",
+      "reading_sha256": "752ea8c763a8f296f8634319d4f8d28b34d2c15cefcdf449de98352962d92d26"
+    },
+    "theories/becoming/daoli/WISDOM-KERNEL.zh.md": {
+      "original": "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+      "sha256": "659a7cdaaf3636f9b75017559ca2daa2b4fa4a6b203bfc47e683e84947d5365a",
+      "raw": "_process/architecture/history/659a7cdaaf3636f9/WISDOM-KERNEL.zh.md",
+      "reading": "_process/architecture/history/659a7cdaaf3636f9/WISDOM-KERNEL.zh.reading.md",
+      "reading_sha256": "d04618d5560c7c6fad244b718fc14de2db62c21cdc78b33a94a57a32556f8bc1"
     }
   },
   "reconciliations": [
@@ -148,6 +176,26 @@
       "path": "README.md",
       "sha256": "3142e18e33fe48125571b1c582e223143c9c08513d162ab5f83b6ff3a9c972bc",
       "note": "b14d03d5f changed README note-present by hand alongside OPENING [^present]; the same text is in OPENING at b14d03d5f, so it is incorporated in its source; reviewed by the [^law] session before rendering"
+    },
+    {
+      "path": "theories/LINEAGE.md",
+      "sha256": "91eeca61d391729ca8c9f55174b57971ff4b1d411b4de16aa358a7f9ce6ca280",
+      "note": "Reconcile swarm worker edits (9 L0 modules + Dec-2026 lineage turns) before official research.py render."
+    },
+    {
+      "path": "theories/LINEAGE.zh.md",
+      "sha256": "c12ee0c193abb73ef841cd499bb1ff313da6f3f36e24aba6fa666a79346e4800",
+      "note": "Reconcile swarm worker edits (9 L0 modules + Dec-2026 lineage turns) before official research.py render."
+    },
+    {
+      "path": "theories/becoming/daoli/WISDOM-KERNEL.md",
+      "sha256": "ae2c3ffb8eb1e3be8d4312c9de65a224bc4ad838e62aff1dbedf811b71be81ca",
+      "note": "Reconcile swarm worker edits (9 L0 modules + Dec-2026 lineage turns) before official research.py render."
+    },
+    {
+      "path": "theories/becoming/daoli/WISDOM-KERNEL.zh.md",
+      "sha256": "659a7cdaaf3636f9b75017559ca2daa2b4fa4a6b203bfc47e683e84947d5365a",
+      "note": "Reconcile swarm worker edits (9 L0 modules + Dec-2026 lineage turns) before official research.py render."
     }
   ]
 }

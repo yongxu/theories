@@ -1719,53 +1719,53 @@ Imports: `Becoming.Kernel.Diagonal`, `Becoming.Kernel.Modal`, `PnPFrontierBridge
 
 | Theorem or lemma | Line |
 |---|---:|
-| [PnPFrontierBridge.WilliamsBridge.universal_diagonal_separates_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L63) | 63 |
-| [PnPFrontierBridge.WilliamsBridge.concrete_ntime_hierarchy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L74) | 74 |
-| [PnPFrontierBridge.WilliamsBridge.easyWitness_joins_described](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L112) | 112 |
-| [PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L131) | 131 |
-| [PnPFrontierBridge.WilliamsBridge.williams_dichotomy_of_fast_capp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L147) | 147 |
-| [PnPFrontierBridge.WilliamsBridge.pow_two_succ_wb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L159) | 159 |
-| [PnPFrontierBridge.WilliamsBridge.two_mul_wb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L163) | 163 |
-| [PnPFrontierBridge.WilliamsBridge.half_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L167) | 167 |
-| [PnPFrontierBridge.WilliamsBridge.evalAffine_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L188) | 188 |
-| [PnPFrontierBridge.WilliamsBridge.evalAffine_cons_true_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L190) | 190 |
-| [PnPFrontierBridge.WilliamsBridge.evalAffine_cons_false_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L197) | 197 |
-| [PnPFrontierBridge.WilliamsBridge.allZeroMask_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L214) | 214 |
-| [PnPFrontierBridge.WilliamsBridge.allZeroMask_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L218) | 218 |
-| [PnPFrontierBridge.WilliamsBridge.countAccept_const_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L227) | 227 |
-| [PnPFrontierBridge.WilliamsBridge.countAccept_const_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L233) | 233 |
-| [PnPFrontierBridge.WilliamsBridge.countAccept_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L239) | 239 |
-| [PnPFrontierBridge.WilliamsBridge.countAccept_eq_of_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L266) | 266 |
-| [PnPFrontierBridge.WilliamsBridge.countAccept_affine_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L280) | 280 |
-| [PnPFrontierBridge.WilliamsBridge.hasNonZeroBit_false_iff_allZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L318) | 318 |
-| [PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L335) | 335 |
-| [PnPFrontierBridge.WilliamsBridge.linear_lt_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L375) | 375 |
-| [PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L429) | 429 |
+| [PnPFrontierBridge.WilliamsBridge.universal_diagonal_separates_family](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L75) | 75 |
+| [PnPFrontierBridge.WilliamsBridge.concrete_ntime_hierarchy_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L86) | 86 |
+| [PnPFrontierBridge.WilliamsBridge.easyWitness_joins_described](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L126) | 126 |
+| [PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L147) | 147 |
+| [PnPFrontierBridge.WilliamsBridge.williams_dichotomy_of_fast_capp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L163) | 163 |
+| [PnPFrontierBridge.WilliamsBridge.pow_two_succ_wb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L175) | 175 |
+| [PnPFrontierBridge.WilliamsBridge.two_mul_wb](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L179) | 179 |
+| [PnPFrontierBridge.WilliamsBridge.half_add_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L183) | 183 |
+| [PnPFrontierBridge.WilliamsBridge.evalAffine_nil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L204) | 204 |
+| [PnPFrontierBridge.WilliamsBridge.evalAffine_cons_true_neg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L206) | 206 |
+| [PnPFrontierBridge.WilliamsBridge.evalAffine_cons_false_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L213) | 213 |
+| [PnPFrontierBridge.WilliamsBridge.allZeroMask_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L230) | 230 |
+| [PnPFrontierBridge.WilliamsBridge.allZeroMask_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L234) | 234 |
+| [PnPFrontierBridge.WilliamsBridge.countAccept_const_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L243) | 243 |
+| [PnPFrontierBridge.WilliamsBridge.countAccept_const_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L249) | 249 |
+| [PnPFrontierBridge.WilliamsBridge.countAccept_complement](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L255) | 255 |
+| [PnPFrontierBridge.WilliamsBridge.countAccept_eq_of_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L282) | 282 |
+| [PnPFrontierBridge.WilliamsBridge.countAccept_affine_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L296) | 296 |
+| [PnPFrontierBridge.WilliamsBridge.hasNonZeroBit_false_iff_allZero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L334) | 334 |
+| [PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L351) | 351 |
+| [PnPFrontierBridge.WilliamsBridge.linear_lt_two_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L393) | 393 |
+| [PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L447) | 447 |
 
 Definitions and types:
 
-- `abbrev` [PnPFrontierBridge.WilliamsBridge.Language](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L42) (L42)
-- `structure` [PnPFrontierBridge.WilliamsBridge.ClockedNondetSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L46) (L46)
-- `def` [PnPFrontierBridge.WilliamsBridge.AcceptsWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L50) (L50)
-- `def` [PnPFrontierBridge.WilliamsBridge.InNTIME](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L54) (L54)
-- `def` [PnPFrontierBridge.WilliamsBridge.NTimeHierarchyHyp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L58) (L58)
-- `def` [PnPFrontierBridge.WilliamsBridge.toyClockedSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L68) (L68)
-- `structure` [PnPFrontierBridge.WilliamsBridge.CircuitClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L85) (L85)
-- `def` [PnPFrontierBridge.WilliamsBridge.NEXPSubset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L90) (L90)
-- `structure` [PnPFrontierBridge.WilliamsBridge.HasFastCAPP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L95) (L95)
-- `def` [PnPFrontierBridge.WilliamsBridge.HasEasyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L102) (L102)
-- `def` [PnPFrontierBridge.WilliamsBridge.HasSuccinctCookLevin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L120) (L120)
-- `def` [PnPFrontierBridge.WilliamsBridge.evalAffine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L183) (L183)
-- `def` [PnPFrontierBridge.WilliamsBridge.countAccept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L203) (L203)
-- `def` [PnPFrontierBridge.WilliamsBridge.allZeroMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L210) (L210)
-- `def` [PnPFrontierBridge.WilliamsBridge.hasNonZeroBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L314) (L314)
-- `def` [PnPFrontierBridge.WilliamsBridge.fastAffineCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L329) (L329)
-- `def` [PnPFrontierBridge.WilliamsBridge.affineCircuitClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L372) (L372)
-- `def` [PnPFrontierBridge.WilliamsBridge.affineCircuitClass_hasFastCAPP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L392) (L392)
-- `structure` [PnPFrontierBridge.WilliamsBridge.WilliamsWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L401) (L401)
-- `def` [PnPFrontierBridge.WilliamsBridge.williamsWorldWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L409) (L409)
-- `def` [PnPFrontierBridge.WilliamsBridge.holdsNexpLowerBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L418) (L418)
-- `def` [PnPFrontierBridge.WilliamsBridge.npLowerBoundTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L422) (L422)
+- `abbrev` [PnPFrontierBridge.WilliamsBridge.Language](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L54) (L54)
+- `structure` [PnPFrontierBridge.WilliamsBridge.ClockedNondetSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L58) (L58)
+- `def` [PnPFrontierBridge.WilliamsBridge.AcceptsWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L62) (L62)
+- `def` [PnPFrontierBridge.WilliamsBridge.InNTIME](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L66) (L66)
+- `def` [PnPFrontierBridge.WilliamsBridge.NTimeHierarchyHyp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L70) (L70)
+- `def` [PnPFrontierBridge.WilliamsBridge.toyClockedSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L80) (L80)
+- `structure` [PnPFrontierBridge.WilliamsBridge.CircuitClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L97) (L97)
+- `def` [PnPFrontierBridge.WilliamsBridge.NEXPSubset](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L102) (L102)
+- `structure` [PnPFrontierBridge.WilliamsBridge.HasFastCAPP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L109) (L109)
+- `def` [PnPFrontierBridge.WilliamsBridge.HasEasyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L116) (L116)
+- `def` [PnPFrontierBridge.WilliamsBridge.HasSuccinctCookLevin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L134) (L134)
+- `def` [PnPFrontierBridge.WilliamsBridge.evalAffine](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L199) (L199)
+- `def` [PnPFrontierBridge.WilliamsBridge.countAccept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L219) (L219)
+- `def` [PnPFrontierBridge.WilliamsBridge.allZeroMask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L226) (L226)
+- `def` [PnPFrontierBridge.WilliamsBridge.hasNonZeroBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L330) (L330)
+- `def` [PnPFrontierBridge.WilliamsBridge.fastAffineCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L345) (L345)
+- `def` [PnPFrontierBridge.WilliamsBridge.affineCircuitClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L390) (L390)
+- `def` [PnPFrontierBridge.WilliamsBridge.affineCircuitClass_hasFastCAPP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L410) (L410)
+- `structure` [PnPFrontierBridge.WilliamsBridge.WilliamsWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L419) (L419)
+- `def` [PnPFrontierBridge.WilliamsBridge.williamsWorldWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L427) (L427)
+- `def` [PnPFrontierBridge.WilliamsBridge.holdsNexpLowerBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L436) (L436)
+- `def` [PnPFrontierBridge.WilliamsBridge.npLowerBoundTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/WilliamsBridge.lean#L440) (L440)
 
 </details>
 

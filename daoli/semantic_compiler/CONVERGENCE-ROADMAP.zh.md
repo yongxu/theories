@@ -97,7 +97,7 @@
 
 | 里程碑 | 内容 | 状态 |
 | :--- | :--- | :--- |
-| **`M7b-1`：`daoli-cgg` Op `14`** | [`unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) + `lib.rs` 注册 `Op 14`（`execute_verb_transition_cert_op`），复用 `cgg_prelude_decls` `1..=34` + `id >= 100` 在冻结 `daoli-kernel`（彼时 v1.0 `155,753 B`）证明 `thm_unfolding_step`、`thm_uncoupled_invariance`、`thm_conditional_non_disturbance`、`thm_open_future_or_capture`，并执行 FW2 / Rule 2 / `[U]` / Wall 4 | **已落地闭环**（`HC-TRAIN-59`） |
+| **`M7b-1`：`daoli-cgg` Op `14`** | [`unfolding_cert/mod.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert/mod.rs) + `lib.rs` 注册 `Op 14`（`execute_verb_transition_cert_op`），复用 `cgg_prelude_decls` `1..=34` + `id >= 100` 在冻结 `daoli-kernel`（彼时 v1.0 `155,753 B`）证明 `thm_unfolding_step`、`thm_uncoupled_invariance`、`thm_conditional_non_disturbance`、`thm_open_future_or_capture`，并执行 FW2 / Rule 2 / `[U]` / Wall 4 | **已落地闭环**（`HC-TRAIN-59`） |
 | **`M7b-2`：Python Oracle、CLI 与 LSP 衔接** | [`bridge_cgg.py`](bridge_cgg.py)、[`bridge_target_b.py`](bridge_target_b.py)、`daoli/wasm_dispatch.py`、`daoli zh-judge --verify-kernel`、`daoli zh-verify-transition`、[`daoli/lsp.py`](../lsp.py) `Op 14` 悬停与 `daoli/verifyKernel`、`test_op14_bridge_and_cli.py` | **已落地闭环**（`HC-TRAIN-59`） |
 | **`M7b-3`：离线 IDE v2 `Op 14` 与文档** | [`daoli-wasm/web/`](../../daoli-wasm/web/) 接入 `Op 14` 四定理、0-公理 Lean 4 导出与 SVG 可视化；[`test_web_ide_v1.mjs`](../../daoli-wasm/tests/test_web_ide_v1.mjs) 增补 E2E 断言；更新架构与路线图 | **已落地闭环**（`HC-TRAIN-59`） |
 

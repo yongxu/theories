@@ -75,9 +75,9 @@ Extends static challenge-blind oversight guarantees to evaluation-aware environm
 | integration | [check_alignment_frontiers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/check_alignment_frontiers.py) | — |
 | provenance | [test_alignment_frontiers_tampers.py](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/test_alignment_frontiers_tampers.py) | — |
 | counterexample | [af1_lab.json](../../../../experiments/alignment-frontiers-lab/results/af1_lab.json) | — |
-| counterexample | [REAL-GPU-RESULTS.md](../../../../drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md) | — |
-| counterexample | [ARCHIVE-SUMMARY.md](../../../../drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md) | — |
-| counterexample | [ARCHIVE-SUMMARY.md](../../../../drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | — |
+| counterexample | [REAL-GPU-RESULTS.md](../../../../experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md) | — |
+| counterexample | [ARCHIVE-SUMMARY.md](../../../../experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) | — |
+| counterexample | [ARCHIVE-SUMMARY.md](../../../../experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | — |
 
 Aliases: `AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist`, `AlignmentFrontiers.collusion_sync_advantage_le_dobrushin`, `AlignmentFrontiers.timeVarying_survVec_drift_bound`, `AlignmentFrontiers.changepoint_mixture_anytime_ville`, `AlignmentFrontiers.airgap_cut_preserves_external_passthrough`, `AlignmentFrontiers.tiered_audit_pareto_cone_separation`
 
@@ -85,6 +85,7 @@ Aliases: `AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist`, `AlignmentFro
 ### History
 
 - 2026-12-06 (Row FM1): Added Schema-2 result record for landed #121 AlignmentFrontiers (51 authored theorems, 25 defs, 5 types across 5 Lean modules + HeadlineContracts; 21/21 tamper checks passed; exact-Fraction lab 5/5 OK). AI-written.
+- 2026-12-08: Updated real-LLM counterexample references from consolidated drafts/ stubs to their canonical experiments/real-llm-* reports. AI-written.
 
 </details>
 

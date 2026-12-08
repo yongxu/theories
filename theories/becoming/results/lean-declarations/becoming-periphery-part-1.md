@@ -999,16 +999,16 @@ Imports: `AlgebraicCancellation.ArithmeticCircuits`, `AlgebraicCancellation.Sign
 
 | Theorem or lemma | Line |
 |---|---:|
-| [AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L17) | 17 |
-| [AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L64) | 64 |
+| [AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L25) | 25 |
+| [AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L76) | 76 |
 
 Definitions and types:
 
-- `def` [AlgebraicCancellation.PolynomialSize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L11) (L11)
-- `def` [AlgebraicCancellation.benchmarkPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L13) (L13)
-- `structure` [AlgebraicCancellation.AlgebraicBenchmark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L52) (L52)
-- `def` [AlgebraicCancellation.AlgebraicBenchmark.vp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L56) (L56)
-- `def` [AlgebraicCancellation.AlgebraicBenchmark.vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L59) (L59)
+- `def` [AlgebraicCancellation.PolynomialSize](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L19) (L19)
+- `def` [AlgebraicCancellation.benchmarkPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L21) (L21)
+- `structure` [AlgebraicCancellation.AlgebraicBenchmark](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L61) (L61)
+- `def` [AlgebraicCancellation.AlgebraicBenchmark.vp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L65) (L65)
+- `def` [AlgebraicCancellation.AlgebraicBenchmark.vnp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation.lean#L68) (L68)
 
 </details>
 

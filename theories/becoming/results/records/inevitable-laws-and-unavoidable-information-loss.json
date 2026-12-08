@@ -245,7 +245,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "64be7c78289506125d2e9c2974f4a9b54f9a5e13f50a03c4c6c80a25c98ff7b7"
+      "sha256": "b52d33d2c9be0217153ed4a5bfc7e1ea8f38e048bf19eebde543cc9c42772bd6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/check_inevitable_laws.py",
@@ -305,6 +305,9 @@
   "history": [
     {
       "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified InevitableLaws package from Lean sources and receipt. AI-written."
+    },
+    {
+      "en": "2026-12-08: Refreshed receipt sha256 after adding missing utc timestamp to inevitable-laws-verification.json (Lean proofs and SHA-256 attestations unchanged). AI-written."
     }
   ]
 }

@@ -8,9 +8,9 @@
 
 ## Three Registers · Two Proved Non-Entailments (⊭) · Common Ground (⇄)
 
-- **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the `9`-module, zero-axiom `Init` base (`Becoming.Kernel.*` / `L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
+- **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the 9-module, zero-axiom `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
 - **Non-Entailment 1 (`验`, Rule 2 / Model–World Boundary):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).
-- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`489` `-O` tests), neural failure-boundary walls, and frozen empirical tests.
+- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`490` `-O` tests), neural failure-boundary walls, and frozen empirical tests.
 - **Non-Entailment 2 (`独`, `not_entails` / Is–Ought Boundary):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
 - **Normative Orientation (`向〔生〕 ∅_dyn` — Open Offer of `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.
 - **Common Ground (`公 ⇄` — Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K12` are translation slots; axiom badges come from receipts).

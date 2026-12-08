@@ -84,6 +84,7 @@ Aliases: `AlgebraicCancellation.nisan_ncPerm_total_size`, `AlgebraicCancellation
 ### History
 
 - 2026-12-06 (Row FM2): Added Schema-2 record for verified AlgebraicCancellation package from Lean sources and receipt. AI-written.
+- 2026-12-08: Refreshed source and receipt sha256s after adding toy/abstract AlgebraicBenchmark boundary docstrings (theorem signatures and proof receipt checks unchanged). AI-written.
 
 </details>
 

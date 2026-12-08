@@ -189,7 +189,7 @@
         "PnPFrontierBridge.WilliamsBridge.affine_parity_capp_count",
         "PnPFrontierBridge.WilliamsBridge.nexp_lower_bound_never_entails_np_lower_bound"
       ],
-      "sha256": "2ceaf7ce6fce1a050b7a1e1dd1d763c3b30fd51c09c6cb0c68cbba39e0dd00ec"
+      "sha256": "3c769148a1550ef057ee0462541aacd8d5fe0b00547c13f3e7784cd086dc2ab7"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/MetaComplexityKt.lean",
@@ -243,7 +243,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/pnp-frontier-bridge-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e4c53beeb3414ed24e021c644e7b0a1506ce9d34f57ad83c0a78ea5824c7a4f4"
+      "sha256": "a1a52e1b6cd7069f542d99b63010755a16b4015b86eadee3e13ff7bbd322502c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/check_pnp_frontier_bridge.py",
@@ -296,6 +296,9 @@
   "history": [
     {
       "en": "2026-12-06: Recorded verified PnPFrontierBridge package (#120, 88 authored theorems and 295 authored declarations across 3 [] L1 modules and 2 standard-Mathlib L2/root modules). AI-written."
+    },
+    {
+      "en": "2026-12-08: Refreshed source and receipt sha256s after adding bundled-assumption WilliamsBridge boundary docstrings (theorem signatures and proof receipt checks unchanged). AI-written."
     }
   ]
 }

@@ -86,6 +86,7 @@ Aliases: `PnPFrontierBridge.WilliamsBridge.williams_algo_to_lb_contradiction`, `
 ### History
 
 - 2026-12-06: Recorded verified PnPFrontierBridge package (#120, 88 authored theorems and 295 authored declarations across 3 [] L1 modules and 2 standard-Mathlib L2/root modules). AI-written.
+- 2026-12-08: Refreshed source and receipt sha256s after adding bundled-assumption WilliamsBridge boundary docstrings (theorem signatures and proof receipt checks unchanged). AI-written.
 
 </details>
 

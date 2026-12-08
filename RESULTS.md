@@ -10,19 +10,104 @@
 <a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
 ## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
 
-Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`0`)** · **Tier 1 Core Counterexamples & Pillars (`0`)** · **Tier 2 Leaf Corollaries & Domain Instances (`816`)** (total `816`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`43`)** · **Tier 1 Core Counterexamples & Pillars (`42`)** · **Tier 2 Leaf Corollaries & Domain Instances (`731`)** (total `816`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
 
-### Tier 0 — Core Mother Laws (0)
+### Tier 0 — Core Mother Laws (43)
 
 | ID | Result | In-Degree | Status |
 |---|---|---:|---|
+| `what-the-dynamics-leave-open` | [What the dynamics leave open of the continuation condition, and what closes it](theories/becoming/results/records/what-the-dynamics-leave-open.md) | `56` | `recorded-checked` |
+| `recurrence-without-premise` | [Recurrence under every law of change](theories/becoming/results/records/recurrence-without-premise.md) | `51` | `recorded-checked` |
+| `continuation-relative-to-a-class` | [Continuation relative to a class](theories/becoming/results/records/continuation-relative-to-a-class.md) | `32` | `recorded-checked` |
+| `shared-laws-on-the-grammar` | [The shared laws on the grammar](theories/becoming/results/records/shared-laws-on-the-grammar.md) | `29` | `recorded-checked` |
+| `more-needs-renewers` | [More needs more renewers](theories/becoming/results/records/more-needs-renewers.md) | `25` | `recorded-checked` |
+| `counterfactual-is-the-course` | [The counterfactual is the course](theories/becoming/results/records/counterfactual-is-the-course.md) | `24` | `recorded-checked` |
+| `laws-of-one-step` | [The laws of one step](theories/becoming/results/records/laws-of-one-step.md) | `23` | `recorded-checked` |
+| `testing-within-couplings` | [Testing within the couplings](theories/becoming/results/records/testing-within-couplings.md) | `22` | `recorded-checked` |
+| `open-interface-composition-and-replacement` | [Open-interface composition, boundary hiding, structural replacement, and laxity](theories/becoming/results/records/open-interface-composition-and-replacement.md) | `21` | `recorded-checked` |
+| `coming-and-ceasing-keep-pace` | [Coming to be and ceasing to be keep pace](theories/becoming/results/records/coming-and-ceasing-keep-pace.md) | `19` | `recorded-checked` |
+| `generalization-through-lumping` | [Generalization through a lumping](theories/becoming/results/records/generalization-through-lumping.md) | `19` | `recorded-checked` |
+| `conditioning-by-restriction` | [Conditioning by restriction, shares and a generative model's posterior](theories/becoming/results/records/conditioning-by-restriction.md) | `18` | `recorded-checked` |
+| `margin-of-a-regime` | [The margin of a regime](theories/becoming/results/records/margin-of-a-regime.md) | `18` | `recorded-checked` |
+| `typicality-by-counting` | [Typicality by counting](theories/becoming/results/records/typicality-by-counting.md) | `18` | `recorded-checked` |
+| `becoming-dependence-dynamics` | [Dependence that forms, holds, breaks and transforms](theories/becoming/results/records/becoming-dependence-dynamics.md) | `17` | `recorded-checked` |
+| `capture-through-the-rule` | [Capture through the rule: a selection whose rule reads the share it selects](theories/becoming/results/records/capture-through-the-rule.md) | `16` | `recorded-checked` |
+| `four-cases-of-a-part` | [Four cases of a part](theories/becoming/results/records/four-cases-of-a-part.md) | `16` | `recorded-checked` |
+| `levels-of-closure` | [Five levels of closure](theories/becoming/results/records/levels-of-closure.md) | `16` | `recorded-checked` |
+| `process-and-frame-as-readings` | [Process and frame as readings of one unfolding](theories/becoming/results/records/process-and-frame-as-readings.md) | `16` | `recorded-checked` |
+| `selection-term-over-generations` | [The selection term proper, over generations](theories/becoming/results/records/selection-term-over-generations.md) | `16` | `recorded-checked` |
+| `selection-through-couplings` | [Selection through the couplings](theories/becoming/results/records/selection-through-couplings.md) | `16` | `recorded-checked` |
+| `becoming-renewal-reading` | [Renewal on runs and the relational reading of living](theories/becoming/results/records/becoming-renewal-reading.md) | `15` | `recorded-checked` |
+| `identification-where-bounded` | [Identification where bounded](theories/becoming/results/records/identification-where-bounded.md) | `13` | `recorded-checked` |
+| `universal-process-kernel-and-classicality-separations` | [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md) | `12` | `recorded-checked` |
+| `joins-between-the-layers` | [Joins between the relational, probabilistic and operator models](theories/becoming/results/records/joins-between-the-layers.md) | `3` | `recorded-checked` |
+| `kept-at-the-length-of-a-list` | [What a list holds: kept at its length, kept for good](theories/becoming/results/records/kept-at-the-length-of-a-list.md) | `3` | `recorded-checked` |
+| `rate-of-a-nonnegative-web-read-off-positive-profiles` | [The rate of a nonnegative web, read off positive profiles](theories/becoming/results/records/rate-of-a-nonnegative-web-read-off-positive-profiles.md) | `3` | `recorded-checked` |
+| `requisite-variety-and-the-held-regulator` | [Requisite variety, and the model a held regulator carries](theories/becoming/results/records/requisite-variety-and-the-held-regulator.md) | `3` | `recorded-checked` |
+| `a-network-of-dissipative-parts-is-one-part` | [A network of dissipative parts is one part](theories/becoming/results/records/a-network-of-dissipative-parts-is-one-part.md) | `2` | `recorded-checked` |
+| `data-processing-as-dissipation` | [Data processing as dissipation, and from the variational law](theories/becoming/results/records/data-processing-as-dissipation.md) | `2` | `recorded-checked` |
+| `the-unhalted-diagonal-is-the-halting-set-of-no-member` | [Halting as a case of the diagonal gap](theories/becoming/results/records/the-unhalted-diagonal-is-the-halting-set-of-no-member.md) | `2` | `recorded-checked` |
+| `control-kernel-and-policy-certificate` | [The control kernel: the largest region kept by a choice of acts](theories/becoming/results/records/control-kernel-and-policy-certificate.md) | `1` | `recorded-checked` |
+| `identification-where-runs-part` | [Identification where runs part](theories/becoming/results/records/identification-where-runs-part.md) | `1` | `recorded-checked` |
+| `open-concern` | [Concern-preserving handoffs and persistence of a prestated wide-concern type (L1–L3)](theories/becoming/results/records/open-concern.md) | `1` | `recorded-checked` |
+| `expected-dissipation-and-the-sublevel-exit-bound` | [Dissipation in expectation: how likely a sublevel is left](theories/becoming/results/records/expected-dissipation-and-the-sublevel-exit-bound.md) | `0` | `recorded-checked` |
+| `one-reading-whichever-model-holds` | [One reading whichever model holds](theories/becoming/results/records/one-reading-whichever-model-holds.md) | `0` | `recorded-checked` |
+| `open-frontier-morphogenesis-and-asymmetric-zhige` | [Open frontier: concern morphogenesis, evolving certificates, non-Markov robustness, basin steering, infinite-dimensional DPI, and asymmetric de-escalation](theories/becoming/results/records/open-frontier-morphogenesis-and-asymmetric-zhige.md) | `0` | `recorded-checked` |
+| `pairwise-tables-and-independent-generating-points` | [Pairwise joint tables and linearly independent generating points](theories/becoming/results/records/pairwise-tables-and-independent-generating-points.md) | `0` | `recorded-checked` |
+| `reading-an-answer-through-a-summary` | [Reading an answer through a summary: alike on merged states](theories/becoming/results/records/reading-an-answer-through-a-summary.md) | `0` | `recorded-checked` |
+| `stabilization-from-witnessed-bounds` | [Stabilization from witnessed lower bounds](theories/becoming/results/records/stabilization-from-witnessed-bounds.md) | `0` | `recorded-checked` |
+| `stopping-at-a-peak-of-intake` | [Stopping at a peak of intake](theories/becoming/results/records/stopping-at-a-peak-of-intake.md) | `0` | `recorded-checked` |
+| `when-clearing-receipts-raises-the-assessment` | [When clearing receipts raises the assessment](theories/becoming/results/records/when-clearing-receipts-raises-the-assessment.md) | `0` | `recorded-checked` |
+| `when-two-periodic-readings-meet` | [When two periodic readings meet](theories/becoming/results/records/when-two-periodic-readings-meet.md) | `0` | `recorded-checked` |
 
-### Tier 1 — Core Counterexamples & Constructive Pillars (0)
+### Tier 1 — Core Counterexamples & Constructive Pillars (42)
 
 | ID | Result | In-Degree | Counterexamples |
 |---|---|---:|---:|
+| `generation-and-degeneration-at-two-grains` | [Generation, keeping and degeneration at two grains](theories/becoming/results/records/generation-and-degeneration-at-two-grains.md) | `14` | `2` |
+| `projection-carrying-a-law` | [A projection carrying a law](theories/becoming/results/records/projection-carrying-a-law.md) | `14` | `3` |
+| `how-much-difference-arrives` | [How much difference arrives](theories/becoming/results/records/how-much-difference-arrives.md) | `13` | `2` |
+| `no-finite-part-bears-taking` | [Recurring taking keeps finite families from staying closed](theories/becoming/results/records/no-finite-part-bears-taking.md) | `13` | `9` |
+| `evaluative-independence-universal` | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](theories/becoming/results/records/evaluative-independence-universal.md) | `12` | `1` |
+| `map-of-premises` | [The map of premises](theories/becoming/results/records/map-of-premises.md) | `11` | `2` |
+| `metaethical-core-characterization` | [Living significance on the Becoming spine, characterized by a seed and boundary neutrality](theories/becoming/results/records/metaethical-core-characterization.md) | `11` | `5` |
+| `own-count-misses-joint-excess` | [Counting one's own draw misses joint excess](theories/becoming/results/records/own-count-misses-joint-excess.md) | `11` | `2` |
+| `premise-recognition-envelope-and-refutability` | [Premise-recognition envelopes, graded-slack handoffs, and three-class refutability](theories/becoming/results/records/premise-recognition-envelope-and-refutability.md) | `11` | `1` |
+| `space-and-its-parts` | [The whole and its parts](theories/becoming/results/records/space-and-its-parts.md) | `11` | `2` |
+| `timely-response-necessity` | [Necessary relations for a timely response](theories/becoming/results/records/timely-response-necessity.md) | `11` | `1` |
+| `what-an-optimum-does-beyond-what-couples-in` | [What an optimum does beyond what couples in](theories/becoming/results/records/what-an-optimum-does-beyond-what-couples-in.md) | `11` | `1` |
+| `census-balance` | [The census balance](theories/becoming/results/records/census-balance.md) | `10` | `1` |
+| `claims-shown-in-context` | [Claims shown in context](theories/becoming/results/records/claims-shown-in-context.md) | `10` | `1` |
+| `configurations-alike-by-relation` | [A configuration is how it relates](theories/becoming/results/records/configurations-alike-by-relation.md) | `10` | `1` |
+| `continuation-condition-yields-living-significance` | [The continuation condition yields living significance](theories/becoming/results/records/continuation-condition-yields-living-significance.md) | `10` | `3` |
+| `continued-change-needs-openness` | [Openness and the rest theorem](theories/becoming/results/records/continued-change-needs-openness.md) | `10` | `7` |
+| `how-a-carried-difference-grows` | [How a carried difference grows](theories/becoming/results/records/how-a-carried-difference-grows.md) | `10` | `1` |
+| `quantum-operator-layer-three-layer-architecture` | [Non-commutative operator algebras, subalgebra edge modes, Bell blindness, and Petz recovery](theories/becoming/results/records/quantum-operator-layer-three-layer-architecture.md) | `10` | `4` |
+| `becoming-stepwise-reading` | [The stepwise reading](theories/becoming/results/records/becoming-stepwise-reading.md) | `9` | `15` |
+| `closing-needs-net-draw` | [Closing needs a net draw](theories/becoming/results/records/closing-needs-net-draw.md) | `9` | `2` |
+| `evolution-on-descent` | [Evolution on descent](theories/becoming/results/records/evolution-on-descent.md) | `9` | `1` |
+| `experiment-needs-return` | [Experiment needs return](theories/becoming/results/records/experiment-needs-return.md) | `9` | `1` |
+| `identity-across-steps` | [Identity across steps](theories/becoming/results/records/identity-across-steps.md) | `9` | `11` |
+| `life-as-condition-of-life` | [Life as a condition of life](theories/becoming/results/records/life-as-condition-of-life.md) | `9` | `6` |
+| `observational-fidelity-and-multi-regime-error` | [Query-image TV blindness floor, multi-query separation, and three-regime error contrast](theories/becoming/results/records/observational-fidelity-and-multi-regime-error.md) | `9` | `1` |
+| `oplax-history-comparison-and-relational-loss` | [Oplax Span(F) history comparison, Beck-Chevalley characterization, and relational loss obstructions](theories/becoming/results/records/oplax-history-comparison-and-relational-loss.md) | `9` | `3` |
+| `what-a-rise-draws-from-beyond` | [What a rise draws from beyond](theories/becoming/results/records/what-a-rise-draws-from-beyond.md) | `9` | `1` |
+| `closed-capture` | [Closed capture: a loop whose every level reads only the share](theories/becoming/results/records/closed-capture.md) | `8` | `1` |
+| `feeding-closure` | [The feeding closure](theories/becoming/results/records/feeding-closure.md) | `8` | `1` |
+| `free-energy-bound-in-counts` | [The free-energy bound in counts](theories/becoming/results/records/free-energy-bound-in-counts.md) | `8` | `2` |
+| `groups-whose-conditions-are-coupled` | [Groups whose conditions are coupled](theories/becoming/results/records/groups-whose-conditions-are-coupled.md) | `8` | `1` |
+| `learning-by-refutation` | [Extrapolation by elimination](theories/becoming/results/records/learning-by-refutation.md) | `8` | `1` |
+| `market-protected-continuation` | [Continued market operation under a protection certificate](theories/becoming/results/records/market-protected-continuation.md) | `8` | `2` |
+| `relational-renewal-classification` | [Renewing and consuming as a relation to participated conditions](theories/becoming/results/records/relational-renewal-classification.md) | `8` | `4` |
+| `significance-retained-within-margin` | [Significance retained within the margin](theories/becoming/results/records/significance-retained-within-margin.md) | `8` | `2` |
+| `sum-over-histories-exact` | [The exact sum over histories](theories/becoming/results/records/sum-over-histories-exact.md) | `8` | `1` |
+| `tests-fix-likeness-where-determined` | [Tests that fix likeness](theories/becoming/results/records/tests-fix-likeness-where-determined.md) | `8` | `3` |
+| `the-markov-blanket-as-a-coupling-structure` | [The Markov blanket as a coupling structure](theories/becoming/results/records/the-markov-blanket-as-a-coupling-structure.md) | `8` | `2` |
+| `what-lasts-closes-loops-in-time` | [What lasts closes loops of feeding in time](theories/becoming/results/records/what-lasts-closes-loops-in-time.md) | `8` | `4` |
+| `where-a-run-goes-on` | [Where a run goes on](theories/becoming/results/records/where-a-run-goes-on.md) | `8` | `1` |
+| `widening-as-what-every-positive-weighting-ranks` | [Widening as what every positive weighting ranks](theories/becoming/results/records/widening-as-what-every-positive-weighting-ranks.md) | `8` | `1` |
 
-*Tier 2 holds `816` derived corollaries and domain instances indexed by chapter below.*
+*Tier 2 holds `731` derived corollaries and domain instances indexed by chapter below.*
 
 ## Start here
 

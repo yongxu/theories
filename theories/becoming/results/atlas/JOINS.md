@@ -712,8 +712,8 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | computational-neuro-mechanisms-n1-n4 | mixed | [computational-neuro-mechanisms](../../../../experiments/computational-neuro-mechanisms/RESULTS.md) | 1 | 0 | 0 |
 | transformer-superposition-guard-v1 | mixed | [transformer-superposition-guard](../../../../experiments/transformer-superposition-guard/RESULTS.md) | 1 | 0 | 0 |
 | live-repo-oversight-dogfood-fc1 | mixed | [live-repo-oversight-dogfood](../../../../experiments/live-repo-oversight-dogfood/RESULTS.md) | 0 | 0 | 0 |
-| ex1-llm-real-gpu-boundary-trials | mixed | [2026-12-06-real-llm-boundary-trials](../../../../drafts/2026-12-06-real-llm-boundary-trials/REAL-GPU-RESULTS.md) | 1 | 0 | 0 |
-| ex2-ex6-real-llm-gpu-battery | mixed | [2026-12-06-real-llm-gpu-battery](../../../../drafts/2026-12-06-real-llm-gpu-battery/ARCHIVE-SUMMARY.md) | 1 | 0 | 0 |
+| ex1-llm-real-gpu-boundary-trials | mixed | [real-llm-boundary-trials](../../../../experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md) | 1 | 0 | 0 |
+| ex2-ex6-real-llm-gpu-battery | mixed | [real-llm-gpu-battery](../../../../experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) | 1 | 0 | 0 |
 | aesthetic-mirror-deepening-lab | mixed | [aesthetic-mirror-deepening-lab](../../../../experiments/aesthetic-mirror-deepening-lab/RESULTS.md) | 1 | 0 | 1 |
 | asymmetric-zhige-coexistence | passed | [asymmetric-zhige-lab](../../../../experiments/asymmetric-zhige-lab/RESULTS.md) | 1 | 0 | 0 |
 | convergence-crucible-conv1 | mixed | [convergence-crucible](../../../../experiments/convergence-crucible/RESULTS.md) | 1 | 0 | 0 |
@@ -727,7 +727,7 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 | neuro-boundary-bridges-n5-n7 | mixed | [neuro-boundary-bridges-lab](../../../../experiments/neuro-boundary-bridges-lab/RESULTS.md) | 0 | 0 | 0 |
 | neuro-executive-allostasis-n8-n10 | mixed | [neuro-executive-allostasis-lab](../../../../experiments/neuro-executive-allostasis-lab/RESULTS.md) | 0 | 0 | 0 |
 | parity-order-reduction-lab | passed | [parity-order-reduction-lab](../../../../experiments/parity-order-reduction-lab/RESULTS.md) | 1 | 0 | 1 |
-| real-llm-gpu-followup-ex7-ex9 | mixed | [2026-12-06-real-llm-gpu-followup](../../../../drafts/2026-12-06-real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | 1 | 0 | 0 |
+| real-llm-gpu-followup-ex7-ex9 | mixed | [real-llm-gpu-followup](../../../../experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | 1 | 0 | 0 |
 | seedbed-escape-anti-capture | passed | [seedbed-escape-lab](../../../../experiments/seedbed-escape-lab/RESULTS.md) | 2 | 0 | 0 |
 | seeing-to-counting-probe | passed | [seeing-to-counting-probe](../../../../experiments/seeing-to-counting-probe/README.md) | 1 | 0 | 0 |
 | EV19-v2 | mixed | [horizon-and-system](../../../../experiments/horizon-and-system/RESULTS-v2.md) | 0 | 0 | 0 |

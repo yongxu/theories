@@ -153,7 +153,7 @@
         "AlgebraicCancellation.finite_prefix_cannot_classify_superpolynomial_size",
         "AlgebraicCancellation.finite_benchmark_prefix_cannot_certify_vp_ne_vnp"
       ],
-      "sha256": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455"
+      "sha256": "b0a3706f720246d92b705acffb8e8dca7e644fbbe47bf1d339bc747e20bb300a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/AlgebraicCancellation/AlgebraicBooleanFirewall.lean",
@@ -219,7 +219,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/algebraic-cancellation-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "9f3d9f1ea3572faf3d2ee958c2f2c6f4681d3b4c7bd1129be546e2325dc2b171"
+      "sha256": "fb7d6f45acd6d0fca6f196f6c8e89002c80eb332980c40026e259279221e7d78"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/algebraic-cancellation/check_algebraic_cancellation.py",
@@ -272,6 +272,9 @@
   "history": [
     {
       "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified AlgebraicCancellation package from Lean sources and receipt. AI-written."
+    },
+    {
+      "en": "2026-12-08: Refreshed source and receipt sha256s after adding toy/abstract AlgebraicBenchmark boundary docstrings (theorem signatures and proof receipt checks unchanged). AI-written."
     }
   ]
 }

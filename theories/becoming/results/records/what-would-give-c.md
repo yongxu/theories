@@ -137,6 +137,7 @@ Aliases: `what would give C`, `what would give C's order on a listing`, `什么�
 - 10 November 2026, AG review, seventh pass (on Ren's messages 9 to 12 of 9 November 2026, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md, and the sixth pass's two cold readings): title 'What would give an order meeting C on a listing', as chapter 7 now says it, C being a requirement on an order; the former title stays an alias. No law changed.
 - 10 November 2026, AG eighth pass: "one way" no longer labels the direction of the path result (the converse is not shown); its home section says "each route to an order meeting C" for "each route to C's order", C being a requirement on an order. The title is kept: it is bound into the receipt's scope strings. No law changed (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
 - 10 November 2026, AG ninth pass: a related detail says C as a requirement on an order: a mixed whole is one "of which C asks nothing", not one "C does not rank". No law changed (on the eighth pass's critic, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).
+- 2026-12-08: Refreshed 08-METHOD.md sha256 after extracting Dec-2026 closure listings into DEC-2026-CLOSURES-APPENDIX.md while keeping OPEN_LEAD phrases and links intact. AI-written.
 
 </details>
 

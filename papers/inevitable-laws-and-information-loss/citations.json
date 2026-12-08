@@ -3,7 +3,7 @@
   "paper": "inevitable-laws-and-information-loss",
   "row": "CFP3",
   "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/inevitable-laws-verification.json",
-  "receipt_sha256": "64be7c78289506125d2e9c2974f4a9b54f9a5e13f50a03c4c6c80a25c98ff7b7",
+  "receipt_sha256": "b52d33d2c9be0217153ed4a5bfc7e1ea8f38e048bf19eebde543cc9c42772bd6",
   "contracts_file": "experiments/integrated-correction/general-framework/generative-basis/lean/inevitable-laws/HeadlineContracts.lean",
   "total_authored_theorems_in_package": 136,
   "headline_contract_count": 73,

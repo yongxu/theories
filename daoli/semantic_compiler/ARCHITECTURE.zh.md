@@ -295,7 +295,7 @@
 
 ### 10.4 支柱二：`daoli-cgg` Op `14`（见道动力学四定理）与端到端联动（`Stage v7b`）
 
-在不改动彼时冻结的 `PRC9` v1.0 `daoli-kernel`（`155,753 B`；注：`PRC10` 已升级并冻结为 v1.1 `178,251 B`，见第十一节）任何一字节的前提下，[`daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) 实现并在 `lib.rs` 注册 **`Op 14`（`execute_verb_transition_cert_op`）**（`daoli-cgg-wasm/src/lib.rs` 零改动）：
+在不改动彼时冻结的 `PRC9` v1.0 `daoli-kernel`（`155,753 B`；注：`PRC10` 已升级并冻结为 v1.1 `178,251 B`，见第十一节）任何一字节的前提下，[`daoli-wasm/cgg/daoli-cgg/src/unfolding_cert/mod.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert/mod.rs) 实现并在 `lib.rs` 注册 **`Op 14`（`execute_verb_transition_cert_op`）**（`daoli-cgg-wasm/src/lib.rs` 零改动）：
 
 1. **前置护栏顺序（同 Op 12/13）**：
    - `cgg-wall3-v1` 语法与资源有界校验（节点 `<= 64`、耦合 `<= 128`、轨迹边 `<= 256`，全精确整数/有理数）；
@@ -343,7 +343,7 @@
 
 ### 11.4 `Op 14` 独立目标加固
 
-- [`daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert.rs) 新增证明无关的 `build_independent_goal_bundle`（`GOAL_ROOT_ID = 10_000`）；
+- [`daoli-wasm/cgg/daoli-cgg/src/unfolding_cert/goals.rs`](../../daoli-wasm/cgg/daoli-cgg/src/unfolding_cert/goals.rs) 新增证明无关的 `build_independent_goal_bundle`（`GOAL_ROOT_ID = 10_000`）；
 - `verify_cert_against_goal_bytes` 即使在调用方提供 `goal_dcert` / `goal_sha256` 时也恒定对照独立降维目标进行核验，阻断目标掉包或降级；
 - 加固 `CGGEq.rec` 非空传输与 Theorem 3 中 `ULocus.rec` 的局域敏感性（Rule 1 按 `preCheck` / `Or` 析取范围校准）；[`op14_kernel_proofs.rs`](../../daoli-wasm/cgg/daoli-cgg/tests/op14_kernel_proofs.rs) 覆盖 `7/7` 负向篡改/掉包/伪造 `Eq.refl` 测试（引自 `PRC10` 落地审计台账）。
 

@@ -279,6 +279,7 @@ TESTS = {
                        LEAN + '/**/*.lean', 'tools/publishing/build_site.py'),
     'test_moves': (),
     'test_navigation_pages': (RECORDS, DATA + 'law-families.json', DATA + 'shared-laws.json'),
+    'test_navigation_tiered_spine': (RECORDS, 'tools/research/navigation.py'),
     # the periphery driver on a made-up manifest in a temporary folder; it runs no Lean and reads no live receipt
     'test_periphery_driver': (LEAN + '/check_periphery.py', 'tools/research/lean_receipts.py'),
     'test_lean_receipts': (LEAN + '/check_periphery.py', 'tools/research/check_foundation_freeze.py',
@@ -350,6 +351,8 @@ TESTS = {
                              'experiments/guarded-alignment-runtime/guarded_alignment/zh_grammar.py',
                              'theories/becoming/daoli/DAOLI-*.zh.md', LEAN + '/**/*.lean',
                              LEAN + '/daoli-l2/**', 'daoli-wasm/**'),
+    'test_daoli_glyph_semantics': (DATA + 'daoli-glyph-dag.json', LEAN + '/**/*.lean',
+                                   'theories/becoming/review/BONFIRE-SEMANTIC-REMEDIATION-2026-12-08.md'),
     'test_index_render': (),
     'test_machine_disk': ('tools/machine/disk.py',),
     'test_machine_packages': ('tools/machine/packages.py', 'tools/machine/worktree.py'),

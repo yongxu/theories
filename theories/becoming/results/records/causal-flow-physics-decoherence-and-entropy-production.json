@@ -203,7 +203,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/causal-flow-physics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "fc7c268e81c608038495db504efbab7b4d4533d31d8199889e265637df94380f"
+      "sha256": "9c448c24330b7cc4970128b4a7712a2c74e87b9aaf542be11eb9831780f5bcb0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/causal-flow-physics/check_causal_flow_physics.py",
@@ -249,6 +249,9 @@
   "history": [
     {
       "en": "2026-12-06 (Row FM2): Added Schema-2 record for verified CausalFlowPhysics package from Lean sources and receipt. AI-written."
+    },
+    {
+      "en": "2026-12-08: Refreshed receipt sha256 after adding missing utc timestamp to causal-flow-physics-verification.json (Lean proofs and SHA-256 attestations unchanged). AI-written."
     }
   ]
 }

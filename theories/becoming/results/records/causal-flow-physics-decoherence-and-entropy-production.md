@@ -83,6 +83,7 @@ Aliases: `CausalFlowPhysics.exact_quantum_entropy_production`, `CausalFlowPhysic
 ### History
 
 - 2026-12-06 (Row FM2): Added Schema-2 record for verified CausalFlowPhysics package from Lean sources and receipt. AI-written.
+- 2026-12-08: Refreshed receipt sha256 after adding missing utc timestamp to causal-flow-physics-verification.json (Lean proofs and SHA-256 attestations unchanged). AI-written.
 
 </details>
 
