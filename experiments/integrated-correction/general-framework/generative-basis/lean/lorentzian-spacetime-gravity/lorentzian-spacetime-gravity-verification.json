@@ -5,7 +5,7 @@
     "propext"
   ],
   "anti_drift_gates": {
-    "declarations_scanned": 285,
+    "declarations_scanned": 309,
     "findings": {
       "gate2_underscore_premises": [],
       "gate3a_empty_firewall2": [],
@@ -20,18 +20,18 @@
       "gate3b": true,
       "gate3c": true
     },
-    "theorems_scanned": 157
+    "theorems_scanned": 170
   },
   "bridge_module": "LorentzianSpacetimeGravity",
   "checker_files": {
-    "HeadlineContracts.lean": "859c82201cc176a44b2979b15e8acd644a6039dc3ae572b558f1d112999f401d",
-    "check_lorentzian_spacetime_gravity.py": "eaee48a1da07996be4cfcc224652f7d9fb794b945c9644160d6ac3b492a577ff",
+    "HeadlineContracts.lean": "5df12e17e2cb2014d60e7cda0b39e965e123e5079af94d4271ca5d8340d81212",
+    "check_lorentzian_spacetime_gravity.py": "2b5b9d9aeff700d7729265fa38b9e767b330df98fb8f19cab1b8fb8b4bd1a795",
     "test_lorentzian_spacetime_gravity_tampers.py": "04cd3c3fab8e2e7b789dc8bcd37e69af60f8b117221ecd7221d92a5d1668485a"
   },
   "counts": {
-    "def": 108,
-    "theorem": 157,
-    "type": 20
+    "def": 116,
+    "theorem": 170,
+    "type": 23
   },
   "frozen": {
     "diff_main_tip": [],
@@ -55,12 +55,12 @@
       "papers/README.md",
       "_process/FOUNDATION-FREEZE-v1.json"
     ],
-    "head": "21b11af5a77e6e3dee76f915c5c24c86afefc9e7",
-    "main": "06287d6f259f286322c6ea5bfec463b20d169997",
+    "head": "f82388d521574305ba9236b112b1aecbaf8e7ec5",
+    "main": "98f15004a0785edd1bc51ea19424e082559ebac5",
     "status": []
   },
   "frozen_paths_checked_untouched": true,
-  "headline_contract_count": 119,
+  "headline_contract_count": 132,
   "headline_contracts_verified": true,
   "modules": {
     "LorentzianSpacetimeGravity": {
@@ -72,7 +72,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 398
+          "line": 399
         },
         "LorentzianSpacetimeGravity.LorentzianEmpiricalBoundary": {
           "axioms": [
@@ -81,7 +81,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 463
+          "line": 464
         },
         "LorentzianSpacetimeGravity.LorentzianOpenFrontiersUnentailed": {
           "axioms": [
@@ -90,7 +90,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 528
+          "line": 529
         },
         "LorentzianSpacetimeGravity.LorentzianSpacetimeGravityConfig": {
           "axioms": [
@@ -99,7 +99,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 87
+          "line": 88
         },
         "LorentzianSpacetimeGravity.LorentzianSpacetimeGravityLaw": {
           "axioms": [
@@ -108,7 +108,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 178
+          "line": 179
         },
         "LorentzianSpacetimeGravity.ScaleWindowConfig": {
           "axioms": [
@@ -117,7 +117,16 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 346
+          "line": 347
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 596
         },
         "LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult": {
           "axioms": [
@@ -126,7 +135,7 @@
             "propext"
           ],
           "kind": "inductive",
-          "line": 292
+          "line": 293
         },
         "LorentzianSpacetimeGravity.canonicalScaleWindowConfig": {
           "axioms": [
@@ -135,7 +144,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 352
+          "line": 353
         },
         "LorentzianSpacetimeGravity.globalNonnegRicci": {
           "axioms": [
@@ -144,7 +153,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 437
+          "line": 438
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeEvaluativeWitness": {
           "axioms": [
@@ -153,7 +162,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 556
+          "line": 557
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityConfigWitness": {
           "axioms": [
@@ -162,7 +171,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 129
+          "line": 130
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds": {
           "axioms": [
@@ -171,7 +180,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 244
+          "line": 245
         },
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited": {
           "axioms": [
@@ -180,7 +189,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 284
+          "line": 285
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target": {
           "axioms": [
@@ -189,7 +198,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 578
+          "line": 579
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails": {
           "axioms": [
@@ -198,7 +207,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 569
+          "line": 570
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall": {
           "axioms": [
@@ -207,7 +216,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 494
+          "line": 495
         },
         "LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed": {
           "axioms": [
@@ -216,7 +225,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 543
+          "line": 544
         },
         "LorentzianSpacetimeGravity.planckWallDeviation": {
           "axioms": [
@@ -225,7 +234,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 402
+          "line": 403
         },
         "LorentzianSpacetimeGravity.planckWallDeviation_agrees": {
           "axioms": [
@@ -234,7 +243,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 405
+          "line": 406
         },
         "LorentzianSpacetimeGravity.planckWallDeviation_breaks_subplanck": {
           "axioms": [
@@ -243,7 +252,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 413
+          "line": 414
         },
         "LorentzianSpacetimeGravity.ricciWindowAgree": {
           "axioms": [
@@ -252,7 +261,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 433
+          "line": 434
         },
         "LorentzianSpacetimeGravity.scaleWindowAgree": {
           "axioms": [
@@ -261,7 +270,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 394
+          "line": 395
         },
         "LorentzianSpacetimeGravity.scaleWindowMotherSystem": {
           "axioms": [
@@ -270,7 +279,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 360
+          "line": 361
         },
         "LorentzianSpacetimeGravity.scale_window_mother_holds": {
           "axioms": [
@@ -279,7 +288,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 378
+          "line": 379
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile": {
           "axioms": [
@@ -288,7 +297,7 @@
             "propext"
           ],
           "kind": "def",
-          "line": 441
+          "line": 442
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile_agrees": {
           "axioms": [
@@ -297,7 +306,7 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 444
+          "line": 445
         },
         "LorentzianSpacetimeGravity.screenedNegativeRicciProfile_breaks_global": {
           "axioms": [
@@ -306,7 +315,16 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 449
+          "line": 450
+        },
+        "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 610
         },
         "LorentzianSpacetimeGravity.unified_spacetime_gravity_chain": {
           "axioms": [
@@ -315,12 +333,12 @@
             "propext"
           ],
           "kind": "theorem",
-          "line": 314
+          "line": 315
         }
       },
       "authored_def_count": 10,
-      "authored_theorem_count": 12,
-      "authored_type_count": 6,
+      "authored_theorem_count": 13,
+      "authored_type_count": 7,
       "expected_theorems": [
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_holds",
         "LorentzianSpacetimeGravity.lorentzianSpacetimeGravityLaw_inhabited",
@@ -329,7 +347,8 @@
         "LorentzianSpacetimeGravity.lorentzian_spacetime_finite_window_wall",
         "LorentzianSpacetimeGravity.lorentzian_spacetime_open_frontiers_not_entailed",
         "LorentzianSpacetimeGravity.lorentzian_spacetime_evaluative_non_entails",
-        "LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target"
+        "LorentzianSpacetimeGravity.lorentzian_spacetime_cannot_entail_target",
+        "LorentzianSpacetimeGravity.sprinkling_and_bms_bridge_synthesis"
       ],
       "file": "LorentzianSpacetimeGravity.lean",
       "header_imports": [
@@ -340,6 +359,7 @@
         "LorentzianSpacetimeGravity.PalatiniVariation",
         "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
         "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting",
+        "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge",
         "Becoming.Kernel.Modal",
         "Becoming.FinitePrefixFirewall",
         "OperationalSpace.Base",
@@ -1201,6 +1221,78 @@
           ],
           "kind": "def"
         },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.bmsCutoffBlindSpot": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.bmsNonabelian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.concreteSprinklingConverges": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.concreteVoidSummable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.SprinklingAndBMSSynthesisResult.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
         "LorentzianSpacetimeGravity.UnifiedSpacetimeGravityChainResult.casesOn": {
           "axioms": [
             "Classical.choice",
@@ -1402,7 +1494,7 @@
           "kind": "theorem"
         }
       },
-      "sha256": "d40a5934d4b6484a8cd2301d12d34f3e4dae81e503b689c2548fcd42ab270d89",
+      "sha256": "ce4f957cc088842a453f93554a2ecfc6d1a94072e4f0375ee0d70017eebffc63",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -6846,27 +6938,587 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge": {
+      "authored": {
+        "LorentzianSpacetimeGravity.BMSFrame": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 239
+        },
+        "LorentzianSpacetimeGravity.BMSSummable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 230
+        },
+        "LorentzianSpacetimeGravity.HasNonzeroSoftMemory": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 383
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "inductive",
+          "line": 100
+        },
+        "LorentzianSpacetimeGravity.bmsChargePairing": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 286
+        },
+        "LorentzianSpacetimeGravity.bmsCompose": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 245
+        },
+        "LorentzianSpacetimeGravity.bmsL1Norm": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 234
+        },
+        "LorentzianSpacetimeGravity.bmsTruncate": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 379
+        },
+        "LorentzianSpacetimeGravity.bms_bridge_not_entails_normative": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 438
+        },
+        "LorentzianSpacetimeGravity.bms_charge_pairing_summable_and_bound": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 292
+        },
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_cannot_certify": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 427
+        },
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_fiber_split": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 389
+        },
+        "LorentzianSpacetimeGravity.bms_memory_holonomy_shift": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 317
+        },
+        "LorentzianSpacetimeGravity.bms_semidirect_nonabelian": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 260
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 364
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 146
+        },
+        "LorentzianSpacetimeGravity.poissonVoidProb": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def",
+          "line": 58
+        },
+        "LorentzianSpacetimeGravity.poisson_sprinkling_concentration_converges_to_limit": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 112
+        },
+        "LorentzianSpacetimeGravity.poisson_void_prob_bounds": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 61
+        },
+        "LorentzianSpacetimeGravity.poisson_void_union_bound_summable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 71
+        },
+        "LorentzianSpacetimeGravity.sprinkling_bounded_density_void_wall": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 217
+        },
+        "LorentzianSpacetimeGravity.sprinkling_concrete_witness": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem",
+          "line": 175
+        }
+      },
+      "authored_def_count": 8,
+      "authored_theorem_count": 12,
+      "authored_type_count": 2,
+      "expected_theorems": [
+        "LorentzianSpacetimeGravity.poisson_void_prob_bounds",
+        "LorentzianSpacetimeGravity.poisson_void_union_bound_summable",
+        "LorentzianSpacetimeGravity.poisson_sprinkling_concentration_converges_to_limit",
+        "LorentzianSpacetimeGravity.sprinkling_concrete_witness",
+        "LorentzianSpacetimeGravity.sprinkling_bounded_density_void_wall",
+        "LorentzianSpacetimeGravity.bms_semidirect_nonabelian",
+        "LorentzianSpacetimeGravity.bms_charge_pairing_summable_and_bound",
+        "LorentzianSpacetimeGravity.bms_memory_holonomy_shift",
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news",
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_fiber_split",
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_cannot_certify",
+        "LorentzianSpacetimeGravity.bms_bridge_not_entails_normative"
+      ],
+      "file": "LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean",
+      "header_imports": [
+        "Init",
+        "Init",
+        "LorentzianSpacetimeGravity.LorentzianLengthAndRadar",
+        "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone",
+        "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic",
+        "Becoming.Kernel.Modal",
+        "Becoming.FinitePrefixFirewall",
+        "OperationalSpace.Base"
+      ],
+      "other_constants": {
+        "LorentzianSpacetimeGravity.BMSFrame._sizeOf_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame._sizeOf_inst": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.alpha": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.ctorIdx": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.eta": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk.inj": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk.injEq": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.mk.sizeOf_spec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.noConfusion": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.noConfusionType": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.BMSFrame.summable": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.casesOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.converges": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.mk": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "ctor"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.mk._flat_ctor": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.nonneg": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.rec": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "recursor"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.recOn": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.reverseTriangle": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.SprinklingConvergenceCertificate.selfZero": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bmsCompose._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_fiber_split._proof_1_1": {
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_finite_cutoff_fiber_split.match_1_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "def"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_1": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_2": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_3": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_4": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_5": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_6": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.bms_truncation_matches_finite_bondi_news._simp_1_7": {
+          "axioms": [
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration._proof_1": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration._proof_2": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration._proof_3": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration._proof_4": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        },
+        "LorentzianSpacetimeGravity.limitSpaceFromSprinklingConcentration._proof_5": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "kind": "theorem"
+        }
+      },
+      "sha256": "a012a4d43574e124aec54d06598fc905c45832341864c225d642ae58bc1c51ed",
+      "union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   },
   "package": "LorentzianSpacetimeGravity",
   "python_optimize": true,
   "row": "PGS1b",
-  "scope": "Unified Heavy Mathlib Analytic lane (PGS1b, LorentzianSpacetimeGravity; strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], downward imports only, zero UniversalKernel, zero DiscreteCausalSpacetime, zero retired CFP11B/CFP12/CFP13B imports) absorbing LorentzianContinuumEmergence (CFP11B), NonlinearNullConeGravity (CFP12), and LorentzianSplittingTheorem (CFP13B) over ONE canonical LorentzianLengthSpace and CausalZigzag/realRadarDist mother structure: (1) LorentzianLengthAndRadar: unified LorentzianLengthSpace (with tau_zero_of_not_prec), unified CausalZigzag and Sormani-Vega realRadarDist metric laws bridged to OperationalSpace.Distinguishability, unified minkowskiProdSpace (specializing to minkowski2DSpace), genuine asymptotic forall eps > 0 proof of minkowskiProd_zero_busemann_gap, delta_n -> 0 sprinkling convergence, and scale-stable continuum dimension power-law selection; (2) NonlinearStrongFieldAndNullCone & PalatiniVariation: 4D Palatini/Deser cubic bootstrap, explicit HasDerivAt Jacobi determinant/sqrt(-det g)/metric/connection Euler-Lagrange variation deriving nonlinear Einstein hVar and palatiniMetricityResidual = 0 -> christoffel4, normal-frame contracted Bianchi identity, weak-field R_00 = laplacian3D Phi closure of GravityAttractionBridge, exact Schwarzschild vacuum/Kretschmann/photon-sphere r = 3GM, nonlinear quadrupole pp-waves, FLRW balance, Bondi dissipation, finite-G_N Gaussian UV damping vs. G_N = 0, and Mogni walls 1-3; (3) FourDimAndSyntheticTCD: Loomis-Carlip KR phase suppression across beta_c, synthetic TCD(K, N) Raychaudhuri-entropic equivalence, Brunn-Minkowski, Bishop-Gromov, Bonnet-Myers, Alexandrov scalar curvature, conditional ConnectedLorentzianTimeSpace chart extraction, conical/fractal countermodels, and conditional D = 3 + 1 Weyl + Keplerian uniqueness; (4) BusemannAndEllipticSplitting: Busemann calibration/steepness/co-ray line gluing, elliptic 0 < p < 1 p-d'Alembertian convexity vs. p = 2 indefiniteness vs. 2D flat-sliced de Sitter (R_tt = -1 < 0, strict gap), flat-strip and R x Slice splitting isometries, blow-up eps^2 * K -> 0, and non_smooth_sobolev_cheeger_colding_open_boundary; (5) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and MotherSystem hook, unified Boundary 1 (finite-window non-certification), and Boundary 2 (evaluative independence via MetaethicalFirewallWitness and ParamIndep). Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, and eternal continuum/global splitting certification from finite windows.",
+  "scope": "Unified Heavy Mathlib Analytic lane (PGS1b, LorentzianSpacetimeGravity; strictly 3 Mathlib axioms [Classical.choice, Quot.sound, propext], downward imports only, zero UniversalKernel, zero DiscreteCausalSpacetime, zero retired CFP11B/CFP12/CFP13B imports) absorbing LorentzianContinuumEmergence (CFP11B), NonlinearNullConeGravity (CFP12), and LorentzianSplittingTheorem (CFP13B) over ONE canonical LorentzianLengthSpace and CausalZigzag/realRadarDist mother structure: (1) LorentzianLengthAndRadar: unified LorentzianLengthSpace (with tau_zero_of_not_prec), unified CausalZigzag and Sormani-Vega realRadarDist metric laws bridged to OperationalSpace.Distinguishability, unified minkowskiProdSpace (specializing to minkowski2DSpace), genuine asymptotic forall eps > 0 proof of minkowskiProd_zero_busemann_gap, delta_n -> 0 sprinkling convergence, and scale-stable continuum dimension power-law selection; (2) NonlinearStrongFieldAndNullCone & PalatiniVariation: 4D Palatini/Deser cubic bootstrap, explicit HasDerivAt Jacobi determinant/sqrt(-det g)/metric/connection Euler-Lagrange variation deriving nonlinear Einstein hVar and palatiniMetricityResidual = 0 -> christoffel4, normal-frame contracted Bianchi identity, weak-field R_00 = laplacian3D Phi closure of GravityAttractionBridge, exact Schwarzschild vacuum/Kretschmann/photon-sphere r = 3GM, nonlinear quadrupole pp-waves, FLRW balance, Bondi dissipation, finite-G_N Gaussian UV damping vs. G_N = 0, and Mogni walls 1-3; (3) FourDimAndSyntheticTCD: Loomis-Carlip KR phase suppression across beta_c, synthetic TCD(K, N) Raychaudhuri-entropic equivalence, Brunn-Minkowski, Bishop-Gromov, Bonnet-Myers, Alexandrov scalar curvature, conditional ConnectedLorentzianTimeSpace chart extraction, conical/fractal countermodels, and conditional D = 3 + 1 Weyl + Keplerian uniqueness; (4) BusemannAndEllipticSplitting: Busemann calibration/steepness/co-ray line gluing, elliptic 0 < p < 1 p-d'Alembertian convexity vs. p = 2 indefiniteness vs. 2D flat-sliced de Sitter (R_tt = -1 < 0, strict gap), flat-strip and R x Slice splitting isometries, blow-up eps^2 * K -> 0, and non_smooth_sobolev_cheeger_colding_open_boundary; (5) PoissonSprinklingAndBMSBridge: B03 peel deriving discrete_sprinkling_converges_to_lorentzian_limit from Borel-Cantelli summable Poisson void union bounds plus infinite-dim BMS supertranslation edge-mode holonomy, Bondi news bridge, and finite-l cutoff FiberSplit; (6) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and MotherSystem hook, unified Boundary 1 (finite-window non-certification), Boundary 2 (evaluative independence via MetaethicalFirewallWitness and ParamIndep), and sprinkling_and_bms_bridge_synthesis. Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, and eternal continuum/global splitting certification from finite windows.",
   "source_paths": {
     "LorentzianSpacetimeGravity": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity.lean",
     "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/BusemannAndEllipticSplitting.lean",
     "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/FourDimAndSyntheticTCD.lean",
     "LorentzianSpacetimeGravity.LorentzianLengthAndRadar": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/LorentzianLengthAndRadar.lean",
     "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/NonlinearStrongFieldAndNullCone.lean",
-    "LorentzianSpacetimeGravity.PalatiniVariation": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean"
+    "LorentzianSpacetimeGravity.PalatiniVariation": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PalatiniVariation.lean",
+    "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge": "lorentzian-spacetime-gravity/LorentzianSpacetimeGravity/PoissonSprinklingAndBMSBridge.lean"
   },
   "source_sha256": {
-    "LorentzianSpacetimeGravity": "d40a5934d4b6484a8cd2301d12d34f3e4dae81e503b689c2548fcd42ab270d89",
+    "LorentzianSpacetimeGravity": "ce4f957cc088842a453f93554a2ecfc6d1a94072e4f0375ee0d70017eebffc63",
     "LorentzianSpacetimeGravity.BusemannAndEllipticSplitting": "e5f0ce4778b6e50ed8a3fbeca151abdbbb99fdd2615892fb6ec333417642c58c",
     "LorentzianSpacetimeGravity.FourDimAndSyntheticTCD": "2b623a8b7b35a628f43d02bd181d93285d56b2ecb17de19b056e0b91a2bfa9dd",
     "LorentzianSpacetimeGravity.LorentzianLengthAndRadar": "cd663a8b2152128a834371c99f35c742128914b28069544dcd436e53326a3d42",
     "LorentzianSpacetimeGravity.NonlinearStrongFieldAndNullCone": "021dc485b18254067ee3e8a59ebf94ea06aa24daef9266acafde55f70414c29c",
-    "LorentzianSpacetimeGravity.PalatiniVariation": "733d74d3f2fbb76d8424641b92a55c0e4017db042ade371119440eb335ee6163"
+    "LorentzianSpacetimeGravity.PalatiniVariation": "733d74d3f2fbb76d8424641b92a55c0e4017db042ade371119440eb335ee6163",
+    "LorentzianSpacetimeGravity.PoissonSprinklingAndBMSBridge": "a012a4d43574e124aec54d06598fc905c45832341864c225d642ae58bc1c51ed"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -6917,9 +7569,9 @@
         "olean_sha256": "a48c7efdf3b8347b71ddae78778ebfa513fc282205668cf83cbb9f71819f7559"
       },
       "CFP9AnalyticFrontiers.UnifiedMotherLaw": {
-        "lake_uint64_hash": "c55909f21ef1948a",
+        "lake_uint64_hash": "9483d6aa7db7bf21",
         "lean_sha256": "9b342746868d1da656390573c191b197a0ce60cf89438f15ffb530774ea208ff",
-        "olean_sha256": "56f7e784e569e9eec9e36ef80c261f79dab72176fc37254a96af0dece932d258"
+        "olean_sha256": "1d0d52278433b758facdf1b676ccad63eda47fd303b73697589ecc92404d33c1"
       },
       "CausalFlowPhysics.CurieWeissSSB": {
         "lake_uint64_hash": "44f5f49465a41192",
@@ -6974,6 +7626,6 @@
     "mode": "lake_no_build_and_leaf_trace_verified",
     "rehash_enabled": false
   },
-  "utc": "20261208T105053Z",
+  "utc": "20261208T202113Z",
   "zero_axiom_expected": []
 }

@@ -51,9 +51,12 @@ SCOPE = (
     '0 < p < 1 p-d\'Alembertian convexity vs. p = 2 indefiniteness vs. 2D flat-sliced de Sitter '
     '(R_tt = -1 < 0, strict gap), flat-strip and R x Slice splitting isometries, blow-up '
     'eps^2 * K -> 0, and non_smooth_sobolev_cheeger_colding_open_boundary; '
-    '(5) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and '
-    'MotherSystem hook, unified Boundary 1 (finite-window non-certification), and Boundary 2 '
-    '(evaluative independence via MetaethicalFirewallWitness and ParamIndep). '
+    '(5) PoissonSprinklingAndBMSBridge: B03 peel deriving discrete_sprinkling_converges_to_lorentzian_limit '
+    'from Borel-Cantelli summable Poisson void union bounds plus infinite-dim BMS supertranslation '
+    'edge-mode holonomy, Bondi news bridge, and finite-l cutoff FiberSplit; '
+    '(6) Root LorentzianSpacetimeGravity: LorentzianSpacetimeGravityLaw, unified chain and '
+    'MotherSystem hook, unified Boundary 1 (finite-window non-certification), Boundary 2 '
+    '(evaluative independence via MetaethicalFirewallWitness and ParamIndep), and sprinkling_and_bms_bridge_synthesis. '
     'Explicit limitations and open frontiers (Not proved): unconditional non-smooth synthetic '
     'TCD/Cheeger-Colding splitting, general Choquet-Bruhat hyperbolic PDE stability, full 4D '
     'non-perturbative quantum gravity resolving Mogni obstructions, unconditional D = 4 selection, '
@@ -172,6 +175,18 @@ EXPECTED: dict[str, list[str]] = {
         minkowskiProdTimeSemigroup_isometry
         tangent_cone_with_line_splits_time_factor
         non_smooth_sobolev_cheeger_colding_open_boundary'''.split(),
+    PACKAGE + '.PoissonSprinklingAndBMSBridge': '''poisson_void_prob_bounds
+        poisson_void_union_bound_summable
+        poisson_sprinkling_concentration_converges_to_limit
+        sprinkling_concrete_witness
+        sprinkling_bounded_density_void_wall
+        bms_semidirect_nonabelian
+        bms_charge_pairing_summable_and_bound
+        bms_memory_holonomy_shift
+        bms_truncation_matches_finite_bondi_news
+        bms_finite_cutoff_fiber_split
+        bms_finite_cutoff_cannot_certify
+        bms_bridge_not_entails_normative'''.split(),
     PACKAGE: '''lorentzianSpacetimeGravityLaw_holds
         lorentzianSpacetimeGravityLaw_inhabited
         unified_spacetime_gravity_chain
@@ -179,7 +194,8 @@ EXPECTED: dict[str, list[str]] = {
         lorentzian_spacetime_finite_window_wall
         lorentzian_spacetime_open_frontiers_not_entailed
         lorentzian_spacetime_evaluative_non_entails
-        lorentzian_spacetime_cannot_entail_target'''.split(),
+        lorentzian_spacetime_cannot_entail_target
+        sprinkling_and_bms_bridge_synthesis'''.split(),
 }
 
 ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset()
