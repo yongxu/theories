@@ -1,4 +1,5 @@
 import WorldModelLanguage.MetaPolarity
+import WorldModelLanguage.NeuralToLanguage
 
 /-!
 # High-Order Parity Order Reduction, Iterated Stein Slices, & CoT Oversight (`Row WM9`)
@@ -41,108 +42,51 @@ open WorldModelLanguage.MetaPolarity
 
 /-! ## Section 0: Complementary Zero-Axiom `Nat`, `Int`, `Fin`, & `List` Helpers -/
 
-theorem ite_true_eq {α : Type} {c : Prop} [Decidable c] {a b : α} (h : c) :
-    (if c then a else b) = a := by
-  cases ‹Decidable c› with
-  | isTrue _ => rfl
-  | isFalse hn => exact absurd h hn
+abbrev ite_true_eq {α : Type} {c : Prop} [Decidable c] {a b : α} (h : c) :
+    (if c then a else b) = a :=
+  if_pos h
 
-theorem ite_false_eq {α : Type} {c : Prop} [Decidable c] {a b : α} (h : ¬ c) :
-    (if c then a else b) = b := by
-  cases ‹Decidable c› with
-  | isTrue ht => exact absurd ht h
-  | isFalse _ => rfl
+abbrev ite_false_eq {α : Type} {c : Prop} [Decidable c] {a b : α} (h : ¬ c) :
+    (if c then a else b) = b :=
+  if_neg h
 
-theorem dite_true_eq {α : Type} {c : Prop} [Decidable c] {a : c → α} {b : ¬ c → α} (h : c) :
-    (if hc : c then a hc else b hc) = a h := by
-  cases ‹Decidable c› with
-  | isTrue _ => rfl
-  | isFalse hn => exact absurd h hn
+abbrev dite_true_eq {α : Type} {c : Prop} [Decidable c] {a : c → α} {b : ¬ c → α} (h : c) :
+    (if hc : c then a hc else b hc) = a h :=
+  dif_pos h
 
-theorem nat_blt_true_iff {a b : Nat} : Nat.blt a b = true ↔ a < b :=
-  ⟨fun h => nat_le_of_ble_eq_true (a + 1) b h, fun h => nat_ble_eq_true_of_le h⟩
+abbrev nat_blt_true_iff {a b : Nat} : Nat.blt a b = true ↔ a < b :=
+  Becoming.CoreHelpers.natBlt_true_iff
 
-theorem nat_blt_false_of_le {a b : Nat} (h : b ≤ a) : Nat.blt a b = false := by
-  cases hBlt : Nat.blt a b
-  · rfl
-  · exact absurd (nat_blt_true_iff.mp hBlt) (Nat.not_lt_of_ge h)
+abbrev nat_blt_false_of_le {a b : Nat} (h : b ≤ a) : Nat.blt a b = false :=
+  Becoming.CoreHelpers.natBlt_false_iff.mpr h
 
 theorem nat_pow_two_succ (d : Nat) : 2 ^ (d + 1) = 2 ^ d + 2 ^ d := by
   change (2 ^ d) * 2 = 2 ^ d + 2 ^ d
   rw [Nat.mul_add (2 ^ d) 1 1, Nat.mul_one]
 
-theorem nat_pow_two_pos : ∀ d : Nat, 0 < 2 ^ d
-  | 0 => Nat.zero_lt_succ 0
-  | d + 1 => by
-    rw [nat_pow_two_succ]
-    exact Nat.add_pos_left (nat_pow_two_pos d) (2 ^ d)
+abbrev nat_pow_two_pos (d : Nat) : 0 < 2 ^ d :=
+  Nat.two_pow_pos d
 
 theorem int_add_left_neg (x : Int) : -x + x = 0 := by
   rw [int_add_comm, int_add_right_neg]
 
-theorem int_mul_neg (x y : Int) : x * (-y) = -(x * y) := by
-  rw [int_mul_comm x (-y), int_neg_mul y x, int_mul_comm y x]
+abbrev int_mul_neg (x y : Int) : x * (-y) = -(x * y) :=
+  NeuralToLanguage.int_mul_neg x y
 
 theorem int_zero_mul (x : Int) : 0 * x = 0 := by
-  cases x with
-  | ofNat n => change Int.ofNat (0 * n) = 0; rw [Nat.zero_mul]; rfl
-  | negSucc n => change Int.negOfNat (0 * (n + 1)) = 0; rw [Nat.zero_mul]; rfl
+  rw [int_mul_comm]; exact Int.mul_zero x
 
-theorem int_mul_zero (x : Int) : x * 0 = 0 := by
-  rw [int_mul_comm, int_zero_mul]
+abbrev int_mul_zero (x : Int) : x * 0 = 0 :=
+  Int.mul_zero x
 
-theorem int_one_mul (x : Int) : 1 * x = x := by
-  cases x with
-  | ofNat n => change Int.ofNat (1 * n) = Int.ofNat n; rw [Nat.one_mul]
-  | negSucc n =>
-    change -(Int.ofNat (1 * (n + 1))) = Int.negSucc n
-    rw [Nat.one_mul]
-    rfl
+abbrev int_one_mul (x : Int) : 1 * x = x :=
+  Int.one_mul x
 
 theorem int_mul_one (x : Int) : x * 1 = x := by
   rw [int_mul_comm, int_one_mul]
 
-theorem int_mul_assoc (x y z : Int) : (x * y) * z = x * (y * z) := by
-  cases x with
-  | ofNat m =>
-    cases y with
-    | ofNat n =>
-      cases z with
-      | ofNat p => exact congrArg Int.ofNat (Becoming.mul_assoc_nat m n p)
-      | negSucc p =>
-        have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
-        rw [hz, int_mul_neg, int_mul_neg, int_mul_neg]
-        exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat m n (p + 1)))
-    | negSucc n =>
-      have hy : Int.negSucc n = -(Int.ofNat (n + 1)) := rfl
-      rw [hy, int_mul_neg, int_neg_mul, int_neg_mul, int_mul_neg]
-      cases z with
-      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat m (n + 1) p))
-      | negSucc p =>
-        have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
-        rw [hz, int_mul_neg, int_mul_neg, int_mul_neg, Int.neg_neg, Int.neg_neg]
-        exact congrArg Int.ofNat (Becoming.mul_assoc_nat m (n + 1) (p + 1))
-  | negSucc m =>
-    have hx : Int.negSucc m = -(Int.ofNat (m + 1)) := rfl
-    rw [hx, int_neg_mul, int_neg_mul, int_neg_mul]
-    cases y with
-    | ofNat n =>
-      cases z with
-      | ofNat p => exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) n p))
-      | negSucc p =>
-        have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
-        rw [hz, int_mul_neg, int_mul_neg, int_mul_neg, Int.neg_neg, Int.neg_neg]
-        exact congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) n (p + 1))
-    | negSucc n =>
-      have hy : Int.negSucc n = -(Int.ofNat (n + 1)) := rfl
-      rw [hy, int_mul_neg (Int.ofNat (m + 1)), int_neg_mul, Int.neg_neg,
-        int_neg_mul (Int.ofNat (n + 1)) z, int_mul_neg (Int.ofNat (m + 1)), Int.neg_neg]
-      cases z with
-      | ofNat p => exact congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) (n + 1) p)
-      | negSucc p =>
-        have hz : Int.negSucc p = -(Int.ofNat (p + 1)) := rfl
-        rw [hz, int_mul_neg, int_mul_neg, int_mul_neg]
-        exact congrArg Neg.neg (congrArg Int.ofNat (Becoming.mul_assoc_nat (m + 1) (n + 1) (p + 1)))
+abbrev int_mul_assoc (x y z : Int) : (x * y) * z = x * (y * z) :=
+  NeuralToLanguage.int_mul_assoc x y z
 
 theorem int_le_total (a b : Int) : a ≤ b ∨ b ≤ a := by
   cases Nat.le_total (intNeg b + intPos a) (intPos b + intNeg a) with
@@ -158,23 +102,14 @@ theorem int_le_total (a b : Int) : a ≤ b ∨ b ≤ a := by
       subNatNat_of_ge h]
     exact Int.NonNeg.mk _
 
-theorem int_le_add_left (c : Int) {a b : Int} (h : a ≤ b) : c + a ≤ c + b := by
-  change (b - a).NonNeg at h
-  change ((c + b) - (c + a)).NonNeg
-  have hEq : (c + b) - (c + a) = b - a := by
-    change (c + b) + -(c + a) = b + -a
-    rw [int_neg_add, int_add_comm (-c) (-a), ← int_add_assoc (c + b) (-a) (-c),
-      int_add_assoc c b (-a), int_add_comm c (b + -a), int_add_assoc (b + -a) c (-c),
-      int_add_right_neg, Int.add_zero]
-  rw [hEq]
-  exact h
+abbrev int_le_add_left (c : Int) {a b : Int} (h : a ≤ b) : c + a ≤ c + b :=
+  NeuralToLanguage.int_add_le_add_left h c
 
-theorem int_le_add_right (c : Int) {a b : Int} (h : a ≤ b) : a + c ≤ b + c := by
-  rw [int_add_comm a c, int_add_comm b c]
-  exact int_le_add_left c h
+abbrev int_le_add_right (c : Int) {a b : Int} (h : a ≤ b) : a + c ≤ b + c :=
+  NeuralToLanguage.int_add_le_add_right h c
 
-theorem int_add_le_add {a b c d : Int} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d :=
-  int_le_trans (int_le_add_right c h1) (int_le_add_left b h2)
+abbrev int_add_le_add {a b c d : Int} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d :=
+  NeuralToLanguage.int_add_le_add h1 h2
 
 theorem int_sub_le_sub_left (c : Int) {a b : Int} (h : a ≤ b) : c - b ≤ c - a := by
   change (b - a).NonNeg at h
@@ -594,18 +529,10 @@ theorem walsh_sq : (d : Nat) → (A x : Fin d → Bool) → walsh A x * walsh A 
         (if A ⟨0, Nat.zero_lt_succ d⟩ then bitSign (x ⟨0, Nat.zero_lt_succ d⟩) else 1),
       int_mul_assoc, walsh_sq d (tailFin A) (tailFin x), int_mul_one, hHead]
 
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | true, false => false
-  | false, true => false
-  | false, false => true
+abbrev boolEq : Bool → Bool → Bool := Becoming.CoreHelpers.boolEq
 
-theorem boolEq_true_iff (a b : Bool) : boolEq a b = true ↔ a = b := by
-  cases a <;> cases b
-  · exact ⟨fun _ => rfl, fun _ => rfl⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  · exact ⟨fun h => Bool.noConfusion h, fun h => Bool.noConfusion h⟩
-  · exact ⟨fun _ => rfl, fun _ => rfl⟩
+abbrev boolEq_true_iff (a b : Bool) : boolEq a b = true ↔ a = b :=
+  Becoming.CoreHelpers.boolEq_true_iff a b
 
 /-- Computable mask equality on `Fin d → Bool` (zero `Classical` axioms). -/
 def maskEq : (d : Nat) → (Fin d → Bool) → (Fin d → Bool) → Bool
@@ -1335,21 +1262,13 @@ def allFin : (d : Nat) → List (Fin d)
   | 0 => []
   | d + 1 => ⟨0, Nat.zero_lt_succ d⟩ :: (allFin d).map (fun i => ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)
 
-theorem list_length_map {α β : Type} (f : α → β) : ∀ xs : List α,
-    (xs.map f).length = xs.length
-  | [] => rfl
-  | _ :: xs => congrArg Nat.succ (list_length_map f xs)
+abbrev list_length_map {α β : Type} (f : α → β) (xs : List α) :
+    (xs.map f).length = xs.length :=
+  Becoming.length_map f xs
 
-theorem mem_map_elim {α β : Type} (f : α → β) : ∀ {xs : List α} {y : β},
-    y ∈ xs.map f → ∃ x : α, x ∈ xs ∧ f x = y
-  | [], _, hy => nomatch hy
-  | a :: xs, y, hy => by
-    change y ∈ f a :: xs.map f at hy
-    cases hy with
-    | head _ => exact ⟨a, List.mem_cons_self, rfl⟩
-    | tail _ hMem =>
-      obtain ⟨x, hx, hfx⟩ := mem_map_elim f hMem
-      exact ⟨x, List.mem_cons_of_mem a hx, hfx⟩
+abbrev mem_map_elim {α β : Type} (f : α → β) {xs : List α} {y : β}
+    (hy : y ∈ xs.map f) : ∃ x : α, x ∈ xs ∧ f x = y :=
+  Becoming.preimage_of_mem_map hy
 
 theorem allFin_length : (d : Nat) → (allFin d).length = d
   | 0 => rfl

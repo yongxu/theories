@@ -462,11 +462,11 @@
         "Commutes",
         "Symmetric"
       ],
-      "gloss": "等价一致、不殊或对易同一",
-      "premise_note": "等价与对易之基本对称原语",
+      "gloss": "局部界隔商等价或对称对易切面（非先于差异之本体论一元同一）",
+      "premise_note": "局部边界/商等价与对易不变性切面（Commutes / Symmetric）；异质差异先于商等价，并合之「同」会抹去精确可读性（phn2_difference_prior_to_quotient_equivalence），绝非先于差别的本体论一元同一",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Commuting.lean:68,150 Law.Commutes / Branching.Symmetric (dynamical equivariance under permutation σ)."
+      "semantic_audit_note": "Commuting.lean:68,150 Law.Commutes / Branching.Symmetric (dynamical equivariance under σ), scoped with bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence: 同 is a local boundary/quotient equivalence or equivariance cut, NOT ontological monism prior to difference."
     },
     {
       "char": "分",
@@ -827,11 +827,11 @@
       "cluster": "R5·防火墙与规范",
       "module": "Normative / THEWAY.md",
       "anchors": [],
-      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
-      "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
+      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（裸字在字符图专锁 Firewall 2 零动力学锚；动力学「始现/复生」为 Becoming.Grammar.«生»/«生生» 与 动↔生 一等理域原语）",
+      "premise_note": "Firewall 2 严格隔离：Tier-0 字符图裸字「生」专留作规范立向 向〔生〕（∅_dyn）；动力学生成（Becoming.Grammar.«生»/«生生»、动 ↔ 生）为理 ⊢ 一等原语，与 储/耗/补 并列而不混作规范推论",
       "role": "orientation",
       "semantic_status": "normative_zero_anchor",
-      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): bare Tier-0 DAG token '生' reserves the Firewall-2 lexical lock exclusively for normative 向〔生〕 (anchors: []); dynamical generation (Becoming.Grammar.«生»/«生生», 动 ↔ 生) is a first-class 理 ⊢ primitive alongside 储/耗/补."
     }
   ],
   "derived": [
@@ -3004,10 +3004,10 @@
         "ConcernStage",
         "w1Neglect_kernel_cert"
       ],
-      "premise_note": "经验用域（用）败例（TESTS.md）与显式关切之真实接面",
+      "premise_note": "形式经验关切接口与活心感受界分（与 LIVING-MIND-FULL-MAP.zh.md LMM1 对齐）：OpenConcern.ConcernStage / w1Neglect_kernel_cert 仅刻画经验用域与低延迟关切路由（MECH 切片）；有情众生之感通体验、哀乐 qualia 与规范护持属 DUAL / partial_open_edge，溢出状态表（独 ⊭ + Rule 2）",
       "role": "invariant",
       "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_audit_note": "Reconciled with LIVING-MIND-FULL-MAP.zh.md (LMM1): OpenConcern/CoreTheory.lean ConcernStage & w1Neglect_kernel_cert formalize only the empirical-concern interface (MECH slice: entity floor/reserve routing); lived affective qualia & normative care remain DUAL / partial_open_edge outside dynamical derivation (独 ⊭)."
     },
     {
       "char": "独",
@@ -3078,12 +3078,13 @@
       "def_expr": "两态于一界相续而于他界非同",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
-        "«异»"
+        "«异»",
+        "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence"
       ],
-      "premise_note": "类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：在类 E 下相续而于另一（更细）类 F 下非同，非裸否定",
+      "premise_note": "类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：DAG Tier-2 仅反映句法上需指明观测「界」（E/F），绝非本体论上晚于「同」派生；相反，底层差异先于商等价，合「同」反损精确读出（phn2_difference_prior_to_quotient_equivalence）",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Grammar.lean:160 «异» R E F x y := «续» R E x y ∧ ¬ F x y; uses 一界/他界 (not 粗/细) to keep DAG acyclic."
+      "semantic_audit_note": "Grammar.lean:160 «异» R E F x y := «续» R E x y ∧ ¬ F x y (uses 一界/他界 to keep DAG acyclic) + bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence: Tier-2 depth reflects syntactic dependence on a named 界, NOT ontological derivativeness after 同."
     },
     {
       "char": "逆",
@@ -4066,15 +4067,17 @@
     {
       "char": "真",
       "tag": "边界与对角",
-      "def_expr": "态于全界自同而不失者",
+      "def_expr": "态于全界自同且可验不失者",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
-        "exactSummary_iff_fibers"
+        "exactSummary_iff_fibers",
+        "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean:zhen_requires_open_port_and_finite_refutability",
+        "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean:closed_illusion_meets_internal_four_yet_fails_truth"
       ],
-      "premise_note": "不依局读假象的底层真实态与逻辑真值（ground truth / ⊤）",
+      "premise_note": "开界可证伪之真（对照封闭内恰幻象）：跨全观测界保持纤维一致（exactSummary_iff_fibers），且须保持外部端口敞开与有限前缀可证伪（portOpen = true，绝不以封闭自洽幻象冒充真）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Verified against Modal.lean:295 exactSummary_iff_fibers and TruthAndTimeCore.lean:52,79 closed_illusion_meets_internal_four_yet_fails_truth & zhen_requires_open_port_and_finite_refutability (open-port falsifiable truth vs closed internal-harmony illusion wIllusion with portOpen = false)."
     },
     {
       "char": "假",
@@ -4121,12 +4124,13 @@
       "def_expr": "合二以上而非一之量",
       "module": "becoming/Becoming/Amounts.lean",
       "anchors": [
-        "Amounts"
+        "Amounts",
+        "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity"
       ],
-      "premise_note": "大于一之多重计数或多步叠加量（multiplicity ≥ 2）",
+      "premise_note": "在 phnOriginDissipative Bool 冲击模型族内区分常数灵敏度同质拷贝阵（n ≥ 2 在某冲击下全溃，其实 n ≥ 1 即足以取首元）与异质二元（PluralLoci Bool，互补敏度在全冲击族各保一席存续）；不主张普遍物理“唯有”或未形式化之“不可约性”（phn2_plurality_exceeds_homogeneous_multiplicity）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Verified against Becoming/Amounts.lean:87 Amounts and bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity: within the phnOriginDissipative Bool shock family, contrasts constant-sensitivity homogeneous n ≥ 2 arrays (collapsing together under a shock) with heterogeneous 2-origin PluralLoci Bool (maintaining a surviving locus across all Bool shocks)."
     },
     {
       "char": "少",
@@ -4540,7 +4544,7 @@
     {
       "glyphs": "验 / 义 / 生",
       "wall": "两条形式化防火墙之根桩",
-      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: 规范立向（向〔生〕）零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
+      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: Tier-0 字符图裸字专留作规范立向 `向〔生〕` `∅_dyn` 零动力学锚点之词法锁）。动力学生成（`Becoming.Grammar.«生»/«生生»`、`动 ↔ 生`）本身与 `储/耗/补` 同列 `理 ⊢` 一等原语；将字符图裸字 `生` 单列防火墙根桩，防『实证有限性』与『是→应当断崖』在符号层面被悄然抹平。"
     }
   ],
   "theorems": {
@@ -6690,14 +6694,14 @@
     {
       "legacy_symbol": "«生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "文法现行原语（Grammar.lean:151）：相对于类 E 无前置续接者（¬ «有前» R E y），纯形式理域（理）动力学始现",
-      "stratum_3_mapping": "形式动力学之「始现」仍由 Grammar.«生» 锚定（见 GLOSSARY.zh.md:27）；规范立向（向〔生〕）之 `生[∅_dyn]` 专指开放生生伦理愿向，二者以字符记号与 Firewall 2 严格区分"
+      "legacy_meaning": "理 ⊢ 一等动力学原语（Grammar.lean:151）：相对于类 E 无前置续接者（¬ «有前» R E y），与 储/耗/补 同列纯形式理域核心原语（动 ↔ 生）",
+      "stratum_3_mapping": "形式动力学之「始现」（Becoming.Grammar.«生»，动 ↔ 生）与 储/耗/补 并列为 理 ⊢ 一等原语（见 GLOSSARY.zh.md:27）；Tier-0 字符图裸字「生」专留 Firewall-2 词法锁定予规范立向 向〔生〕（∅_dyn），二者严分不混"
     },
     {
       "legacy_symbol": "«生生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "文法现行算子（Grammar.lean:272）：跨类续生不息组合不动点（如 `«一之下无生生»`）",
-      "stratum_3_mapping": "形式动力学之「复生 / 不息」仍由 Grammar.«生生»（及衍生 `续 / 返 / 展`）锚定；伦理立向 `生生[∅_dyn]` 专归 规范立向（向〔生〕），严守 GLOSSARY.zh.md:27 与 Firewall 2 分界"
+      "legacy_meaning": "理 ⊢ 一等动力学算子（Grammar.lean:272）：跨类续生不息组合不动点（如 «一之下无生生»），与 储/耗/补 同列纯形式理域动力学原语（动 ↔ 生）",
+      "stratum_3_mapping": "形式动力学之「复生 / 不息」（Becoming.Grammar.«生生» 及衍生 续/返/展，动 ↔ 生）与 储/耗/补 同为 理 ⊢ 一等原语；Tier-0 字符图与重言词「生生」之裸字词法锁专归规范立向 向〔生〕（生生[∅_dyn]），严守 GLOSSARY.zh.md:27 与 Firewall 2 分界"
     },
     {
       "legacy_symbol": "«类»",
@@ -8873,11 +8877,14 @@
         "SA5"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "群中各守分界度限与序秩且借互让止逾之约",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:li_mutual_yield_preserves_corridor",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:li_unilateral_overreach_collapses_corridor",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_dynamics_not_entails_normative",
         "becoming/Becoming/EndogenousOrder.lean:reciprocal_gate_restores_viable_nash",
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
       ],
@@ -9432,16 +9439,19 @@
         "SA3"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "于小步逾压未退时借裕度受震而不即破门溃",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:ren_elastic_window_absorbs_transient_overload",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:ren_overload_beyond_slack_collapses",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_finite_calm_never_certifies_eternal_margin",
         "becoming/Becoming/CatalyticBlockViability.lean:catalytic_block_gfp_viability"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "压抑心理耐受极限一旦超催化借还窗必崩溃。"
+      "residue": "超裕度必溃已在 WisdomCandidates 定理锚定；真实心理耐受极限与经验标定仍属开放识别，不化约为单一数学窗。"
     },
     {
       "char": "勇",
@@ -9480,17 +9490,19 @@
         "SA5"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "守界限全不变折而受外压至其限极",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:gang_zero_yield_snaps_above_rigid_cap",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_finite_calm_never_certifies_eternal_margin",
         "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_neutral_pair_invariant",
         "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "过刚缺缓冲与弹性之脆折风险需单列阈值定理。"
+      "residue": "刚性零退让超限脆折已在 WisdomCandidates 定理锚定；真实物理与社会系统阈值标定仍属开放经验识别。"
     },
     {
       "char": "柔",
@@ -9800,11 +9812,14 @@
         "SA2"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "于常步微移而不追奇极中守度可复",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:yong_moderate_step_stays_in_band_forever",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:extreme_step_overshoots_band_wall",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_dynamics_not_entails_normative",
         "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
         "becoming/Becoming/RuinAndTime.lean:kelly_wealth"
       ],
@@ -14120,6 +14135,884 @@
         "高",
         "低"
       ]
+    }
+  },
+  "finite_basis_b0": {
+    "schema_version": "wen-finite-basis-v1",
+    "source_path": "drafts/2026-12-08-wen-finite-basis/basis_table.json",
+    "source_sha256": "a63d0c9a19c336e71c4e84836c5aa13c486421e34af599d3fda09b33c44547d5",
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "b0_count": 34,
+    "tri_partition_states": [
+      "Preserved",
+      "SafelyOmitted",
+      "NeedsGuidance"
+    ],
+    "unmapped_yet": [
+      "如"
+    ],
+    "normative_zero_anchor_glyphs": [
+      "生",
+      "愿",
+      "义"
+    ],
+    "reading_isolated_zero_anchor_glyphs": [
+      "读"
+    ],
+    "clusters": {
+      "C1_he": [
+        "不",
+        "而",
+        "或",
+        "凡",
+        "之",
+        "者",
+        "以",
+        "同",
+        "分",
+        "迭",
+        "量"
+      ],
+      "C2_dong": [
+        "体",
+        "际",
+        "观",
+        "使",
+        "储",
+        "耗",
+        "补",
+        "合",
+        "化",
+        "展",
+        "此",
+        "彼",
+        "今",
+        "己"
+      ],
+      "C3_mingque": [
+        "定",
+        "境",
+        "略",
+        "缺",
+        "探"
+      ],
+      "C4_shoujie": [
+        "验",
+        "愿",
+        "称",
+        "读"
+      ]
+    },
+    "primitives": [
+      {
+        "id": "B0_01",
+        "glyph": "不",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_1.Not",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_not_independent",
+          "StructuralBasis.MinimalGenerators.fouze_iff_not_then"
+        ],
+        "subsumes": [
+          "非",
+          "无",
+          "莫",
+          "未(with 验)",
+          "否(via 不然则)"
+        ]
+      },
+      {
+        "id": "B0_02",
+        "glyph": "而",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_3.Meet",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k3_prod_sym_independent",
+          "StructuralBasis.MinimalGenerators.core_and_independent"
+        ],
+        "subsumes": [
+          "且",
+          "与",
+          "并",
+          "亦",
+          "互",
+          "相_sym",
+          "虽",
+          "然"
+        ]
+      },
+      {
+        "id": "B0_03",
+        "glyph": "或",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_3.Join",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "抑"
+        ]
+      },
+      {
+        "id": "B0_04",
+        "glyph": "凡",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_1.Pi",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k1_app_pi_independent",
+          "StructuralBasis.MinimalGenerators.core_forall_independent"
+        ],
+        "subsumes": [
+          "皆",
+          "全",
+          "各",
+          "每",
+          "则",
+          "乃",
+          "故_S1",
+          "若",
+          "苟",
+          "倘",
+          "设"
+        ]
+      },
+      {
+        "id": "B0_05",
+        "glyph": "之",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_2.Refine",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k2_sigma_refine_independent"
+        ],
+        "subsumes": [
+          "其",
+          "唯",
+          "仅"
+        ]
+      },
+      {
+        "id": "B0_06",
+        "glyph": "者",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_1.Lam",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_zhe_independent"
+        ],
+        "subsumes": [
+          "所",
+          "能",
+          "函",
+          "有(via Σ/witness)"
+        ]
+      },
+      {
+        "id": "B0_07",
+        "glyph": "以",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_1.App",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k1_app_pi_independent"
+        ],
+        "subsumes": [
+          "于",
+          "从",
+          "由",
+          "至",
+          "在",
+          "为_role",
+          "施",
+          "令(Let)"
+        ]
+      },
+      {
+        "id": "B0_08",
+        "glyph": "同",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "G0.Eq",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_eq_independent"
+        ],
+        "subsumes": [
+          "等",
+          "是",
+          "对易(with 合)"
+        ]
+      },
+      {
+        "id": "B0_09",
+        "glyph": "分",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_4.Quot",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_factor_independent",
+          "DaoliGrammar.Metatheory.wall3_k4_quotient_fiber_independent",
+          "Becoming.Kernel.Modal.exactSummary_iff_closed_fibers"
+        ],
+        "subsumes": [
+          "类",
+          "属",
+          "除",
+          "析"
+        ]
+      },
+      {
+        "id": "B0_10",
+        "glyph": "迭",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "K_5.Fix",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k5_fixpoint_independent",
+          "StructuralBasis.MinimalGenerators.core_reach_independent",
+          "Becoming.Kernel.Modal.gfp_step_viability"
+        ],
+        "subsumes": [
+          "及",
+          "递",
+          "循",
+          "环",
+          "复",
+          "续",
+          "叠词(AA)"
+        ]
+      },
+      {
+        "id": "B0_11",
+        "glyph": "量",
+        "cluster_id": "C1_he",
+        "stratum": "S1",
+        "pillar_or_gate": "G2.Measure",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_measure_independent"
+        ],
+        "subsumes": [
+          "零",
+          "一",
+          "二",
+          "两",
+          "三",
+          "四",
+          "五",
+          "六",
+          "七",
+          "八",
+          "九",
+          "十",
+          "半",
+          "倍",
+          "多",
+          "少",
+          "大",
+          "小",
+          "高",
+          "低",
+          "序",
+          "距",
+          "率"
+        ]
+      },
+      {
+        "id": "B0_12",
+        "glyph": "体",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "OneUnfolding.Boundary",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "态",
+          "物",
+          "事",
+          "界(carrier)",
+          "构",
+          "型",
+          "域",
+          "核(carrier)"
+        ]
+      },
+      {
+        "id": "B0_13",
+        "glyph": "际",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "OneUnfolding.Step",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_step_independent"
+        ],
+        "subsumes": [
+          "步",
+          "动",
+          "静(via 同于自)",
+          "往",
+          "来",
+          "进",
+          "退",
+          "起",
+          "止"
+        ]
+      },
+      {
+        "id": "B0_14",
+        "glyph": "观",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P1.Observe",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.Modal.merged_reads_alike",
+          "Becoming.Kernel.Modal.respecting_reads_alike"
+        ],
+        "subsumes": [
+          "显",
+          "隐",
+          "察(S2 via 验)",
+          "盲(macro: FiberSplit(观, P))"
+        ]
+      },
+      {
+        "id": "B0_15",
+        "glyph": "使",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P1.Intervene",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "行",
+          "作",
+          "抓",
+          "取",
+          "舍",
+          "选(S1 mechanism)",
+          "控"
+        ]
+      },
+      {
+        "id": "B0_16",
+        "glyph": "储",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P2.Storage",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"
+        ],
+        "subsumes": [
+          "裕",
+          "余",
+          "底",
+          "积"
+        ]
+      },
+      {
+        "id": "B0_17",
+        "glyph": "耗",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P2.Draw",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen.nat_stretch_balance"
+        ],
+        "subsumes": [
+          "损",
+          "失",
+          "枯",
+          "衰"
+        ]
+      },
+      {
+        "id": "B0_18",
+        "glyph": "补",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P2.Supply",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen.cyclic_pair_dissipative_invariant"
+        ],
+        "subsumes": [
+          "源",
+          "外源",
+          "养",
+          "修",
+          "助"
+        ]
+      },
+      {
+        "id": "B0_19",
+        "glyph": "合",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P3.Glue",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.Enriched.total_refutes_crossed_relations"
+        ],
+        "subsumes": [
+          "耦",
+          "联",
+          "桥",
+          "阻(macro)",
+          "和(macro)",
+          "通",
+          "闭"
+        ]
+      },
+      {
+        "id": "B0_20",
+        "glyph": "化",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P4.Transform",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "变",
+          "转",
+          "移",
+          "映",
+          "换"
+        ]
+      },
+      {
+        "id": "B0_21",
+        "glyph": "展",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "P4.Unfold",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "Becoming.Kernel.Diagonal.gap_unsaid",
+          "Becoming.Kernel.Diagonal.claims_incomplete"
+        ],
+        "subsumes": [
+          "开",
+          "升",
+          "涌",
+          "延"
+        ]
+      },
+      {
+        "id": "B0_22",
+        "glyph": "此",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "G4.DeSeLocus",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.core_indexical_independent"
+        ],
+        "subsumes": [
+          "内",
+          "近"
+        ]
+      },
+      {
+        "id": "B0_23",
+        "glyph": "彼",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "G4.PeerLocus",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "他",
+          "外",
+          "远",
+          "汝"
+        ]
+      },
+      {
+        "id": "B0_24",
+        "glyph": "今",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "G4.PresentTime",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "StructuralBasis.FiberPolysemy.dang_split_restores_lossless_and_fw2"
+        ],
+        "subsumes": [
+          "当@今",
+          "先(before 今)",
+          "后(after 今)",
+          "曾",
+          "将",
+          "始",
+          "终"
+        ]
+      },
+      {
+        "id": "B0_25",
+        "glyph": "己",
+        "cluster_id": "C2_dong",
+        "stratum": "S1",
+        "pillar_or_gate": "G4.SelfAgent",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "我",
+          "自(reflexive)",
+          "私"
+        ]
+      },
+      {
+        "id": "B0_26",
+        "glyph": "定",
+        "cluster_id": "C3_mingque",
+        "stratum": "S1",
+        "pillar_or_gate": "TriPartition.Preserved",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "锁",
+          "保",
+          "守",
+          "固"
+        ]
+      },
+      {
+        "id": "B0_27",
+        "glyph": "境",
+        "cluster_id": "C3_mingque",
+        "stratum": "S1",
+        "pillar_or_gate": "TriPartition.Scope",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "域(situation)",
+          "窗",
+          "场"
+        ]
+      },
+      {
+        "id": "B0_28",
+        "glyph": "略",
+        "cluster_id": "C3_mingque",
+        "stratum": "S1",
+        "pillar_or_gate": "TriPartition.SafelyOmitted",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "省",
+          "隐(omitted_composable)"
+        ]
+      },
+      {
+        "id": "B0_29",
+        "glyph": "缺",
+        "cluster_id": "C3_mingque",
+        "stratum": "S2",
+        "pillar_or_gate": "TriPartition.NeedsGuidance",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "OPEN_LOCUS",
+          "如(routed)",
+          "结构欠规约(如抓则稳)"
+        ]
+      },
+      {
+        "id": "B0_30",
+        "glyph": "探",
+        "cluster_id": "C3_mingque",
+        "stratum": "S2",
+        "pillar_or_gate": "TriPartition.Probe",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [],
+        "subsumes": [
+          "问",
+          "何",
+          "孰",
+          "谁",
+          "乎",
+          "寻"
+        ]
+      },
+      {
+        "id": "B0_31",
+        "glyph": "验",
+        "cluster_id": "C4_shoujie",
+        "stratum": "S2",
+        "pillar_or_gate": "K_6a.FW1",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k6a_fw1_gate_independent",
+          "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+        ],
+        "subsumes": [
+          "已",
+          "既",
+          "曾",
+          "仍",
+          "用(S2)",
+          "未(.u)",
+          "测",
+          "监",
+          "试",
+          "证(empirical)"
+        ]
+      },
+      {
+        "id": "B0_32",
+        "glyph": "愿",
+        "cluster_id": "C4_shoujie",
+        "stratum": "S3",
+        "pillar_or_gate": "K_6b.FW2",
+        "forbid_lean_anchors": true,
+        "lean_anchors": [],
+        "subsumes": [
+          "生[S3]",
+          "义[S3]",
+          "宜",
+          "应",
+          "当@应",
+          "勿",
+          "欲",
+          "敢",
+          "计[S3]",
+          "向〔生〕"
+        ]
+      },
+      {
+        "id": "B0_33",
+        "glyph": "称",
+        "cluster_id": "C4_shoujie",
+        "stratum": "S1",
+        "pillar_or_gate": "K_6c.Wall4",
+        "forbid_lean_anchors": false,
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k6c_wall4_gate_independent",
+          "StructuralBasis.MinimalGenerators.stratified_meta_diagonal_wall"
+        ],
+        "subsumes": [
+          "曰",
+          "谓",
+          "名",
+          "言",
+          "辞",
+          "也",
+          "矣",
+          "焉",
+          "耳"
+        ]
+      },
+      {
+        "id": "B0_34",
+        "glyph": "读",
+        "cluster_id": "C4_shoujie",
+        "stratum": "U",
+        "pillar_or_gate": "U.IsolatedReading",
+        "forbid_lean_anchors": true,
+        "lean_anchors": [],
+        "subsumes": [
+          "读[U]",
+          "界读"
+        ]
+      }
+    ],
+    "macro_expansions": [
+      {
+        "word": "抓则稳",
+        "kind": "structural_underspecification_witness",
+        "stratum": "S2",
+        "expansion_b0": [
+          "以(使, 抓)",
+          "凡(则)",
+          "以(定, 存)",
+          "缺(抓之体)",
+          "缺(动之余)"
+        ],
+        "lean_anchors": []
+      },
+      {
+        "word": "盲",
+        "kind": "pillar_p1_macro",
+        "stratum": "S1",
+        "expansion_b0": [
+          "观",
+          "同",
+          "而",
+          "不",
+          "分"
+        ],
+        "lean_anchors": [
+          "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+        ]
+      },
+      {
+        "word": "存",
+        "kind": "pillar_p2_macro",
+        "stratum": "S1",
+        "expansion_b0": [
+          "迭",
+          "凡",
+          "际",
+          "定",
+          "储",
+          "耗",
+          "补"
+        ],
+        "lean_anchors": [
+          "Becoming.Kernel.Modal.gfp_step_viability"
+        ]
+      },
+      {
+        "word": "阻",
+        "kind": "pillar_p3_macro",
+        "stratum": "S1",
+        "expansion_b0": [
+          "合",
+          "分",
+          "凡",
+          "而",
+          "不"
+        ],
+        "lean_anchors": [
+          "Becoming.Kernel.Enriched.total_refutes_crossed_relations"
+        ]
+      },
+      {
+        "word": "和",
+        "kind": "pillar_p3_macro",
+        "stratum": "S1",
+        "expansion_b0": [
+          "合",
+          "而",
+          "不",
+          "同",
+          "迭"
+        ],
+        "lean_anchors": []
+      },
+      {
+        "word": "蜂蜜 / 蜜蜂",
+        "kind": "c1_asymmetric_refinement",
+        "stratum": "S1",
+        "expansion_b0": [
+          "之",
+          "体"
+        ],
+        "lean_anchors": [
+          "DaoliGrammar.Metatheory.wall3_k2_sigma_refine_independent"
+        ]
+      },
+      {
+        "word": "爱情[S1] vs 爱情[S3]",
+        "kind": "c2_fw2_fiber_isolation",
+        "stratum": "S1 | S3",
+        "expansion_b0": [
+          "之",
+          "合",
+          "愿"
+        ],
+        "lean_anchors": []
+      },
+      {
+        "word": "生生[∅_dyn]",
+        "kind": "c7_s3_open_iteration",
+        "stratum": "S3",
+        "expansion_b0": [
+          "愿",
+          "展",
+          "迭"
+        ],
+        "lean_anchors": []
+      },
+      {
+        "word": "储耗",
+        "kind": "c6_dissipative_balance",
+        "stratum": "S1",
+        "expansion_b0": [
+          "储",
+          "耗",
+          "补",
+          "量",
+          "而",
+          "际"
+        ],
+        "lean_anchors": [
+          "Becoming.Kernel.DissipativeOpen.neutral_pair_invariant"
+        ]
+      },
+      {
+        "word": "否则",
+        "kind": "p1_12_classical_reduction",
+        "stratum": "S1",
+        "expansion_b0": [
+          "不",
+          "同",
+          "凡"
+        ],
+        "lean_anchors": [
+          "StructuralBasis.MinimalGenerators.fouze_iff_not_then"
+        ]
+      },
+      {
+        "word": "假如",
+        "kind": "rule2_unmapped_yet_frame",
+        "stratum": "S2",
+        "expansion_b0": [
+          "凡",
+          "缺"
+        ],
+        "lean_anchors": []
+      },
+      {
+        "word": "东西",
+        "kind": "rule2_idiom_drift_atomic",
+        "stratum": "S1",
+        "expansion_b0": [
+          "体",
+          "缺"
+        ],
+        "lean_anchors": []
+      }
+    ],
+    "layer_projection": {
+      "layers": [
+        "Basis",
+        "Macro",
+        "OpenAnchor",
+        "UnmappedYet"
+      ],
+      "legacy_431_counts": {
+        "Macro": 331,
+        "Basis": 31,
+        "UnmappedYet": 1,
+        "OpenAnchor": 68
+      },
+      "b0_in_legacy_431_count": 31,
+      "b0_new_vs_legacy_431": [
+        "境",
+        "称",
+        "缺"
+      ],
+      "legacy_roots_30_counts": {
+        "Basis": 10,
+        "Macro": 14,
+        "OpenAnchor": 6
+      }
     }
   }
 }

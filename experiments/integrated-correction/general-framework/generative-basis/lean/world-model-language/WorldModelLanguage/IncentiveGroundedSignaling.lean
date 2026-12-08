@@ -5,6 +5,7 @@ import Becoming.FinitePrefixFirewall
 import Becoming.EvaluativeIndependence
 import Becoming.Viability
 import WorldModelLanguage.MetaPolarity
+import WorldModelLanguage.NeuralToLanguage
 
 /-!
 # Incentive-Grounded Signaling & Arbiter-Free Truthfulness (`WorldModelLanguage.IncentiveGroundedSignaling`)
@@ -51,10 +52,8 @@ open WorldModelLanguage.MetaPolarity (int_nonneg_add int_le_refl int_le_trans in
 
 /-! ## §0. Constructive `0`-Axiom `Int` Order & `Fin`-Sum Helpers -/
 
-theorem int_neg_neg : ∀ x : Int, -(-x) = x
-  | Int.ofNat 0 => rfl
-  | Int.ofNat (_ + 1) => rfl
-  | Int.negSucc _ => rfl
+abbrev int_neg_neg (x : Int) : -(-x) = x :=
+  Int.neg_neg x
 
 theorem int_sub_self (a : Int) : a - a = 0 :=
   MetaPolarity.int_add_right_neg a
@@ -65,51 +64,17 @@ theorem int_sub_zero (a : Int) : a - 0 = a :=
 theorem int_zero_sub (a : Int) : 0 - a = -a :=
   MetaPolarity.int_zero_add (-a)
 
-theorem int_lt_irrefl (a : Int) : ¬ a < a := by
-  intro h
-  change (a - (a + 1)).NonNeg at h
-  rw [MetaPolarity.int_sub_eq_subNatNat] at h
-  have hLe := MetaPolarity.subNatNat_nonneg_to_le h
-  have hA1 : MetaPolarity.intPos (a + 1) + MetaPolarity.intNeg a =
-      MetaPolarity.intNeg (a + 1) + MetaPolarity.intPos a + 1 := by
-    cases a with
-    | ofNat n =>
-      change MetaPolarity.intPos (Int.ofNat (n + 1)) + 0 =
-        MetaPolarity.intNeg (Int.ofNat (n + 1)) + n + 1
-      dsimp only [MetaPolarity.intPos, MetaPolarity.intNeg]
-      rw [Nat.add_zero, Nat.zero_add]
-    | negSucc n =>
-      cases n with
-      | zero => rfl
-      | succ k =>
-        change MetaPolarity.intPos (Int.negSucc k) + (k + 2) =
-          MetaPolarity.intNeg (Int.negSucc k) + 0 + 1
-        change 0 + (k + 2) = (k + 1) + 0 + 1
-        rw [Nat.zero_add, Nat.add_zero]
-  rw [Nat.add_comm (MetaPolarity.intNeg a) (MetaPolarity.intPos (a + 1)), hA1,
-    Nat.add_comm (MetaPolarity.intPos a) (MetaPolarity.intNeg (a + 1))] at hLe
-  exact Nat.not_succ_le_self _ hLe
+abbrev int_lt_irrefl (a : Int) : ¬ a < a :=
+  NeuralToLanguage.int_lt_irrefl a
 
 theorem int_not_le_of_gt {a b : Int} (h : a < b) (hle : b ≤ a) : False :=
   int_lt_irrefl a (int_le_trans h hle)
 
-theorem int_lt_trans {a b c : Int} (hab : a < b) (hbc : b < c) : a < c := by
-  have h1 : b ≤ b + 1 := by
-    change ((b + 1) - b).NonNeg
-    have hEq : (b + 1) + -b = 1 := by
-      rw [MetaPolarity.int_add_comm b 1, MetaPolarity.int_add_assoc 1 b (-b),
-        MetaPolarity.int_add_right_neg, Int.add_zero]
-    change ((b + 1) + -b).NonNeg
-    rw [hEq]
-    exact Int.NonNeg.mk 1
-  exact int_le_trans hab (int_le_trans h1 hbc)
+theorem int_lt_trans {a b c : Int} (hab : a < b) (hbc : b < c) : a < c :=
+  NeuralToLanguage.int_lt_of_le_of_lt (NeuralToLanguage.int_le_of_lt hab) hbc
 
-theorem int_ofNat_le_ofNat {m n : Nat} (h : m ≤ n) : Int.ofNat m ≤ Int.ofNat n := by
-  change (Int.ofNat n - Int.ofNat m).NonNeg
-  rw [MetaPolarity.int_sub_eq_subNatNat]
-  change (Int.subNatNat (n + 0) (0 + m)).NonNeg
-  rw [Nat.add_zero, Nat.zero_add]
-  exact MetaPolarity.subNatNat_nonneg_of_le h
+abbrev int_ofNat_le_ofNat {m n : Nat} (h : m ≤ n) : Int.ofNat m ≤ Int.ofNat n :=
+  MetaPolarity.intBle_to_le (Nat.ble_eq_true_of_le h)
 
 theorem int_ofNat_lt_ofNat {m n : Nat} (h : m < n) : Int.ofNat m < Int.ofNat n :=
   int_ofNat_le_ofNat h
@@ -125,27 +90,11 @@ theorem int_neg_lt_neg {a b : Int} (h : a < b) : -b < -a := by
   rw [hEq]
   exact h
 
-theorem int_sub_le_sub_right {a b : Int} (h : a ≤ b) (c : Int) : a - c ≤ b - c := by
-  change ((b - c) - (a - c)).NonNeg
-  change (b - a).NonNeg at h
-  have hEq : (b - c) - (a - c) = b - a := by
-    change (b + -c) + -(a + -c) = b + -a
-    rw [MetaPolarity.int_neg_add a (-c), int_neg_neg c, MetaPolarity.int_add_assoc b (-c) (-a + c),
-      MetaPolarity.int_add_comm (-a) c, ← MetaPolarity.int_add_assoc (-c) c (-a),
-      MetaPolarity.int_add_comm (-c) c, MetaPolarity.int_add_right_neg, MetaPolarity.int_zero_add]
-  rw [hEq]
-  exact h
+abbrev int_sub_le_sub_right {a b : Int} (h : a ≤ b) (c : Int) : a - c ≤ b - c :=
+  NeuralToLanguage.int_sub_le_sub_right h c
 
-theorem int_add_le_add_left {x y : Int} (h : x ≤ y) (a : Int) : a + x ≤ a + y := by
-  change ((a + y) - (a + x)).NonNeg
-  change (y - x).NonNeg at h
-  have hEq : (a + y) - (a + x) = y - x := by
-    change (a + y) + -(a + x) = y + -x
-    rw [MetaPolarity.int_neg_add a x, MetaPolarity.int_add_comm a y,
-      MetaPolarity.int_add_assoc y a (-a + -x), ← MetaPolarity.int_add_assoc a (-a) (-x),
-      MetaPolarity.int_add_right_neg, MetaPolarity.int_zero_add]
-  rw [hEq]
-  exact h
+abbrev int_add_le_add_left {x y : Int} (h : x ≤ y) (a : Int) : a + x ≤ a + y :=
+  NeuralToLanguage.int_add_le_add_left h a
 
 theorem int_le_of_add_le_add_left {x y a : Int} (h : a + x ≤ a + y) : x ≤ y := by
   change (y - x).NonNeg
@@ -158,17 +107,8 @@ theorem int_le_of_add_le_add_left {x y a : Int} (h : a + x ≤ a + y) : x ≤ y 
   rw [← hEq]
   exact h
 
-theorem int_add_le_add {a b c d : Int} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d := by
-  change ((b + d) - (a + c)).NonNeg
-  change (b - a).NonNeg at h1
-  change (d - c).NonNeg at h2
-  have hEq : (b + d) - (a + c) = (b - a) + (d - c) := by
-    change (b + d) + -(a + c) = (b + -a) + (d + -c)
-    rw [MetaPolarity.int_neg_add a c, MetaPolarity.int_add_assoc b d (-a + -c),
-      MetaPolarity.int_add_comm (-a) (-c), ← MetaPolarity.int_add_assoc d (-c) (-a),
-      MetaPolarity.int_add_comm (d + -c) (-a), ← MetaPolarity.int_add_assoc b (-a) (d + -c)]
-  rw [hEq]
-  exact int_nonneg_add h1 h2
+abbrev int_add_le_add {a b c d : Int} (h1 : a ≤ b) (h2 : c ≤ d) : a + c ≤ b + d :=
+  NeuralToLanguage.int_add_le_add h1 h2
 
 theorem int_add_sub_assoc (a b c : Int) : a + (b - c) = (a + b) - c :=
   (MetaPolarity.int_add_assoc a b (-c)).symm

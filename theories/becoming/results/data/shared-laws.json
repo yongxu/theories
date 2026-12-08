@@ -67,9 +67,9 @@
   ]
  },
  "counts": {
-  "laws": 5879,
+  "laws": 5880,
   "no_declarations": 10,
-  "outside": 1006,
+  "outside": 1007,
   "grammar": 1384,
   "balance, represented": 693,
   "anchor, not reached": 211,
@@ -11401,6 +11401,25 @@
      "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
      "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
      "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+    ]
+   },
+   {
+    "law": 6,
+    "declarations": [
+     "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
+     "BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity",
+     "BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary",
+     "BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage",
+     "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight",
+     "BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries"
+    ],
+    "outside": [
+     "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
+     "BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity",
+     "BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary",
+     "BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage",
+     "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight",
+     "BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries"
     ]
    }
   ],

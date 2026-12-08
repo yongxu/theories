@@ -258,7 +258,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/scale-irreducibility-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e7148d33406222b2176f5e94648e9706744339fe7ce5c8b0699b0ebdad156c0f"
+      "sha256": "5850b1f2d210289d879993b28d9c25674c3cc93d6d34d9d088a8599f639c4f15"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/test_scale_irreducibility_tampers.py",
@@ -302,7 +302,7 @@
         "ScaleIrreducibility.conservative_mfold_route_inhabited",
         "ScaleIrreducibility.additive_drain_breaches_pos"
       ],
-      "sha256": "5348abdcd34de5dac94d2e9fc5a921302a4b99c4f91801b2c9682e3abce245d8"
+      "sha256": "7bfd224758211f3514a7776397519d70065986d12005f1146a09c4294f5c823e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/scale-irreducibility/ScaleIrreducibility/CoreWitnesses.lean",

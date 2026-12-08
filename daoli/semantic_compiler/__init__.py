@@ -41,6 +41,7 @@ _CORE_SUBMODULES: tuple[str, ...] = (
 )
 _PEER_SUBMODULES: tuple[str, ...] = (
     "lexicon",
+    "refinement",
     "parser",
     "situation",
     "evaluator",

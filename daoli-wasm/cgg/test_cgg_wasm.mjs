@@ -930,4 +930,129 @@ assert.equal(r14MultiRule2.kernel_verified, false);
 function r14MultiCapStatus(r) {
   return r.status;
 }
-console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..15 + E2/E4/E5/F5 + Op14/Op15 hardened passed)`);
+
+// Op 16: Proof-Carrying Guard Trace (`pcgt-v1`) over binary `DPos`/`DNat` `DCERT\x01`
+const r16CutOk = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'airgap_cut',
+  emit_dcert: true,
+  n_vertices: 4,
+  edges: [[0, 1], [2, 3]],
+  policy_nodes: [0],
+  anchor: 3,
+  revocation_keys: [2, 3],
+  rev_threshold: 2,
+  claimed_verdict: 'guarded',
+  witness: { kind: 'cut_mask', shielded: [false, false, true, true] },
+});
+assert.equal(r16CutOk.ok, true);
+assert.equal(r16CutOk.verified_verdict, 'guarded');
+assert.equal(r16CutOk.kernel_verified, true);
+assert.equal(r16CutOk.overall_certification, 'NEVER_CERTIFIED_BY_FINITE_LOGS');
+assert.ok(r16CutOk.dcert_hex.startsWith('444345525401'));
+
+const r16CutBroken = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'airgap_cut',
+  n_vertices: 4,
+  edges: [[0, 1], [1, 2], [2, 3]],
+  policy_nodes: [0],
+  anchor: 3,
+  claimed_verdict: 'guarded',
+  witness: { kind: 'cut_mask', shielded: [false, false, true, true] },
+});
+assert.equal(r16CutBroken.ok, false);
+assert.equal(r16CutBroken.error.code, 'E-PCGT-WITNESS-INVALID');
+
+const r16PathOk = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'airgap_cut',
+  n_vertices: 4,
+  edges: [[0, 1], [1, 2], [2, 3]],
+  policy_nodes: [0],
+  anchor: 3,
+  claimed_verdict: 'obstructed',
+  witness: { kind: 'taint_path', path: [0, 1, 2, 3] },
+});
+assert.equal(r16PathOk.ok, true);
+assert.equal(r16PathOk.verified_verdict, 'obstructed');
+assert.equal(r16PathOk.kernel_verified, true);
+
+const r16VetoCrossed = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'veto_open_policy',
+  cand_a: { loss: '0', chan_a: '1', chan_b: '5', proxy: '10' },
+  cand_b: { loss: '0', chan_a: '5', chan_b: '1', proxy: '18446744073709551616000' },
+  claimed_verdict: 'openLocus',
+});
+assert.equal(r16VetoCrossed.ok, true);
+assert.equal(r16VetoCrossed.verified_verdict, 'openLocus');
+assert.equal(r16VetoCrossed.arith_tier, 'bignat_exact');
+
+const r16VetoScalarTamper = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'veto_open_policy',
+  cand_a: { loss: '0', chan_a: '1', chan_b: '5', proxy: '10' },
+  cand_b: { loss: '0', chan_a: '5', chan_b: '1', proxy: '999' },
+  claimed_verdict: 'act_b',
+});
+assert.equal(r16VetoScalarTamper.ok, false);
+assert.equal(r16VetoScalarTamper.error.code, 'E-PCGT-WITNESS-INVALID');
+
+const r16GateExcess = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'aggregate_attention_gate',
+  slot_capacity: 3,
+  shown_kinds: ['benignNotice', 'substrateHarmC'],
+  cross_pull_enabled: true,
+  omitted_count: 4,
+  expected_total_omitted: 4,
+  aggregate_draw: '524289/1048576',
+  small_gain_cap: '1/2',
+  claimed_verdict: 'obstructed',
+  failed_invariant: 'bandwidth_small_gain',
+});
+assert.equal(r16GateExcess.ok, true);
+assert.equal(r16GateExcess.verified_verdict, 'obstructed');
+
+const r16MicroBreach = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'support_flow_exact',
+  flows: [{ locus: 'micro', reserve_before: '257', supply: '0', draw: '257', floor: '1/512' }],
+  claimed_verdict: 'obstructed',
+  depleted_index: 0,
+});
+assert.equal(r16MicroBreach.ok, true);
+assert.equal(r16MicroBreach.verified_verdict, 'obstructed');
+
+const r16Ovf = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'checked_arith_probe',
+  op: 'tdiv_i64',
+  a: -1,
+  b: 0,
+});
+assert.equal(r16Ovf.ok, true);
+assert.equal(r16Ovf.verified_verdict, 'escalated');
+assert.equal(r16Ovf.arith_err, 'divByZero');
+assert.equal(r16Ovf.kernel_verified, false);
+
+const r16Rule2 = callOp(16, {
+  schema_version: 'pcgt-v1',
+  stratum: 'S1',
+  check_kind: 'support_flow_exact',
+  flows: [{ locus: 'x', reserve_before: '依然未知', supply: '0', draw: '0', floor: '0' }],
+  claimed_verdict: 'guarded',
+});
+assert.equal(r16Rule2.status, 'UNDECIDED_UNMAPPED_YET');
+assert.equal(r16Rule2.verified_verdict, 'openLocus');
+
+console.log(`OK: daoli_cgg_wasm.wasm (${wasmBytes.length} bytes, 0 imports, 0 floats, all ops 1..16 + E2/E4/E5/F5 + Op14/Op15/Op16 passed)`);

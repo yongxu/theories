@@ -9,7 +9,7 @@
 
 ## 1. Implemented Architecture
 
-1. **[`refinement_engine.py`](refinement_engine.py):**
+1. **[`refinement_engine.py`](refinement_engine.py)** (Phase 1A zero-duplication facade re-exporting [`daoli/semantic_compiler/refinement.py`](../../daoli/semantic_compiler/refinement.py)):
    - `SituationCondition` refinement lattice: exact meet (`⊓` via `meet` / `&`), monotone narrowing (`⊑` via `refines` / `<=`), algebraic & semantic bottom-conflict detection (`⊥`), and exact integer/set pruning.
    - `SituationModel.check_fiber`: checks `ContextEq` vs `FiberSplit` vs `BottomConflict` across candidate worlds `Ω_σ`, emitting concrete witness pairs and splitting dimensions.
    - `ScopeGuard`: tracks `SafelyOmitted` background/frame slots under `σ` and automatically invalidates and elevates them to `NeedsGuidance` (`SITUATION_SHIFT_INVALIDATION`) on any `σ -> σ'` shift that introduces a `FiberSplit` or lacks an invariance witness.
@@ -56,10 +56,10 @@
 
 ## 4. Verification & Frozen Manifest Digests
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 11 tests in 0.030s` (`OK`, `0` skipped, `0` warnings)**
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 11 tests` (`OK`, `0` skipped, `0` warnings)**
 - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wen-finite-basis-lab/freeze_and_verify.py verify` → **`VERIFY_OK: 4 frozen SHA-256 files verified, 12/12 pre-registered scenarios PASS, certification=NEVER_CERTIFIED_BY_FINITE_LOGS`**
 - Frozen SHA-256 digests (`FROZEN_MANIFEST.json`):
-  - `refinement_engine.py`: `bdc9878a573c6223f93bd95d9d8ed4296261e7f41c6f305363efc3900ca84249`
+  - `refinement_engine.py`: `f7dbd1ed6e95beadc0b294e050f21cfb567c1f5e0421f9cefff12020f6661961`
   - `scenarios.py`: `dd155ab547d4a4ecc05fa90aa10caccb5bf8edf21a8db9399364a4728582e97f`
   - `test_wen_finite_basis_lab.py`: `f401e11ef39fd1eb3a4ca459d4b4ee8cce7d4741c6d85528240311463caff8c5`
   - `freeze_and_verify.py`: `b7d23ea4b00739247af2e00639c06bf25c40c4d18d8e17d0b69b828c7d26835f`

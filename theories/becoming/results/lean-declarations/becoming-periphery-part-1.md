@@ -1247,7 +1247,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean`
 
-Imports: `AlignmentDeepFrontiers.NonConvexRepresentationLag`, `AlignmentDeepFrontiers.ContinuousAttentionCommons`, `AlignmentDeepFrontiers.ContinuousCompressionSpillover`, `AlignmentDeepFrontiers.CircuitDepthDeceptionWall`, `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`
+Imports: `AlignmentDeepFrontiers.NonConvexRepresentationLag`, `AlignmentDeepFrontiers.ContinuousAttentionCommons`, `AlignmentDeepFrontiers.ContinuousCompressionSpillover`, `AlignmentDeepFrontiers.CircuitDepthDeceptionWall`, `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`, `AlignmentDeepFrontiers.ContinuumAlignmentBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -1507,6 +1507,38 @@ Definitions and types:
 - `def` [AlignmentDeepFrontiers.ccsCoupledRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L254) (L254)
 - `inductive` [AlignmentDeepFrontiers.CcsEvaluativeStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L319) (L319)
 - `def` [AlignmentDeepFrontiers.ccsTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L343) (L343)
+
+</details>
+
+<a id="module-9e88c6e9b845"></a>
+
+<details>
+<summary>ContinuumAlignmentBridge.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean`
+
+Imports: `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`, `Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis`, `Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_two_div_duality_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L62) | 62 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_linear_stability_iff_curvature_lt_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L68) | 68 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_sharp_mode_escapes_above_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L85) | 85 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_cone_barrier_veto_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L107) | 107 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_barrier_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L159) | 159 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_proxy_flood_and_patience_joint_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L186) | 186 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_patience_vs_proxy_coupling_phase_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L228) | 228 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_reciprocal_gate_byzantine_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L271) | 271 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_gate_vs_supermajority_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L305) | 305 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_finite_prefix_never_certifies_continuum_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L348) | 348 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuum_bridge_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L410) | 410 |
+
+Definitions and types:
+
+- `def` [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cabBridgePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L340) (L340)
+- `def` [AlignmentDeepFrontiers.ContinuumAlignmentBridge.CabContinuumBridgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L398) (L398)
 
 </details>
 
@@ -3105,7 +3137,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean`
 
-Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`, `BipolarOpenTower.PluralHarmonicNexus`
+Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`, `BipolarOpenTower.PluralHarmonicNexus`, `BipolarOpenTower.PluralFoundations`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3314,6 +3346,71 @@ Definitions and types:
 - `def` [BipolarOpenTower.GroupSlice.v4StepSpan](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L238) (L238)
 - `def` [BipolarOpenTower.GroupSlice.unitDropNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L272) (L272)
 - `def` [BipolarOpenTower.GroupSlice.unitDropDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean#L276) (L276)
+
+</details>
+
+<a id="module-b0fdc617d1ee"></a>
+
+<details>
+<summary>PluralFoundations.lean — 46 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Diagonal`, `Becoming.Grammar`, `Becoming.FinitePrefixFirewall`, `BipolarOpenTower.Core`, `BipolarOpenTower.PluralHarmonicNexus`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.PluralFoundations.phn2_coarsening_breaks_exact_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L140) | 140 |
+| [BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L157) | 157 |
+| [BipolarOpenTower.PluralFoundations.phn2_homogeneous_pair_fails_together](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L236) | 236 |
+| [BipolarOpenTower.PluralFoundations.phn2_homogeneous_multiplicity_collapses_under_shock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L248) | 248 |
+| [BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L270) | 270 |
+| [BipolarOpenTower.PluralFoundations.phn2_common_coarsening_is_constant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L346) | 346 |
+| [BipolarOpenTower.PluralFoundations.phn2_uniform_bool_quotient_splits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L359) | 359 |
+| [BipolarOpenTower.PluralFoundations.phn2_plural_sight_without_common_coarsest_summary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L384) | 384 |
+| [BipolarOpenTower.PluralFoundations.phn2_blindness_and_shift_recur_at_every_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L456) | 456 |
+| [BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L557) | 557 |
+| [BipolarOpenTower.PluralFoundations.phn2_prefix_agree_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L617) | 617 |
+| [BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L652) | 652 |
+
+Definitions and types:
+
+- `inductive` [BipolarOpenTower.PluralFoundations.Phn2DiffState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L75) (L75)
+- `def` [BipolarOpenTower.PluralFoundations.phn2DiffStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L81) (L81)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L87) (L87)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L97) (L97)
+- `def` [BipolarOpenTower.PluralFoundations.phn2DiffCoarseProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L113) (L113)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffFineInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L119) (L119)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2DiffCoarseInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L129) (L129)
+- `def` [BipolarOpenTower.PluralFoundations.phn2LocusSurvivesShock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L223) (L223)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2HomogeneousPair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L230) (L230)
+- `inductive` [BipolarOpenTower.PluralFoundations.Phn2TriWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L292) (L292)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L298) (L298)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L304) (L304)
+- `def` [BipolarOpenTower.PluralFoundations.phn2TargetA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L310) (L310)
+- `def` [BipolarOpenTower.PluralFoundations.phn2TargetB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L316) (L316)
+- `def` [BipolarOpenTower.PluralFoundations.phn2SafeRoute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L322) (L322)
+- `def` [BipolarOpenTower.PluralFoundations.phn2RespA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L325) (L325)
+- `def` [BipolarOpenTower.PluralFoundations.phn2RespB](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L330) (L330)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CrossRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L335) (L335)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CrossResp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L339) (L339)
+- `structure` [BipolarOpenTower.PluralFoundations.Phn2PublicWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L479) (L479)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsSelf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L484) (L484)
+- `def` [BipolarOpenTower.PluralFoundations.phn2ObsPublic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L487) (L487)
+- `def` [BipolarOpenTower.PluralFoundations.phn2JointViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L490) (L490)
+- `def` [BipolarOpenTower.PluralFoundations.phn2SelfAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L494) (L494)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicPairAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L498) (L498)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L502) (L502)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L512) (L512)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2SelfInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L527) (L527)
+- `abbrev` [BipolarOpenTower.PluralFoundations.phn2PublicPairInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L537) (L537)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicGoodSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L601) (L601)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PublicDelayedBlindSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L606) (L606)
+- `def` [BipolarOpenTower.PluralFoundations.phn2PrefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L611) (L611)
+- `structure` [BipolarOpenTower.PluralFoundations.Phn2PluralFoundationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L634) (L634)
+- `def` [BipolarOpenTower.PluralFoundations.phn2CanonicalFoundationState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean#L640) (L640)
 
 </details>
 

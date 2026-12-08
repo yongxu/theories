@@ -45,11 +45,17 @@ SCOPE = (
     'QNEC equivalence S_rel\'\' >= 0 <-> S_out\'\' <= 2*pi*<T_kk>, CLPW Type III -> Type II QFC '
     'bridge S_gen_II\'\' <= 0 invariant under cShift, plus three countermodels (ANEC violation, '
     'curved null shear, and Type III no-trace obstruction vs. Araki/WH1 survival); '
-    '(4) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 '
+    '(4) RaychaudhuriCLPWBackreaction: peels C03 by deriving (area/(4G))\'\' = (area/(4G))*(theta^2/2 - sigmaSq) - 2*pi*area*T_kk '
+    'from null Raychaudhuri kinematics + Einstein balance via Mathlib HasDerivAt, proves stationary '
+    'focusing S_gen_II\'\' <= -S_rel\'\' - A*sigmaSq/(4G) <= 0 (cShift-invariant, feeding '
+    'clpw_crossed_product_qnec_to_qfc), sharp out-of-stationarity expansion countermodel '
+    '(theta^2/2 > sigmaSq), and Wall 2 ParamIndep lock for non-perturbative backreaction; '
+    '(5) Root TypeIIIQNEC: TypeIIIQNECLaw synthesis, Boundary 1 (FinitePrefixFirewall), Boundary 2 '
     '(ParamIndep / MetaethicalFirewallWitness), and two open-frontier non-entailments. '
     'Explicit limitations and open frontiers (Not proved): 4D interacting constructive QFT '
-    'existence, general dynamical curved-spacetime QFC, general unbounded Tomita-Takesaki beyond '
-    'L2Real/Powers core, and finite-cut certification of eternal Type III QNEC.'
+    'existence, general dynamical curved-spacetime QFC, non-perturbative quantum stress-tensor '
+    'backreaction (Wall 2), general unbounded Tomita-Takesaki beyond L2Real/Powers core, and '
+    'finite-cut certification of eternal Type III QNEC.'
 )
 
 EXPECTED: dict[str, list[str]] = {
@@ -91,6 +97,14 @@ EXPECTED: dict[str, list[str]] = {
         anec_violation_breaks_qnec_convexity
         curved_shear_breaks_exact_hsmi
         typeIII_trace_obstruction_vs_araki_survival'''.split(),
+    PACKAGE + '.RaychaudhuriCLPWBackreaction': '''raychaudhuri_einstein_area_second_deriv
+        raychaudhuri_einstein_area_second_deriv_on_open
+        raychaudhuri_clpw_stationary_focusing
+        raychaudhuri_feeds_clpw_bridge
+        out_of_stationarity_expansion_breaks_area_concavity
+        out_of_stationarity_expansion_witness
+        semiclassicalRaychaudhuriCLPWLaw_holds
+        semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction'''.split(),
     PACKAGE: '''typeIIIQNECLaw_holds
         typeIIIQNECLaw_inhabited
         typeIII_qnec_cannot_entail_4d_interacting_qft_existence
@@ -124,7 +138,9 @@ SEMANTIC_WALL_TAMPERS = frozenset('''hsmi_misaligned_boost_wall
     anec_violation_qnec_wall
     typeIII_no_faithful_trace_wall
     open_frontier_4d_qft_wall
-    evaluative_independence_wall'''.split())
+    evaluative_independence_wall
+    out_of_stationarity_expansion_wall
+    nonperturbative_backreaction_wall'''.split())
 
 MANDATORY_TAMPERS = STATIC_TAMPERS | PHASE2_EXTRA_TAMPERS | SEMANTIC_WALL_TAMPERS
 
