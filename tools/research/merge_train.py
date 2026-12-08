@@ -42,10 +42,26 @@ HOTSPOT_GENERATED = frozenset({
     'theories/becoming/chapters/README.md',
     '_process/research/README.md',
 })
+TRAIN_OWNED_DERIVED = HOTSPOT_GENERATED | frozenset({
+    'theories/becoming/results/LEAN-INDEX.md',
+    'theories/becoming/results/data/lean-index.json',
+    'theories/becoming/results/data/source-index.json',
+    'theories/becoming/results/data/living-lenses.json',
+    'theories/becoming/results/data/shared-laws.json',
+    'theories/becoming/results/data/core-layers.json',
+    'theories/becoming/results/data/theory-graph.json',
+    '_process/navigation/zh-editions.json',
+    'experiments/m5-shell-retirement-kit/results/m5_retirement_manifest.json',
+})
 _WAITING_AT_RE = re.compile(r'`([A-Za-z0-9._/-]+)`\s*@\s*`([0-9a-f]{7,40})`')
 _WAITING_BRANCH_RE = re.compile(r'\bon\s+branch\s+`([A-Za-z0-9._/-]+)`')
 _WAITING_COMMIT_RE = re.compile(r'(?:`commit:\s*([0-9a-f]{7,40})`|\bcommit[:\s]+`?([0-9a-f]{7,40})`?)')
 _WAITING_SALVAGE_RE = re.compile(r'(?:`salvage:\s*(refs/salvage/[^`\s,)]+)`|\bsalvage\s+`(refs/salvage/[^`\s,)]+)`)')
+_PAPER_JSON_RE = re.compile(r'^papers/([^/]+)/paper\.json$')
+_PAPER_LABEL_RE = re.compile(r'\bPaper\s+#?\d+\b', re.IGNORECASE)
+_BOARD_ROW_RE = re.compile(r'^_process/board/(?:rows|closed)/[^/]+\.md$')
+_ORDER_LINE_RE = re.compile(r'^order:\s*(\d+)\b', re.MULTILINE)
+_ITEM_LINE_RE = re.compile(r'^item:\s*(\S+)', re.MULTILINE)
 
 
 def _git(*args: str, cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
@@ -275,6 +291,377 @@ def _recommended_lean_threads(heavy_slots: int, cpus: int | None = None) -> int:
     return 2
 
 
+def _load_generated_manifest_paths(source: Path, base_sha: str) -> frozenset[str]:
+    """Load generated file paths from `_process/architecture/generated-manifest.json` (read-only)."""
+    raw: str | None = None
+    proc = _git('show', f'{base_sha}:_process/architecture/generated-manifest.json', cwd=source, check=False)
+    if proc.returncode == 0 and proc.stdout.strip():
+        raw = proc.stdout
+    else:
+        manifest_path = source / '_process/architecture/generated-manifest.json'
+        if manifest_path.is_file():
+            try:
+                raw = manifest_path.read_text(encoding='utf-8')
+            except OSError:
+                raw = None
+    if not raw:
+        return frozenset()
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return frozenset()
+    files = data.get('files') if isinstance(data, dict) else None
+    if not isinstance(files, dict):
+        return frozenset()
+    return frozenset(str(k) for k in files.keys())
+
+
+def _load_catalog_allocated_slugs(source: Path, base_sha: str) -> set[str]:
+    """Return paper slugs that already hold an allocated `series_number` in `papers/CATALOG.json`."""
+    proc = _git('show', f'{base_sha}:papers/CATALOG.json', cwd=source, check=False)
+    if proc.returncode != 0 or not proc.stdout.strip():
+        return set()
+    try:
+        data = json.loads(proc.stdout)
+    except ValueError:
+        return set()
+    slugs: set[str] = set()
+    for entry in data.get('papers') or ():
+        if not isinstance(entry, dict) or entry.get('series_number') is None:
+            continue
+        directory = str(entry.get('directory') or '').strip('/')
+        if directory.startswith('papers/'):
+            parts = directory.split('/', 2)
+            if len(parts) >= 2 and parts[1]:
+                slugs.add(parts[1])
+    return slugs
+
+
+def _branch_changed_files(source: Path, base_sha: str, target_sha: str) -> tuple[str, list[str]]:
+    """Return `(merge_base_sha, changed_paths)` between `base_sha` and `target_sha`."""
+    mb_proc = _git('merge-base', base_sha, target_sha, cwd=source, check=False)
+    mb = mb_proc.stdout.strip() if mb_proc.returncode == 0 and mb_proc.stdout.strip() else base_sha
+    out = _git('diff', '--name-only', '-z', mb, target_sha, cwd=source, check=False).stdout
+    return mb, [p for p in out.split('\0') if p]
+
+
+def _worktree_entries(source: Path) -> list[dict[str, str]]:
+    """Parse `git worktree list --porcelain` into entry dicts."""
+    out = _git('worktree', 'list', '--porcelain', cwd=source, check=False).stdout
+    entries: list[dict[str, str]] = []
+    cur: dict[str, str] = {}
+    for line in out.splitlines():
+        if line.startswith('worktree '):
+            if cur:
+                entries.append(cur)
+            cur = {'path': line[len('worktree '):]}
+        elif line.startswith('HEAD '):
+            cur['head'] = line[len('HEAD '):]
+        elif line.startswith('branch '):
+            cur['branch'] = line[len('branch '):]
+    if cur:
+        entries.append(cur)
+    return entries
+
+
+def _active_hc1_trains(
+    source: Path,
+    main_sha: str,
+    *,
+    exclude_worktree: Path | None = None,
+) -> list[dict]:
+    """Detect active HC1 train worktrees (e.g. `hc-train-1`) with unlanded commits or edits."""
+    source_res = source.resolve()
+    excl_res = exclude_worktree.resolve() if exclude_worktree is not None else None
+    active: list[dict] = []
+    for entry in _worktree_entries(source):
+        wt_raw = entry.get('path')
+        if not wt_raw:
+            continue
+        wt_path = Path(wt_raw).resolve()
+        if wt_path == source_res or (excl_res is not None and wt_path == excl_res):
+            continue
+        if wt_path.name == 'hc-train-auto' or not wt_path.is_dir():
+            continue
+        branch_full = entry.get('branch', '')
+        branch_short = branch_full.removeprefix('refs/heads/')
+        if not (wt_path.name.startswith('hc-train-') or branch_short.startswith('antigravity/hc-train-')):
+            continue
+        wt_head = entry.get('head', '')
+        ahead = 0
+        if wt_head:
+            cnt = _git('rev-list', '--count', f'{main_sha}..{wt_head}', cwd=source, check=False)
+            if cnt.returncode == 0 and cnt.stdout.strip().isdigit():
+                ahead = int(cnt.stdout.strip())
+        dirty = bool(
+            _git('status', '--porcelain', '--untracked-files=no', cwd=wt_path, check=False).stdout.strip()
+        )
+        if ahead > 0 or dirty:
+            active.append({
+                'worktree': str(wt_path),
+                'branch': branch_short or '(detached)',
+                'head': wt_head[:12],
+                'ahead_of_main': ahead,
+                'dirty': dirty,
+            })
+    return active
+
+
+def _preflight_resolved(
+    source: Path,
+    branch: str,
+    sha: str,
+    base: str,
+    base_sha: str,
+    *,
+    generated_paths: frozenset[str] | None = None,
+    allocated_slugs: set[str] | None = None,
+) -> tuple[dict, list[str]]:
+    """Compute read-only preflight diagnostics and changed file list for a resolved commit."""
+    mb, changed = _branch_changed_files(source, base_sha, sha)
+    gen_set = (generated_paths if generated_paths is not None else _load_generated_manifest_paths(source, base_sha))
+    derived_union = gen_set | TRAIN_OWNED_DERIVED
+    rendered_all = sorted(p for p in changed if p in derived_union)
+
+    new_paper_slugs: list[str] = []
+    for p in changed:
+        m = _PAPER_JSON_RE.match(p)
+        if not m:
+            continue
+        slug = m.group(1)
+        in_base = _git('cat-file', '-e', f'{base_sha}:{p}', cwd=source, check=False)
+        if in_base.returncode != 0:
+            new_paper_slugs.append(slug)
+
+    warnings: list[dict] = []
+    if new_paper_slugs:
+        known_slugs = allocated_slugs if allocated_slugs is not None else _load_catalog_allocated_slugs(source, base_sha)
+        unallocated = [s for s in new_paper_slugs if s not in known_slugs]
+        if unallocated and any(p.endswith('.md') for p in changed):
+            diff_out = _git('diff', '-U0', mb, sha, '--', '*.md', cwd=source, check=False).stdout
+            cur_file = ''
+            for line in diff_out.splitlines():
+                if line.startswith('+++ b/'):
+                    cur_file = line[6:]
+                    continue
+                if not line.startswith('+') or line.startswith('+++'):
+                    continue
+                if not _PAPER_LABEL_RE.search(line):
+                    continue
+                for slug in unallocated:
+                    if f'papers/{slug}/' in line:
+                        warnings.append({
+                            'file': cur_file,
+                            'slug': slug,
+                            'line': line[1:].strip()[:160],
+                        })
+
+    board_orders: list[dict] = []
+    for p in changed:
+        if not _BOARD_ROW_RE.match(p):
+            continue
+        show_proc = _git('show', f'{sha}:{p}', cwd=source, check=False)
+        if show_proc.returncode != 0:
+            continue
+        text = show_proc.stdout
+        parts = text.split('---', 2)
+        if len(parts) < 3 or parts[0] != '':
+            continue
+        fm = parts[1]
+        om = _ORDER_LINE_RE.search(fm)
+        if not om:
+            continue
+        im = _ITEM_LINE_RE.search(fm)
+        board_orders.append({
+            'path': p,
+            'item': im.group(1) if im else Path(p).stem,
+            'order': int(om.group(1)),
+        })
+
+    report = {
+        'branch': branch,
+        'sha': sha[:12],
+        'full_sha': sha,
+        'base': base,
+        'base_sha': base_sha[:12],
+        'changed_count': len(changed),
+        'rendered_files_count': len(rendered_all),
+        'rendered_files_touched': rendered_all[:50],
+        'new_paper_label_warnings': warnings,
+        'board_orders': board_orders,
+        'clean': (len(rendered_all) == 0 and len(warnings) == 0),
+    }
+    return report, changed
+
+
+def preflight_branch(branch: str, *, here: Path = ROOT, base: str = 'main') -> dict:
+    """Run read-only preflight checks on `branch` relative to `base`."""
+    source = main_checkout(here)
+    sha = _git('rev-parse', '--verify', f'{branch}^{{commit}}', cwd=source).stdout.strip()
+    base_sha = _git('rev-parse', '--verify', f'{base}^{{commit}}', cwd=source).stdout.strip()
+    report, _ = _preflight_resolved(source, branch, sha, base, base_sha)
+    return report
+
+
+def _pending_batch_analysis(source: Path, main_sha: str, pending_tickets: list[dict]) -> dict:
+    """Summarize file overlaps, board order collisions, and preflight warnings across pending tickets."""
+    if not pending_tickets:
+        return {
+            'file_overlaps_count': 0,
+            'file_overlaps': [],
+            'order_collisions': [],
+            'rendered_dirty_tickets': [],
+            'paper_label_warnings': [],
+        }
+    gen_paths = _load_generated_manifest_paths(source, main_sha)
+    allocated_slugs = _load_catalog_allocated_slugs(source, main_sha)
+    path_to_tickets: dict[str, list[str]] = {}
+    order_to_tickets: dict[int, list[str]] = {}
+    rendered_dirty: list[dict] = []
+    paper_warnings: list[dict] = []
+
+    for ticket in pending_tickets:
+        tid = str(ticket.get('id') or ticket.get('file') or ticket.get('branch') or '')
+        row = ticket.get('row')
+        ref = ticket.get('sha') or ticket.get('branch')
+        if not ref:
+            continue
+        sha_proc = _git('rev-parse', '--verify', f'{ref}^{{commit}}', cwd=source, check=False)
+        if sha_proc.returncode != 0:
+            continue
+        sha = sha_proc.stdout.strip()
+        pf, changed = _preflight_resolved(
+            source,
+            str(ticket.get('branch') or ref),
+            sha,
+            'main',
+            main_sha,
+            generated_paths=gen_paths,
+            allocated_slugs=allocated_slugs,
+        )
+        for p in changed:
+            path_to_tickets.setdefault(p, []).append(tid)
+        for bo in pf['board_orders']:
+            order_to_tickets.setdefault(int(bo['order']), []).append(tid)
+        if pf['rendered_files_count'] > 0:
+            rendered_dirty.append({
+                'id': tid,
+                'row': row,
+                'rendered_files_count': pf['rendered_files_count'],
+                'rendered_files_touched': pf['rendered_files_touched'][:20],
+            })
+        if pf['new_paper_label_warnings']:
+            paper_warnings.append({
+                'id': tid,
+                'row': row,
+                'warnings': pf['new_paper_label_warnings'],
+            })
+
+    overlaps_all = [
+        {
+            'path': p,
+            'tickets': tids,
+            'in_hotspot_generated': p in HOTSPOT_GENERATED,
+        }
+        for p, tids in sorted(path_to_tickets.items())
+        if len(tids) >= 2
+    ]
+    order_collisions = [
+        {'order': order_num, 'tickets': tids}
+        for order_num, tids in sorted(order_to_tickets.items())
+        if len(tids) >= 2
+    ]
+    return {
+        'file_overlaps_count': len(overlaps_all),
+        'file_overlaps': overlaps_all[:100],
+        'order_collisions': order_collisions,
+        'rendered_dirty_tickets': rendered_dirty,
+        'paper_label_warnings': paper_warnings,
+    }
+
+
+def peers(
+    *,
+    here: Path = ROOT,
+    base: str = 'main',
+    limit: int = 50,
+    include_trains: bool = False,
+) -> dict:
+    """List active local branches ahead of `base` with top changed path prefixes (read-only)."""
+    source = main_checkout(here)
+    common = git_common_dir(source)
+    qdirs = queue_dirs(common)
+    base_sha = _git('rev-parse', '--verify', f'{base}^{{commit}}', cwd=source).stdout.strip()
+
+    wt_by_branch: dict[str, str] = {}
+    for entry in _worktree_entries(source):
+        b = entry.get('branch', '')
+        if b.startswith('refs/heads/') and entry.get('path'):
+            wt_by_branch[b.removeprefix('refs/heads/')] = entry['path']
+
+    pending_branches: set[str] = set()
+    pending_shas: set[str] = set()
+    for _, t in _read_tickets(qdirs['pending']):
+        if t.get('branch'):
+            pending_branches.add(str(t['branch']))
+        if t.get('sha'):
+            pending_shas.add(str(t['sha']))
+
+    fmt = '%(refname:short)\t%(objectname)\t%(committerdate:iso8601-strict)'
+    refs_out = _git(
+        'for-each-ref',
+        f'--no-merged={base_sha}',
+        '--sort=-committerdate',
+        f'--format={fmt}',
+        'refs/heads/',
+        cwd=source,
+    ).stdout
+    candidates: list[tuple[str, str, str]] = []
+    for line in refs_out.splitlines():
+        parts = line.split('\t', 2)
+        if len(parts) < 3:
+            continue
+        bname, bsha, cdate = parts
+        if bname == base:
+            continue
+        if not include_trains and bname.startswith('antigravity/hc-train-'):
+            continue
+        candidates.append((bname, bsha, cdate))
+
+    total_unmerged = len(candidates)
+    peer_rows: list[dict] = []
+    cap = max(1, limit)
+    for bname, bsha, cdate in candidates[:cap]:
+        cnt_proc = _git('rev-list', '--count', f'{base_sha}..{bsha}', cwd=source, check=False)
+        ahead = int(cnt_proc.stdout.strip()) if cnt_proc.returncode == 0 and cnt_proc.stdout.strip().isdigit() else 0
+        _, changed = _branch_changed_files(source, base_sha, bsha)
+        prefix_counts: dict[str, int] = {}
+        for p in changed:
+            segs = p.split('/', 2)
+            pref = '/'.join(segs[:2]) if len(segs) >= 2 else segs[0]
+            prefix_counts[pref] = prefix_counts.get(pref, 0) + 1
+        top_paths = [
+            k for k, _ in sorted(prefix_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:8]
+        ]
+        peer_rows.append({
+            'branch': bname,
+            'sha': bsha[:12],
+            'committer_date': cdate,
+            'ahead_of_base': ahead,
+            'changed_count': len(changed),
+            'top_paths': top_paths,
+            'worktree': wt_by_branch.get(bname),
+            'in_pending_queue': (bname in pending_branches or bsha in pending_shas),
+        })
+
+    return {
+        'base': base,
+        'base_sha': base_sha[:12],
+        'total_unmerged': total_unmerged,
+        'peers': peer_rows,
+    }
+
+
 def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> dict:
     source = main_checkout(here)
     common = git_common_dir(source)
@@ -295,6 +682,7 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
         'hot_worktree': str(hot_path),
         'hot_worktree_exists': hot_path.is_dir(),
         'board_queue': _board_head_info(source),
+        'hc1_active_trains': _active_hc1_trains(source, main_sha, exclude_worktree=hot_path),
         'headroom': room,
         'lean_slots_recommended': heavy_slots,
         'lean_light_slots_recommended': _recommended_lean_light_slots(room),
@@ -302,6 +690,7 @@ def status(here: Path = ROOT, worktree_rel: str = DEFAULT_HOT_WORKTREE_REL) -> d
         'lean_slots_policy': 'two_lane_heavy_dual_below_14gb_swap_else_solo_j4_plus_light_fastlane',
         'pending_count': len(pending),
         'pending': pending,
+        'batch_analysis': _pending_batch_analysis(source, main_sha, pending),
         'deferred_count': len(deferred),
         'deferred': deferred,
         'landed_recent': landed[-10:],
@@ -317,11 +706,20 @@ def enqueue(
     title: str | None = None,
     verify_cmds: list[str] | None = None,
     allow_lean: bool = False,
+    strict_clean: bool = False,
 ) -> dict:
     source = main_checkout(here)
     common = git_common_dir(source)
     qdirs = queue_dirs(common)
     sha = _git('rev-parse', '--verify', f'{branch}^{{commit}}', cwd=source).stdout.strip()
+    main_sha = _git('rev-parse', '--verify', 'main^{commit}', cwd=source).stdout.strip()
+    pf, _ = _preflight_resolved(source, branch, sha, 'main', main_sha)
+    if strict_clean and not pf['clean']:
+        return {
+            'enqueued': False,
+            'status': 'preflight_failed',
+            'preflight': pf,
+        }
     stamp = _utc_stamp()
     ticket_id = f'{stamp}-{_slug(row or branch)}'
     ticket = {
@@ -334,10 +732,11 @@ def enqueue(
         'title': title or branch,
         'verify_cmds': list(verify_cmds or ()),
         'allow_lean': bool(allow_lean),
+        'preflight': pf,
     }
     target = qdirs['pending'] / f'{ticket_id}.json'
     _atomic_write_json(target, ticket)
-    return {'enqueued': True, 'ticket_file': str(target), 'ticket': ticket}
+    return {'enqueued': True, 'ticket_file': str(target), 'ticket': ticket, 'preflight': pf}
 
 
 def _ensure_hot_worktree(source: Path, hot_path: Path, main_sha: str) -> str:
@@ -912,6 +1311,7 @@ def run_train(
     allow_headroom_override: bool = False,
     drop_on_red: bool = True,
     respect_board_head: bool = True,
+    ignore_hc1_active: bool = False,
     reduce_only: bool = False,
     output_branch: str | None = None,
     max_retries: int = 3,
@@ -932,6 +1332,20 @@ def run_train(
             'heads': board_info.get('heads', []),
             'elapsed_seconds': round(time.monotonic() - t0, 2),
         }
+
+    hot = Path(worktree_path)
+    if not hot.is_absolute():
+        hot = (source / hot).resolve()
+    if not reduce_only and not dry_run and not ignore_hc1_active:
+        main_now = _git('rev-parse', 'main', cwd=source).stdout.strip()
+        active_hc1 = _active_hc1_trains(source, main_now, exclude_worktree=hot)
+        if active_hc1:
+            return 2, {
+                'train_id': tid,
+                'status': 'hc1_active',
+                'active_trains': active_hc1,
+                'elapsed_seconds': round(time.monotonic() - t0, 2),
+            }
 
     candidates: list[dict] = []
     unparsed_waiting_cards: list[dict] = []
@@ -1261,6 +1675,7 @@ def watch(
     drop_on_red: bool = True,
     auto_render: bool = True,
     allow_headroom_override: bool = False,
+    ignore_hc1_active: bool = False,
 ) -> int:
     trains_done = 0
     first_seen: float | None = None
@@ -1288,6 +1703,7 @@ def watch(
                 drop_on_red=drop_on_red,
                 auto_render=auto_render,
                 allow_headroom_override=allow_headroom_override,
+                ignore_hc1_active=ignore_hc1_active,
             )
             print(json.dumps(res, ensure_ascii=False), flush=True)
             first_seen = None
@@ -1307,6 +1723,16 @@ def main(argv: list[str] | None = None) -> int:
     st = sub.add_parser('status', help='show main SHA, dropbox queue, headroom, and hot worktree')
     st.add_argument('--worktree', default=DEFAULT_HOT_WORKTREE_REL)
 
+    pf = sub.add_parser('preflight', help='read-only check for generated views, new-paper labels, and board order')
+    pf.add_argument('--branch', required=True, help='branch, tag, or commit SHA to check')
+    pf.add_argument('--base', default='main', help='base ref to compare against (default: main)')
+    pf.add_argument('--strict-clean', action='store_true', help='exit 2 when preflight reports warnings or derived edits')
+
+    pr = sub.add_parser('peers', help='list active unmerged local branches and their top changed paths (read-only)')
+    pr.add_argument('--base', default='main', help='base ref to compare against (default: main)')
+    pr.add_argument('--limit', type=int, default=50, help='max unmerged peers to inspect')
+    pr.add_argument('--include-trains', action='store_true', help='include antigravity/hc-train-* branches')
+
     eq = sub.add_parser('enqueue', help='queue a ready branch into <git-common-dir>/train-queue/pending/ (no main commit)')
     eq.add_argument('--branch', required=True, help='branch, tag, or commit SHA to enqueue')
     eq.add_argument('--row', help='optional board row ID (e.g. BO4)')
@@ -1314,6 +1740,7 @@ def main(argv: list[str] | None = None) -> int:
     eq.add_argument('--title', help='short human description')
     eq.add_argument('--verify-cmd', action='append', default=[], help='optional command to run inside combined hot worktree')
     eq.add_argument('--allow-lean', action='store_true', help='permit Lean core-run trains')
+    eq.add_argument('--strict-clean', action='store_true', help='refuse enqueue (exit 2) if preflight reports warnings or derived edits')
 
     rn = sub.add_parser('run', help='merge, verify, and atomically fast-forward main')
     rn.add_argument('--branch', action='append', default=[], help='explicit branch/SHA to merge (repeatable)')
@@ -1327,6 +1754,7 @@ def main(argv: list[str] | None = None) -> int:
     rn.add_argument('--allow-headroom-override', action='store_true', help='pass GATE_HEADROOM=off to gate.py run')
     rn.add_argument('--no-drop-on-red', action='store_true', help='disable automatic Drop-on-Red / Bisect isolation')
     rn.add_argument('--ignore-board-head', action='store_true', help='run even when a queue card has state: head')
+    rn.add_argument('--ignore-hc1-active', action='store_true', help='run even when an active hc-train-* worktree is detected')
     rn.add_argument('--reduce-only', action='store_true', help='pre-converge verified batch into salvage/output branch without updating main')
     rn.add_argument('--output-branch', help='local branch to point at --reduce-only verified head')
     rn.add_argument('--max-retries', type=int, default=3, help='max auto-retries if main moves during validation')
@@ -1341,11 +1769,19 @@ def main(argv: list[str] | None = None) -> int:
     wt.add_argument('--no-drop-on-red', action='store_true', help='disable automatic Drop-on-Red / Bisect isolation')
     wt.add_argument('--no-auto-render', action='store_true')
     wt.add_argument('--allow-headroom-override', action='store_true')
+    wt.add_argument('--ignore-hc1-active', action='store_true')
 
     args = ap.parse_args(argv)
     try:
         if args.command == 'status':
             print(json.dumps(status(worktree_rel=args.worktree), ensure_ascii=False, indent=2))
+            return 0
+        if args.command == 'preflight':
+            res = preflight_branch(args.branch, base=args.base)
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            return 2 if (args.strict_clean and not res['clean']) else 0
+        if args.command == 'peers':
+            print(json.dumps(peers(base=args.base, limit=args.limit, include_trains=args.include_trains), ensure_ascii=False, indent=2))
             return 0
         if args.command == 'enqueue':
             res = enqueue(
@@ -1355,9 +1791,10 @@ def main(argv: list[str] | None = None) -> int:
                 title=args.title,
                 verify_cmds=args.verify_cmd,
                 allow_lean=args.allow_lean,
+                strict_clean=args.strict_clean,
             )
             print(json.dumps(res, ensure_ascii=False, indent=2))
-            return 0
+            return 0 if res.get('enqueued', True) else 2
         if args.command == 'run':
             code, res = run_train(
                 args.branch,
@@ -1371,6 +1808,7 @@ def main(argv: list[str] | None = None) -> int:
                 allow_headroom_override=args.allow_headroom_override,
                 drop_on_red=not args.no_drop_on_red,
                 respect_board_head=not args.ignore_board_head,
+                ignore_hc1_active=args.ignore_hc1_active,
                 reduce_only=args.reduce_only,
                 output_branch=args.output_branch,
                 max_retries=args.max_retries,
@@ -1387,6 +1825,7 @@ def main(argv: list[str] | None = None) -> int:
             drop_on_red=not args.no_drop_on_red,
             auto_render=not args.no_auto_render,
             allow_headroom_override=args.allow_headroom_override,
+            ignore_hc1_active=args.ignore_hc1_active,
         )
     except Exception as exc:
         print(json.dumps({'status': 'error', 'error': str(exc)}, ensure_ascii=False, indent=2))
