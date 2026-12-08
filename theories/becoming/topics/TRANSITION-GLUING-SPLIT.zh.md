@@ -24,9 +24,9 @@
 
 | 认识论域 / 支柱 | `TGS1` 对应内容 | 锚点 |
 |---|---|---|
-| **`理 ⊢`（`0`-公理 `Init` 核）** | `TransitionGluingSplit`（`5` 个 Lean 模块 / `8` 个文件；`161` 项声明：`76` 定理 / `63` 定义 / `22` 类型；`lake build` `warningAsError = true` `16 jobs` 全绿；`161/161` `#print axioms = []`）：`GluingSplit`（`13` 定理 / `12` 定义 / `6` 类型）、`IrreversibleMonoid`（`12` 定理 / `16` 定义 / `4` 类型）、`UnattainedOptimum`（`16` 定理 / `7` 定义 / `2` 类型）、`AntisymmetricProbe`（`31` 定理 / `28` 定义 / `9` 类型）与总入口 `TransitionGluingSplit`（`4` 定理 / `0` 定义 / `1` 类型），直接对接 `Becoming.Kernel.Modal`、`Becoming.Kernel.DissipativeOpen`、`Becoming.Kernel.Enriched`、`Becoming.Kernel.FiniteCounting` 与 `Becoming.FinitePrefixFirewall`。 | `experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean`（`TransitionGluingSplit/*.lean`） |
+| **`理 ⊢`（`0`-公理 `Init` 核）** | `TransitionGluingSplit`（`layer: L1-discrete`、`role: living-lens`、Path A 根清单结构：`5` 个 `.lean` 模块 + `check_transition_gluing_split.py` + `test_transition_gluing_split_tampers.py` + `transition-gluing-split-verification.json`，共 `8` 文件；`161` 项声明：`76` 定理 / `63` 定义 / `22` 类型；`check_transition_gluing_split.py --with-tampers` `-j1` 实跑 `lean` `v4.30.0-rc2` `-DwarningAsError=true` `passed`，`161/161` `#print axioms = []`，`8/8` 试讹控制拒绝，`receipt_sha256`：`294edbdf36dea3bcb97afb007bcbd0ddc7bba940ecde571edcfdc204e32ef92f`）：`GluingSplit`（`13` 定理 / `12` 定义 / `6` 类型）、`IrreversibleMonoid`（`12` 定理 / `16` 定义 / `4` 类型）、`UnattainedOptimum`（`16` 定理 / `7` 定义 / `2` 类型）、`AntisymmetricProbe`（`31` 定理 / `28` 定义 / `9` 类型）与总入口 `TransitionGluingSplit`（`4` 定理 / `0` 定义 / `1` 类型），直接对接 `Becoming.Kernel.Modal`、`Becoming.Kernel.DissipativeOpen`、`Becoming.Kernel.Enriched`、`Becoming.Kernel.FiniteCounting` 与 `Becoming.FinitePrefixFirewall`。 | `experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean`（`TransitionGluingSplit/*.lean`） |
 | **`用 ▷`（预注册试界场）** | 纯 CPU 连续流形与神经网络实验 `LAB-TGS-v1`（运行耗时 `37.425s`，`DESIGN.md` SHA-256 `c2e631d9e8a7f6abcc7f2a6a69d06bef1ddda6025c1f3cff258b44ce532133f1`，`run_lab.py` SHA-256 `b3ac09a362682f595ba65862ec26644d0949b574b4cbe8ef22ef52ec8eeede98`）：`10/10` 预注册假设 `PASS`，含 `4/4` 必选对抗性失败墙（`W1a`、`W1b`、`W2`、`W3`）在预定失效区准确击穿探针/绕路机制；`3/3` 单元测试 `-B -O -W error` `OK`。 | `experiments/transition-gluing-split-lab/`（`DESIGN.md`、`run_lab.py`、`test_lab.py`、`RESULTS.md`、`RESULTS.json`） |
-| **`验 ⊭`（模型–世界边界）** | 有限前缀通过永不签发光滑等价、无伤痕动力学或永恒存续证书（`gluing_finite_prefix_firewall`、`fin4_finite_prefix_firewall_witness` 调用 `Becoming.FinitePrefixFirewall`；`NEVER_CERTIFIED_BY_FINITE_LOGS`；Rule 2）。正如 `spc4_openai_audit.md` §4 所明示：静态零 `sorry` 闭包不能替代 Lean `v4.34.1` 内核重放（`#print axioms`）、深层定义等价性审查与两篇 PDF 的独立同行评审，且三条技术线互不担保。 | `TransitionGluingSplit.lean`、`RESULTS.json` |
+| **`验 ⊭`（模型–世界边界）** | 有限前缀通过永不签发光滑等价、无伤痕动力学或永恒存续证书（`gluing_finite_prefix_non_certification`、`fin4_finite_prefix_non_certification_witness` 调用 `Becoming.FinitePrefixFirewall`；`NEVER_CERTIFIED_BY_FINITE_LOGS`；Rule 2）。正如 `spc4_openai_audit.md` §4 所明示：静态零 `sorry` 闭包不能替代 Lean `v4.34.1` 内核重放（`#print axioms`）、深层定义等价性审查与两篇 PDF 的独立同行评审，且三条技术线互不担保。 | `TransitionGluingSplit.lean`、`RESULTS.json` |
 | **`独 ⊭`（律义不推边界）** | 胶合阻障、不可逆幺半群伤痕、正缺陷下界与余维绕障均属纯结构/动力学事实（`gluing_external_stance_unentailed`、`fin4_stance_openness_witness` 调用 `Becoming.Kernel.Modal.ParamIndep.cannot_entail`），绝不推出对 `ExternalStance` 的任何规范立向。 | `TransitionGluingSplit.lean` |
 | **`向〔生〕 ∅_dyn`（开放立向）** | 无强迫立向（`生生`：计入不可逆代价、为生命与 AI 保留敞开未来）严格悬置在动力学之外的 [`THEWAY.md`](../../../THEWAY.md)，原文一字未改。 | [`THEWAY.md`](../../../THEWAY.md) |
 | **`公 ⇄`（公共桥面）** | 连接 SPC4 三条路径（`OAI.Yamabe` Lean、Yamabe 61 页、Khovanov 177 页）、`P1–P4` 经轴、*不可约载体剃刀* 与 `BipolarOpenTower.GroupSlice` / `FourWallEnvelope`。 | 第 3–6 节 |
@@ -107,7 +107,7 @@
 | **`W3_aggressive_pinch_off_wall`** | 实验 3（`N = 8`，激进挤压 `beta = 120.0`） | `d_pert(120.0) = 0.1160 ± 0.0060 > 0.1118`（`beta* = 8.0`），`sens_amp` 由 `2.0598` 放大至 `7.4767`（`8/8`，`p = 0.003906`），`slack_p05` 挤断至 `0.0430 ± 0.0033`（`8/8 < 0.12`；`W3_aggressive_pinch_off_wall = PASS` —— 激进压零代理缺陷反致闭环鲁棒性退化） |
 
 - **形式 `验 ⊭` 与 `独 ⊭` 守门（`理 ⊢`，`TransitionGluingSplit.lean`）：**
-  - `gluing_finite_prefix_firewall` 与 `fin4_finite_prefix_firewall_witness`（`验 ⊭` 调用 `Becoming.FinitePrefixFirewall`）：有限前缀或状态画像不变性永不认证 `GluedViable`。
+  - `gluing_finite_prefix_non_certification` 与 `fin4_finite_prefix_non_certification_witness`（`验 ⊭` 调用 `Becoming.FinitePrefixFirewall`）：有限前缀或状态画像不变性永不认证 `GluedViable`。
   - `gluing_external_stance_unentailed` 与 `fin4_stance_openness_witness`（`独 ⊭` 调用 `Becoming.Kernel.Modal.ParamIndep.cannot_entail`）：`GluingCompatible` 动力学永不蕴含 `ExternalStance.towardOpenGluing`。
 - **保留 SPC4 审计诚实边界（`验 ⊭`）：** 静态零 `sorry` 闭包绝不替代独立 Lean `v4.34.1` 内核重放（`#print axioms`）、深层定义等价审查与两篇非形式 PDF 的同行评审。
 
@@ -115,14 +115,14 @@
 
 ## 8. 复现指令与验凭汇总
 
-- **Lean 4 形式包（`0`-公理、纯 `Init`，看板 `#7`）：**
+- **Lean 4 形式包（`0`-公理、纯 `Init`，Path A，看板 `#7` -> `#17`）：**
   - 工作区分支：`swarm-kernel-architect-baddff5b`（share worktree）
-  - Commit SHA：`3bfd80c8feaa6753e2c06322d88c945a77f4c7ae`
-  - 包路径：`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/`（`8` 文件；`161` 项声明 = `76` 定理 / `63` 定义 / `22` 类型）
-  - 核验：`LEAN_NUM_THREADS=2 lake build`（`warningAsError = true`，`leanprover/lean4:v4.30.0-rc2`）输出 `Build completed successfully (16 jobs).`；`AXIOM AUDIT: 161/161 declarations verified with [] axioms`；静态卫生扫描 `CLEAN`。
+  - Commit SHA：`5319c5b3bae874c3ea8d85a3090fe41c2d63dd14`
+  - 包路径：`experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/`（`layer: L1-discrete`、`role: living-lens`，`8` 文件 = `5` 个 `.lean` 模块 + `check_transition_gluing_split.py` + `test_transition_gluing_split_tampers.py` + `transition-gluing-split-verification.json`；`161` 项声明 = `76` 定理 / `63` 定义 / `22` 类型）
+  - 核验：`check_transition_gluing_split.py --with-tampers`（`-j1` 实跑 `lean` `v4.30.0-rc2`，`-DwarningAsError=true`）：`status: passed`、`161/161` `[]` 公理、`8/8` 试讹控制拒绝、`receipt_sha256`：`294edbdf36dea3bcb97afb007bcbd0ddc7bba940ecde571edcfdc204e32ef92f`；`EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/check_duplicate_theorems.py --check`：`status: passed`、`ratchet_violations: []`。
 - **试界场实验（`LAB-TGS-v1`，纯 CPU，看板 `#6`）：**
   - 工作区分支：`swarm-empirical-lab-8410dd41`（share worktree）
   - Commit SHA：`1f512e66fcab79a9353768a36abaebcb67c1c740`
   - 运行：`PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/transition-gluing-split-lab/run_lab.py`（耗时 `37.425s`，`10/10` `PASS`，`4/4` 失败墙确认，`NEVER_CERTIFIED_BY_FINITE_LOGS`）
   - 单测：`PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest experiments/transition-gluing-split-lab/test_lab.py -v`（`Ran 3 tests in 0.009s ... OK`）。
-- **看板与合成检查：** `python3 -B -O tools/research/board.py check`（`_process/board/rows/TGS1.md`）。
+- **看板与合成检查：** `EXACT_LEAN=0 PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/zh_fronts.py --check` 与 `PYTHONDONTWRITEBYTECODE=1 python3 -B -O tools/research/board.py check`（`_process/board/rows/TGS1.md`）。
