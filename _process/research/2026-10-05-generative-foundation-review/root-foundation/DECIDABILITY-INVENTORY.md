@@ -3,22 +3,22 @@
 
 > 中文历史拆分快照见 [`DECIDABILITY-INVENTORY.zh.md`](DECIDABILITY-INVENTORY.zh.md)；本页为 `v4.30.0-rc2` 自动重跑生成的最新现行清点。
 
-生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261207T055349.198632Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
+生成：`DECIDABILITY-INVENTORY.py` 在合并检查器回执 `20261208T000344.430853Z`（`leanprover/lean4:v4.30.0-rc2`）所检查的核心上运行 `DECIDABILITY-INVENTORY.lean`（源字节与回执一致；外围工具，导入 Lean 自身的库，核心从不导入它）。每一行由 Lean 读出：绑定的类型是否为可判定族、已判定的命题（对给定的 `p` 有 `p ∨ ¬ p`，如核心的 `Decided p`）或排中律（对约束所涉的每个命题或谓词，完全或受限的形式）、陈述是否依赖它、证明是否用到它。Ren 2026-10-11：“i intuitively feel decidability is too dualist”，并以“please”接受把它局部化（[原话](../../../../sources/15-codex-theory-conversations/2026-10-11-decidability-local-imbalance-relatum.md)）。
 
-Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261207T055349.198632Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
+Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the core checked by consolidated receipt `20261208T000344.430853Z` (`leanprover/lean4:v4.30.0-rc2`, resolved via `elan which lean`), its source bytes matching the receipt (a periphery tool importing Lean's own library, which the core never does). Lean reads each row: whether a binder's type is a decidability family, a decided proposition (`p ∨ ¬ p` for a given `p`, such as the core's `Decided p`) or an excluded middle (`p ∨ ¬ p` for every proposition or predicate a binder ranges over, in full or restricted form), whether the statement depends on it, and whether the proof uses it. Oct 16 hand-curated overrides are preserved verbatim; newer core declarations are structurally auto-classified with `unmapped_yet` fallback per Rule 2.
 
 <a id="总数--totals"></a>
 ## 总数 / Totals
 
 | 类 / Class | 数 / Count |
 |---|---:|
-| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): decidedness is that statement's own condition (legacy curated: 477, auto-classified: 801) | 1278 |
-| 只在证明中用到 / used only in proofs (legacy curated: 246, auto-classified: 484; refactored/folded legacy keys: 17) | 730 |
+| 陈述依赖它（计数或构造），可判定是该陈述自己的条件 / statements depending on it (counting or construction): decidedness is that statement's own condition (legacy curated: 477, auto-classified: 807) | 1284 |
+| 只在证明中用到 / used only in proofs (legacy curated: 246, auto-classified: 489; refactored/folded legacy keys: 17) | 735 |
 | 不用到 / unused | 0 |
 | 排中律或其受限形式作为假设（边界定理）/ excluded middle, in full or restricted form, as a hypothesis (boundary theorems) | 51 |
-| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | 297 |
+| 计数而可判定被证明，不是假设 / counting with decidedness proved, not assumed | 298 |
 | 证明可判定的定义与实例 / definitions and instances proving decidedness | 399 |
-| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | 349 |
+| 取可判定族的定义（计数的原语）/ definitions taking a decidability family (counting primitives) | 351 |
 
 <a id="理由--reasons"></a>
 ## 理由 / Reasons
@@ -39,9 +39,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | 逐个条件换入 / mixed in condition by condition | 逐个条件换入另一段历史：需分辨条件的相同 / another history mixed in condition by condition: tells conditions apart | 8 |
 | 交换两个值 / exchanging two values | 交换两个值：需分辨输入是否为其中任一值 / exchanging two values: decides whether the input is either of the exchanged values | 44 |
 | 列表成员判定 / list membership | 列表成员的布尔判定：需逐项分辨值的相同 / boolean list membership: tells values apart at each listed member | 1 |
-| 分辨相同 / tells same from different | 分辨相同：证明按两个条件、关系项、值或输入是否相同、或条件是否在家族中分情形 / tells same from different: the proof splits on whether two conditions, relata, values or inputs are the same, or a condition is in a family | 1187 |
+| 分辨相同 / tells same from different | 分辨相同：证明按两个条件、关系项、值或输入是否相同、或条件是否在家族中分情形 / tells same from different: the proof splits on whether two conditions, relata, values or inputs are the same, or a condition is in a family | 1196 |
 | 造出指示 / builds an indicator | 造出指示：证明以已定命题的标记（成立为一、不成立为零）作为一个数，例如一个分数 / builds an indicator: the proof uses the mark of a decided proposition (one where it holds, zero where it fails) as a number, such as a score | 73 |
-| 分情形 / splits on a case | 按规定分情形：证明分别用规定成立与不成立的情形 / splits on a determination: the proof uses both its holding and failing cases | 237 |
+| 分情形 / splits on a case | 按规定分情形：证明分别用规定成立与不成立的情形 / splits on a determination: the proof uses both its holding and failing cases | 239 |
 | 守护之步 / a guarded step | 守护之步：每步判定守护是否成立，不成立处停止 / a guarded step: decides the guard at each step and stops where it fails | 13 |
 | 可达 / reached | 可达：证明以已定的步与所识的值造出被给予世界的学习者 / reached: the proof builds the learner given the world from decided steps and registered values | 9 |
 | 依然未知 / unmapped_yet | 依然未知：新核心定理仅在证明中用到可判定性，尚未手工归类（Rule 2）/ unmapped_yet: proof uses decidability in newer core modules, not yet manually categorized (Rule 2) | 0 |
@@ -154,6 +154,12 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | ConleySplit | `ConleySplit.returnsB_iff` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.self_stray` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | ConleySplit | `ConleySplit.stray_mono` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.noFreeSearch_same_performance` | `DecidableEq K` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.readingLoop_fitting_closed` | `DecidableEq S` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.sharedCodes_coined_returns` | `DecidableEq I`；`DecidableEq M` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.sharedCodes_majority_held` | `DecidableEq F` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.unitsOfSelection_composes_iff_respects` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| ConnectivityInstances | `ConnectivityInstances.unitsOfSelection_wholesOf_kids_le_one` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.agree_spot` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.spot_other` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
 | Contacts | `Contacts.spot_self` | `DecidableEq I` | 造出指示 / builds an indicator | 可判定是它自己的条件 / its own condition |
@@ -303,7 +309,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | FoundedWholes | `FoundedWholes.across_predecessorsWithin` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.across_predecessorsWithin_wholes` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.amounts_by_part` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
-| FoundedWholes | `FoundedWholes.boundary_budget_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
+| FoundedWholes | `FoundedWholes.boundary_margin_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.dependsAcross_of_export` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.feedsBefore_wholes_iff` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
 | FoundedWholes | `FoundedWholes.given_across_of_short` | `DecidableEq D` | 分辨相同 / tells same from different | 可判定是它自己的条件 / its own condition |
@@ -1620,6 +1626,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | Kernel.Diagonal | `Kernel.Diagonal.complete_iff_alike` | `DecidableEq B` | 分辨相同 / tells same from different | — |
 | Kernel.FiniteCounting | `Kernel.FiniteCounting.cutAt_of_past` | `∀ (n : Nat), Rec n ∨ ¬Rec n` | 分情形 / splits on a case | — |
 | Kernel.FiniteCounting | `Kernel.FiniteCounting.noReturnAt_of_past` | `∀ (n : Nat), Becoming.Kernel.FiniteCounting.Recoverable feasible keeps l n ∨ ¬Becoming.Kernel.FiniteCounting.Recoverable feasible keeps l n` | 分情形 / splits on a case | — |
+| Kernel.Modal | `Kernel.Modal.closed_iff_not_fiberSplit` | `(s : S₁) → Decidable (P s)` | 分情形 / splits on a case | — |
+| Kernel.Modal | `Kernel.Modal.fiberSplit_iff_not_closed` | `(s : S₁) → Decidable (P s)`；`DecidableEq S₂` | 分辨相同 / tells same from different | — |
+| Kernel.Modal | `Kernel.Modal.not_closed_iff_not_not_fiberSplit` | `(s : S₁) → Decidable (P s)` | 分情形 / splits on a case | — |
 | LastChange | `LastChange.assured_iff_of_lpo` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | LastChange | `LastChange.decided_of_lpo` | `DecidableEq S` | 分辨相同 / tells same from different | — |
 | LastChange | `LastChange.decided_within` | `DecidableEq S` | 分辨相同 / tells same from different | — |
@@ -1901,6 +1910,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | RightsAndUnanimity | `RightsAndUnanimity.scores_chains` | `DecidableEq A` | 分辨相同 / tells same from different | — |
 | RightsAndUnanimity | `RightsAndUnanimity.sen_profile` | `DecidableEq A`；`DecidableEq V` | 分辨相同 / tells same from different | — |
 | RightsAndUnanimity | `RightsAndUnanimity.shared` | `DecidableEq V` | 分辨相同 / tells same from different | — |
+| RootForms.Connected | `RootForms.Connected.learnable_iff_at_model` | `DecidableEq R` | 分辨相同 / tells same from different | — |
+| RootForms.Connected | `RootForms.Connected.learnable_iff_tracks_at_model` | `DecidableEq R` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.gains_every_widening_iff` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.increasing_iff_one_step` | `DecidableEq X` | 分辨相同 / tells same from different | — |
 | RoutesToC | `Weighting.pareto_increasing_iff_covers` | `DecidableEq X` | 分辨相同 / tells same from different | — |
@@ -2135,6 +2146,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 - CensusTable: 6
 - ConleyResolution: 3
 - ConleySplit: 11
+- ConnectivityInstances: 1
 - Continuity: 1
 - Counting: 36
 - DeliveryThroughBranches: 3
@@ -2202,7 +2214,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 
 | 模块 / Module | 定义 / Definition | 可判定 / Decidability |
 |---|---|---|
-| AnsweredBreach | `AnsweredBreach.instDecidablePredNatPairWithholdsOfDecidable` | `(x : F) → (t : Nat) → Decidable (g x t)` |
+| AnsweredBreach | `AnsweredBreach.instDecidablePairWithholds` | `(x : F) → (t : Nat) → Decidable (g x t)` |
 | ArrowAggregation | `ArrowAggregation.chart` | `DecidableEq A` |
 | ArrowAggregation | `ArrowAggregation.insertAt` | `DecidableEq A` |
 | ArrowAggregation | `ArrowAggregation.pick` | `DecidableEq B` |
@@ -2290,9 +2302,9 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | FoundedWholes | `Flow.givenBy` | `DecidableEq D` |
 | FoundedWholes | `Flow.takenAcross` | `DecidableEq D` |
 | FoundedWholes | `Flow.takenOwn` | `DecidableEq D` |
-| FoundedWholes | `instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
-| FoundedWholesCases | `FoundedWholes.instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
-| FoundedWholesLimits | `FoundedWholes.instDecidableMemListOfDecidableEq_becoming_1` | `DecidableEq α` |
+| FoundedWholes | `instDecidableMemFoundedWholes` | `DecidableEq α` |
+| FoundedWholesCases | `FoundedWholes.instDecidableMemFoundedWholesCases` | `DecidableEq α` |
+| FoundedWholesLimits | `FoundedWholes.instDecidableMemFoundedWholesLimits` | `DecidableEq α` |
 | FreeMass | `FreeMass.freeAt` | `DecidableEq K` |
 | FreeMass | `FreeMass.freeTwin` | `DecidableEq K` |
 | FreeMass | `FreeMass.labelTables` | `DecidableEq K` |
@@ -2338,6 +2350,8 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | InternalModelSufficiency | `InternalModelSufficiency.OrbitBlanket.law` | `DecidableEq T` |
 | InternalModelSufficiency | `InternalModelSufficiency.membershipOfDecoder` | `DecidableEq T` |
 | InternalModelSufficiency | `InternalModelSufficiency.orbitDecoder` | `(t : T) → Decidable (∃ k, Becoming.Law.orbit F r k = t)`；`DecidableEq T` |
+| Kernel.Modal | `Kernel.Modal.findFiberWitness` | `(s : S₁) → Decidable (P s)`；`(x y : S₁) → Decidable (proj x = proj y)` |
+| Kernel.Modal | `Kernel.Modal.findFiberWitnessFor` | `(s : S₁) → Decidable (P s)`；`(x y : S₁) → Decidable (proj x = proj y)` |
 | Kernel.PredicateIteration | `Iteration.gfpDecidable` | `(X : S → Prop) → ((y : S) → Decidable (X y)) → (y : S) → Decidable (Φ X y)`；`(y : S) → Decidable (V₀ y)` |
 | Kernel.PredicateIteration | `Iteration.iterDecidable` | `(X : S → Prop) → ((y : S) → Decidable (X y)) → (y : S) → Decidable (Φ X y)`；`(y : S) → Decidable (V₀ y)` |
 | Labels | `Learnable.byTable` | `DecidableEq R` |
@@ -2395,7 +2409,7 @@ Generated: `DECIDABILITY-INVENTORY.py` runs `DECIDABILITY-INVENTORY.lean` on the
 | NamesLostInATotal | `NamesLostInATotal.receiptMembership` | `DecidableEq α` |
 | NamesLostInATotal | `NamesLostInATotal.run` | `DecidableEq α` |
 | NamesLostInATotal | `NamesLostInATotal.standing` | `DecidableEq α` |
-| NeededParts | `NeededParts.instDecidableMemListOfDecidableEq_becoming` | `DecidableEq α` |
+| NeededParts | `NeededParts.instDecidableMemNeededParts` | `DecidableEq α` |
 | NoFreeSearch | `NoFreeSearch.askedB` | `DecidableEq K` |
 | NoFreeSearch | `NoFreeSearch.firstNotIn` | `DecidableEq K` |
 | NoFreeSearch | `NoFreeSearch.ordered` | `DecidableEq K` |
