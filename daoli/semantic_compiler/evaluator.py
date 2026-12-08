@@ -32,6 +32,11 @@ from .algebra import (
     role_dict,
 )
 from .lexicon import LEXICON, LexEntry
+from .refinement import (
+    ExpressionFate,
+    analyze_sem_expr_tri_partition,
+    inspect_sem_expr_underspecification,
+)
 from .situation import (
     DEFAULT_COMPARE_VERBS,
     Coupling,
@@ -2678,6 +2683,22 @@ def judge_sentence_in_situation(
             overall_certification=OVERALL_CERTIFICATION,
         )
 
+    underspec_slots = inspect_sem_expr_underspecification(expr)
+    if underspec_slots:
+        return SituationalJudgment(
+            verdict=VerdictKind.UNDECIDED,
+            reasons=("structural_underspecification_needs_guidance",),
+            missing_premises=tuple(
+                f"needs_guidance:{slot.glyph}.{slot.slot_name}" for slot in underspec_slots
+            ),
+            witness={
+                "fate": ExpressionFate.NEEDS_GUIDANCE.value,
+                "needs_guidance": [slot.to_dict() for slot in underspec_slots],
+            },
+            expr_kind=op_name,
+            overall_certification=OVERALL_CERTIFICATION,
+        )
+
     result = _eval_node(expr, eff_sit, binding, reg)
     return replace(result, overall_certification=OVERALL_CERTIFICATION)
 
@@ -2850,6 +2871,14 @@ def ablate_sentence_premises(
             "classification": "essential" if is_ess else "redundant",
         })
 
+    tri_partition = analyze_sem_expr_tri_partition(
+        expr,
+        situation_name=eff_sit.name,
+        essential_premises=essential,
+        redundant_premises=redundant,
+        missing_premises=baseline.missing_premises,
+    )
+
     return {
         "situation": eff_sit.name,
         "baseline_verdict": baseline.verdict.value,
@@ -2858,6 +2887,8 @@ def ablate_sentence_premises(
         "observable_ablations": observable_ablations,
         "essential_premises": tuple(essential),
         "redundant_premises": tuple(redundant),
+        "tri_partition": tri_partition,
+        "needs_guidance_slots": tuple(tri_partition["needs_guidance"]),
         "overall_certification": OVERALL_CERTIFICATION,
     }
 
