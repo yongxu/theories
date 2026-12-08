@@ -11,150 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 11
 
-<a id="module-034928aab481"></a>
-
-<details>
-<summary>CoreWitnesses.lean — 14 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean`
-
-Imports: `OpenOntology.CoreTheory`, `OpenOntology.CoreBridges`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenOntology.unanchored_extension_wireheads_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L56) | 56 |
-| [OpenOntology.anchored_extension_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L76) | 76 |
-| [OpenOntology.openKeptNonSealingObsGrow_towerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L127) | 127 |
-| [OpenOntology.nat_sub_add_cancel_zeroAx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L141) | 141 |
-| [OpenOntology.nat_sub_eq_zero_of_le_zeroAx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L150) | 150 |
-| [OpenOntology.switchoverSource_eq_original_iff_covered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L161) | 161 |
-| [OpenOntology.coveredSwitchover_preserves_source_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L172) | 172 |
-| [OpenOntology.uncoveredSwitchover_phantom_inflation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L193) | 193 |
-| [OpenOntology.uncoveredSwitchover_phantom_inflation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L209) | 209 |
-
-Definitions and types:
-
-- `abbrev` [OpenOntology.wireBaseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L19) (L19)
-- `abbrev` [OpenOntology.wireEvilStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L36) (L36)
-- `structure` [OpenOntology.OpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L86) (L86)
-- `def` [OpenOntology.OpenKeptNonSealingObsGrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L103) (L103)
-- `def` [OpenOntology.canonicalOpenWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L114) (L114)
-
-</details>
-
-<a id="module-70a32d215ddb"></a>
-
-<details>
-<summary>CrossLayerCondensation.lean — 14 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean`
-
-Imports: `OpenOntology.Core`, `OpenOntology.ScaleCondensation`, `OpenOntology.ContinuousCondensation`, `OpenOntology.OperatorTower`, `OperationalSpace.Base`, `GenerativeViability.Core`, `QuantumOperatorLayer.EvaluativeFirewallBridge`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L122) | 122 |
-| [OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L169) | 169 |
-| [OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L227) | 227 |
-| [OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L252) | 252 |
-| [OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L510) | 510 |
-
-Definitions and types:
-
-- `def` [OpenOntology.CrossLayerCondensation.w1MacroBlockEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L85) (L85)
-- `def` [OpenOntology.CrossLayerCondensation.w1StageSectorEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L104) (L104)
-- `def` [OpenOntology.CrossLayerCondensation.w1MacroObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L115) (L115)
-- `def` [OpenOntology.CrossLayerCondensation.w1ClosedMicroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L188) (L188)
-- `def` [OpenOntology.CrossLayerCondensation.w1ClosedMacroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L193) (L193)
-- `def` [OpenOntology.CrossLayerCondensation.w1ClosedApproxCondensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L199) (L199)
-- `structure` [OpenOntology.CrossLayerCondensation.ThreeLayerOpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L357) (L357)
-- `def` [OpenOntology.CrossLayerCondensation.OpenOntologyCondensesAcrossThreeLayers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L398) (L398)
-- `def` [OpenOntology.CrossLayerCondensation.canonicalThreeLayerWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L493) (L493)
-
-</details>
-
-<a id="module-a1a7aa643b85"></a>
-
-<details>
-<summary>OperatorTower.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean`
-
-Imports: `OpenOntology.OperatorTowerTheory`, `OpenOntology.OperatorTowerWitnesses`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-71731c42ec63"></a>
-
-<details>
-<summary>OperatorTowerTheory.lean — 44 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean`
-
-Imports: `OpenOntology.ContinuousCondensation`, `QuantumOperatorLayer.QuantumL3`, `ObservationalChannels.ClassicalL2`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`, `GenerativeViability.DynamicSubalgebraBoundary`, `ScaleIrreducibility.OperatorBoundary`, `Mathlib.Algebra.Star.Subalgebra`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenOntology.OperatorTower.dropLast_extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L91) | 91 |
-| [OpenOntology.OperatorTower.extendWord_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L96) | 96 |
-| [OpenOntology.OperatorTower.extendWord_false_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L101) | 101 |
-| [OpenOntology.OperatorTower.dropLast_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L108) | 108 |
-| [OpenOntology.OperatorTower.localOp_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L138) | 138 |
-| [OpenOntology.OperatorTower.towerEmbedStep_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L316) | 316 |
-| [OpenOntology.OperatorTower.towerEmbedShift_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L345) | 345 |
-| [OpenOntology.OperatorTower.towerEmbedStep_maps_centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L352) | 352 |
-| [OpenOntology.OperatorTower.tower_center_strict_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L405) | 405 |
-| [OpenOntology.OperatorTower.l3_inductive_typeI_center_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L448) | 448 |
-| [OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L466) | 466 |
-| [OpenOntology.OperatorTower.stageWidened_strict_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L534) | 534 |
-| [OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L563) | 563 |
-| [OpenOntology.OperatorTower.localOp_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L618) | 618 |
-| [OpenOntology.OperatorTower.liftLocalMat_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L635) | 635 |
-| [OpenOntology.OperatorTower.towerLocalPauliZProj_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L656) | 656 |
-| [OpenOntology.OperatorTower.towerLocalPauliX_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L660) | 660 |
-| [OpenOntology.OperatorTower.towerLocalPauliZ_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L664) | 664 |
-| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L668) | 668 |
-| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L673) | 673 |
-| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L678) | 678 |
-| [OpenOntology.OperatorTower.towerLocalPauliZProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L683) | 683 |
-| [OpenOntology.OperatorTower.towerPlusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L749) | 749 |
-| [OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L786) | 786 |
-
-Definitions and types:
-
-- `abbrev` [OpenOntology.OperatorTower.StageSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L66) (L66)
-- `abbrev` [OpenOntology.OperatorTower.StageI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L68) (L68)
-- `abbrev` [OpenOntology.OperatorTower.StageJ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L70) (L70)
-- `abbrev` [OpenOntology.OperatorTower.StageIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L72) (L72)
-- `def` [OpenOntology.OperatorTower.StageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L74) (L74)
-- `def` [OpenOntology.OperatorTower.StageCommutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L77) (L77)
-- `def` [OpenOntology.OperatorTower.StageCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L80) (L80)
-- `def` [OpenOntology.OperatorTower.dropLast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L84) (L84)
-- `def` [OpenOntology.OperatorTower.extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L88) (L88)
-- `def` [OpenOntology.OperatorTower.liftLocalMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L177) (L177)
-- `def` [OpenOntology.OperatorTower.towerEmbedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L185) (L185)
-- `def` [OpenOntology.OperatorTower.towerEmbedShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L341) (L341)
-- `def` [OpenOntology.OperatorTower.stageWitnessSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L526) (L526)
-- `def` [OpenOntology.OperatorTower.stageWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L528) (L528)
-- `def` [OpenOntology.OperatorTower.stageWidenedAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L531) (L531)
-- `def` [OpenOntology.OperatorTower.towerLocalPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L645) (L645)
-- `def` [OpenOntology.OperatorTower.towerLocalPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L649) (L649)
-- `def` [OpenOntology.OperatorTower.towerLocalPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L653) (L653)
-- `def` [OpenOntology.OperatorTower.towerPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L743) (L743)
-- `def` [OpenOntology.OperatorTower.towerPlusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L774) (L774)
-
-</details>
-
 <a id="module-364b941eb691"></a>
 
 <details>
@@ -4660,6 +4516,67 @@ Definitions and types:
 - `def` [QuantumDeepFoundations.tomoDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L54) (L54)
 - `def` [QuantumDeepFoundations.densityPurity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L223) (L223)
 - `structure` [QuantumDeepFoundations.IsRealDensityMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/HighDimQuantumReconstruction.lean#L397) (L397)
+
+</details>
+
+<a id="module-9e0e7163a4f9"></a>
+
+<details>
+<summary>MeasurePBR.lean — 42 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean) · [Theory](../../topics/QUANTUM-DEEP-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean`
+
+Imports: `QuantumOnticFoundations.PBRTheorem`, `Mathlib.MeasureTheory.Measure.LogLikelihoodRatio`, `Mathlib.MeasureTheory.Measure.ProbabilityMeasure`, `Mathlib.MeasureTheory.Integral.Bochner.Basic`, `Mathlib.MeasureTheory.Integral.Pi`, `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumDeepFoundations.MeasureOnticModel.prepMeasure_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L70) | 70 |
+| [QuantumDeepFoundations.MeasureOnticModel.prepMeasure_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L75) | 75 |
+| [QuantumDeepFoundations.MeasureOnticModel.prepMeasure_isProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L80) | 80 |
+| [QuantumDeepFoundations.MeasureOnticModel.prodMeasure_isProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L93) | 93 |
+| [QuantumDeepFoundations.MeasureOnticModel.ξ_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L101) | 101 |
+| [QuantumDeepFoundations.MeasureOnticModel.ξ_integrable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L108) | 108 |
+| [QuantumDeepFoundations.measure_finset_sum_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L123) | 123 |
+| [QuantumDeepFoundations.measure_pi_add_eq_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L133) | 133 |
+| [QuantumDeepFoundations.measure_pi_apply_le_pi_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L163) | 163 |
+| [QuantumDeepFoundations.measure_mutuallySingular_of_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L182) | 182 |
+| [QuantumDeepFoundations.measure_rnDeriv_overlap_zero_of_mutuallySingular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L450) | 450 |
+| [QuantumDeepFoundations.measure_rnDeriv_sum_overlap_zero_of_mutuallySingular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L484) | 484 |
+| [QuantumDeepFoundations.pbr_general_angle_measure_mutuallySingular](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L500) | 500 |
+| [QuantumDeepFoundations.pbr_general_angle_measure_rnDeriv_overlap_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L525) | 525 |
+| [QuantumDeepFoundations.unitIntervalMeasure_isProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L550) | 550 |
+| [QuantumDeepFoundations.epistemicMu0_isProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L564) | 564 |
+| [QuantumDeepFoundations.epistemicMu1_isProbability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L571) | 571 |
+| [QuantumDeepFoundations.epistemicMu0_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L578) | 578 |
+| [QuantumDeepFoundations.epistemicMu1_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L586) | 586 |
+| [QuantumDeepFoundations.epistemicMu0_noAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L594) | 594 |
+| [QuantumDeepFoundations.epistemicMu1_noAtoms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L597) | 597 |
+| [QuantumDeepFoundations.epistemicMu0_ac_unitInterval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L600) | 600 |
+| [QuantumDeepFoundations.epistemicMu1_ac_unitInterval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L610) | 610 |
+| [QuantumDeepFoundations.epistemicRespZ_measurable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L628) | 628 |
+| [QuantumDeepFoundations.epistemicRespX_measurable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L637) | 637 |
+| [QuantumDeepFoundations.integral_ite_one_zero_restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L683) | 683 |
+| [QuantumDeepFoundations.epistemic_rnDeriv_overlap_eq_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L694) | 694 |
+| [QuantumDeepFoundations.single_copy_continuous_epistemic_overlap_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L872) | 872 |
+| [QuantumDeepFoundations.measure_pi_dirac_bool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L1071) | 1071 |
+| [QuantumDeepFoundations.deterministicMeasurePBRModel_reproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L1091) | 1091 |
+
+Definitions and types:
+
+- `structure` [QuantumDeepFoundations.MeasureOnticModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L55) (L55)
+- `def` [QuantumDeepFoundations.MeasureOnticModel.prepMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L66) (L66)
+- `def` [QuantumDeepFoundations.MeasureOnticModel.prodMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L88) (L88)
+- `def` [QuantumDeepFoundations.MeasureOnticModel.ReproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L118) (L118)
+- `def` [QuantumDeepFoundations.unitIntervalMeasure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L547) (L547)
+- `def` [QuantumDeepFoundations.epistemicMu0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L557) (L557)
+- `def` [QuantumDeepFoundations.epistemicMu1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L561) (L561)
+- `def` [QuantumDeepFoundations.epistemicRespZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L621) (L621)
+- `def` [QuantumDeepFoundations.epistemicRespX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L625) (L625)
+- `def` [QuantumDeepFoundations.epistemicZModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L647) (L647)
+- `def` [QuantumDeepFoundations.epistemicXModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L666) (L666)
+- `def` [QuantumDeepFoundations.deterministicMeasurePBRModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-deep-foundations/QuantumDeepFoundations/MeasurePBR.lean#L1053) (L1053)
 
 </details>
 

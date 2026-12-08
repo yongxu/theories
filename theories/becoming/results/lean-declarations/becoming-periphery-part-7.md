@@ -11,122 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 7 of 11
 
-<a id="module-9b98e8513c58"></a>
-
-<details>
-<summary>GoldAngluinIdentification.lean — 97 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean`
-
-Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`, `MetamathematicalMinimalBasis.ConstructiveSeparationModels`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_goldNatMax_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L62) | 62 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_goldNatMax_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L68) | 68 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatExistsAddOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L74) | 74 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListLengthAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L83) | 83 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListAppendNil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L91) | 91 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListAppendAssoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L96) | 96 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListTakeLength](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L102) | 102 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatSubSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L107) | 107 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatAddSubCancelLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L114) | 114 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatZeroLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L122) | 122 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatSubEqZeroOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L126) | 126 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L150) | 150 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_step_b](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L189) | 189 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L207) | 207 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.snd_le_pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L210) | 210 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefixAux_encode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L235) | 235 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefix_encodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L263) | 263 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.findRel_acc_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L271) | 271 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L322) | 322 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L330) | 330 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L341) | 341 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.mem_prefixElems_iff_inPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L362) | 362 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L377) | 377 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_textSuffix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L398) | 398 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_lookup_inPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L416) | 416 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_take_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L460) | 460 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendByConst_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L469) | 469 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendByConst_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L481) | 481 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendWithAllNat_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L485) | 485 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendWithAllNat_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L497) | 497 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_getElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L501) | 501 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendByConst_none_isText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L512) | 512 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendWithAllNat_isTextFor_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L551) | 551 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_listMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L569) | 569 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.listMax_succ_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L588) | 588 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_locking_sequence_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L596) | 596 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_step_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L650) | 650 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L658) | 658 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_length_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L669) | 669 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_append_getElem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L690) | 690 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_mono_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L700) | 700 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText_eq_stage_getElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L709) | 709 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_eq_of_prefix_of_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L740) | 740 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText_isTextFor_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L767) | 767 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_superfinite_not_identifiable_under_mp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L807) | 807 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_prependPrefix_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L876) | 876 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_prependPrefix_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L888) | 888 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix_isTextFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L892) | 892 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix_stabilizes_of_locking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L917) | 917 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluin_tell_tale_of_locking_sequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L945) | 945 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.consistentWithPrefix_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1013) | 1013 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefixBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1040) | 1040 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.allInPrefixBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1065) | 1065 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.findCandidateAux_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1105) | 1105 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_appear_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1135) | 1135 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluin_tell_tale_sufficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1157) | 1157 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_prefix_twin_cannot_certify_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1337) | 1337 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1347) | 1347 |
-| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_angluin_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1369) | 1369 |
-
-Definitions and types:
-
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L57) (L57)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.triSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L132) (L132)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L137) (L137)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L141) (L141)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L146) (L146)
-- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L214) (L214)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.encodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L217) (L217)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefixAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L223) (L223)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L232) (L232)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.FindRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L268) (L268)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findFirstRec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L285) (L285)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findFirstBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L295) (L295)
-- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Text](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L304) (L304)
-- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Learner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L307) (L307)
-- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.LangClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L310) (L310)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L313) (L313)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.textSuffix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L318) (L318)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.InPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L351) (L351)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.prefixElems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L357) (L357)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsTextFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L430) (L430)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.StabilizesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L434) (L434)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IdentifiesClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L438) (L438)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsSuperfinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L443) (L443)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsLockingSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L448) (L448)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendByConst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L453) (L453)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendWithAllNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L457) (L457)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.listMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L563) (L563)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L641) (L641)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L683) (L683)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsTellTale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L868) (L868)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L873) (L873)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.consistentWithPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1008) (L1008)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefixBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1035) (L1035)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.allInPrefixBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1061) (L1061)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findCandidateAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1089) (L1089)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluinLearner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1097) (L1097)
-- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.eligPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1101) (L1101)
-- `structure` [MetamathematicalMinimalBasis.GoldAngluinIdentification.GoldAngluinWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1355) (L1355)
-
-</details>
-
 <a id="module-8c4b902e2968"></a>
 
 <details>
@@ -4464,6 +4348,150 @@ Definitions and types:
 - `abbrev` [OpenOntology.overdraftSourceStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean#L315) (L315)
 - `def` [OpenOntology.nonSealingExtensionStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean#L381) (L381)
 - `def` [OpenOntology.nonSealingExtensionRefining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreTheory.lean#L416) (L416)
+
+</details>
+
+<a id="module-034928aab481"></a>
+
+<details>
+<summary>CoreWitnesses.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean`
+
+Imports: `OpenOntology.CoreTheory`, `OpenOntology.CoreBridges`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.unanchored_extension_wireheads_floor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L56) | 56 |
+| [OpenOntology.anchored_extension_rejects_wireheading](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L76) | 76 |
+| [OpenOntology.openKeptNonSealingObsGrow_towerStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L127) | 127 |
+| [OpenOntology.nat_sub_add_cancel_zeroAx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L141) | 141 |
+| [OpenOntology.nat_sub_eq_zero_of_le_zeroAx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L150) | 150 |
+| [OpenOntology.switchoverSource_eq_original_iff_covered](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L161) | 161 |
+| [OpenOntology.coveredSwitchover_preserves_source_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L172) | 172 |
+| [OpenOntology.uncoveredSwitchover_phantom_inflation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L193) | 193 |
+| [OpenOntology.uncoveredSwitchover_phantom_inflation_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L209) | 209 |
+
+Definitions and types:
+
+- `abbrev` [OpenOntology.wireBaseStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L19) (L19)
+- `abbrev` [OpenOntology.wireEvilStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L36) (L36)
+- `structure` [OpenOntology.OpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L86) (L86)
+- `def` [OpenOntology.OpenKeptNonSealingObsGrow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L103) (L103)
+- `def` [OpenOntology.canonicalOpenWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CoreWitnesses.lean#L114) (L114)
+
+</details>
+
+<a id="module-70a32d215ddb"></a>
+
+<details>
+<summary>CrossLayerCondensation.lean — 14 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean`
+
+Imports: `OpenOntology.Core`, `OpenOntology.ScaleCondensation`, `OpenOntology.ContinuousCondensation`, `OpenOntology.OperatorTower`, `OperationalSpace.Base`, `GenerativeViability.Core`, `QuantumOperatorLayer.EvaluativeFirewallBridge`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.CrossLayerCondensation.openOntology_l1_to_l2_condensation_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L122) | 122 |
+| [OpenOntology.CrossLayerCondensation.w1_l1_to_l2_condensation_instantiation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L169) | 169 |
+| [OpenOntology.CrossLayerCondensation.openOntology_l2_metricLaxSim_tube](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L227) | 227 |
+| [OpenOntology.CrossLayerCondensation.w1_l3_edgeLaw_matches_w1_condensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L252) | 252 |
+| [OpenOntology.CrossLayerCondensation.openOntologyCondensesAcrossThreeLayers_canonical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L510) | 510 |
+
+Definitions and types:
+
+- `def` [OpenOntology.CrossLayerCondensation.w1MacroBlockEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L85) (L85)
+- `def` [OpenOntology.CrossLayerCondensation.w1StageSectorEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L104) (L104)
+- `def` [OpenOntology.CrossLayerCondensation.w1MacroObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L115) (L115)
+- `def` [OpenOntology.CrossLayerCondensation.w1ClosedMicroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L188) (L188)
+- `def` [OpenOntology.CrossLayerCondensation.w1ClosedMacroStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L193) (L193)
+- `def` [OpenOntology.CrossLayerCondensation.w1ClosedApproxCondensation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L199) (L199)
+- `structure` [OpenOntology.CrossLayerCondensation.ThreeLayerOpenOntologyWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L357) (L357)
+- `def` [OpenOntology.CrossLayerCondensation.OpenOntologyCondensesAcrossThreeLayers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L398) (L398)
+- `def` [OpenOntology.CrossLayerCondensation.canonicalThreeLayerWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/CrossLayerCondensation.lean#L493) (L493)
+
+</details>
+
+<a id="module-a1a7aa643b85"></a>
+
+<details>
+<summary>OperatorTower.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTower.lean`
+
+Imports: `OpenOntology.OperatorTowerTheory`, `OpenOntology.OperatorTowerWitnesses`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
+
+</details>
+
+<a id="module-71731c42ec63"></a>
+
+<details>
+<summary>OperatorTowerTheory.lean — 44 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean`
+
+Imports: `OpenOntology.ContinuousCondensation`, `QuantumOperatorLayer.QuantumL3`, `ObservationalChannels.ClassicalL2`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`, `GenerativeViability.DynamicSubalgebraBoundary`, `ScaleIrreducibility.OperatorBoundary`, `Mathlib.Algebra.Star.Subalgebra`, `Mathlib.LinearAlgebra.Matrix.Trace`, `Mathlib.LinearAlgebra.Matrix.Kronecker`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [OpenOntology.OperatorTower.dropLast_extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L91) | 91 |
+| [OpenOntology.OperatorTower.extendWord_last](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L96) | 96 |
+| [OpenOntology.OperatorTower.extendWord_false_ne_true](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L101) | 101 |
+| [OpenOntology.OperatorTower.dropLast_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L108) | 108 |
+| [OpenOntology.OperatorTower.localOp_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L138) | 138 |
+| [OpenOntology.OperatorTower.towerEmbedStep_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L316) | 316 |
+| [OpenOntology.OperatorTower.towerEmbedShift_injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L345) | 345 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_centralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L352) | 352 |
+| [OpenOntology.OperatorTower.tower_center_strict_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L405) | 405 |
+| [OpenOntology.OperatorTower.l3_inductive_typeI_center_growth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L448) | 448 |
+| [OpenOntology.OperatorTower.tower_edgeLaw_condensation_compatibility](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L466) | 466 |
+| [OpenOntology.OperatorTower.stageWidened_strict_gt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L534) | 534 |
+| [OpenOntology.OperatorTower.tower_stage_commutant_blindness_and_widening](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L563) | 563 |
+| [OpenOntology.OperatorTower.localOp_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L618) | 618 |
+| [OpenOntology.OperatorTower.liftLocalMat_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L635) | 635 |
+| [OpenOntology.OperatorTower.towerLocalPauliZProj_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L656) | 656 |
+| [OpenOntology.OperatorTower.towerLocalPauliX_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L660) | 660 |
+| [OpenOntology.OperatorTower.towerLocalPauliZ_mem_stageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L664) | 664 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L668) | 668 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L673) | 673 |
+| [OpenOntology.OperatorTower.towerEmbedStep_maps_localPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L678) | 678 |
+| [OpenOntology.OperatorTower.towerLocalPauliZProj_isOrthoProjFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L683) | 683 |
+| [OpenOntology.OperatorTower.towerPlusVec_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L749) | 749 |
+| [OpenOntology.OperatorTower.tower_stage_noncommuting_disturbance_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L786) | 786 |
+
+Definitions and types:
+
+- `abbrev` [OpenOntology.OperatorTower.StageSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L66) (L66)
+- `abbrev` [OpenOntology.OperatorTower.StageI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L68) (L68)
+- `abbrev` [OpenOntology.OperatorTower.StageJ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L70) (L70)
+- `abbrev` [OpenOntology.OperatorTower.StageIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L72) (L72)
+- `def` [OpenOntology.OperatorTower.StageAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L74) (L74)
+- `def` [OpenOntology.OperatorTower.StageCommutant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L77) (L77)
+- `def` [OpenOntology.OperatorTower.StageCenter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L80) (L80)
+- `def` [OpenOntology.OperatorTower.dropLast](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L84) (L84)
+- `def` [OpenOntology.OperatorTower.extendWord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L88) (L88)
+- `def` [OpenOntology.OperatorTower.liftLocalMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L177) (L177)
+- `def` [OpenOntology.OperatorTower.towerEmbedStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L185) (L185)
+- `def` [OpenOntology.OperatorTower.towerEmbedShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L341) (L341)
+- `def` [OpenOntology.OperatorTower.stageWitnessSector](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L526) (L526)
+- `def` [OpenOntology.OperatorTower.stageWitnessOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L528) (L528)
+- `def` [OpenOntology.OperatorTower.stageWidenedAlg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L531) (L531)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliZProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L645) (L645)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L649) (L649)
+- `def` [OpenOntology.OperatorTower.towerLocalPauliZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L653) (L653)
+- `def` [OpenOntology.OperatorTower.towerPlusVec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L743) (L743)
+- `def` [OpenOntology.OperatorTower.towerPlusState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/OperatorTowerTheory.lean#L774) (L774)
 
 </details>
 

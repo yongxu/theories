@@ -11,78 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 6 of 11
 
-<a id="module-f325c6528891"></a>
-
-<details>
-<summary>InfoTheoryClosure.lean — 0 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure.lean`
-
-Imports: `InfoTheoryClosure.ContextSideInfo`, `InfoTheoryClosure.FanoSlepianWolf`, `InfoTheoryClosure.RateDistortionBridge`
-
-No explicit theorem/lemma scanned; this may be an import, audit or definition module.
-
-</details>
-
-<a id="module-fe9435a6c9c9"></a>
-
-<details>
-<summary>ContextSideInfo.lean — 38 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.EvaluativeIndependence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [InfoTheoryClosure.ContextSideInfo.contextConfusable_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L54) | 54 |
-| [InfoTheoryClosure.ContextSideInfo.contextConfusable_refl_of_compat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L59) | 59 |
-| [InfoTheoryClosure.ContextSideInfo.fiberIndepOn_of_fiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L74) | 74 |
-| [InfoTheoryClosure.ContextSideInfo.sideInfoDecodableRel_iff_fiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L95) | 95 |
-| [InfoTheoryClosure.ContextSideInfo.sideInfoDecodableFn_implies_fiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L116) | 116 |
-| [InfoTheoryClosure.ContextSideInfo.sideInfoDecodableFn_iff_fiberIndep_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L142) | 142 |
-| [InfoTheoryClosure.ContextSideInfo.exactSummary_on_compatState_iff_fiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L184) | 184 |
-| [InfoTheoryClosure.ContextSideInfo.confusable_clique_alphabet_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L206) | 206 |
-| [InfoTheoryClosure.ContextSideInfo.shared_context_alphabet_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L221) | 221 |
-| [InfoTheoryClosure.ContextSideInfo.clique_too_small_refutes_decoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L233) | 233 |
-| [InfoTheoryClosure.ContextSideInfo.polyEncode_fiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L266) | 266 |
-| [InfoTheoryClosure.ContextSideInfo.polyDecode_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L277) | 277 |
-| [InfoTheoryClosure.ContextSideInfo.polyDecode_preserves_fiberAct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L287) | 287 |
-| [InfoTheoryClosure.ContextSideInfo.length_append_nat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L299) | 299 |
-| [InfoTheoryClosure.ContextSideInfo.length_map_poly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L304) | 304 |
-| [InfoTheoryClosure.ContextSideInfo.prodList_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L309) | 309 |
-| [InfoTheoryClosure.ContextSideInfo.mem_prodList_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L316) | 316 |
-| [InfoTheoryClosure.ContextSideInfo.distinct_map_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L339) | 339 |
-| [InfoTheoryClosure.ContextSideInfo.prodList_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L350) | 350 |
-| [InfoTheoryClosure.ContextSideInfo.monomorphic_product_alphabet_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L364) | 364 |
-| [InfoTheoryClosure.ContextSideInfo.polymorphic_operator_factorization_saving](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L380) | 380 |
-| [InfoTheoryClosure.ContextSideInfo.single_polymorphic_op_one_vs_k](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L407) | 407 |
-| [InfoTheoryClosure.ContextSideInfo.same_context_polysemy_cannot_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L424) | 424 |
-| [InfoTheoryClosure.ContextSideInfo.postprocess_cannot_heal_confusable_merge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L436) | 436 |
-| [InfoTheoryClosure.ContextSideInfo.sideInfo_coding_paramIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L448) | 448 |
-| [InfoTheoryClosure.ContextSideInfo.sideInfo_compression_not_entails_value](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L456) | 456 |
-
-Definitions and types:
-
-- `def` [InfoTheoryClosure.ContextSideInfo.ContextConfusable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L51) (L51)
-- `def` [InfoTheoryClosure.ContextSideInfo.FiberIndep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L65) (L65)
-- `def` [InfoTheoryClosure.ContextSideInfo.FiberIndepOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L70) (L70)
-- `def` [InfoTheoryClosure.ContextSideInfo.SideInfoDecodableRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L83) (L83)
-- `def` [InfoTheoryClosure.ContextSideInfo.canonicalSideInfoRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L88) (L88)
-- `def` [InfoTheoryClosure.ContextSideInfo.sideInfoFindDecoder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L131) (L131)
-- `structure` [InfoTheoryClosure.ContextSideInfo.CompatState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L176) (L176)
-- `structure` [InfoTheoryClosure.ContextSideInfo.ContextFiberFamily](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L250) (L250)
-- `def` [InfoTheoryClosure.ContextSideInfo.polyCompat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L254) (L254)
-- `def` [InfoTheoryClosure.ContextSideInfo.polyEncode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L259) (L259)
-- `def` [InfoTheoryClosure.ContextSideInfo.polyDecode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L263) (L263)
-- `def` [InfoTheoryClosure.ContextSideInfo.prodList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/info-theory-closure/InfoTheoryClosure/ContextSideInfo.lean#L295) (L295)
-
-</details>
-
 <a id="module-4eb8d0e25f97"></a>
 
 <details>
@@ -4071,6 +3999,122 @@ Definitions and types:
 - `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.nonFCM0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L850) (L850)
 - `def` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.untrappedFCNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L973) (L973)
 - `structure` [MetamathematicalMinimalBasis.FreeChoicePetriLiveness.CommonerLivenessWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/FreeChoicePetriLiveness.lean#L1019) (L1019)
+
+</details>
+
+<a id="module-9b98e8513c58"></a>
+
+<details>
+<summary>GoldAngluinIdentification.lean — 97 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean`
+
+Imports: `Init`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `MetamathematicalMinimalBasis.ConstructiveOracleCalibration`, `MetamathematicalMinimalBasis.ConstructiveSeparationModels`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_goldNatMax_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L62) | 62 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_goldNatMax_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L68) | 68 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatExistsAddOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L74) | 74 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListLengthAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L83) | 83 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListAppendNil](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L91) | 91 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListAppendAssoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L96) | 96 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldListTakeLength](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L102) | 102 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatSubSub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L107) | 107 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatAddSubCancelLeft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L114) | 114 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatZeroLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L122) | 122 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatSubEqZeroOfLe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L126) | 126 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_add_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L150) | 150 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_step_b](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L189) | 189 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter_pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L207) | 207 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.snd_le_pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L210) | 210 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefixAux_encode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L235) | 235 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefix_encodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L263) | 263 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.findRel_acc_below](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L271) | 271 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_length](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L322) | 322 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L330) | 330 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L341) | 341 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.mem_prefixElems_iff_inPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L362) | 362 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L377) | 377 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_textSuffix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L398) | 398 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_lookup_inPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L416) | 416 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_take_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L460) | 460 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendByConst_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L469) | 469 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendByConst_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L481) | 481 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendWithAllNat_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L485) | 485 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_extendWithAllNat_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L497) | 497 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefix_getElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L501) | 501 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendByConst_none_isText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L512) | 512 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendWithAllNat_isTextFor_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L551) | 551 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.le_listMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L569) | 569 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.listMax_succ_not_mem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L588) | 588 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_locking_sequence_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L596) | 596 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_step_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L650) | 650 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L658) | 658 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_length_ge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L669) | 669 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_append_getElem_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L690) | 690 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage_mono_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L700) | 700 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText_eq_stage_getElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L709) | 709 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_eq_of_prefix_of_stage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L740) | 740 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText_isTextFor_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L767) | 767 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_superfinite_not_identifiable_under_mp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L807) | 807 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_prependPrefix_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L876) | 876 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix_prependPrefix_len](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L888) | 888 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix_isTextFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L892) | 892 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix_stabilizes_of_locking](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L917) | 917 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluin_tell_tale_of_locking_sequence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L945) | 945 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.consistentWithPrefix_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1013) | 1013 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefixBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1040) | 1040 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.allInPrefixBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1065) | 1065 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.findCandidateAux_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1105) | 1105 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.list_appear_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1135) | 1135 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluin_tell_tale_sufficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1157) | 1157 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_prefix_twin_cannot_certify_limit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1337) | 1337 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1347) | 1347 |
+| [MetamathematicalMinimalBasis.GoldAngluinIdentification.gold_angluin_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1369) | 1369 |
+
+Definitions and types:
+
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldNatMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L57) (L57)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.triSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L132) (L132)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.pairCode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L137) (L137)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L141) (L141)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.unpairIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L146) (L146)
+- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L214) (L214)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.encodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L217) (L217)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefixAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L223) (L223)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.decodePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L232) (L232)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.FindRel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L268) (L268)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findFirstRec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L285) (L285)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findFirstBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L295) (L295)
+- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Text](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L304) (L304)
+- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.Learner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L307) (L307)
+- `abbrev` [MetamathematicalMinimalBasis.GoldAngluinIdentification.LangClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L310) (L310)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.textPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L313) (L313)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.textSuffix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L318) (L318)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.InPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L351) (L351)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.prefixElems](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L357) (L357)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsTextFor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L430) (L430)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.StabilizesAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L434) (L434)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IdentifiesClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L438) (L438)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsSuperfinite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L443) (L443)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsLockingSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L448) (L448)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendByConst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L453) (L453)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.extendWithAllNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L457) (L457)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.listMax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L563) (L563)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L641) (L641)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.goldDiagText](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L683) (L683)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.IsTellTale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L868) (L868)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.prependPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L873) (L873)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.consistentWithPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1008) (L1008)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.inPrefixBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1035) (L1035)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.allInPrefixBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1061) (L1061)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.findCandidateAux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1089) (L1089)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.angluinLearner](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1097) (L1097)
+- `def` [MetamathematicalMinimalBasis.GoldAngluinIdentification.eligPred](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1101) (L1101)
+- `structure` [MetamathematicalMinimalBasis.GoldAngluinIdentification.GoldAngluinWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/metamathematical-minimal-basis/MetamathematicalMinimalBasis/GoldAngluinIdentification.lean#L1355) (L1355)
 
 </details>
 

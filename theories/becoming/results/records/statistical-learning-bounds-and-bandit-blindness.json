@@ -149,7 +149,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "c6d566706fc975fe568fdb31e93247bcdbbba4f61de7ae0ec3f8e256b6aff1fb"
+      "sha256": "3e4508c601026b8accbfdf993efa32efa277a30d9faaef237c69e64127590601"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/VCRademacher.lean",
@@ -209,22 +209,22 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/statistical-learning-bounds-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "c91d0e5d8b09dc532a246b134041141ad3fb89b7d431deb4ea514bcdadcb851c"
+      "sha256": "3eabbe19aed66161be409a85aaf6e74cd5a699953fb9a968e9a15239eec432c4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/check_statistical_learning_bounds.py",
       "role": "integration",
-      "sha256": "c5d66fe467fa267ca953528b171baef4d405eb0ac14f2a60c2a196e43b57260a"
+      "sha256": "59fe383ee442ebe41497a5b5ecec3c56eac46e883e21d0947ed40386d403164d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/test_statistical_learning_bounds_tampers.py",
       "role": "provenance",
-      "sha256": "5d8049c84b0d92e610faa8dbbc70f9497408264d2f932e896db910d5075761c2"
+      "sha256": "c63b3684418b3367d66bf0f02c3b52c9120c4efdac0ac564231c0faea485ee85"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/tampers.json",
       "role": "provenance",
-      "sha256": "c910b50c85aafc218ac82aca983c80b4432954653b86d1f221c62622a0c452fd"
+      "sha256": "411dec256cf6d8c90a425c497f370e3edca27582aa0d51764ecfde6b7153a197"
     }
   ],
   "proof_bindings": [

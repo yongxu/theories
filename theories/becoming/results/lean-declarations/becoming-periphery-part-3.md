@@ -11,39 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 3 of 11
 
-<a id="module-7bd10e101a7d"></a>
-
-<details>
-<summary>PrefixAndCapacityObstruction.lean — 14 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `InfoTheoryClosure.ContextSideInfo`, `ScopeOrderFormation.EndogenousOrder`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CompressionSpillover.PrefixAndCapacityObstruction.finite_prefix_refutes_exact_oneWay_separator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L60) | 60 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.prefix_factored_separator_impossible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L73) | 73 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.sound_exclusion_rule_drops_latent_feeder](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L89) | 89 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.memberAt_mem_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L115) | 115 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.memberAt_ne_of_lt_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L124) | 124 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L144) | 144 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.exact_feeder_tracking_capacity_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L192) | 192 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.asymmetry_of_finite_refutation_vs_certification](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L222) | 222 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix_agrees_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L261) | 261 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace_prefix_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L277) | 277 |
-| [CompressionSpillover.PrefixAndCapacityObstruction.natTrace_finite_refutation_vs_certification_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L297) | 297 |
-
-Definitions and types:
-
-- `def` [CompressionSpillover.PrefixAndCapacityObstruction.HasExtractionWithin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L208) (L208)
-- `def` [CompressionSpillover.PrefixAndCapacityObstruction.natTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L257) (L257)
-- `def` [CompressionSpillover.PrefixAndCapacityObstruction.stealthAfterTrace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean#L274) (L274)
-
-</details>
-
 <a id="module-53282b571b3f"></a>
 
 <details>

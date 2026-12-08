@@ -16,7 +16,7 @@
 
 - **Root Tension (`一动`):** **Finite Boundary Formation ↔ Unbounded Relational Web**. Boundary-cutting makes things, life, and observers possible—yet every finite boundary leaves a wider web of causes outside.
 - **Three Carrier Tiers:** **Relational Core** (`Becoming.Kernel.*`, `0` axioms `Init`) -> **Operational Core** (`OperationalSpace`, `ProbabilityCore`, `QuantumOperatorLayer`, Mathlib analysis) -> **Constructive Dual** (`ConstructiveSynthesis`, running orthogonally across all four pillars).
-- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=59`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
+- **High-Fan-In Extended Backbones (live scan):** `OperationalSpace` (`fan-in=60`, Mathlib) · `ConstructiveSynthesis` (`fan-in=39`, Mathlib) · `ProbabilityCore` (`fan-in=29`, Mathlib) · `QuantumOperatorLayer` (`fan-in=24`, Mathlib) · `ObservationalChannels` (`fan-in=17`, Mathlib) · `GenerativeViability` (`fan-in=14`, Mathlib)
 
 | Four Pillars (Warp) | Generative Turning | Block (`阻 ⊥`) | Construct (`构 ⊤`) | Primary Anchors |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 - **1. Native Predicament:** How do neural superpositions condense into symbols, train across corpus generations without semantic echo drift, route drives like shame vs guilt, and widen concern via shared language?
 - **2. Irreducible Carrier:** Superposition coherence dictionaries (`M > d` aliasing), dual-timescale plasticity tubes, `X → X元 ↔ 元X` corpus sediment feedback, affective valence gating, and 5-wall hypocritical word–deed probes.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:23, P3:14, P4:18` (`AffectiveAttractors`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `EndogenousDiscovery`, `FiniteSampleNonlinearDiscovery` (+20 more; **28** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:23, P3:15, P4:18` (`AffectiveAttractors`, `CharacterPolymorphism`, `CognitiveAttractors`, `CompressionSpillover`, `ContinuousConceptEmergence`, `CorpusCoevolution`, `EndogenousDiscovery`, `FiniteSampleNonlinearDiscovery` (+20 more; **28** total))
 - **4. Divergence & Failure Walls:** `B4`/`B5` neural stress trials showed 25–50% guarded collapse and 4/11 failed predictions (`TESTS.md`), and `ISW1` Phase-Grid mapped exact hypocrisy invasion below critical probe effort `m*`.
 - **Entry Points:** [Endogenous Modeling & Language](topics/ENDOGENOUS-MODELING-AND-LANGUAGE.zh.md) · [Paper 24 (ISW1)](../../papers/intersubjective-scope-widening/README.md) · [Affective Attractors](results/records/affective-attractors-and-moral-alignment.md)
 
@@ -105,7 +105,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 ## 5. Subtraction Ledger & Anti-Bloat Admission Gate
 
-- **Live Topology Reality:** **47** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
+- **Live Topology Reality:** **46** modules have `fan-in = 0` in `periphery-manifest.json`; **4** historical shells/capstones are explicitly separated as `archived-capstone` (`Becoming.FallibleInquiry`(`fi=0`), `BecomingReals`(`fi=0`), `RenewalBridge`(`fi=0`), `UniversalKernel`(`fi=0`)) rather than displayed as mathematical spine.
 - **Duplicate-Primitive Ratchet (non-`Becoming` `.lean` files; monotonic non-increasing):** `FiberSplit = 0/0` · `ParamIndep = 0/0` · `FinitePrefix* = 0/0`.
 - **Rule 2 `unmapped_yet` Reserve:** currently `0` domains.
 - **Three-Question Admission Gate:** Before adding any future Lean package, state which single contribution it makes: *(a) sharpens P1–P4 directly*, *(b) contributes an irreducible carrier or empirical recognition eye*, or *(c) confronts existing premises with a non-synthetic external counterexample*—otherwise fold downward into [`Becoming.Kernel.*`](../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) or merge into an existing lens.

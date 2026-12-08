@@ -10,7 +10,7 @@
     "spine-operational": 4,
     "transverse-bridge": 7
   },
-  "zero_fan_in_total": 47,
+  "zero_fan_in_total": 46,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -208,7 +208,7 @@
     {
       "module": "OperationalSpace",
       "role": "spine-operational",
-      "fan_in": 59,
+      "fan_in": 60,
       "mathlib": true,
       "direct_pillars": [
         "P1",
@@ -397,7 +397,7 @@
       "verified_pillar_coverage": {
         "P1": 25,
         "P2": 23,
-        "P3": 14,
+        "P3": 15,
         "P4": 18
       },
       "modules": [
@@ -1253,7 +1253,7 @@
       "mathlib": true,
       "role": "spine-operational",
       "lens": "spine",
-      "fan_in": 59,
+      "fan_in": 60,
       "file_count": 16,
       "direct_pillars": [
         "P1",
@@ -2664,7 +2664,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 24,
+      "file_count": 26,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2672,11 +2672,14 @@
       "transitive_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "periphery_deps": [
+        "AlignmentDeepFrontiers",
         "ConstructiveSynthesis",
         "InfiniteDimOperational",
+        "OperationalSpace",
         "ProbabilisticLearning",
         "ProbabilityCore",
         "RealDynamics",
@@ -4099,7 +4102,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-align",
-      "fan_in": 0,
+      "fan_in": 1,
       "file_count": 12,
       "direct_pillars": [
         "P1",
