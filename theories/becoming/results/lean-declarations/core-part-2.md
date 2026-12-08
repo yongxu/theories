@@ -11,277 +11,6 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Generative core and relational structure, part 2 of 2
 
-<a id="module-3e255b443ce9"></a>
-
-<details>
-<summary>ExplanatoryInquiry.lean — 69 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean`
-
-Imports: `ExplanatoryRecovery`, `KnowledgeCorrespondence`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryInquiry.empty_record_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L67) | 67 |
-| [Generative.ExplanatoryInquiry.new_record_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L71) | 71 |
-| [Generative.ExplanatoryInquiry.revision_invalidates_old](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L77) | 77 |
-| [Generative.ExplanatoryInquiry.standard_is_false](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L87) | 87 |
-| [Generative.ExplanatoryInquiry.inherited_pair_decode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L94) | 94 |
-| [Generative.ExplanatoryInquiry.fresh_pair_decodes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L98) | 98 |
-| [Generative.ExplanatoryInquiry.valid_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L107) | 107 |
-| [Generative.ExplanatoryInquiry.valid_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L131) | 131 |
-| [Generative.ExplanatoryInquiry.initial_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L140) | 140 |
-| [Generative.ExplanatoryInquiry.current_judgment_correct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L144) | 144 |
-| [Generative.ExplanatoryInquiry.current_negative_is_evidence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L148) | 148 |
-| [Generative.ExplanatoryInquiry.current_positive_allows_pass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L152) | 152 |
-| [Generative.ExplanatoryInquiry.no_reference_before_preparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L167) | 167 |
-| [Generative.ExplanatoryInquiry.no_judgment_without_readings](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L173) | 173 |
-| [Generative.ExplanatoryInquiry.acquisition_realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L184) | 184 |
-| [Generative.ExplanatoryInquiry.acquired_record_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L199) | 199 |
-| [Generative.ExplanatoryInquiry.fuel_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L210) | 210 |
-| [Generative.ExplanatoryInquiry.fuel_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L220) | 220 |
-| [Generative.ExplanatoryInquiry.acquisition_requires_four](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L234) | 234 |
-| [Generative.ExplanatoryInquiry.insufficient_fuel_blocks_acquisition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L240) | 240 |
-| [Generative.ExplanatoryInquiry.current_negative_blocks_pass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L246) | 246 |
-| [Generative.ExplanatoryInquiry.stale_reference_blocks_judgment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L260) | 260 |
-| [Generative.ExplanatoryInquiry.reversal_realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L273) | 273 |
-| [Generative.ExplanatoryInquiry.reversal_blocks_old_pair](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L276) | 276 |
-| [Generative.ExplanatoryInquiry.acquisition_repairs_records](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L283) | 283 |
-| [Generative.ExplanatoryInquiry.reference_reuse_realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L291) | 291 |
-| [Generative.ExplanatoryInquiry.cycle_first_acquisition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L315) | 315 |
-| [Generative.ExplanatoryInquiry.cycle_changes_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L318) | 318 |
-| [Generative.ExplanatoryInquiry.old_negative_retained_but_stale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L321) | 321 |
-| [Generative.ExplanatoryInquiry.cycle_restores_positive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L326) | 326 |
-| [Generative.ExplanatoryInquiry.cycle_realized](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L330) | 330 |
-| [Generative.ExplanatoryInquiry.cycle_preserves_validity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L338) | 338 |
-| [Generative.ExplanatoryInquiry.cycle_actual_losses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L341) | 341 |
-| [Generative.ExplanatoryInquiry.correction_cycle_requires_eight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L345) | 345 |
-| [Generative.ExplanatoryInquiry.untracked_drift_can_mislead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L360) | 360 |
-| [Generative.ExplanatoryInquiry.fresh_stamp_is_not_sufficient](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L365) | 365 |
-| [Generative.ExplanatoryInquiry.wrong_reference_can_mislead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L379) | 379 |
-| [Generative.ExplanatoryInquiry.lawful_history_retained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L400) | 400 |
-| [Generative.ExplanatoryInquiry.untracked_failure_from_valid_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L406) | 406 |
-| [Generative.ExplanatoryInquiry.bad_preparation_from_valid_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L414) | 414 |
-
-Definitions and types:
-
-- `structure` [Generative.ExplanatoryInquiry.Receipt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L11) (L11)
-- `structure` [Generative.ExplanatoryInquiry.State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L16) (L16)
-- `inductive` [Generative.ExplanatoryInquiry.Event](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L26) (L26)
-- `def` [Generative.ExplanatoryInquiry.targetSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L31) (L31)
-- `def` [Generative.ExplanatoryInquiry.referenceSignal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L32) (L32)
-- `inductive` [Generative.ExplanatoryInquiry.Step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L34) (L34)
-- `def` [Generative.ExplanatoryInquiry.inquiry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L55) (L55)
-- `def` [Generative.ExplanatoryInquiry.RecordValid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L58) (L58)
-- `def` [Generative.ExplanatoryInquiry.Valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L61) (L61)
-- `def` [Generative.ExplanatoryInquiry.initial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L137) (L137)
-- `def` [Generative.ExplanatoryInquiry.acquisition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L179) (L179)
-- `def` [Generative.ExplanatoryInquiry.acquired](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L181) (L181)
-- `def` [Generative.ExplanatoryInquiry.eventCost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L202) (L202)
-- `def` [Generative.ExplanatoryInquiry.cost](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L206) (L206)
-- `def` [Generative.ExplanatoryInquiry.reversedState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L270) (L270)
-- `def` [Generative.ExplanatoryInquiry.refreshed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L286) (L286)
-- `def` [Generative.ExplanatoryInquiry.cycleStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L305) (L305)
-- `def` [Generative.ExplanatoryInquiry.cycleNegative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L306) (L306)
-- `def` [Generative.ExplanatoryInquiry.cycleOpened](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L307) (L307)
-- `def` [Generative.ExplanatoryInquiry.cyclePositive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L309) (L309)
-- `def` [Generative.ExplanatoryInquiry.cycleFinish](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L310) (L310)
-- `def` [Generative.ExplanatoryInquiry.correctionCycle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L312) (L312)
-- `def` [Generative.ExplanatoryInquiry.silentDrift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L354) (L354)
-- `def` [Generative.ExplanatoryInquiry.mixedRead](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L355) (L355)
-- `def` [Generative.ExplanatoryInquiry.wrongJudgment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L357) (L357)
-- `def` [Generative.ExplanatoryInquiry.wrongReferenceStart](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L374) (L374)
-- `def` [Generative.ExplanatoryInquiry.wrongReferenceEnd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L376) (L376)
-- `inductive` [Generative.ExplanatoryInquiry.FaultyStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L390) (L390)
-- `def` [Generative.ExplanatoryInquiry.faultyInquiry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryInquiry.lean#L397) (L397)
-
-Contains 41 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-a2d2a5eae5da"></a>
-
-<details>
-<summary>ExplanatoryJoining.lean — 36 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean`
-
-Imports: `ExplanatoryUniqueness`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryJoining.idle_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L28) | 28 |
-| [Generative.ExplanatoryJoining.joint_iff_joined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L30) | 30 |
-| [Generative.ExplanatoryJoining.joined_functional](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L34) | 34 |
-| [Generative.ExplanatoryJoining.joint_merge_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L37) | 37 |
-| [Generative.ExplanatoryJoining.joined_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L42) | 42 |
-| [Generative.ExplanatoryJoining.merge_associative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L45) | 45 |
-| [Generative.ExplanatoryJoining.joint_chain_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L49) | 49 |
-| [Generative.ExplanatoryJoining.joint_chain_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L53) | 53 |
-| [Generative.ExplanatoryJoining.joined_associative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L57) | 57 |
-| [Generative.ExplanatoryJoining.idle_left_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L68) | 68 |
-| [Generative.ExplanatoryJoining.idle_right_probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L72) | 72 |
-| [Generative.ExplanatoryJoining.joined_idle_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L76) | 76 |
-| [Generative.ExplanatoryJoining.joined_idle_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L81) | 81 |
-| [Generative.ExplanatoryJoining.same_probes_iff_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L95) | 95 |
-| [Generative.ExplanatoryJoining.probes_recover_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L118) | 118 |
-| [Generative.ExplanatoryJoining.exact_codes_retain_boundaries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L127) | 127 |
-| [Generative.ExplanatoryJoining.exact_reads_recover_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L136) | 136 |
-| [Generative.ExplanatoryJoining.boundary_replacement_preserves_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L146) | 146 |
-| [Generative.ExplanatoryJoining.spend_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L161) | 161 |
-| [Generative.ExplanatoryJoining.spend_cannot_self_join](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L164) | 164 |
-| [Generative.ExplanatoryJoining.boundary_idles_distinguished](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L168) | 168 |
-| [Generative.ExplanatoryJoining.loop_valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L181) | 181 |
-| [Generative.ExplanatoryJoining.probes_miss_internal_word](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L183) | 183 |
-
-Definitions and types:
-
-- `structure` [Generative.ExplanatoryJoining.Fragment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L11) (L11)
-- `def` [Generative.ExplanatoryJoining.Valid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L17) (L17)
-- `def` [Generative.ExplanatoryJoining.idle](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L19) (L19)
-- `def` [Generative.ExplanatoryJoining.merge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L21) (L21)
-- `def` [Generative.ExplanatoryJoining.Joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L23) (L23)
-- `def` [Generative.ExplanatoryJoining.Joined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L26) (L26)
-- `inductive` [Generative.ExplanatoryJoining.Probe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L87) (L87)
-- `def` [Generative.ExplanatoryJoining.probeTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L91) (L91)
-- `def` [Generative.ExplanatoryJoining.RecoveredJoint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L133) (L133)
-- `def` [Generative.ExplanatoryJoining.budgetProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L156) (L156)
-- `def` [Generative.ExplanatoryJoining.spend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L159) (L159)
-- `def` [Generative.ExplanatoryJoining.loopProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L176) (L176)
-- `def` [Generative.ExplanatoryJoining.loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoining.lean#L179) (L179)
-
-Contains 23 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-72eb8e63e979"></a>
-
-<details>
-<summary>ExplanatoryJoiningAnchors.lean — 18 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean`
-
-Imports: `ExplanatoryJoiningRefinement`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryJoiningAnchors.units_role_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L16) | 16 |
-| [Generative.ExplanatoryJoiningAnchors.role_total_collapse_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L31) | 31 |
-| [Generative.ExplanatoryJoiningAnchors.units_collapse_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L38) | 38 |
-| [Generative.ExplanatoryJoiningAnchors.units_same_incidence_questions](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L41) | 41 |
-| [Generative.ExplanatoryJoiningAnchors.coarse_account_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L50) | 50 |
-| [Generative.ExplanatoryJoiningAnchors.coarse_account_reduced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L55) | 55 |
-| [Generative.ExplanatoryJoiningAnchors.every_admitted_history_collapses](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L58) | 58 |
-| [Generative.ExplanatoryJoiningAnchors.spent_has_no_self_result](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L64) | 64 |
-| [Generative.ExplanatoryJoiningAnchors.coarse_self_join_loses_real_failure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L68) | 68 |
-| [Generative.ExplanatoryJoiningAnchors.open_map_does_not_force_pair_lifting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L78) | 78 |
-| [Generative.ExplanatoryJoiningAnchors.same_incidence_distinct_boundary_probes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L86) | 86 |
-| [Generative.ExplanatoryJoiningAnchors.retained_anchor_separates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L97) | 97 |
-
-Definitions and types:
-
-- `def` [Generative.ExplanatoryJoiningAnchors.RoleTotal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L13) (L13)
-- `def` [Generative.ExplanatoryJoiningAnchors.coarseJoin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L14) (L14)
-- `def` [Generative.ExplanatoryJoiningAnchors.coarseAccount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L46) (L46)
-- `def` [Generative.ExplanatoryJoiningAnchors.spent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L62) (L62)
-- `def` [Generative.ExplanatoryJoiningAnchors.PairLifting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L75) (L75)
-- `def` [Generative.ExplanatoryJoiningAnchors.SelfJoinable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningAnchors.lean#L95) (L95)
-
-Contains 12 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-f5c0fda732e0"></a>
-
-<details>
-<summary>ExplanatoryJoiningBranchWitnesses.lean — 15 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean`
-
-Imports: `ExplanatoryJoiningBranches`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryJoiningBranchWitnesses.finite_outcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L25) | 25 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.genuinely_multivalued](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L27) | 27 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.shared_retains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L40) | 40 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.split_loses_shared_continuation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L43) | 43 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.both_linear_alternatives_remain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L46) | 46 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.roots_branch_distinguished](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L51) | 51 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.outcomes_branch_distinguished](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L54) | 54 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.every_exact_account_distinguishes_outcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L62) | 62 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.canonical_operation_still_multivalued](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L69) | 69 |
-| [Generative.ExplanatoryJoiningBranchWitnesses.canonical_outcomes_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L80) | 80 |
-
-Definitions and types:
-
-- `inductive` [Generative.ExplanatoryJoiningBranchWitnesses.Piece](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L10) (L10)
-- `def` [Generative.ExplanatoryJoiningBranchWitnesses.results](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L14) (L14)
-- `def` [Generative.ExplanatoryJoiningBranchWitnesses.joining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L23) (L23)
-- `def` [Generative.ExplanatoryJoiningBranchWitnesses.retained](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L33) (L33)
-- `def` [Generative.ExplanatoryJoiningBranchWitnesses.path](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranchWitnesses.lean#L37) (L37)
-
-Contains 10 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
-<a id="module-8bda97ce9ae4"></a>
-
-<details>
-<summary>ExplanatoryJoiningBranches.lean — 28 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean) · [Study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/EXPLANATORY-JOINING-CONTEXTS-INTEGRATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean`
-
-Imports: `ExplanatoryJoiningContexts`, `ExplanatoryBranching`, `ExplanatoryUniversality`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [Generative.ExplanatoryJoiningBranches.finite_outcomes_image_finite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L29) | 29 |
-| [Generative.ExplanatoryJoiningBranches.bisimulation_iff_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L36) | 36 |
-| [Generative.ExplanatoryJoiningBranches.branch_same_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L55) | 55 |
-| [Generative.ExplanatoryJoiningBranches.compatible_refines_branch_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L60) | 60 |
-| [Generative.ExplanatoryJoiningBranches.branch_same_iff_compatible_relation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L64) | 64 |
-| [Generative.ExplanatoryJoiningBranches.holds_ask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L75) | 75 |
-| [Generative.ExplanatoryJoiningBranches.branch_same_refines_context_same](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L95) | 95 |
-| [Generative.ExplanatoryJoiningBranches.join_result_matches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L104) | 104 |
-| [Generative.ExplanatoryJoiningBranches.operation_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L112) | 112 |
-| [Generative.ExplanatoryJoiningBranches.canonical_exact](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L128) | 128 |
-| [Generative.ExplanatoryJoiningBranches.canonical_reduced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L129) | 129 |
-| [Generative.ExplanatoryJoiningBranches.every_exact_account_has_canonical_factor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L134) | 134 |
-| [Generative.ExplanatoryJoiningBranches.matching_preserves_operation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L148) | 148 |
-| [Generative.ExplanatoryJoiningBranches.common_multivalued_structure](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L165) | 165 |
-| [Generative.ExplanatoryJoiningBranches.questions_survive_encoding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L188) | 188 |
-| [Generative.ExplanatoryJoiningBranches.tree_lifts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L230) | 230 |
-
-Definitions and types:
-
-- `inductive` [Generative.ExplanatoryJoiningBranches.Side](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L15) (L15)
-- `def` [Generative.ExplanatoryJoiningBranches.model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L17) (L17)
-- `abbrev` [Generative.ExplanatoryJoiningBranches.Question](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L23) (L23)
-- `def` [Generative.ExplanatoryJoiningBranches.target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L24) (L24)
-- `def` [Generative.ExplanatoryJoiningBranches.BranchSame](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L25) (L25)
-- `def` [Generative.ExplanatoryJoiningBranches.FiniteOutcomes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L26) (L26)
-- `def` [Generative.ExplanatoryJoiningBranches.ask](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L70) (L70)
-- `def` [Generative.ExplanatoryJoiningBranches.canonical](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L124) (L124)
-- `def` [Generative.ExplanatoryJoiningBranches.mapQuestion](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L179) (L179)
-- `inductive` [Generative.ExplanatoryJoiningBranches.Tree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L215) (L215)
-- `def` [Generative.ExplanatoryJoiningBranches.Tree.map](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L219) (L219)
-- `def` [Generative.ExplanatoryJoiningBranches.Tree.Realizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/ExplanatoryJoiningBranches.lean#L223) (L223)
-
-Contains 16 textual `#print axioms` commands; their results belong to the original verification records.
-
-</details>
-
 <a id="module-769a5201bf7b"></a>
 
 <details>
@@ -2786,6 +2515,299 @@ No explicit theorem/lemma scanned; this may be an import, audit or definition mo
 
 </details>
 
+<a id="module-f20bca7415be"></a>
+
+<details>
+<summary>CellsUnderNoise.lean — 76 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean`
+
+Imports: `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Algebra.BigOperators.Field`, `Mathlib.GroupTheory.Perm.Sign`, `Becoming.FreeEnergyGuarantees`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.CellsUnderNoise.step_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L157) | 157 |
+| [Becoming.CellsUnderNoise.weightsAt_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L164) | 164 |
+| [Becoming.CellsUnderNoise.weightsAt_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L172) | 172 |
+| [Becoming.CellsUnderNoise.step_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L178) | 178 |
+| [Becoming.CellsUnderNoise.step_total](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L183) | 183 |
+| [Becoming.CellsUnderNoise.weightsAt_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L190) | 190 |
+| [Becoming.CellsUnderNoise.pointMass_invariant_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L205) | 205 |
+| [Becoming.CellsUnderNoise.pointMass_exchangeable_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L226) | 226 |
+| [Becoming.CellsUnderNoise.alike_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L232) | 232 |
+| [Becoming.CellsUnderNoise.alike_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L236) | 236 |
+| [Becoming.CellsUnderNoise.independent_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L242) | 242 |
+| [Becoming.CellsUnderNoise.independent_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L247) | 247 |
+| [Becoming.CellsUnderNoise.pointMass_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L254) | 254 |
+| [Becoming.CellsUnderNoise.marginal_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L267) | 267 |
+| [Becoming.CellsUnderNoise.distinct_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L277) | 277 |
+| [Becoming.CellsUnderNoise.stationary_rearranged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L300) | 300 |
+| [Becoming.CellsUnderNoise.unique_stationary_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L312) | 312 |
+| [Becoming.CellsUnderNoise.gibbs_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L323) | 323 |
+| [Becoming.CellsUnderNoise.noisy_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L337) | 337 |
+| [Becoming.CellsUnderNoise.step_noiseless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L346) | 346 |
+| [Becoming.CellsUnderNoise.weightsAt_noiseless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L360) | 360 |
+| [Becoming.CellsUnderNoise.ofFn_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L380) | 380 |
+| [Becoming.CellsUnderNoise.ofFn_rearranged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L405) | 405 |
+| [Becoming.CellsUnderNoise.ofFn_cellwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L432) | 432 |
+| [Becoming.CellsUnderNoise.ofFn_iterate_cellwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L437) | 437 |
+| [Becoming.CellsUnderNoise.cellwise_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L447) | 447 |
+| [Becoming.CellsUnderNoise.noiseless_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L457) | 457 |
+| [Becoming.CellsUnderNoise.cellwise_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L465) | 465 |
+| [Becoming.CellsUnderNoise.run_rearranged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L473) | 473 |
+| [Becoming.CellsUnderNoise.symmetric_rearranged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L487) | 487 |
+| [Becoming.CellsUnderNoise.gibbs_symmetric_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L495) | 495 |
+| [Becoming.CellsUnderNoise.noisy_eq_noisyDescent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L509) | 509 |
+| [Becoming.CellsUnderNoise.noisyDescent_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L516) | 516 |
+| [Becoming.CellsUnderNoise.noisyDescent_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L526) | 526 |
+| [Becoming.CellsUnderNoise.noisyDescent_rows](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L532) | 532 |
+| [Becoming.CellsUnderNoise.noisyDescent_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L542) | 542 |
+| [Becoming.CellsUnderNoise.noisyDescent_distinct_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L551) | 551 |
+| [Becoming.CellsUnderNoise.noisyDescent_from_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L566) | 566 |
+| [Becoming.CellsUnderNoise.noisyDescent_from_independent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L577) | 577 |
+| [Becoming.CellsUnderNoise.alike_positive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L590) | 590 |
+| [Becoming.CellsUnderNoise.Witness.sum_two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L634) | 634 |
+| [Becoming.CellsUnderNoise.Witness.partedUniform_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L647) | 647 |
+| [Becoming.CellsUnderNoise.Witness.partedUniform_not_product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L653) | 653 |
+| [Becoming.CellsUnderNoise.Witness.parted_rearranged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L665) | 665 |
+| [Becoming.CellsUnderNoise.Witness.toParted_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L675) | 675 |
+| [Becoming.CellsUnderNoise.Witness.toParted_not_noisy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L679) | 679 |
+| [Becoming.CellsUnderNoise.Witness.toParted_not_noisyDescent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L686) | 686 |
+| [Becoming.CellsUnderNoise.Witness.assign_not_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L699) | 699 |
+| [Becoming.CellsUnderNoise.Witness.toParted_eq_mixture](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L706) | 706 |
+| [Becoming.CellsUnderNoise.Witness.independentNoise_parts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L717) | 717 |
+| [Becoming.CellsUnderNoise.Witness.toParted_once](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L725) | 725 |
+| [Becoming.CellsUnderNoise.Witness.alike_none](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L732) | 732 |
+| [Becoming.CellsUnderNoise.Witness.each_half](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L738) | 738 |
+| [Becoming.CellsUnderNoise.Witness.toParted_stationary_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L745) | 745 |
+| [Becoming.CellsUnderNoise.Witness.partedUniform_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L756) | 756 |
+| [Becoming.CellsUnderNoise.Witness.firstCell_not_exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L769) | 769 |
+| [Becoming.CellsUnderNoise.Witness.firstCell_assigns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L778) | 778 |
+
+Definitions and types:
+
+- `def` [Becoming.CellsUnderNoise.rearrange](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L124) (L124)
+- `def` [Becoming.CellsUnderNoise.Invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L131) (L131)
+- `def` [Becoming.CellsUnderNoise.Exchangeable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L137) (L137)
+- `def` [Becoming.CellsUnderNoise.KernelCommutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L141) (L141)
+- `def` [Becoming.CellsUnderNoise.step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L146) (L146)
+- `def` [Becoming.CellsUnderNoise.weightsAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L151) (L151)
+- `def` [Becoming.CellsUnderNoise.pointMass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L200) (L200)
+- `def` [Becoming.CellsUnderNoise.marginal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L262) (L262)
+- `def` [Becoming.CellsUnderNoise.Stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L294) (L294)
+- `def` [Becoming.CellsUnderNoise.noisy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L332) (L332)
+- `def` [Becoming.CellsUnderNoise.noiseless](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L343) (L343)
+- `def` [Becoming.CellsUnderNoise.cellwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L427) (L427)
+- `def` [Becoming.CellsUnderNoise.noisyDescent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L505) (L505)
+- `abbrev` [Becoming.CellsUnderNoise.Witness.Two](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L631) (L631)
+- `def` [Becoming.CellsUnderNoise.Witness.partedUniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L644) (L644)
+- `def` [Becoming.CellsUnderNoise.Witness.toParted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L672) (L672)
+- `def` [Becoming.CellsUnderNoise.Witness.assign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L696) (L696)
+- `def` [Becoming.CellsUnderNoise.Witness.firstCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L763) (L763)
+- `def` [Becoming.CellsUnderNoise.Witness.flipBy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/CellsUnderNoise.lean#L766) (L766)
+
+</details>
+
+<a id="module-08914cd7e653"></a>
+
+<details>
+<summary>ExpectedFreeEnergyReals.lean — 68 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean) · [Theory](../../chapters/03-KNOWING.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean`
+
+Imports: `FreeEnergyReals`, `Becoming.LumpedSeeking`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.ExpectedFreeEnergy.expectedFreeEnergy_eq_neg_epistemic_sub_pragmatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L139) | 139 |
+| [Becoming.ExpectedFreeEnergy.epistemic_eq_divergence](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L189) | 189 |
+| [Becoming.ExpectedFreeEnergy.epistemic_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L210) | 210 |
+| [Becoming.ExpectedFreeEnergy.epistemic_eq_zero_of_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L256) | 256 |
+| [Becoming.ExpectedFreeEnergy.posterior_ratio_of_lumped](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L274) | 274 |
+| [Becoming.ExpectedFreeEnergy.sum_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L293) | 293 |
+| [Becoming.ExpectedFreeEnergy.predicted_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L303) | 303 |
+| [Becoming.ExpectedFreeEnergy.epistemic_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L310) | 310 |
+| [Becoming.ExpectedFreeEnergy.expectedFreeEnergy_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L332) | 332 |
+| [Becoming.ExpectedFreeEnergy.expectedFreeEnergy_same_of_coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L344) | 344 |
+| [Becoming.ExpectedFreeEnergy.gain_term](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L356) | 356 |
+| [Becoming.ExpectedFreeEnergy.epistemic_eq_expected_gain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L370) | 370 |
+| [Becoming.ExpectedFreeEnergy.courseLik_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L435) | 435 |
+| [Becoming.ExpectedFreeEnergy.courseLik_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L441) | 441 |
+| [Becoming.ExpectedFreeEnergy.coursePosterior_minimizes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L451) | 451 |
+| [Becoming.ExpectedFreeEnergy.posterior_choice_eq_coursePosterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L466) | 466 |
+| [Becoming.ExpectedFreeEnergy.choiceWeight_ne_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L478) | 478 |
+| [Becoming.ExpectedFreeEnergy.courseLik_rescale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L485) | 485 |
+| [Becoming.ExpectedFreeEnergy.coursePosterior_rescale](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L497) | 497 |
+| [Becoming.ExpectedFreeEnergy.softmax_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L506) | 506 |
+| [Becoming.ExpectedFreeEnergy.sum_softmax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L510) | 510 |
+| [Becoming.ExpectedFreeEnergy.softmax_choiceWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L516) | 516 |
+| [Becoming.ExpectedFreeEnergy.cast_seekWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L525) | 525 |
+| [Becoming.ExpectedFreeEnergy.mass_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L536) | 536 |
+| [Becoming.ExpectedFreeEnergy.givenCourse_eq_coursePosterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L554) | 554 |
+| [Becoming.ExpectedFreeEnergy.unchosen_share_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L590) | 590 |
+| [Becoming.ExpectedFreeEnergy.share_le_iff_toReal_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L605) | 605 |
+| [Becoming.ExpectedFreeEnergy.givenCourse_le_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L624) | 624 |
+| [Becoming.ExpectedFreeEnergy.efe_seeking_keeps_order](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L653) | 653 |
+| [Becoming.ExpectedFreeEnergy.courseLik_tied](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L674) | 674 |
+| [Becoming.ExpectedFreeEnergy.coursePosterior_ratio_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L683) | 683 |
+| [Becoming.ExpectedFreeEnergy.coursePosterior_order_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L695) | 695 |
+| [Becoming.ExpectedFreeEnergy.softmax_order_kept](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L709) | 709 |
+| [Becoming.ExpectedFreeEnergy.courseLik_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L730) | 730 |
+| [Becoming.ExpectedFreeEnergy.coarse_div](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L735) | 735 |
+| [Becoming.ExpectedFreeEnergy.coarse_coursePosterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L743) | 743 |
+| [Becoming.ExpectedFreeEnergy.efe_through_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L766) | 766 |
+| [Becoming.ExpectedFreeEnergy.epistemic_through_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L776) | 776 |
+| [Becoming.ExpectedFreeEnergy.courseWeight_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L783) | 783 |
+| [Becoming.ExpectedFreeEnergy.efeChoice_same_of_coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L793) | 793 |
+| [Becoming.ExpectedFreeEnergy.seeking_blind_to_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L809) | 809 |
+| [Becoming.ExpectedFreeEnergy.softmax_blind_to_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L829) | 829 |
+| [Becoming.ExpectedFreeEnergy.seeking_reads_profiles](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L847) | 847 |
+| [Becoming.ExpectedFreeEnergy.Witness.agreeing_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L866) | 866 |
+| [Becoming.ExpectedFreeEnergy.Witness.separating_turns](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L875) | 875 |
+| [Becoming.ExpectedFreeEnergy.Witness.unchosen_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L901) | 901 |
+| [Becoming.ExpectedFreeEnergy.Witness.agreeOrNothing_through](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L941) | 941 |
+| [Becoming.ExpectedFreeEnergy.Witness.priors_alike](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L953) | 953 |
+| [Becoming.ExpectedFreeEnergy.Witness.split_unseen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L971) | 971 |
+
+Definitions and types:
+
+- `def` [Becoming.ExpectedFreeEnergy.predicted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L109) (L109)
+- `def` [Becoming.ExpectedFreeEnergy.risk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L114) (L114)
+- `def` [Becoming.ExpectedFreeEnergy.ambiguity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L118) (L118)
+- `def` [Becoming.ExpectedFreeEnergy.expectedFreeEnergy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L122) (L122)
+- `def` [Becoming.ExpectedFreeEnergy.pragmatic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L128) (L128)
+- `def` [Becoming.ExpectedFreeEnergy.epistemic](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L134) (L134)
+- `def` [Becoming.ExpectedFreeEnergy.joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L179) (L179)
+- `def` [Becoming.ExpectedFreeEnergy.product](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L182) (L182)
+- `def` [Becoming.ExpectedFreeEnergy.coarse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L290) (L290)
+- `def` [Becoming.ExpectedFreeEnergy.courseLik](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L393) (L393)
+- `def` [Becoming.ExpectedFreeEnergy.choiceWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L399) (L399)
+- `def` [Becoming.ExpectedFreeEnergy.coursePosterior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L408) (L408)
+- `def` [Becoming.ExpectedFreeEnergy.courseWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L415) (L415)
+- `def` [Becoming.ExpectedFreeEnergy.efeChoice](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L423) (L423)
+- `def` [Becoming.ExpectedFreeEnergy.softmax](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L429) (L429)
+- `def` [Becoming.ExpectedFreeEnergy.Witness.biasClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L922) (L922)
+- `def` [Becoming.ExpectedFreeEnergy.Witness.agreeOrNothing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L926) (L926)
+- `def` [Becoming.ExpectedFreeEnergy.Witness.agreeOrNothingByClass](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L930) (L930)
+- `def` [Becoming.ExpectedFreeEnergy.Witness.swappedPrior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean#L935) (L935)
+
+</details>
+
+<a id="module-4cd0718b9ba1"></a>
+
+<details>
+<summary>LinearBlankets.lean — 92 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean`
+
+Imports: `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.Tactic`, `Becoming.Blanket`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.LinearBlankets.helmholtz_of_lyapunov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L115) | 115 |
+| [Becoming.LinearBlankets.lyapunov_of_helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L133) | 133 |
+| [Becoming.LinearBlankets.helmholtz_unique](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L145) | 145 |
+| [Becoming.LinearBlankets.entry_symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L164) | 164 |
+| [Becoming.LinearBlankets.entry_anti](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L169) | 169 |
+| [Becoming.LinearBlankets.row_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L181) | 181 |
+| [Becoming.LinearBlankets.drift_zero_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L195) | 195 |
+| [Becoming.LinearBlankets.zero_iff_solenoidal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L208) | 208 |
+| [Becoming.LinearBlankets.quad_antisymm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L222) | 222 |
+| [Becoming.LinearBlankets.precision_zero_of_autonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L236) | 236 |
+| [Becoming.LinearBlankets.unread_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L288) | 288 |
+| [Becoming.LinearBlankets.reverse_through_third](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L297) | 297 |
+| [Becoming.LinearBlankets.reads_nothing_of_unread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L314) | 314 |
+| [Becoming.LinearBlankets.LagRelay.transpose_B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L344) | 344 |
+| [Becoming.LinearBlankets.LagRelay.lyapunov](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L347) | 347 |
+| [Becoming.LinearBlankets.LagRelay.inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L352) | 352 |
+| [Becoming.LinearBlankets.LagRelay.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L356) | 356 |
+| [Becoming.LinearBlankets.LagRelay.sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L362) | 362 |
+| [Becoming.LinearBlankets.LagRelay.precision_nonzero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L365) | 365 |
+| [Becoming.LinearBlankets.LagRelay.circulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L368) | 368 |
+| [Becoming.LinearBlankets.LagRelay.not_termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L372) | 372 |
+| [Becoming.LinearBlankets.Circulating.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L387) | 387 |
+| [Becoming.LinearBlankets.Circulating.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L391) | 391 |
+| [Becoming.LinearBlankets.Circulating.circulates_and_precision_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L396) | 396 |
+| [Becoming.LinearBlankets.Circulating.not_termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L402) | 402 |
+| [Becoming.LinearBlankets.Unsparse.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L417) | 417 |
+| [Becoming.LinearBlankets.Unsparse.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L421) | 421 |
+| [Becoming.LinearBlankets.Unsparse.precision_zero_and_read](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L425) | 425 |
+| [Becoming.LinearBlankets.mode_stationary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L439) | 439 |
+| [Becoming.LinearBlankets.mode_unread_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L445) | 445 |
+| [Becoming.LinearBlankets.euler_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L484) | 484 |
+| [Becoming.LinearBlankets.glue_split_of_ne_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L526) | 526 |
+| [Becoming.LinearBlankets.glue_split_of_ne_internal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L532) | 532 |
+| [Becoming.LinearBlankets.split_euler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L538) | 538 |
+| [Becoming.LinearBlankets.split_euler_iterate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L555) | 555 |
+| [Becoming.LinearBlankets.euler_agent_through_sensory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L565) | 565 |
+| [Becoming.LinearBlankets.em_agent_through_sensory](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L591) | 591 |
+| [Becoming.LinearBlankets.precision_zero_of_footnote13](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L619) | 619 |
+| [Becoming.LinearBlankets.em_steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L633) | 633 |
+| [Becoming.LinearBlankets.precision_zero_of_drift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L672) | 672 |
+| [Becoming.LinearBlankets.em_keeps_four_part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L684) | 684 |
+| [Becoming.LinearBlankets.em_active_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L705) | 705 |
+| [Becoming.LinearBlankets.Autonomous.helmholtz](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L741) | 741 |
+| [Becoming.LinearBlankets.Autonomous.antisymmetric](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L745) | 745 |
+| [Becoming.LinearBlankets.Autonomous.sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L748) | 748 |
+| [Becoming.LinearBlankets.Autonomous.autonomous](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L751) | 751 |
+| [Becoming.LinearBlankets.Autonomous.precision_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L757) | 757 |
+| [Becoming.LinearBlankets.Autonomous.circulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L765) | 765 |
+| [Becoming.LinearBlankets.Autonomous.termwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L770) | 770 |
+| [Becoming.LinearBlankets.Autonomous.em_coupling_form](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L778) | 778 |
+| [Becoming.LinearBlankets.Autonomous.emS_steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L801) | 801 |
+| [Becoming.LinearBlankets.Autonomous.emS_inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L805) | 805 |
+| [Becoming.LinearBlankets.Autonomous.em_loses_internal_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L813) | 813 |
+| [Becoming.LinearBlankets.Autonomous.still_sparse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L816) | 816 |
+| [Becoming.LinearBlankets.Autonomous.em_keeps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L820) | 820 |
+| [Becoming.LinearBlankets.Autonomous.em_loses_active_external](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L825) | 825 |
+| [Becoming.LinearBlankets.ThreePart.symm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L843) | 843 |
+| [Becoming.LinearBlankets.ThreePart.inverse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L846) | 846 |
+| [Becoming.LinearBlankets.ThreePart.inverse'](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L850) | 850 |
+| [Becoming.LinearBlankets.ThreePart.steady](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L855) | 855 |
+| [Becoming.LinearBlankets.ThreePart.no_four_part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L863) | 863 |
+| [Becoming.LinearBlankets.ThreePart.em_loses_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L876) | 876 |
+
+Definitions and types:
+
+- `def` [Becoming.LinearBlankets.TermwiseUnread](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L281) (L281)
+- `def` [Becoming.LinearBlankets.LagRelay.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L334) (L334)
+- `def` [Becoming.LinearBlankets.LagRelay.BT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L335) (L335)
+- `def` [Becoming.LinearBlankets.LagRelay.S](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L337) (L337)
+- `def` [Becoming.LinearBlankets.LagRelay.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L339) (L339)
+- `def` [Becoming.LinearBlankets.LagRelay.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L342) (L342)
+- `def` [Becoming.LinearBlankets.Circulating.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L381) (L381)
+- `def` [Becoming.LinearBlankets.Circulating.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L383) (L383)
+- `def` [Becoming.LinearBlankets.Circulating.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L385) (L385)
+- `def` [Becoming.LinearBlankets.Unsparse.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L411) (L411)
+- `def` [Becoming.LinearBlankets.Unsparse.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L413) (L413)
+- `def` [Becoming.LinearBlankets.Unsparse.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L415) (L415)
+- `def` [Becoming.LinearBlankets.mode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L435) (L435)
+- `inductive` [Becoming.LinearBlankets.Part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L467) (L467)
+- `def` [Becoming.LinearBlankets.SparseCoupling](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L475) (L475)
+- `def` [Becoming.LinearBlankets.euler](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L480) (L480)
+- `abbrev` [Becoming.LinearBlankets.Coords](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L494) (L494)
+- `def` [Becoming.LinearBlankets.glue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L497) (L497)
+- `def` [Becoming.LinearBlankets.split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L506) (L506)
+- `def` [Becoming.LinearBlankets.eulerLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L515) (L515)
+- `def` [Becoming.LinearBlankets.emRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L582) (L582)
+- `def` [Becoming.LinearBlankets.Autonomous.part](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L728) (L728)
+- `def` [Becoming.LinearBlankets.Autonomous.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L731) (L731)
+- `def` [Becoming.LinearBlankets.Autonomous.Q](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L735) (L735)
+- `def` [Becoming.LinearBlankets.Autonomous.B](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L738) (L738)
+- `def` [Becoming.LinearBlankets.Autonomous.emA](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L786) (L786)
+- `def` [Becoming.LinearBlankets.Autonomous.emS](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L788) (L788)
+- `def` [Becoming.LinearBlankets.Autonomous.emM](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L794) (L794)
+- `def` [Becoming.LinearBlankets.ThreePart.P](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L838) (L838)
+- `def` [Becoming.LinearBlankets.ThreePart.S](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/LinearBlankets.lean#L840) (L840)
+
+</details>
+
 <a id="module-4d98f1dd4b3e"></a>
 
 <details>
@@ -2882,6 +2904,134 @@ Definitions and types:
 - `def` [InterconnectedBecomingDynamics.contDownstreamOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L378) (L378)
 - `def` [InterconnectedBecomingDynamics.ContinuousOwnDanceLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L383) (L383)
 - `def` [InterconnectedBecomingDynamics.ContinuousDownstreamSafe](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/interconnected-becoming/InterconnectedBecomingPhaseTransitions.lean#L389) (L389)
+
+</details>
+
+<a id="module-01d78e1e953b"></a>
+
+<details>
+<summary>LearnedInternalModel.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean`
+
+Imports: `RobustInternalModel`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.LearnedInternalModel.augment_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L51) | 51 |
+| [Becoming.LearnedInternalModel.augment_companion_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L58) | 58 |
+| [Becoming.LearnedInternalModel.shift_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L65) | 65 |
+| [Becoming.LearnedInternalModel.zero_of_zero_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L70) | 70 |
+| [Becoming.LearnedInternalModel.annihilates_of_check](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L94) | 94 |
+| [Becoming.LearnedInternalModel.recordResidual_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L110) | 110 |
+| [Becoming.LearnedInternalModel.check_eq_of_prefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L117) | 117 |
+| [Becoming.LearnedInternalModel.exists_least_passing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L125) | 125 |
+| [Becoming.LearnedInternalModel.delayed_impulse_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L142) | 142 |
+| [Becoming.LearnedInternalModel.shift_orbitOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L163) | 163 |
+| [Becoming.LearnedInternalModel.orbit_annihilates_of_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L168) | 168 |
+| [Becoming.LearnedInternalModel.orbit_annihilates_of_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L175) | 175 |
+| [Becoming.LearnedInternalModel.orbit_annihilates_iff_start](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L180) | 180 |
+| [Becoming.LearnedInternalModel.orbit_annihilates_iff_restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L188) | 188 |
+| [Becoming.LearnedInternalModel.orbit_annihilates_iff_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L194) | 194 |
+| [Becoming.LearnedInternalModel.minpoly_signal_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L205) | 205 |
+| [Becoming.LearnedInternalModel.learned_internal_model](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L228) | 228 |
+| [Becoming.LearnedInternalModel.learned_regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L238) | 238 |
+| [Becoming.LearnedInternalModel.least_dvd_iff_annihilates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L251) | 251 |
+| [Becoming.LearnedInternalModel.exists_passing_generator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L275) | 275 |
+| [Becoming.LearnedInternalModel.delayed_impulse_refutes_closed_prefix_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L291) | 291 |
+
+Definitions and types:
+
+- `def` [Becoming.LearnedInternalModel.augmentStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L40) (L40)
+- `def` [Becoming.LearnedInternalModel.augmentInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L46) (L46)
+- `def` [Becoming.LearnedInternalModel.HasBoundedAnnihilator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L89) (L89)
+- `def` [Becoming.LearnedInternalModel.recordResidual](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L103) (L103)
+- `abbrev` [Becoming.LearnedInternalModel.orbitOutput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/LearnedInternalModel.lean#L159) (L159)
+
+</details>
+
+<a id="module-c2ea473c1f8c"></a>
+
+<details>
+<summary>RobustInternalModel.lean — 64 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean`
+
+Imports: `LinearInternalModel`, `Becoming.InternalModel`, `Mathlib.LinearAlgebra.Dual.Lemmas`, `Mathlib.Analysis.Normed.Field.Basic`, `Mathlib.Topology.Algebra.Module.Basic`, `Mathlib.Topology.Algebra.Ring.Real`, `Mathlib.Topology.Instances.Matrix`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [Becoming.RobustInternalModel.RegulatedCourse.intertwines](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L82) | 82 |
+| [Becoming.RobustInternalModel.intertwines_polynomial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L87) | 87 |
+| [Becoming.RobustInternalModel.RegulatedCourse.generates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L99) | 99 |
+| [Becoming.RobustInternalModel.RegulatedCourse.run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L106) | 106 |
+| [Becoming.RobustInternalModel.regulates_of_span_eq_top](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L141) | 141 |
+| [Becoming.RobustInternalModel.nonresonant_of_coprime](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L148) | 148 |
+| [Becoming.RobustInternalModel.nonresonant_of_coprime_minpoly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L154) | 154 |
+| [Becoming.RobustInternalModel.Nonresonant.vanishes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L159) | 159 |
+| [Becoming.RobustInternalModel.RegulatedCourse.vanishes_on](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L172) | 172 |
+| [Becoming.RobustInternalModel.exists_intertwiner_ker_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L182) | 182 |
+| [Becoming.RobustInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L192) | 192 |
+| [Becoming.RobustInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L205) | 205 |
+| [Becoming.RobustInternalModel.exists_common_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L211) | 211 |
+| [Becoming.RobustInternalModel.eigenspace_embedding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L245) | 245 |
+| [Becoming.RobustInternalModel.hasEigenvalue_of_regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L262) | 262 |
+| [Becoming.RobustInternalModel.finrank_le_eigenspace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L274) | 274 |
+| [Becoming.RobustInternalModel.cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L283) | 283 |
+| [Becoming.RobustInternalModel.exists_observable_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L325) | 325 |
+| [Becoming.RobustInternalModel.finite_cyclic_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L376) | 376 |
+| [Becoming.RobustInternalModel.regulates_all_of_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L386) | 386 |
+| [Becoming.RobustInternalModel.resonant_plant_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L406) | 406 |
+| [Becoming.RobustInternalModel.unreachable_output_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L423) | 423 |
+| [Becoming.RobustInternalModel.invariantCourse_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L454) | 454 |
+| [Becoming.RobustInternalModel.sylvester_telescopes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L474) | 474 |
+| [Becoming.RobustInternalModel.Nonresonant.existsUnique_sylvester](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L501) | 501 |
+| [Becoming.RobustInternalModel.RegulatedCourse.isRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L531) | 531 |
+| [Becoming.RobustInternalModel.exists_run](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L540) | 540 |
+| [Becoming.RobustInternalModel.IsRun.sub_course](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L546) | 546 |
+| [Becoming.RobustInternalModel.regulates_iff_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L560) | 560 |
+| [Becoming.RobustInternalModel.regulates_all_iff_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L604) | 604 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.regulates_plant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L631) | 631 |
+| [Becoming.RobustInternalModel.annihilator_of_run_errors](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L639) | 639 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.annihilator_transfer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L649) | 649 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.minpoly_dvd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L665) | 665 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.injective](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L670) | 670 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.not_nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L683) | 683 |
+| [Becoming.RobustInternalModel.forced_controller_power](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L690) | 690 |
+| [Becoming.RobustInternalModel.monic_aeval_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L712) | 712 |
+| [Becoming.RobustInternalModel.carries_of_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L720) | 720 |
+| [Becoming.RobustInternalModel.CarriesInternalModel.pullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L762) | 762 |
+| [Becoming.RobustInternalModel.companion_sample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L785) | 785 |
+| [Becoming.RobustInternalModel.companion_taps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L796) | 796 |
+| [Becoming.RobustInternalModel.companion_carries](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L838) | 838 |
+| [Becoming.RobustInternalModel.companion_scalar_copies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L845) | 845 |
+| [Becoming.RobustInternalModel.resonant_loop_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L867) | 867 |
+| [Becoming.RobustInternalModel.integrator_loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L886) | 886 |
+| [Becoming.RobustInternalModel.regulates_zero_of_fixed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L903) | 903 |
+| [Becoming.RobustInternalModel.regulates_of_open_matrices](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L913) | 913 |
+| [Becoming.RobustInternalModel.RegulatedCourse.blanket_course_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L954) | 954 |
+| [Becoming.RobustInternalModel.RegulatedCourse.runs_frozen_as_blanket](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L980) | 980 |
+
+Definitions and types:
+
+- `structure` [Becoming.RobustInternalModel.Loop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L51) (L51)
+- `structure` [Becoming.RobustInternalModel.RegulatedCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L64) (L64)
+- `def` [Becoming.RobustInternalModel.Regulates](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L71) (L71)
+- `def` [Becoming.RobustInternalModel.Nonresonant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L75) (L75)
+- `def` [Becoming.RobustInternalModel.regulable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L120) (L120)
+- `def` [Becoming.RobustInternalModel.loopStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L439) (L439)
+- `def` [Becoming.RobustInternalModel.loopInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L445) (L445)
+- `def` [Becoming.RobustInternalModel.InvariantCourse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L449) (L449)
+- `def` [Becoming.RobustInternalModel.IsRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L521) (L521)
+- `def` [Becoming.RobustInternalModel.runError](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L526) (L526)
+- `def` [Becoming.RobustInternalModel.CarriesInternalModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L599) (L599)
+- `def` [Becoming.RobustInternalModel.companionStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L773) (L773)
+- `def` [Becoming.RobustInternalModel.companionInput](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L779) (L779)
+- `def` [Becoming.RobustInternalModel.Loop.toBlanketed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean#L945) (L945)
 
 </details>
 
