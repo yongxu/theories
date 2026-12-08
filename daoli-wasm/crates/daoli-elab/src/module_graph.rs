@@ -27,11 +27,14 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 use daoli_kernel::{
-    decode_dcert, encode_dcert, CertBundle, DeclInput, KernelBudget, Sha256, Stratum, TaintEffect,
+    decode_dcert, encode_dcert, CertBundle, ConstId, DeclInput, KernelBudget, KernelError, Sha256,
+    Stratum, TaintEffect,
 };
 
 use crate::ast::{SDecl, SEff, SModule};
-use crate::bundle::{decl_name, derive_goal_bytes, finish_proof, CompiledProof};
+use crate::bundle::{
+    decl_name, derive_goal_bytes, expr_uses_m53, finish_proof, goal_err_to_elab, CompiledProof,
+};
 use crate::elab::{elaborate_module_ext, ImportSeed};
 use crate::error::ElabError;
 use crate::surface::parse_module;
@@ -40,6 +43,12 @@ use crate::surface::parse_module;
 pub const USER_ID_FLOOR: u32 = 40;
 /// Bound on the number of modules in one graph.
 pub const MAX_MODULES: usize = 256;
+
+/// Prune `decls` to the exact `ConstId` cone reachable from `root_id`
+/// (`Const` / `Ind` / `Ctor` / `Rec`), preserving original topological order.
+pub fn prune_bundle_to_root(root_id: ConstId, decls: &[DeclInput]) -> Vec<DeclInput> {
+    daoli_goal::prune_bundle_to_root(root_id, decls)
+}
 
 /// A caller-supplied cache entry for one module.
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -85,6 +94,8 @@ pub struct GraphProof {
     pub order: Vec<String>,
     pub proof: CompiledProof,
     pub modules: Vec<ModuleArtifact>,
+    pub total_decls: usize,
+    pub cone_pruned_decls: usize,
 }
 
 struct Exports {
@@ -236,7 +247,7 @@ pub fn compile_module_graph(
     let mut exports: BTreeMap<String, Exports> = BTreeMap::new();
     let mut artifacts: Vec<ModuleArtifact> = Vec::with_capacity(order.len());
     let mut floor: u32 = USER_ID_FLOOR;
-    let mut entry_out: Option<(Vec<u8>, String)> = None;
+    let mut entry_out: Option<(ConstId, Vec<u8>, String, usize, usize)> = None;
 
     for name in &order {
         let module = &parsed[name];
@@ -336,13 +347,22 @@ pub fn compile_module_graph(
 
         let digest = Sha256::digest(src.as_bytes());
         let mut budget = KernelBudget::default();
+        let mut entry_stats: Option<(usize, usize)> = None;
         let (dcert, root_name) = match elab.root_id {
             Some(root_id) => {
                 let rn = decl_name(&elab.decls, root_id).unwrap_or_else(|| String::from("root"));
+                let emitted_decls = if name == entry {
+                    let total = elab.decls.len();
+                    let pruned = prune_bundle_to_root(root_id, &elab.decls);
+                    entry_stats = Some((total, pruned.len()));
+                    pruned
+                } else {
+                    elab.decls.clone()
+                };
                 let bytes = encode_dcert(
                     &CertBundle {
                         root_id,
-                        decls: elab.decls.clone(),
+                        decls: emitted_decls,
                     },
                     &mut budget,
                 )?;
@@ -389,13 +409,26 @@ pub fn compile_module_graph(
         }
 
         if name == entry {
+            let root_id = elab.root_id.ok_or_else(|| {
+                ElabError::MissingGoalRoot(format!(
+                    "entry module '{}' contains no theorem or definition root",
+                    entry
+                ))
+            })?;
             let bytes = dcert.clone().ok_or_else(|| {
                 ElabError::MissingGoalRoot(format!(
                     "entry module '{}' contains no theorem or definition root",
                     entry
                 ))
             })?;
-            entry_out = Some((bytes, root_name.clone().unwrap_or_default()));
+            let (total_decls, cone_pruned_decls) = entry_stats.unwrap_or((0, 0));
+            entry_out = Some((
+                root_id,
+                bytes,
+                root_name.clone().unwrap_or_default(),
+                total_decls,
+                cone_pruned_decls,
+            ));
         } else if let Some(bytes) = &dcert {
             // Library certificates are replayed too, so emitted cache artifacts are verified.
             let goal = derive_goal_bytes(bytes)?;
@@ -437,22 +470,79 @@ pub fn compile_module_graph(
         );
     }
 
-    let (dcert_bytes, root_name) = entry_out.ok_or_else(|| {
-        ElabError::MissingGoalRoot(String::from("entry module was not elaborated"))
-    })?;
-    let goal_bytes = derive_goal_bytes(&dcert_bytes)?;
+    let (elab_root_id, dcert_bytes, elab_root_name, total_decls, cone_pruned_decls) =
+        entry_out.ok_or_else(|| {
+            ElabError::MissingGoalRoot(String::from("entry module was not elaborated"))
+        })?;
+    let mut g_budget = KernelBudget::default();
+    let (goal_bytes, root_name, goal_origin) = match daoli_goal::encode_goal_graph(entry, modules) {
+        Ok(goal_bytes) => {
+            let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut g_budget)?;
+            let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
+            if goal_bundle.root_id != elab_root_id
+                || goal_root_name.as_deref() != Some(elab_root_name.as_str())
+            {
+                return Err(ElabError::Kernel(KernelError::CertRootGoalMismatch));
+            }
+            (
+                goal_bytes,
+                goal_root_name.unwrap_or(elab_root_name),
+                "daoli-goal",
+            )
+        }
+        Err(e)
+            if !is_security_goal_error(e.code)
+                && graph_uses_elab_only_m53(&order, &parsed) =>
+        {
+            let _ = e;
+            let goal_bytes = derive_goal_bytes(&dcert_bytes)?;
+            (goal_bytes, elab_root_name, "elaborated-statement")
+        }
+        Err(e) => return Err(goal_err_to_elab(e)),
+    };
     let proof = finish_proof(
         dcert_bytes,
         goal_bytes,
         root_name,
         export_lean,
-        "elaborated-statement",
+        goal_origin,
     )?;
     Ok(GraphProof {
         entry: String::from(entry),
         order,
         proof,
         modules: artifacts,
+        total_decls,
+        cone_pruned_decls,
+    })
+}
+
+fn is_security_goal_error(code: &str) -> bool {
+    matches!(
+        code,
+        "E-READ-IMPORT"
+            | "E-FW2-TAINT-DROP"
+            | "E-MODULE-CYCLE"
+            | "E-MODULE-UNKNOWN"
+            | "E-FW2-OFFER-LEAN-ANCHOR"
+            | "E-KERNEL-PARTIAL-LOGICAL"
+            | "E-CERT-ROOT-MISMATCH"
+    )
+}
+
+fn graph_uses_elab_only_m53(order: &[String], parsed: &BTreeMap<String, SModule>) -> bool {
+    order.iter().any(|name| {
+        parsed.get(name).is_some_and(|m| {
+            m.decls.iter().any(|d| match d {
+                SDecl::Struct { .. } | SDecl::Instance { .. } => true,
+                SDecl::Def {
+                    is_thm: false,
+                    val,
+                    ..
+                } => expr_uses_m53(val),
+                _ => false,
+            })
+        })
     })
 }
 

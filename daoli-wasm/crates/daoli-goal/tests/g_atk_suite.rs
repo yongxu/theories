@@ -654,3 +654,162 @@ fn wen6_w2_domain_poly_and_anon_ctor_in_goal() {
     .unwrap_err();
     assert_eq!(leak_u.code, "E-ELAB-UNKNOWN-IDENT");
 }
+
+#[test]
+fn wen7_encode_goal_graph_diamond_pruning_cycles_taint_and_g_atk() {
+    use std::collections::BTreeMap;
+    use daoli_goal::{encode_goal_graph, prune_bundle_to_root, USER_ID_FLOOR};
+
+    fn mods(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+        pairs
+            .iter()
+            .map(|(k, v)| (String::from(*k), String::from(*v)))
+            .collect()
+    }
+
+    // 1. 4-module diamond (`base -> mid_a / mid_b -> entry`) with unused defs/theorems/inductives in `base`,
+    //    plus `算`/`化`/`得`/`链` tactics inside `证` proof bodies.
+    let diamond = mods(&[
+        (
+            "base",
+            r#"
+序。
+型 UnusedInd 曰 u0、u1。
+定 unused_nat : 数 曰 99。
+律 unused_thm : 同 数 1 1 证 算。
+定 used_nat : 数 曰 1。
+"#,
+        ),
+        (
+            "mid_a",
+            r#"
+引 base。
+定 a_val : 数 曰 继 used_nat。
+"#,
+        ),
+        (
+            "mid_b",
+            r#"
+import base;
+定 b_val : 数 曰 加 used_nat used_nat。
+律 mid_proof_tactics (x : 数) : 同 数 x x 证 {
+  得 h : 同 数 x x := 自同 x;
+  链 [ x 同于 x := h; _ 同于 x := 自同 x ];
+};
+"#,
+        ),
+        (
+            "entry",
+            r#"
+引 mid_a;
+引 mid_b;
+律 entry_thm : 同 数 a_val b_val 证 { 化 };
+"#,
+        ),
+    ]);
+    let goal_bytes = encode_goal_graph("entry", &diamond).expect("diamond encode_goal_graph");
+    let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut KernelBudget::default()).unwrap();
+    assert!(goal_bundle.root_id >= USER_ID_FLOOR);
+
+    // Unused declarations in `base` (`UnusedInd`, `unused_nat`, `unused_thm`) and unused prelude decls
+    // (`DBool`, `DFalse`, `DTrue`, `DAnd`, `DOr`, `dnot`) must be pruned out!
+    let kept_names: Vec<&str> = goal_bundle
+        .decls
+        .iter()
+        .map(|d| match d {
+            DeclInput::Def { name, .. } | DeclInput::Thm { name, .. } => name.as_str(),
+            DeclInput::Inductive(ind) => ind.name.as_str(),
+            _ => "",
+        })
+        .collect();
+    assert!(kept_names.contains(&"DNat"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"DEq"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"used_nat"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"a_val"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"b_val"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"entry_thm"), "{:?}", kept_names);
+    assert!(!kept_names.contains(&"UnusedInd"), "unused inductive must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"unused_nat"), "unused def must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"unused_thm"), "unused thm must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"DBool"), "unused prelude DBool must be pruned: {:?}", kept_names);
+
+    // Standalone `prune_bundle_to_root` preserves topological order and inductive/ctor/rec closure.
+    let unpruned_src = r#"
+序。
+型 Pair (A B : Type) : Type 曰 mk (a : A) (b : B)。
+定 unused_fn : DBool := btrue。
+定 mk_pair : Pair DNat DNat := Pair.mk DNat DNat 1 2。
+律 target : DEq DNat (Pair.rec.{1} DNat DNat (fun (_ : Pair DNat DNat) => DNat) (fun (a : DNat) (_ : DNat) => a) mk_pair) 1 证 { 自反 };
+"#;
+    let full_goal = encode_goal_bundle(unpruned_src).unwrap();
+    let (full_bundle, _) = decode_dcert(&full_goal, &mut KernelBudget::default()).unwrap();
+    let pruned = prune_bundle_to_root(full_bundle.root_id, &full_bundle.decls);
+    assert!(pruned.len() < full_bundle.decls.len());
+    let pruned_names: Vec<&str> = pruned
+        .iter()
+        .map(|d| match d {
+            DeclInput::Def { name, .. } | DeclInput::Thm { name, .. } => name.as_str(),
+            DeclInput::Inductive(ind) => ind.name.as_str(),
+            _ => "",
+        })
+        .collect();
+    assert!(pruned_names.contains(&"Pair"));
+    assert!(pruned_names.contains(&"mk_pair"));
+    assert!(pruned_names.contains(&"target"));
+    assert!(!pruned_names.contains(&"unused_fn"));
+
+    // 2. Cycle detection (`E-MODULE-CYCLE`).
+    let cyc = mods(&[
+        ("A", "引 B; prelude; def a : DNat := 0;"),
+        ("B", "引 C; def b : DNat := 0;"),
+        ("C", "引 A; def c : DNat := 0;"),
+    ]);
+    let cyc_err = encode_goal_graph("A", &cyc).unwrap_err();
+    assert_eq!(cyc_err.code, "E-MODULE-CYCLE");
+    assert!(cyc_err.detail.contains("A -> B -> C -> A"), "{}", cyc_err.detail);
+
+    // 3. FW2 `[U]` reading import & taint-drop negative controls (`E-READ-IMPORT`, `E-FW2-TAINT-DROP`).
+    let read_m = mods(&[
+        ("Obs", "prelude; reading obs (id := 9) : \"trace\"; def o : DBool := btrue;"),
+        ("Main", "引 Obs; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &read_m).unwrap_err().code, "E-READ-IMPORT");
+
+    let u_ack_m = mods(&[
+        ("Base", "prelude; def x : DBool := btrue;"),
+        ("Main", "引 Base [U]; theorem t : DEq DBool x x := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &u_ack_m).unwrap_err().code, "E-READ-IMPORT");
+
+    let drop_m = mods(&[
+        ("Tainted", "prelude; offer o (id := 7) : \"x\"; def s3v [S3@7] : DBool := btrue;"),
+        ("Main", "引 Tainted [S1]; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &drop_m).unwrap_err().code, "E-FW2-TAINT-DROP");
+
+    // 4. G-ATK: tampered multi-module goal rejected by `verify_dcert_against_goal_bundle` (`E-CERT-ROOT-MISMATCH`).
+    let mut tampered_bundle = goal_bundle.clone();
+    replace_root_decl(&mut tampered_bundle, |d| {
+        if let DeclInput::Thm { ty, proof, .. } = d {
+            *ty = Term::pi_clean(
+                RoleSlot::Domain,
+                Term::prop(),
+                Term::pi_clean(RoleSlot::Premise, Term::var(0), Term::var(1)),
+            );
+            *proof = Term::lam_clean(
+                RoleSlot::Domain,
+                Term::prop(),
+                Term::lam_clean(RoleSlot::Premise, Term::var(0), Term::var(0)),
+            );
+        }
+    });
+    let tampered_bytes = encode_dcert(&tampered_bundle, &mut KernelBudget::default()).unwrap();
+    let err = verify_dcert_against_goal_bundle(
+        &tampered_bytes,
+        &goal_bytes,
+        &mut KernelBudget::default(),
+    )
+    .unwrap_err();
+    assert_eq!(err, KernelError::CertRootGoalMismatch);
+    assert_eq!(err.code(), "E-CERT-ROOT-MISMATCH");
+}

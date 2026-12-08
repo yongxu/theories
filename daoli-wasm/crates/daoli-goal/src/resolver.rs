@@ -138,6 +138,19 @@ impl Dec {
     }
 
     pub(crate) fn compile(&mut self, guitu: &[GuituEntry]) -> Result<Vec<u8>, GoalError> {
+        let root_id = self
+            .compile_module(guitu, false, true)?
+            .ok_or_else(|| GoalError::new("E-CERT-ROOT-MISMATCH", "missing root declaration"))?;
+        Ok(encode_dcert(
+            &CertBundle {
+                root_id,
+                decls: core::mem::take(&mut self.decls),
+            },
+            &mut self.budget,
+        )?)
+    }
+
+    pub(crate) fn check_balanced_brackets(&self) -> Result<(), GoalError> {
         let mut st = Vec::new();
         for (i, t) in self.toks.iter().enumerate() {
             match t {
@@ -155,6 +168,16 @@ impl Dec {
         if !st.is_empty() {
             return Err(syn(self.toks.len(), "unclosed bracket"));
         }
+        Ok(())
+    }
+
+    pub(crate) fn compile_module(
+        &mut self,
+        guitu: &[GuituEntry],
+        is_graph: bool,
+        is_entry: bool,
+    ) -> Result<Option<ConstId>, GoalError> {
+        self.check_balanced_brackets()?;
         let mut root_id = None;
         while *self.peek() != Tok::Eof {
             while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {}
@@ -221,6 +244,18 @@ impl Dec {
                         self.names.insert(g.symbol.clone(), id);
                         self.shadow_domain(&g.symbol);
                     }
+                }
+            } else if self.eat_id(&["引", "import", "导入"]) {
+                let dep = self.exp_id()?;
+                if !is_graph {
+                    return Err(GoalError::new(
+                        "E-MODULE-UNKNOWN",
+                        format!("module '{}' imported outside encode_goal_graph", dep),
+                    ));
+                }
+                if self.eat_s(Sym::LS) {
+                    let _ = self.parse_eff(&[])?;
+                    self.exp_s(Sym::RS)?;
                 }
             } else if self.eat_id(&["域"]) {
                 let dlps = self.list(Sym::DotLB, |s| s.exp_id())?.unwrap_or_default();
@@ -332,6 +367,9 @@ impl Dec {
                     (false, self.expr(&lps, &eps, &mut p_ctx, None)?)
                 };
                 let (fty, fval) = wrap_clean(&p_terms, fty0, fval0);
+                if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+                    self.own_taint = self.own_taint.join(&decl_eff)?;
+                }
                 let id = self.alloc_id();
                 let d = DeclInput::Def {
                     id,
@@ -349,7 +387,7 @@ impl Dec {
                 self.decls.push(d);
                 self.names.insert(name.clone(), id);
                 self.shadow_domain(&name);
-                if !self.has_more_vals() {
+                if is_entry && !self.has_more_vals() {
                     root_id = Some(id);
                 }
             } else {
@@ -385,22 +423,14 @@ impl Dec {
                     if tot == Totality::Partial {
                         return Err(GoalError::new("E-KERNEL-PARTIAL-LOGICAL", "partial decl"));
                     }
-                    if let Some(id) = self.compile_val(is_thm, trans)? {
+                    if let Some(id) = self.compile_val(is_thm, trans, is_entry)? {
                         root_id = Some(id);
                     }
                 }
             }
             while self.eat_s(Sym::Semi) || self.eat_s(Sym::Period) {}
         }
-        let root_id =
-            root_id.ok_or_else(|| GoalError::new("E-CERT-ROOT-MISMATCH", "missing root declaration"))?;
-        Ok(encode_dcert(
-            &CertBundle {
-                root_id,
-                decls: core::mem::take(&mut self.decls),
-            },
-            &mut self.budget,
-        )?)
+        Ok(root_id)
     }
 
     fn compile_ind(&mut self, is_struct: bool) -> Result<(), GoalError> {
@@ -531,6 +561,9 @@ impl Dec {
                 name: full,
                 ty: cty,
             });
+        }
+        if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+            self.own_taint = self.own_taint.join(&decl_eff)?;
         }
         let ind_in = DeclInput::Inductive(InductiveInput {
             id: ind_id,
@@ -672,7 +705,12 @@ impl Dec {
         Ok(())
     }
 
-    fn compile_val(&mut self, is_thm: bool, transparent: bool) -> Result<Option<ConstId>, GoalError> {
+    fn compile_val(
+        &mut self,
+        is_thm: bool,
+        transparent: bool,
+        is_entry: bool,
+    ) -> Result<Option<ConstId>, GoalError> {
         let (name, own_lps, eps, decl_eff) = self.sig_head()?;
         if self.names.contains_key(&name) {
             return Err(GoalError::new("E-ELAB-DUPLICATE-DECL", name));
@@ -683,7 +721,7 @@ impl Dec {
         let id = self.alloc_id();
         let save_pos = self.pos;
         let (mut p_ctx, mut p_terms, mut fty, mut is_root, mut fval, skip_span) =
-            self.parse_val_body(&name, &cand_lps, &eps, is_thm, &cand)?;
+            self.parse_val_body(&name, &cand_lps, &eps, is_thm, is_entry, &cand)?;
         let mut lps = cand_lps.clone();
         if !cand.is_empty() || !self.domain_lps.is_empty() {
             let mut used = vec![false; cand.len()];
@@ -734,7 +772,7 @@ impl Dec {
                 let kept = self.rebuild_kept_cand(kept_raw, &lps)?;
                 self.pos = save_pos;
                 (p_ctx, p_terms, fty, is_root, fval, _) =
-                    self.parse_val_body(&name, &lps, &eps, is_thm, &kept)?;
+                    self.parse_val_body(&name, &lps, &eps, is_thm, is_entry, &kept)?;
             }
         }
         let mut fval_w = fval.clone().unwrap_or_else(Term::prop);
@@ -760,6 +798,9 @@ impl Dec {
                 dom: Box::new(dt.clone()),
                 body: Box::new(fval_w),
             };
+        }
+        if !decl_eff.is_reading_u() && decl_eff.eff_vars.is_empty() {
+            self.own_taint = self.own_taint.join(&decl_eff)?;
         }
         let d = if is_thm {
             DeclInput::Thm {
