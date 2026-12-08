@@ -3,8 +3,10 @@
   "target": "ContinuousConceptEmergence",
   "row": "CCE1",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T174601.529569Z",
+  "utc": "20261208T033119.610496Z",
   "python_optimize": true,
+  "tampers_checked": true,
+  "tamper_count": 9,
   "scope": "Row CCE1 (Wave B1, ContinuousConceptEmergence): L1 0-axiom Init-only StageBoundaryCore (abstract HistorySplitBridge & ContinuousSignalMonitor interfaces, order-widening separation, Firewall 1 NEVER_CERTIFIED_BY_FINITE_LOGS, Firewall 2 Becoming.EvaluativeIndependence); L2 Mathlib Std-3 NonlinearSpectralBridge (Stage-0 1st-order blindness, 2nd-order Stein rank-2 orthogonal-invariant eigengap, W_DEGREE3_HIGHER_ORDER wall, R_BENIGN_NUISANCE cone separation, and W_SUBTHRESHOLD_SNR DEFEATED Ville birth vs. survival wall); L2 Mathlib Std-3 PassThroughBoundary (weight-decay shrinkage, operational pass-through dichotomy, anchor-lock exact retention, W_SUBCADENCE_SHIFT wall, and H2 DEFEATED transient-vs-terminal Pareto separation).",
   "source_paths": {
     "ContinuousConceptEmergence.StageBoundaryCore": "continuous-concept-emergence/ContinuousConceptEmergence/StageBoundaryCore.lean",
