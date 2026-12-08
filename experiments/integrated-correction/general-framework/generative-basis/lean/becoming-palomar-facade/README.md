@@ -20,7 +20,7 @@ This facade adapts the Challenge / Solution / `comparator.json` / `formalization
 - **P2** (`Modal.Gfp` step viability, carrier-polymorphic cyclic dissipative invariance, `VSimulation` absorbing radius transfer): `p2_gfp_step_viability`, `p2_cyclic_scale_pair_dissipative_invariant`, `p2_absorbing_radius_transfer`
 - **P3** (Crossed-context anti-ranking, monotone scalar collapse): `p3_total_refutes_crossed_relations`, `p3_monotone_scalar_collapse`
 - **P4** (Lawvere diagonal unsaid, open unfolding non-return): `p4_gap_unsaid`, `p4_unfolds_never_returns`
-- **Dual Non-Entailment** (`验 ⊭` and `独 ⊭`): `firewall_verify_sound_prefix_monitor_passes_bad`, `firewall_verify_agree_refutes_exact_classifier`, `firewall_param_indep_cannot_entail`, `firewall_param_indep_cannot_entail_dep`
+- **Dual Non-Entailment** (`验 ⊭` and `独 ⊭`): `bp_finite_prefix_sound_monitor_passes_bad`, `bp_finite_prefix_agree_refutes_exact_classifier`, `bp_param_indep_cannot_entail`, `bp_param_indep_cannot_entail_dep`
 
 ## Verification
 

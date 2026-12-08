@@ -73,5 +73,5 @@ Constructed by `@palomar-engineer` at [`experiments/integrated-correction/genera
 | **`P2` (Persistence & Dissipation)** | `p2_gfp_step_viability`, `p2_cyclic_scale_pair_dissipative_invariant`, `p2_absorbing_radius_transfer` | `Becoming.Kernel.{Modal, DissipativeOpen, Enriched}` |
 | **`P3` (Gluing & Anti-Scalarity)** | `p3_total_refutes_crossed_relations`, `p3_monotone_scalar_collapse` | `Becoming.Kernel.Enriched` |
 | **`P4` (Diagonal & Unfolding)** | `p4_gap_unsaid`, `p4_unfolds_never_returns` | `Becoming.Kernel.Diagonal` |
-| **`验 ⊭` (Model–World Boundary)** | `firewall_verify_sound_prefix_monitor_passes_bad`, `firewall_verify_agree_refutes_exact_classifier` | `Becoming.FinitePrefixFirewall` |
-| **`独 ⊭` (Is–Ought Boundary)** | `firewall_param_indep_cannot_entail`, `firewall_param_indep_cannot_entail_dep` | `Becoming.Kernel.Modal` |
+| **`验 ⊭` (Model–World Boundary)** | `bp_finite_prefix_sound_monitor_passes_bad`, `bp_finite_prefix_agree_refutes_exact_classifier` | `Becoming.FinitePrefixFirewall` |
+| **`独 ⊭` (Is–Ought Boundary)** | `bp_param_indep_cannot_entail`, `bp_param_indep_cannot_entail_dep` | `Becoming.Kernel.Modal` |

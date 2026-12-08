@@ -96,13 +96,13 @@ theorem p4_unfolds_never_returns {A : Type u} {B : Type v}
 
 /-! ## Dual Non-Entailment Firewalls (`验 ⊭` & `独 ⊭`) -/
 
-theorem firewall_verify_sound_prefix_monitor_passes_bad {Tr : Type u} {Q : Type v}
+theorem bp_finite_prefix_sound_monitor_passes_bad {Tr : Type u} {Q : Type v}
     (prefixOf : Nat → Tr → Q) (T : Nat) {TailProp : Tr → Prop} {tGood tBad : Tr}
     (hAgree : prefixOf T tGood = prefixOf T tBad) (hYes : TailProp tGood)
     (refutes : Q → Bool) (hSound : ∀ t, TailProp t → refutes (prefixOf T t) = false) :
     refutes (prefixOf T tBad) = false := by sorry
 
-theorem firewall_verify_agree_refutes_exact_classifier {U : Type u}
+theorem bp_finite_prefix_agree_refutes_exact_classifier {U : Type u}
     {Agree : U → U → Prop} {TailProp : U → Prop} {u₁ u₂ : U}
     (hAgree : Agree u₁ u₂) (hYes : TailProp u₁) (hNo : ¬ TailProp u₂)
     (cert : U → Prop) (hClosed : Closed Agree cert) :
@@ -110,11 +110,11 @@ theorem firewall_verify_agree_refutes_exact_classifier {U : Type u}
     ((∀ u, TailProp u → cert u) → cert u₂) ∧
     ¬ ((∀ u, TailProp u → cert u) ∧ (∀ u, cert u → TailProp u)) := by sorry
 
-theorem firewall_param_indep_cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}
+theorem bp_param_indep_cannot_entail {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : V → Prop} {d : D} {v : V} (holds : law d v)
     {v₀ : V} (fails : ¬ Target v₀) : ¬ (∀ d' v', law d' v' → Target v') := by sorry
 
-theorem firewall_param_indep_cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
+theorem bp_param_indep_cannot_entail_dep {D : Type u} {V : Type v} {law : D → V → Prop}
     (ind : ParamIndep law) {Target : D → V → Prop} {d : D} {v : V} (holds : law d v)
     {v₀ : V} (fails : ¬ Target d v₀) : ¬ (∀ d' v', law d' v' → Target d' v') := by sorry
 

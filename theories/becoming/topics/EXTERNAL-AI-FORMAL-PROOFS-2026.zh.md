@@ -70,7 +70,7 @@
      - **`P2`：** `p2_gfp_step_viability`、`p2_cyclic_scale_pair_dissipative_invariant`、`p2_absorbing_radius_transfer`
      - **`P3`：** `p3_total_refutes_crossed_relations`、`p3_monotone_scalar_collapse`
      - **`P4`：** `p4_gap_unsaid`、`p4_unfolds_never_returns`
-     - **`验 ⊭` 与 `独 ⊭`：** `firewall_verify_sound_prefix_monitor_passes_bad`、`firewall_verify_agree_refutes_exact_classifier`、`firewall_param_indep_cannot_entail`、`firewall_param_indep_cannot_entail_dep`。
+     - **`验 ⊭` 与 `独 ⊭`：** `bp_finite_prefix_sound_monitor_passes_bad`、`bp_finite_prefix_agree_refutes_exact_classifier`、`bp_param_indep_cannot_entail`、`bp_param_indep_cannot_entail_dep`。
 
 ---
 
@@ -81,5 +81,5 @@
 | **`理 ⊢`（本地 `0`-公理核）** | `becoming-palomar-facade/` 直接基于 `Becoming.*` 证成四母柱（`P1–P4`）与双不推边界的 `14` 条 `BecomingPalomar.*` 定理（`#print axioms = []`）。 | [`becoming-palomar-facade/`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/README.md)、[`Challenge.lean.template`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/Challenge.lean.template)、[`BecomingPalomarFacade.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming-palomar-facade/BecomingPalomarFacade.lean) |
 | **外部机器核验（`external_machine_checked_pending_human_peer_review`）** | 原样采编并带固定 commit SHA、`Apache-2.0` 许可与 SHA-256 `PROVENANCE.json` 的外部文本文件（`48` 动力学 + `42` 复杂度/量子 + `14` 方法论文件）。 | [`openai-math-dynamics/`](../../../sources/ai-formal-proofs-2026/openai-math-dynamics/ANALYSIS.md)、[`complexity-and-quantum/`](../../../sources/ai-formal-proofs-2026/complexity-and-quantum/ANALYSIS.md)、[`palomar-and-ym-methodology/`](../../../sources/ai-formal-proofs-2026/palomar-and-ym-methodology/ANALYSIS.md) |
 | **`验 ⊭`（模型–世界边界）** | 内核类型检查永不认证现实前提成立或自然语言无歧义对齐；`openai/math` `"enable_nanoda": false` 与 Lean–预印本落差（`149`、`152`、`363`、`222`、`272`、`274`）均显式标明。 | [`COMPLEXITY-BOUNDARY-CHARTER.md`](COMPLEXITY-BOUNDARY-CHARTER.md)、[`PROVENANCE-AND-PALOMAR-PROTOCOL.md`](PROVENANCE-AND-PALOMAR-PROTOCOL.md) |
-| **`独 ⊭`（律义不推边界）** | 通过 `firewall_param_indep_cannot_entail`、`firewall_param_indep_cannot_entail_dep` 与对外部定理的零规范推论保持严格隔离。 | [`THEWAY.md`](../../../THEWAY.md) |
+| **`独 ⊭`（律义不推边界）** | 通过 `bp_param_indep_cannot_entail`、`bp_param_indep_cannot_entail_dep` 与对外部定理的零规范推论保持严格隔离。 | [`THEWAY.md`](../../../THEWAY.md) |
 | **`公 ⇄` 与 `unmapped_yet`** | 外部定理与 `P1–P4`、六墙滤网、`QuantumOperatorLayer`、`OperationalSpace`、`GrokkingScaling` 的逐项对表；尚未形式化适配器（`149`→`Viability`、`140`→`OrderedScale`、`222` 阻塞指数）记为 `unmapped_yet`。 | [`PROVENANCE-AND-PALOMAR-PROTOCOL.md`](PROVENANCE-AND-PALOMAR-PROTOCOL.md) |

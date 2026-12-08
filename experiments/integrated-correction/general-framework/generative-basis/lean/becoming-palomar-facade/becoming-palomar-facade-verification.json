@@ -13,19 +13,19 @@
   "modules": {
     "BecomingPalomarFacade": {
       "authored": {
-        "BecomingPalomar.firewall_param_indep_cannot_entail": {
+        "BecomingPalomar.bp_finite_prefix_agree_refutes_exact_classifier": {
           "axioms": [],
           "kind": "theorem"
         },
-        "BecomingPalomar.firewall_param_indep_cannot_entail_dep": {
+        "BecomingPalomar.bp_finite_prefix_sound_monitor_passes_bad": {
           "axioms": [],
           "kind": "theorem"
         },
-        "BecomingPalomar.firewall_verify_agree_refutes_exact_classifier": {
+        "BecomingPalomar.bp_param_indep_cannot_entail": {
           "axioms": [],
           "kind": "theorem"
         },
-        "BecomingPalomar.firewall_verify_sound_prefix_monitor_passes_bad": {
+        "BecomingPalomar.bp_param_indep_cannot_entail_dep": {
           "axioms": [],
           "kind": "theorem"
         },
@@ -82,7 +82,7 @@
         "Becoming.Kernel.Diagonal",
         "Becoming.FinitePrefixFirewall"
       ],
-      "sha256": "5be58d78be81dcf68a0f0fb6528006c3a637aa958c280004a9a581076a98e28a",
+      "sha256": "bf6699e35bc2a9b33bcae3dd451c643d358db2bcc47543f7ca3342ea76923109",
       "union_axioms": []
     }
   },
@@ -94,7 +94,7 @@
     "BecomingPalomarFacade": "becoming-palomar-facade/BecomingPalomarFacade.lean"
   },
   "source_sha256": {
-    "BecomingPalomarFacade": "5be58d78be81dcf68a0f0fb6528006c3a637aa958c280004a9a581076a98e28a"
+    "BecomingPalomarFacade": "bf6699e35bc2a9b33bcae3dd451c643d358db2bcc47543f7ca3342ea76923109"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -111,7 +111,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T193130.423279Z",
+  "utc": "20261208T201941.301995Z",
   "zero_axiom_modules": [
     "BecomingPalomarFacade"
   ]
