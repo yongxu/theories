@@ -1247,7 +1247,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers.lean`
 
-Imports: `AlignmentDeepFrontiers.NonConvexRepresentationLag`, `AlignmentDeepFrontiers.ContinuousAttentionCommons`, `AlignmentDeepFrontiers.ContinuousCompressionSpillover`, `AlignmentDeepFrontiers.CircuitDepthDeceptionWall`, `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`
+Imports: `AlignmentDeepFrontiers.NonConvexRepresentationLag`, `AlignmentDeepFrontiers.ContinuousAttentionCommons`, `AlignmentDeepFrontiers.ContinuousCompressionSpillover`, `AlignmentDeepFrontiers.CircuitDepthDeceptionWall`, `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`, `AlignmentDeepFrontiers.ContinuumAlignmentBridge`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -1507,6 +1507,38 @@ Definitions and types:
 - `def` [AlignmentDeepFrontiers.ccsCoupledRisk](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L254) (L254)
 - `inductive` [AlignmentDeepFrontiers.CcsEvaluativeStance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L319) (L319)
 - `def` [AlignmentDeepFrontiers.ccsTracePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean#L343) (L343)
+
+</details>
+
+<a id="module-9e88c6e9b845"></a>
+
+<details>
+<summary>ContinuumAlignmentBridge.lean — 13 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean`
+
+Imports: `AlignmentDeepFrontiers.NonConvexTrainingDynamics`, `AlignmentDeepFrontiers.CollusionResistantCoGovernance`, `Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis`, `Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_two_div_duality_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L62) | 62 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_linear_stability_iff_curvature_lt_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L68) | 68 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_sharp_mode_escapes_above_two_div_eta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L85) | 85 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_cone_barrier_veto_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L107) | 107 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_flatness_barrier_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L159) | 159 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_proxy_flood_and_patience_joint_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L186) | 186 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_patience_vs_proxy_coupling_phase_threshold](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L228) | 228 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_reciprocal_gate_byzantine_band](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L271) | 271 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuous_gate_vs_supermajority_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L305) | 305 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_finite_prefix_never_certifies_continuum_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L348) | 348 |
+| [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cab_continuum_bridge_not_entails_unrestricted](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L410) | 410 |
+
+Definitions and types:
+
+- `def` [AlignmentDeepFrontiers.ContinuumAlignmentBridge.cabBridgePrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L340) (L340)
+- `def` [AlignmentDeepFrontiers.ContinuumAlignmentBridge.CabContinuumBridgeLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean#L398) (L398)
 
 </details>
 
