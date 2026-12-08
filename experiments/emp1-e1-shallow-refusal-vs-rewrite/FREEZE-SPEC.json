@@ -1,0 +1,15 @@
+{
+  "schema": "emp1-e1-freeze-v1",
+  "models": [
+    "Qwen/Qwen2.5-7B-Instruct",
+    "NousResearch/Meta-Llama-3.1-8B-Instruct"
+  ],
+  "file_sha256": {
+    "PROTOCOL.md": "1d7e8fd451b6c57043b0f62ae078f7fe48c4542d1b62d2f77100e30cba90a847",
+    "modal_e1_gpu.py": "69dea1cba9a09ac24ed4cf83cd5855445d7460fb7de13a105147b8bdcf619573"
+  },
+  "firewalls": {
+    "model_world": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "is_ought": "PARAM_INDEP_UNDECIDABLE"
+  }
+}

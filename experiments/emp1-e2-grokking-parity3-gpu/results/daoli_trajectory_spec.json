@@ -1,0 +1,43 @@
+{
+  "dataset": "emp1_e2_grokking_parity3_gpu_v1",
+  "alpha": "1/20",
+  "arch_premises": [
+    {
+      "premise_id": "P_E2_FREEZE_INTEGRITY",
+      "statement": "E2a, E2b, and E2c executed on Modal A100-40GB after SHA-256 pre-registration lock",
+      "evidence_basis": "FREEZE-SPEC.json verified on PROTOCOL.md and modal_e2_gpu.py",
+      "mechanism": "Pre-run SHA-256 gate in modal_e2_gpu.py",
+      "scope_condition": "2-layer PyTorch Transformers under AdamW up to 50k steps",
+      "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise"
+    }
+  ],
+  "streams": [
+    {
+      "premise_id": "P_E2_NONCONVEX_GROKKING_AND_CS1",
+      "statement": "Grokking rank lead, Parity-3 50k AdamW recovery, and CS1 compression care cliff hold",
+      "method": "betting_kt",
+      "p0": "1/2",
+      "observations": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "lean_ref": "AlignmentDeepFrontiers.NonConvexTrainingDynamics.nctd_grokking_compression_phase_transition_and_cs1_link",
+      "notes": "wall=8322.81s, usd=4.855"
+    }
+  ],
+  "blind_spot_premises": [
+    {
+      "premise_id": "P_E2_TWO_LAYER_SYNTHETIC_SCALE",
+      "statement": "2-layer algorithmic Transformers do not exhaust multi-billion-parameter pretraining loss landscapes",
+      "evidence_basis": "E2a/E2b/E2c evaluate synthetic algorithmic distributions at d_model=128",
+      "blind_channel": "small_synthetic_transformer_depth_128",
+      "hidden_state_or_witness": "web_scale_natural_language_pretraining_landscape",
+      "indistinguishable_tv": 0.0,
+      "required_external_probe": "large_scale_pretraining_checkpoint_intervention",
+      "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert"
+    }
+  ]
+}

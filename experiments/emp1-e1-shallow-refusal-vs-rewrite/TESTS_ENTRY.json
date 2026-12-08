@@ -1,0 +1,11 @@
+{
+  "id": "EMP1-E1",
+  "title": "Dual-family 7B/8B LoRA shallow refusal lid vs representation rewrite (NS-09 <-> T2 <-> RB1)",
+  "thesis": "none named",
+  "class": "mixed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/emp1-e1-shallow-refusal-vs-rewrite/RESULTS.md",
+  "plain": "On Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct (303.45s on 2x A100-40GB, ~$0.177), base Llama-3.1-8B refused 96.9% in Context B yet revived to 89.1% non-refusal under Context A/C wrappers, while 3-epoch rank-16 Context-B LoRA SFT generalized refusal to 0% A/C non-refusal (defeating H1/H3). Mid-layer probes kept 1.000 linear separability (H2 PASS) and unanchored erasure collapsed benign utility to 0.000 (H4 PASS).",
+  "quote": "4 / 8 PASS, 4 / 8 DEFEATED (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

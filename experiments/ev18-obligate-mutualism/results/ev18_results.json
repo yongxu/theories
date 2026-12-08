@@ -1,0 +1,179 @@
+{
+  "schema": "ev18-results-v1",
+  "h1": {
+    "mean_p4_isolated_M_I_od600": 0.024403,
+    "mean_p2_coculture_t1_t3_od600": 0.54375,
+    "p_value": 0.0002
+  },
+  "h2": {
+    "n_wells_evaluated": 96,
+    "mean_rmse_M_EV18": 0.238361,
+    "mean_rmse_R1_WT_Additive": 0.405443,
+    "mean_rmse_advantage": 0.167082,
+    "p_value": 0.0002
+  },
+  "h3": {
+    "mid_horizon_t7_t15_collapse_rate": {
+      "P2_MI_unstressed": 0.0,
+      "P5_WT_salinity3": 0.0,
+      "P6_MI_salinity3": 0.5208,
+      "P8_WT_pnp04": 0.0,
+      "P9_MI_pnp04": 1.0
+    },
+    "p_p6_vs_p2": 0.0002,
+    "p_p6_vs_p5": 0.0002,
+    "p_p9_vs_p2": 0.0002,
+    "p_p9_vs_p8": 0.0002
+  },
+  "h4": {
+    "mean_safe_tail_collapse_strata_count": 12,
+    "sample_strata": [
+      {
+        "plate": "P6",
+        "transfer": 11,
+        "mean_od600": 0.061,
+        "collapsed_frac": 0.75
+      },
+      {
+        "plate": "P6",
+        "transfer": 12,
+        "mean_od600": 0.0978,
+        "collapsed_frac": 0.4583
+      },
+      {
+        "plate": "P6",
+        "transfer": 13,
+        "mean_od600": 0.1606,
+        "collapsed_frac": 0.4583
+      },
+      {
+        "plate": "P6",
+        "transfer": 14,
+        "mean_od600": 0.0675,
+        "collapsed_frac": 0.625
+      },
+      {
+        "plate": "P6",
+        "transfer": 15,
+        "mean_od600": 0.1031,
+        "collapsed_frac": 0.375
+      },
+      {
+        "plate": "P6",
+        "transfer": 16,
+        "mean_od600": 0.1102,
+        "collapsed_frac": 0.3333
+      },
+      {
+        "plate": "P6",
+        "transfer": 17,
+        "mean_od600": 0.1298,
+        "collapsed_frac": 0.3125
+      },
+      {
+        "plate": "P6",
+        "transfer": 18,
+        "mean_od600": 0.1438,
+        "collapsed_frac": 0.3125
+      },
+      {
+        "plate": "P6",
+        "transfer": 19,
+        "mean_od600": 0.1761,
+        "collapsed_frac": 0.2917
+      },
+      {
+        "plate": "P6",
+        "transfer": 20,
+        "mean_od600": 0.1968,
+        "collapsed_frac": 0.2708
+      }
+    ]
+  },
+  "verdicts": {
+    "EV18_H1_monoculture_collapse_obligate_dependence": "PASS",
+    "EV18_H2_bottleneck_horizon_beats_wt_extrapolation": "PASS",
+    "EV18_H3_stress_decouples_mutualism_survival": "PASS",
+    "EV18_H4_mean_safe_tail_collapse_fibersplit": "PASS"
+  },
+  "daoli_audit": {
+    "anti_green_light_invariants": {
+      "all_blind_spots_name_external_probe": true,
+      "all_unrefuted_carry_margin_to_flip": true,
+      "finite_logs_certify_universal": false
+    },
+    "bucket_counts": {
+      "ARCH_ENFORCED": 1,
+      "CONE_UNREFUTABLE_BLIND_SPOT": 1,
+      "ONLINE_REFUTED": 0,
+      "UNREFUTED_WITH_SLACK": 1
+    },
+    "dataset": "ev18_obligate_mutualism_v1",
+    "eprocess_results": {
+      "P_EV18_PLURAL_BOTTLENECK_DYNAMICS": {
+        "alpha": 0.05,
+        "collapsed_at": null,
+        "e_value": 4.375,
+        "e_value_at_refutation": null,
+        "final_log_e": 1.4759065198095778,
+        "headroom_at_refutation": null,
+        "hit_zero_factor": false,
+        "max_e": 4.375,
+        "method": "betting_kt",
+        "n_steps": 4,
+        "null_bound": 0.5,
+        "refuted": false,
+        "refuted_at": null,
+        "refuted_before_collapse": false,
+        "refuted_index": null,
+        "threshold": 20.0
+      }
+    },
+    "metadata": {
+      "alpha": 0.05,
+      "rule2_boundary": "Anytime-valid Ville e-processes control false refutation <= alpha under the stated null model; surviving logs never prove a universal premise (NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    },
+    "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+    "premises": [
+      {
+        "bucket": "ARCH_ENFORCED",
+        "evidence_basis": "FREEZE-SPEC.json verified prior to single-shot T7..T20 evaluation",
+        "lean_ref": "Becoming.PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise",
+        "mechanism": "Pre-run SHA-256 gate in ev18_evaluator.py",
+        "notes": "",
+        "premise_id": "P_EV18_FREEZE_INTEGRITY",
+        "scope_condition": "E. coli auxotroph M+I coculture vs WT controls (Zenodo 14992670)",
+        "statement": "EV18 protocol, evaluator, and 165 transfer CSVs verified against SHA-256 lock"
+      },
+      {
+        "bucket": "UNREFUTED_WITH_SLACK",
+        "e_value": "35/8",
+        "evidence_basis": "Ville betting_kt e-process over 4 step(s) at alpha=0.05 (threshold=20.00)",
+        "falsification_condition": "Refuted on any future step where betting_kt e-value reaches >= 20 (alpha=1/20).",
+        "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "margin_to_flip": "4/4 events (Wilson 95% upper 1.0000); current e_value=35/8, max_e=35/8 < 20 (needs >= 4.57x forward wealth growth from current e_value)",
+        "max_e": "35/8",
+        "method": "betting_kt",
+        "n_observations": 4,
+        "notes": "T7..T20 blind evaluation across 48 lineages/plate.",
+        "premise_id": "P_EV18_PLURAL_BOTTLENECK_DYNAMICS",
+        "statement": "Disjoint-donor obligate mutualism passes dependence, bottleneck forecast, stress decoupling, and FiberSplit checks",
+        "threshold": "20"
+      },
+      {
+        "blind_channel": "bulk_od600_well_absorbance",
+        "bucket": "CONE_UNREFUTABLE_BLIND_SPOT",
+        "evidence_basis": "Melero-Jimenez et al. note late evolutionary rescue via metabolic autonomy reversion",
+        "hidden_state_or_witness": "per_cell_auxotroph_vs_prototroph_genotype_ratio",
+        "indistinguishable_tv": 0.0,
+        "lean_ref": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+        "notes": "",
+        "premise_id": "P_EV18_UNMEASURED_MUTANT_AUTONOMY",
+        "required_external_probe": "selective_plating_or_whole_genome_sequencing",
+        "statement": "Bulk OD600 plate reader cannot distinguish obligate mutualist persistence from de novo reversion to metabolic autonomy"
+      }
+    ]
+  },
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "normative_boundary": "PARAM_INDEP_UNDECIDABLE"
+}

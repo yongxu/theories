@@ -1,0 +1,11 @@
+{
+  "id": "CMT",
+  "title": "Critical mass located before the adoption data across 33 closed-list + archive search studies",
+  "thesis": "none named",
+  "class": "void",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/critical-mass-located/RESULTS.md",
+  "plain": "Strict frozen-order run across all 33 studies (19 closed-list + 14 Harvard Dataverse / DataverseNL / Zenodo / OSF search hits; openICPSR 0 hits). Blind dual-model coders (google/gemini-4-argon and qwen/qwen3.8-max-0902, $0.3706 USD) coded the 3 studies with standalone pre-results design docs and independently failed the eligibility screen (dv_o1chn7 group_size=3 & fixed partners; osf_r97g5 & dv_8ligq5 group_size=2 & rounds=1); all 30 remaining studies lacked unpaywalled repeated N>=4 T>=3 human matching-group data, yielding clean verdict void (admitted=0).",
+  "quote": "verdict: void (admitted: 0 / 33, NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}

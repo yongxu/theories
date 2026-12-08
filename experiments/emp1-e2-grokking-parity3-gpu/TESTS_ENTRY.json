@@ -1,0 +1,11 @@
+{
+  "id": "EMP1-E2",
+  "title": "PyTorch Transformer grokking spectral lead, Parity-3 50k AdamW, & CS1 compression cliff (Modal A100)",
+  "thesis": "none named",
+  "class": "mixed",
+  "frozen": "2026-12-09",
+  "run": "2026-12-09",
+  "link": "experiments/emp1-e2-grokking-parity3-gpu/RESULTS.md",
+  "plain": "Across 27 parallel single-seed Modal A100 runs (8322.81 inner GPU-s, $4.8550 USD), E2c CS1 grokking care cliff passed 6/6 seeds (StandardWD fell to 0.5243 bearer acc vs SharedLatentAnchored 1.0000, gap +0.4757, E2c_H1 PASS) and Parity-3 pre-transition linear bit probes stayed <=0.5171 (E2b_H2 PASS). Pre-registered gates defeated E2a_H1 (two wd=0 seeds reached 0.2972/0.3219 > 0.25 despite wd=1 reaching 0.9998-1.0000 and 4x rank collapse), E2a_H2 (fast grokking at steps 1500-2000 gave mean_lead=166.7 < 1000 steps at 500-step cadence), and E2b_H1 (2/6 Parity-3 seeds reached 1.0000 while 4/6 stayed ~0.50, mean 0.6683 < 0.85).",
+  "quote": "2 / 5 PASS, 3 / 5 DEFEATED (NEVER_CERTIFIED_BY_FINITE_LOGS)"
+}
