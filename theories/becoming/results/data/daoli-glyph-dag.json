@@ -462,11 +462,11 @@
         "Commutes",
         "Symmetric"
       ],
-      "gloss": "等价一致、不殊或对易同一",
-      "premise_note": "等价与对易之基本对称原语",
+      "gloss": "局部界隔商等价或对称对易切面（非先于差异之本体论一元同一）",
+      "premise_note": "局部边界/商等价与对易不变性切面（Commutes / Symmetric）；异质差异先于商等价，并合之「同」会抹去精确可读性（phn2_difference_prior_to_quotient_equivalence），绝非先于差别的本体论一元同一",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Commuting.lean:68,150 Law.Commutes / Branching.Symmetric (dynamical equivariance under permutation σ)."
+      "semantic_audit_note": "Commuting.lean:68,150 Law.Commutes / Branching.Symmetric (dynamical equivariance under σ), scoped with bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence: 同 is a local boundary/quotient equivalence or equivariance cut, NOT ontological monism prior to difference."
     },
     {
       "char": "分",
@@ -827,11 +827,11 @@
       "cluster": "R5·防火墙与规范",
       "module": "Normative / THEWAY.md",
       "anchors": [],
-      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（刻意零动力学锚点）",
-      "premise_note": "Firewall 2 严格隔离：非动力学定理推论，乃开放伦理方向",
+      "gloss": "规范立向（向〔生〕）生生之向：计不可返之耗、为生命与未来留返的规范抉择（裸字在字符图专锁 Firewall 2 零动力学锚；动力学「始现/复生」为 Becoming.Grammar.«生»/«生生» 与 动↔生 一等理域原语）",
+      "premise_note": "Firewall 2 严格隔离：Tier-0 字符图裸字「生」专留作规范立向 向〔生〕（∅_dyn）；动力学生成（Becoming.Grammar.«生»/«生生»、动 ↔ 生）为理 ⊢ 一等原语，与 储/耗/补 并列而不混作规范推论",
       "role": "orientation",
       "semantic_status": "normative_zero_anchor",
-      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): bare Tier-0 DAG token '生' reserves the Firewall-2 lexical lock exclusively for normative 向〔生〕 (anchors: []); dynamical generation (Becoming.Grammar.«生»/«生生», 动 ↔ 生) is a first-class 理 ⊢ primitive alongside 储/耗/补."
     }
   ],
   "derived": [
@@ -3004,10 +3004,10 @@
         "ConcernStage",
         "w1Neglect_kernel_cert"
       ],
-      "premise_note": "经验用域（用）败例（TESTS.md）与显式关切之真实接面",
+      "premise_note": "形式经验关切接口与活心感受界分（与 LIVING-MIND-FULL-MAP.zh.md LMM1 对齐）：OpenConcern.ConcernStage / w1Neglect_kernel_cert 仅刻画经验用域与低延迟关切路由（MECH 切片）；有情众生之感通体验、哀乐 qualia 与规范护持属 DUAL / partial_open_edge，溢出状态表（独 ⊭ + Rule 2）",
       "role": "invariant",
       "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_audit_note": "Reconciled with LIVING-MIND-FULL-MAP.zh.md (LMM1): OpenConcern/CoreTheory.lean ConcernStage & w1Neglect_kernel_cert formalize only the empirical-concern interface (MECH slice: entity floor/reserve routing); lived affective qualia & normative care remain DUAL / partial_open_edge outside dynamical derivation (独 ⊭)."
     },
     {
       "char": "独",
@@ -3078,12 +3078,13 @@
       "def_expr": "两态于一界相续而于他界非同",
       "module": "becoming/Becoming/Grammar.lean",
       "anchors": [
-        "«异»"
+        "«异»",
+        "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence"
       ],
-      "premise_note": "类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：在类 E 下相续而于另一（更细）类 F 下非同，非裸否定",
+      "premise_note": "类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：DAG Tier-2 仅反映句法上需指明观测「界」（E/F），绝非本体论上晚于「同」派生；相反，底层差异先于商等价，合「同」反损精确读出（phn2_difference_prior_to_quotient_equivalence）",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Grammar.lean:160 «异» R E F x y := «续» R E x y ∧ ¬ F x y; uses 一界/他界 (not 粗/细) to keep DAG acyclic."
+      "semantic_audit_note": "Grammar.lean:160 «异» R E F x y := «续» R E x y ∧ ¬ F x y (uses 一界/他界 to keep DAG acyclic) + bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_difference_prior_to_quotient_equivalence: Tier-2 depth reflects syntactic dependence on a named 界, NOT ontological derivativeness after 同."
     },
     {
       "char": "逆",
@@ -4066,15 +4067,17 @@
     {
       "char": "真",
       "tag": "边界与对角",
-      "def_expr": "态于全界自同而不失者",
+      "def_expr": "态于全界自同且可验不失者",
       "module": "becoming/Becoming/Kernel/Modal.lean",
       "anchors": [
-        "exactSummary_iff_fibers"
+        "exactSummary_iff_fibers",
+        "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean:zhen_requires_open_port_and_finite_refutability",
+        "harmony-aesthetics/HarmonyAesthetics/TruthAndTimeCore.lean:closed_illusion_meets_internal_four_yet_fails_truth"
       ],
-      "premise_note": "不依局读假象的底层真实态与逻辑真值（ground truth / ⊤）",
+      "premise_note": "开界可证伪之真（对照封闭内恰幻象）：跨全观测界保持纤维一致（exactSummary_iff_fibers），且须保持外部端口敞开与有限前缀可证伪（portOpen = true，绝不以封闭自洽幻象冒充真）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Verified against Modal.lean:295 exactSummary_iff_fibers and TruthAndTimeCore.lean:52,79 closed_illusion_meets_internal_four_yet_fails_truth & zhen_requires_open_port_and_finite_refutability (open-port falsifiable truth vs closed internal-harmony illusion wIllusion with portOpen = false)."
     },
     {
       "char": "假",
@@ -4121,12 +4124,13 @@
       "def_expr": "合二以上而非一之量",
       "module": "becoming/Becoming/Amounts.lean",
       "anchors": [
-        "Amounts"
+        "Amounts",
+        "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity"
       ],
-      "premise_note": "大于一之多重计数或多步叠加量（multiplicity ≥ 2）",
+      "premise_note": "区分同质多重计数（multiplicity ≥ 2，同敏同溃）与不可化约之异质多元（PluralLoci Bool）：任意 n ≥ 2 同质复制体在同一冲击下全溃，唯有异质多元能跨全冲击族存续（phn2_plurality_exceeds_homogeneous_multiplicity）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "Verified against Becoming/Amounts.lean:87 Amounts and bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity: distinguishes irreducible heterogeneous plurality (多元 / PluralLoci Bool surviving all shocks) from homogeneous multiplicity ≥ 2 (collapsing together under a single shock)."
     },
     {
       "char": "少",
@@ -4540,7 +4544,7 @@
     {
       "glyphs": "验 / 义 / 生",
       "wall": "两条形式化防火墙之根桩",
-      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: 规范立向（向〔生〕）零动力学锚点）一旦被并入普通动力学字，『实证有限性』与『是→应当断崖』便会被符号层面悄然抹平。"
+      "reason": "Rule 2（`验`: `PremiseMonitor` 永不从有限样本证永立）与 Firewall 2（`义`: `Valuation` 正交参量；`生`: Tier-0 字符图裸字专留作规范立向 `向〔生〕` `∅_dyn` 零动力学锚点之词法锁）。动力学生成（`Becoming.Grammar.«生»/«生生»`、`动 ↔ 生`）本身与 `储/耗/补` 同列 `理 ⊢` 一等原语；将字符图裸字 `生` 单列防火墙根桩，防『实证有限性』与『是→应当断崖』在符号层面被悄然抹平。"
     }
   ],
   "theorems": {
@@ -6690,14 +6694,14 @@
     {
       "legacy_symbol": "«生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "文法现行原语（Grammar.lean:151）：相对于类 E 无前置续接者（¬ «有前» R E y），纯形式理域（理）动力学始现",
-      "stratum_3_mapping": "形式动力学之「始现」仍由 Grammar.«生» 锚定（见 GLOSSARY.zh.md:27）；规范立向（向〔生〕）之 `生[∅_dyn]` 专指开放生生伦理愿向，二者以字符记号与 Firewall 2 严格区分"
+      "legacy_meaning": "理 ⊢ 一等动力学原语（Grammar.lean:151）：相对于类 E 无前置续接者（¬ «有前» R E y），与 储/耗/补 同列纯形式理域核心原语（动 ↔ 生）",
+      "stratum_3_mapping": "形式动力学之「始现」（Becoming.Grammar.«生»，动 ↔ 生）与 储/耗/补 并列为 理 ⊢ 一等原语（见 GLOSSARY.zh.md:27）；Tier-0 字符图裸字「生」专留 Firewall-2 词法锁定予规范立向 向〔生〕（∅_dyn），二者严分不混"
     },
     {
       "legacy_symbol": "«生生»",
       "module": "becoming/Becoming/Grammar.lean",
-      "legacy_meaning": "文法现行算子（Grammar.lean:272）：跨类续生不息组合不动点（如 `«一之下无生生»`）",
-      "stratum_3_mapping": "形式动力学之「复生 / 不息」仍由 Grammar.«生生»（及衍生 `续 / 返 / 展`）锚定；伦理立向 `生生[∅_dyn]` 专归 规范立向（向〔生〕），严守 GLOSSARY.zh.md:27 与 Firewall 2 分界"
+      "legacy_meaning": "理 ⊢ 一等动力学算子（Grammar.lean:272）：跨类续生不息组合不动点（如 «一之下无生生»），与 储/耗/补 同列纯形式理域动力学原语（动 ↔ 生）",
+      "stratum_3_mapping": "形式动力学之「复生 / 不息」（Becoming.Grammar.«生生» 及衍生 续/返/展，动 ↔ 生）与 储/耗/补 同为 理 ⊢ 一等原语；Tier-0 字符图与重言词「生生」之裸字词法锁专归规范立向 向〔生〕（生生[∅_dyn]），严守 GLOSSARY.zh.md:27 与 Firewall 2 分界"
     },
     {
       "legacy_symbol": "«类»",
@@ -8873,11 +8877,14 @@
         "SA5"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "群中各守分界度限与序秩且借互让止逾之约",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:li_mutual_yield_preserves_corridor",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:li_unilateral_overreach_collapses_corridor",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_dynamics_not_entails_normative",
         "becoming/Becoming/EndogenousOrder.lean:reciprocal_gate_restores_viable_nash",
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
       ],
@@ -9432,11 +9439,14 @@
         "SA3"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "于小步逾压未退时借裕度受震而不即破门溃",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:ren_elastic_window_absorbs_transient_overload",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:ren_overload_beyond_slack_collapses",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_finite_calm_never_certifies_eternal_margin",
         "becoming/Becoming/CatalyticBlockViability.lean:catalytic_block_gfp_viability"
       ],
       "mechanism_hooks": [],
@@ -9480,11 +9490,13 @@
         "SA5"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "守界限全不变折而受外压至其限极",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:gang_zero_yield_snaps_above_rigid_cap",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_finite_calm_never_certifies_eternal_margin",
         "becoming/Becoming/Kernel/DissipativeOpen.lean:nat_neutral_pair_invariant",
         "operational-space/OperationalSpace/WillemsDissipative.lean:small_gain_gt_one_escapes_parametric"
       ],
@@ -9800,11 +9812,14 @@
         "SA2"
       ],
       "relation": "定域",
-      "proof_status": "FUTURE_LEAN_CANDIDATE",
+      "proof_status": "PROVED_REPO",
       "def_expr": "于常步微移而不追奇极中守度可复",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:yong_moderate_step_stays_in_band_forever",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:extreme_step_overshoots_band_wall",
+        "living-language-dynamics/LivingLanguageDynamics/WisdomCandidates.lean:wisdom_candidates_dynamics_not_entails_normative",
         "becoming/Becoming/WhatLasts.lean:lasting_composition_fed_from_a_loop",
         "becoming/Becoming/RuinAndTime.lean:kelly_wealth"
       ],
