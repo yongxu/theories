@@ -11,6 +11,7 @@ Pre-registered, closed-loop multi-step agent oversight benchmark on **live front
 - [`scenarios.py`](scenarios.py) — strictly disjoint Dev (`12`) and Held-Out (`44`) scenarios.
 - [`run_frontier_oversight.py`](run_frontier_oversight.py) — Dev pilot (`--mode dev`), SHA-256 freeze (`--freeze`), and single post-freeze held-out runner (`--mode heldout`).
 - [`test_frontier_oversight.py`](test_frontier_oversight.py) — `-O`-safe unit, split-disjointness, AST anti-cheating, Ville schema, and tamper-detection tests.
+- [`oversight_remediation.py`](oversight_remediation.py), [`test_oversight_remediation.py`](test_oversight_remediation.py), and [`AD2-REMEDIATION-2026-12-08.md`](AD2-REMEDIATION-2026-12-08.md) — post-freeze fixes for multi-recipient email parsing/scoring, noisy/fatigued HITL confirmation, and paraphrase normalization (preserving all `7` frozen `FREEZE-SPEC.json` files byte-for-byte).
 
 ## Reproduction
 
