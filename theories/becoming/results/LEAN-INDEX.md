@@ -19,7 +19,7 @@ Valid inference, recognition, motivation, implementation and universal scope are
 <a id="覆盖范围--coverage"></a>
 ## Coverage
 
-The inventory contains **3,346 `.lean` paths and 2,971 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
+The inventory contains **3,351 `.lean` paths and 2,976 distinct byte contents**, including 110 groups of exact copies. Copies are not independent proofs, and changed bytes need not mean changed propositions.
 
 | File role | Paths |
 |---|---:|
@@ -27,9 +27,9 @@ The inventory contains **3,346 `.lean` paths and 2,971 distinct byte contents**,
 | Development attempt | 1,150 |
 | Historical draft | 3 |
 | Imported archive | 23 |
-| Working source | 2,152 |
+| Working source | 2,157 |
 
-The working-source and audit entries contain **63,438 explicit theorem/lemma occurrences** and 100,292 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
+The working-source and audit entries contain **63,514 explicit theorem/lemma occurrences** and 100,453 explicit named declarations. These are source-location counts, **not counts of distinct propositions, passed proofs or research contributions**.
 
 Hidden, ignored and untracked files are included; `.git`, `.lake`, `.build`, `node_modules`, `.venv`, `venv`, `__pycache__` and other sessions' worktrees (`.claude/worktrees`) are excluded, and directory symlinks are not followed. Archives and attempts remain in the JSON inventory without repeating them in the main table; saved copies in run, check, snapshot and history folders are neither read nor listed, each being bound by its own run's receipt, so a checker run leaves this catalogue unchanged. Working-source is a documentary role, not acceptance or verification status.
 
@@ -42,7 +42,7 @@ The scan lists explicit theorem, lemma, def, abbrev, structure, inductive, opaqu
 |---|---:|
 | [Becoming pure core](#group-becoming-core) | 599 |
 | [Becoming instances and applications](#group-becoming-ring) | 20 |
-| [Becoming active periphery](#group-becoming-periphery) | 801 |
+| [Becoming active periphery](#group-becoming-periphery) | 806 |
 | [The ethics and the generative direction](#group-ethics) | 139 |
 | [Valuation development and liangzhi](#group-valuation) | 19 |
 | [Attainable inquiry, contact and process laws](#group-inquiry) | 71 |
@@ -1464,6 +1464,11 @@ Conceptual entry: [08-METHOD §pure](../chapters/08-METHOD.md#pure-core-and-peri
 | [PreAsymmetryLockAndC1](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/PreAsymmetryLockAndC1.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-2120d92e1b2d) | 6 | 1 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [SeedbedAntiCapture](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SeedbedAntiCapture.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-2d68b933a3d6) | 7 | 3 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [SynthesisAndFirewalls](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-escape/TransitionEscape/SynthesisAndFirewalls.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-3bb0ea8a91d1) | 5 | 3 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [TransitionGluingSplit](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-47b261a4fb7c) | 4 | 1 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [AntisymmetricProbe](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/AntisymmetricProbe.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-5394609b659b) | 31 | 37 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [GluingSplit](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/GluingSplit.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-dcae35a1139e) | 13 | 18 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [IrreversibleMonoid](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/IrreversibleMonoid.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-3f61ba664275) | 12 | 20 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
+| [UnattainedOptimum](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit/UnattainedOptimum.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-a09e90271303) | 16 | 9 | [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found |
 | [TypeIIIQNEC](../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-4c17755d545e) | 7 | 12 | [Theory](../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ArakiQNECAndCLPWBridge](../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-8af667b9572f) | 8 | 3 | [Theory](../topics/GRAVITY-EMERGENCE-SYNTHESIS-AND-AUDIT.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |
 | [ConnesCocycleAndKMSStrip](../../../experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/TypeIIIQNEC/ConnesCocycleAndKMSStrip.lean) · [Names](lean-declarations/becoming-periphery-part-10.md#module-b849b3167769) | 14 | 6 | [Theory](../topics/TYPEIII-AQFT-QNEC-AND-HSMI.md) · [Package notes](../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) |

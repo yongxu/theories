@@ -11,7 +11,7 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 
 ## Becoming active periphery
 
-This group's 801 modules are listed on 10 parts of about equal size, the largest 796,873 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 806 modules are listed on 10 parts of about equal size, the largest 796,873 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
@@ -24,7 +24,7 @@ This group's 801 modules are listed on 10 parts of about equal size, the largest
 | [Part 7 of 10](../lean-declarations/becoming-periphery-part-7.md) | 98, from NeuromodulatorRouting.lean to Agnostic.lean | 1,790 |
 | [Part 8 of 10](../lean-declarations/becoming-periphery-part-8.md) | 77, from Hedge.lean to BlochBallUniqueness.lean | 2,206 |
 | [Part 9 of 10](../lean-declarations/becoming-periphery-part-9.md) | 101, from BoxworldDynamicalTriviality.lean to ComputationalAndAlignmentSpine.lean | 1,814 |
-| [Part 10 of 10](../lean-declarations/becoming-periphery-part-10.md) | 49, from QuantumFoundationsBridge.lean to PerformativeCoadaptation.lean | 1,269 |
+| [Part 10 of 10](../lean-declarations/becoming-periphery-part-10.md) | 54, from QuantumFoundationsBridge.lean to PerformativeCoadaptation.lean | 1,345 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -787,6 +787,11 @@ This group's 801 modules are listed on 10 parts of about equal size, the largest
 | <a id="module-2120d92e1b2d"></a>[PreAsymmetryLockAndC1.lean](../lean-declarations/becoming-periphery-part-10.md#module-2120d92e1b2d) | part 10 | 6 |
 | <a id="module-2d68b933a3d6"></a>[SeedbedAntiCapture.lean](../lean-declarations/becoming-periphery-part-10.md#module-2d68b933a3d6) | part 10 | 7 |
 | <a id="module-3bb0ea8a91d1"></a>[SynthesisAndFirewalls.lean](../lean-declarations/becoming-periphery-part-10.md#module-3bb0ea8a91d1) | part 10 | 5 |
+| <a id="module-47b261a4fb7c"></a>[TransitionGluingSplit.lean](../lean-declarations/becoming-periphery-part-10.md#module-47b261a4fb7c) | part 10 | 4 |
+| <a id="module-5394609b659b"></a>[AntisymmetricProbe.lean](../lean-declarations/becoming-periphery-part-10.md#module-5394609b659b) | part 10 | 31 |
+| <a id="module-dcae35a1139e"></a>[GluingSplit.lean](../lean-declarations/becoming-periphery-part-10.md#module-dcae35a1139e) | part 10 | 13 |
+| <a id="module-3f61ba664275"></a>[IrreversibleMonoid.lean](../lean-declarations/becoming-periphery-part-10.md#module-3f61ba664275) | part 10 | 12 |
+| <a id="module-a09e90271303"></a>[UnattainedOptimum.lean](../lean-declarations/becoming-periphery-part-10.md#module-a09e90271303) | part 10 | 16 |
 | <a id="module-4c17755d545e"></a>[TypeIIIQNEC.lean](../lean-declarations/becoming-periphery-part-10.md#module-4c17755d545e) | part 10 | 7 |
 | <a id="module-8af667b9572f"></a>[ArakiQNECAndCLPWBridge.lean](../lean-declarations/becoming-periphery-part-10.md#module-8af667b9572f) | part 10 | 8 |
 | <a id="module-b849b3167769"></a>[ConnesCocycleAndKMSStrip.lean](../lean-declarations/becoming-periphery-part-10.md#module-b849b3167769) | part 10 | 14 |
