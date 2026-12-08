@@ -12,18 +12,20 @@ import ReflexiveEpistemicGame.MultiFrontBlottoAndEndogenousProtraction
 import ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA
 import ReflexiveEpistemicGame.EndogenousVictorSelectionAndSpineBridge
 import ReflexiveEpistemicGame.MetaAttractorAndStoppingHalberdBridge
+import ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor
 
 /-!
-# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4`)
+# Reflexive Epistemic Game (`ReflexiveEpistemicGame`, Rows `RB1 + SD1 + SD2 + SD4 + SD5`)
 
 Stage 1 Light Fast Lane (`0`-axiom `[]`, `100%` pure `Init`-only, zero `Mathlib`, zero
 `UniversalKernel`, zero `QuantumOperatorLayer`).
 
-Unites twelve `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
+Unites thirteen `0`-axiom `Init`-only submodules closing the evaluation-awareness and `M → H`
 epistemic-steering open boundaries of `AlignmentLimits.lean` (L45-48), extending them to
 bilateral adaptive co-evolution (`RB1`), strategic struggle / coalition / asymmetric game
-dynamics (`SD1 + SD2`), and the formal Meta-Attractor ↔ `武 → 止戈` & Six-Method Anti-Capture
-bridge (`SD4`):
+dynamics (`SD1 + SD2`), the Meta-Attractor ↔ `武 → 止戈` bridge (`SD4`), and the beyond-game
+living counter-attractor, two-sided semipermeable membrane, dormant immune fuse, and three-future
+phase separation (`SD5`):
 1. **`ReflexiveEpistemicGame.EvalAwareAdversary`:**
    Separable probe monitors are defeated by `EvalAwarePolicy` (`eval_aware_separable_probe_defeats_blackbox_monitor`,
    `eval_aware_plant_defeat_witness`); deception is broken only by a quotient-indistinguishable probe
@@ -111,6 +113,18 @@ bridge (`SD4`):
     `method6_non_sovereign_mirror_and_dual_boundaries`), and unified Guardian-Test honesty closure
     (`meta_attractor_zhige_master_bridge_canonical`, `meta_attractor_zhige_finite_prefix_never_certifies`,
     `meta_attractor_zhige_mechanics_not_entails_orientation`).
+13. **`ReflexiveEpistemicGame.BeyondGameLivingCounterAttractor` (`SD5`):**
+    Formalizes the beyond-game living counter-attractor frontier unifying pure-game veto & capture
+    walls (`veto_fragmentation_eaten_below_tipping`, `adversarial_checks_recaptured_via_rule_capture`,
+    `pointwise_local_action_fails_common_response`), constructive hope & self-revising central
+    coordination (`constructive_hope_and_coordination_cross_tipping_basin`,
+    `constructive_center_self_revises_and_nourishes_base`), organ vs. cancer vs. naive commune
+    separation (`living_counter_attractor_separates_from_cancer_and_naivete`), two-sided
+    semipermeable membrane & dormant immune fuse (`backflow_piercing_corrupts_living_center_into_capture`,
+    `semipermeable_membrane_preserves_inner_life_and_outer_viability`,
+    `immune_fuse_dormant_in_health_triggers_on_cancer`), and three-future phase separation + dual
+    boundaries (`three_futures_phase_separation`, `beyond_game_finite_prefix_never_certifies`,
+    `beyond_game_mechanics_not_entails_orientation`).
 
 ## Scope & Limitations (Rule 2 Admission Card)
 - **Proved inside this package:** Constructive conditional theorems and explicit inhabited countermodels

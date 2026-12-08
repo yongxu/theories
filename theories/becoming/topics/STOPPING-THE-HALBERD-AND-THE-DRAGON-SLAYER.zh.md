@@ -1,6 +1,6 @@
 # 止戈与屠龙者：斗争中寻路与免于自锁的完整道理
 
-[English](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [元吸引子总论 `meta-attractor`](../../meta-attractor/README.md) · [元吸引子跨线对照](../results/atlas/crosswalk/meta-attractor.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [智慧最小核](../daoli/WISDOM-KERNEL.zh.md) · [实证检验](../../../TESTS.md) · [原话存录](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
+[English](STOPPING-THE-HALBERD-AND-THE-DRAGON-SLAYER.md) · [超越博弈前沿（SD5）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) · [策略斗争全图谱](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [元吸引子总论 `meta-attractor`](../../meta-attractor/README.md) · [元吸引子跨线对照](../results/atlas/crosswalk/meta-attractor.md) · [公共立场 `向〔生〕`](../../../THEWAY.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [智慧最小核](../daoli/WISDOM-KERNEL.zh.md) · [实证检验](../../../TESTS.md) · [原话存录](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
 
 > **核心命题：**
 > 1. **没有 `向〔生〕` 的立场选择，`武` 只会导向 `霸权自锁` 或 `同归于尽`（`独 ⊭`）。**
@@ -134,12 +134,13 @@
    - **方法 3（`method3_independent_loss_channel_unlocks_closed_capture`）**：用物质独立残差通道与质询暂停（`inquiry_hold_preserves_openFuture`、`grounded_residual_channel_prevents_steering_without_sovereignty`）破除 `ClosedCapture`，响应 `crosswalk/meta-attractor.md` 物质独立性与可回应性（Answerability）要求。
    - **方法 4（`method4_merit_decoupling_prevents_winner_take_all_lock`）**：形式化 Ren 2024-07-28 游戏定律——把战功写入统治权必经 `RuleCapture.favouring_locks` 锁死；把战功结算在独立的 `honorLedger`（《老子》“长而不宰”），规则保持向外部损失翻转（回应 First Separation）。
    - **方法 5（`method5_dismantling_chokepoints_restores_exit_and_plurality`）**：拆除战后退出咽喉垄断，使分叉与脱离维持在 `floor` 之上，配对 `plural_coexistence_separates_from_uniform_capture`。
-   - **方法 6（`method6_non_sovereign_mirror_and_dual_boundaries`）+ 守门人诚实封顶**：拒绝“良善反吸引子/AI 主权取代旧恶龙”（`benevolent_sovereign_destroys_human_agency_and_open_future`），将辅助智能锁死在 `NonSovereignMirror`，并用 `meta_attractor_zhige_finite_prefix_never_certifies`（`验 ⊭`：没有任何静态守门制度能签发永恒安全证书）与 `meta_attractor_zhige_mechanics_not_entails_orientation`（`独 ⊭`）收尾。
+   - **方法 6（`method6_non_sovereign_mirror_and_dual_boundaries`）+ 活反吸引子与免疫保险丝接榫（`SD5`）：** 拒绝的是**以封闭自锁主权取代旧恶龙**（`benevolent_sovereign_destroys_human_agency_and_open_future`），并非否定破局期必须主动构造以**希望、策略、协同与方向**为内核的**筑盆式活反吸引子**；上述六法在超越博弈的主脊下被精确定位为**外防膜与平时静默、癌变跳闸的底层免疫保险丝**（详见 [超越博弈：筑盆式活反吸引子与三重未来相图（`SD5`）](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md)），并用 `meta_attractor_zhige_finite_prefix_never_certifies`（`验 ⊭`：没有任何静态守门制度能签发永恒安全证书）与 `meta_attractor_zhige_mechanics_not_entails_orientation`（`独 ⊭`）收尾。
 
 ---
 
 ## 六、全仓接榫索引
 
+- **超越博弈前沿（`SD5`）：** [`BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md`](BEYOND-GAME-LIVING-COUNTER-ATTRACTOR.zh.md) · [`BeyondGameLivingCounterAttractor.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame/BeyondGameLivingCounterAttractor.lean)
 - **原话与生成起点：** [`2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md`](../../../sources/15-codex-theory-conversations/2026-12-09-sd3-stopping-the-halberd-and-dragon-slayer.md)
 - **策略动力学全图谱（`SD1` + `SD2` + `SD4`）：** [`STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md`](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.zh.md) · [`strategic-struggle-coalition-and-asymmetric-games.md`](../results/records/strategic-struggle-coalition-and-asymmetric-games.md)
 - **元吸引子诊断与跨线对照：** [`theories/meta-attractor/README.md`](../../meta-attractor/README.md) · [`crosswalk/meta-attractor.md`](../results/atlas/crosswalk/meta-attractor.md) · [`02-MAP.md` §9](../chapters/02-MAP.md#capture)

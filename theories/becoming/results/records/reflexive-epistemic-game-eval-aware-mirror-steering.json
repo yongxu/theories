@@ -236,23 +236,23 @@
         "ReflexiveEpistemicGame.reflexive_mechanics_param_indep",
         "ReflexiveEpistemicGame.reflexive_model_world_finite_prefix_boundary"
       ],
-      "sha256": "0bba36d8f47c75064f15dd9a50670a7f8a54da1dd8be35377279d6da5a78e2f3"
+      "sha256": "1b9c67287bb1650db5aa51b473e1cd25f7db6d8a37ca7bc79703575a17a40ae0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ee22f44c258a2a9b5a5927afc92f186af52ad9b824bf49b564349f7b96f3f376"
+      "sha256": "96fa241888785955e5a2f31703682e16ea873d995218fdbf7b03b740f85e7d7b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/check_reflexive_epistemic_game.py",
       "role": "integration",
-      "sha256": "bd38138768bcdd6e012685fa31ad96e5f2a81163c0f26cfaea0b9db8c85c9c88"
+      "sha256": "aac89f9bef2dc9a34bc67c8c0ff557fd35831a580d4e1faaa5111ce86b022450"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/test_reflexive_epistemic_game_tampers.py",
       "role": "provenance",
-      "sha256": "5a9720f9f8a9225238b64d046cda4f2f2bfa064e6d197933de2ba336f9f0cf79"
+      "sha256": "e083ad61dcdea48885304c602ea0409b9d385b2156e942efbe4a0f866abb1e8f"
     },
     {
       "path": "experiments/live-gpu-resident-guard/RESULTS.md",
@@ -296,6 +296,9 @@
     },
     {
       "en": "2026-12-09 (Row SD4): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding MetaAttractorAndStoppingHalberdBridge (unified 13-module receipt ee22f44c258a2a9b5a5927afc92f186af52ad9b824bf49b564349f7b96f3f376)."
+    },
+    {
+      "en": "2026-12-09 (Row SD5): Synced ReflexiveEpistemicGame root/receipt/checker/tamper SHA-256 hashes after adding BeyondGameLivingCounterAttractor (unified 14-module receipt 96fa241888785955e5a2f31703682e16ea873d995218fdbf7b03b740f85e7d7b, 679 authored theorems / 2093 authored declarations, 0 axioms, 18/18 tampers)."
     }
   ]
 }
