@@ -1,16 +1,16 @@
 # 连续与量子双极开放系统抬升（`BipolarOpenTowerContinuous`，条目 `BOT2`）
 
-[主页](../../../README.md) · [English](BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [道向](../../../THEWAY.md) · [形式核心](../KERNEL.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [术语表](../../../TERMINOLOGY.md) · [四对八字动态矩阵](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [试界场说明](../../../experiments/bipolar-open-tower-continuous-trial/README.md)
+[主页](../../../README.md) · [English](BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [道向](../../../THEWAY.md) · [形式核心](../KERNEL.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [术语表](../../../TERMINOLOGY.md) · [三层双极 × 多元谐和总纲](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.zh.md) · [试界场说明](../../../experiments/bipolar-open-tower-continuous-trial/README.md)
 
-*2026 年 12 月 7 日（`Row BOT2`）。依据 Ren 2026 年 12 月 7 日连续/量子抬升指令（[原始记录](../../../sources/15-codex-theory-conversations/2026-12-07-bot2-continuous-lift-directive.md)）。每条陈述均标明认识论地位（`理 ⊢` Lean 4 / Mathlib `Std 3` 机检定理、`验 ⊭` 模世之界、`用 ▷` 确定性试界场、`独 ⊭` 律义之界、`向〔生〕` 自主公开立场、`公 ⇄` 公共桥面）。[`THEWAY.md`](../../../THEWAY.md) 全文保持原封不动。*
+*2026 年 12 月 7–8 日（`Row BOT2`, `PHN1` 架构对齐）。依据 Ren 2026 年 12 月 7 日连续/量子抬升指令（[原始记录](../../../sources/15-codex-theory-conversations/2026-12-07-bot2-continuous-lift-directive.md)）与 12 月 8 日多元谐和校准（[`PHN1`](../../../sources/15-codex-theory-conversations/2026-12-08-phn1-plural-harmonic-yuan-ling-shen.md)）。每条陈述均标明认识论地位（`理 ⊢` Lean 4 / Mathlib `Std 3` 机检定理、`验 ⊭` 模世之界、`用 ▷` 确定性试界场、`独 ⊭` 律义之界、`向〔生〕` 自主公开立场、`公 ⇄` 公共桥面）。[`THEWAY.md`](../../../THEWAY.md) 全文保持原封不动。*
 
 ---
 
 ## 1. Phase B 抬升：将 `BOT1`（`0` 公理离散塔）接通 `OperationalSpace`（`L2/L3`, `Std 3`）（`公 ⇄`）
 
-Phase A（`Row BOT1`，纯 `Init` 零公理离散包 `BipolarOpenTower`，主题页 `BIPOLAR-OPEN-TOWER.zh.md`）完成了四层双极开放塔（`物↔子 · 动↔生 · 位↔命 · 灵↔神`）、`V4` 无损群切片、`Nat` 近似席位管以及 `Nat` 四墙统一锥的构造。
+Phase A（`Row BOT1`，纯 `Init` 零公理离散包 `BipolarOpenTower`，主题页 [`BIPOLAR-OPEN-TOWER.zh.md`](BIPOLAR-OPEN-TOWER.zh.md)）完成了**单塔具身三层**（`物↔子 · 动↔生 · 位↔命` 与有界局内能动界面）、`V4` 无损群切片、`Nat` 近似席位管以及 `Nat` 四墙统一锥的构造；随后 `Row PHN1` 在同包内加入 [`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean)（使 `BOT1` 扩展至 `88` 条定理 / `175` 项声明，`0`-ax），明确区分单个具身处所与**无所在层、无单一顶点的全局展开`神`（`AmbientUnfolding`）内由多元`元`（`PluralLoci`）经开放之`灵`共在的谐和网**。
 
-Phase B（`Row BOT2`，`BipolarOpenTowerContinuous`，共 `3` 个子模块 + `0` 声明根入口、`59` 条声明 = `36` 条定理 / `21` 个定义 / `2` 个类型、`Std 3` 标准公理 `[Classical.choice, Quot.sound, propext]`、回执 SHA-256 `0b6983e7ac0c846a53c792f219d6b66c5b3483d9e24faf1859353fce063672c0`）把上述离散骨架抬升到 `OperationalSpace` 的实数、常微分流与基范数/量子通道几何上：
+Phase B（`Row BOT2`，`BipolarOpenTowerContinuous`，共 `3` 个子模块 + `0` 声明根入口、`59` 条声明 = `36` 条定理 / `21` 个定义 / `2` 个类型、`Std 3` 标准公理 `[Classical.choice, Quot.sound, propext]`、回执 SHA-256 `0b6983e7ac0c846a53c792f219d6b66c5b3483d9e24faf1859353fce063672c0`）把单塔具身三层及多体耦合的离散骨架抬升到 `OperationalSpace` 的实数、常微分流与基范数/量子通道几何上（其连续二次小增益 `willems_small_gain_dichotomy_witness` 亦对应多中心耦合稳定与失控边界，而无强迫多元之`愿`仍置身 `独 ⊭` 之外）：
 
 | 结构轴 | Phase A（`BOT1`, `L1`, `0` 公理） | Phase B（`BOT2`, `L2/L3`, `Std 3`） | `OperationalSpace` / `Becoming` 底座 |
 |---|---|---|---|
