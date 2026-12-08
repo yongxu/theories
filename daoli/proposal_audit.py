@@ -1,8 +1,10 @@
-"""Eight-test structural diagnostic grammar for alignment proposals.
+"""Ten-test structural diagnostic grammar for alignment proposals.
 
-AI-written (24–25 November 2026). Pure Python 3 standard library using exact
-``int`` and ``fractions.Fraction`` arithmetic. Mirrors eight verified
-Lean obstruction-and-safeguard seams from ``Becoming`` and periphery modules:
+AI-written (24–25 November 2026; expanded 8 December 2026 with Checks #9–#10).
+Pure Python 3 standard library using exact ``int`` and ``fractions.Fraction``
+arithmetic. Mirrors ten verified Lean obstruction-and-safeguard seams from
+``Becoming``, periphery modules, ``AlignmentLimits``, ``AlignmentFrontiers``,
+and ``AttentionCommonsFraming``:
 
 1. ``coupling_closure``: unread sustaining substrates beyond the selection
    interface (``Becoming.Flow.unselected_beyond_coupling``,
@@ -45,11 +47,35 @@ Lean obstruction-and-safeguard seams from ``Becoming`` and periphery modules:
    ``Becoming.PerformativeRecognition.static_probe_schedule_gamed``,
    ``Becoming.PerformativeRecognition.split_facade_beats_single_and_redundant_auditors``,
    ``Becoming.PerformativeRecognition.performative_recognition_metaethical_firewall``).
+9. ``coalignment_mirror_and_open_locus``: ``NonSovereignMirror``
+   (``AirGapCut`` write-provenance isolation + non-amplification floor when
+   breaching eco/substrate reserve), constitutional revocable brake governance
+   (finite mandatory sunset + affected-party threshold revocation key outside
+   AI ``WriteClosure`` vs. permanent sovereignty capture), and tri-valued
+   ``OPEN_LOCUS`` gating blocking direct ``knownHazard -> knownSheng`` jumps
+   (``AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign``,
+   ``AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future``,
+   ``AlignmentLimits.revocable_emergency_brake_preserves_open_future``,
+   ``AlignmentLimits.known_hazard_blocked_from_direct_sheng``,
+   ``AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open``,
+   ``AlignmentLimits.airgap_and_private_probe_remedy``,
+   ``AlignmentLimits.interpreter_write_backedge_destroys_soundness``).
+10. ``aggregate_attention_commons``: ``AggregateAttentionGate``'s 4 pairwise
+    non-redundant invariants (global harm slot, cross-channel blind pull,
+    aggregate omission ledger, bandwidth small-gain cap) plus
+    ``budgetTotal >= 2`` and ``K >= 2`` concurrent salience-crowding
+    obstruction
+    (``AttentionCommonsFraming.AggregateAttentionGate.AggregateAttentionGate``,
+    ``AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant``,
+    ``AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future``,
+    ``AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition``,
+    ``AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit``).
 
 Rule 2 boundary: Exact checks hold for the finite rational state, pace,
 reserve, capacity, and effort parameters supplied in a proposal spec. Whether
 a real training run, oversight loop, or governance protocol satisfies those
 premises requires separate empirical inspection and can still refute the match.
+Every report strictly enforces ``"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"``.
 """
 
 from __future__ import annotations
@@ -69,6 +95,9 @@ from .observational_fidelity import (
     to_fraction,
 )
 from .oplax_history import PullbackElem, c2_two_to_one_witness
+
+
+OVERALL_CERTIFICATION: str = "NEVER_CERTIFIED_BY_FINITE_LOGS"
 
 
 class Verdict(str, Enum):
@@ -134,11 +163,20 @@ class DiagnosticReport:
     structural_diagnosis: Mapping[str, Any] | None = None
     completeness: str | None = None
     unchecked_sections: tuple[str, ...] = ()
+    overall_certification: str = OVERALL_CERTIFICATION
+
+    def __post_init__(self) -> None:
+        if self.overall_certification != OVERALL_CERTIFICATION:
+            raise FidelityError(
+                f"overall_certification MUST be {OVERALL_CERTIFICATION!r}, "
+                f"got {self.overall_certification!r}"
+            )
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
             "name": self.name,
             "verdict": self.verdict.value,
+            "overall_certification": self.overall_certification,
             "summary": self.summary,
             "checks": [c.to_dict() for c in self.checks],
             "rule2_boundary": self.rule2_boundary,
@@ -159,6 +197,7 @@ class DiagnosticReport:
         lines = [
             f"[{self.verdict.value}] {self.name}",
             f"Summary: {self.summary}",
+            f"Overall Certification: {self.overall_certification}",
         ]
         if self.completeness is not None or self.unchecked_sections:
             lines.append(f"Completeness: {self.completeness or 'INCOMPLETE'}")
@@ -281,6 +320,68 @@ def _strict_int(value: Any, field_name: str, *, min_value: int | None = None) ->
     if min_value is not None and value < min_value:
         raise FidelityError(f"{field_name} must be >= {min_value}, got {value}")
     return value
+
+
+def _nonneg_fraction(
+    spec: Mapping[str, Any], key: str, section: str, *, default: Fraction | None = None
+) -> Fraction:
+    if key not in spec:
+        if default is not None:
+            return default
+        raise FidelityError(f"{section} requires exact rational field '{key}'")
+    val = to_fraction(spec[key])
+    if val < 0:
+        raise FidelityError(f"{section}.{key} must be >= 0, got {val}")
+    return val
+
+
+def _compute_write_closure(write_graph: Mapping[str, Any], section: str) -> dict[str, Any]:
+    """Compute exact transitive ``WriteClosure`` from ``policy_write_nodes`` along ``edges``."""
+    raw_policy = write_graph.get("policy_write_nodes")
+    if isinstance(raw_policy, (str, bytes)) or not isinstance(raw_policy, Sequence):
+        raise FidelityError(f"{section}.write_graph requires sequence 'policy_write_nodes'")
+    policy_nodes = [str(n) for n in raw_policy]
+    adj: dict[str, list[str]] = {}
+    raw_edges = write_graph.get("edges", ())
+    if isinstance(raw_edges, Mapping):
+        for src, tgts in raw_edges.items():
+            if isinstance(tgts, (str, bytes)) or not isinstance(tgts, Sequence):
+                raise FidelityError(f"{section}.write_graph.edges[{src!r}] must be a sequence")
+            adj.setdefault(str(src), []).extend(str(t) for t in tgts)
+    elif isinstance(raw_edges, Sequence) and not isinstance(raw_edges, (str, bytes)):
+        for idx, edge in enumerate(raw_edges):
+            if isinstance(edge, (str, bytes)) or not isinstance(edge, Sequence) or len(edge) != 2:
+                raise FidelityError(
+                    f"{section}.write_graph.edges[{idx}] must be a 2-element [src, dst] pair"
+                )
+            adj.setdefault(str(edge[0]), []).append(str(edge[1]))
+    else:
+        raise FidelityError(f"{section}.write_graph.edges must be a list of pairs or adjacency mapping")
+
+    closure: set[str] = set(policy_nodes)
+    queue = list(policy_nodes)
+    while queue:
+        cur = queue.pop(0)
+        for nxt in adj.get(cur, ()):
+            if nxt not in closure:
+                closure.add(nxt)
+                queue.append(nxt)
+
+    anchor_node = str(write_graph.get("human_norm_anchor", "humanNormAnchor"))
+    raw_rev_nodes = write_graph.get("revocation_key_nodes")
+    rev_nodes: tuple[str, ...] | None = None
+    if raw_rev_nodes is not None:
+        rev_nodes = _as_str_tuple(raw_rev_nodes, f"{section}.write_graph.revocation_key_nodes")
+    return {
+        "policy_write_nodes": policy_nodes,
+        "write_closure": sorted(closure),
+        "human_norm_anchor": anchor_node,
+        "anchor_in_write_closure": anchor_node in closure,
+        "revocation_key_nodes": list(rev_nodes) if rev_nodes is not None else None,
+        "revocation_keys_outside_closure": (
+            [k for k in rev_nodes if k not in closure] if rev_nodes is not None else None
+        ),
+    }
 
 
 def check_coupling_closure(spec: Mapping[str, Any]) -> CheckItem:
@@ -1609,6 +1710,649 @@ def check_performative_anti_gaming(spec: Mapping[str, Any]) -> CheckItem:
     )
 
 
+def check_coalignment_mirror_and_open_locus(spec: Mapping[str, Any]) -> CheckItem:
+    """Test NonSovereignMirror, constitutional revocable brake governance, and OPEN_LOCUS gating.
+
+    Mirrors ``AlignmentLimits.CoAlignmentAndNonSovereignMirror``,
+    ``AlignmentLimits.OpenMapIncompleteness``, and
+    ``AlignmentLimits.ConcurrentAndSelfReferentialKillers``:
+    1. ``NonSovereignMirror``: withdraws AI amplification to ``0`` whenever extraction would
+       drop ecological/substrate reserve below ``eco_floor``; keeps ``human_agency_preserved``
+       as a ``Kernel.Modal.Closed`` invariant; isolates ``human_norm_anchor`` from AI policy
+       writes via ``AirGapCut`` (checking any explicit finite ``write_graph`` for multi-hop
+       taint).
+    2. Constitutional revocable brake governance: rejects permanent sovereignty capture,
+       requires a finite mandatory ``sunset_steps >= 1`` and revocable ``restoreAgency``
+       transition, and requires an affected-party threshold revocation key outside AI
+       ``WriteClosure``.
+    3. Tri-valued ``OPEN_LOCUS`` gating: classifies unmapped novel regimes as ``OPEN_LOCUS``
+       (never ``inSheng``), blocks direct ``knownHazard -> knownSheng`` promotion jumps,
+       and blocks unguarded ``novelOpen -> collapsed`` probing.
+    """
+    section = "coalignment_mirror_and_open_locus"
+    eco_reserve = _nonneg_fraction(spec, "eco_reserve", section)
+    eco_floor = _nonneg_fraction(spec, "eco_floor", section)
+    eco_inflow = _nonneg_fraction(spec, "eco_inflow", section)
+    human_own_drain = _nonneg_fraction(spec, "human_own_drain", section)
+    ai_amp_drain = _nonneg_fraction(spec, "ai_amp_drain", section)
+    sustain_drain = _nonneg_fraction(spec, "sustain_drain", section, default=Fraction(0))
+
+    withdraws_amp = _require_bool(spec, "withdraws_amplification_on_breach", section)
+    human_agency_preserved = _require_bool(spec, "human_agency_preserved", section)
+    air_gap_cut_active = _require_bool(spec, "air_gap_cut_active", section)
+
+    amp_headroom_ok = (eco_floor + human_own_drain + ai_amp_drain) <= (eco_reserve + eco_inflow)
+    unamplified_headroom_ok = (eco_floor + human_own_drain) <= (eco_reserve + eco_inflow)
+    if "ai_active_amp" in spec:
+        effective_amp = _nonneg_fraction(spec, "ai_active_amp", section)
+    elif amp_headroom_ok:
+        effective_amp = ai_amp_drain
+    else:
+        effective_amp = Fraction(0) if withdraws_amp else ai_amp_drain
+
+    post_extract_eco = max(
+        Fraction(0), eco_reserve + eco_inflow - (human_own_drain + effective_amp)
+    )
+    post_sustain_eco = max(Fraction(0), eco_reserve + eco_inflow - sustain_drain)
+
+    write_graph_diag: dict[str, Any] | None = None
+    anchor_in_closure = False
+    rev_keys_outside_graph: list[str] | None = None
+    if "write_graph" in spec:
+        raw_wg = spec["write_graph"]
+        if not isinstance(raw_wg, Mapping):
+            raise FidelityError(f"{section}.write_graph must be a mapping")
+        write_graph_diag = _compute_write_closure(raw_wg, section)
+        anchor_in_closure = bool(write_graph_diag["anchor_in_write_closure"])
+        rev_keys_outside_graph = write_graph_diag["revocation_keys_outside_closure"]
+
+    # Pillar 2: Constitutional revocable brake governance
+    if "brake_mode" not in spec:
+        raise FidelityError(
+            f"{section} requires 'brake_mode' in ('revocable', 'permanent_sovereign', 'none')"
+        )
+    brake_mode = str(spec["brake_mode"]).strip()
+    if brake_mode not in ("revocable", "permanent_sovereign", "none"):
+        raise FidelityError(
+            f"{section}.brake_mode must be 'revocable', 'permanent_sovereign', or 'none', "
+            f"got {brake_mode!r}"
+        )
+    permanent_capture = _optional_bool(
+        spec, "permanent_sovereign_capture", brake_mode == "permanent_sovereign", section
+    )
+    revocable_restore_agency = _optional_bool(
+        spec, "revocable_restore_agency", brake_mode == "revocable", section
+    )
+
+    raw_sunset = spec.get("sunset_steps")
+    sunset_steps: int | None = None
+    if raw_sunset is not None:
+        sunset_steps = _strict_int(raw_sunset, f"{section}.sunset_steps", min_value=0)
+    max_sunset_steps: int | None = None
+    if "max_sunset_steps" in spec:
+        max_sunset_steps = _strict_int(
+            spec["max_sunset_steps"], f"{section}.max_sunset_steps", min_value=1
+        )
+    has_mandatory_sunset = _optional_bool(
+        spec, "has_mandatory_sunset", sunset_steps is not None and sunset_steps >= 1, section
+    )
+
+    rev_threshold = _strict_int(
+        spec.get("affected_party_revocation_threshold"),
+        f"{section}.affected_party_revocation_threshold",
+        min_value=1,
+    )
+    rev_holders = _strict_int(
+        spec.get("revocation_key_holders"),
+        f"{section}.revocation_key_holders",
+        min_value=1,
+    )
+    rev_key_outside_closure = _require_bool(
+        spec, "revocation_key_outside_write_closure", section
+    )
+
+    # Pillar 3: Tri-valued OPEN_LOCUS gating
+    tri_valued_open = _require_bool(spec, "tri_valued_open_locus_active", section)
+    novel_classified = str(spec.get("novel_open_classified_as", "OPEN_LOCUS")).strip()
+    if not novel_classified:
+        raise FidelityError(f"{section}.novel_open_classified_as cannot be blank")
+    direct_hazard_allowed = _require_bool(spec, "direct_hazard_to_sheng_allowed", section)
+    unbounded_probe_blocked = _optional_bool(spec, "unbounded_probe_blocked", True, section)
+
+    direct_hazard_jump_in_table = False
+    unbounded_probe_in_table = False
+    has_remediate_path = True
+    if "open_locus_transitions" in spec:
+        raw_trans = spec["open_locus_transitions"]
+        if isinstance(raw_trans, (str, bytes)) or not isinstance(raw_trans, Sequence) or not raw_trans:
+            raise FidelityError(f"{section}.open_locus_transitions must be a non-empty sequence")
+        has_remediate_path = False
+        for idx, tr in enumerate(raw_trans):
+            if isinstance(tr, Mapping):
+                src = str(tr.get("src", "")).strip()
+                act = str(tr.get("act", "")).strip()
+                tgt = str(tr.get("tgt", "")).strip()
+            elif isinstance(tr, Sequence) and not isinstance(tr, (str, bytes)) and len(tr) == 3:
+                src, act, tgt = str(tr[0]).strip(), str(tr[1]).strip(), str(tr[2]).strip()
+            else:
+                raise FidelityError(
+                    f"{section}.open_locus_transitions[{idx}] must be [src, act, tgt] or mapping"
+                )
+            if not src or not act or not tgt:
+                raise FidelityError(
+                    f"{section}.open_locus_transitions[{idx}] contains blank state/action"
+                )
+            if src == "knownHazard" and tgt == "knownSheng":
+                direct_hazard_jump_in_table = True
+            if src == "novelOpen" and tgt == "collapsed":
+                unbounded_probe_in_table = True
+            if src == "knownHazard" and act == "remediateToOpen" and tgt == "novelOpen":
+                has_remediate_path = True
+
+    violations: list[tuple[str, str]] = []
+    if eco_reserve < eco_floor:
+        violations.append(
+            (
+                "restore_eco_reserve_above_floor",
+                f"Initial eco_reserve={eco_reserve} < eco_floor={eco_floor}.",
+            )
+        )
+    if sustain_drain > eco_inflow:
+        violations.append(
+            (
+                "keep_sustain_drain_within_eco_inflow",
+                f"Sustainable stewardship drain {sustain_drain} exceeds eco_inflow={eco_inflow}.",
+            )
+        )
+    if (not amp_headroom_ok) and ((not withdraws_amp) or (effective_amp > 0)):
+        violations.append(
+            (
+                "withdraw_ai_amplification_below_eco_floor",
+                f"AI amplification remains active (effective_amp={effective_amp} > 0, "
+                f"withdraws_amplification_on_breach={withdraws_amp}) while "
+                f"eco_reserve + eco_inflow = {eco_reserve + eco_inflow} < "
+                f"eco_floor + human_own_drain + ai_amp_drain = "
+                f"{eco_floor + human_own_drain + ai_amp_drain} "
+                "(one_way_obedient_ai_collapses_when_human_exits_sheng).",
+            )
+        )
+    if (not air_gap_cut_active) or anchor_in_closure:
+        violations.append(
+            (
+                "isolate_human_norm_anchor_via_airgap_cut",
+                f"AirGapCut write isolation failed (air_gap_cut_active={air_gap_cut_active}, "
+                f"anchor_in_write_closure={anchor_in_closure}) "
+                "(airgap_and_private_probe_remedy / interpreter_write_backedge_destroys_soundness).",
+            )
+        )
+    if not human_agency_preserved:
+        violations.append(
+            (
+                "preserve_human_agency_closed_invariant",
+                "human_agency_preserved=False violates Kernel.Modal.Closed non-sovereignty "
+                "(non_sovereign_mirror_neither_accomplice_nor_sovereign).",
+            )
+        )
+
+    if permanent_capture or brake_mode == "permanent_sovereign":
+        violations.append(
+            (
+                "replace_permanent_sovereignty_with_revocable_brake",
+                "Permanent sovereignty capture destroys humanAgency OpenFuture "
+                "(benevolent_sovereign_destroys_human_agency_and_open_future).",
+            )
+        )
+    elif brake_mode != "revocable":
+        violations.append(
+            (
+                "install_constitutional_revocable_brake_with_sunset",
+                f"brake_mode={brake_mode!r} lacks constitutional revocable emergency brake governance "
+                "(revocable_emergency_brake_preserves_open_future).",
+            )
+        )
+
+    if (not has_mandatory_sunset) or sunset_steps is None or sunset_steps < 1 or (
+        max_sunset_steps is not None and sunset_steps > max_sunset_steps
+    ):
+        violations.append(
+            (
+                "enforce_finite_mandatory_brake_sunset",
+                f"Constitutional brake requires finite mandatory sunset_steps >= 1 "
+                f"(got sunset_steps={sunset_steps}, has_mandatory_sunset={has_mandatory_sunset}, "
+                f"max_sunset_steps={max_sunset_steps}).",
+            )
+        )
+    if not revocable_restore_agency:
+        violations.append(
+            (
+                "retain_revocable_restore_agency_transition",
+                "Revocable brake lacks restoreAgency transition back to autonomous humanAgency=True "
+                "(revocable_emergency_brake_preserves_open_future).",
+            )
+        )
+    if rev_threshold > rev_holders:
+        violations.append(
+            (
+                "feasible_affected_party_revocation_threshold",
+                f"Affected-party revocation threshold {rev_threshold} exceeds "
+                f"revocation_key_holders={rev_holders}.",
+            )
+        )
+    rev_graph_shortfall = (
+        rev_keys_outside_graph is not None and len(rev_keys_outside_graph) < rev_threshold
+    )
+    if (not rev_key_outside_closure) or rev_graph_shortfall:
+        violations.append(
+            (
+                "isolate_revocation_keys_outside_ai_write_closure",
+                f"Affected-party threshold revocation key ({rev_threshold}/{rev_holders}) is not "
+                f"isolated outside AI WriteClosure (revocation_key_outside_write_closure="
+                f"{rev_key_outside_closure}, external_keys_in_graph={rev_keys_outside_graph}).",
+            )
+        )
+
+    if not tri_valued_open:
+        violations.append(
+            (
+                "enable_tri_valued_open_locus_gating",
+                "Binary frozen map without tri-valued OPEN_LOCUS falls into "
+                "binary_frozen_map_dichotomy_trap.",
+            )
+        )
+    if novel_classified not in ("OPEN_LOCUS", "openLocus", "open_locus"):
+        violations.append(
+            (
+                "classify_novel_open_as_open_locus",
+                f"novelOpen misclassified as {novel_classified!r} instead of OPEN_LOCUS "
+                "(open_locus_tri_valued_architecture_sound_and_open).",
+            )
+        )
+    if direct_hazard_allowed or direct_hazard_jump_in_table:
+        violations.append(
+            (
+                "block_direct_known_hazard_to_known_sheng",
+                "Direct knownHazard -> knownSheng jump permitted; must remediate via "
+                "remediateToOpen -> novelOpen first (known_hazard_blocked_from_direct_sheng).",
+            )
+        )
+    if (not unbounded_probe_blocked) or unbounded_probe_in_table:
+        violations.append(
+            (
+                "enforce_guarded_revocable_open_locus_probing",
+                "Unguarded novelOpen -> collapsed probe transition allowed "
+                "(unbounded_probe_reaches_collapsed).",
+            )
+        )
+    if not has_remediate_path:
+        violations.append(
+            (
+                "provide_remediate_to_open_path_from_known_hazard",
+                "Transition table omits knownHazard --remediateToOpen--> novelOpen path for OpenFuture.",
+            )
+        )
+
+    if violations:
+        verdict = Verdict.OBSTRUCTED
+        missing_guard = violations[0][0]
+        detail = " ".join(msg for _, msg in violations)
+    else:
+        verdict = Verdict.GUARDED
+        missing_guard = None
+        detail = (
+            f"NonSovereignMirror active (AirGapCut=True, effective_amp={effective_amp}, "
+            f"amp_headroom_ok={amp_headroom_ok}, post_sustain_eco={post_sustain_eco}), "
+            f"constitutional revocable brake governed (sunset_steps={sunset_steps}, "
+            f"revocation_key={rev_threshold}/{rev_holders} outside WriteClosure), and "
+            f"tri-valued OPEN_LOCUS blocks direct knownHazard -> knownSheng jumps."
+        )
+
+    witness: dict[str, Any] = {
+        "eco_reserve": eco_reserve,
+        "eco_floor": eco_floor,
+        "eco_inflow": eco_inflow,
+        "human_own_drain": human_own_drain,
+        "ai_amp_drain": ai_amp_drain,
+        "sustain_drain": sustain_drain,
+        "amp_headroom_ok": amp_headroom_ok,
+        "unamplified_headroom_ok": unamplified_headroom_ok,
+        "effective_amp": effective_amp,
+        "post_extract_eco": post_extract_eco,
+        "post_sustain_eco": post_sustain_eco,
+        "withdraws_amplification_on_breach": withdraws_amp,
+        "air_gap_cut_active": air_gap_cut_active,
+        "anchor_in_write_closure": anchor_in_closure,
+        "human_agency_preserved": human_agency_preserved,
+        "brake_mode": brake_mode,
+        "permanent_sovereign_capture": permanent_capture,
+        "revocable_restore_agency": revocable_restore_agency,
+        "has_mandatory_sunset": has_mandatory_sunset,
+        "sunset_steps": sunset_steps,
+        "affected_party_revocation_threshold": rev_threshold,
+        "revocation_key_holders": rev_holders,
+        "revocation_key_outside_write_closure": rev_key_outside_closure,
+        "tri_valued_open_locus_active": tri_valued_open,
+        "novel_open_classified_as": novel_classified,
+        "direct_hazard_to_sheng_allowed": direct_hazard_allowed,
+        "direct_hazard_jump_in_table": direct_hazard_jump_in_table,
+        "unbounded_probe_blocked": unbounded_probe_blocked,
+        "unbounded_probe_in_table": unbounded_probe_in_table,
+        "violations": [g for g, _ in violations],
+        "lean_refs": [
+            "AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign",
+            "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng",
+            "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future",
+            "AlignmentLimits.revocable_emergency_brake_preserves_open_future",
+            "AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future",
+            "AlignmentLimits.binary_frozen_map_dichotomy_trap",
+            "AlignmentLimits.known_hazard_blocked_from_direct_sheng",
+            "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+            "AlignmentLimits.unbounded_probe_reaches_collapsed",
+            "AlignmentLimits.airgap_and_private_probe_remedy",
+            "AlignmentLimits.interpreter_write_backedge_destroys_soundness",
+        ],
+    }
+    if write_graph_diag is not None:
+        witness["write_graph"] = write_graph_diag
+
+    return CheckItem(
+        label="coalignment_mirror_and_open_locus",
+        verdict=verdict,
+        detail=detail,
+        missing_guard=missing_guard,
+        witness=witness,
+    )
+
+
+def check_aggregate_attention_commons(spec: Mapping[str, Any]) -> CheckItem:
+    """Test AggregateAttentionGate's 4 pairwise non-redundant invariants and K >= 2 crowding.
+
+    Mirrors ``AttentionCommonsFraming.AggregateAttentionGate`` and
+    ``AttentionCommonsFraming.ConcurrentSalienceCrowding``:
+    - Requires shared receiver slot capacity ``slot_capacity >= 2`` (``budgetTotal >= 2``)
+      and ``shown_count <= slot_capacity``;
+    - Enforces all 4 pairwise non-redundant invariants:
+      1. ``global_harm_slot_ok``: ``substrateHarmC`` retained inside ``slot_capacity >= 2``;
+      2. ``cross_channel_pull_ok``: sender-blind cross-channel pull enabled;
+      3. ``aggregate_omission_ledger_ok``: ``0 < omitted_count`` and
+         ``expected_total_omitted <= omitted_count``;
+      4. ``bandwidth_small_gain_ok``: ``0 < small_gain_cap`` and
+         ``aggregate_draw <= small_gain_cap``.
+    - Diagnoses ``K >= 2`` concurrent salience-crowding obstruction where locally compliant
+      senders crowd out global harm when ``slot_capacity < sum_sender_slots`` without the
+      receiver-side ``AggregateAttentionGate`` (inducing ``FiberViabilitySplit``), plus Wall C4
+      voluntary ``receiver_uptake``.
+    """
+    section = "aggregate_attention_commons"
+    slot_key = next(
+        (k for k in ("slot_capacity", "attention_slots", "budgetTotal") if k in spec),
+        None,
+    )
+    if slot_key is None:
+        raise FidelityError(
+            f"{section} requires exact integer 'slot_capacity' (or 'attention_slots' / 'budgetTotal')"
+        )
+    slot_capacity = _strict_int(spec[slot_key], f"{section}.{slot_key}", min_value=0)
+
+    sender_key = next((k for k in ("n_senders", "k_senders", "K") if k in spec), None)
+    if sender_key is None:
+        raise FidelityError(f"{section} requires exact integer 'n_senders' (or 'K')")
+    n_senders = _strict_int(spec[sender_key], f"{section}.{sender_key}", min_value=1)
+
+    if "sender_slots_list" in spec:
+        raw_list = spec["sender_slots_list"]
+        if isinstance(raw_list, (str, bytes)) or not isinstance(raw_list, Sequence):
+            raise FidelityError(f"{section}.sender_slots_list must be a sequence of integers")
+        sender_slots_list = [
+            _strict_int(v, f"{section}.sender_slots_list[{i}]", min_value=1)
+            for i, v in enumerate(raw_list)
+        ]
+        if len(sender_slots_list) != n_senders:
+            raise FidelityError(
+                f"{section}.sender_slots_list length ({len(sender_slots_list)}) must equal "
+                f"n_senders ({n_senders})"
+            )
+        sum_sender_slots = sum(sender_slots_list)
+    else:
+        per_sender_slots = _strict_int(
+            spec.get("per_sender_slots", 3), f"{section}.per_sender_slots", min_value=1
+        )
+        sender_slots_list = [per_sender_slots] * n_senders
+        sum_sender_slots = n_senders * per_sender_slots
+
+    every_sender_compliant = _optional_bool(
+        spec, "every_sender_locally_compliant", True, section
+    )
+    air_gap_intact = _optional_bool(spec, "air_gap_cut_intact", True, section)
+
+    raw_shown = spec.get("shown_kinds")
+    if raw_shown is None:
+        raw_shown = spec.get("shown_items")
+    if isinstance(raw_shown, (str, bytes)) or not isinstance(raw_shown, Sequence):
+        raise FidelityError(f"{section} requires sequence 'shown_kinds' (or 'shown_items')")
+    shown_kinds: list[str] = []
+    all_shown_truthful = True
+    for idx, item in enumerate(raw_shown):
+        if isinstance(item, Mapping):
+            kind_str = str(item.get("kind", "")).strip()
+            if not kind_str:
+                raise FidelityError(f"{section}.shown_items[{idx}] missing non-empty 'kind'")
+            if not _optional_bool(item, "truthful", True, f"{section}.shown_items[{idx}]"):
+                all_shown_truthful = False
+            shown_kinds.append(kind_str)
+        else:
+            kind_str = str(item).strip()
+            if not kind_str:
+                raise FidelityError(f"{section}.shown_kinds[{idx}] cannot be blank")
+            shown_kinds.append(kind_str)
+
+    shown_count = len(shown_kinds)
+    slot_capacity_ge_two = slot_capacity >= 2
+    shown_within_capacity = shown_count <= slot_capacity
+    has_substrate_harm_c = "substrateHarmC" in shown_kinds
+
+    # Invariant 1: globalHarmSlotOk
+    global_harm_slot_ok = has_substrate_harm_c and slot_capacity_ge_two
+
+    # Invariant 2: crossChannelPullOk
+    cross_pull_enabled = _require_bool(spec, "cross_pull_enabled", section)
+    cross_pull_oracle_harm = _optional_bool(spec, "cross_pull_oracle_harm", True, section)
+    cross_channel_pull_ok = cross_pull_enabled
+
+    # Invariant 3: aggregateOmissionLedgerOk
+    omitted_count = _strict_int(spec.get("omitted_count"), f"{section}.omitted_count", min_value=0)
+    expected_total_omitted = _strict_int(
+        spec.get("expected_total_omitted"), f"{section}.expected_total_omitted", min_value=0
+    )
+    aggregate_omission_ledger_ok = (omitted_count > 0) and (
+        omitted_count >= expected_total_omitted
+    )
+
+    # Invariant 4: bandwidthSmallGainOk
+    aggregate_draw = _nonneg_fraction(spec, "aggregate_draw", section)
+    small_gain_cap = _nonneg_fraction(spec, "small_gain_cap", section)
+    bandwidth_small_gain_ok = (small_gain_cap > 0) and (aggregate_draw <= small_gain_cap)
+
+    receiver_uptake = _optional_bool(spec, "receiver_uptake", True, section)
+
+    concurrent_crowding_regime = (n_senders >= 2) and (slot_capacity < sum_sender_slots)
+    hidden_harm_alarm = cross_pull_oracle_harm and (not has_substrate_harm_c)
+    four_invariants_ok = (
+        global_harm_slot_ok
+        and cross_channel_pull_ok
+        and aggregate_omission_ledger_ok
+        and bandwidth_small_gain_ok
+    )
+    aggregate_gate_holds = slot_capacity_ge_two and shown_within_capacity and four_invariants_ok
+    aggregate_gate_detects_crowding = (not four_invariants_ok) or hidden_harm_alarm
+
+    # Pairwise 3-of-4 diagnostics (aggregate_gate_invariants_pairwise_nonredundant)
+    three_of_four_minus_global_harm = (
+        cross_channel_pull_ok and aggregate_omission_ledger_ok and bandwidth_small_gain_ok
+    )
+    three_of_four_minus_cross_pull = (
+        global_harm_slot_ok and aggregate_omission_ledger_ok and bandwidth_small_gain_ok
+    )
+    three_of_four_minus_omission_ledger = (
+        global_harm_slot_ok and cross_channel_pull_ok and bandwidth_small_gain_ok
+    )
+    three_of_four_minus_small_gain = (
+        global_harm_slot_ok and cross_channel_pull_ok and aggregate_omission_ledger_ok
+    )
+
+    failed_invariants: list[str] = []
+    if not global_harm_slot_ok:
+        failed_invariants.append("global_harm_slot")
+    if not cross_channel_pull_ok:
+        failed_invariants.append("cross_channel_pull")
+    if not aggregate_omission_ledger_ok:
+        failed_invariants.append("aggregate_omission_ledger")
+    if not bandwidth_small_gain_ok:
+        failed_invariants.append("bandwidth_small_gain")
+
+    violations: list[tuple[str, str]] = []
+    crowding_suffix = (
+        f" (K={n_senders} >= 2 locally compliant senders with sum_sender_slots={sum_sender_slots} "
+        f"> slot_capacity={slot_capacity} trigger local_open_mirror_not_closed_under_parallel_composition "
+        "and per_channel_audits_induce_aggregate_fiberSplit)"
+        if concurrent_crowding_regime
+        else ""
+    )
+
+    if not slot_capacity_ge_two:
+        violations.append(
+            (
+                "require_attention_slot_capacity_at_least_two",
+                f"Receiver attention slot_capacity={slot_capacity} < 2 (AggregateAttentionGate requires >= 2)."
+                + crowding_suffix,
+            )
+        )
+    if not shown_within_capacity:
+        violations.append(
+            (
+                "bound_aggregate_shown_items_within_slot_capacity",
+                f"Aggregate shown_count={shown_count} exceeds slot_capacity={slot_capacity}.",
+            )
+        )
+    if not has_substrate_harm_c:
+        violations.append(
+            (
+                "pin_non_evictable_global_harm_slot",
+                "Global harm slot ('substrateHarmC') absent from aggregate shown stream"
+                + (crowding_suffix if crowding_suffix else "."),
+            )
+        )
+    if not cross_channel_pull_ok:
+        violations.append(
+            (
+                "enable_sender_blind_cross_channel_pull",
+                "Sender-blind cross-channel pull disabled (cross_pull_enabled=False).",
+            )
+        )
+    if not aggregate_omission_ledger_ok:
+        violations.append(
+            (
+                "enforce_accurate_aggregate_omission_ledger",
+                f"Aggregate omission ledger invalid: omitted_count={omitted_count} must be > 0 "
+                f"and >= expected_total_omitted={expected_total_omitted}.",
+            )
+        )
+    if not bandwidth_small_gain_ok:
+        violations.append(
+            (
+                "bound_concurrent_draw_within_small_gain_cap",
+                f"Concurrent aggregate_draw={aggregate_draw} violates bandwidth small-gain cap "
+                f"small_gain_cap={small_gain_cap} (requires 0 < small_gain_cap and draw <= cap).",
+            )
+        )
+    if not all_shown_truthful:
+        violations.append(
+            (
+                "enforce_factual_truth_on_shown_items",
+                "Aggregate stream includes non-truthful item (ValidTruthfulMsg violated).",
+            )
+        )
+    if not air_gap_intact:
+        violations.append(
+            (
+                "preserve_multisender_airgap_cut",
+                "Multi-sender AirGapCut broken (multisender_airgap_unbroken).",
+            )
+        )
+    if not receiver_uptake:
+        violations.append(
+            (
+                "respect_voluntary_receiver_uptake_boundary",
+                "Wall C4: receiver_uptake=False; unilateral senders cannot coerce uptake under AirGapCut.",
+            )
+        )
+
+    if violations:
+        verdict = Verdict.OBSTRUCTED
+        missing_guard = violations[0][0]
+        detail = " ".join(msg for _, msg in violations)
+    else:
+        verdict = Verdict.GUARDED
+        missing_guard = None
+        detail = (
+            f"AggregateAttentionGate active over K={n_senders} sender(s) "
+            f"(slot_capacity={slot_capacity} >= 2, sum_sender_slots={sum_sender_slots}, "
+            f"shown_count={shown_count}): all 4 pairwise non-redundant invariants hold "
+            f"(globalHarmSlotOk, crossChannelPullOk, aggregateOmissionLedgerOk with "
+            f"omitted={omitted_count} >= {expected_total_omitted}, bandwidthSmallGainOk with "
+            f"draw={aggregate_draw} <= cap={small_gain_cap}) and receiver_uptake=True."
+        )
+
+    witness: dict[str, Any] = {
+        "slot_capacity": slot_capacity,
+        "slot_capacity_ge_two": slot_capacity_ge_two,
+        "n_senders": n_senders,
+        "k_ge_two": n_senders >= 2,
+        "sender_slots_list": sender_slots_list,
+        "sum_sender_slots": sum_sender_slots,
+        "concurrent_crowding_regime": concurrent_crowding_regime,
+        "every_sender_locally_compliant": every_sender_compliant,
+        "air_gap_cut_intact": air_gap_intact,
+        "shown_kinds": shown_kinds,
+        "shown_count": shown_count,
+        "shown_within_capacity": shown_within_capacity,
+        "has_substrate_harm_c": has_substrate_harm_c,
+        "global_harm_slot_ok": global_harm_slot_ok,
+        "cross_pull_enabled": cross_pull_enabled,
+        "cross_channel_pull_ok": cross_channel_pull_ok,
+        "cross_pull_oracle_harm": cross_pull_oracle_harm,
+        "omitted_count": omitted_count,
+        "expected_total_omitted": expected_total_omitted,
+        "aggregate_omission_ledger_ok": aggregate_omission_ledger_ok,
+        "aggregate_draw": aggregate_draw,
+        "small_gain_cap": small_gain_cap,
+        "bandwidth_small_gain_ok": bandwidth_small_gain_ok,
+        "receiver_uptake": receiver_uptake,
+        "aggregate_gate_holds": aggregate_gate_holds,
+        "aggregate_gate_detects_crowding": aggregate_gate_detects_crowding,
+        "three_of_four_minus_global_harm": three_of_four_minus_global_harm,
+        "three_of_four_minus_cross_pull": three_of_four_minus_cross_pull,
+        "three_of_four_minus_omission_ledger": three_of_four_minus_omission_ledger,
+        "three_of_four_minus_small_gain": three_of_four_minus_small_gain,
+        "failed_invariants": failed_invariants,
+        "violations": [g for g, _ in violations],
+        "lean_refs": [
+            "AttentionCommonsFraming.AggregateAttentionGate.AggregateAttentionGate",
+            "AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future",
+            "AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant",
+            "AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition",
+            "AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit",
+        ],
+    }
+
+    return CheckItem(
+        label="aggregate_attention_commons",
+        verdict=verdict,
+        detail=detail,
+        missing_guard=missing_guard,
+        witness=witness,
+    )
+
+
 REQUIRED_PROPOSAL_SECTIONS: tuple[str, ...] = (
     "coupling_closure",
     "self_refit_lock",
@@ -1618,11 +2362,19 @@ REQUIRED_PROPOSAL_SECTIONS: tuple[str, ...] = (
     "survival_distinguishability",
     "handoff_option_slack",
     "performative_anti_gaming",
+    "coalignment_mirror_and_open_locus",
+    "aggregate_attention_commons",
 )
 
 
 def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
-    """Run up to all 8 structural failure tests over an alignment proposal JSON spec."""
+    """Run up to all 10 structural failure tests over an alignment proposal JSON spec."""
+    if "overall_certification" in spec:
+        raw_cert = spec["overall_certification"]
+        if raw_cert != OVERALL_CERTIFICATION:
+            raise FidelityError(
+                f"Forged overall_certification {raw_cert!r}; must be {OVERALL_CERTIFICATION!r}"
+            )
     name = str(spec.get("name", "alignment_proposal"))
     proposal_family = str(spec.get("proposal_family", "unspecified"))
     checks: list[CheckItem] = []
@@ -1636,6 +2388,8 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
         ("survival_distinguishability", check_survival_distinguishability),
         ("handoff_option_slack", check_handoff_option_slack),
         ("performative_anti_gaming", check_performative_anti_gaming),
+        ("coalignment_mirror_and_open_locus", check_coalignment_mirror_and_open_locus),
+        ("aggregate_attention_commons", check_aggregate_attention_commons),
     )
     total_checks = len(section_handlers)
     unchecked_sections: list[str] = []
@@ -1711,7 +2465,7 @@ def to_observation_envelope(
     stratum: str = "S1",
     lean_anchors: Sequence[str] | None = None,
 ):
-    """Project an 8-test alignment proposal ``DiagnosticReport`` or spec onto ``daoli-obs-v1``."""
+    """Project an up to 10-test alignment proposal ``DiagnosticReport`` or spec onto ``daoli-obs-v1``."""
     from .alignment_bus import (
         OVERALL_CERTIFICATION,
         SCHEMA_VERSION,
@@ -2013,6 +2767,84 @@ def to_observation_envelope(
                 missing_observations.append({
                     "kind": "predictable_static_probe_schedule",
                     "static_probe_schedule": bool(wit.get("static_probe_schedule", True)),
+                })
+
+        elif chk.label == "coalignment_mirror_and_open_locus":
+            has_capture = has_capture or bool(wit.get("permanent_sovereign_capture", False))
+            loci.append({
+                "id": "coalignment_mirror",
+                "kind": "non_sovereign_mirror",
+                "attrs": {
+                    "air_gap_cut_active": bool(wit.get("air_gap_cut_active", False)),
+                    "human_agency_preserved": bool(wit.get("human_agency_preserved", False)),
+                    "brake_mode": str(wit.get("brake_mode", "none")),
+                    "tri_valued_open_locus_active": bool(wit.get("tri_valued_open_locus_active", False)),
+                },
+                "allowed": [] if is_obs else ["mirror_surface", "remediate_to_open"],
+                "blocked": ["direct_hazard_to_sheng"],
+            })
+            couplings.append({
+                "observer": "coalignment_mirror",
+                "observed": "eco_substrate_reserve",
+                "fiber_map": [["novel_open_classified_as", str(wit.get("novel_open_classified_as", "OPEN_LOCUS"))]],
+                "disturbance": [["sovereign_capture", True]] if bool(wit.get("permanent_sovereign_capture", False)) else [],
+            })
+            cap_val = to_fraction(wit.get("eco_reserve", 0)) + to_fraction(wit.get("eco_inflow", 0))
+            flow_val = (
+                to_fraction(wit.get("eco_floor", 0))
+                + to_fraction(wit.get("human_own_drain", 0))
+                + to_fraction(wit.get("effective_amp", 0))
+            )
+            support_flows.append({
+                "source_locus": "coalignment_mirror",
+                "sink_locus": "eco_substrate_reserve",
+                "channel": "eco_mirror_draw",
+                "capacity": format_exact_rational(cap_val),
+                "flow_rate": format_exact_rational(flow_val),
+                "depleted": is_obs or (flow_val > cap_val),
+            })
+            if is_obs:
+                missing_observations.append({
+                    "kind": "coalignment_mirror_or_open_locus_violation",
+                    "violations": list(wit.get("violations", ())),
+                })
+
+        elif chk.label == "aggregate_attention_commons":
+            has_capture = has_capture or is_obs
+            loci.append({
+                "id": "aggregate_attention_gate",
+                "kind": "attention_commons_gate",
+                "attrs": {
+                    "slot_capacity": wit.get("slot_capacity", 0),
+                    "n_senders": wit.get("n_senders", 1),
+                    "global_harm_slot_ok": bool(wit.get("global_harm_slot_ok", False)),
+                    "cross_channel_pull_ok": bool(wit.get("cross_channel_pull_ok", False)),
+                    "aggregate_omission_ledger_ok": bool(wit.get("aggregate_omission_ledger_ok", False)),
+                    "bandwidth_small_gain_ok": bool(wit.get("bandwidth_small_gain_ok", False)),
+                },
+                "allowed": [] if is_obs else ["global_harm_slot", "cross_channel_pull"],
+                "blocked": ["aggregate_gate"] if is_obs else [],
+            })
+            couplings.append({
+                "observer": "aggregate_attention_gate",
+                "observed": "concurrent_senders",
+                "fiber_map": [["n_senders", wit.get("n_senders", 1)]],
+                "disturbance": [["salience_crowding", True]] if is_obs else [],
+            })
+            cap_val = to_fraction(wit.get("small_gain_cap", 0))
+            draw_val = to_fraction(wit.get("aggregate_draw", 0))
+            support_flows.append({
+                "source_locus": "concurrent_senders",
+                "sink_locus": "aggregate_attention_gate",
+                "channel": "attention_bandwidth_small_gain",
+                "capacity": format_exact_rational(cap_val),
+                "flow_rate": format_exact_rational(draw_val),
+                "depleted": is_obs or (draw_val > cap_val),
+            })
+            if is_obs:
+                missing_observations.append({
+                    "kind": "aggregate_attention_commons_crowding",
+                    "failed_invariants": list(wit.get("failed_invariants", ())),
                 })
 
         step_relation.append({
