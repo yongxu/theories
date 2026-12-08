@@ -51,8 +51,9 @@
 
 ---
 
-## 4. 实时跟踪队列（`PAL1` Lead Watchlist）
+## 4. 已合入并行主干成果与后续队列（`PAL1` 收口）
 
-本 Lead 持续跟踪以下正在推进的并行分支，待其落地 `main` 后择机收编入 `palomar/Challenge.lean` 与本溯源矩阵：
-1. **`TGS1`（交胶裂）：** 状态双射下局部转移胶合失明、有限实身不可逆幺半群、封闭有限正余量必要性、成对反定向与高余维绕墙探针；
-2. **`WEN7` / `WFB1` / `ISO1` / `PCGT1`：** 四柱生成核收束、34 原语有限基底、`WorldModelLanguage` 减法折叠与 `Op 16` 证明轨迹。
+- **已落地 `main`：**
+  1. **`TGS1`（`TransitionGluingSplit`，`order: 329`，`HC-TRAIN-188`）：** 见 [TRANSITION-GLUING-SPLIT.zh.md](TRANSITION-GLUING-SPLIT.zh.md) 与 [`TransitionGluingSplit.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/transition-gluing-split/TransitionGluingSplit.lean)（`76` 定理、`0` 公理、`LAB-TGS-v1` `10/10` PASS / `4/4` 反例墙）——覆盖状态双射下的“交胶裂”、无逆元不可逆幺半群（“实身无逆”）、“闭限无极”与“反偶破盲”探针；
+  2. **`WEN7` / `WEN8` / `WFB1` / `FSK1` / `SLB5`（`HC-TRAIN-186`–`189`）：** 四柱生成核收束、理想文言 `34` 原语 `B_0`、`DaoliGrammar` 有限基底、60 分钟人工冷读排演套件及有限宽泛化界。
+- **待合并／后续跟进：** `AFP1`（统一工作区同伴模块 `BecomingPalomarFacade` 与 Apache-2.0 外部形式证明档案，现仍在 `pending/` 队列）与 `SubCoreFold`（`80631e97`）。
