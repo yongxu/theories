@@ -1,8 +1,8 @@
 """Clean CLI module for `daoli verify-dcert <cert> <goal> [--export-lean OUT]`.
 
 Pure Python 3.11+ standard library (`-B -O` safe: zero ``assert``, zero
-``float`` literals). Invokes ``daoli_kernel_wasm`` v1.1 (``op 4``, ``op 5``
-``OP_VERIFY_DCERT_BUDGETED``, ``op 6`` ``OP_EXPORT_LEAN4_BUDGETED``) through
+``float`` literals). Invokes ``daoli_kernel_wasm`` v1.1 (``op 4``, capped ``op 5``
+dcert verification, and capped ``op 6`` Lean 4 export) through
 ``daoli/wasm_client.py`` -> ``daoli-wasm/runtime/daoli_host.mjs``.
 """
 
@@ -33,8 +33,8 @@ def stratum_le(lhs: str, rhs: str) -> bool:
     return _STRATUM_RANK.get(lhs, 99) <= _STRATUM_RANK.get(rhs, -1)
 
 
-def _clamp_budget(ceilings: dict[str, Any], budget: dict[str, int] | None) -> tuple[int, int, int, int, int]:
-    req = budget or {}
+def _clamp_limits(ceilings: dict[str, Any], limits: dict[str, int] | None) -> tuple[int, int, int, int, int]:
+    req = limits or {}
 
     def _pick(key: str, fallback: int) -> int:
         ceil = int(ceilings.get(key, fallback))
@@ -59,7 +59,7 @@ def verify_dcert_files(
     export_lean_out: Path | str | None = None,
     export_lean: bool = False,
     declared_stratum: str = "S1",
-    budget: dict[str, int] | None = None,
+    limits: dict[str, int] | None = None,
     repo_root: Path | None = None,
     node_bin: str | None = None,
 ) -> dict[str, Any]:
@@ -89,7 +89,7 @@ def verify_dcert_files(
     ceilings = info.get("ceilings") if isinstance(info, dict) else {}
     if not isinstance(ceilings, dict):
         ceilings = {}
-    b5 = _clamp_budget(ceilings, budget)
+    b5 = _clamp_limits(ceilings, limits)
 
     frame5 = b"".join(
         (
@@ -159,18 +159,18 @@ def add_verify_dcert_command(sub: argparse._SubParsersAction[argparse.ArgumentPa
     p.add_argument("goal", type=Path, help="Path to binary .goal.dcert expectation bundle.")
     p.add_argument("--export-lean", type=Path, metavar="OUT", help="Roundtrip-export 0-axiom Lean 4 source via op 6 to OUT.")
     p.add_argument("--declared-stratum", choices=("S1", "S2", "S3"), default="S1", help="Declared stratum upper bound.")
-    p.add_argument("--max-steps", type=int, default=0, help="Caller step budget (0 = op 4 ceiling).")
-    p.add_argument("--max-branches", type=int, default=0, help="Caller level branch budget (0 = op 4 ceiling).")
-    p.add_argument("--max-traversals", type=int, default=0, help="Caller traversal budget (0 = op 4 ceiling).")
-    p.add_argument("--max-depth", type=int, default=0, help="Caller AST depth budget (0 = op 4 ceiling).")
-    p.add_argument("--max-alloc", type=int, default=0, help="Caller alloc bytes budget (0 = op 4 ceiling).")
+    p.add_argument("--max-steps", type=int, default=0, help="Caller step limit (0 = op 4 ceiling).")
+    p.add_argument("--max-branches", type=int, default=0, help="Caller level branch limit (0 = op 4 ceiling).")
+    p.add_argument("--max-traversals", type=int, default=0, help="Caller traversal limit (0 = op 4 ceiling).")
+    p.add_argument("--max-depth", type=int, default=0, help="Caller AST depth limit (0 = op 4 ceiling).")
+    p.add_argument("--max-alloc", type=int, default=0, help="Caller alloc bytes limit (0 = op 4 ceiling).")
     p.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON result.")
     return p
 
 
 def run_verify_dcert_command(args: argparse.Namespace, repo_root: Path | None = None) -> int:
     """Execute the `verify-dcert` CLI subcommand."""
-    budget = {
+    limits = {
         "max_steps": int(getattr(args, "max_steps", 0)),
         "max_level_branches": int(getattr(args, "max_branches", 0)),
         "max_traversals": int(getattr(args, "max_traversals", 0)),
@@ -182,7 +182,7 @@ def run_verify_dcert_command(args: argparse.Namespace, repo_root: Path | None = 
         args.goal,
         export_lean_out=getattr(args, "export_lean", None),
         declared_stratum=str(getattr(args, "declared_stratum", "S1")),
-        budget=budget,
+        limits=limits,
         repo_root=repo_root,
     )
     if getattr(args, "as_json", False):
