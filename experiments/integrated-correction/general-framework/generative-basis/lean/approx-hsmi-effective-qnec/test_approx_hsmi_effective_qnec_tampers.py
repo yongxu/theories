@@ -17,7 +17,7 @@ import check_approx_hsmi_effective_qnec as check
 
 PRELUDE = '''import ApproxHSMIAndEffectiveQNEC
 open ApproxHSMIAndEffectiveQNEC Becoming.Kernel.Modal Becoming.FinitePrefixFirewall
-open OperationalSpace InevitableLaws LorentzianContinuumEmergence QuantumFrontierFoundations
+open OperationalSpace InevitableLaws LorentzianSpacetimeGravity QuantumFrontierFoundations
 '''
 
 # Phase-2 semantic-wall probes anchored to the committed CFP15 theorem signatures.
@@ -34,6 +34,35 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   linarith [hS.2.2.2]''',
         '''intro _ _ _ _ _ _ _
   exact (le_refl (0 : ℝ))''',
+        r'type mismatch',
+    ),
+    'strong_expansion_qfc_wall': (
+        '''∀ (A G θ T_kk sOut'' : ℝ) (hA : 0 < A) (hG : 0 < G) (hθ : θ ≠ 0)
+            (hSat : sOut'' = 2 * Real.pi * A * T_kk),
+          let c : PerturbativeNullCut :=
+            { A := A, G := G, θ := θ, σSq := 0, Rkk := 8 * Real.pi * G * T_kk, R_tidal := 0,
+              T_kk := T_kk, sOut'' := sOut'', K_exp'' := 2 * Real.pi * A * T_kk, hsmiDefect := 0,
+              hA := hA, hG := hG, hσ := le_rfl, hRtidal := le_rfl, hDefect := le_rfl,
+              hEin := rfl, hModDefect := by simp }
+          cutSGenDD c ≤ 0''',
+        '''intro h
+  have hBreak := strong_expansion_tidal_defect_breaks_perturbative_qfc 1 1 1 0 0
+    one_pos one_pos one_ne_zero (by ring)
+  have hLe := h 1 1 1 0 0 one_pos one_pos one_ne_zero (by ring)
+  dsimp only at hBreak hLe
+  linarith [hBreak.2]''',
+        '''intro A G θ T_kk sOut'' hA hG _ hSat
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'uv_aliasing_discrete_qnec_wall': (
+        '''∀ (a : ℝ), 0 < a →
+          0 ≤ discreteSecondDiff (fun x => x ^ 2 - (2 / a ^ 2) * x ^ 4) 0 a''',
+        '''intro h
+  have hNeg := (sub_planck_aliasing_breaks_discrete_qnec 1 one_pos).2.2
+  linarith [h 1 one_pos]''',
+        '''intro a _
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
     'sub_planck_uv_window_wall': (
