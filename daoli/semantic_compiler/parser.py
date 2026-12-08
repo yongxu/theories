@@ -10,7 +10,7 @@ branch taint provenance, and renders ASTs back into bracket-free Chinese.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 import json
 from typing import Any
@@ -28,6 +28,7 @@ from .algebra import (
     role_dict,
 )
 from .lexicon import LexEntry
+from .refinement import inspect_sem_expr_underspecification
 from .verb_schemas import VerbRegistry
 from ..wasm_client import invoke_module
 
@@ -61,6 +62,7 @@ class ParseResult:
     parse_count_saturated: bool = False
     open_locus_prompts: tuple[dict[str, Any], ...] = ()
     pinned_ast_hash: str | None = None
+    needs_guidance_slots: tuple[dict[str, Any], ...] = ()
 
 
 def _serialize_lex_entry(entry: LexEntry) -> dict[str, Any]:
@@ -830,6 +832,13 @@ def compile_chinese_sentence(
 
     ast_raw = resp.get("ast")
     expr = _hydrate_sem_expr(ast_raw) if isinstance(ast_raw, dict) else None
+    underspec_slots = inspect_sem_expr_underspecification(expr) if expr is not None else ()
+    needs_guidance_slots: tuple[dict[str, Any], ...] = tuple(s.to_dict() for s in underspec_slots)
+    if expr is not None and underspec_slots:
+        expr_meta_map = dict(expr.meta)
+        expr_meta_map["fate"] = "NEEDS_GUIDANCE"
+        expr_meta_map["needs_guidance"] = list(needs_guidance_slots)
+        expr = replace(expr, meta=tuple(sorted(expr_meta_map.items())))
 
     diags: list[ParseDiagnostic] = []
     seen_msgs: set[str] = set()
@@ -880,6 +889,7 @@ def compile_chinese_sentence(
     has_open_locus = (
         bool(resp.get("has_open_locus"))
         or bool(unmapped)
+        or bool(underspec_slots)
         or raw_fate == "OPEN_LOCUS"
         or raw_status == "UNDECIDED_UNMAPPED_YET"
         or any(isinstance(alt, Mapping) and str(alt.get("fate") or "") == "OPEN_LOCUS" for alt in alternatives)
@@ -920,9 +930,12 @@ def compile_chinese_sentence(
             })
 
     raw_prompts = resp.get("open_locus_prompts")
-    open_locus_prompts: tuple[dict[str, Any], ...] = tuple(
+    prompts_list: list[dict[str, Any]] = [
         dict(p) for p in (raw_prompts or ()) if isinstance(p, Mapping)
-    )
+    ]
+    if needs_guidance_slots:
+        prompts_list.extend(dict(s) for s in needs_guidance_slots)
+    open_locus_prompts: tuple[dict[str, Any], ...] = tuple(prompts_list)
     raw_pinned = resp.get("pinned_ast_hash")
     pinned_ast_hash: str | None = (
         str(raw_pinned) if isinstance(raw_pinned, str) and raw_pinned.strip() else None
@@ -934,7 +947,9 @@ def compile_chinese_sentence(
     )
     ok = bool(resp.get("ok")) and (expr is not None) and not has_blocking_diag
     if not raw_status:
-        if has_open_locus:
+        if underspec_slots and not unmapped:
+            status = "NEEDS_GUIDANCE"
+        elif has_open_locus:
             status = "UNDECIDED_UNMAPPED_YET"
         elif ok:
             status = "KERNEL_ADMISSIBLE"
@@ -946,6 +961,8 @@ def compile_chinese_sentence(
             status = "REJECTED_PARSE"
     else:
         status = raw_status
+    if status == "KERNEL_ADMISSIBLE" and underspec_slots:
+        status = "NEEDS_GUIDANCE"
     if status == "KERNEL_ADMISSIBLE" and not ok:
         status = "REJECTED_FW2" if any(d.code.startswith("E-FW2") for d in diags) else "REJECTED_PARSE"
 
@@ -976,6 +993,7 @@ def compile_chinese_sentence(
         parse_count_saturated=parse_count_saturated,
         open_locus_prompts=open_locus_prompts,
         pinned_ast_hash=pinned_ast_hash,
+        needs_guidance_slots=needs_guidance_slots,
     )
 
 

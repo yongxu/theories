@@ -1987,6 +1987,48 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
                 f"extra={sorted(seen_reg_chars - expected_reg_chars)}"
             )
 
+    # Check 27: Single-SSOT finite_basis_b0 convergence (34 B_0 primitives -> Macro -> OpenAnchors)
+    fb_b0 = data.get("finite_basis_b0")
+    fb_count = 0
+    if not isinstance(fb_b0, dict):
+        errors.append("Check 27: missing 'finite_basis_b0' SSOT projection")
+    else:
+        prims = fb_b0.get("primitives")
+        if fb_b0.get("b0_count") != 34 or not isinstance(prims, list) or len(prims) != 34:
+            errors.append(f"Check 27: finite_basis_b0 must contain 34 B_0 primitives")
+        else:
+            fb_count = len(prims)
+            for p_row in prims:
+                g = p_row.get("glyph", "")
+                st = p_row.get("stratum", "")
+                if (st in ("S3", "U") or g in ("生", "愿", "义", "读")) and (
+                    p_row.get("lean_anchors") or not p_row.get("forbid_lean_anchors")
+                ):
+                    errors.append(f"Check 27 FW2/U violation on finite_basis_b0 primitive {g!r}")
+        if "如" not in (fb_b0.get("unmapped_yet") or ()):
+            errors.append("Check 27 Rule 2 violation: '如' missing from finite_basis_b0.unmapped_yet")
+        if fb_b0.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS":
+            errors.append("Check 27 FW1 violation: finite_basis_b0 overall_certification must be NEVER_CERTIFIED_BY_FINITE_LOGS")
+        for m_row in fb_b0.get("macro_expansions", []):
+            st_raw = str(m_row.get("stratum", ""))
+            st_parts = {p.strip() for p in st_raw.replace(",", "|").split("|") if p.strip()}
+            if ("S3" in st_parts or "U" in st_parts) and m_row.get("lean_anchors"):
+                errors.append(f"Check 27 FW2/U violation on macro {m_row.get('word')!r}")
+        for rel_spec in ("spec/wen_atoms.json", "spec/daoli_lexicon.json"):
+            sp_path = repo_root / rel_spec
+            if sp_path.is_file():
+                sp_obj = json.loads(sp_path.read_text(encoding="utf-8"))
+                if sp_obj.get("finite_basis_b0") != fb_b0:
+                    errors.append(f"Check 27 SSOT drift: daoli-glyph-dag.json finite_basis_b0 != {rel_spec}")
+        bt_path = repo_root / "drafts" / "2026-12-08-wen-finite-basis" / "basis_table.json"
+        if bt_path.is_file():
+            bt_bytes = bt_path.read_bytes()
+            bt_sha = hashlib.sha256(bt_bytes).hexdigest()
+            if fb_b0.get("source_sha256") != bt_sha:
+                errors.append(
+                    f"Check 27 SSOT drift: finite_basis_b0.source_sha256={fb_b0.get('source_sha256')!r} != {bt_sha!r}"
+                )
+
     used_corpus_chars: set[str] = set()
     for d in derived:
         used_corpus_chars.update(d.get("def_expr", ""))
@@ -2088,6 +2130,7 @@ def verify_data(data: dict, repo_root: Path = ROOT, lean_decl_map: dict[str, set
         "semantic_verified_count": sem_counts["verified_against_lean"],
         "semantic_name_only_count": sem_counts["name_checked_only"],
         "semantic_normative_count": sem_counts["normative_zero_anchor"],
+        "finite_basis_b0_count": fb_count,
     }
     computed = {
         "deps": deps,
@@ -2400,6 +2443,20 @@ def render_atlas(data: dict, metrics: dict, computed: dict) -> str:
         lines.append(
             f"| **{row['source']}** | `{row['target']}` | {row['hypothesis']} | {row['counterexample_watch']} |"
         )
+    fb_b0 = data.get("finite_basis_b0")
+    if isinstance(fb_b0, dict):
+        lp = fb_b0.get("layer_projection", {})
+        lc = lp.get("legacy_431_counts", {})
+        cl_map = fb_b0.get("clusters", {})
+        lines.extend([
+            "",
+            f"## 十二、有限基底 `B_0` 单一真源投影（`WFB1` · `{fb_b0.get('b0_count', 34)}` 元基底 → `Macro` → `OpenAnchors`）",
+            "",
+            f"- **权威来源**：`{fb_b0.get('source_path', '')}`（SHA-256 `{str(fb_b0.get('source_sha256', ''))[:12]}`），与 `spec/wen_atoms.json`、`spec/daoli_lexicon.json` 双向零漂移同步；认证标记 `{fb_b0.get('overall_certification', 'NEVER_CERTIFIED_BY_FINITE_LOGS')}`。",
+            f"- **四簇正交基底（34 元）**：`C1_he`（`{' '.join(cl_map.get('C1_he', []))}`）· `C2_dong`（`{' '.join(cl_map.get('C2_dong', []))}`）· `C3_mingque`（`{' '.join(cl_map.get('C3_mingque', []))}`）· `C4_shoujie`（`{' '.join(cl_map.get('C4_shoujie', []))}`）。",
+            f"- **三分状态与守界**：`{' / '.join(fb_b0.get('tri_partition_states', []))}`；`unmapped_yet = {fb_b0.get('unmapped_yet', [])}`（依然未知）；规范零锚 `生/愿/义[S3]` 与隔离读层 `读[U]` 均锁定 `lean_anchors = []`。",
+            f"- **431 闭集层级投影**：`Basis={lc.get('Basis', 31)}` · `Macro={lc.get('Macro', 331)}` · `OpenAnchor={lc.get('OpenAnchor', 68)}` · `UnmappedYet={lc.get('UnmappedYet', 1)}`（`B_0` 增量 3 字 `{lp.get('b0_new_vs_legacy_431', [])}`）。",
+        ])
     lines.append("")
     return "\n".join(lines)
 

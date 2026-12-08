@@ -36,6 +36,8 @@ LEXICON_SPEC_PATH: Path = SPEC_DIR / "daoli_lexicon.json"
 PACKAGES_SPEC_PATH: Path = SPEC_DIR / "kernel_packages.json"
 WEN_ATOMS_SPEC_PATH: Path = SPEC_DIR / "wen_atoms.json"
 MACROS_SPEC_PATH: Path = SPEC_DIR / "compression_macros.json"
+BASIS_TABLE_PATH: Path = REPO_ROOT / "drafts" / "2026-12-08-wen-finite-basis" / "basis_table.json"
+DAG_DATA_PATH: Path = REPO_ROOT / "theories" / "becoming" / "results" / "data" / "daoli-glyph-dag.json"
 HOVER_DOCS_PATH: Path = SPEC_DIR / "dist" / "hover_docs.json"
 TMLANG_PATH: Path = REPO_ROOT / "tools" / "vscode-daoli" / "syntaxes" / "daoli.tmLanguage.json"
 RUST_SPEC_SRC_DIR: Path = REPO_ROOT / "daoli-wasm" / "crates" / "daoli-spec" / "src"
@@ -475,6 +477,147 @@ def validate_compression_macros(
     return errors
 
 
+def build_finite_basis_b0_projection(
+    basis_table: dict[str, Any],
+    source_sha: str,
+) -> dict[str, Any]:
+    """Build deterministic ``Basis -> Macro -> OpenAnchors`` SSOT projection from ``basis_table.json``."""
+    clusters: dict[str, list[str]] = {
+        str(c["cluster_id"]): []
+        for c in basis_table.get("clusters", [])
+        if isinstance(c, dict) and c.get("cluster_id")
+    }
+    primitives_proj: list[dict[str, Any]] = []
+    for prim in basis_table.get("primitives", []):
+        if not isinstance(prim, dict):
+            continue
+        cid = str(prim["cluster_id"])
+        glyph = str(prim["glyph"])
+        clusters.setdefault(cid, []).append(glyph)
+        primitives_proj.append({
+            "id": str(prim["id"]),
+            "glyph": glyph,
+            "cluster_id": cid,
+            "stratum": str(prim["stratum"]),
+            "pillar_or_gate": str(prim.get("pillar_or_gate", "")),
+            "forbid_lean_anchors": bool(prim.get("forbid_lean_anchors", False)),
+            "lean_anchors": list(prim.get("lean_anchors") or ()),
+            "subsumes": list(prim.get("subsumes") or ()),
+        })
+
+    macros_proj: list[dict[str, Any]] = []
+    for macro in basis_table.get("macro_expansions", []):
+        if not isinstance(macro, dict):
+            continue
+        macros_proj.append({
+            "word": str(macro["word"]),
+            "kind": str(macro.get("kind", "")),
+            "stratum": str(macro.get("stratum", "")),
+            "expansion_b0": list(macro.get("expansion_b0") or ()),
+            "lean_anchors": list(macro.get("lean_anchors") or ()),
+        })
+
+    contractions = basis_table.get("contraction_mappings", {})
+    legacy_431 = contractions.get("legacy_431_summary", {})
+    legacy_30 = contractions.get("legacy_roots_30", {})
+    r30_counts: dict[str, int] = {}
+    for row in legacy_30.get("mappings", []) if isinstance(legacy_30, dict) else ():
+        if isinstance(row, dict):
+            layer = str(row.get("target_layer", ""))
+            if layer:
+                r30_counts[layer] = r30_counts.get(layer, 0) + 1
+
+    unmapped_glyphs = [
+        str(u["glyph"])
+        for u in basis_table.get("unmapped_yet", [])
+        if isinstance(u, dict) and u.get("glyph")
+    ]
+    return {
+        "schema_version": str(basis_table.get("schema_version", "wen-finite-basis-v1")),
+        "source_path": "drafts/2026-12-08-wen-finite-basis/basis_table.json",
+        "source_sha256": source_sha,
+        "overall_certification": str(
+            basis_table.get("overall_certification", "NEVER_CERTIFIED_BY_FINITE_LOGS")
+        ),
+        "b0_count": len(primitives_proj),
+        "tri_partition_states": list(
+            basis_table.get("tri_partition", {}).get(
+                "states", ["Preserved", "SafelyOmitted", "NeedsGuidance"]
+            )
+        ),
+        "unmapped_yet": unmapped_glyphs,
+        "normative_zero_anchor_glyphs": ["生", "愿", "义"],
+        "reading_isolated_zero_anchor_glyphs": ["读"],
+        "clusters": clusters,
+        "primitives": primitives_proj,
+        "macro_expansions": macros_proj,
+        "layer_projection": {
+            "layers": list(legacy_431.get("layers", ["Basis", "Macro", "OpenAnchor", "UnmappedYet"])),
+            "legacy_431_counts": dict(legacy_431.get("layer_counts", {})),
+            "b0_in_legacy_431_count": int(legacy_431.get("b0_in_legacy_431_count", 31)),
+            "b0_new_vs_legacy_431": list(legacy_431.get("b0_new_vs_legacy_431", ["境", "称", "缺"])),
+            "legacy_roots_30_counts": r30_counts,
+        },
+    }
+
+
+def validate_finite_basis_b0(
+    wen_atoms_spec: dict[str, Any],
+    lexicon_spec: dict[str, Any],
+) -> list[str]:
+    """Verify Single-SSOT ``finite_basis_b0`` projection across ``spec/`` and ``basis_table.json``."""
+    errors: list[str] = []
+    wa_b0 = wen_atoms_spec.get("finite_basis_b0")
+    dl_b0 = lexicon_spec.get("finite_basis_b0")
+    if not isinstance(wa_b0, dict):
+        errors.append("wen_atoms.json missing 'finite_basis_b0' SSOT projection")
+        return errors
+    if not isinstance(dl_b0, dict):
+        errors.append("daoli_lexicon.json missing 'finite_basis_b0' SSOT projection")
+        return errors
+    if wa_b0 != dl_b0:
+        errors.append("SSOT drift: wen_atoms.finite_basis_b0 != daoli_lexicon.finite_basis_b0")
+
+    if wa_b0.get("overall_certification") != "NEVER_CERTIFIED_BY_FINITE_LOGS":
+        errors.append("finite_basis_b0 must preserve overall_certification=NEVER_CERTIFIED_BY_FINITE_LOGS")
+    if wa_b0.get("b0_count") != 34 or len(wa_b0.get("primitives", [])) != 34:
+        errors.append(f"finite_basis_b0 must contain exactly 34 B_0 primitives")
+    if "如" not in wa_b0.get("unmapped_yet", []):
+        errors.append("finite_basis_b0 must preserve `如` in unmapped_yet")
+    for tok in wa_b0.get("primitives", []):
+        g = tok.get("glyph")
+        st = tok.get("stratum")
+        if (st in ("S3", "U") or g in ("生", "愿", "义", "读")) and (
+            tok.get("lean_anchors") or not tok.get("forbid_lean_anchors")
+        ):
+            errors.append(f"FW2/U violation in finite_basis_b0 primitive {g!r}")
+    for macro in wa_b0.get("macro_expansions", []):
+        st_raw = str(macro.get("stratum", ""))
+        st_parts = {p.strip() for p in st_raw.replace(",", "|").split("|") if p.strip()}
+        if ("S3" in st_parts or "U" in st_parts) and macro.get("lean_anchors"):
+            errors.append(f"FW2/U violation in finite_basis_b0 macro {macro.get('word')!r}")
+
+    serialized = json.dumps(wa_b0, ensure_ascii=False)
+    for forbidden in ("虚词", "dead_character", "死字"):
+        if forbidden in serialized:
+            errors.append(f"Forbidden terminology {forbidden!r} in finite_basis_b0")
+
+    if BASIS_TABLE_PATH.is_file():
+        bt_data, bt_sha = _load_spec_json(BASIS_TABLE_PATH)
+        expected = build_finite_basis_b0_projection(bt_data, bt_sha)
+        if wa_b0 != expected:
+            errors.append(
+                "SSOT drift between drafts/2026-12-08-wen-finite-basis/basis_table.json and spec/ finite_basis_b0"
+            )
+    if DAG_DATA_PATH.is_file():
+        dag_data, _ = _load_spec_json(DAG_DATA_PATH)
+        if dag_data.get("finite_basis_b0") != wa_b0:
+            errors.append(
+                "SSOT drift between daoli-glyph-dag.json and spec/ finite_basis_b0"
+            )
+    return errors
+
+
 def validate_all_specs(
     surface_spec: dict[str, Any],
     lexicon_spec: dict[str, Any],
@@ -482,7 +625,7 @@ def validate_all_specs(
     wen_atoms_spec: dict[str, Any],
     macros_spec: dict[str, Any],
 ) -> dict[str, Any]:
-    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands, WenAtoms, CompressionMacros)."""
+    """Run all spec invariants (CP1, FW2, Rule 2, Guard 1, ConstId bands, WenAtoms, CompressionMacros, FiniteBasisB0)."""
     cp1 = validate_cp1_fiber_context_disjoint(surface_spec)
     errors: list[str] = []
     if not cp1["ok"]:
@@ -494,6 +637,7 @@ def validate_all_specs(
     errors.extend(validate_const_id_partition(packages_spec))
     errors.extend(validate_wen_atoms(wen_atoms_spec, lexicon_spec))
     errors.extend(validate_compression_macros(macros_spec, surface_spec))
+    errors.extend(validate_finite_basis_b0(wen_atoms_spec, lexicon_spec))
     return {
         "ok": len(errors) == 0,
         "cp1": cp1,
@@ -1314,15 +1458,56 @@ def compute_targets(
     }
 
 
+def _upsert_root_json_key_minimally(path: Path, key: str, value: Any) -> None:
+    """Insert or replace top-level ``key`` at the end of a JSON object without reformatting earlier keys."""
+    raw = path.read_text(encoding="utf-8")
+    existing = json.loads(raw, parse_float=_reject_float, parse_constant=_reject_nonfinite)
+    if not isinstance(existing, dict):
+        raise ValueError(f"Expected JSON object in {path}")
+    formatted_val = json.dumps(value, ensure_ascii=False, indent=2)
+    indented_val = formatted_val.replace("\n", "\n  ")
+    key_json = json.dumps(key, ensure_ascii=False)
+    marker = f'\n  {key_json}: '
+    if key in existing and marker in raw:
+        idx = raw.rfind(marker)
+        tail_idx = raw.rfind("\n}")
+        if idx != -1 and tail_idx != -1 and tail_idx > idx:
+            updated = raw[:idx] + f"\n  {key_json}: {indented_val}\n}}\n"
+            path.write_text(updated, encoding="utf-8")
+            return
+    tail_idx = raw.rfind("\n}")
+    if tail_idx == -1:
+        existing[key] = value
+        path.write_text(json.dumps(existing, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
+    prefix = raw[:tail_idx].rstrip()
+    sep = "" if prefix.endswith("{") else ","
+    updated = f"{prefix}{sep}\n  {key_json}: {indented_val}\n}}\n"
+    path.write_text(updated, encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Daoli spec validator and code generator")
     group = parser.add_mutually_exclusive_group(required=False)
     group.add_argument("--write", action="store_true", help="Validate specs and write generated artifacts")
     group.add_argument("--check", action="store_true", help="Validate specs and verify zero drift on generated artifacts")
     parser.add_argument("--lean", action="store_true", help="Generate (or with --check, check) Lean DaoliDSL/Glyphs.lean only")
+    parser.add_argument("--sync-b0", action="store_true", help="Sync finite_basis_b0 projection from basis_table.json into spec/ and daoli-glyph-dag.json")
     args = parser.parse_args(argv)
-    if not (args.write or args.check or args.lean):
-        parser.error("one of --write, --check, or --lean is required")
+    if not (args.write or args.check or args.lean or args.sync_b0):
+        parser.error("one of --write, --check, --lean, or --sync-b0 is required")
+
+    if args.sync_b0:
+        bt_data, bt_sha = _load_spec_json(BASIS_TABLE_PATH)
+        b0_proj = build_finite_basis_b0_projection(bt_data, bt_sha)
+        for target_path in (WEN_ATOMS_SPEC_PATH, LEXICON_SPEC_PATH, DAG_DATA_PATH):
+            _upsert_root_json_key_minimally(target_path, "finite_basis_b0", b0_proj)
+        print(
+            f"daoli_spec_gen: synced finite_basis_b0 (34 primitives, source_sha={bt_sha[:12]}) "
+            "to spec/wen_atoms.json, spec/daoli_lexicon.json, and daoli-glyph-dag.json"
+        )
+        if not (args.write or args.check or args.lean):
+            return 0
 
     surface_spec, surface_sha = _load_spec_json(SURFACE_SPEC_PATH)
     lexicon_spec, lexicon_sha = _load_spec_json(LEXICON_SPEC_PATH)

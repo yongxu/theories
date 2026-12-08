@@ -2,7 +2,7 @@
   "schema_version": "daoli-spec-v1",
   "spec_stamps": {
     "surface_keywords_sha256": "3ad25e803879bf5ed0fb90135b0c93c14bc63058ad43023f9ec0f37f661e5e83",
-    "daoli_lexicon_sha256": "473237698b35c07d09d6ca2d583c43fe9c0f06b26aafd7e4c0821eddd3c795e2",
+    "daoli_lexicon_sha256": "d7e3bafbf7b0ec4d7bfc704692f05c7fb132f8a0a1a43cbf19fd51b403dbc471",
     "kernel_packages_sha256": "fdc76c3939ca3e2e78555d50c46f2476d234e51c7c73400f1ecd343a42710011"
   },
   "const_id_bands": {
