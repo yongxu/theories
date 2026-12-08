@@ -1287,26 +1287,6 @@
    "category": "support",
    "reason": "Reflexivity of agreement on the contacts (every signal agrees with itself), a one-line lemma with no reading on the base."
   },
-  "Becoming.Contextual.Reports.proper": {
-   "module": "Becoming.Context",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.Contextual.conflict_irrefl": {
-   "module": "Becoming.Context",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.Contextual.conflict_symm": {
-   "module": "Becoming.Context",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.Contextual.proper_unit_iff_agree": {
-   "module": "Becoming.Context",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
   "Becoming.Contextual.reports_of_proper_with_picker": {
    "module": "Becoming.Context",
    "category": "general-structure",
@@ -3592,11 +3572,6 @@
    "category": "general-structure",
    "reason": "HeldForReading.after_rule_le_iff: a law of any finite model of candidates with natural-number weights, acts and values (what holding an act for a reading is worth); it waits for a formation's own valuation and the reading formation's state, on the base (RF)"
   },
-  "Becoming.HeldForReading.bestOf_best": {
-   "module": "Becoming.HeldForReading",
-   "category": "general-structure",
-   "reason": "HeldForReading.bestOf_best: a law of any finite model of candidates with natural-number weights, acts and values (what holding an act for a reading is worth); it waits for a formation's own valuation and the reading formation's state, on the base (RF)"
-  },
   "Becoming.HeldForReading.committed_le_held": {
    "module": "Becoming.HeldForReading",
    "category": "general-structure",
@@ -4552,6 +4527,26 @@
    "category": "general-structure",
    "reason": "Core Kernel I (0-axiom) universal exact-summary / fiber-closure characterization."
   },
+  "Becoming.Kernel.Modal.fiberSplit_iff_not_closed": {
+   "module": "Becoming.Kernel.Modal",
+   "category": "general-structure",
+   "reason": "Core Kernel I (0-axiom) constructive equivalence between FiberSplit and non-closure on finite carriers."
+  },
+  "Becoming.Kernel.Modal.fiberSplit_map_coarsen": {
+   "module": "Becoming.Kernel.Modal",
+   "category": "general-structure",
+   "reason": "Core Kernel I (0-axiom) monotonicity of FiberSplit under projection coarsening."
+  },
+  "Becoming.Kernel.Modal.fiberSplit_refutes_closed_cert": {
+   "module": "Becoming.Kernel.Modal",
+   "category": "general-structure",
+   "reason": "Core Kernel I (0-axiom) refutation of any projection-fiber-closed certificate by FiberSplit."
+  },
+  "Becoming.Kernel.Modal.fiberSplit_refutes_reads_off": {
+   "module": "Becoming.Kernel.Modal",
+   "category": "general-structure",
+   "reason": "Core Kernel I (0-axiom) refutation of exact quotient decoders by FiberSplit."
+  },
   "Becoming.Kernel.Modal.lfp_fixed": {
    "module": "Becoming.Kernel.Modal",
    "category": "general-structure",
@@ -4561,6 +4556,11 @@
    "module": "Becoming.Kernel.Modal",
    "category": "general-structure",
    "reason": "Polymorphic or abstract domain structural law outside the base vocabulary."
+  },
+  "Becoming.Kernel.Modal.not_closed_iff_not_not_fiberSplit": {
+   "module": "Becoming.Kernel.Modal",
+   "category": "general-structure",
+   "reason": "Core Kernel I (0-axiom) constructive double-negation duality between FiberSplit and non-closure."
   },
   "Becoming.KindProfiles.arising_outside_of_kind_profile": {
    "module": "Becoming.RenewalOpening",
@@ -10632,36 +10632,6 @@
    "category": "model-witness",
    "reason": "Concrete finite model witness, numerical calculation, or boundary/premise-necessity counterexample."
   },
-  "Becoming.SchemeFamily.computes_high": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.SchemeFamily.computes_low": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.SchemeFamily.computes_pred": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.SchemeFamily.computes_right": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.SchemeFamily.computes_select": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
-  "Becoming.SchemeFamily.computes_sub": {
-   "module": "Becoming.SchemeFamily",
-   "category": "support",
-   "reason": "Arithmetic, list, congruence, preorder, or combinator helper lemma supporting domain theorems."
-  },
   "Becoming.SchemeFamily.index_examples": {
    "module": "Becoming.SchemeFamily",
    "category": "model-witness",
@@ -11412,11 +11382,6 @@
    "category": "model-witness",
    "reason": "Concrete finite model witness, numerical calculation, or boundary/premise-necessity counterexample."
   },
-  "Becoming.StandpointReports.glues_iff_agree_of_answers": {
-   "module": "Becoming.StandpointReports",
-   "category": "restates",
-   "reason": "Direct restatement, specialization, or kernel-wrapper equivalence of an already connected or sibling law."
-  },
   "Becoming.StandpointReports.pairwise_possible_without_joint": {
    "module": "Becoming.StandpointReports",
    "category": "model-witness",
@@ -11426,11 +11391,6 @@
    "module": "Becoming.StandpointReports",
    "category": "model-witness",
    "reason": "Concrete finite model witness, numerical calculation, or boundary/premise-necessity counterexample."
-  },
-  "Becoming.StandpointReports.proper_iff_contextual": {
-   "module": "Becoming.StandpointReports",
-   "category": "restates",
-   "reason": "Direct restatement, specialization, or kernel-wrapper equivalence of an already connected or sibling law."
   },
   "Becoming.Steps.Growing.generation": {
    "module": "Becoming.WideningOnTheMap",

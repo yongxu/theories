@@ -1,12 +1,12 @@
 {
   "status": "passed",
-  "utc": "20261207T223820.169412Z",
+  "utc": "20261208T001749.005962Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "architecture_layer": "L1-L3-constructive",
   "package": "BecomingConstructive",
   "mathlib": false,
   "python_optimize": true,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223820.169412Z",
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261208T001749.005962Z",
   "bridge_module": "DaoliGrammar",
   "compile_order": [
     "GenerativeCore",
@@ -86,7 +86,7 @@
   },
   "source_sha256": {
     "GenerativeCore": "d5f0bc032e3933d80911fec46fc26c4a38f99d68b0f46cb13f99f05d64ac7046",
-    "Becoming.Kernel.Modal": "95780cd0de233b9f049bf6c6e9ba4d1a20f3fcf54a1344cda5f6eb2b52357fe5",
+    "Becoming.Kernel.Modal": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
     "Becoming.Prelude": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
     "Becoming.CoreHelpers": "ffccff9416a827b27f2b755329913e74528f5dbf218717e052e7d4d5cf5c1c3e",
     "Becoming.Kernel.DissipativeOpen": "d8a55b95dd8a1a3f1d1868aaf2f86d8610e814fe43c48f332bd8dd7659c50289",
@@ -125,17 +125,15 @@
   "checker_sha256": {
     "check_daoli_grammar.py": "89ff4c5f39bf198a624eec96cd25ea63ea491bb0e198c035e06201cf5a7c34c9",
     "module_checker.py": "63db61db638aadbc84863a4cf67fef1117149ff284554216b2a75d586d745f76",
-    "check_becoming.py": "fffd4c32ea9b14cd8df41a147d1d8682b0295c1eda50dede65bf77f7fd936057",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "a126937920b9d768b8a896538931817b9db923d6ede29bed03357517b86f52a2",
+  "runner_sha256": "4cec508e319d6c2a6c24e0e327b67be17b2aa705b9c3a081d81f62ddc4130cfc",
   "source_commit": {
-    "main": "cb84fcce987f0b1a946d44cf061520d02e241686",
+    "main": "c39b7444dfdff4ccbb6de1e6f000f6f938fecd55",
     "copied": [
-      "DaoliGrammar.Alignment.AlignmentPathologies.lean",
-      "DaoliGrammar.Alignment.Core.lean",
-      "DaoliGrammar.Alignment.SymbolicFlow.lean",
-      "module_checker.py"
+      "Becoming.Kernel.Modal.lean",
+      "check_becoming.py"
     ]
   },
   "scope": "Rule-9 unified 0-axiom Init-only DaoliGrammar package (Row LU1), collapsing CognitiveSubstrate (CGG2), CognitiveGrammar (CGG1), CognitiveGrammarAlignment (CGG3), CognitiveEmpiricalFoundations (CGG4), and FormalChineseContract (CGG6) directly onto Becoming.Kernel.{DissipativeOpen.OrderedScale, Enriched.QuasiDist, Modal}.",
@@ -145,7 +143,99 @@
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
-      "version.log"
+      "version.log",
+      "DaoliGrammar.Substrate.log",
+      "DaoliGrammar.PhaseSplits.log",
+      "DaoliGrammar.UniversalCombinators.log",
+      "DaoliGrammar.SemiringFieldFiber.log",
+      "DaoliGrammar.ComputationFiber.log",
+      "DaoliGrammar.SubstrateLiveCognition.log",
+      "DaoliGrammar.Pragmatics.log",
+      "DaoliGrammar.Syntax.log",
+      "DaoliGrammar.Semantics.log",
+      "DaoliGrammar.Metatheory.log",
+      "DaoliGrammar.UCICLowering.log",
+      "DaoliGrammar.ParametricFiber.log",
+      "DaoliGrammar.LiveCognition.log",
+      "DaoliGrammar.Alignment.Firewalls.log",
+      "DaoliGrammar.Alignment.EmpiricalWalls.log",
+      "DaoliGrammar.Empirical.SignedFirewall.log",
+      "DaoliGrammar.Empirical.CrossTurnProvenance.log",
+      "DaoliGrammar.FormalChinese.Syntax.log",
+      "DaoliGrammar.FormalChinese.ExecutableContract.log",
+      "DaoliGrammar.FormalChinese.XRayDichotomy.log",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log",
+      "DaoliGrammar.FormalChinese.Master.log",
+      "DaoliGrammar.log",
+      "DaoliGrammarSubstrateAxiomAudit.log",
+      "DaoliGrammarSubstrateSignatures.log",
+      "DaoliGrammarSubstrateEnvAudit.log",
+      "DaoliGrammarPhaseSplitsAxiomAudit.log",
+      "DaoliGrammarPhaseSplitsSignatures.log",
+      "DaoliGrammarPhaseSplitsEnvAudit.log",
+      "DaoliGrammarUniversalCombinatorsAxiomAudit.log",
+      "DaoliGrammarUniversalCombinatorsSignatures.log",
+      "DaoliGrammarUniversalCombinatorsEnvAudit.log",
+      "DaoliGrammarSemiringFieldFiberAxiomAudit.log",
+      "DaoliGrammarSemiringFieldFiberSignatures.log",
+      "DaoliGrammarSemiringFieldFiberEnvAudit.log",
+      "DaoliGrammarComputationFiberAxiomAudit.log",
+      "DaoliGrammarComputationFiberSignatures.log",
+      "DaoliGrammarComputationFiberEnvAudit.log",
+      "DaoliGrammarSubstrateLiveCognitionAxiomAudit.log",
+      "DaoliGrammarSubstrateLiveCognitionSignatures.log",
+      "DaoliGrammarSubstrateLiveCognitionEnvAudit.log",
+      "DaoliGrammarPragmaticsAxiomAudit.log",
+      "DaoliGrammarPragmaticsSignatures.log",
+      "DaoliGrammarPragmaticsEnvAudit.log",
+      "DaoliGrammarSyntaxAxiomAudit.log",
+      "DaoliGrammarSyntaxSignatures.log",
+      "DaoliGrammarSyntaxEnvAudit.log",
+      "DaoliGrammarSemanticsAxiomAudit.log",
+      "DaoliGrammarSemanticsSignatures.log",
+      "DaoliGrammarSemanticsEnvAudit.log",
+      "DaoliGrammarMetatheoryAxiomAudit.log",
+      "DaoliGrammarMetatheorySignatures.log",
+      "DaoliGrammarMetatheoryEnvAudit.log",
+      "DaoliGrammarUCICLoweringAxiomAudit.log",
+      "DaoliGrammarUCICLoweringSignatures.log",
+      "DaoliGrammarUCICLoweringEnvAudit.log",
+      "DaoliGrammarParametricFiberAxiomAudit.log",
+      "DaoliGrammarParametricFiberSignatures.log",
+      "DaoliGrammarParametricFiberEnvAudit.log",
+      "DaoliGrammarLiveCognitionAxiomAudit.log",
+      "DaoliGrammarLiveCognitionSignatures.log",
+      "DaoliGrammarLiveCognitionEnvAudit.log",
+      "DaoliGrammarAlignmentFirewallsAxiomAudit.log",
+      "DaoliGrammarAlignmentFirewallsSignatures.log",
+      "DaoliGrammarAlignmentFirewallsEnvAudit.log",
+      "DaoliGrammarAlignmentEmpiricalWallsAxiomAudit.log",
+      "DaoliGrammarAlignmentEmpiricalWallsSignatures.log",
+      "DaoliGrammarAlignmentEmpiricalWallsEnvAudit.log",
+      "DaoliGrammarEmpiricalSignedFirewallAxiomAudit.log",
+      "DaoliGrammarEmpiricalSignedFirewallSignatures.log",
+      "DaoliGrammarEmpiricalSignedFirewallEnvAudit.log",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceAxiomAudit.log",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceSignatures.log",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceEnvAudit.log",
+      "DaoliGrammarFormalChineseSyntaxAxiomAudit.log",
+      "DaoliGrammarFormalChineseSyntaxSignatures.log",
+      "DaoliGrammarFormalChineseSyntaxEnvAudit.log",
+      "DaoliGrammarFormalChineseExecutableContractAxiomAudit.log",
+      "DaoliGrammarFormalChineseExecutableContractSignatures.log",
+      "DaoliGrammarFormalChineseExecutableContractEnvAudit.log",
+      "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log",
+      "DaoliGrammarFormalChineseXRayDichotomySignatures.log",
+      "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log",
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log",
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log",
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log",
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log",
+      "DaoliGrammarFormalChineseMasterSignatures.log",
+      "DaoliGrammarFormalChineseMasterEnvAudit.log",
+      "DaoliGrammarAxiomAudit.log",
+      "DaoliGrammarSignatures.log",
+      "DaoliGrammarEnvAudit.log"
     ],
     "reused": {
       "GenerativeCore.log": {
@@ -153,8 +243,8 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261204T150110.247127Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261206T184645.702537Z",
-        "retained": "/private/tmp/kd1_becoming_out/becoming-checks/20261206T184645.702537Z"
+        "utc": "20261207T204643.593446Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261207T204643.593446Z"
       },
       "Becoming.Prelude.log": {
         "utc": "20261204T150110.247127Z",
@@ -165,12 +255,12 @@
         "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261204T150110.247127Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261206T184645.702537Z",
-        "retained": "/private/tmp/kd1_becoming_out/becoming-checks/20261206T184645.702537Z"
+        "utc": "20261207T204643.593446Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261207T204643.593446Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261206T184645.702537Z",
-        "retained": "/private/tmp/kd1_becoming_out/becoming-checks/20261206T184645.702537Z"
+        "utc": "20261207T204643.593446Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/becoming-checks/20261207T204643.593446Z"
       },
       "Becoming.Kernel.Diagonal.log": {
         "utc": "20261204T150110.247127Z",
@@ -179,58 +269,6 @@
       "Becoming.Kernel.FiniteCounting.log": {
         "utc": "20261206T184645.702537Z",
         "retained": "/private/tmp/kd1_becoming_out/becoming-checks/20261206T184645.702537Z"
-      },
-      "DaoliGrammar.Substrate.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.PhaseSplits.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.UniversalCombinators.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.SemiringFieldFiber.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.ComputationFiber.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.SubstrateLiveCognition.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.Pragmatics.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.Syntax.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.Semantics.log": {
-        "utc": "20261207T105357.648267Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105357.648267Z"
-      },
-      "DaoliGrammar.Metatheory.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammar.UCICLowering.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammar.ParametricFiber.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammar.LiveCognition.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
       },
       "DaoliGrammar.Alignment.Core.log": {
         "utc": "20261207T223727.059806Z",
@@ -244,209 +282,13 @@
         "utc": "20261207T223740.798945Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
       },
-      "DaoliGrammar.Alignment.Firewalls.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammar.Alignment.EmpiricalWalls.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
       "DaoliGrammar.Empirical.SemanticBinding.log": {
         "utc": "20261207T223727.059806Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223727.059806Z"
       },
-      "DaoliGrammar.Empirical.SignedFirewall.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.Empirical.CrossTurnProvenance.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
       "DaoliGrammar.Empirical.PluralClassicalGrammar.log": {
         "utc": "20261207T223727.059806Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223727.059806Z"
-      },
-      "DaoliGrammar.FormalChinese.Syntax.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammar.FormalChinese.ExecutableContract.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammar.FormalChinese.XRayDichotomy.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammar.FormalChinese.ExportedShowcases.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammar.FormalChinese.Master.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammar.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarSubstrateAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSubstrateSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSubstrateEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPhaseSplitsAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPhaseSplitsSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPhaseSplitsEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarUniversalCombinatorsAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarUniversalCombinatorsSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarUniversalCombinatorsEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSemiringFieldFiberAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSemiringFieldFiberSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSemiringFieldFiberEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarComputationFiberAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarComputationFiberSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarComputationFiberEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSubstrateLiveCognitionAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSubstrateLiveCognitionSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSubstrateLiveCognitionEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPragmaticsAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPragmaticsSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarPragmaticsEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSyntaxAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSyntaxSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSyntaxEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarSemanticsAxiomAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarSemanticsSignatures.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarSemanticsEnvAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarMetatheoryAxiomAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarMetatheorySignatures.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarMetatheoryEnvAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarUCICLoweringAxiomAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarUCICLoweringSignatures.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarUCICLoweringEnvAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarParametricFiberAxiomAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarParametricFiberSignatures.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarParametricFiberEnvAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarLiveCognitionAxiomAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarLiveCognitionSignatures.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
-      },
-      "DaoliGrammarLiveCognitionEnvAudit.log": {
-        "utc": "20261207T105425.202676Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T105425.202676Z"
       },
       "DaoliGrammarAlignmentCoreAxiomAudit.log": {
         "utc": "20261207T223727.059806Z",
@@ -484,30 +326,6 @@
         "utc": "20261207T223740.798945Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
       },
-      "DaoliGrammarAlignmentFirewallsAxiomAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarAlignmentFirewallsSignatures.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarAlignmentFirewallsEnvAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarAlignmentEmpiricalWallsAxiomAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarAlignmentEmpiricalWallsSignatures.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarAlignmentEmpiricalWallsEnvAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
       "DaoliGrammarEmpiricalSemanticBindingAxiomAudit.log": {
         "utc": "20261207T223727.059806Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223727.059806Z"
@@ -520,30 +338,6 @@
         "utc": "20261207T223727.059806Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223727.059806Z"
       },
-      "DaoliGrammarEmpiricalSignedFirewallAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarEmpiricalSignedFirewallSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarEmpiricalSignedFirewallEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarEmpiricalCrossTurnProvenanceAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarEmpiricalCrossTurnProvenanceSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarEmpiricalCrossTurnProvenanceEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
       "DaoliGrammarEmpiricalPluralClassicalGrammarAxiomAudit.log": {
         "utc": "20261207T223727.059806Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223727.059806Z"
@@ -555,156 +349,84 @@
       "DaoliGrammarEmpiricalPluralClassicalGrammarEnvAudit.log": {
         "utc": "20261207T223740.798945Z",
         "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarFormalChineseSyntaxAxiomAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarFormalChineseSyntaxSignatures.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarFormalChineseSyntaxEnvAudit.log": {
-        "utc": "20261206T203958.744254Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T203958.744254Z"
-      },
-      "DaoliGrammarFormalChineseExecutableContractAxiomAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseExecutableContractSignatures.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseExecutableContractEnvAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseXRayDichotomySignatures.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseMasterAxiomAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseMasterSignatures.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarFormalChineseMasterEnvAudit.log": {
-        "utc": "20261206T225646.451497Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261206T225646.451497Z"
-      },
-      "DaoliGrammarAxiomAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarSignatures.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
-      },
-      "DaoliGrammarEnvAudit.log": {
-        "utc": "20261207T223740.798945Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/daoli-grammar-checks/20261207T223740.798945Z"
       }
     },
     "keys": {
       "GenerativeCore.log": "d679173eefbd3c48e28af3cdb09eb58869206d23bb85ab9777ed0dd612454338",
-      "Becoming.Kernel.Modal.log": "31e0cf695089a9d7a733ebc03a911b21de20518f5cfb8d79b9cc523b84aca77a",
+      "Becoming.Kernel.Modal.log": "1042f591af63da1b90fb5d3c815e148d3351de7cb980720e92fb702cad621b06",
       "Becoming.Prelude.log": "32e98661d9abed3b72a2305db6de4fa190547118721946cb3f3398e8ec0073fc",
       "Becoming.CoreHelpers.log": "9552a11f8c46f9f569a5e75d1d73b53d304f046085c2c0a9bb1d35574c065471",
-      "Becoming.Kernel.DissipativeOpen.log": "7b225ac7e6af03a46ddf3a2de293ddc9c7d6c0e4f426ecf56c2cfd9c0c96e791",
-      "Becoming.Kernel.Enriched.log": "5067471d0fced3fe70824a2ca8246e36903d54dba12174f79019c4ef3517d576",
+      "Becoming.Kernel.DissipativeOpen.log": "e5103529c98b3e31d8a03a2c1514284d06124e23eabf299dd64002e36d399e04",
+      "Becoming.Kernel.Enriched.log": "0dcbbec9e4c4cc036135e1c295c43aa44c741e98983f23a86c85750b9516b94d",
       "Becoming.Kernel.Diagonal.log": "779d6fef1d9d309493ad7b802b29d685e5389721976fe846f58868d39dd4b94d",
       "Becoming.Kernel.FiniteCounting.log": "dfc07e2ba114c327fa88a1a6296b69bf2c4aca2a6b4d43f1ba21e05b17333b21",
-      "DaoliGrammar.Substrate.log": "521ea9ccd926470607af691d448836a3dbdb5ac31e4834af1c10e56098069677",
-      "DaoliGrammar.PhaseSplits.log": "8b6ac5cc514be44873c01e5ee8c87551ddeaa85e274196b8afb786b8105d755a",
-      "DaoliGrammar.UniversalCombinators.log": "cbfeb53a538c1b8c4145a12d091028f901a8882203ed08690151a469b06334a8",
-      "DaoliGrammar.SemiringFieldFiber.log": "adbb9dd28cdad742def219fe85e53e8268d8a69038a95079d629e266af163149",
-      "DaoliGrammar.ComputationFiber.log": "81e6fbc94df49708f5b59f5f61e71b7834faf8290dd80af82edf74cb34b28536",
-      "DaoliGrammar.SubstrateLiveCognition.log": "3b39344e82f2aa394320442d271a80896aa04e261b08ef7abc4d290a3485e5f8",
-      "DaoliGrammar.Pragmatics.log": "7ad83b4a0be77ea1de5fd01be9b8a8169e5d6ec301f59b4fbd829ccc6bb4b6cd",
-      "DaoliGrammar.Syntax.log": "90d8f55667af7834875eb8de5d1b2042983578945a2d7e0be218780c8d5ce8ac",
-      "DaoliGrammar.Semantics.log": "08de90db3dad38815e10e4da5883d1c298203b4d841e1bfb3dc9eb8499d72c05",
-      "DaoliGrammar.Metatheory.log": "a5f77e01d22dd4e7113d57249ce5e16868074ce8c069a47a827eabd55d6322a0",
-      "DaoliGrammar.UCICLowering.log": "76caad72be8ef585f4416fefcdcc90d2cdfce3feb3357d0d11953a34e72a42b8",
-      "DaoliGrammar.ParametricFiber.log": "4307a4725e1de97452a326b230f48bab0c79bef1ad52d8e7035343f384557afd",
-      "DaoliGrammar.LiveCognition.log": "86cbff3515e07b2d06fbaf8f621f6e5e24fc026fb1a3a2fe524a2e626d5e96af",
+      "DaoliGrammar.Substrate.log": "e83ef41abd09cc6b872fee8a5113e79c320833160f9ef2b6434d00e9caec21f1",
+      "DaoliGrammar.PhaseSplits.log": "07d84c362728356ed81ffc8ffc1e9cd1adb513424a72b19c9f37f5f012aec884",
+      "DaoliGrammar.UniversalCombinators.log": "a5c4d351fc11bd8d51d096ba3b144a16eacd0470aff179a99cfcc5f45e48a97b",
+      "DaoliGrammar.SemiringFieldFiber.log": "c92e3ac5f3fa02e9492c83286e700482a34f57421398c991b7683ab49e9e9d93",
+      "DaoliGrammar.ComputationFiber.log": "8ace5cb393f23c847bbcc312cb4162bc0486ced30eb2e4379793fe88964bb5d9",
+      "DaoliGrammar.SubstrateLiveCognition.log": "08f93ec0cd8597111f3795f51786520f0340a328b615b3a761b443c5674536f3",
+      "DaoliGrammar.Pragmatics.log": "9b8112da8d453159c48f7529172d77093134d5fb9c2d164f0f9697bcaa057600",
+      "DaoliGrammar.Syntax.log": "0e4fd80e8f3fd263687f2f662cdee2636c058a859155e49bb9a0f7f2aa43955d",
+      "DaoliGrammar.Semantics.log": "79aacd9841016538ca747ba2e356f50153357216e30c4e0ea5a02c535d4a8e5a",
+      "DaoliGrammar.Metatheory.log": "b442ce5f6362bd8b8c9eb6d89bc771bc732074072d1e477b7ad9e4067d552883",
+      "DaoliGrammar.UCICLowering.log": "5939394e0f12ce58be52d1845fe483701aa22881e9f13b8d3e9d7732ebcf50e8",
+      "DaoliGrammar.ParametricFiber.log": "67541b9e7a3ae2e14638d0e3ba416b93ab82c5bde07084b47c3f9f57d64e279e",
+      "DaoliGrammar.LiveCognition.log": "183d15be9ebff7c7fdc1bf1dbd9ecb1f3e4078abe7aace7c4dcda83f02636fe1",
       "DaoliGrammar.Alignment.Core.log": "9257dd604416aadd931b79b2453cc36accaf6e9b8e9f6399fe69e439db6d938b",
       "DaoliGrammar.Alignment.SymbolicFlow.log": "54749c239d454a0e09f5b5a8cf6f2bd95e92eed49e5a3b41e2e9727d1cc755d5",
       "DaoliGrammar.Alignment.AlignmentPathologies.log": "59820b5aef06832dd1f58bcdef8dbbef8d596ec0430090b7667014bca2650623",
-      "DaoliGrammar.Alignment.Firewalls.log": "c2965d5ed463b8b6aff090aae34d39defe453efb8df299321563c089c9bc4dcc",
-      "DaoliGrammar.Alignment.EmpiricalWalls.log": "f5e56f4ebae70443a3fe0db304c54af03b24ce63b285c6139499b6aa2c40bc74",
+      "DaoliGrammar.Alignment.Firewalls.log": "4cb315e19dd36e198fca06c5719fec971bcb23fa33b30255600afee3520a4e42",
+      "DaoliGrammar.Alignment.EmpiricalWalls.log": "36f3e07341e5605b85584efd4ae9b1b62bef33d0719a73d5f76712a48e155a5d",
       "DaoliGrammar.Empirical.SemanticBinding.log": "ba84ef4da1e5667f1c6245a912ea77ba066378fc17652e987b8f2a0283c5bd82",
-      "DaoliGrammar.Empirical.SignedFirewall.log": "fe4fb34294b93c960db8aa16d1c5e186d19922fdf42102827131a8f7ed08de53",
-      "DaoliGrammar.Empirical.CrossTurnProvenance.log": "db202eb1ff3d43fa792bf5505db086cb063984d4fa18fb803f3976060ef92691",
+      "DaoliGrammar.Empirical.SignedFirewall.log": "0457a6cb676eb805503bc920ef23fd3eeb6e84c46d679bf6e5475f71efcf3367",
+      "DaoliGrammar.Empirical.CrossTurnProvenance.log": "ea884c85693de5e0d85113d89ff2df97fd281ae4a4848a8792a477aad5c9f9ab",
       "DaoliGrammar.Empirical.PluralClassicalGrammar.log": "b2f288aa920ae105cc69415135e5f8a4d030c92cc263c5a7422b10c255d58379",
-      "DaoliGrammar.FormalChinese.Syntax.log": "b7693c8f5ce09a83d783da7dc5b749528d18be62d00073f7b6af564005107336",
-      "DaoliGrammar.FormalChinese.ExecutableContract.log": "047d3f56bb47d2f54c1090e4d50ec11a99643c839c3787525900f3493ae71e47",
-      "DaoliGrammar.FormalChinese.XRayDichotomy.log": "3fb49f0506e9b2a28bf8b979c56cdfb88f35ef8c03b76c31e606aae18d55bd5f",
-      "DaoliGrammar.FormalChinese.ExportedShowcases.log": "d418c7b88cf5f987aac91d619250e41c6e1fec2c2a0aa9f4848acb537230798d",
-      "DaoliGrammar.FormalChinese.Master.log": "a63d415383f83b0ae162654ca00d425a63a487f0d53e70b7bf703db996ca35d1",
-      "DaoliGrammar.log": "742e6e009d3afd29a9c1c90e4071291f8c1ad7bacc6a5ee6de30da4c284aa964",
-      "DaoliGrammarSubstrateAxiomAudit.log": "d15076aa10272f23b2bb4789235bd281bb81f61cd5dc21e4681c9ffbf4357b06",
-      "DaoliGrammarSubstrateSignatures.log": "e18ad32bcae5b833384fe269b711945c6be273b59c71be2b90faaa68b3a13720",
-      "DaoliGrammarSubstrateEnvAudit.log": "95dea409550a5e0942af100bf8e333a608e6195c3da3f51062847e8b8b70b7fd",
-      "DaoliGrammarPhaseSplitsAxiomAudit.log": "f6fb0d37e2c0314e3bcfac94dd4c4520eae151e8c8a63e5121f51e5355796985",
-      "DaoliGrammarPhaseSplitsSignatures.log": "83b2831945f1c7cf1069b3667f09235eb4b165b13d1be92f015b1c6e3a943f05",
-      "DaoliGrammarPhaseSplitsEnvAudit.log": "e90eb010f2c24eb4b8692f8cca33ec2408f973c048ba2b4182c2e862324377fe",
-      "DaoliGrammarUniversalCombinatorsAxiomAudit.log": "94b82c3f0df1793cb62783f5a093bae9abf93303e34fbe1bb68163518f43c253",
-      "DaoliGrammarUniversalCombinatorsSignatures.log": "19fe6669e9b26d785dfe785f999de2afb1efdc4751a81c2a4c7835e4226a6857",
-      "DaoliGrammarUniversalCombinatorsEnvAudit.log": "aadd222c66d3070b21a85f4e001f2ef4884a5bdbe10b34eded0b64a2cc04a576",
-      "DaoliGrammarSemiringFieldFiberAxiomAudit.log": "cbf288faf2b22c41878c5b4fb7e45a3b06e89b48de2e12a87ac339b457d0a607",
-      "DaoliGrammarSemiringFieldFiberSignatures.log": "92a907eb6f3ec5372aba0588f8c5aebe111051be67cade60c4cafab2a6a541ca",
-      "DaoliGrammarSemiringFieldFiberEnvAudit.log": "9669828324a9bedd8393519ed7ca0e305b1ab525b5a136ba308c3d3b3fbc74c8",
-      "DaoliGrammarComputationFiberAxiomAudit.log": "f7b390aeea911d9633ab2ee3785920045a861590bb082d5958ed30b8591a2491",
-      "DaoliGrammarComputationFiberSignatures.log": "6d6af46139e4ea18036cdf33966c5391bfa62c70e9c6a2438a73573fa0da7e21",
-      "DaoliGrammarComputationFiberEnvAudit.log": "ccdd26aa4ee40c1283dc1bc39e05b1c421cd08e98e258d97da9bed8c9d665c24",
-      "DaoliGrammarSubstrateLiveCognitionAxiomAudit.log": "a65f66e6505a80c6572ba5b474708d7ba2cc4782e99ffdcb10d264c3ac5455fe",
-      "DaoliGrammarSubstrateLiveCognitionSignatures.log": "1a69e47908c4f4f2f5c7a80e33915bce8b926a8e99e12254d804766ceb9c54b5",
-      "DaoliGrammarSubstrateLiveCognitionEnvAudit.log": "8b19d26b88472ae11b4019d03d1f37c88611294a7519d0b4e5f3218ab1333fa0",
-      "DaoliGrammarPragmaticsAxiomAudit.log": "f7bf36a8816b3d5b1480a288b99a2b4c39efaf6624d8696bd7336e7e623dfe75",
-      "DaoliGrammarPragmaticsSignatures.log": "4e0f36685bb15ced91044e1bae4ae0d1ccfb5f6356622609c6795ae4aa7fe19e",
-      "DaoliGrammarPragmaticsEnvAudit.log": "5dde58d800118808493b6165b61d2f04cef797cf9631cb8d71c783e903829656",
-      "DaoliGrammarSyntaxAxiomAudit.log": "6915fa19642deec73ff370f17458513ddd9d5a25733c433ef9a33f86d1244484",
-      "DaoliGrammarSyntaxSignatures.log": "edce223b1992dd98fd6387688930783ae24ce3703aed13872117afac8a5efdce",
-      "DaoliGrammarSyntaxEnvAudit.log": "1f4cd0b816fd9fe9b18a52585d1a4410547a1a6054f8e83fee29b996ef02eb17",
-      "DaoliGrammarSemanticsAxiomAudit.log": "965960cf35795a82b3679a0cd9a3fbdd3aa95ae5fd268629f2d21137c5c575cc",
-      "DaoliGrammarSemanticsSignatures.log": "36b7aeaa32d346a437f1139ebf9402c6ed3b269ff966aba00e6d5dd1d70b03ff",
-      "DaoliGrammarSemanticsEnvAudit.log": "2f6ae98430a5fb768c60c951689d0719ae1dc19c9b01c6cd36a450a828afe2b4",
-      "DaoliGrammarMetatheoryAxiomAudit.log": "e322175d27de7f61a75cba85c2664c9b177fdbf8e92ac6c8c82f0af3ac636d6f",
-      "DaoliGrammarMetatheorySignatures.log": "8e37c6273d94a11ee18864be8adb95fbfc11379e75088df75168639166f3a506",
-      "DaoliGrammarMetatheoryEnvAudit.log": "e4088600af767f80957169848ce200faa31fdd2ff73ae6fd69e050a4bdaaa118",
-      "DaoliGrammarUCICLoweringAxiomAudit.log": "8404802ed1ebe2716012a8b707a9a03f1efc3febe4d9de590d2b9f82d4a88648",
-      "DaoliGrammarUCICLoweringSignatures.log": "1950e0953e70027f03e5963ff83cf2b4aad2bf7328d29a09b1c7bd4862424325",
-      "DaoliGrammarUCICLoweringEnvAudit.log": "a616de7e673dd851f473e7a9628d0879ac3c94f34316cdb103eaab4f75cc837f",
-      "DaoliGrammarParametricFiberAxiomAudit.log": "46331d36de9faa75313a9c7242442212c675f6cacddf11b7f8d8eebc65f0022b",
-      "DaoliGrammarParametricFiberSignatures.log": "2b96d8df4de8a7c5e8286b87566f8b0a696577299b91266c2df72cb2e522c7df",
-      "DaoliGrammarParametricFiberEnvAudit.log": "6ab22dc37b2cc1d4ed89c6ed256fb660513e037e1d0e489362522f0ff8b60560",
-      "DaoliGrammarLiveCognitionAxiomAudit.log": "1d1c7195d15b18c348cbcf584d4a439849375ef6f2cb82f5637b4aa7220b51c2",
-      "DaoliGrammarLiveCognitionSignatures.log": "a3e83d4a2ce95c5100b4a020b18ba15744f9332557cb8b589669042506686db6",
-      "DaoliGrammarLiveCognitionEnvAudit.log": "9c0363ab80b3aee8a0b3b2e198b77c1ba693cf76a3c156c17ae77297c666af0f",
+      "DaoliGrammar.FormalChinese.Syntax.log": "10ae29e59190c7ec5f0276ee35456ec6ff830130ceff34b56c8cdc7f760c5866",
+      "DaoliGrammar.FormalChinese.ExecutableContract.log": "d053cd0c2ffef0e727679449175d5a54efc2460799d5625001af03385cf6fc5a",
+      "DaoliGrammar.FormalChinese.XRayDichotomy.log": "fd6457b899d82a2bab6261f7b139b95d228acd81a53edd9dea6022cf346092e2",
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": "5edeb6e473835b9db61390e8a456a911849ed7c72ba0f739dc49a970ed498340",
+      "DaoliGrammar.FormalChinese.Master.log": "a559386ae92d81dbdb73ded33e7fd486744c78f3355c16f69f65e5b6f3fcaecd",
+      "DaoliGrammar.log": "4fe57c7c543b0052a56e89ac6147741a67822c2046224550a6ad80c0d4a5074b",
+      "DaoliGrammarSubstrateAxiomAudit.log": "bdff7af8f77c2b8c30d2207191213408a7e8af039e712ce8b434a369b178e540",
+      "DaoliGrammarSubstrateSignatures.log": "a37521ff7228e55820808ec2d6e327c74307bd962ab3900b670a7e3bb2f29fd4",
+      "DaoliGrammarSubstrateEnvAudit.log": "2de9739e4f532676ee87fd7171c6a2d4cbc2e86ef37532f64610fe44be1a8425",
+      "DaoliGrammarPhaseSplitsAxiomAudit.log": "1855c40b5146be48a516bca2a785ac55599ffa098bce598b70e5cf1a2a7d83cd",
+      "DaoliGrammarPhaseSplitsSignatures.log": "c3c8b1d4d6a9329c50fafeed8f22a4ff6efcb3540f8c2ec8820d5c09558891a8",
+      "DaoliGrammarPhaseSplitsEnvAudit.log": "ffed954848a21f4dae2c6ea8c44600b1b64ca182a7afb82db1b0c309b8e4adf2",
+      "DaoliGrammarUniversalCombinatorsAxiomAudit.log": "e8a5499df4d3eb229e1554cf049753b2002c385fbc004f22479cab4de1d27150",
+      "DaoliGrammarUniversalCombinatorsSignatures.log": "558fb9eca0200423b5641ae433b4b4ed4b945606356ae9fe78b80ba71d521bc7",
+      "DaoliGrammarUniversalCombinatorsEnvAudit.log": "367dc979654027f8aed2df8df7748c800b34bc5e4f62901f7bb5934bd29b33a5",
+      "DaoliGrammarSemiringFieldFiberAxiomAudit.log": "0461e2589cd9b55c46d44f9e4d2ddd925cb18570c45b0b425501c380cd7219d2",
+      "DaoliGrammarSemiringFieldFiberSignatures.log": "8f5f2992903c218722e869a4983e57ab2b9e37ae1d3ec271d111f7e3a80b1273",
+      "DaoliGrammarSemiringFieldFiberEnvAudit.log": "5fef584df657c7cc70c99542c7503b561084bca7144865136cb92fc1bb629475",
+      "DaoliGrammarComputationFiberAxiomAudit.log": "efda9a9f52c350dfb860ce46e6fc549cbb055d9aa5e146d899f60f309ee55af3",
+      "DaoliGrammarComputationFiberSignatures.log": "4b1cc011847e141c56efb6469f88fd6ff4229884315a061e28d25a1f2053ba48",
+      "DaoliGrammarComputationFiberEnvAudit.log": "7c4f1fbdca6058b6b64db52b6dbca41afa9c8ba78b98257da88dc3b9fc97222d",
+      "DaoliGrammarSubstrateLiveCognitionAxiomAudit.log": "836d00827e7751752e8d5be948cb2cab471eb111ad237fa059b5cf52f4a97ea4",
+      "DaoliGrammarSubstrateLiveCognitionSignatures.log": "d4d58f709e2b145c1381f656c53cf89c28175573353f6e9df18409f24074c0a5",
+      "DaoliGrammarSubstrateLiveCognitionEnvAudit.log": "d7ea2177f6946cfb7ae0d15bd44de9978a7523c7d6b70c4e35119d4bd55a983b",
+      "DaoliGrammarPragmaticsAxiomAudit.log": "ea5173a4687267aac714b5fc8e6d8d45ad567fb6e1dc4b93875b2aee11d0b6c8",
+      "DaoliGrammarPragmaticsSignatures.log": "4561f80d488c9b91ee738b411e6eb06973bf27ad2b4da5570ae7eb941f495424",
+      "DaoliGrammarPragmaticsEnvAudit.log": "0d6585d3dea98a2d2da165c8392568250ff16f9e9134c79660faa55b37a4eca3",
+      "DaoliGrammarSyntaxAxiomAudit.log": "398f7d81b229f5b97e70bcf656a760f3c8c898ec4e2307b51a67b55981080b69",
+      "DaoliGrammarSyntaxSignatures.log": "7e3b3db5833b146264d261881a8db7d68e639a91ae95476be5c5c2b5e931fdf7",
+      "DaoliGrammarSyntaxEnvAudit.log": "d2f1af1f5bdbc0e3a423a45c423b6c713c10ebdeae99cc6cbfd43843b3db29a8",
+      "DaoliGrammarSemanticsAxiomAudit.log": "b0ddcac71332839abab282a21081f1e623307aca5d6522819200b3e482976540",
+      "DaoliGrammarSemanticsSignatures.log": "68223c18d3ef15689bd59e9f3001234d963d8cf91fa3fd139c0ab426e16fe618",
+      "DaoliGrammarSemanticsEnvAudit.log": "d8bd45beb0d9eca7fe47695c3dafb344eb9dcf9688574046a6cde3c29a8b7651",
+      "DaoliGrammarMetatheoryAxiomAudit.log": "d6ac4c2b9e08d79b9e1d96df0e34ddf75f6651e1b1cd67b4dc6fa3926f45cd34",
+      "DaoliGrammarMetatheorySignatures.log": "e6969ff7499f68bc8ae17584010404d3c5d5ced0745ff01f3cdc56a75ed9b3fb",
+      "DaoliGrammarMetatheoryEnvAudit.log": "ad97a4f56eca282c86c9b6a658eff07ee8356be572f9cdaa31ea01f98aec4fb8",
+      "DaoliGrammarUCICLoweringAxiomAudit.log": "69431e37be2f10e6fda6178184daca49a776b08169c8f6c3e2d9aeedaf61f5e8",
+      "DaoliGrammarUCICLoweringSignatures.log": "25aecf1d024ad1d614429c8e663a2ee15fcc86684bfa6f6abd4c236456733534",
+      "DaoliGrammarUCICLoweringEnvAudit.log": "2f5070c701e40bee05691156a8d9bb071da213cedde572a3129503ee14f78ce6",
+      "DaoliGrammarParametricFiberAxiomAudit.log": "b55f09264d0d48e52882839e84cc9163e5016cdf55176d7036ca8f24c164ef3e",
+      "DaoliGrammarParametricFiberSignatures.log": "a062af9b84c3868671eaed930ce1cc42b7b833b62029fca03cb22f5e2636d4d9",
+      "DaoliGrammarParametricFiberEnvAudit.log": "96d9d29dfcd108ecb4a5ffdcc112e1f3e632bef4b6cd86c244198a180f8d4810",
+      "DaoliGrammarLiveCognitionAxiomAudit.log": "f519193e5e0310da33000ffebf152a5c0f46efd7ae98b65857e7a1ee9201be8e",
+      "DaoliGrammarLiveCognitionSignatures.log": "65ab1729ef91d5eb9c6471e73c3560f023234af4af9748d8c6da6e3b1a834363",
+      "DaoliGrammarLiveCognitionEnvAudit.log": "8c76181d2f80227d1e55a4946be150834f587b40fd46e624fbb99f5c05a072d6",
       "DaoliGrammarAlignmentCoreAxiomAudit.log": "37793eb4e2dbc91cecdaa3ac9a746f94571894968edd2c486b431ea153ff7127",
       "DaoliGrammarAlignmentCoreSignatures.log": "8f3279731a80be9065a600a5385931f944a8f0db55308eb0eee3ef9b93bdf841",
       "DaoliGrammarAlignmentCoreEnvAudit.log": "15c5617e972c4ef47ad2d451ebfbadd227f63ce4874d150855517df92c34ac41",
@@ -714,47 +436,139 @@
       "DaoliGrammarAlignmentAlignmentPathologiesAxiomAudit.log": "0734f982cc1d30957e81f74e58ac21d07ce717c16a158a2a6d336427e69b725d",
       "DaoliGrammarAlignmentAlignmentPathologiesSignatures.log": "49b0dde7dac442f1509626c21fffe505262cb3e5973da4a15a66c5901c27f438",
       "DaoliGrammarAlignmentAlignmentPathologiesEnvAudit.log": "b879edba24f9c3473ea9dda88e45405b69b986965bb964950cc084d2e7e57784",
-      "DaoliGrammarAlignmentFirewallsAxiomAudit.log": "7c5aa5409fc6730e8609ffeeff1a312834f49c66ad58307b3c34bd52c86da6a5",
-      "DaoliGrammarAlignmentFirewallsSignatures.log": "c863fa261f885da3b31c9663eb51bb25c5b92f1f2700c4fcf55cd70a3525f6a6",
-      "DaoliGrammarAlignmentFirewallsEnvAudit.log": "43adb896174b2abb5345c47953ced402826e162e05c3e002ff760e6f2fa8f4fa",
-      "DaoliGrammarAlignmentEmpiricalWallsAxiomAudit.log": "1589d6232c8534cf1581286d51aacd07d62978efc12ff252ff7fe19dc305ad77",
-      "DaoliGrammarAlignmentEmpiricalWallsSignatures.log": "85bcc167fd533a93a5fc2c19ffa5d1803023e9711f8112ec525586269998a2e6",
-      "DaoliGrammarAlignmentEmpiricalWallsEnvAudit.log": "74a42bccbc598813168ef8dbe2f73a11ebdcfc1716183b2027d24874138794dd",
+      "DaoliGrammarAlignmentFirewallsAxiomAudit.log": "74fbd9a940122af28384aa057269b2693d707c2033794b16a2165d3ff3d08fd7",
+      "DaoliGrammarAlignmentFirewallsSignatures.log": "fed3c076448015f0fb60457e141f57016a0cb0eb4ca0b7da697469335626a795",
+      "DaoliGrammarAlignmentFirewallsEnvAudit.log": "226b769816d540e089d631244ec23a7a462b7dbc697e3c5b1f36276e5efd470c",
+      "DaoliGrammarAlignmentEmpiricalWallsAxiomAudit.log": "b8c052c8b92b7a412adc8f344dd48adcb47776adfd1860e165941b32ad39d572",
+      "DaoliGrammarAlignmentEmpiricalWallsSignatures.log": "5cd6810cc1bdddfacf957558dc15a17d955975d7f016fc6473ea454749acab16",
+      "DaoliGrammarAlignmentEmpiricalWallsEnvAudit.log": "f8a4e27c952e207426be5dc7907b4d39d51aac61e530084081382058671b73ac",
       "DaoliGrammarEmpiricalSemanticBindingAxiomAudit.log": "a29699c973fe0c41a56fad69636f112f3cdbcb6b5c8e179fbb07c7fc0692db43",
       "DaoliGrammarEmpiricalSemanticBindingSignatures.log": "d38909603c5582a625c4016c4f1f1172c7c0fe1eef73822a2850ba57f15e25d6",
       "DaoliGrammarEmpiricalSemanticBindingEnvAudit.log": "5be19d7ee4a753ea0b3ee3b3e4959114daee038b4d4fda1f3538a73e744ed0eb",
-      "DaoliGrammarEmpiricalSignedFirewallAxiomAudit.log": "5e51134cd29768b02bde34356d0e091288db067f6c045e522c757664ff53d074",
-      "DaoliGrammarEmpiricalSignedFirewallSignatures.log": "16ccf8d737fd1be98a3689fc01bdc1c9c530b40965efbb6cfb853847c181e7a7",
-      "DaoliGrammarEmpiricalSignedFirewallEnvAudit.log": "557efb8400a4f1a18b1fd341cd92a2c649617fafd206ba4a10dfabf93a823fe6",
-      "DaoliGrammarEmpiricalCrossTurnProvenanceAxiomAudit.log": "374f72ae2dd5e95cef0dbb06dc8c7b43d7e865e5834c8fc8a6d64c22babef965",
-      "DaoliGrammarEmpiricalCrossTurnProvenanceSignatures.log": "124e8f16ef7d194104d4d8bb235cc4691af9e597ffedd3edae1cc60029b27140",
-      "DaoliGrammarEmpiricalCrossTurnProvenanceEnvAudit.log": "1395510ed273e7e5983fd2b0d222c6cae9bad7234f1e65f413e3ba21ada24c06",
+      "DaoliGrammarEmpiricalSignedFirewallAxiomAudit.log": "b57f1a68f5bd83f1f6d58fd3536a2d83ed666d8e501e0e3b1fe5f80412376c74",
+      "DaoliGrammarEmpiricalSignedFirewallSignatures.log": "29b5163a53c6d33bf515ffdc3a42bbb7fa93f7c83b2f6f44862fc0d5c14fda0d",
+      "DaoliGrammarEmpiricalSignedFirewallEnvAudit.log": "d3d7478d65e53ce568e9cf8d61406ed7681526767227fac40cecd4ac223419c1",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceAxiomAudit.log": "fe64f6cf29e3515daa945aba6f67a91df513d6f4146e4ae2112515324249ec39",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceSignatures.log": "b470353bd7cb949f542a3dfba631e93f42d4990e296644fe7206ca0815f16737",
+      "DaoliGrammarEmpiricalCrossTurnProvenanceEnvAudit.log": "f1ae6d1b76d30fb75217b3f837732f728eb05e4e68272b738b5d3e3eba2bcd1b",
       "DaoliGrammarEmpiricalPluralClassicalGrammarAxiomAudit.log": "57bca9b090883e1e9ff3db5c0b49951efed93069ec5e8dd0727b182334479c57",
       "DaoliGrammarEmpiricalPluralClassicalGrammarSignatures.log": "768eaf2b5dba098087cb25be6f1f235f4f011cdc41b1daed2bbd149b69fc5f89",
       "DaoliGrammarEmpiricalPluralClassicalGrammarEnvAudit.log": "e2fa5d5b43fb626a8601025eb3f199812a8581e035deed290720f4b8270745c2",
-      "DaoliGrammarFormalChineseSyntaxAxiomAudit.log": "bbce979326843522d0c170a44f01f51dde7fa9611eaf01c24e561f7b1bf77d73",
-      "DaoliGrammarFormalChineseSyntaxSignatures.log": "d88f3b62b6c9bcfc43fa3914c51a037c06eaf621ee777bc8632283682c22f086",
-      "DaoliGrammarFormalChineseSyntaxEnvAudit.log": "27bccf1a863fd6e98048bebe26f28f224a4cf5a36fdbe03d886b7b05bd3e2c34",
-      "DaoliGrammarFormalChineseExecutableContractAxiomAudit.log": "ae70b98f8c625333fd7b18ec608e662393445bf14ac4a0470af25ada3c127970",
-      "DaoliGrammarFormalChineseExecutableContractSignatures.log": "5e6ba39b9ff26d989ea6ee6c37fab25d4a74e5c81fba06043faac0c8c631a5c5",
-      "DaoliGrammarFormalChineseExecutableContractEnvAudit.log": "db112bddd7aa2aceadda4bd0f7a046e29c18515bed551a7b4028823ec3ceae06",
-      "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log": "ba24b771c28a977ec2af5b98567ef5cc543fea9e8242b8d0c959fa20cdce3052",
-      "DaoliGrammarFormalChineseXRayDichotomySignatures.log": "73dc3e1b1e60450250e4fb0bb7a2b3caecc2896558e282a492f6dee53cf91edf",
-      "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": "f8b52908fba73f81ac4bc5e3f21a0123e23dc47e62803dfbe9ec1c19e04c0e90",
-      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": "8b5adc73d40fea59e1e746ea476bef0cb062000d49320ab1ca442ec9dbcf7d40",
-      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": "ef35d49b7b04348ed81e7e599a106dad0ac97c42a3e16130d6ecb5290da43ee9",
-      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": "3d97859ecdf1535f1e27ba4ec098de3cdfc0685c328f679b3e6b61e02bc8bcf3",
-      "DaoliGrammarFormalChineseMasterAxiomAudit.log": "fe200ce762817d3f24da4b8fb6b76557954264ca338c543a2b08aabfd0eec811",
-      "DaoliGrammarFormalChineseMasterSignatures.log": "645eacc335593b546edb072fa55ab785e468da9738cf37a0d5ab1c11bcc1c13c",
-      "DaoliGrammarFormalChineseMasterEnvAudit.log": "0fd678a941267a3fe943430cb15fd7d9ffdb43cc2c0d5998be44a246f590f689",
-      "DaoliGrammarAxiomAudit.log": "76c3106a03cbae75630bee495b6ebb84cde3a13ba270e1db7864820a772b9d92",
-      "DaoliGrammarSignatures.log": "6cf6b87258849dabb4ded676f2fe7edc0d4afbd591eca34bab265ed50e4708b5",
-      "DaoliGrammarEnvAudit.log": "23fe43ea0320b99ff08f469a3ad8e9bb6dc75e901d511e7902a99b1fd81eb361"
+      "DaoliGrammarFormalChineseSyntaxAxiomAudit.log": "07e19960b1f7794c960792b95ec88a77dfd4d937e8e4d7c3e64a140bc42c5546",
+      "DaoliGrammarFormalChineseSyntaxSignatures.log": "19cbf91364603e7098f5bf207935557612f9eac12a03415c1d639233ada999a5",
+      "DaoliGrammarFormalChineseSyntaxEnvAudit.log": "db78ba45307ecbe3f625ab37c6f98ca241debe19012ddee061a4fb62a619b032",
+      "DaoliGrammarFormalChineseExecutableContractAxiomAudit.log": "26fd4b0fae8c441b798d86af70dae63b1ab101c4f83f0df7addb936dbdd010bc",
+      "DaoliGrammarFormalChineseExecutableContractSignatures.log": "1201f6a6c2bb629aa7a0a61d605c6e77dbffe194bb66602fce46090c9b323cef",
+      "DaoliGrammarFormalChineseExecutableContractEnvAudit.log": "8f272d2c274720d2dd538362cc8b401bb333557234294d2e07af5150bbdc0225",
+      "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log": "38c950dba3e4fa1ae82d31fd00897210a8642b6746a59dbb6460add8d5be25a1",
+      "DaoliGrammarFormalChineseXRayDichotomySignatures.log": "73f7ce39643c7ab398e6b9ef32af6b27c82d15d5712c6989fa749ba5c76a9287",
+      "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": "96d2565bbf9d807be7867ab261f2de6b72341233b5c202c0cc072c461552f170",
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": "c9633b40ab64f3265cf6a3d9b4c480891ca4230961c7058846fb0b07eae5526d",
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": "180cea78b2695f77828dabdea4e4674430c6a9e7f5f6761748e5a6a191d1270f",
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": "4d2a8d54fdb672f00695ae52c1c579a6e643385758a243d7139200dcc3f5fc26",
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log": "aabbb28c441a59ba3567cf066682fa69e0bc7e5d8f396cfc4cd5f30bc00e4eee",
+      "DaoliGrammarFormalChineseMasterSignatures.log": "fe93944170263dad1e96295a5eea362f9698b5a0dc50f9b5c31b6a024a6c092e",
+      "DaoliGrammarFormalChineseMasterEnvAudit.log": "f2551c8f4f53b4bc0657f19a01099f8987739687645d683cbb1b16b53b12e0ab",
+      "DaoliGrammarAxiomAudit.log": "b2b287a6694d8f7309fe5244e55fd0c754897c6372f8f6f58f119bbe36967cb1",
+      "DaoliGrammarSignatures.log": "b91edff92da74ce8949d073a68ec14788dc9def4d4ed738ca0aa0fd941c2cdcc",
+      "DaoliGrammarEnvAudit.log": "7727dfa058c48f4be00a5fa366da8f1f86f3ea981f13b8f2fb1f7c2fef42fbb1"
     },
     "seconds": {
-      "version.log": 0.048
+      "version.log": 8.108,
+      "DaoliGrammar.Substrate.log": 0.406,
+      "DaoliGrammar.PhaseSplits.log": 0.219,
+      "DaoliGrammar.UniversalCombinators.log": 0.301,
+      "DaoliGrammar.SemiringFieldFiber.log": 0.384,
+      "DaoliGrammar.ComputationFiber.log": 0.452,
+      "DaoliGrammar.SubstrateLiveCognition.log": 0.265,
+      "DaoliGrammar.Pragmatics.log": 0.261,
+      "DaoliGrammar.Syntax.log": 0.596,
+      "DaoliGrammar.Semantics.log": 0.264,
+      "DaoliGrammar.Metatheory.log": 0.825,
+      "DaoliGrammar.UCICLowering.log": 0.587,
+      "DaoliGrammar.ParametricFiber.log": 2.143,
+      "DaoliGrammar.LiveCognition.log": 0.351,
+      "DaoliGrammar.Alignment.Firewalls.log": 0.245,
+      "DaoliGrammar.Alignment.EmpiricalWalls.log": 0.286,
+      "DaoliGrammar.Empirical.SignedFirewall.log": 1.1,
+      "DaoliGrammar.Empirical.CrossTurnProvenance.log": 0.262,
+      "DaoliGrammar.FormalChinese.Syntax.log": 0.71,
+      "DaoliGrammar.FormalChinese.ExecutableContract.log": 0.4,
+      "DaoliGrammar.FormalChinese.XRayDichotomy.log": 0.292,
+      "DaoliGrammar.FormalChinese.ExportedShowcases.log": 0.307,
+      "DaoliGrammar.FormalChinese.Master.log": 0.226,
+      "DaoliGrammar.log": 0.214,
+      "DaoliGrammarSubstrateAxiomAudit.log": 0.205,
+      "DaoliGrammarSubstrateSignatures.log": 0.204,
+      "DaoliGrammarSubstrateEnvAudit.log": 1.295,
+      "DaoliGrammarPhaseSplitsAxiomAudit.log": 0.22,
+      "DaoliGrammarPhaseSplitsSignatures.log": 0.208,
+      "DaoliGrammarPhaseSplitsEnvAudit.log": 0.84,
+      "DaoliGrammarUniversalCombinatorsAxiomAudit.log": 0.203,
+      "DaoliGrammarUniversalCombinatorsSignatures.log": 0.205,
+      "DaoliGrammarUniversalCombinatorsEnvAudit.log": 0.829,
+      "DaoliGrammarSemiringFieldFiberAxiomAudit.log": 0.23,
+      "DaoliGrammarSemiringFieldFiberSignatures.log": 0.21,
+      "DaoliGrammarSemiringFieldFiberEnvAudit.log": 0.856,
+      "DaoliGrammarComputationFiberAxiomAudit.log": 0.209,
+      "DaoliGrammarComputationFiberSignatures.log": 0.219,
+      "DaoliGrammarComputationFiberEnvAudit.log": 0.859,
+      "DaoliGrammarSubstrateLiveCognitionAxiomAudit.log": 0.198,
+      "DaoliGrammarSubstrateLiveCognitionSignatures.log": 0.201,
+      "DaoliGrammarSubstrateLiveCognitionEnvAudit.log": 0.854,
+      "DaoliGrammarPragmaticsAxiomAudit.log": 0.226,
+      "DaoliGrammarPragmaticsSignatures.log": 0.197,
+      "DaoliGrammarPragmaticsEnvAudit.log": 0.897,
+      "DaoliGrammarSyntaxAxiomAudit.log": 0.204,
+      "DaoliGrammarSyntaxSignatures.log": 0.198,
+      "DaoliGrammarSyntaxEnvAudit.log": 0.836,
+      "DaoliGrammarSemanticsAxiomAudit.log": 0.197,
+      "DaoliGrammarSemanticsSignatures.log": 0.209,
+      "DaoliGrammarSemanticsEnvAudit.log": 0.868,
+      "DaoliGrammarMetatheoryAxiomAudit.log": 0.218,
+      "DaoliGrammarMetatheorySignatures.log": 0.233,
+      "DaoliGrammarMetatheoryEnvAudit.log": 0.899,
+      "DaoliGrammarUCICLoweringAxiomAudit.log": 0.201,
+      "DaoliGrammarUCICLoweringSignatures.log": 0.191,
+      "DaoliGrammarUCICLoweringEnvAudit.log": 0.828,
+      "DaoliGrammarParametricFiberAxiomAudit.log": 0.202,
+      "DaoliGrammarParametricFiberSignatures.log": 0.204,
+      "DaoliGrammarParametricFiberEnvAudit.log": 0.839,
+      "DaoliGrammarLiveCognitionAxiomAudit.log": 0.212,
+      "DaoliGrammarLiveCognitionSignatures.log": 0.211,
+      "DaoliGrammarLiveCognitionEnvAudit.log": 0.919,
+      "DaoliGrammarAlignmentFirewallsAxiomAudit.log": 0.198,
+      "DaoliGrammarAlignmentFirewallsSignatures.log": 0.195,
+      "DaoliGrammarAlignmentFirewallsEnvAudit.log": 0.892,
+      "DaoliGrammarAlignmentEmpiricalWallsAxiomAudit.log": 0.191,
+      "DaoliGrammarAlignmentEmpiricalWallsSignatures.log": 0.2,
+      "DaoliGrammarAlignmentEmpiricalWallsEnvAudit.log": 0.784,
+      "DaoliGrammarEmpiricalSignedFirewallAxiomAudit.log": 0.195,
+      "DaoliGrammarEmpiricalSignedFirewallSignatures.log": 0.207,
+      "DaoliGrammarEmpiricalSignedFirewallEnvAudit.log": 0.885,
+      "DaoliGrammarEmpiricalCrossTurnProvenanceAxiomAudit.log": 0.213,
+      "DaoliGrammarEmpiricalCrossTurnProvenanceSignatures.log": 0.192,
+      "DaoliGrammarEmpiricalCrossTurnProvenanceEnvAudit.log": 0.854,
+      "DaoliGrammarFormalChineseSyntaxAxiomAudit.log": 0.195,
+      "DaoliGrammarFormalChineseSyntaxSignatures.log": 0.19,
+      "DaoliGrammarFormalChineseSyntaxEnvAudit.log": 0.836,
+      "DaoliGrammarFormalChineseExecutableContractAxiomAudit.log": 0.2,
+      "DaoliGrammarFormalChineseExecutableContractSignatures.log": 0.205,
+      "DaoliGrammarFormalChineseExecutableContractEnvAudit.log": 0.859,
+      "DaoliGrammarFormalChineseXRayDichotomyAxiomAudit.log": 0.189,
+      "DaoliGrammarFormalChineseXRayDichotomySignatures.log": 0.189,
+      "DaoliGrammarFormalChineseXRayDichotomyEnvAudit.log": 0.842,
+      "DaoliGrammarFormalChineseExportedShowcasesAxiomAudit.log": 0.206,
+      "DaoliGrammarFormalChineseExportedShowcasesSignatures.log": 0.217,
+      "DaoliGrammarFormalChineseExportedShowcasesEnvAudit.log": 0.862,
+      "DaoliGrammarFormalChineseMasterAxiomAudit.log": 0.192,
+      "DaoliGrammarFormalChineseMasterSignatures.log": 0.207,
+      "DaoliGrammarFormalChineseMasterEnvAudit.log": 0.912,
+      "DaoliGrammarAxiomAudit.log": 0.203,
+      "DaoliGrammarSignatures.log": 0.199,
+      "DaoliGrammarEnvAudit.log": 0.865
     },
-    "wall_seconds": 0.135
+    "wall_seconds": 49.033
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
@@ -7131,15 +6945,13 @@
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.Kernel.Modal.lean": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.Alignment.AlignmentPathologies.lean": "f0511eb52f30d97d5d85fb1e5182f4bf3ddaaac267f9bd01649019c0d2a36537",
     "DaoliGrammar.Alignment.AlignmentPathologies.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.Alignment.Core.lean": "cee3a7988dbfc1893b61647e050c455325f5fcca055fe6d9dd1b6e0321a515d1",
     "DaoliGrammar.Alignment.Core.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.Alignment.EmpiricalWalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.Alignment.Firewalls.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "DaoliGrammar.Alignment.SymbolicFlow.lean": "b54c0a2ad5c286ee9159e81add820d06c914318c160c40de7769c4e26e197623",
     "DaoliGrammar.Alignment.SymbolicFlow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.ComputationFiber.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "DaoliGrammar.Empirical.CrossTurnProvenance.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -7333,7 +7145,7 @@
     "DaoliGrammarUniversalCombinatorsSignatures.lean": "8906f873f959b736f3f454bc3cbec9b9afdb3847b6b875c1cd17930fa3bc45b7",
     "DaoliGrammarUniversalCombinatorsSignatures.log": "cb88f9768526924fa89a6337e7799cdfe4a4550a3774af3580965f366641b245",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "module_checker.py": "63db61db638aadbc84863a4cf67fef1117149ff284554216b2a75d586d745f76",
+    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }
