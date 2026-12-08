@@ -74,5 +74,5 @@ Mathematically, both non-entailments are specializations of **`P1`'s `Closed.can
 - **Full Ledger & History:**
   - Four-Pillar Warp & Open Situational Weft (`139` extended domains classified by actual imports): **[LIVING-LENSES.md](LIVING-LENSES.md)**
   - All `Becoming.*` logical layers, hub fan-in counts, and refactoring backlog: **[KERNEL-INDEX.md](results/KERNEL-INDEX.md)**
-  - Tiered 824 results register: **[RESULTS.md](../../RESULTS.md)** · Theory Graph: **[THEORY-GRAPH.md](results/THEORY-GRAPH.md)**
+  - Tiered 825 results register (792 checked): **[RESULTS.md](../../RESULTS.md)** · Theory Graph: **[THEORY-GRAPH.md](results/THEORY-GRAPH.md)**
   - Verbatim full Nov/Dec 2026 catalog preserved for provenance: **[history/KERNEL-2026-12-07.md](history/KERNEL-2026-12-07.md)**
