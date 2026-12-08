@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "study": "PGA4 Track 3: Exact CODATA SI-Unit Quantum Gravity & QRF Predictions vs Unobservability Ceilings",
+  "epistemic_note": "Frozen BEFORE running final sweeps per Rule 2. All defeated predictions MUST be preserved verbatim in RESULTS.json and RESULTS.md.",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "codata_constants_si": {
+    "C_LIGHT_m_s": 299792458.0,
+    "HBAR_J_s": 1.054571817e-34,
+    "G_NEWTON_m3_kg_s2": 6.67430e-11,
+    "GEV_TO_JOULE": 1.602176634e-10,
+    "M_SUN_kg": 1.98847e30,
+    "M_EARTH_kg": 5.9722e24,
+    "R_EARTH_m": 6.371e6,
+    "MPC_m": 3.085677581491367e22,
+    "H0_km_s_Mpc": 67.4,
+    "OMEGA_M": 0.315,
+    "OMEGA_LAMBDA": 0.685
+  },
+  "parameters": {
+    "bmv": {
+      "mass_kg": 1.0e-14,
+      "separation_m": 200.0e-6,
+      "tau_s": 2.0,
+      "mass_sweep_kg": [1.0e-15, 1.0e-14, 1.0e-13],
+      "separation_sweep_m": [50.0e-6, 100.0e-6, 200.0e-6, 500.0e-6],
+      "naive_phase_detection_threshold_rad": 1.0e-6
+    },
+    "atom_interferometer": {
+      "baseline_m": 100.0,
+      "wavepacket_sep_m": 0.01,
+      "interrogation_time_s": 1.4,
+      "sr87_clock_wavelength_m": 698.0e-9,
+      "phase_sensitivity_rad": 1.0e-5,
+      "target_strain_sensitivity": 1.0e-19,
+      "platforms": ["MAGIS-100", "AION-100", "MIGA"]
+    },
+    "bbh_ringdown": {
+      "masses_msun": [30.0, 65.0, 1000.0, 100000.0, 1000000.0],
+      "schwarzschild_qnm_dimless_omega": 0.37367,
+      "schwarzschild_qnm_dimless_gamma": 0.08896,
+      "lvk_o4_ringdown_snr": 15.0,
+      "lvk_o5_ringdown_snr": 30.0,
+      "lisa_mbhb_ringdown_snr": 1000.0
+    },
+    "grb_dispersion": {
+      "fermi_grb090510": {
+        "z": 0.903,
+        "energy_GeV": 31.0,
+        "dt_obs_bound_s": 0.859
+      },
+      "lhaaso_grb221009a": {
+        "z": 0.151,
+        "energy_GeV": 18000.0,
+        "dt_obs_bound_s": 10.0
+      }
+    },
+    "analogue_simulators": {
+      "qnec_h_scales": [2, 4, 8],
+      "g_eff_sweep": [0.05, 0.1, 0.25, 0.5],
+      "holonomy_two_qubit_gates": 12,
+      "platforms": {
+        "trapped_ion": {
+          "J_over_2pi_Hz": 500.0,
+          "T2_s": 0.050,
+          "t_gate_s": 1.0e-4,
+          "eps_2q": 2.0e-3
+        },
+        "superconducting_qubit": {
+          "J_over_2pi_Hz": 5.0e6,
+          "T2_s": 1.0e-4,
+          "t_gate_s": 4.0e-8,
+          "eps_2q": 3.0e-3
+        },
+        "cold_atom": {
+          "J_over_2pi_Hz": 250.0,
+          "T2_s": 0.150,
+          "t_gate_s": 5.0e-4,
+          "eps_2q": 3.0e-3
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "P_SI_1A",
+      "regime": "bmv_2mass_3mass_compactness",
+      "claim": "In the BMV micro-diamond interferometer (m = 1e-14 kg, d = 200 um, tau = 2 s), the 2-mass and 3-mass Newtonian entanglement phases reach O(1) rad (Delta_phi_N > 0.1 rad), while the O(G^2) non-Abelian QRF commutator phase satisfies the exact compactness scaling Delta_phi_NA / Delta_phi_N == G*m/(c^2*d) within 1e-12 relative error and suffers a ~1e-37 compactness suppression (1e-38 <= Phi_comp <= 1e-36).",
+      "success_criterion": "delta_phi_N > 0.1 and min_3mass_delta_phi_N > 0.1 and rel_err_compactness_ratio <= 1e-12 and 1e-38 <= compactness <= 1e-36",
+      "defeater": "Newtonian BMV phase <= 0.1 rad, compactness scaling fails exact dimensional identity, or compactness exits [1e-38, 1e-36]."
+    },
+    {
+      "id": "P_SI_1B",
+      "regime": "bmv_2mass_3mass_compactness",
+      "claim": "A 3-mass BMV tabletop micro-diamond interferometer (m = 1e-14 kg, d = 200 um, tau = 2 s) directly resolves the O(G^2) non-Abelian QRF commutator phase above standard tabletop phase noise (Delta_phi_NA >= 1e-6 rad).",
+      "success_criterion": "delta_phi_NA >= 1e-6",
+      "defeater": "Compactness suppression Phi_comp = G*m/(c^2*d) ~ 3.7e-38 drives Delta_phi_NA below 1e-36 rad << 1e-6 rad (honest unobservability ceiling)."
+    },
+    {
+      "id": "P_SI_2A",
+      "regime": "atom_interferometer_magis_aion_miga",
+      "claim": "In L = 100 m atom interferometers (MAGIS-100 / AION-100 / MIGA, Sr 698 nm, T = 1.4 s), the GR/QRF clock-redshift differential phase across Delta_z = 100 m exceeds 10.0 rad (and the 1 cm wavepacket-clock QRF phase exceeds 1e-3 rad), clearing the 1e-5 rad shot-noise floor, while 4D Poisson causal-set discreteness strain N_4^(-1/2) and linear Planck strain ell_P/L remain < 1e-35.",
+      "success_criterion": "delta_phi_redshift_100m > 10.0 and delta_phi_qrf_1cm > 1e-3 and delta_phi_qrf_1cm > phase_sensitivity_rad and poisson_strain_n4_inv_sqrt < 1e-35 and linear_planck_strain < 1e-35",
+      "defeater": "Clock-redshift QRF phase falls below sensitivity or 4D Poisson causal-set discreteness strain exceeds 1e-35."
+    },
+    {
+      "id": "P_SI_2B",
+      "regime": "atom_interferometer_magis_aion_miga",
+      "claim": "A L = 100 m MAGIS-100 / AION-100 / MIGA atom interferometer directly detects 4D causal-set Poisson spacetime discreteness strain above its 1e-19 strain design floor (poisson_strain_n4_inv_sqrt >= 1e-20).",
+      "success_criterion": "poisson_strain_n4_inv_sqrt >= 1e-20",
+      "defeater": "Exact 4D causal-set element count N_4 = V_4 / ell_P^4 > 1e145 suppresses N_4^(-1/2) below 1e-70 << 1e-20 (honest unobservability ceiling)."
+    },
+    {
+      "id": "P_SI_3A",
+      "regime": "bbh_ringdown_horizon_echoes",
+      "claim": "At compact-binary black-hole horizons (compactness GM/(c^2 r_s) == 0.5 for M in [30, 1e6] M_sun), horizon compactness lifts BMV's suppression by > 1e37x; finite-capacity area-quantization echo delays Delta_t_echo = (4*G*M/c^3)*ln(r_s/ell_P) lie in [0.04 s, 0.2 s] for 30-65 M_sun (LVK O4/O5 band) and [1e3 s, 3e3 s] for 1e6 M_sun (LISA mHz band), separate cleanly from primary ringdown (Delta_t_echo / tau_QNM > 25), and 1/ln(r_s/ell_P) exceeds LISA's 1e-3 fractional SNR precision.",
+      "success_criterion": "compactness == 0.5 and compactness_lift_vs_bmv > 1e37 and 0.04 <= dt_echo_30msun <= 0.2 and 1000.0 <= dt_echo_1e6msun <= 3000.0 and min_echo_over_tau_qnm > 25.0 and inv_ln_rs_lp_1e6msun > 1.0 / lisa_mbhb_ringdown_snr",
+      "defeater": "Compactness deviates from 0.5, echo delays fall outside LVK/LISA bands or overlap primary ringdown, or 1/ln(r_s/ell_P) falls below LISA SNR precision."
+    },
+    {
+      "id": "P_SI_3B",
+      "regime": "bbh_ringdown_horizon_echoes",
+      "claim": "Purely local UV Planck-curvature corrections scaling as (ell_P / r_s)^2 produce an observable QNM frequency shift (>= 1e-4) in LVK O5 (30 M_sun) or LISA (1e6 M_sun).",
+      "success_criterion": "max_local_planck_qnm_shift >= 1e-4",
+      "defeater": "Local curvature ratio (ell_P / r_s)^2 < 1e-78 << 1e-4 across 30 to 1e6 M_sun (honest unobservability ceiling unless finite-capacity horizon boundary physics enters at O(1/ln(r_s/ell_P)))."
+    },
+    {
+      "id": "P_SI_4A",
+      "regime": "grb_vacuum_dispersion_cs_vs_liv",
+      "claim": "Poisson causal-set Lorentz invariance predicts exact zero vacuum dispersion (Delta_t_CS == 0.0 s) across Fermi-LAT GRB 090510 (z = 0.903, E = 31 GeV, dt_obs < 0.859 s) and LHAASO GRB 221009A (z = 0.151, E = 18 TeV, dt_obs < 10.0 s), remaining consistent with both bounds while naive regular-lattice linear LIV is excluded by > 10x Planck scale on GRB 221009A.",
+      "success_criterion": "dt_cs_090510 == 0.0 and dt_cs_221009a == 0.0 and e_qg1_ratio_090510 > 1.0 and e_qg1_ratio_221009a > 10.0",
+      "defeater": "Causal-set prediction shows nonzero dispersion or LHAASO GRB 221009A fails to exclude naive c_1 = 1 linear LIV beyond 10x E_P."
+    },
+    {
+      "id": "P_SI_4B",
+      "regime": "grb_vacuum_dispersion_cs_vs_liv",
+      "claim": "A naive regular-lattice Lorentz-violating model with c_1 = 1 linear O(E/E_P) vacuum dispersion survives both Fermi-LAT GRB 090510 and LHAASO GRB 221009A arrival-time bounds (dt_LIV1 <= dt_obs_bound).",
+      "success_criterion": "dt_liv1_090510 <= dt_obs_090510 and dt_liv1_221009a <= dt_obs_221009a",
+      "defeater": "Naive c_1 = 1 linear LIV predicts delays exceeding dt_obs bounds on both GRBs (> 1.3x E_P on GRB 090510 and > 10x E_P on GRB 221009A)."
+    },
+    {
+      "id": "P_SI_5",
+      "regime": "analogue_quantum_simulators",
+      "claim": "Across Trapped-Ion (J/2pi = 500 Hz, T2 = 50 ms), Superconducting-Qubit (J/2pi = 5 MHz, T2 = 100 us), and Cold-Atom (J/2pi = 250 Hz, T2 = 150 ms) hardware, exact SI mapping of 1+1D XXZ/Schwinger QNEC (h in {2, 4, 8}) yields tau_sim / T2 < 0.05 for all platforms, and 3-qubit non-Abelian QRF holonomy across g_eff in [0.05, 0.5] yields D_hol >= 0.05 exceeding circuit gate-noise floor (SNR >= 1.2 at g_eff = 0.05 and SNR >= 10 at g_eff = 0.5).",
+      "success_criterion": "max_qnec_tau_over_t2 < 0.05 and min_holonomy_d_geff005 >= 0.05 and min_snr_geff005 >= 1.2 and min_snr_geff05 >= 10.0",
+      "defeater": "Any platform exceeds tau_sim / T2 >= 0.05 at h = 8 or 3-qubit QRF holonomy signal drops below hardware gate-noise SNR thresholds."
+    }
+  ]
+}

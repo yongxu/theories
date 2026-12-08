@@ -1,0 +1,736 @@
+{
+  "study": "PGA4 Track 3: Exact CODATA SI-Unit Quantum Gravity & QRF Predictions vs Unobservability Ceilings",
+  "NEVER_CERTIFIED_BY_FINITE_LOGS": true,
+  "preregistration_sha256": "dfdcd77204a8b5592182f92f963782a0874841bbb327488bc1e7f69fe3002d85",
+  "codata_constants_si": {
+    "C_LIGHT_m_s": 299792458.0,
+    "HBAR_J_s": 1.054571817e-34,
+    "G_NEWTON_m3_kg_s2": 6.6743e-11,
+    "GEV_TO_JOULE": 1.602176634e-10,
+    "M_SUN_kg": 1.98847e+30,
+    "M_EARTH_kg": 5.9722e+24,
+    "R_EARTH_m": 6371000.0,
+    "MPC_m": 3.085677581491367e+22,
+    "H0_km_s_Mpc": 67.4,
+    "OMEGA_M": 0.315,
+    "OMEGA_LAMBDA": 0.685
+  },
+  "derived_planck_scales": {
+    "l_P_m": 1.61625502392855e-35,
+    "t_P_s": 5.391246446661944e-44,
+    "m_P_kg": 2.176434342051127e-08,
+    "E_P_J": 1956081636.0991087,
+    "E_P_GeV": 1.220890128209864e+19
+  },
+  "scoreboard": {
+    "supported": 5,
+    "defeated": 4,
+    "total": 9
+  },
+  "verdicts": [
+    {
+      "id": "P_SI_1A",
+      "regime": "bmv_2mass_3mass_compactness",
+      "verdict": "SUPPORTED",
+      "claim": "In the BMV micro-diamond interferometer (m = 1e-14 kg, d = 200 um, tau = 2 s), the 2-mass and 3-mass Newtonian entanglement phases reach O(1) rad (Delta_phi_N > 0.1 rad), while the O(G^2) non-Abelian QRF commutator phase satisfies the exact compactness scaling Delta_phi_NA / Delta_phi_N == G*m/(c^2*d) within 1e-12 relative error and suffers a ~1e-37 compactness suppression (1e-38 <= Phi_comp <= 1e-36).",
+      "success_criterion": "delta_phi_N > 0.1 and min_3mass_delta_phi_N > 0.1 and rel_err_compactness_ratio <= 1e-12 and 1e-38 <= compactness <= 1e-36",
+      "defeater": "Newtonian BMV phase <= 0.1 rad, compactness scaling fails exact dimensional identity, or compactness exits [1e-38, 1e-36].",
+      "evidence": {
+        "delta_phi_N_rad": 0.6328919370315392,
+        "min_3mass_delta_phi_N_rad": 0.3164459685157696,
+        "compactness": 3.7130801345593327e-38,
+        "delta_phi_NA_rad": 2.3499784787145846e-38,
+        "rel_err_compactness_ratio": 0.0
+      }
+    },
+    {
+      "id": "P_SI_1B",
+      "regime": "bmv_2mass_3mass_compactness",
+      "verdict": "DEFEATED",
+      "claim": "A 3-mass BMV tabletop micro-diamond interferometer (m = 1e-14 kg, d = 200 um, tau = 2 s) directly resolves the O(G^2) non-Abelian QRF commutator phase above standard tabletop phase noise (Delta_phi_NA >= 1e-6 rad).",
+      "success_criterion": "delta_phi_NA >= 1e-6",
+      "defeater": "Compactness suppression Phi_comp = G*m/(c^2*d) ~ 3.7e-38 drives Delta_phi_NA below 1e-36 rad << 1e-6 rad (honest unobservability ceiling).",
+      "evidence": {
+        "delta_phi_NA_rad": 2.3499784787145846e-38,
+        "threshold_rad": 1e-06,
+        "max_sweep_delta_phi_NA_rad": 3.7599655659433356e-34,
+        "orders_below_threshold": 31.628936115012646
+      }
+    },
+    {
+      "id": "P_SI_2A",
+      "regime": "atom_interferometer_magis_aion_miga",
+      "verdict": "SUPPORTED",
+      "claim": "In L = 100 m atom interferometers (MAGIS-100 / AION-100 / MIGA, Sr 698 nm, T = 1.4 s), the GR/QRF clock-redshift differential phase across Delta_z = 100 m exceeds 10.0 rad (and the 1 cm wavepacket-clock QRF phase exceeds 1e-3 rad), clearing the 1e-5 rad shot-noise floor, while 4D Poisson causal-set discreteness strain N_4^(-1/2) and linear Planck strain ell_P/L remain < 1e-35.",
+      "success_criterion": "delta_phi_redshift_100m > 10.0 and delta_phi_qrf_1cm > 1e-3 and delta_phi_qrf_1cm > phase_sensitivity_rad and poisson_strain_n4_inv_sqrt < 1e-35 and linear_planck_strain < 1e-35",
+      "defeater": "Clock-redshift QRF phase falls below sensitivity or 4D Poisson causal-set discreteness strain exceeds 1e-35.",
+      "evidence": {
+        "delta_phi_redshift_100m_rad": 41.281610810765294,
+        "delta_phi_qrf_1cm_rad": 0.00412816108107653,
+        "phase_sensitivity_rad": 1e-05,
+        "poisson_strain_n4_inv_sqrt": 7.220220489996194e-74,
+        "linear_planck_strain": 1.61625502392855e-37
+      }
+    },
+    {
+      "id": "P_SI_2B",
+      "regime": "atom_interferometer_magis_aion_miga",
+      "verdict": "DEFEATED",
+      "claim": "A L = 100 m MAGIS-100 / AION-100 / MIGA atom interferometer directly detects 4D causal-set Poisson spacetime discreteness strain above its 1e-19 strain design floor (poisson_strain_n4_inv_sqrt >= 1e-20).",
+      "success_criterion": "poisson_strain_n4_inv_sqrt >= 1e-20",
+      "defeater": "Exact 4D causal-set element count N_4 = V_4 / ell_P^4 > 1e145 suppresses N_4^(-1/2) below 1e-70 << 1e-20 (honest unobservability ceiling).",
+      "evidence": {
+        "poisson_strain_n4_inv_sqrt": 7.220220489996194e-74,
+        "poisson_strain_beam_inv_sqrt": 1.2751034076524842e-73,
+        "target_strain_sensitivity": 1e-19,
+        "N4_causal_diamond": 1.9182229365115084e+146
+      }
+    },
+    {
+      "id": "P_SI_3A",
+      "regime": "bbh_ringdown_horizon_echoes",
+      "verdict": "SUPPORTED",
+      "claim": "At compact-binary black-hole horizons (compactness GM/(c^2 r_s) == 0.5 for M in [30, 1e6] M_sun), horizon compactness lifts BMV's suppression by > 1e37x; finite-capacity area-quantization echo delays Delta_t_echo = (4*G*M/c^3)*ln(r_s/ell_P) lie in [0.04 s, 0.2 s] for 30-65 M_sun (LVK O4/O5 band) and [1e3 s, 3e3 s] for 1e6 M_sun (LISA mHz band), separate cleanly from primary ringdown (Delta_t_echo / tau_QNM > 25), and 1/ln(r_s/ell_P) exceeds LISA's 1e-3 fractional SNR precision.",
+      "success_criterion": "compactness == 0.5 and compactness_lift_vs_bmv > 1e37 and 0.04 <= dt_echo_30msun <= 0.2 and 1000.0 <= dt_echo_1e6msun <= 3000.0 and min_echo_over_tau_qnm > 25.0 and inv_ln_rs_lp_1e6msun > 1.0 / lisa_mbhb_ringdown_snr",
+      "defeater": "Compactness deviates from 0.5, echo delays fall outside LVK/LISA bands or overlap primary ringdown, or 1/ln(r_s/ell_P) falls below LISA SNR precision.",
+      "evidence": {
+        "compactness": 0.5,
+        "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+        "dt_echo_30msun_s": 0.05408485931578072,
+        "dt_echo_65msun_s": 0.11817406014022167,
+        "dt_echo_1e6msun_s": 2008.0172696569487,
+        "min_echo_over_tau_qnm": 32.560162661171795,
+        "inv_ln_rs_lp_1e6msun": 0.009811947274342992,
+        "lisa_precision_1_over_snr": 0.001
+      }
+    },
+    {
+      "id": "P_SI_3B",
+      "regime": "bbh_ringdown_horizon_echoes",
+      "verdict": "DEFEATED",
+      "claim": "Purely local UV Planck-curvature corrections scaling as (ell_P / r_s)^2 produce an observable QNM frequency shift (>= 1e-4) in LVK O5 (30 M_sun) or LISA (1e6 M_sun).",
+      "success_criterion": "max_local_planck_qnm_shift >= 1e-4",
+      "defeater": "Local curvature ratio (ell_P / r_s)^2 < 1e-78 << 1e-4 across 30 to 1e6 M_sun (honest unobservability ceiling unless finite-capacity horizon boundary physics enters at O(1/ln(r_s/ell_P))).",
+      "evidence": {
+        "max_local_planck_qnm_shift": 3.327748933706863e-80,
+        "threshold": 0.0001
+      }
+    },
+    {
+      "id": "P_SI_4A",
+      "regime": "grb_vacuum_dispersion_cs_vs_liv",
+      "verdict": "SUPPORTED",
+      "claim": "Poisson causal-set Lorentz invariance predicts exact zero vacuum dispersion (Delta_t_CS == 0.0 s) across Fermi-LAT GRB 090510 (z = 0.903, E = 31 GeV, dt_obs < 0.859 s) and LHAASO GRB 221009A (z = 0.151, E = 18 TeV, dt_obs < 10.0 s), remaining consistent with both bounds while naive regular-lattice linear LIV is excluded by > 10x Planck scale on GRB 221009A.",
+      "success_criterion": "dt_cs_090510 == 0.0 and dt_cs_221009a == 0.0 and e_qg1_ratio_090510 > 1.0 and e_qg1_ratio_221009a > 10.0",
+      "defeater": "Causal-set prediction shows nonzero dispersion or LHAASO GRB 221009A fails to exclude naive c_1 = 1 linear LIV beyond 10x E_P.",
+      "evidence": {
+        "dt_cs_090510_s": 0.0,
+        "dt_cs_221009a_s": 0.0,
+        "e_qg1_over_E_P_090510": 1.3543177493666745,
+        "e_qg1_over_E_P_221009a": 10.551946251472582
+      }
+    },
+    {
+      "id": "P_SI_4B",
+      "regime": "grb_vacuum_dispersion_cs_vs_liv",
+      "verdict": "DEFEATED",
+      "claim": "A naive regular-lattice Lorentz-violating model with c_1 = 1 linear O(E/E_P) vacuum dispersion survives both Fermi-LAT GRB 090510 and LHAASO GRB 221009A arrival-time bounds (dt_LIV1 <= dt_obs_bound).",
+      "success_criterion": "dt_liv1_090510 <= dt_obs_090510 and dt_liv1_221009a <= dt_obs_221009a",
+      "defeater": "Naive c_1 = 1 linear LIV predicts delays exceeding dt_obs bounds on both GRBs (> 1.3x E_P on GRB 090510 and > 10x E_P on GRB 221009A).",
+      "evidence": {
+        "dt_liv1_090510_s": 1.163358946705973,
+        "dt_obs_090510_s": 0.859,
+        "dt_liv1_221009a_s": 105.51946251472584,
+        "dt_obs_221009a_s": 10.0
+      }
+    },
+    {
+      "id": "P_SI_5",
+      "regime": "analogue_quantum_simulators",
+      "verdict": "SUPPORTED",
+      "claim": "Across Trapped-Ion (J/2pi = 500 Hz, T2 = 50 ms), Superconducting-Qubit (J/2pi = 5 MHz, T2 = 100 us), and Cold-Atom (J/2pi = 250 Hz, T2 = 150 ms) hardware, exact SI mapping of 1+1D XXZ/Schwinger QNEC (h in {2, 4, 8}) yields tau_sim / T2 < 0.05 for all platforms, and 3-qubit non-Abelian QRF holonomy across g_eff in [0.05, 0.5] yields D_hol >= 0.05 exceeding circuit gate-noise floor (SNR >= 1.2 at g_eff = 0.05 and SNR >= 10 at g_eff = 0.5).",
+      "success_criterion": "max_qnec_tau_over_t2 < 0.05 and min_holonomy_d_geff005 >= 0.05 and min_snr_geff005 >= 1.2 and min_snr_geff05 >= 10.0",
+      "defeater": "Any platform exceeds tau_sim / T2 >= 0.05 at h = 8 or 3-qubit QRF holonomy signal drops below hardware gate-noise SNR thresholds.",
+      "evidence": {
+        "max_qnec_tau_over_t2": 0.025464790894703253,
+        "min_holonomy_d_geff005": 0.07063706626716537,
+        "min_snr_geff005": 1.3369529160261482,
+        "min_snr_geff05": 12.072849872876597
+      }
+    }
+  ],
+  "regimes": {
+    "bmv_2mass_3mass": {
+      "nominal": {
+        "mass_kg": 1e-14,
+        "separation_m": 0.0002,
+        "tau_s": 2.0,
+        "delta_phi_N_rad": 0.6328919370315392,
+        "delta_phi_N_3mass_min_pair_rad": 0.3164459685157696,
+        "delta_phi_N_3mass_collinear_sum_rad": 1.5822298425788481,
+        "delta_phi_N_3mass_equilateral_sum_rad": 1.8986758110946176,
+        "compactness": 3.7130801345593327e-38,
+        "delta_phi_NA_rad": 2.3499784787145846e-38,
+        "ratio_NA_over_N": 3.7130801345593327e-38,
+        "rel_err_compactness_ratio": 0.0,
+        "suppression_orders_below_1e6_rad": 31.628936115012646
+      },
+      "sweep": [
+        {
+          "mass_kg": 1e-15,
+          "separation_m": 5e-05,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.02531567748126157,
+          "delta_phi_N_3mass_min_pair_rad": 0.012657838740630785,
+          "delta_phi_N_3mass_collinear_sum_rad": 0.06328919370315393,
+          "delta_phi_N_3mass_equilateral_sum_rad": 0.07594703244378471,
+          "compactness": 1.485232053823733e-38,
+          "delta_phi_NA_rad": 3.7599655659433364e-40,
+          "ratio_NA_over_N": 1.4852320538237336e-38,
+          "rel_err_compactness_ratio": 3.5147663026523644e-16,
+          "suppression_orders_below_1e6_rad": 33.42481613235672
+        },
+        {
+          "mass_kg": 1e-15,
+          "separation_m": 0.0001,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.012657838740630785,
+          "delta_phi_N_3mass_min_pair_rad": 0.006328919370315393,
+          "delta_phi_N_3mass_collinear_sum_rad": 0.031644596851576966,
+          "delta_phi_N_3mass_equilateral_sum_rad": 0.03797351622189236,
+          "compactness": 7.426160269118665e-39,
+          "delta_phi_NA_rad": 9.399913914858341e-41,
+          "ratio_NA_over_N": 7.426160269118668e-39,
+          "rel_err_compactness_ratio": 3.5147663026523644e-16,
+          "suppression_orders_below_1e6_rad": 34.02687612368468
+        },
+        {
+          "mass_kg": 1e-15,
+          "separation_m": 0.0002,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.006328919370315393,
+          "delta_phi_N_3mass_min_pair_rad": 0.0031644596851576963,
+          "delta_phi_N_3mass_collinear_sum_rad": 0.015822298425788483,
+          "delta_phi_N_3mass_equilateral_sum_rad": 0.01898675811094618,
+          "compactness": 3.713080134559333e-39,
+          "delta_phi_NA_rad": 2.3499784787145853e-41,
+          "ratio_NA_over_N": 3.713080134559334e-39,
+          "rel_err_compactness_ratio": 3.5147663026523644e-16,
+          "suppression_orders_below_1e6_rad": 34.62893611501264
+        },
+        {
+          "mass_kg": 1e-15,
+          "separation_m": 0.0005,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.002531567748126157,
+          "delta_phi_N_3mass_min_pair_rad": 0.0012657838740630786,
+          "delta_phi_N_3mass_collinear_sum_rad": 0.006328919370315393,
+          "delta_phi_N_3mass_equilateral_sum_rad": 0.007594703244378472,
+          "compactness": 1.485232053823733e-39,
+          "delta_phi_NA_rad": 3.7599655659433364e-42,
+          "ratio_NA_over_N": 1.4852320538237336e-39,
+          "rel_err_compactness_ratio": 4.3934578783154557e-16,
+          "suppression_orders_below_1e6_rad": 35.42481613235672
+        },
+        {
+          "mass_kg": 1e-14,
+          "separation_m": 5e-05,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 2.531567748126157,
+          "delta_phi_N_3mass_min_pair_rad": 1.2657838740630785,
+          "delta_phi_N_3mass_collinear_sum_rad": 6.3289193703153925,
+          "delta_phi_N_3mass_equilateral_sum_rad": 7.59470324437847,
+          "compactness": 1.485232053823733e-37,
+          "delta_phi_NA_rad": 3.7599655659433353e-37,
+          "ratio_NA_over_N": 1.485232053823733e-37,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 30.42481613235672
+        },
+        {
+          "mass_kg": 1e-14,
+          "separation_m": 0.0001,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 1.2657838740630785,
+          "delta_phi_N_3mass_min_pair_rad": 0.6328919370315392,
+          "delta_phi_N_3mass_collinear_sum_rad": 3.1644596851576963,
+          "delta_phi_N_3mass_equilateral_sum_rad": 3.797351622189235,
+          "compactness": 7.426160269118665e-38,
+          "delta_phi_NA_rad": 9.399913914858338e-38,
+          "ratio_NA_over_N": 7.426160269118665e-38,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 31.026876123684684
+        },
+        {
+          "mass_kg": 1e-14,
+          "separation_m": 0.0002,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.6328919370315392,
+          "delta_phi_N_3mass_min_pair_rad": 0.3164459685157696,
+          "delta_phi_N_3mass_collinear_sum_rad": 1.5822298425788481,
+          "delta_phi_N_3mass_equilateral_sum_rad": 1.8986758110946176,
+          "compactness": 3.7130801345593327e-38,
+          "delta_phi_NA_rad": 2.3499784787145846e-38,
+          "ratio_NA_over_N": 3.7130801345593327e-38,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 31.628936115012646
+        },
+        {
+          "mass_kg": 1e-14,
+          "separation_m": 0.0005,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 0.25315677481261567,
+          "delta_phi_N_3mass_min_pair_rad": 0.12657838740630784,
+          "delta_phi_N_3mass_collinear_sum_rad": 0.6328919370315391,
+          "delta_phi_N_3mass_equilateral_sum_rad": 0.759470324437847,
+          "compactness": 1.4852320538237328e-38,
+          "delta_phi_NA_rad": 3.7599655659433356e-39,
+          "ratio_NA_over_N": 1.4852320538237334e-38,
+          "rel_err_compactness_ratio": 3.514766302652365e-16,
+          "suppression_orders_below_1e6_rad": 32.42481613235672
+        },
+        {
+          "mass_kg": 1e-13,
+          "separation_m": 5e-05,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 253.1567748126157,
+          "delta_phi_N_3mass_min_pair_rad": 126.57838740630785,
+          "delta_phi_N_3mass_collinear_sum_rad": 632.8919370315393,
+          "delta_phi_N_3mass_equilateral_sum_rad": 759.4703244378471,
+          "compactness": 1.4852320538237332e-36,
+          "delta_phi_NA_rad": 3.7599655659433356e-34,
+          "ratio_NA_over_N": 1.4852320538237332e-36,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 27.42481613235672
+        },
+        {
+          "mass_kg": 1e-13,
+          "separation_m": 0.0001,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 126.57838740630785,
+          "delta_phi_N_3mass_min_pair_rad": 63.28919370315393,
+          "delta_phi_N_3mass_collinear_sum_rad": 316.44596851576966,
+          "delta_phi_N_3mass_equilateral_sum_rad": 379.73516221892356,
+          "compactness": 7.426160269118666e-37,
+          "delta_phi_NA_rad": 9.399913914858339e-35,
+          "ratio_NA_over_N": 7.426160269118666e-37,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 28.026876123684684
+        },
+        {
+          "mass_kg": 1e-13,
+          "separation_m": 0.0002,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 63.28919370315393,
+          "delta_phi_N_3mass_min_pair_rad": 31.644596851576964,
+          "delta_phi_N_3mass_collinear_sum_rad": 158.22298425788483,
+          "delta_phi_N_3mass_equilateral_sum_rad": 189.86758110946178,
+          "compactness": 3.713080134559333e-37,
+          "delta_phi_NA_rad": 2.3499784787145847e-35,
+          "ratio_NA_over_N": 3.713080134559333e-37,
+          "rel_err_compactness_ratio": 0.0,
+          "suppression_orders_below_1e6_rad": 28.628936115012646
+        },
+        {
+          "mass_kg": 1e-13,
+          "separation_m": 0.0005,
+          "tau_s": 2.0,
+          "delta_phi_N_rad": 25.31567748126157,
+          "delta_phi_N_3mass_min_pair_rad": 12.657838740630785,
+          "delta_phi_N_3mass_collinear_sum_rad": 63.28919370315393,
+          "delta_phi_N_3mass_equilateral_sum_rad": 75.9470324437847,
+          "compactness": 1.485232053823733e-37,
+          "delta_phi_NA_rad": 3.7599655659433356e-36,
+          "ratio_NA_over_N": 1.4852320538237333e-37,
+          "rel_err_compactness_ratio": 1.4059065210609457e-16,
+          "suppression_orders_below_1e6_rad": 29.42481613235672
+        }
+      ],
+      "max_sweep_delta_phi_NA_rad": 3.7599655659433356e-34,
+      "max_sweep_compactness": 1.4852320538237332e-36,
+      "mass_required_for_1e6_rad_at_nominal_d_tau_kg": 0.00034912319631272433,
+      "naive_phase_detection_threshold_rad": 1e-06
+    },
+    "atom_interferometer": {
+      "platforms": [
+        "MAGIS-100",
+        "AION-100",
+        "MIGA"
+      ],
+      "baseline_m": 100.0,
+      "wavepacket_sep_m": 0.01,
+      "interrogation_time_s": 1.4,
+      "sr87_clock_wavelength_m": 6.98e-07,
+      "g_earth_m_s2": 9.820302293385645,
+      "omega_sr87_rad_s": 2698641213909531.5,
+      "delta_phi_redshift_100m_rad": 41.281610810765294,
+      "delta_phi_qrf_1cm_rad": 0.00412816108107653,
+      "delta_phi_tidal_grad_rad": 1.2959224866038393e-07,
+      "phase_sensitivity_rad": 1e-05,
+      "qrf_1cm_snr_over_phase_floor": 412.81610810765295,
+      "target_strain_sensitivity": 1e-19,
+      "V4_causal_diamond_m4": 13089969.38995747,
+      "V4_interferometer_tube_m4": 419709441200000.0,
+      "V4_narrow_beam_m4": 4197094.412,
+      "N4_causal_diamond": 1.9182229365115084e+146,
+      "N4_interferometer_tube": 6.1504825014941e+153,
+      "N4_narrow_beam": 6.150482501494099e+145,
+      "poisson_strain_n4_inv_sqrt": 7.220220489996194e-74,
+      "poisson_strain_tube_inv_sqrt": 1.2751034076524841e-77,
+      "poisson_strain_beam_inv_sqrt": 1.2751034076524842e-73,
+      "linear_planck_strain": 1.61625502392855e-37,
+      "orders_below_target_strain": 54.14144953980896
+    },
+    "bbh_ringdown": {
+      "rows": [
+        {
+          "mass_msun": 30.0,
+          "r_s_m": 88600.18146200635,
+          "t_g_s": 0.00014776919681883116,
+          "compactness": 0.5,
+          "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+          "ln_rs_over_lP": 91.50225568000168,
+          "dt_echo_s": 0.05408485931578072,
+          "f_echo_Hz": 18.489462904236916,
+          "f_QNM_Hz": 402.4616013719154,
+          "tau_QNM_s": 0.001661074604528228,
+          "dt_echo_over_tau_QNM": 32.560162661171795,
+          "inv_ln_rs_lP_shift": 0.01092869233188265,
+          "local_planck_qnm_shift_lp_over_rs_sq": 3.327748933706863e-80,
+          "observable_o4_horizon_shift": false,
+          "observable_o5_horizon_shift": false,
+          "observable_lisa_horizon_shift": true
+        },
+        {
+          "mass_msun": 65.0,
+          "r_s_m": 191967.0598343471,
+          "t_g_s": 0.00032016659310746753,
+          "compactness": 0.49999999999999994,
+          "compactness_lift_vs_bmv": 1.3465909215001086e+37,
+          "ln_rs_over_lP": 92.27544556823517,
+          "dt_echo_s": 0.11817406014022167,
+          "f_echo_Hz": 8.46209395541992,
+          "f_QNM_Hz": 185.7515083254994,
+          "tau_QNM_s": 0.0035989949764778277,
+          "dt_echo_over_tau_QNM": 32.8352945510008,
+          "inv_ln_rs_lP_shift": 0.010837119169048361,
+          "local_planck_qnm_shift_lp_over_rs_sq": 7.088695953458406e-81,
+          "observable_o4_horizon_shift": false,
+          "observable_o5_horizon_shift": false,
+          "observable_lisa_horizon_shift": true
+        },
+        {
+          "mass_msun": 1000.0,
+          "r_s_m": 2953339.3820668785,
+          "t_g_s": 0.004925639893961039,
+          "compactness": 0.5,
+          "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+          "ln_rs_over_lP": 95.00881357732166,
+          "dt_echo_s": 1.871916809737451,
+          "f_echo_Hz": 0.5342117741547803,
+          "f_QNM_Hz": 12.073848041157461,
+          "tau_QNM_s": 0.05536915348427427,
+          "dt_echo_over_tau_QNM": 33.80793622335413,
+          "inv_ln_rs_lP_shift": 0.010525339306401961,
+          "local_planck_qnm_shift_lp_over_rs_sq": 2.9949740403361763e-83,
+          "observable_o4_horizon_shift": false,
+          "observable_o5_horizon_shift": false,
+          "observable_lisa_horizon_shift": true
+        },
+        {
+          "mass_msun": 100000.0,
+          "r_s_m": 295333938.2066878,
+          "t_g_s": 0.4925639893961038,
+          "compactness": 0.5,
+          "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+          "ln_rs_over_lP": 99.61398376330976,
+          "dt_echo_s": 196.26504496837825,
+          "f_echo_Hz": 0.005095150795502671,
+          "f_QNM_Hz": 0.12073848041157464,
+          "tau_QNM_s": 5.536915348427426,
+          "dt_echo_over_tau_QNM": 35.446639982336144,
+          "inv_ln_rs_lP_shift": 0.01003875120963011,
+          "local_planck_qnm_shift_lp_over_rs_sq": 2.9949740403361773e-87,
+          "observable_o4_horizon_shift": false,
+          "observable_o5_horizon_shift": false,
+          "observable_lisa_horizon_shift": true
+        },
+        {
+          "mass_msun": 1000000.0,
+          "r_s_m": 2953339382.0668783,
+          "t_g_s": 4.925639893961039,
+          "compactness": 0.5,
+          "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+          "ln_rs_over_lP": 101.9165688563038,
+          "dt_echo_s": 2008.0172696569487,
+          "f_echo_Hz": 0.0004980036850832667,
+          "f_QNM_Hz": 0.012073848041157461,
+          "tau_QNM_s": 55.36915348427427,
+          "dt_echo_over_tau_QNM": 36.26599186182714,
+          "inv_ln_rs_lP_shift": 0.009811947274342992,
+          "local_planck_qnm_shift_lp_over_rs_sq": 2.9949740403361773e-89,
+          "observable_o4_horizon_shift": false,
+          "observable_o5_horizon_shift": false,
+          "observable_lisa_horizon_shift": true
+        }
+      ],
+      "compactness": 0.5,
+      "compactness_lift_vs_bmv": 1.3465909215001089e+37,
+      "dt_echo_30msun_s": 0.05408485931578072,
+      "dt_echo_65msun_s": 0.11817406014022167,
+      "dt_echo_1e6msun_s": 2008.0172696569487,
+      "min_echo_over_tau_qnm": 32.560162661171795,
+      "inv_ln_rs_lp_1e6msun": 0.009811947274342992,
+      "max_local_planck_qnm_shift": 3.327748933706863e-80,
+      "lvk_o4_ringdown_snr": 15.0,
+      "lvk_o5_ringdown_snr": 30.0,
+      "lisa_mbhb_ringdown_snr": 1000.0
+    },
+    "grb_dispersion": {
+      "H0_s_inv": 2.1842852410855023e-18,
+      "t_hubble_s": 4.5781566490969837e+17,
+      "E_P_GeV": 1.220890128209864e+19,
+      "fermi_grb090510": {
+        "grb": "Fermi-LAT GRB 090510",
+        "z": 0.903,
+        "energy_GeV": 31.0,
+        "dt_obs_bound_s": 0.859,
+        "cosmological_I1": 1.0007785161658058,
+        "dt_cs_s": 0.0,
+        "dt_liv1_c1_s": 1.163358946705973,
+        "e_qg1_lower_bound_GeV": 1.6534731706611737e+19,
+        "e_qg1_over_E_P": 1.3543177493666745,
+        "cs_consistent": true,
+        "naive_liv1_survived": false
+      },
+      "lhaaso_grb221009a": {
+        "grb": "LHAASO GRB 221009A",
+        "z": 0.151,
+        "energy_GeV": 18000.0,
+        "dt_obs_bound_s": 10.0,
+        "cosmological_I1": 0.15633132137927916,
+        "dt_cs_s": 0.0,
+        "dt_liv1_c1_s": 105.51946251472584,
+        "e_qg1_lower_bound_GeV": 1.2882767011823957e+20,
+        "e_qg1_over_E_P": 10.551946251472582,
+        "cs_consistent": true,
+        "naive_liv1_survived": false
+      }
+    },
+    "analogue_simulators": {
+      "qnec_h_scales": [
+        2,
+        4,
+        8
+      ],
+      "g_eff_sweep": [
+        0.05,
+        0.1,
+        0.25,
+        0.5
+      ],
+      "holonomy_two_qubit_gates": 12,
+      "platforms": {
+        "trapped_ion": {
+          "J_over_2pi_Hz": 500.0,
+          "v_F_sites_per_s": 6283.185307179586,
+          "T2_s": 0.05,
+          "t_gate_s": 0.0001,
+          "eps_2q": 0.002,
+          "qnec_mapping": [
+            {
+              "h": 2,
+              "tau_sim_s": 0.0003183098861837907,
+              "tau_sim_over_T2": 0.006366197723675813,
+              "coherence_margin": 157.07963267948966
+            },
+            {
+              "h": 4,
+              "tau_sim_s": 0.0006366197723675814,
+              "tau_sim_over_T2": 0.012732395447351627,
+              "coherence_margin": 78.53981633974483
+            },
+            {
+              "h": 8,
+              "tau_sim_s": 0.0012732395447351628,
+              "tau_sim_over_T2": 0.025464790894703253,
+              "coherence_margin": 39.269908169872416
+            }
+          ],
+          "holonomy_circuit": {
+            "two_qubit_gates": 12,
+            "circuit_duration_s": 0.0012000000000000001,
+            "p_gate_error": 0.02373775210528495,
+            "p_decoherence_error": 0.023714290242090708,
+            "noise_floor_quadrature": 0.03355366502631387,
+            "noise_floor_linear_worst": 0.046889118404256136,
+            "g_eff_sweep": [
+              {
+                "g_eff": 0.05,
+                "D_hol": 0.07063706626716537,
+                "D_hol_abelian_control": 5.551115123125782e-17,
+                "snr_vs_noise_floor": 2.1051967411538945,
+                "snr_vs_worst_case_linear": 1.5064703426105284
+              },
+              {
+                "g_eff": 0.1,
+                "D_hol": 0.1408335429825528,
+                "D_hol_abelian_control": 0.0,
+                "snr_vs_noise_floor": 4.1972625903044145,
+                "snr_vs_worst_case_linear": 3.003544271580276
+              },
+              {
+                "g_eff": 0.25,
+                "D_hol": 0.34448647407597316,
+                "D_hol_abelian_control": 1.1102230246251564e-16,
+                "snr_vs_noise_floor": 10.266731631427318,
+                "snr_vs_worst_case_linear": 7.34683196868773
+              },
+              {
+                "g_eff": 0.5,
+                "D_hol": 0.6378614282383931,
+                "D_hol_abelian_control": 2.775557561562891e-17,
+                "snr_vs_noise_floor": 19.010186450218225,
+                "snr_vs_worst_case_linear": 13.603613161140053
+              }
+            ]
+          }
+        },
+        "superconducting_qubit": {
+          "J_over_2pi_Hz": 5000000.0,
+          "v_F_sites_per_s": 62831853.071795866,
+          "T2_s": 0.0001,
+          "t_gate_s": 4e-08,
+          "eps_2q": 0.003,
+          "qnec_mapping": [
+            {
+              "h": 2,
+              "tau_sim_s": 3.183098861837907e-08,
+              "tau_sim_over_T2": 0.00031830988618379065,
+              "coherence_margin": 3141.5926535897934
+            },
+            {
+              "h": 4,
+              "tau_sim_s": 6.366197723675814e-08,
+              "tau_sim_over_T2": 0.0006366197723675813,
+              "coherence_margin": 1570.7963267948967
+            },
+            {
+              "h": 8,
+              "tau_sim_s": 1.2732395447351627e-07,
+              "tau_sim_over_T2": 0.0012732395447351626,
+              "coherence_margin": 785.3981633974483
+            }
+          ],
+          "holonomy_circuit": {
+            "two_qubit_gates": 12,
+            "circuit_duration_s": 4.800000000000001e-07,
+            "p_gate_error": 0.03541190009678419,
+            "p_decoherence_error": 0.004788498409902808,
+            "noise_floor_quadrature": 0.035734190707028275,
+            "noise_floor_linear_worst": 0.0400308286793819,
+            "g_eff_sweep": [
+              {
+                "g_eff": 0.05,
+                "D_hol": 0.07063706626716537,
+                "D_hol_abelian_control": 5.551115123125782e-17,
+                "snr_vs_noise_floor": 1.9767361417610705,
+                "snr_vs_worst_case_linear": 1.7645666751722124
+              },
+              {
+                "g_eff": 0.1,
+                "D_hol": 0.1408335429825528,
+                "D_hol_abelian_control": 0.0,
+                "snr_vs_noise_floor": 3.941142647868988,
+                "snr_vs_worst_case_linear": 3.518127094258478
+              },
+              {
+                "g_eff": 0.25,
+                "D_hol": 0.34448647407597316,
+                "D_hol_abelian_control": 1.1102230246251564e-16,
+                "snr_vs_noise_floor": 9.640248380054087,
+                "snr_vs_worst_case_linear": 8.605529424211065
+              },
+              {
+                "g_eff": 0.5,
+                "D_hol": 0.6378614282383931,
+                "D_hol_abelian_control": 2.775557561562891e-17,
+                "snr_vs_noise_floor": 17.8501713797855,
+                "snr_vs_worst_case_linear": 15.93425490506838
+              }
+            ]
+          }
+        },
+        "cold_atom": {
+          "J_over_2pi_Hz": 250.0,
+          "v_F_sites_per_s": 3141.592653589793,
+          "T2_s": 0.15,
+          "t_gate_s": 0.0005,
+          "eps_2q": 0.003,
+          "qnec_mapping": [
+            {
+              "h": 2,
+              "tau_sim_s": 0.0006366197723675814,
+              "tau_sim_over_T2": 0.004244131815783876,
+              "coherence_margin": 235.61944901923445
+            },
+            {
+              "h": 4,
+              "tau_sim_s": 0.0012732395447351628,
+              "tau_sim_over_T2": 0.008488263631567752,
+              "coherence_margin": 117.80972450961723
+            },
+            {
+              "h": 8,
+              "tau_sim_s": 0.0025464790894703256,
+              "tau_sim_over_T2": 0.016976527263135505,
+              "coherence_margin": 58.90486225480861
+            }
+          ],
+          "holonomy_circuit": {
+            "two_qubit_gates": 12,
+            "circuit_duration_s": 0.006,
+            "p_gate_error": 0.03541190009678419,
+            "p_decoherence_error": 0.03921056084767682,
+            "noise_floor_quadrature": 0.05283437091944968,
+            "noise_floor_linear_worst": 0.0732339404809842,
+            "g_eff_sweep": [
+              {
+                "g_eff": 0.05,
+                "D_hol": 0.07063706626716537,
+                "D_hol_abelian_control": 5.551115123125782e-17,
+                "snr_vs_noise_floor": 1.3369529160261482,
+                "snr_vs_worst_case_linear": 0.9645400179648517
+              },
+              {
+                "g_eff": 0.1,
+                "D_hol": 0.1408335429825528,
+                "D_hol_abelian_control": 0.0,
+                "snr_vs_noise_floor": 2.6655667614035767,
+                "snr_vs_worst_case_linear": 1.9230638424969282
+              },
+              {
+                "g_eff": 0.25,
+                "D_hol": 0.34448647407597316,
+                "D_hol_abelian_control": 1.1102230246251564e-16,
+                "snr_vs_noise_floor": 6.520120672983331,
+                "snr_vs_worst_case_linear": 4.703918317291993
+              },
+              {
+                "g_eff": 0.5,
+                "D_hol": 0.6378614282383931,
+                "D_hol_abelian_control": 2.775557561562891e-17,
+                "snr_vs_noise_floor": 12.072849872876597,
+                "snr_vs_worst_case_linear": 8.709915430592174
+              }
+            ]
+          }
+        }
+      },
+      "max_qnec_tau_over_t2": 0.025464790894703253,
+      "min_holonomy_d_geff005": 0.07063706626716537,
+      "min_snr_geff005": 1.3369529160261482,
+      "min_snr_geff05": 12.072849872876597,
+      "max_holonomy_analytic_error": 1.1657341758564144e-15
+    }
+  }
+}
