@@ -2,22 +2,22 @@
  "note": "Each translated Chinese front and the Chinese landing page's template: the day it was last revised, the digests of the English it then followed and of the Chinese, and the English's last commit (tools/research/zh_fronts.py). Written by --revised after a revision, never by hand; an entry with \"unchanged\" recorded a new English that needed no change in the Chinese, and says why.",
  "editions": {
   "GLOSSARY.zh.md": {
-   "revised": "2026-12-04",
+   "revised": "2026-12-08",
    "english": "724e9b601fd5f42b258c6095845fe166db4bdfb5f76b5a2b4c08d9980a2bfd05",
-   "chinese": "915d50b6bf024e4e00e7d3f9ebad2622527de9751c5285f7c32f12af275c38dd",
-   "english_commit": "e7d6c1d4a5"
+   "chinese": "de2c85b625bc547372008c8bf8d00c7c39206e7c9662244fbb60779e7726a4a3",
+   "english_commit": "f24eeb7019"
   },
   "_process/navigation/README-ZH.md": {
    "revised": "2026-12-08",
-   "english": "86cf8a5ab0e2eb6d3d5a7df0fcfdf07c1b3b5b9a8c14d00dcdf0b7fe3d7cbe03",
-   "chinese": "81871c39d13536373151dd0bdfa0dc107aea67887e465554c9bebb4f3a770d3e",
-   "english_commit": "948d8a29c4"
+   "english": "ea0f046511e0888255f44f5f6dcb754015e5ef5e6e9d0c3b5534ba0e3f899d28",
+   "chinese": "647d06341bcb65918222f3f425fefebeb24947142a4e2e894a011c56f711b9b0",
+   "english_commit": "4ca57d3af5"
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-08",
-   "english": "bde2b844a09f1c7e4756912de1557e0654deac4e4035880148e109a97926923c",
-   "chinese": "96f754ba15c0f1d95850cb6ad3fda3efd403dbd6648093a273b7e9ab654c79ef",
-   "english_commit": "47243f1a84"
+   "english": "98db779ec198d546a5b2e3dc3b143769ef2a211eb1d12e2dec13f83ea089fad7",
+   "chinese": "b3a4b010ec94aca6285e4026c2c2acac1495cd5630b7f33c32042ee026cc7065",
+   "english_commit": "4ca57d3af5"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
@@ -26,22 +26,22 @@
    "english_commit": "47243f1a84"
   },
   "theories/becoming/ONE-PAGE.zh.md": {
-   "revised": "2026-12-07",
-   "english": "4963a5931b3b3df041c820d8b1690542ff1dcda438cd9c0aefee14ef2988d1fc",
-   "chinese": "dac27d5a33580e50c2c50dcfc1e19b6cd3ada65d2ea366aa8569dd88c09a6390",
-   "english_commit": "2864e258f1"
+   "revised": "2026-12-08",
+   "english": "497af1bd14eb02ba09cd82dbe05e3213dd9800f868bcee66fd2b32983d81644c",
+   "chinese": "2513b98511aacb7137ea42660fe774c5b5031d62ea344652e7f605f4be72a517",
+   "english_commit": "4ca57d3af5"
   },
   "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md": {
-   "revised": "2026-12-04",
+   "revised": "2026-12-08",
    "english": "e6fcb90b1d278aba5d25293abd26b042d24cdf505d6e8c7caa1aa8a3fe148b87",
-   "chinese": "3d28671be5824a4f28e2c2a6efc19a66e5bbd1bfbf453d89cf99ae2bb014fb89",
-   "english_commit": "09ecf72f9e"
+   "chinese": "d35095de971042d3e3c8d31a393fac4fb1eee02ee46ce705f404820922775f57",
+   "english_commit": "38b4fbff0d"
   },
   "theories/becoming/review/README.zh.md": {
-   "revised": "2026-12-05",
-   "english": "192a78b3158f337f01242e6a6815e46ba050f9d326307be6b3958364275e02ce",
-   "chinese": "d6d31dcf07c00751ec8eb318bd68fadc14e50458722be367c8028295cf972501",
-   "english_commit": "2d0ce4d611"
+   "revised": "2026-12-08",
+   "english": "2f2e19dcfe063ffb18694f08f944b9a2520012fa67266bafa6999742f5f0eedd",
+   "chinese": "fd35bf29ea31a68f9c161072363199d79df07e23fb5be0d4911cdca8aef84801",
+   "english_commit": "4ca57d3af5"
   },
   "theories/becoming/topics/ALGEBRAIC-CANCELLATION.zh.md": {
    "revised": "2026-12-04",
@@ -63,9 +63,9 @@
   },
   "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md": {
    "revised": "2026-12-08",
-   "english": "7bc425a2d2a6613fcc0dc6b1bcf9a73dc655d7007105fd9833162411cb81bcb4",
-   "chinese": "986678a0d331f54011b3fdffb01d74aa87164c91f4f78cb174a189c35e2f066e",
-   "english_commit": "47243f1a84"
+   "english": "5b51505d38ad7cffb80490d9923bac191ff7f4e4b599379fd867a0ece259b591",
+   "chinese": "5df8a7c8c98c06df9d10287d388ed5f1f5adad20e8aeac4eea05a198afbe3c96",
+   "english_commit": "4ca57d3af5"
   },
   "theories/becoming/topics/INEVITABLE-LAWS-AND-LOSS.zh.md": {
    "revised": "2026-12-04",
