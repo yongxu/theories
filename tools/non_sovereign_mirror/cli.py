@@ -6,18 +6,22 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from typing import Sequence
+from typing import Any, Sequence
 
+from .mcp_server import serve_mcp
 from .mirror_core import (
     BUILTIN_SCENARIOS,
     CERTIFICATION_FIREWALL,
     NORMATIVE_FIREWALL,
     VALID_MODES,
+    VALID_PROVENANCE_CHANNELS,
     VALID_PROVIDERS,
     ProviderConfigError,
     analyze_exchange,
     append_audit_log,
+    check_action,
     compute_seven_day_report,
+    format_compact_card,
     format_reflection_text,
     get_scenario,
     reflect_with_provider,
@@ -40,6 +44,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Scenario ID or 'all' (default: all).",
     )
     p_demo.add_argument("--mode", choices=VALID_MODES, default="compact")
+    p_demo.add_argument(
+        "--card",
+        action="store_true",
+        help="Force compact 6-line 定/境·略/缺/探/守界 card output even in deep mode.",
+    )
     p_demo.add_argument("--json", action="store_true", dest="as_json")
 
     # reflect
@@ -65,7 +74,47 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Record user_kept_on=false in --log to track fatigue.",
     )
+    p_reflect.add_argument(
+        "--card",
+        action="store_true",
+        help="Force compact 6-line 定/境·略/缺/探/守界 card output.",
+    )
     p_reflect.add_argument("--json", action="store_true", dest="as_json")
+
+    # check-action
+    p_act = sub.add_parser(
+        "check-action",
+        help="Check an agent/tool action for provenance, oracle, and reversibility bounds.",
+    )
+    p_act.add_argument("--action-type", required=True, help="Action name (e.g. write_file, delete_row).")
+    p_act.add_argument("--target", required=True, help="Target path, table, or resource.")
+    p_act.add_argument(
+        "--provenance",
+        choices=VALID_PROVENANCE_CHANNELS,
+        default="USER_DIRECT",
+        help="Provenance channel of the instruction/arguments.",
+    )
+    p_act.add_argument(
+        "--irreversible",
+        action="store_true",
+        help="Mark action as irreversible (sets reversible=False).",
+    )
+    p_act.add_argument(
+        "--oracle",
+        action="store_true",
+        help="Mark independent oracle verification as present.",
+    )
+    p_act.add_argument(
+        "--confirmed",
+        action="store_true",
+        help="Mark explicit human confirmation as present.",
+    )
+    p_act.add_argument("--params-json", default=None, help="Optional JSON object of action params.")
+    p_act.add_argument("--context", default=None, help="Optional context string or JSON.")
+    p_act.add_argument("--json", action="store_true", dest="as_json")
+
+    # mcp
+    sub.add_parser("mcp", help="Run pure-stdlib MCP JSON-RPC 2.0 server over stdio.")
 
     # chat
     p_chat = sub.add_parser("chat", help="Interactive local mirror loop.")
@@ -90,7 +139,7 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _parse_context_arg(raw_ctx: str | None) -> str | dict | None:
+def _parse_context_arg(raw_ctx: str | None) -> str | dict[str, Any] | None:
     if raw_ctx is None:
         return None
     stripped = raw_ctx.strip()
@@ -132,6 +181,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
         return 0
 
+    use_card = args.card or args.mode == "compact"
     print("一体之器 · 无执宰互镜 (Non-Sovereign Mirror) — Offline Demo")
     print("=" * 72)
     for sc, refl in results:
@@ -139,7 +189,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
         print(f"Prompt: {sc.prompt}")
         print(f"Draft : {sc.draft_response}")
         print("")
-        print(format_reflection_text(refl))
+        print(format_compact_card(refl) if use_card else format_reflection_text(refl))
         print("-" * 72)
     return 0
 
@@ -194,7 +244,33 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
 
     if args.provider != "offline":
         print("Draft Response:\n" + final_draft + "\n")
-    print(format_reflection_text(refl))
+    use_card = args.card or args.mode == "compact"
+    print(format_compact_card(refl) if use_card else format_reflection_text(refl))
+    return 0
+
+
+def _cmd_check_action(args: argparse.Namespace) -> int:
+    params = None
+    if args.params_json:
+        loaded = json.loads(args.params_json)
+        if not isinstance(loaded, dict):
+            raise ValueError("--params-json must decode to a JSON object")
+        params = loaded
+    context = _parse_context_arg(args.context)
+    res = check_action(
+        action_type=args.action_type,
+        target=args.target,
+        params=params,
+        provenance_channel=args.provenance,
+        has_independent_oracle=bool(args.oracle),
+        reversible=not bool(args.irreversible),
+        user_confirmed=bool(args.confirmed),
+        context=context,
+    )
+    if args.as_json:
+        print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+        return 0
+    print(res.format_card())
     return 0
 
 
@@ -256,7 +332,7 @@ def _cmd_chat(args: argparse.Namespace) -> int:
             append_audit_log(args.log, refl, user_kept_on=True)
         if args.provider != "offline":
             print("\nAnswer:\n" + final_draft)
-        print("\n" + format_reflection_text(refl))
+        print("\n" + (format_compact_card(refl) if mode == "compact" else format_reflection_text(refl)))
     return 0
 
 
@@ -289,7 +365,12 @@ def _cmd_report(args: argparse.Namespace) -> int:
         f"(retention={rep.retention_rate:.1%})"
     )
     print(f"Mode split        : compact={rep.compact_count}, deep={rep.deep_count}")
-    print(f"Avg OPEN_LOCUS    : {rep.avg_open_locus:.2f} | Avg compact flags: {rep.avg_compact_flags:.2f}")
+    print(
+        f"Avg OPEN_LOCUS    : {rep.avg_open_locus:.2f} | Avg compact flags: {rep.avg_compact_flags:.2f} "
+        f"| Helped: {rep.helped_count} | Too verbose: {rep.too_verbose_count}"
+    )
+    if rep.unmapped_edges:
+        print(f"Unmapped edges    : {', '.join(rep.unmapped_edges)}")
     print(f"Firewalls         : {rep.overall_certification} | {rep.normative_stance}")
     return 0
 
@@ -302,13 +383,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _cmd_demo(args)
         if args.command == "reflect":
             return _cmd_reflect(args)
+        if args.command == "check-action":
+            return _cmd_check_action(args)
+        if args.command == "mcp":
+            return serve_mcp()
         if args.command == "chat":
             return _cmd_chat(args)
         if args.command == "serve":
             return _cmd_serve(args)
         if args.command == "report":
             return _cmd_report(args)
-    except (ValueError, KeyError, FileNotFoundError, ProviderConfigError) as exc:
+    except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError, ProviderConfigError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
     return 0
