@@ -1,24 +1,28 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_world_model_language.py": "de0463116c4eca2a5e35faa2e540aa253943753210a7dbae88aa7baefb3466a3",
+    "check_world_model_language.py": "a59f9087043bc8a66b101a2db2d338b3f5923e3cec199242788b80f78b370d30",
     "test_world_model_language_tampers.py": "231c7f8c0d1a7fdd19ad5570256e17b9ded26dc79014e76f8f6f56895d0785fd"
   },
   "counts": {
-    "def": 357,
-    "theorem": 791,
-    "type": 51
+    "def": 464,
+    "theorem": 693,
+    "type": 48
   },
   "modules": {
     "WorldModelLanguage.MetaPolarity": {
       "authored": {
         "WorldModelLanguage.MetaPolarity.Closed": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.FiberRel": {
           "axioms": [],
           "kind": "def"
+        },
+        "WorldModelLanguage.MetaPolarity.Process": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.ofMap": {
           "axioms": [],
@@ -28,25 +32,29 @@
           "axioms": [],
           "kind": "def"
         },
+        "WorldModelLanguage.MetaPolarity.Trace": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
         "WorldModelLanguage.MetaPolarity.Reach": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Reach.refl": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Reach.of_step": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Trace.trans": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Reach.trans": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.trace_split": {
           "axioms": [],
@@ -54,7 +62,7 @@
         },
         "WorldModelLanguage.MetaPolarity.Viable": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.viable_step": {
           "axioms": [],
@@ -74,27 +82,27 @@
         },
         "WorldModelLanguage.MetaPolarity.nat_add_mul": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_sub_sub": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_add_sub_add_right": {
           "axioms": [],
@@ -114,19 +122,19 @@
         },
         "WorldModelLanguage.MetaPolarity.nat_le_of_ble_eq_true": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.nat_ble_eq_true_of_le": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.sub_eq_zero_of_le_nat": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.sub_add_cancel_nat": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.sub_le_add_sub_nat": {
           "axioms": [],
@@ -226,7 +234,7 @@
         },
         "WorldModelLanguage.MetaPolarity.int_natAbs_neg": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.int_mul_comm": {
           "axioms": [],
@@ -470,15 +478,15 @@
         },
         "WorldModelLanguage.MetaPolarity.Says": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.gap": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Moves": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.lawvere_gap_unsaid": {
           "axioms": [],
@@ -486,7 +494,7 @@
         },
         "WorldModelLanguage.MetaPolarity.moves_not": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.collapse_refutes_complete_truth": {
           "axioms": [],
@@ -494,15 +502,19 @@
         },
         "WorldModelLanguage.MetaPolarity.bool_not_moves": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.bool_diagonal_gap_unsaid": {
           "axioms": [],
           "kind": "theorem"
         },
+        "WorldModelLanguage.MetaPolarity.Unfolds": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
         "WorldModelLanguage.MetaPolarity.Unfolds.keeps_on": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.Unfolds.never_returns": {
           "axioms": [],
@@ -510,7 +522,7 @@
         },
         "WorldModelLanguage.MetaPolarity.Box": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.LobAt": {
           "axioms": [],
@@ -772,6 +784,10 @@
           "axioms": [],
           "kind": "theorem"
         },
+        "WorldModelLanguage.MetaPolarity.CoupledMicroState": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
         "WorldModelLanguage.MetaPolarity.coupledStepFn": {
           "axioms": [],
           "kind": "def"
@@ -863,6 +879,10 @@
         "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.distNat_div2_half_plus_one": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.S\u2080": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "WorldModelLanguage.MetaPolarity.ThreeLayerWitness.step\u2080": {
           "axioms": [],
@@ -969,16 +989,18 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 90,
-      "authored_theorem_count": 149,
-      "authored_type_count": 17,
+      "authored_def_count": 113,
+      "authored_theorem_count": 131,
+      "authored_type_count": 14,
       "file": "world-model-language/WorldModelLanguage/MetaPolarity.lean",
       "header_imports": [
         "Becoming.Prelude",
         "Becoming.CoreHelpers",
-        "Becoming.Kernel.Modal"
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Viability"
       ],
-      "sha256": "84c27974359f579beceff26331f480292cbcd56088c55aeedb017e2973656c4d",
+      "sha256": "979cadfab5918967878f7608f953ecef715ca39be7320a4bdba658509f2347da",
       "union_axioms": []
     },
     "WorldModelLanguage.NeuralToLanguage": {
@@ -1037,7 +1059,7 @@
         },
         "WorldModelLanguage.NeuralToLanguage.int_mul_zero": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NeuralToLanguage.int_mul_sub": {
           "axioms": [],
@@ -1058,6 +1080,14 @@
         "WorldModelLanguage.NeuralToLanguage.int_mul_le_mul_of_nonneg_right": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "WorldModelLanguage.NeuralToLanguage.Vec": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "WorldModelLanguage.NeuralToLanguage.SymCode": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NeuralToLanguage.sumIdx": {
           "axioms": [],
@@ -1134,6 +1164,10 @@
         "WorldModelLanguage.NeuralToLanguage.offTargetMass": {
           "axioms": [],
           "kind": "def"
+        },
+        "WorldModelLanguage.NeuralToLanguage.nat_beq_refl": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NeuralToLanguage.interference_bound": {
           "axioms": [],
@@ -1225,7 +1259,7 @@
         },
         "WorldModelLanguage.NeuralToLanguage.boolEq": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NeuralToLanguage.fastStepDraw": {
           "axioms": [],
@@ -1296,21 +1330,21 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 26,
-      "authored_theorem_count": 52,
+      "authored_def_count": 30,
+      "authored_theorem_count": 51,
       "authored_type_count": 3,
       "file": "world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
       "header_imports": [
         "WorldModelLanguage.MetaPolarity"
       ],
-      "sha256": "104ed58cd23d017ca511e4b0d8bfa41ebff6066de41d0c1e7699bebbba8e4948",
+      "sha256": "6fd59899503c04f0979880c6186c40a4ddc62837d609f70e46a6f0a1e3c0b95a",
       "union_axioms": []
     },
     "WorldModelLanguage.LanguageToLearning": {
       "authored": {
         "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_one": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.LanguageToLearning.nat_sub_le_right_two": {
           "axioms": [],
@@ -1318,7 +1352,7 @@
         },
         "WorldModelLanguage.LanguageToLearning.nat_le_of_sub_eq_zero_plus": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.LanguageToLearning.not_four_le_one": {
           "axioms": [],
@@ -1497,15 +1531,15 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 21,
-      "authored_theorem_count": 26,
+      "authored_def_count": 23,
+      "authored_theorem_count": 24,
       "authored_type_count": 8,
       "file": "world-model-language/WorldModelLanguage/LanguageToLearning.lean",
       "header_imports": [
         "Becoming.FinitePrefixFirewall",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "5f59a5b0d80f0c810f176ee6a6ad4a8c6ff78aeadf364927f3a60e974817ab09",
+      "sha256": "d8c6ce4ff7ff6f68837b74753b2f73c62ac29faabe79ee1b316891a80134bb2a",
       "union_axioms": []
     },
     "WorldModelLanguage.CoLanguage": {
@@ -1520,11 +1554,11 @@
         },
         "WorldModelLanguage.CoLanguage.nat_le_of_add_right_le": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CoLanguage.nat_add_le_add_left_only": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CoLanguage.CoWorld": {
           "axioms": [],
@@ -1568,7 +1602,7 @@
         },
         "WorldModelLanguage.CoLanguage.nat_sub_self_zero": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CoLanguage.coReserveRun_const_unsafe": {
           "axioms": [],
@@ -1767,22 +1801,22 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 24,
-      "authored_theorem_count": 40,
+      "authored_def_count": 27,
+      "authored_theorem_count": 37,
       "authored_type_count": 2,
       "file": "world-model-language/WorldModelLanguage/CoLanguage.lean",
       "header_imports": [
         "WorldModelLanguage.NeuralToLanguage",
         "WorldModelLanguage.LanguageToLearning"
       ],
-      "sha256": "7b9abbdde8535b9e54de90c104eedbe6a42fa7d3d15e672ca8422e44616b75e3",
+      "sha256": "503bf51ab6e92d7675ba4a0554a07ef4effd54f9e8d43daf8894bc1c342facc6",
       "union_axioms": []
     },
     "WorldModelLanguage.NonlinearDecomposition": {
       "authored": {
         "WorldModelLanguage.NonlinearDecomposition.int_one_mul": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.int_neg_one_mul": {
           "axioms": [],
@@ -1858,27 +1892,27 @@
         },
         "WorldModelLanguage.NonlinearDecomposition.list_length_append": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_right_c": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.nat_add_le_add_both": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.natMax": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.natMax_le_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.natMax_le_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.NonlinearDecomposition.sgn": {
           "axioms": [],
@@ -2113,38 +2147,38 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 23,
-      "authored_theorem_count": 60,
+      "authored_def_count": 29,
+      "authored_theorem_count": 54,
       "authored_type_count": 5,
       "file": "world-model-language/WorldModelLanguage/NonlinearDecomposition.lean",
       "header_imports": [
         "Becoming.Kernel.Modal",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "baeda9c56576e6991b911ca845bab04c99d051d1ed2cc33f12dd0e846798e780",
+      "sha256": "cf3a7de9a0a8b4ff88fee179c97ec95a2cbec9e6fcda0f2d99096cea33f29d21",
       "union_axioms": []
     },
     "WorldModelLanguage.CompressionSlackMinimax": {
       "authored": {
         "WorldModelLanguage.CompressionSlackMinimax.add_sub_cancel_right_nat": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.add_sub_cancel_left_nat": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.sub_eq_zero_of_le_helper": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.add_le_right_cancel": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.lt_of_add_left_lt": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.distNat_succ_succ": {
           "axioms": [],
@@ -2201,6 +2235,10 @@
         "WorldModelLanguage.CompressionSlackMinimax.path_residual_transfers_viability": {
           "axioms": [],
           "kind": "theorem"
+        },
+        "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.div2": {
+          "axioms": [],
+          "kind": "abbrev"
         },
         "WorldModelLanguage.CompressionSlackMinimax.ThreeLayerNonExact.damp43": {
           "axioms": [],
@@ -2407,8 +2445,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 30,
-      "authored_theorem_count": 40,
+      "authored_def_count": 36,
+      "authored_theorem_count": 35,
       "authored_type_count": 1,
       "file": "world-model-language/WorldModelLanguage/CompressionSlackMinimax.lean",
       "header_imports": [
@@ -2416,14 +2454,14 @@
         "Becoming.MultiScaleViability",
         "WorldModelLanguage.MetaPolarity"
       ],
-      "sha256": "c38ac06a34fc41ba17c0f5dc5058389a075cb0e0dab952f5bab1a5a814142b3f",
+      "sha256": "74634c3729c50c3a3b2d2cd8cdc546174d4d7c9e8490d5f52adb00ddc68c9cd8",
       "union_axioms": []
     },
     "WorldModelLanguage.PerformativeCoadaptation": {
       "authored": {
         "WorldModelLanguage.PerformativeCoadaptation.nat_mul_lt_mul_of_pos_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.nat_lt_of_mul_lt_mul_left": {
           "axioms": [],
@@ -2459,7 +2497,7 @@
         },
         "WorldModelLanguage.PerformativeCoadaptation.nat_eq_zero_of_le_zero": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.nat_sub_sub_self": {
           "axioms": [],
@@ -2467,19 +2505,19 @@
         },
         "WorldModelLanguage.PerformativeCoadaptation.nat_sub_pos_of_lt": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.natMax": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.natMax_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.natMax_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.PerformativeCoadaptation.natMax_lt": {
           "axioms": [],
@@ -2662,8 +2700,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 24,
-      "authored_theorem_count": 36,
+      "authored_def_count": 29,
+      "authored_theorem_count": 31,
       "authored_type_count": 5,
       "file": "world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
       "header_imports": [
@@ -2675,94 +2713,94 @@
         "Becoming.Viability",
         "WorldModelLanguage.MetaPolarity"
       ],
-      "sha256": "46b66bfa1f60868c670793229fd3f7c344d1d77026d6fe4fcc9fb10a41041371",
+      "sha256": "3982265430fb25f710136497987202c2e514648809246a27c3e518ffda24180a",
       "union_axioms": []
     },
     "WorldModelLanguage.AttentionRoutingICL": {
       "authored": {
         "WorldModelLanguage.AttentionRoutingICL.nat_le_antisymm_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_right_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_mul_le_mul_left_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_mul_le_mul_right_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_one_le_mul_of_pos": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_mul_lt_mul_left_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_pow_pos_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_le_of_not_lt_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_add_sub_cancel_pair": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_nonneg_add": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_nonneg_ofNat_mul": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_le_refl_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_le_trans_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_le_antisymm_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_le_of_lt_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_lt_of_le_of_lt_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_right_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_add_le_add_left_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_neg_le_neg_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_sub_le_sub_local": {
           "axioms": [],
@@ -2770,15 +2808,15 @@
         },
         "WorldModelLanguage.AttentionRoutingICL.int_sub_nonneg_of_le_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_zero_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_sub_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_sub_mul_local": {
           "axioms": [],
@@ -2786,19 +2824,19 @@
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_neg_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_assoc_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_le_mul_of_nonneg_left_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_mul_le_mul_of_nonneg_right_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.int_ofNat_le_ofNat": {
           "axioms": [],
@@ -2958,7 +2996,7 @@
         },
         "WorldModelLanguage.AttentionRoutingICL.nat_beq_refl_local": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.AttentionRoutingICL.sumFinInt_single": {
           "axioms": [],
@@ -3073,8 +3111,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 18,
-      "authored_theorem_count": 80,
+      "authored_def_count": 47,
+      "authored_theorem_count": 51,
       "authored_type_count": 5,
       "file": "world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
       "header_imports": [
@@ -3083,16 +3121,17 @@
         "Becoming.FinitePrefixFirewall",
         "Becoming.EvaluativeIndependence",
         "Becoming.Viability",
-        "WorldModelLanguage.MetaPolarity"
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "639e07197bb5eb761fe7ad5143299198798e8d9497fd7059124613356ae31510",
+      "sha256": "62ebe680f4f536cdc27105e6c4299d0400b9da767115a1bd3ab03bf6f3320699",
       "union_axioms": []
     },
     "WorldModelLanguage.IncentiveGroundedSignaling": {
       "authored": {
         "WorldModelLanguage.IncentiveGroundedSignaling.int_neg_neg": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_self": {
           "axioms": [],
@@ -3108,7 +3147,7 @@
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_lt_irrefl": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_not_le_of_gt": {
           "axioms": [],
@@ -3120,7 +3159,7 @@
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_le_ofNat": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_lt_ofNat": {
           "axioms": [],
@@ -3132,11 +3171,11 @@
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_le_sub_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left": {
           "axioms": [],
@@ -3144,7 +3183,7 @@
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc": {
           "axioms": [],
@@ -3347,8 +3386,8 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 24,
-      "authored_theorem_count": 40,
+      "authored_def_count": 30,
+      "authored_theorem_count": 34,
       "authored_type_count": 3,
       "file": "world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
       "header_imports": [
@@ -3357,9 +3396,10 @@
         "Becoming.FinitePrefixFirewall",
         "Becoming.EvaluativeIndependence",
         "Becoming.Viability",
-        "WorldModelLanguage.MetaPolarity"
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "f36ec623b9516f1792387daca506e1fe3d86be08cb8e1944dc48ce16c3721b35",
+      "sha256": "3fb94c4a28ac1fec1c48cfc133ddfab141596a232e86c6eaebcd891e7b15b42c",
       "union_axioms": []
     },
     "WorldModelLanguage.KernelFolding": {
@@ -3467,26 +3507,26 @@
         "WorldModelLanguage.AttentionRoutingICL",
         "WorldModelLanguage.IncentiveGroundedSignaling"
       ],
-      "sha256": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
+      "sha256": "f0f2213859b1469b7a7e6764ade28c255da52eb343f208be40ed0f2b8ce18ad4",
       "union_axioms": []
     },
     "WorldModelLanguage.GrokkingScaling": {
       "authored": {
         "WorldModelLanguage.GrokkingScaling.nat_beq_eq_true_of_eq": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.nat_eq_of_beq_eq_true": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.nat_pow_pos": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.nat_pow_le_pow_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.nat_lt_of_mul_lt_mul_left": {
           "axioms": [],
@@ -3494,7 +3534,7 @@
         },
         "WorldModelLanguage.GrokkingScaling.nat_lt_of_ble_eq_false": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.nat_bernoulli_pow": {
           "axioms": [],
@@ -3514,7 +3554,7 @@
         },
         "WorldModelLanguage.GrokkingScaling.int_one_mul": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.int_mul_one": {
           "axioms": [],
@@ -3590,7 +3630,7 @@
         },
         "WorldModelLanguage.GrokkingScaling.int_ofNat_le_of_le": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.GrokkingScaling.int_zero_lt_ofNat": {
           "axioms": [],
@@ -4009,38 +4049,38 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 28,
-      "authored_theorem_count": 106,
+      "authored_def_count": 35,
+      "authored_theorem_count": 99,
       "authored_type_count": 1,
       "file": "world-model-language/WorldModelLanguage/GrokkingScaling.lean",
       "header_imports": [
         "WorldModelLanguage.MetaPolarity",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "302e0334a4fa6264a1757a271223c4e09d5c23ef789bc3885bd7c9209052bfd8",
+      "sha256": "cadb8574708fac546f9bec9db731451257daf970c7ca2d83a838c13a6bcc6f16",
       "union_axioms": []
     },
     "WorldModelLanguage.ParityOrderReduction": {
       "authored": {
         "WorldModelLanguage.ParityOrderReduction.ite_true_eq": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.ite_false_eq": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.dite_true_eq": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.nat_blt_true_iff": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.nat_blt_false_of_le": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.nat_pow_two_succ": {
           "axioms": [],
@@ -4048,7 +4088,7 @@
         },
         "WorldModelLanguage.ParityOrderReduction.nat_pow_two_pos": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_add_left_neg": {
           "axioms": [],
@@ -4056,7 +4096,7 @@
         },
         "WorldModelLanguage.ParityOrderReduction.int_mul_neg": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_zero_mul": {
           "axioms": [],
@@ -4064,11 +4104,11 @@
         },
         "WorldModelLanguage.ParityOrderReduction.int_mul_zero": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_one_mul": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_mul_one": {
           "axioms": [],
@@ -4076,7 +4116,7 @@
         },
         "WorldModelLanguage.ParityOrderReduction.int_mul_assoc": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_le_total": {
           "axioms": [],
@@ -4084,15 +4124,15 @@
         },
         "WorldModelLanguage.ParityOrderReduction.int_le_add_left": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_le_add_right": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_add_le_add": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.int_sub_le_sub_left": {
           "axioms": [],
@@ -4244,11 +4284,11 @@
         },
         "WorldModelLanguage.ParityOrderReduction.boolEq": {
           "axioms": [],
-          "kind": "def"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.boolEq_true_iff": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.maskEq": {
           "axioms": [],
@@ -4464,11 +4504,11 @@
         },
         "WorldModelLanguage.ParityOrderReduction.list_length_map": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.mem_map_elim": {
           "axioms": [],
-          "kind": "theorem"
+          "kind": "abbrev"
         },
         "WorldModelLanguage.ParityOrderReduction.allFin_length": {
           "axioms": [],
@@ -4787,14 +4827,15 @@
           "kind": "theorem"
         }
       },
-      "authored_def_count": 48,
-      "authored_theorem_count": 143,
+      "authored_def_count": 64,
+      "authored_theorem_count": 127,
       "authored_type_count": 1,
       "file": "world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
       "header_imports": [
-        "WorldModelLanguage.MetaPolarity"
+        "WorldModelLanguage.MetaPolarity",
+        "WorldModelLanguage.NeuralToLanguage"
       ],
-      "sha256": "627875c823ec89afbbc1fc8d3a4a81afaf7370ad2868ab98a6831d623a72138e",
+      "sha256": "b349d8704ef49085b113218cd6bfc7d82690c52451affa84f458c018bca91c7d",
       "union_axioms": []
     },
     "WorldModelLanguage": {
@@ -4841,18 +4882,18 @@
     "WorldModelLanguage": "world-model-language/WorldModelLanguage.lean"
   },
   "source_sha256": {
-    "WorldModelLanguage.MetaPolarity": "84c27974359f579beceff26331f480292cbcd56088c55aeedb017e2973656c4d",
-    "WorldModelLanguage.NeuralToLanguage": "104ed58cd23d017ca511e4b0d8bfa41ebff6066de41d0c1e7699bebbba8e4948",
-    "WorldModelLanguage.LanguageToLearning": "5f59a5b0d80f0c810f176ee6a6ad4a8c6ff78aeadf364927f3a60e974817ab09",
-    "WorldModelLanguage.CoLanguage": "7b9abbdde8535b9e54de90c104eedbe6a42fa7d3d15e672ca8422e44616b75e3",
-    "WorldModelLanguage.NonlinearDecomposition": "baeda9c56576e6991b911ca845bab04c99d051d1ed2cc33f12dd0e846798e780",
-    "WorldModelLanguage.CompressionSlackMinimax": "c38ac06a34fc41ba17c0f5dc5058389a075cb0e0dab952f5bab1a5a814142b3f",
-    "WorldModelLanguage.PerformativeCoadaptation": "46b66bfa1f60868c670793229fd3f7c344d1d77026d6fe4fcc9fb10a41041371",
-    "WorldModelLanguage.AttentionRoutingICL": "639e07197bb5eb761fe7ad5143299198798e8d9497fd7059124613356ae31510",
-    "WorldModelLanguage.IncentiveGroundedSignaling": "f36ec623b9516f1792387daca506e1fe3d86be08cb8e1944dc48ce16c3721b35",
-    "WorldModelLanguage.KernelFolding": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e",
-    "WorldModelLanguage.GrokkingScaling": "302e0334a4fa6264a1757a271223c4e09d5c23ef789bc3885bd7c9209052bfd8",
-    "WorldModelLanguage.ParityOrderReduction": "627875c823ec89afbbc1fc8d3a4a81afaf7370ad2868ab98a6831d623a72138e",
+    "WorldModelLanguage.MetaPolarity": "979cadfab5918967878f7608f953ecef715ca39be7320a4bdba658509f2347da",
+    "WorldModelLanguage.NeuralToLanguage": "6fd59899503c04f0979880c6186c40a4ddc62837d609f70e46a6f0a1e3c0b95a",
+    "WorldModelLanguage.LanguageToLearning": "d8c6ce4ff7ff6f68837b74753b2f73c62ac29faabe79ee1b316891a80134bb2a",
+    "WorldModelLanguage.CoLanguage": "503bf51ab6e92d7675ba4a0554a07ef4effd54f9e8d43daf8894bc1c342facc6",
+    "WorldModelLanguage.NonlinearDecomposition": "cf3a7de9a0a8b4ff88fee179c97ec95a2cbec9e6fcda0f2d99096cea33f29d21",
+    "WorldModelLanguage.CompressionSlackMinimax": "74634c3729c50c3a3b2d2cd8cdc546174d4d7c9e8490d5f52adb00ddc68c9cd8",
+    "WorldModelLanguage.PerformativeCoadaptation": "3982265430fb25f710136497987202c2e514648809246a27c3e518ffda24180a",
+    "WorldModelLanguage.AttentionRoutingICL": "62ebe680f4f536cdc27105e6c4299d0400b9da767115a1bd3ab03bf6f3320699",
+    "WorldModelLanguage.IncentiveGroundedSignaling": "3fb94c4a28ac1fec1c48cfc133ddfab141596a232e86c6eaebcd891e7b15b42c",
+    "WorldModelLanguage.KernelFolding": "f0f2213859b1469b7a7e6764ade28c255da52eb343f208be40ed0f2b8ce18ad4",
+    "WorldModelLanguage.GrokkingScaling": "cadb8574708fac546f9bec9db731451257daf970c7ca2d83a838c13a6bcc6f16",
+    "WorldModelLanguage.ParityOrderReduction": "b349d8704ef49085b113218cd6bfc7d82690c52451affa84f458c018bca91c7d",
     "WorldModelLanguage": "de6910ba964bf88298bbaca86d500dad115c51a001140d08dbee1fb2fb70b7ad"
   },
   "status": "passed",
@@ -4876,7 +4917,7 @@
     "tamper_parity_order_broken_proof_rejected": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T105311.550232Z",
+  "utc": "20261208T132421.198363Z",
   "zero_axiom_modules": [
     "WorldModelLanguage.MetaPolarity",
     "WorldModelLanguage.NeuralToLanguage",

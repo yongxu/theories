@@ -12,6 +12,8 @@ open OperationalSpace
 open QuantumFrontierFoundations
 open TypeIIIQNEC
 open CFP9AnalyticFrontiers
+open QuantumOperatorLayer
+open scoped Matrix
 
 /-! MultiObserverQRFGluing.RelationalGluingCore -/
 
@@ -136,6 +138,145 @@ example : ∀ (cfg : MultiObserverCLPWConfig),
 example : ∀ (cfg : MultiObserverCLPWConfig),
     QRFMotherCorridorSummary cfg :=
   @MultiObserverQRFGluing.qrf_mother_system_corridor_and_fiber_split
+
+/-! MultiObserverQRFGluing.NonAbelianQRFHolonomy -/
+
+example : ∀ {Obs G : Type} (N : NonAbelianQRFGroup G) (cover : NonAbelianQRFPatchCover Obs G N)
+    (gauge : Obs → G) (u : Obs) (path : List Obs),
+    (cover.gaugeTransform gauge).walkHolonomy u path =
+      N.mul (gauge (QRFPatchCover.walkLast u path))
+        (N.mul (cover.walkHolonomy u path) (N.inv (gauge u))) :=
+  @MultiObserverQRFGluing.nonabelian_qrf_gauge_covariance
+
+example : ∀ {Obs G : Type} (N : NonAbelianQRFGroup G) (cover : NonAbelianQRFPatchCover Obs G N)
+    (gauge : Obs → G),
+    (∀ (o : Obs) (path : List Obs),
+      (cover.gaugeTransform gauge).walkHolonomy o (path ++ [o]) =
+        N.conj (gauge o) (cover.walkHolonomy o (path ++ [o]))) ∧
+    ((cover.gaugeTransform gauge).CycleHolonomyVanishes ↔ cover.CycleHolonomyVanishes) :=
+  @MultiObserverQRFGluing.nonabelian_qrf_cycle_holonomy_conj_invariant
+
+example : ∀ {Obs G : Type} (N : NonAbelianQRFGroup G), Obs →
+    ∀ (cover : NonAbelianQRFPatchCover Obs G N),
+    cover.GluesToGlobalFrame ↔ cover.TriangleCocycleOne :=
+  @MultiObserverQRFGluing.nonabelian_qrf_gluing_iff_triangle_cocycle
+
+example : ∀ {Obs G : Type} (N : NonAbelianQRFGroup G) (cover : NonAbelianQRFPatchCover Obs G N),
+    cover.TriangleCocycleOne ↔ cover.CycleHolonomyVanishes :=
+  @MultiObserverQRFGluing.nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy
+
+example : ∀ {Obs G : Type} (N : NonAbelianQRFGroup G), Obs →
+    ∀ (cover : NonAbelianQRFPatchCover Obs G N),
+    cover.GluesToGlobalFrame ↔ cover.CycleHolonomyVanishes :=
+  @MultiObserverQRFGluing.nonabelian_qrf_cech_cocycle_gluing_iff
+
+example : ∀ {Obs G H : Type} (N : NonAbelianQRFGroup G) (F : QRFGroup H)
+    (hom : NonAbelianQRFHom N F.toNonAbelian) (cover : NonAbelianQRFPatchCover Obs G N),
+    cover.GluesToGlobalFrame → (cover.abelianize hom).GluesToGlobalFrame :=
+  @MultiObserverQRFGluing.nonabelian_abelianize_preserves_gluing
+
+example : ∀ {G H : Type} (N : NonAbelianQRFGroup G) (F : QRFGroup H)
+    (hom : NonAbelianQRFHom N F.toNonAbelian) (a b : G),
+    N.commutator b a ≠ N.one → AbelianizationBlindnessSummary hom a b :=
+  @MultiObserverQRFGluing.nonabelian_commutator_abelianization_fiber_split
+
+example :
+    FiberSplit (abelianFluxSum d3AbelianHom) (nonAbelianTriGlues d3QRFGroup) ∧
+    (¬ ∃ d : Bool → Prop, ∀ st, nonAbelianTriGlues d3QRFGroup st ↔ d (abelianFluxSum d3AbelianHom st)) ∧
+    (∀ cert : NonAbelianTriPatch D3 → Prop,
+      Closed (fun x y => abelianFluxSum d3AbelianHom x = abelianFluxSum d3AbelianHom y) cert →
+      ¬ ((∀ st, nonAbelianTriGlues d3QRFGroup st → cert st) ∧
+         (∀ st, cert st → nonAbelianTriGlues d3QRFGroup st))) :=
+  @MultiObserverQRFGluing.d3_abelianization_blind_to_commutator_holonomy
+
+example : NonAbelianCoreBundle :=
+  @MultiObserverQRFGluing.nonAbelianCoreBundle_holds
+
+example : ∀ {n₁ n₂ n₃ : ℝ}, n₁ ^ 2 + n₂ ^ 2 + n₃ ^ 2 = 1 →
+    pauliAxis n₁ n₂ n₃ * pauliAxis n₁ n₂ n₃ = 1 :=
+  @MultiObserverQRFGluing.pauliAxis_sq_eq_one
+
+example : ∀ {Q : Matrix (Fin 2) (Fin 2) ℂ}, Q * Q = 1 → ∀ (t : ℝ),
+    su2Exp Q t = (Real.cos t : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) +
+      (Complex.I * (Real.sin t : ℂ)) • Q :=
+  @MultiObserverQRFGluing.su2_exp_formula
+
+example : ∀ {Q : Matrix (Fin 2) (Fin 2) ℂ}, IsHermitian Q → Q * Q = 1 → ∀ (t : ℝ),
+    IsUnitary (su2Exp Q t) :=
+  @MultiObserverQRFGluing.su2Exp_isUnitary
+
+example : ∀ {U : Matrix (Fin 2) (Fin 2) ℂ}, IsUnitary U →
+    ‖qubitOp U - 1‖ ≤ 2 ∧
+    ∀ {G Phi : ℝ}, (20 : ℝ) / 9 < |G * Phi| → ‖qubitOp U - 1‖ / |G * Phi| < (9 : ℝ) / 10 :=
+  @MultiObserverQRFGluing.su2_unitary_saturation_ceiling
+
+example : ∀ (V_A V_B V_C Q₁ Q₂ Q₃ : Matrix (Fin 2) (Fin 2) ℂ),
+    IsUnitary V_A → IsUnitary V_B → IsUnitary V_C → ∀ (G φ₁ φ₂ φ₃ : ℝ),
+    su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃ =
+      V_A * su2CoreTriangleLoop Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃ * V_Aᴴ ∧
+    ‖qubitOp (su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃) - 1‖ =
+      ‖qubitOp (su2CoreTriangleLoop Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃) - 1‖ :=
+  @MultiObserverQRFGluing.su2_dressed_loop_gauge_covariance
+
+example : ∀ (V_A V_B V_C Q₁ Q₂ Q₃ : Matrix (Fin 2) (Fin 2) ℂ),
+    IsUnitary V_A → IsUnitary V_B → IsUnitary V_C → ∀ (G φ₁ φ₂ φ₃ : ℝ),
+    (G = 0 →
+      su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃ = 1 ∧
+      ‖qubitOp (su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃) - 1‖ = 0) ∧
+    (Q₂ = Q₁ → Q₃ = Q₁ → φ₁ + φ₂ + φ₃ = 0 →
+      su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃ = 1 ∧
+      ‖qubitOp (su2DressedTriangleLoop V_A V_B V_C Q₁ Q₂ Q₃ G φ₁ φ₂ φ₃) - 1‖ = 0) :=
+  @MultiObserverQRFGluing.su2_dressed_loop_flat_recovery
+
+example : ∀ (φ₁ φ₂ : ℝ), SU2BCHCurvatureSummary φ₁ φ₂ :=
+  @MultiObserverQRFGluing.su2_bch_quadratic_curvature_hasDerivAt
+
+example : ∀ (V_A V_B V_C : Matrix (Fin 2) (Fin 2) ℂ),
+    IsUnitary V_A → IsUnitary V_B → IsUnitary V_C → ∀ {φ₁ φ₂ φ₃ : ℝ},
+    φ₁ + φ₂ + φ₃ = 0 → PauliTriangleObstructionSummary V_A V_B V_C φ₁ φ₂ φ₃ :=
+  @MultiObserverQRFGluing.pauli_triangle_zero_flux_nonabelian_obstruction
+
+example : ∀ (V_A V_B V_C : Matrix (Fin 2) (Fin 2) ℂ),
+    IsUnitary V_A → IsUnitary V_B → IsUnitary V_C →
+    (4 / 5 : ℝ) + (3 / 5 : ℝ) + (-7 / 5 : ℝ) = 0 ∧
+    (su2PauliTriangleLoop V_A V_B V_C (1 / 20) (4 / 5) (3 / 5) (-7 / 5) ≠ 1 ∧
+      0 < ‖qubitOp (su2PauliTriangleLoop V_A V_B V_C (1 / 20) (4 / 5) (3 / 5) (-7 / 5)) - 1‖) ∧
+    (su2PauliTriangleLoop V_A V_B V_C (1 / 2) (4 / 5) (3 / 5) (-7 / 5) ≠ 1 ∧
+      0 < ‖qubitOp (su2PauliTriangleLoop V_A V_B V_C (1 / 2) (4 / 5) (3 / 5) (-7 / 5)) - 1‖) :=
+  @MultiObserverQRFGluing.pqrf6_concrete_balanced_flux_defeat
+
+example : ∀ (cfg : NonAbelianSU2QRFConfig), NonAbelianQRFMotherSummary cfg :=
+  @MultiObserverQRFGluing.nonabelian_qrf_mother_system_fiber_split
+
+example : ∀ (cfg : NonAbelianSU2QRFConfig), NonAbelianSU2Law cfg :=
+  @MultiObserverQRFGluing.nonAbelianSU2Law_holds
+
+example : NonAbelianSU2Law canonicalNonAbelianSU2QRFConfig :=
+  @MultiObserverQRFGluing.nonAbelianSU2Law_inhabited
+
+example : NonAbelianQRFContinuumSpec →
+    ParamIndep NonAbelianLawWith4DContinuum ∧
+    ¬ ∀ cfg s, NonAbelianLawWith4DContinuum cfg s → NonAbelianContinuumCertified s :=
+  @MultiObserverQRFGluing.nonabelian_qrf_cannot_entail_4d_continuum_qft
+
+example : NonAbelianStrongQGSpec →
+    ParamIndep NonAbelianLawWithStrongQG ∧
+    ¬ ∀ cfg s, NonAbelianLawWithStrongQG cfg s → NonAbelianStrongQGCertified s :=
+  @MultiObserverQRFGluing.nonabelian_qrf_cannot_entail_nonperturbative_strong_qg
+
+example : ∀ (N : ℕ) (tol : ℝ) (cert : (ℕ → ℝ) → Prop),
+    Closed (nonAbelianPrefixAgree N) cert →
+    ¬ ((∀ s, nonAbelianBoundedForever s tol → cert s) ∧
+       (∀ s, cert s → nonAbelianBoundedForever s tol)) :=
+  @MultiObserverQRFGluing.nonabelian_qrf_finite_window_cannot_certify_global_gluing
+
+example : ∀ {Pos F : Type} (p : Pos) (f : F) {Eval : Type} (target : Eval → Prop),
+    Eval → ∀ (v₀ : Eval), ¬ target v₀ →
+    let w := nonAbelianBoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    (ParamIndep (fun (cfg : NonAbelianSU2QRFConfig) (_ : Eval) => NonAbelianSU2Law cfg) ∧
+      ¬ ∀ cfg e, NonAbelianSU2Law cfg → target e) :=
+  @MultiObserverQRFGluing.nonabelian_qrf_evaluative_non_entails
 
 /-! MultiObserverQRFGluing -/
 

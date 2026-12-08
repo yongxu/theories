@@ -5,7 +5,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T221751.424786Z",
+  "utc": "20261208T160310.992192Z",
   "frozen_paths_checked_untouched": true,
   "tampers_checked": true,
   "scope": "Stratum-1 Lean 4 formalization of the four unified DL & Neuroscience primitives under Seeing the Way (见道) across one zero-axiom Init+Becoming L1 core module (NeuralCognitiveDynamics.Core) and five standard-Mathlib L2 dynamical modules (DualTimescalePlasticity, SuperpositionInterference, PrecisionAndEoS, WorldModelBridge, and root NeuralCognitiveDynamics). Covers dual-timescale fast-activity/ICL/STDP × slow-plasticity/homeostasis/CLS small-gain viability vs runaway/λ=1 freeze walls, non-orthogonal feature superposition interference bounds & EM1 cross-task leakage & aliasing blindness fiber splits, precision-weighted hierarchical predictive coding (closing FREE-ENERGY-PRINCIPLE.md §5 with calibrated tube, over-precision delusion lock, zero-precision blindness, and Donsker-Varadhan θ-tilting bridge), Edge-of-Stability bounded oscillation tubes despite local ηL₀ > 2, stateful EMA/momentum lag & tracking, the L1→L2 WorldModelLanguage.NeuralToLanguage embedding bridge (WM7), and explicit Firewalls 1 (Finite ⊭ Eternal) & 2 (Dynamics ⊭ Orientation). Limitations and failure walls: empirical fit to real neural networks or biological brains requires pre-registered boundary trials (Rule 2 correspondence wall / 验 ⊭), and mechanistic invariants never entail Stratum-3 normative orientation (独 ⊭).",
@@ -669,7 +669,7 @@
         "Mathlib.Tactic",
         "OperationalSpace.WillemsDissipative"
       ],
-      "transitive_import_count": 5448,
+      "transitive_import_count": 5449,
       "total_env_constants": 40,
       "authored_theorem_count": 10,
       "authored_def_and_type_count": 7,
@@ -1005,7 +1005,7 @@
         "Mathlib.Tactic",
         "RealDynamics.FrobeniusResidual"
       ],
-      "transitive_import_count": 5478,
+      "transitive_import_count": 5479,
       "total_env_constants": 28,
       "authored_theorem_count": 8,
       "authored_def_and_type_count": 5,
@@ -1278,7 +1278,7 @@
         "Mathlib.Tactic",
         "ProbabilityCore.DonskerVaradhan"
       ],
-      "transitive_import_count": 5481,
+      "transitive_import_count": 5482,
       "total_env_constants": 42,
       "authored_theorem_count": 12,
       "authored_def_and_type_count": 7,
@@ -1612,7 +1612,7 @@
         "NeuralCognitiveDynamics.SuperpositionInterference",
         "WorldModelLanguage.NeuralToLanguage"
       ],
-      "transitive_import_count": 5481,
+      "transitive_import_count": 5482,
       "total_env_constants": 20,
       "authored_theorem_count": 10,
       "authored_def_and_type_count": 3,

@@ -2,6 +2,8 @@ import Init
 import Becoming.Prelude
 import Becoming.CoreHelpers
 import Becoming.Kernel.Modal
+import Becoming.Kernel.Diagonal
+import Becoming.Viability
 
 /-!
 # Meta-Polarity (`升` / `落` / `贯`), Residual Pass-Through, & Cross-Scale Packaging
@@ -40,9 +42,9 @@ namespace WorldModelLanguage.MetaPolarity
 
 /-! ## Section 0: Shared Zero-Axiom Relational, Trace, & Arithmetic Foundations -/
 
-/-- Relational modal closure: `P` is preserved along every `R`-step. -/
-def Closed {S : Type u} (R : S → S → Prop) (P : S → Prop) : Prop :=
-  ∀ x, P x → ∀ y, R x y → P y
+/-- Relational modal closure (folded onto `Becoming.Kernel.Modal.Closed`). -/
+abbrev Closed {S : Type u} (R : S → S → Prop) (P : S → Prop) : Prop :=
+  _root_.Becoming.Kernel.Modal.Closed R P
 
 /-- Fiber equivalence relation induced by `π : S → Q`. -/
 def FiberRel {S : Type u} {Q : Type v} (π : S → Q) (x y : S) : Prop :=
@@ -50,9 +52,8 @@ def FiberRel {S : Type u} {Q : Type v} (π : S → Q) (x y : S) : Prop :=
 
 -- Fiber split property removed from local namespace (Rule 4 net subtraction; use existential witnesses directly).
 
-/-- Labeled transition process `P` over state carrier `S` and action type `A`. -/
-structure Process (S A : Type) where
-  step : S → A → S → Prop
+/-- Labeled transition process (folded onto `Generative.Process`). -/
+abbrev Process (S A : Type) := _root_.Generative.Process S A
 
 /-- Deterministic process induced by a step function `f : S → A → S`. -/
 def ofMap {S A : Type} (f : S → A → S) : Process S A where
@@ -62,32 +63,26 @@ def ofMap {S A : Type} (f : S → A → S) : Process S A where
 def DetProc {S A : Type} (P : Process S A) : Prop :=
   ∀ s a t₁ t₂, P.step s a t₁ → P.step s a t₂ → t₁ = t₂
 
-/-- Finite execution trace of `P`. -/
-inductive Trace {S A : Type} (P : Process S A) : S → List A → S → Prop where
-  | nil (s : S) : Trace P s [] s
-  | cons {s m t : S} {a : A} {as : List A} :
-      P.step s a m → Trace P m as t → Trace P s (a :: as) t
+/-- Finite execution trace of `P` (folded onto `Generative.Trace`). -/
+abbrev Trace {S A : Type} (P : Process S A) := _root_.Generative.Trace P
 
-/-- Multi-step reachability in `P`. -/
-def Reach {S A : Type} (P : Process S A) (s t : S) : Prop :=
-  ∃ as : List A, Trace P s as t
+/-- Multi-step `0+`-step reachability in `P` (folded onto `Becoming.Reach`). -/
+abbrev Reach {S A : Type} (P : Process S A) := _root_.Becoming.Reach P
 
-theorem Reach.refl {S A : Type} (P : Process S A) (s : S) : Reach P s s :=
-  ⟨[], .nil s⟩
+abbrev Reach.refl {S A : Type} (P : Process S A) (s : S) : Reach P s s :=
+  _root_.Becoming.Reach.refl P s
 
-theorem Reach.of_step {S A : Type} {P : Process S A} {s t : S} {a : A}
+abbrev Reach.of_step {S A : Type} {P : Process S A} {s t : S} {a : A}
     (h : P.step s a t) : Reach P s t :=
-  ⟨[a], .cons h (.nil t)⟩
+  _root_.Becoming.Reach.of_step h
 
-theorem Trace.trans {S A : Type} {P : Process S A} :
-    ∀ {s m t : S} {w₁ w₂ : List A}, Trace P s w₁ m → Trace P m w₂ t → Trace P s (w₁ ++ w₂) t
-  | _, _, _, [], _, .nil _, h2 => h2
-  | _, _, _, _ :: _, _, .cons hs h1, h2 => .cons hs (Trace.trans h1 h2)
+abbrev Trace.trans {S A : Type} {P : Process S A} {s m t : S} {w₁ w₂ : List A}
+    (h1 : Trace P s w₁ m) (h2 : Trace P m w₂ t) : Trace P s (w₁ ++ w₂) t :=
+  _root_.Generative.trace_append_iff.mpr ⟨m, h1, h2⟩
 
-theorem Reach.trans {S A : Type} {P : Process S A} {s m t : S}
+abbrev Reach.trans {S A : Type} {P : Process S A} {s m t : S}
     (h1 : Reach P s m) (h2 : Reach P m t) : Reach P s t :=
-  match h1, h2 with
-  | ⟨w₁, tr₁⟩, ⟨w₂, tr₂⟩ => ⟨w₁ ++ w₂, Trace.trans tr₁ tr₂⟩
+  _root_.Becoming.Reach.trans h1 h2
 
 /-- Trace prefix-suffix split without `propext`. -/
 theorem trace_split {S A : Type} {P : Process S A} :
@@ -109,9 +104,9 @@ theorem trace_split {S A : Type} {P : Process S A} :
         rw [Nat.add_assoc, Nat.add_comm 1 w₂.length, ← Nat.add_assoc, hlSum],
         .cons hs tr1, tr2⟩
 
-/-- Eternal viability kernel: every state reachable from `s` in `P` satisfies `guard`. -/
-def Viable {S A : Type} (P : Process S A) (guard : S → Prop) (s : S) : Prop :=
-  ∀ t, Reach P s t → guard t
+/-- Eternal viability kernel (folded onto `Becoming.Viability.Kernel`). -/
+abbrev Viable {S A : Type} (P : Process S A) (guard : S → Prop) (s : S) : Prop :=
+  _root_.Becoming.Viability.Kernel P guard s
 
 theorem viable_step {S A : Type} {P : Process S A} {guard : S → Prop} {s t : S} {a : A}
     (hv : Viable P guard s) (hs : P.step s a t) : Viable P guard t :=
@@ -127,14 +122,8 @@ structure Certificate {S A : Type} (P : Process S A) (guard K : S → Prop) : Pr
   closed : ∀ s a t, P.step s a t → K s → K t
 
 theorem Certificate.viable {S A : Type} {P : Process S A} {guard K : S → Prop}
-    (cert : Certificate P guard K) {s : S} (hs : K s) : Viable P guard s := by
-  intro t ⟨as, tr⟩
-  have recK : ∀ {x y : S} {ws : List A}, Trace P x ws y → K x → K y := by
-    intro x y ws hTr hx
-    induction hTr with
-    | nil _ => exact hx
-    | cons hStep _ ih => exact ih (cert.closed _ _ _ hStep hx)
-  exact cert.within t (recK tr hs)
+    (cert : Certificate P guard K) {s : S} (hs : K s) : Viable P guard s :=
+  _root_.Becoming.Viability.Certificate.kernel ⟨cert.within, cert.closed⟩ hs
 
 -- `ParamIndep` folded directly onto `Becoming.Kernel.Modal.ParamIndep`.
 
@@ -142,29 +131,23 @@ theorem Certificate.viable {S A : Type} {P : Process S A} {guard K : S → Prop}
 def Unrestricted (sig : Bool → Prop) : Prop :=
   ∀ b, sig b
 
-theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c :=
+abbrev nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c :=
   Becoming.add_mul_split a b c
 
-theorem nat_add_sub_cancel_left : ∀ n m : Nat, n + m - n = m
-  | 0, m => by rw [Nat.zero_add, Nat.sub_zero]
-  | n + 1, m => by rw [Nat.succ_add, Nat.succ_sub_succ]; exact nat_add_sub_cancel_left n m
+abbrev nat_add_sub_cancel_left (n m : Nat) : n + m - n = m :=
+  Becoming.Naturals.add_sub_cancel_left n m
 
-theorem nat_add_sub_cancel_right (n m : Nat) : n + m - m = n := by
-  rw [Nat.add_comm]; exact nat_add_sub_cancel_left m n
+abbrev nat_add_sub_cancel_right (n m : Nat) : n + m - m = n :=
+  Becoming.Naturals.add_sub_cancel n m
 
-theorem nat_sub_sub (a b : Nat) : ∀ c : Nat, a - b - c = a - (b + c)
-  | 0 => rfl
-  | c + 1 => by
-    change (a - b - c) - 1 = a - (b + c + 1)
-    rw [nat_sub_sub a b c]; rfl
+abbrev nat_sub_sub (a b c : Nat) : a - b - c = a - (b + c) :=
+  Becoming.Naturals.sub_sub a b c
 
-theorem nat_le_of_add_le_add_right {a b : Nat} : ∀ {c : Nat}, a + c ≤ b + c → a ≤ b
-  | 0, h => h
-  | _ + 1, h => nat_le_of_add_le_add_right (Nat.le_of_succ_le_succ h)
+abbrev nat_le_of_add_le_add_right {a b c : Nat} (h : a + c ≤ b + c) : a ≤ b :=
+  Becoming.le_of_add_le_add_right c h
 
-theorem nat_le_of_add_le_add_left {a b c : Nat} (h : c + a ≤ c + b) : a ≤ b := by
-  rw [Nat.add_comm c a, Nat.add_comm c b] at h
-  exact nat_le_of_add_le_add_right h
+abbrev nat_le_of_add_le_add_left {a b c : Nat} (h : c + a ≤ c + b) : a ≤ b :=
+  Becoming.Naturals.le_of_add_le_add_left h
 
 theorem nat_add_sub_add_right (a b : Nat) : ∀ c : Nat, (a + c) - (b + c) = a - b
   | 0 => rfl
@@ -192,28 +175,18 @@ theorem div2_le_self : ∀ n : Nat, div2 n ≤ n
   | 1 => Nat.zero_le 1
   | n + 2 => Nat.succ_le_succ (Nat.le_trans (div2_le_self n) (Nat.le_succ n))
 
-/-- Computable `Nat.ble` reflection without `decide` or `propext`. -/
-theorem nat_le_of_ble_eq_true : ∀ a b : Nat, Nat.ble a b = true → a ≤ b
-  | 0, _, _ => Nat.zero_le _
-  | _ + 1, 0, h => Bool.noConfusion h
-  | a + 1, b + 1, h => Nat.succ_le_succ (nat_le_of_ble_eq_true a b h)
+/-- Computable `Nat.ble` reflection without `decide` or `propext` (folded onto `Init`). -/
+abbrev nat_le_of_ble_eq_true (a b : Nat) (h : Nat.ble a b = true) : a ≤ b :=
+  Nat.le_of_ble_eq_true h
 
-theorem nat_ble_eq_true_of_le : ∀ {a b : Nat}, a ≤ b → Nat.ble a b = true
-  | 0, _, _ => rfl
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | a + 1, b + 1, h => @nat_ble_eq_true_of_le a b (Nat.le_of_succ_le_succ h)
+abbrev nat_ble_eq_true_of_le {a b : Nat} (h : a ≤ b) : Nat.ble a b = true :=
+  Nat.ble_eq_true_of_le h
 
-theorem sub_eq_zero_of_le_nat : ∀ {a b : Nat}, a ≤ b → a - b = 0
-  | 0, _, _ => Nat.zero_sub _
-  | _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | a + 1, b + 1, h => by rw [Nat.succ_sub_succ]; exact sub_eq_zero_of_le_nat (Nat.le_of_succ_le_succ h)
+abbrev sub_eq_zero_of_le_nat {a b : Nat} (h : a ≤ b) : a - b = 0 :=
+  Becoming.sub_eq_zero_of_le h
 
-theorem sub_add_cancel_nat : ∀ {a b : Nat}, b ≤ a → (a - b) + b = a
-  | a, 0, _ => rfl
-  | 0, _ + 1, h => absurd h (Nat.not_succ_le_zero _)
-  | a + 1, b + 1, h => by
-    rw [Nat.succ_sub_succ, Nat.add_succ]
-    exact congrArg Nat.succ (sub_add_cancel_nat (Nat.le_of_succ_le_succ h))
+abbrev sub_add_cancel_nat {a b : Nat} (h : b ≤ a) : (a - b) + b = a :=
+  Becoming.Naturals.sub_add_cancel h
 
 theorem sub_le_add_sub_nat : ∀ x y z : Nat, x - z ≤ (x - y) + (y - z)
   | x, y, z => by
@@ -473,9 +446,8 @@ theorem int_two_mul (z : Int) : (2 : Int) * z = z + z := by
     rw [hM]
     rfl
 
-theorem int_natAbs_neg (x : Int) : (-x).natAbs = x.natAbs := by
-  rw [← subNatNat_pos_neg x, subNatNat_neg, int_natAbs_subNatNat, int_natAbs_subNatNat,
-    distNat_symm]
+abbrev int_natAbs_neg (x : Int) : (-x).natAbs = x.natAbs :=
+  Int.natAbs_neg x
 
 theorem int_mul_comm (x y : Int) : x * y = y * x := by
   cases x with
@@ -961,57 +933,50 @@ def ValidStrataRef (target external : Nat) : Prop := target < external
 
 theorem self_ref_forbidden (n : Nat) : ¬ ValidStrataRef n n := Nat.lt_irrefl n
 
-def Says {A : Type u} {B : Type v} (same : B → B → Prop) (ψ : A → A → B) (g : A → B) : Prop :=
-  ∃ a, ∀ x, same (ψ a x) (g x)
+abbrev Says {A : Type u} {B : Type v} (same : B → B → Prop) (ψ : A → A → B) (g : A → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Says same ψ g
 
-def gap {A : Type u} {B : Type v} (f : B → B) (ψ : A → A → B) (x : A) : B :=
-  f (ψ x x)
+abbrev gap {A : Type u} {B : Type v} (f : B → B) (ψ : A → A → B) (x : A) : B :=
+  _root_.Becoming.Kernel.Diagonal.gap f ψ x
 
-def Moves {B : Type v} (same : B → B → Prop) (f : B → B) : Prop :=
-  ∀ b, ¬ same b (f b)
+abbrev Moves {B : Type v} (same : B → B → Prop) (f : B → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Moves same f
 
 theorem lawvere_gap_unsaid {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
     (moves : Moves same f) (ψ : A → A → B) :
     ¬ Says same ψ (gap f ψ) :=
-  fun ⟨a, h⟩ => moves (ψ a a) (h a)
+  _root_.Becoming.Kernel.Diagonal.gap_unsaid moves ψ
 
-theorem moves_not : Moves Iff Not :=
-  fun P h =>
-    have np : ¬ P := fun p => h.mp p p
-    np (h.mpr np)
+abbrev moves_not : Moves Iff Not :=
+  _root_.Becoming.Kernel.Diagonal.moves_not
 
 theorem collapse_refutes_complete_truth {A : Type u} (ψ : A → A → Prop) :
     ¬ ∀ g : A → Prop, Says Iff ψ g :=
-  fun all =>
-    let ⟨a, ha⟩ := all (gap Not ψ)
-    moves_not (ψ a a) (ha a)
+  _root_.Becoming.Kernel.Diagonal.claims_incomplete ψ
 
-theorem bool_not_moves : Moves (@Eq Bool) Bool.not
-  | true, h => Bool.noConfusion h
-  | false, h => Bool.noConfusion h
+abbrev bool_not_moves : Moves (@Eq Bool) Bool.not :=
+  _root_.Becoming.Kernel.Diagonal.flip_moves
 
 theorem bool_diagonal_gap_unsaid (ψ : Nat → Nat → Bool) :
     ¬ Says (@Eq Bool) ψ (gap Bool.not ψ) :=
   lawvere_gap_unsaid bool_not_moves ψ
 
-structure Unfolds {A : Type u} {B : Type v}
-    (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) : Prop where
-  keeps : ∀ n g, Says same (φ n) g → Says same (φ (n + 1)) g
-  chases : ∀ n, Says same (φ (n + 1)) (gap f (φ n))
+abbrev Unfolds {A : Type u} {B : Type v}
+    (same : B → B → Prop) (f : B → B) (φ : Nat → A → A → B) : Prop :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds same f φ
 
-theorem Unfolds.keeps_on {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
+abbrev Unfolds.keeps_on {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
     {φ : Nat → A → A → B} (U : Unfolds same f φ) {g : A → B} :
-    ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g
-  | _, 0, h => h
-  | n, k + 1, h => U.keeps (n + k) g (U.keeps_on n k h)
+    ∀ n k, Says same (φ n) g → Says same (φ (n + k)) g :=
+  _root_.Becoming.Kernel.Diagonal.Unfolds.keeps_on U
 
 theorem Unfolds.never_returns {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B}
     {φ : Nat → A → A → B} (U : Unfolds same f φ) (moves : Moves same f) (n k : Nat) :
     ¬ ∀ g, Says same (φ (n + 1 + k)) g → Says same (φ n) g :=
-  fun back => lawvere_gap_unsaid moves (φ n) (back _ (U.keeps_on (n + 1) k (U.chases n)))
+  _root_.Becoming.Kernel.Diagonal.Unfolds.never_returns U moves n k
 
-def Box {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
-  ∀ y, R x y → P y
+abbrev Box {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
+  _root_.Becoming.Kernel.Modal.Box R P x
 
 def LobAt {S : Type u} (R : S → S → Prop) (P : S → Prop) (x : S) : Prop :=
   Box R (fun y => Box R P y → P y) x → Box R P x

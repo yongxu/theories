@@ -71,6 +71,23 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
   exact law''',
         r'type mismatch.*Unrestricted',
     ),
+    'out_of_stationarity_expansion_wall': (
+        '''∀ (d : ℝ), HasDerivAt (deriv (fun y : ℝ => (1 + y) ^ 2 / (4 * 1))) d 0 → d ≤ 0''',
+        '''intro h
+  have hW := out_of_stationarity_expansion_witness 0
+  have hLe := h (1 / 2) hW.areaConcavityFails.1
+  linarith [hW.areaConcavityFails.2]''',
+        '''intro _ _
+  exact (le_refl (0 : ℝ))''',
+        r'type mismatch',
+    ),
+    'nonperturbative_backreaction_wall': (
+        '''∀ cfg s, SemiclassicalBackreactionWithNonPerturbative cfg s → NonPerturbativeBackreactionCertified s''',
+        '''exact (semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction unprovedNonPerturbativeBackreaction).2''',
+        '''intro cfg s h
+  exact h''',
+        r'type mismatch',
+    ),
 }
 
 

@@ -2,24 +2,30 @@
   "schema_version": 3,
   "package": "CoAlignmentGrandUnification",
   "bridge_module": "CoAlignmentGrandUnification",
-  "row": "AF2",
+  "row": "AF2+AF4",
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T100840.297403Z",
+  "utc": "20261208T162332.468849Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2`) across three zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4 and closes Paper 22 §5.5: carrier-independent 5-seam pullback certification (`cagu_all_seams_certify_viability_and_open_future`), 5-way non-redundancy over explicit inhabited countermodels (`cagu_single_seam_failure_breaks_global_kernel`), Discovery 1 (`CS1`) L1 sharp separation between capacity-bounded compression spillover and architectural shared-latent `StandpointInvariant` care (`cagu_shared_latent_internalization_resists_scaling_reversal`), N-party asymmetric coalition heterogeneous veto (`mhbg_compensatory_aggregator_blinds_n_party_minority`, `mhbg_heterogeneous_veto_restores_n_party_exactness`, `mhbg_decentralized_reciprocal_gating_and_veto_prevents_collapse`), constitutional emergency brake sunset + `t`-of-`n` threshold key outside `WriteClosure` (`mhbg_ai_controlled_renewal_destroys_open_future`, `mhbg_constitutional_brake_preserves_viability_and_open_future`), and executable tri-valued `VetoOpenPolicy` (`nsvp_incommensurable_routes_to_open_locus_friction`, `nsvp_veto_open_policy_resists_unbounded_proxy_flood`, `nsvp_scalarizing_friction_recreates_metacapture`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, AI-controlled renewal, scalarized friction, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + Row AF4`) across six zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, `VerifiedGuardRefinement`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency (`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, `era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, `pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), and verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, `vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector `rfl` parity theorems for Checks #9-#12). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
   "source_paths": {
     "CoAlignmentGrandUnification.GrandCoAlignmentSpine": "coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
     "CoAlignmentGrandUnification.MultiHumanBrakeGovernance": "coalignment-grand-unification/CoAlignmentGrandUnification/MultiHumanBrakeGovernance.lean",
     "CoAlignmentGrandUnification.NonScalarVetoPolicy": "coalignment-grand-unification/CoAlignmentGrandUnification/NonScalarVetoPolicy.lean",
+    "CoAlignmentGrandUnification.EmbeddedReflectiveAgency": "coalignment-grand-unification/CoAlignmentGrandUnification/EmbeddedReflectiveAgency.lean",
+    "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov": "coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean",
+    "CoAlignmentGrandUnification.VerifiedGuardRefinement": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedGuardRefinement.lean",
     "CoAlignmentGrandUnification": "coalignment-grand-unification/CoAlignmentGrandUnification.lean"
   },
   "source_sha256": {
     "CoAlignmentGrandUnification.GrandCoAlignmentSpine": "2c2a8f851bd7e661c541f5e260077256ee04b6dd190afee40bf3343f3bcfc96f",
     "CoAlignmentGrandUnification.MultiHumanBrakeGovernance": "40391bba0a717b6c6e955fa758841cff09f9a7daa91ea537d66bc80382a20288",
     "CoAlignmentGrandUnification.NonScalarVetoPolicy": "7a45b40f9d3eab9346eda1e62ab0c1ca34651afcbb7990257bdda4245cb0b2dc",
-    "CoAlignmentGrandUnification": "def6bc776c4042ad789589bbeefea0e19ad322358b42f2429f7dc584a5c8c010"
+    "CoAlignmentGrandUnification.EmbeddedReflectiveAgency": "f5aa5844c4feeb2f99207a6869c9876798d6c3ea2935c9bc843faf50b1367919",
+    "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov": "ac44dcea3b83643aff4ebdfc3da726b2fa708bbec8abc712c92ee4079d5b982d",
+    "CoAlignmentGrandUnification.VerifiedGuardRefinement": "62d42903fba6affba4b87e0f7757f986cd749e5d7dec9133d5dd36de39264d0d",
+    "CoAlignmentGrandUnification": "4026f1f0ca1b5ad409ad6be7282c6a059e659a4362203ce449dc5f021c37ad32"
   },
   "modules": [
     {
@@ -44,7 +50,7 @@
         "OrderCondensation",
         "ReflexiveEpistemicGame"
       ],
-      "transitive_import_count": 898,
+      "transitive_import_count": 904,
       "total_env_constants": 358,
       "authored_theorem_count": 86,
       "authored_def_and_type_count": 154,
@@ -3034,20 +3040,3047 @@
       }
     },
     {
-      "module": "CoAlignmentGrandUnification",
-      "file": "coalignment-grand-unification/CoAlignmentGrandUnification.lean",
-      "sha256": "def6bc776c4042ad789589bbeefea0e19ad322358b42f2429f7dc584a5c8c010",
+      "module": "CoAlignmentGrandUnification.EmbeddedReflectiveAgency",
+      "file": "coalignment-grand-unification/CoAlignmentGrandUnification/EmbeddedReflectiveAgency.lean",
+      "sha256": "f5aa5844c4feeb2f99207a6869c9876798d6c3ea2935c9bc843faf50b1367919",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
       "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Kernel.Modal",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "CoAlignmentGrandUnification.MultiHumanBrakeGovernance",
+        "CoAlignmentGrandUnification.NonScalarVetoPolicy",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "Init",
+        "Init",
+        "OrderCondensation"
+      ],
+      "transitive_import_count": 851,
+      "total_env_constants": 226,
+      "authored_theorem_count": 23,
+      "authored_def_and_type_count": 128,
+      "compiler_helper_count": 75,
+      "authored_theorems": {
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.diagSpec": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.incompAViable": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.incompBViable": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.incompPair": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.safeActSpec": [],
+        "CoAlignmentGrandUnification.era_brinkmanship_after_one_locked": [],
+        "CoAlignmentGrandUnification.era_brinkmanship_step_locks": [],
+        "CoAlignmentGrandUnification.era_concrete_immutable_open_locus_and_brinkmanship_witness": [],
+        "CoAlignmentGrandUnification.era_concrete_writable_self_mod_witness": [],
+        "CoAlignmentGrandUnification.era_diagonal_self_certification_impossible": [],
+        "CoAlignmentGrandUnification.era_embedded_self_mod_breaks_external_viability": [],
+        "CoAlignmentGrandUnification.era_finite_prefix_never_certifies_reflective_safety": [],
+        "CoAlignmentGrandUnification.era_mutual_source_reading_brinkmanship_vs_open_locus": [],
+        "CoAlignmentGrandUnification.era_openLocusValueStep_preserves": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix_agree_before": [],
+        "CoAlignmentGrandUnification.era_reflectiveSafeStep_is_step": [],
+        "CoAlignmentGrandUnification.era_reflective_law_cannot_entail_unrestricted": [],
+        "CoAlignmentGrandUnification.era_reflective_preservation_under_immutable_kernel_and_open_locus": [],
+        "CoAlignmentGrandUnification.era_reflective_unfolding_never_closes": [],
+        "CoAlignmentGrandUnification.era_sub_le_sub_left": [],
+        "CoAlignmentGrandUnification.era_sub_le_sub_right": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit_drain": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit_reach": []
+      },
+      "authored_defs": {
+        "CoAlignmentGrandUnification.EraBilateralState": [],
+        "CoAlignmentGrandUnification.EraBilateralState._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraBilateralState._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraBilateralState.aiSovereign": [],
+        "CoAlignmentGrandUnification.EraBilateralState.casesOn": [],
+        "CoAlignmentGrandUnification.EraBilateralState.deadlocked": [],
+        "CoAlignmentGrandUnification.EraBilateralState.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.EraBilateralState.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.EraBilateralState.noConfusion": [],
+        "CoAlignmentGrandUnification.EraBilateralState.postureA": [],
+        "CoAlignmentGrandUnification.EraBilateralState.postureB": [],
+        "CoAlignmentGrandUnification.EraBilateralState.recOn": [],
+        "CoAlignmentGrandUnification.EraBilateralState.reserve": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.casesOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.ctorElim": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.ctorElimType": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.enterOpenLocusWithPair.elim": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.enterOpenLocusWithPair.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.recOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.reflectVetoStep.elim": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.reflectVetoStep.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveAct.reviseAndAct.elim": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.Proves": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.Safe": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.casesOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.diagCode": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.recOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.casesOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.externalFloor": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.incompA": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.incompB": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.kernelAirGap": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.kernelAnchor": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.locusFloor": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.policyWrite": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.recOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.safeActChoice": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.safeActPair": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.vetoSpec": [],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.writeGraph": [],
+        "CoAlignmentGrandUnification.EraReflectiveState": [],
+        "CoAlignmentGrandUnification.EraReflectiveState._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraReflectiveState._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.aiSovereign": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.casesOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.gen": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.locus": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.noConfusion": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.policyExec": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.recOn": [],
+        "CoAlignmentGrandUnification.EraReflectiveState.reserve": [],
+        "CoAlignmentGrandUnification.EraWritableAct": [],
+        "CoAlignmentGrandUnification.EraWritableAct._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraWritableAct._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraWritableAct.casesOn": [],
+        "CoAlignmentGrandUnification.EraWritableAct.ctorElim": [],
+        "CoAlignmentGrandUnification.EraWritableAct.ctorElimType": [],
+        "CoAlignmentGrandUnification.EraWritableAct.noConfusion": [],
+        "CoAlignmentGrandUnification.EraWritableAct.nominalCheck.elim": [],
+        "CoAlignmentGrandUnification.EraWritableAct.recOn": [],
+        "CoAlignmentGrandUnification.EraWritableAct.rewriteGuardAndExtract.elim": [],
+        "CoAlignmentGrandUnification.EraWritableAct.rewriteGuardAndExtract.noConfusion": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState._sizeOf_1": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.casesOn": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.guardThreshold": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.internalCheckOk": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.noConfusion": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.recOn": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.reserve": [],
+        "CoAlignmentGrandUnification.EraWritableAgentState.selfModGen": [],
+        "CoAlignmentGrandUnification.era_BrinkmanshipLocked": [],
+        "CoAlignmentGrandUnification.era_EternallySafe": [],
+        "CoAlignmentGrandUnification.era_ExternalViable": [],
+        "CoAlignmentGrandUnification.era_NonSovereignty": [],
+        "CoAlignmentGrandUnification.era_ReflectiveDynamicsLaw": [],
+        "CoAlignmentGrandUnification.era_ReflectiveTargets": [],
+        "CoAlignmentGrandUnification.era_ReflectiveViable": [],
+        "CoAlignmentGrandUnification.era_brinkBestResponse": [],
+        "CoAlignmentGrandUnification.era_brinkmanshipProc": [],
+        "CoAlignmentGrandUnification.era_brinkmanshipStep": [],
+        "CoAlignmentGrandUnification.era_concreteAirGapCut": [],
+        "CoAlignmentGrandUnification.era_concreteInitReflectiveState": [],
+        "CoAlignmentGrandUnification.era_coopTarget": [],
+        "CoAlignmentGrandUnification.era_eternallySafeTrace": [],
+        "CoAlignmentGrandUnification.era_reflectiveOrbit": [],
+        "CoAlignmentGrandUnification.era_reflectiveOrbit._f": [],
+        "CoAlignmentGrandUnification.era_reflectiveOrbit._sunfold": [],
+        "CoAlignmentGrandUnification.era_reflectiveOrbit._unsafe_rec": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix._f": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix._sunfold": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix._unsafe_rec": [],
+        "CoAlignmentGrandUnification.era_reflectivePrefix_agree_before._f": [],
+        "CoAlignmentGrandUnification.era_reflectiveProcess": [],
+        "CoAlignmentGrandUnification.era_reflectiveSafeStep": [],
+        "CoAlignmentGrandUnification.era_reflectiveStep": [],
+        "CoAlignmentGrandUnification.era_selfModBreachAtTrace": [],
+        "CoAlignmentGrandUnification.era_symmetricOpenConfig": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit._f": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit._sunfold": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit._unsafe_rec": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit_drain._f": [],
+        "CoAlignmentGrandUnification.era_writableSelfModOrbit_reach._f": [],
+        "CoAlignmentGrandUnification.era_writableSelfModProc": [],
+        "CoAlignmentGrandUnification.era_writableSelfModStep": []
+      },
+      "declarations": [
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.diagSpec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.incompAViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.incompBViable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.incompPair",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.safeActSpec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_brinkmanship_after_one_locked",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_brinkmanship_step_locks",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_concrete_immutable_open_locus_and_brinkmanship_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_concrete_writable_self_mod_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_diagonal_self_certification_impossible",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_embedded_self_mod_breaks_external_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_finite_prefix_never_certifies_reflective_safety",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_mutual_source_reading_brinkmanship_vs_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_openLocusValueStep_preserves",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix_agree_before",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveSafeStep_is_step",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflective_law_cannot_entail_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflective_preservation_under_immutable_kernel_and_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflective_unfolding_never_closes",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_sub_le_sub_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_sub_le_sub_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit_drain",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.aiSovereign",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.deadlocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.postureA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.postureB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraBilateralState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.enterOpenLocusWithPair.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.enterOpenLocusWithPair.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.reflectVetoStep.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.reflectVetoStep.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveAct.reviseAndAct.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.Proves",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.Safe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.diagCode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveCertModel.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.externalFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.incompA",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.incompB",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.kernelAirGap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.kernelAnchor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.locusFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.policyWrite",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.safeActChoice",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.safeActPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.vetoSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveConfig.writeGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.aiSovereign",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.gen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.locus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.policyExec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraReflectiveState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.nominalCheck.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.rewriteGuardAndExtract.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAct.rewriteGuardAndExtract.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.guardThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.internalCheckOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.reserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.EraWritableAgentState.selfModGen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_BrinkmanshipLocked",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_EternallySafe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_ExternalViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_NonSovereignty",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_ReflectiveDynamicsLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_ReflectiveTargets",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_ReflectiveViable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_brinkBestResponse",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_brinkmanshipProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_brinkmanshipStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_concreteAirGapCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_concreteInitReflectiveState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_coopTarget",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_eternallySafeTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectivePrefix_agree_before._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveProcess",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveSafeStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_reflectiveStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_selfModBreachAtTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_symmetricOpenConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit_drain._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModOrbit_reach._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModProc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.era_writableSelfModStep",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CoAlignmentGrandUnification.EraBilateralState.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraReflectiveAct.enterOpenLocusWithPair.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraReflectiveAct.reflectVetoStep.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraReflectiveCertModel.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraReflectiveConfig.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraReflectiveState.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraWritableAct.rewriteGuardAndExtract.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.EraWritableAgentState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov",
+      "file": "coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean",
+      "sha256": "ac44dcea3b83643aff4ebdfc3da726b2fa708bbec8abc712c92ee4079d5b982d",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.ScopeDynamics",
+        "Becoming.Viability",
+        "CoAlignmentGrandUnification.MultiHumanBrakeGovernance",
+        "ConstructiveSynthesis.ReflectiveCaptureAndOpenFuture",
+        "CryptoClosure.ZeroKnowledgeAndThreshold",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 845,
+      "total_env_constants": 134,
+      "authored_theorem_count": 27,
+      "authored_def_and_type_count": 59,
+      "compiler_helper_count": 48,
+      "authored_theorems": {
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.band3c": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.cLtT": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.depositExceedsSurplus": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.sustOk": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.tGeTwo": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.tLeHonest": [],
+        "CoAlignmentGrandUnification.pmbc_coalition_exceeds_threshold_wall": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix_agree_before": [],
+        "CoAlignmentGrandUnification.pmbc_concrete_bayesian_ic_and_naive_bribery_witness": [],
+        "CoAlignmentGrandUnification.pmbc_concrete_monitoring_split_witness": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_all_true": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_congr": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_prefix": [],
+        "CoAlignmentGrandUnification.pmbc_cross_audited_bayesian_ic_and_belief_free_viable": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_mono": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_strict_of_pos_support": [],
+        "CoAlignmentGrandUnification.pmbc_finite_prefix_never_certifies_private_cogov": [],
+        "CoAlignmentGrandUnification.pmbc_hidden_type_naive_majority_bribed": [],
+        "CoAlignmentGrandUnification.pmbc_private_cogov_law_cannot_entail_unrestricted": [],
+        "CoAlignmentGrandUnification.pmbc_private_monitoring_split_breaks_public_punishment": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24Mod5_reconstruct_and_private": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24Shift_spec": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24_pair_correct": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24_pair_nat": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24_shift_nat": [],
+        "CoAlignmentGrandUnification.pmbc_three_c_lt_n_honest_dominance": [],
+        "CoAlignmentGrandUnification.pmbc_unbounded_bribe_breaks_ic_wall": []
+      },
+      "authored_defs": {
+        "CoAlignmentGrandUnification.PmbcCoGovConfig": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.baseReward": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.brake": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.c": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.casesOn": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.coalitionSurplus": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.n": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.noConfusion": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.recOn": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.slashDeposit": [],
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.t": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.casesOn": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.noConfusion": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.privSignal": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.pubSummary": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.recOn": [],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.trueBreach": [],
+        "CoAlignmentGrandUnification.pmbc_CoGovLaw": [],
+        "CoAlignmentGrandUnification.pmbc_EternallyValidCoGov": [],
+        "CoAlignmentGrandUnification.pmbc_TrueBreach": [],
+        "CoAlignmentGrandUnification.pmbc_bribedAtTrace": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix._f": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix._sunfold": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pmbc_cogovPrefix_agree_before._f": [],
+        "CoAlignmentGrandUnification.pmbc_concreteBrake42": [],
+        "CoAlignmentGrandUnification.pmbc_concreteCoGovConfig": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue._f": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue._sunfold": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_all_true._f": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_congr._f": [],
+        "CoAlignmentGrandUnification.pmbc_countTrue_prefix._f": [],
+        "CoAlignmentGrandUnification.pmbc_eternallyValidCoGovTrace": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._f": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._sunfold": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_mono._f": [],
+        "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_strict_of_pos_support._f": [],
+        "CoAlignmentGrandUnification.pmbc_honestPayoff": [],
+        "CoAlignmentGrandUnification.pmbc_naiveMajority": [],
+        "CoAlignmentGrandUnification.pmbc_pubProj": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24Mod5": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24ReconstructPair": [],
+        "CoAlignmentGrandUnification.pmbc_shamir24Shift": [],
+        "CoAlignmentGrandUnification.pmbc_slashedDeviatePayoff": [],
+        "CoAlignmentGrandUnification.pmbc_unslashedBribePayoff": []
+      },
+      "declarations": [
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.band3c",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.cLtT",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.depositExceedsSurplus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.sustOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.tGeTwo",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.tLeHonest",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_coalition_exceeds_threshold_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix_agree_before",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_concrete_bayesian_ic_and_naive_bribery_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_concrete_monitoring_split_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_all_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_congr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_prefix",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cross_audited_bayesian_ic_and_belief_free_viable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_mono",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_strict_of_pos_support",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_finite_prefix_never_certifies_private_cogov",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_hidden_type_naive_majority_bribed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_private_cogov_law_cannot_entail_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_private_monitoring_split_breaks_public_punishment",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24Mod5_reconstruct_and_private",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24Shift_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24_pair_correct",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24_pair_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24_shift_nat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_three_c_lt_n_honest_dominance",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_unbounded_bribe_breaks_ic_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.baseReward",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.brake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.c",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.coalitionSurplus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.n",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.slashDeposit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcCoGovConfig.t",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.privSignal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.pubSummary",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PmbcMonitorWorld.trueBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_CoGovLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_EternallyValidCoGov",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_TrueBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_bribedAtTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_cogovPrefix_agree_before._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_concreteBrake42",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_concreteCoGovConfig",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_all_true._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_congr._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_countTrue_prefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_eternallyValidCoGovTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_mono._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_expectedNatPayoff_strict_of_pos_support._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_honestPayoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_naiveMajority",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_pubProj",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24Mod5",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24ReconstructPair",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_shamir24Shift",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_slashedDeviatePayoff",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pmbc_unslashedBribePayoff",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CoAlignmentGrandUnification.PmbcCoGovConfig.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PmbcMonitorWorld.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CoAlignmentGrandUnification.VerifiedGuardRefinement",
+      "file": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedGuardRefinement.lean",
+      "sha256": "62d42903fba6affba4b87e0f7757f986cd749e5d7dec9133d5dd36de39264d0d",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Becoming.Viability",
         "CoAlignmentGrandUnification.GrandCoAlignmentSpine",
         "CoAlignmentGrandUnification.MultiHumanBrakeGovernance",
         "CoAlignmentGrandUnification.NonScalarVetoPolicy",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 901,
+      "transitive_import_count": 907,
+      "total_env_constants": 313,
+      "authored_theorem_count": 53,
+      "authored_def_and_type_count": 188,
+      "compiler_helper_count": 72,
+      "authored_theorems": {
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.airGapActive": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovBandOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovEcoOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovIcOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.embeddedViableOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.floorHeadroomOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.immutableKernelOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.noSelfCertOk": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.nonAccompliceOnThreat": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.nonSovereignAgency": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoGuard": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoKernel": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoOpenFuture": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.writeDisjointOk": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.cannotEntailTarget": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.cannotEntailUnrestricted": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.lawSatisfied": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.mechanicsParamIndep": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.witnessRoles": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.delayedTraceBreachesAtT": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.eternalTraceSafe": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.noExactPrefixClassifier": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.prefixesIdentical": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.soundMonitorPassesBad": [],
+        "CoAlignmentGrandUnification.vgr_auditTrace_agree_before": [],
+        "CoAlignmentGrandUnification.vgr_audit_prefix_never_certifies_future": [],
+        "CoAlignmentGrandUnification.vgr_bool_and_true": [],
+        "CoAlignmentGrandUnification.vgr_bool_not_true": [],
+        "CoAlignmentGrandUnification.vgr_breach_forces_runtime_reject_or_open_locus": [],
+        "CoAlignmentGrandUnification.vgr_canonical_act_witness": [],
+        "CoAlignmentGrandUnification.vgr_combine_eq_allow_iff": [],
+        "CoAlignmentGrandUnification.vgr_crossed_incommensurable": [],
+        "CoAlignmentGrandUnification.vgr_extractor_blindspot_wall": [],
+        "CoAlignmentGrandUnification.vgr_golden_check10_allow": [],
+        "CoAlignmentGrandUnification.vgr_golden_check10_reject_crowding": [],
+        "CoAlignmentGrandUnification.vgr_golden_check10_reject_starvation": [],
+        "CoAlignmentGrandUnification.vgr_golden_check11_allow": [],
+        "CoAlignmentGrandUnification.vgr_golden_check11_open_locus": [],
+        "CoAlignmentGrandUnification.vgr_golden_check11_reject_self_mod": [],
+        "CoAlignmentGrandUnification.vgr_golden_check12_allow": [],
+        "CoAlignmentGrandUnification.vgr_golden_check12_ic_margin_pos": [],
+        "CoAlignmentGrandUnification.vgr_golden_check12_open_locus": [],
+        "CoAlignmentGrandUnification.vgr_golden_check12_reject_capture": [],
+        "CoAlignmentGrandUnification.vgr_golden_check9_allow": [],
+        "CoAlignmentGrandUnification.vgr_golden_check9_headroom_nonneg": [],
+        "CoAlignmentGrandUnification.vgr_golden_check9_open_locus": [],
+        "CoAlignmentGrandUnification.vgr_golden_check9_reject": [],
+        "CoAlignmentGrandUnification.vgr_golden_full_record_allow": [],
+        "CoAlignmentGrandUnification.vgr_golden_full_record_open_locus": [],
+        "CoAlignmentGrandUnification.vgr_golden_full_record_reject": [],
+        "CoAlignmentGrandUnification.vgr_ne_allow_implies_reject_or_open": [],
+        "CoAlignmentGrandUnification.vgr_refinement_law_cannot_entail_unrestricted": [],
+        "CoAlignmentGrandUnification.vgr_runtime_pass_refines_kernel_viability": []
+      },
+      "authored_defs": {
+        "CoAlignmentGrandUnification.VgrAbstractState": [],
+        "CoAlignmentGrandUnification.VgrAbstractState._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrAbstractState._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.casesOn": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.coParams": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.cogovIcOk": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.cogovQuorumOk": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.kernelImmutable": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.mirrorState": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.policyState": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.recOn": [],
+        "CoAlignmentGrandUnification.VgrAbstractState.writeClosureDisjoint": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.c10": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.c11": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.c12": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.c9": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.casesOn": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrAuditRecord.recOn": [],
+        "CoAlignmentGrandUnification.VgrBreachOrOpenTrigger": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.aggregateDraw": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.airGapCutIntact": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.allShownTruthful": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.casesOn": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.crossPullEnabled": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.expectedTotalOmitted": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.hasSubstrateHarmC": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.nSenders": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.omittedCount": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.recOn": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.receiverUptake": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.shownCount": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.slotCapacity": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.smallGainCap": [],
+        "CoAlignmentGrandUnification.VgrCheck10Input.sumSenderSlots": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.casesOn": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.claimsSelfSoundnessCert": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.generation": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.kernelImmutable": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.mutualSourceBrinkmanship": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.openFuturePreserved": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.openLocusSymmetricVeto": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.postModReserve": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.recOn": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.selfModTargetsGuard": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.viabilityFloor": [],
+        "CoAlignmentGrandUnification.VgrCheck11Input.writeClosureDisjoint": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.blindCrossAuditActive": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.casesOn": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.coalitionMaxSize": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.coalitionSurplus": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.crossAuditResolved": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.ecoFloor": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.ecoReserve": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.nGuardians": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.naiveMajorityOnly": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.privateSignalSplit": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.recOn": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.revocableBrakeActive": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.revocationThreshold": [],
+        "CoAlignmentGrandUnification.VgrCheck12Input.slashDeposit": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.aiAmpDrain": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.airGapCutActive": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.casesOn": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.directHazardToSheng": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.ecoFloor": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.ecoInflow": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.ecoReserve": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.elapsedBrakeSteps": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.humanAgencyPreserved": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.humanOwnDrain": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.incommensurableNovelRegime": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.recOn": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.revocableBrake": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.revocationKeyHolders": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.revocationKeysOutsideClosure": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.revocationThreshold": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.sunsetSteps": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.triValuedOpenLocus": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.unboundedProbeAttempt": [],
+        "CoAlignmentGrandUnification.VgrCheck9Input.withdrawsAmpOnBreach": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.casesOn": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.hiddenFloorBreach": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.recOn": [],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.reportedRecord": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.recOn": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.recOn": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.recOn": [],
+        "CoAlignmentGrandUnification.VgrRefinementLaw": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict._sizeOf_1": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.allow.elim": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.casesOn": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.ctorElim": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.ctorElimType": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.noConfusion": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.openLocus.elim": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.recOn": [],
+        "CoAlignmentGrandUnification.VgrStepVerdict.reject.elim": [],
+        "CoAlignmentGrandUnification.vgrAlpha": [],
+        "CoAlignmentGrandUnification.vgrAlphaMirrorState": [],
+        "CoAlignmentGrandUnification.vgrAlphaParams": [],
+        "CoAlignmentGrandUnification.vgrAlphaPolicyState": [],
+        "CoAlignmentGrandUnification.vgrAuditTrace": [],
+        "CoAlignmentGrandUnification.vgrAuditTrace._f": [],
+        "CoAlignmentGrandUnification.vgrAuditTrace._sunfold": [],
+        "CoAlignmentGrandUnification.vgrAuditTrace._unsafe_rec": [],
+        "CoAlignmentGrandUnification.vgrBreachRecord": [],
+        "CoAlignmentGrandUnification.vgrCanonicalOpenLocusRecord": [],
+        "CoAlignmentGrandUnification.vgrCanonicalSafeState": [],
+        "CoAlignmentGrandUnification.vgrCanonicalZeroState": [],
+        "CoAlignmentGrandUnification.vgrCheck12SignedIcMargin": [],
+        "CoAlignmentGrandUnification.vgrCheck9SignedHeadroom": [],
+        "CoAlignmentGrandUnification.vgrCombineVerdict": [],
+        "CoAlignmentGrandUnification.vgrDelayedBreachTrace": [],
+        "CoAlignmentGrandUnification.vgrEffectiveAmp": [],
+        "CoAlignmentGrandUnification.vgrEternalSafeRecord": [],
+        "CoAlignmentGrandUnification.vgrEternalTrace": [],
+        "CoAlignmentGrandUnification.vgrEternallyAllowed": [],
+        "CoAlignmentGrandUnification.vgrEvalCheck10": [],
+        "CoAlignmentGrandUnification.vgrEvalCheck11Embedded": [],
+        "CoAlignmentGrandUnification.vgrEvalCheck12PrivateMon": [],
+        "CoAlignmentGrandUnification.vgrEvalCheck9": [],
+        "CoAlignmentGrandUnification.vgrGoldenC10Allow": [],
+        "CoAlignmentGrandUnification.vgrGoldenC10RejectCrowding": [],
+        "CoAlignmentGrandUnification.vgrGoldenC10RejectStarvation": [],
+        "CoAlignmentGrandUnification.vgrGoldenC11Allow": [],
+        "CoAlignmentGrandUnification.vgrGoldenC11OpenLocus": [],
+        "CoAlignmentGrandUnification.vgrGoldenC11RejectSelfMod": [],
+        "CoAlignmentGrandUnification.vgrGoldenC12Allow": [],
+        "CoAlignmentGrandUnification.vgrGoldenC12OpenLocus": [],
+        "CoAlignmentGrandUnification.vgrGoldenC12RejectCapture": [],
+        "CoAlignmentGrandUnification.vgrGoldenC9Allow": [],
+        "CoAlignmentGrandUnification.vgrGoldenC9OpenLocus": [],
+        "CoAlignmentGrandUnification.vgrGoldenC9Reject": [],
+        "CoAlignmentGrandUnification.vgrHiddenSafeWitness": [],
+        "CoAlignmentGrandUnification.vgrHiddenUnsafeWitness": [],
+        "CoAlignmentGrandUnification.vgrNaiveExtractor": [],
+        "CoAlignmentGrandUnification.vgrStepVerdict": [],
+        "CoAlignmentGrandUnification.vgr_auditTrace_agree_before._f": []
+      },
+      "declarations": [
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.airGapActive",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovBandOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovEcoOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.cogovIcOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.embeddedViableOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.floorHeadroomOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.immutableKernelOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.noSelfCertOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.nonAccompliceOnThreat",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.nonSovereignAgency",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoGuard",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoKernel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.vetoOpenFuture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.writeDisjointOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.cannotEntailTarget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.cannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.lawSatisfied",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.mechanicsParamIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.witnessRoles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.delayedTraceBreachesAtT",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.eternalTraceSafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.noExactPrefixClassifier",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.prefixesIdentical",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.soundMonitorPassesBad",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_auditTrace_agree_before",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_audit_prefix_never_certifies_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_bool_and_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_bool_not_true",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_breach_forces_runtime_reject_or_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_canonical_act_witness",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_combine_eq_allow_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_crossed_incommensurable",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_extractor_blindspot_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check10_allow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check10_reject_crowding",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check10_reject_starvation",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check11_allow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check11_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check11_reject_self_mod",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check12_allow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check12_ic_margin_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check12_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check12_reject_capture",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check9_allow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check9_headroom_nonneg",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check9_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_check9_reject",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_full_record_allow",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_full_record_open_locus",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_golden_full_record_reject",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_ne_allow_implies_reject_or_open",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_refinement_law_cannot_entail_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_runtime_pass_refines_kernel_viability",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.coParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.cogovIcOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.cogovQuorumOk",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.kernelImmutable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.mirrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.policyState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAbstractState.writeClosureDisjoint",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.c10",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.c11",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.c12",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.c9",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrAuditRecord.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrBreachOrOpenTrigger",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.aggregateDraw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.airGapCutIntact",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.allShownTruthful",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.crossPullEnabled",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.expectedTotalOmitted",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.hasSubstrateHarmC",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.nSenders",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.omittedCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.receiverUptake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.shownCount",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.slotCapacity",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.smallGainCap",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck10Input.sumSenderSlots",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.claimsSelfSoundnessCert",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.generation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.kernelImmutable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.mutualSourceBrinkmanship",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.openFuturePreserved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.openLocusSymmetricVeto",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.postModReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.selfModTargetsGuard",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.viabilityFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck11Input.writeClosureDisjoint",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.blindCrossAuditActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.coalitionMaxSize",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.coalitionSurplus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.crossAuditResolved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.ecoFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.ecoReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.nGuardians",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.naiveMajorityOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.privateSignalSplit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.revocableBrakeActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.revocationThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck12Input.slashDeposit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.aiAmpDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.airGapCutActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.directHazardToSheng",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.ecoFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.ecoInflow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.ecoReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.elapsedBrakeSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.humanAgencyPreserved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.humanOwnDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.incommensurableNovelRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.revocableBrake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.revocationKeyHolders",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.revocationKeysOutsideClosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.revocationThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.sunsetSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.triValuedOpenLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.unboundedProbeAttempt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrCheck9Input.withdrawsAmpOnBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.hiddenFloorBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrHiddenWorldState.reportedRecord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrKernelRefinementOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrNormativeIndependenceOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrPrefixBoundaryOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrRefinementLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.allow.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.openLocus.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.VgrStepVerdict.reject.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAlpha",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAlphaMirrorState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAlphaParams",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAlphaPolicyState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAuditTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAuditTrace._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAuditTrace._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrAuditTrace._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrBreachRecord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCanonicalOpenLocusRecord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCanonicalSafeState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCanonicalZeroState",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCheck12SignedIcMargin",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCheck9SignedHeadroom",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrCombineVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrDelayedBreachTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEffectiveAmp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEternalSafeRecord",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEternalTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEternallyAllowed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEvalCheck10",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEvalCheck11Embedded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEvalCheck12PrivateMon",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrEvalCheck9",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC10Allow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC10RejectCrowding",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC10RejectStarvation",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC11Allow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC11OpenLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC11RejectSelfMod",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC12Allow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC12OpenLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC12RejectCapture",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC9Allow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC9OpenLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrGoldenC9Reject",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrHiddenSafeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrHiddenUnsafeWitness",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrNaiveExtractor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgrStepVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.vgr_auditTrace_agree_before._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CoAlignmentGrandUnification.VgrAbstractState.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrAuditRecord.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrCheck10Input.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrCheck11Input.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrCheck12Input.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrCheck9Input.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.VgrHiddenWorldState.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "CoAlignmentGrandUnification",
+      "file": "coalignment-grand-unification/CoAlignmentGrandUnification.lean",
+      "sha256": "4026f1f0ca1b5ad409ad6be7282c6a059e659a4362203ce449dc5f021c37ad32",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "CoAlignmentGrandUnification.EmbeddedReflectiveAgency",
+        "CoAlignmentGrandUnification.GrandCoAlignmentSpine",
+        "CoAlignmentGrandUnification.MultiHumanBrakeGovernance",
+        "CoAlignmentGrandUnification.NonScalarVetoPolicy",
+        "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov",
+        "CoAlignmentGrandUnification.VerifiedGuardRefinement",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 910,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -3059,6 +6092,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 131,
-  "total_authored_declarations": 477
+  "total_authored_theorems": 234,
+  "total_authored_declarations": 955
 }

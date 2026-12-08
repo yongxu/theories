@@ -137,11 +137,7 @@ theorem int_add_sub_assoc (a b c : Int) : a + b - c = a + (b - c) := by
   change (a + b) + -c = a + (b + -c)
   exact int_add_assoc a b (-c)
 
-theorem int_mul_zero (x : Int) : x * 0 = 0 := by
-  rw [int_mul_comm]
-  cases x with
-  | ofNat n => change Int.ofNat (0 * n) = 0; rw [Nat.zero_mul]; rfl
-  | negSucc n => change Int.negOfNat (0 * (n + 1)) = 0; rw [Nat.zero_mul]; rfl
+abbrev int_mul_zero (x : Int) : x * 0 = 0 := Int.mul_zero x
 
 theorem int_mul_sub (x y z : Int) : x * (y - z) = x * y - x * z := by
   change x * (y + -z) = x * y + -(x * z)
@@ -680,11 +676,7 @@ theorem aliasing_forces_fiberSplit {Q : Type} (sym : Vec 2 → Q)
 
 /-! ## Part 3: Dual-Timescale Concept Birth & Over-Fragmentation Wall -/
 
-def boolEq : Bool → Bool → Bool
-  | true, true => true
-  | true, false => false
-  | false, true => false
-  | false, false => true
+abbrev boolEq : Bool → Bool → Bool := Becoming.CoreHelpers.boolEq
 
 def fastStepDraw (w act : Bool) : Nat :=
   cond (boolEq w act) 0 3

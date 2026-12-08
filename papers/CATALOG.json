@@ -499,6 +499,23 @@
     {
       "id": "paper31",
       "series_number": 31,
+      "title": "Multi-Observer Quantum Reference Frame Gluing, Premise-Peeled Emergent Gravity, and the Honest Microscopic Physics Curve (PF1–PF2)",
+      "language": "en+zh",
+      "row": "PF2",
+      "status": "on_main",
+      "directory": "papers/multi-observer-qrf-and-emergent-gravity-frontier",
+      "manuscripts": [
+        "papers/multi-observer-qrf-and-emergent-gravity-frontier/paper-en.md",
+        "papers/multi-observer-qrf-and-emergent-gravity-frontier/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/multi-observer-qrf-and-emergent-gravity-frontier/citations.json",
+      "verifier": "papers/multi-observer-qrf-and-emergent-gravity-frontier/verify_citations.py",
+      "notes": "PF1+PF2 flagship bilingual synthesis: (i) MultiObserverQRFGluing (0-axiom Cech/LinearGluing/Enriched/FiberSplit core + L2Real CLPW dressing + SU(2) non-Abelian holonomy & Abelianization FiberSplit), (ii) Premise-Peeling across C04 (PerturbativeBogoliubovDerivation + CFP16->CFP15 fold in ApproxHSMIAndEffectiveQNEC), B05 (PalatiniVariation in LorentzianSpacetimeGravity), and C03 (RaychaudhuriCLPWBackreaction in TypeIIIQNEC), and (iii) the honest PGA1+PGA2+PGA3 pure-stdlib microscopic boundary curve with all pre-registered defeats preserved verbatim."
+    },
+    {
+      "id": "paper32",
+      "series_number": 32,
       "title": "Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls",
       "language": "en+zh",
       "row": "PP8",
@@ -514,8 +531,8 @@
       "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 5 post-PGS1 folded gravity/spacetime packages on main (DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, LorentzianSpacetimeGravity Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib; 534 authored theorems / 1,076 declarations) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
     },
     {
-      "id": "paper32",
-      "series_number": 32,
+      "id": "paper33",
+      "series_number": 33,
       "title": "Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language",
       "language": "en+zh",
       "row": "PP8",
@@ -531,8 +548,8 @@
       "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs."
     },
     {
-      "id": "paper33",
-      "series_number": 33,
+      "id": "paper34",
+      "series_number": 34,
       "title": "Dynamic Cut Reconfiguration and Five Full-Picture Frontiers: Moving Cuts, Coupled Co-Reconfiguration, Metabolic Historicity, Spatial Damping, Adversarial Coercion, and Empirical Seam Discovery (UF2)",
       "language": "en+zh",
       "row": "UF2",

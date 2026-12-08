@@ -11,6 +11,150 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 8 of 10
 
+<a id="module-02b646f13306"></a>
+
+<details>
+<summary>SuperlinearWireTC0FastCAPP.lean — 125 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean) · [Theory](../../topics/PNP-FRONTIER-BRIDGE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean`
+
+Imports: `Mathlib.Data.Real.Basic`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Positivity`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `Becoming.EvaluativeIndependence`, `PnPFrontierBridge.WilliamsBridge`, `PnPFrontierBridge.WhiteBoxTC0FastCAPP`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L91) | 91 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_eq_of_pointwise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L95) | 95 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L104) | 104 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L116) | 116 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinNat_indicator_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L129) | 129 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L160) | 160 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L169) | 169 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_sub](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L181) | 181 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L193) | 193 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_mul_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L205) | 205 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_swap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L217) | 217 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_single](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L230) | 230 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L278) | 278 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinInt_split_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L291) | 291 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_at](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L355) | 355 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert_skip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L361) | 361 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_nonneg_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L379) | 379 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.sumFinReal_inv_mul_sumFinReal_ge_sq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L391) | 391 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_degree_sum_le_pair_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L487) | 487 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrence_is_turan_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L513) | 513 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_partition_at_most_one_K_var](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L562) | 562 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt_split_by_K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L613) | 613 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gate_exact_affine_on_K](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L626) | 626 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_ltf_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L684) | 684 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_exact_sat_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L779) | 779 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_subexp_ops_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L805) | 805 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_breaks_wall_1b_superlinear_width](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L849) | 849 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.is_collapse_superlinear_balanced_wires](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L862) | 862 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_superlinear_width_breaks_pnp4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L877) | 877 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1025) | 1025 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0_superlinear_wire_williams_dichotomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1035) | 1035 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.six_mul_add_one_le_pow_div_128](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1043) | 1043 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1107) | 1107 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_disagreement_implies_deviation_ge_margin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1121) | 1121 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool_eq_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1157) | 1157 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffding_freezing_union_bound_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1168) | 1168 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ci_branch_prune_certified_error](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1252) | 1252 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_unbalanced_wire_saving_positive](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1376) | 1376 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_arbitrary_weights_nine_eighths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1411) | 1411 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_general_regular_six_fifths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1437) | 1437 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_regular_gap_five_fourths](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1459) | 1459 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.route1b_derandomized_leaf_budget_subexp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1489) | 1489 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_dot_factors_through_latent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1527) | 1527 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_gate_equiv_latent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1565) | 1565 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.low_rank_circuit_factors_through_latent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1588) | 1588 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_exact_latent_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1609) | 1609 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1_ops_breaks_wall_1b](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1630) | 1630 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.one_sided_tight_partition_soundness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1674) | 1674 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.const_rank_matousek_breaks_dense_tensor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1782) | 1782 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gaussian_moment_sketch_counterexample](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1832) | 1832 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.int_vectors_dependent_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1855) | 1855 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_wire_count](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1980) | 1980 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dense_expander_cooccurrence_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2004) | 2004 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_is_collapse_forced_singleton](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2012) | 2012 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_low_rank_forced_full_rank](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2046) | 2046 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.wall_1b2_route1b_single_round_obstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2088) | 2088 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concrete_wall_1b2_expander_witness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2141) | 2141 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_nexp_never_entails_np](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2153) | 2153 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_never_entails_general_tc0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2222) | 2222 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.depth2_superlinear_not_entails_general_tc0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2233) | 2233 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_finite_benchmarks_never_entail_asymptotic_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2252) | 2252 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_bounds_never_entail_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2294) | 2294 |
+| [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_not_entails_orientation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2305) | 2305 |
+
+Definitions and types:
+
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finSkip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L272) (L272)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.finInsert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L347) (L347)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.dotFinInt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L442) (L442)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2THRCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L447) (L447)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomGate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L454) (L454)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalDepth2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L458) (L458)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateFanin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L462) (L462)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.bottomWireCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L466) (L466)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrencePairSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L470) (L470)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L475) (L475)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.cooccurrenceDegBound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L480) (L480)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CooccurrenceISPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L552) (L552)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.mergeAssign](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L571) (L571)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateElimSum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L575) (L575)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateBaseBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L580) (L580)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.gateLinearDelta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L585) (L585)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopW](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L596) (L596)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.collapsedTopTheta](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L604) (L604)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalCollapsedLeafLTF](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L609) (L609)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L794) (L794)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.isCollapseSpace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L798) (L798)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L886) (L886)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearISPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L900) (L900)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.TC0SuperlinearWireSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L985) (L985)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1006) (L1006)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.tc0SuperlinearHasFastCAPP](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1011) (L1011)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteTC0SuperlinearWireSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1065) (L1065)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingDiff2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1090) (L1090)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMajBit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1094) (L1094)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.hoeffdingMargin2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1099) (L1099)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.kleeneRefinesBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1152) (L1152)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.CIBranchLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1239) (L1239)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.ServedioRegularityPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1337) (L1337)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteServedioPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1342) (L1342)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.RegularFanInGapPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1348) (L1348)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRegularGapPremise](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1353) (L1353)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteCIBranchLeaf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1359) (L1359)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.derandomizedRRCIOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1482) (L1482)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.LowRankFactorization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1511) (L1511)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.latentCoord](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1520) (L1520)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalBottomFromLatent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1560) (L1560)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.rank1Ops](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1623) (L1623)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.OneSidedTightPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1648) (L1648)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.evalTightPartitionKleene](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1660) (L1660)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1SuperlinearCircuit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1736) (L1736)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteRank1Factorization](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1746) (L1746)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.trivialTightPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1758) (L1758)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.constRankMatousekOps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1773) (L1773)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.DenseFullRankExpander](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L1967) (L1967)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteExpanderCircuit2x2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2101) (L2101)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDenseExpander2x2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2109) (L2109)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.Depth2SuperlinearWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2171) (L2171)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteFalseSuperlinearSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2179) (L2179)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteDepth2SuperlinearWorld](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2201) (L2201)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.holdsDepth2SuperlinearSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2210) (L2210)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.generalDepthIndepTC0Target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2215) (L2215)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearBenchmarkRun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2240) (L2240)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearBenchmarkPrefix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2245) (L2245)
+- `structure` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.SuperlinearTC0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2268) (L2268)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.concreteSuperlinearTC0State](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2276) (L2276)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearMechanisticLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2284) (L2284)
+- `def` [PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinearOrientationTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/pnp-frontier-bridge/PnPFrontierBridge/SuperlinearWireTC0FastCAPP.lean#L2288) (L2288)
+
+</details>
+
 <a id="module-a228e1d4d8eb"></a>
 
 <details>
@@ -4472,42 +4616,6 @@ Definitions and types:
 - `def` [QuantumOperatorLayer.KrausChannel.comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L841) (L841)
 - `def` [QuantumOperatorLayer.traceNormSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L908) (L908)
 - `def` [QuantumOperatorLayer.traceDist](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean#L1094) (L1094)
-
-</details>
-
-<a id="module-01ab85be6b49"></a>
-
-<details>
-<summary>SharpCompatibility.lean — 20 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean) · [Theory](../../topics/FLAGSHIP-SPINE-GUIDE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean`
-
-Imports: `QuantumOperatorLayer.QuantumL3`, `Mathlib.Analysis.Matrix.Order`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [LayerJoins.sharp_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L32) | 32 |
-| [LayerJoins.one_sub_idempotent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L38) | 38 |
-| [LayerJoins.sharp_one_sub_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L43) | 43 |
-| [LayerJoins.psd_eq_zero_of_add_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L51) | 51 |
-| [LayerJoins.eq_zero_of_conjTranspose_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L61) | 61 |
-| [LayerJoins.psd_mul_eq_zero_of_conj_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L87) | 87 |
-| [LayerJoins.below_sharp_absorbed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L99) | 99 |
-| [LayerJoins.commute_of_table_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L123) | 123 |
-| [LayerJoins.rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L143) | 143 |
-| [LayerJoins.one_sub_rieszHerm_effect_isPosSemidef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L149) | 149 |
-| [LayerJoins.joint_of_psd_table](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L158) | 158 |
-| [LayerJoins.psd_mul_of_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L170) | 170 |
-| [LayerJoins.commuting_effects_joint](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L181) | 181 |
-| [LayerJoins.joint_of_commute_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L199) | 199 |
-| [LayerJoins.commute_of_joint_sharp_right](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L214) | 214 |
-| [LayerJoins.sharp_effect_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L227) | 227 |
-| [LayerJoins.sharp_joint_iff_commute](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L243) | 243 |
-| [LayerJoins.effect_eq_effectOfMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L256) | 256 |
-| [LayerJoins.sharp_effect_joint_iff_commute_all](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L268) | 268 |
-| [LayerJoins.projZ0_mul_projXPlus_ne](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer/SharpCompatibility.lean#L282) | 282 |
 
 </details>
 

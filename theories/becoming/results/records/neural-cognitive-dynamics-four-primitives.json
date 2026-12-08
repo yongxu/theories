@@ -201,7 +201,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/neural-cognitive-dynamics-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "ff41ba75be7f64cecca569b72383a6c888aab5a1f3fe06283f4353d75a718940"
+      "sha256": "eecbe408f3bd340d2421513145bdfbebbc4345fd50a3b012fbc57401ba980dcb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/neural-cognitive-dynamics/check_neural_cognitive_dynamics.py",
