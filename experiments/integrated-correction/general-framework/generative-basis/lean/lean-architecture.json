@@ -286,7 +286,8 @@
         "LivingMindMap",
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
-        "AlignmentDeepFrontiers"
+        "AlignmentDeepFrontiers",
+        "ExchangeLawRepresentation"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -375,7 +376,8 @@
         "LivingMindMap",
         "DiscreteCausalSpacetime",
         "CoAlignmentGrandUnification",
-        "AlignmentDeepFrontiers"
+        "AlignmentDeepFrontiers",
+        "ExchangeLawRepresentation"
       ],
       "compat_alias_modules": []
     }

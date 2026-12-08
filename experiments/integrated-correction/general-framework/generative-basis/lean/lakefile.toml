@@ -784,3 +784,8 @@ roots = ["CoAlignmentGrandUnification"]
 name = "AlignmentDeepFrontiers"
 srcDir = "alignment-deep-frontiers"
 roots = ["AlignmentDeepFrontiers"]
+
+[[lean_lib]]
+name = "ExchangeLawRepresentation"
+srcDir = "exchange-law-representation"
+roots = ["ExchangeLawRepresentation"]
