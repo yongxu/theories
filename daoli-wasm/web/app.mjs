@@ -46,7 +46,7 @@ const v2GuardExample = {
 };
 
 const descriptions = {
-  elab: ['Unified 文 1.0 Proof & Dual Referee', 'Elaborate tactics in daoli-elab (incl. M5.3 引 modules, 构/类/例, 算/化/得/链), replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4. A JSON { entry, modules } envelope compiles a multi-module 引 DAG.', 'daoli-elab + daoli-kernel WASM', 'Prove & verify'],
+  elab: ['Unified 文 3.0 · Dual-Mirror Proof & Wall-4 Workbench', 'Elaborate tactics in daoli-elab (incl. compress-v2 域.{u}/⟨a,b⟩, Modal/Firewall, Wall-4, M5.3 引 DAG), replay the .dcert independently on BOTH frozen Rust daoli_kernel_wasm v1.1 and self-hosted wen-kernel.wasm, and export 0-axiom Lean 4.', 'daoli-elab + Rust v1.1 ⇄ wen-kernel.wasm', 'Prove & mirror'],
   cgg: ['Chinese semantics & unfolding invariants, checked in the kernel', 'Dual-mode: enter natural Chinese prose for Op 15 SPPF Fiber-Chart (when exposed by daoli-cgg) or JSON Wire (Op 12 SemExpr, Op 13 VerbSchema, Op 14 UnfoldingState + Lean 4 export).', 'daoli-cgg.wasm (+ daoli-kernel)', 'Check in kernel'],
   surface: ['One expression, three surfaces', 'Parse, type-check and print through the live core.', 'daoli-core.wasm', 'Check expression'],
   referee: ['A witness, checked independently', 'Verify finite closure models, run PRC3 projection audits, replay portable DCERT v1.1 bundles (Op 5/6), or replay Alignment Guard Bus daoli-obs-v1 envelopes.', 'core + kernel v1.1 WASM', 'Find & verify'],
@@ -202,6 +202,8 @@ function materializeCggEntriesToEditor(entriesToMaterialize) {
 function syncRefereeSubControls() {
   const isRef = active === 'referee';
   const mode = $('#referee-mode').value;
+  const elabCtrl = $('#elab-tamper-controls');
+  if (elabCtrl) elabCtrl.hidden = active !== 'elab';
   $('#dcert-controls').hidden = !(isRef && mode === 'dcert');
   $('#guard-controls').hidden = !(isRef && mode === 'guard');
   $('#rosetta-controls').hidden = active !== 'rosetta';
@@ -305,9 +307,11 @@ function startWorker() {
             ? `${last.verdict} · Stratum ${last.stratum} · ${last.overall_certification}`
             : last.mode === 'rosetta'
               ? `Rosetta: ${last.match_count} / ${last.total_count} entries`
-              : last.kernel
-                ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
-                : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
+              : last.rust_verdict && last.wen_verdict
+                ? `${last.verdict} · Dual-Mirror: ${last.agree ? 'AGREE' : 'MISMATCH'} (Rust=${last.rust_verdict.code} · Wen=${last.wen_verdict.code}) · ${last.goal_origin ?? 'elab'} · ${last.dcert_bytes ?? 0} B · ${last.overall_certification ?? 'NEVER_CERTIFIED_BY_FINITE_LOGS'}`
+                : last.kernel
+                  ? `${last.verdict} · Independent kernel: ${last.kernel.ok ? 'ACCEPTED' : 'REJECTED'}`
+                  : (last.verdict ?? (last.ok ? 'Parsed and checked' : (last.error?.code ?? 'Checked')));
     $('#downloads').hidden = !(last.wasm || last.lean4 || last.certificate);
     $('#download-wasm').hidden = !last.wasm;
     $('#download-lean').hidden = !last.lean4;
@@ -381,7 +385,7 @@ function select(tab) {
   $('#mode-label').hidden = tab !== 'referee';
   $('#surface-switcher').hidden = !(tab === 'elab' || tab === 'stage0');
   $('#source-label').textContent = (tab === 'elab' || tab === 'stage0')
-    ? 'UNIFIED 文 1.0 SOURCE'
+    ? 'UNIFIED 文 3.0 SOURCE'
     : tab === 'cgg'
       ? 'CHINESE PROSE (Op 15) OR JSON WIRE (Op 12/13/14)'
       : tab === 'rosetta'
@@ -458,6 +462,7 @@ async function run() {
     input,
     compiler: $('#compiler').value,
     profile: $('#profile').value,
+    ...(effectiveTab === 'elab' ? { tamper: $('#elab-tamper')?.value ?? 'none' } : {}),
     ...(effectiveTab === 'cgg' && cggOverlayEntries.length ? { lexicon_overlay: { custom_entries: cggOverlayEntries } } : {}),
     ...(effectiveTab === 'cgg' && cggDisambiguationPin ? { disambiguation_pin: cggDisambiguationPin } : {}),
   });
@@ -511,6 +516,7 @@ fetch('./dist/manifest.json').then((r) => (r.ok ? r.json() : {})).then((manifest
 $('#run').onclick = run;
 $('#stop').onclick = () => stop();
 $('#reset').onclick = () => {
+  if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
   if (active === 'cgg') {
     cggOverlayEntries = [];
     cggDisambiguationPin = null;
@@ -519,12 +525,22 @@ $('#reset').onclick = () => {
   source.value = example();
 };
 $('#example').onchange = () => {
+  if (active === 'elab' && $('#elab-tamper')) $('#elab-tamper').value = 'none';
   if (active === 'cgg') {
     cggDisambiguationPin = null;
     syncCggInteractiveControls();
   }
   source.value = example();
 };
+$('#elab-tamper')?.addEventListener('change', () => {
+  if (active === 'elab') run();
+});
+$('#elab-tamper-run')?.addEventListener('click', () => {
+  if (active !== 'elab') return;
+  const sel = $('#elab-tamper');
+  if (sel && sel.value === 'none') sel.value = 'checksum';
+  run();
+});
 $('#referee-mode').onchange = async () => {
   syncRefereeSubControls();
   const mode = $('#referee-mode').value;

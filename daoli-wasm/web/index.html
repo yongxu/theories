@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Seeing the Way: an offline IDE for Unified 文 1.0, dependent proofs, dual independent referees, portable DCERT v1.1 verification, Alignment Guard replay, Rosetta lexicon, symbolic SMT, finite monitoring and self-hosted WASM."><title>Seeing the Way · 见道 IDE</title><link rel="stylesheet" href="./styles.css"></head>
 <body>
-<header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>文 3.0 古典体 · Offline Dual-Referee IDE</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer · 文 3.0 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
+<header><a class="brand" href="./"><span class="seal" lang="zh">见道</span><span>Seeing the Way<small>Unified 文 3.0 · Dual-Mirror Workbench</small></span></a><div class="hdr-actions"><button id="primer-toggle" class="quiet" aria-expanded="false" aria-controls="primer-drawer">Primer · 文 3.0 速查</button><span class="local">LOCAL · OFFLINE · ZERO IMPORTS</span></div></header>
 <main>
 <section id="primer-drawer" class="primer" hidden>
   <div class="primer-grid">
-    <div><h3>Register 1 · 形式理 (S1 · 句读顿号)</h3><p><code>序。</code> <code>域 主 客。</code> · <code>型 态 曰 存、亡。</code> · <code>构 观界 曰 观 为 由 其 至 数、...。</code> · <code>名 x 为 数 曰 零。</code> · <code>函 f (x 为 数) 为 数 曰 ...。</code> · <code>律 T 曰 凡 甲 为 命，甲 即 甲 证 ...。</code></p></div>
+    <div><h3>Register 1 · 形式理 (S1 · 句读顿号)</h3><p><code>序。</code> <code>域.{u} {S:Type u} (R:S→S→命) 曰 { ... }。</code> · <code>型 态 曰 存、亡。</code> · <code>构 观界 曰 观 为 由 其 至 数、稳 为 由 其 至 然否。</code> · <code>律 T 曰 凡 甲 为 命，甲 即 甲 证 ...。</code> · <code>⟨a, b⟩</code> / <code>拆 h 曰 ⟨a, _⟩</code></p></div>
     <div><h3>原生中文前奏 &amp; 证术 (无括号)</h3><p>二十前奏：<code>然否</code> <code>然</code> <code>否</code> <code>数</code> <code>零</code> <code>继</code> <code>加</code> <code>同</code> <code>自同</code> <code>悖</code> <code>固</code> <code>固然</code> <code>并</code> <code>并证</code> <code>择</code> <code>左择</code> <code>右择</code> <code>否命</code></p><p>证术：<code>入</code> intro · <code>施</code> apply · <code>确</code> exact · <code>分</code> cases · <code>归</code> induction · <code>自反</code> rfl · <code>决</code> decide · <code>算</code> smt · <code>化</code> simp（均支持顿号 <code>、</code> 分隔，句号 <code>。</code> 结句）</p></div>
     <div><h3>Register 2 &amp; 3 · 用 / 愿 / 读 (S2 / S3 / U)</h3><p><code>愿 名 曰 「不可变引语」。</code>（S3 规范愿景，禁 <code>lean_anchors</code>）· <code>读 名 曰 「俗解」。</code>（U 外部解读，禁导入）· <code>测</code> check · <code>监</code> monitor · <code>行</code> run</p><p>可执行古典体（行）· 一动无标：<code>入口 主。</code> · <code>型 树 曰 叶、叉(左、右)。</code> · <code>函 主 曰 令 甲 曰 10、返 甲。</code> · <code>配 木 曰 ... 止</code>（单字原语 <code>不</code> <code>大</code> <code>小</code> <code>同</code> <code>加</code> <code>减</code> <code>乘</code> <code>除</code> <code>且</code> <code>并</code> <code>或</code> <code>染</code>；认识层 <code>命</code> <code>固</code> <code>悖</code> <code>然否</code>；WASM 底层直呼 <code>bytes.*</code> / <code>vec.*</code> / <code>i32.*</code>；无 <code>{}</code> 与 <code>;</code>）</p></div>
-    <div><h3>Two Firewalls (⊭)</h3><p><strong>验 ⊭</strong> Finite passing prefixes never certify eternal truth.<br><strong>独 ⊭</strong> Dynamics laws (S1) never entail normative offers (S3).</p></div>
+    <div><h3>Two Firewalls (⊭) &amp; Dual-Mirror</h3><p><strong>验 ⊭</strong> Finite passing prefixes never certify eternal truth (<code>NEVER_CERTIFIED_BY_FINITE_LOGS</code>).<br><strong>独 ⊭</strong> Dynamics laws (S1) never entail normative offers (S3).<br><strong>双镜共验</strong> Every <code>.dcert</code> is replayed independently on Rust <code>daoli_kernel_wasm</code> v1.1 and self-hosted <code>wen-kernel.wasm</code>.</p></div>
   </div>
 </section>
-<section class="intro"><div><p class="eyebrow">UNIFIED 文 1.0 · EXECUTABLE MAP</p><h1>See the grain.<br><em>Prove, refute, run.</em></h1></div><p class="lede">Write in Unified 文 1.0. Verify proofs and portable <code>.dcert</code> bundles through independent μCIC + Lean 4 referees. Replay Alignment Guard envelopes, explore the Rosetta Kernel lexicon, and parse Chinese semantics locally.<span>道理 / wisdom, inspectable in one offline workbench.</span></p></section>
+<section class="intro"><div><p class="eyebrow">UNIFIED 文 3.0 · DUAL-MIRROR WORKBENCH</p><h1>See the grain.<br><em>Prove, mirror, refute.</em></h1></div><p class="lede">Write in Unified 文 3.0 (<code>compress-v2</code>, Modal/Firewall, Wall-4). Replay every <code>.dcert</code> independently on both frozen Rust <code>daoli_kernel_wasm</code> v1.1 and self-hosted Classical Wen <code>wen-kernel.wasm</code>, inject live tampers, and export 0-axiom Lean 4.<span>道理 / wisdom, inspectable in one offline workbench.</span></p></section>
 <nav class="tabs" role="tablist" aria-label="Laboratory">
-  <button role="tab" id="tab-elab" data-tab="elab" aria-selected="true" aria-controls="workbench">证 · Prove (文 1.0)</button>
+  <button role="tab" id="tab-elab" data-tab="elab" aria-selected="true" aria-controls="workbench">证 · Prove (文 3.0 Dual-Mirror)</button>
   <button role="tab" id="tab-surface" data-tab="surface" aria-selected="false" aria-controls="workbench">文 · Three surfaces</button>
   <button role="tab" id="tab-referee" data-tab="referee" aria-selected="false" aria-controls="workbench">公 · Dual referee</button>
   <button role="tab" id="tab-smt" data-tab="smt" aria-selected="false" aria-controls="workbench">索 · Symbolic SMT</button>
@@ -23,7 +23,7 @@
   <button role="tab" id="tab-rosetta" data-tab="rosetta" aria-selected="false" aria-controls="workbench">典 · Rosetta &amp; Kernel</button>
 </nav>
 <section class="workbench" id="workbench" role="tabpanel" aria-labelledby="tab-elab">
-<div class="context"><div><h2 id="heading">Unified 文 1.0 Proof &amp; Dual Referee</h2><p id="description">Elaborate tactics in daoli-elab, replay the DCERT independently in frozen daoli-kernel, and export 0-axiom Lean 4.</p></div><span id="engine" class="engine">daoli-elab + daoli-kernel WASM</span></div>
+<div class="context"><div><h2 id="heading">Unified 文 3.0 · Dual-Mirror Proof &amp; Wall-4 Workbench</h2><p id="description">Elaborate tactics in daoli-elab, replay the generated .dcert independently on BOTH frozen Rust daoli_kernel_wasm v1.1 and self-hosted Classical Wen wen-kernel.wasm, and export 0-axiom Lean 4.</p></div><span id="engine" class="engine">daoli-elab + Rust v1.1 ⇄ wen-kernel.wasm</span></div>
 <div class="toolbar">
   <label id="compiler-label" hidden>Compiler <select id="compiler"><option value="stage0">Stage 0 (Rust)</option><option value="stage2" disabled>Stage 2 (Self-Hosted 文)</option></select></label>
   <label id="example-label">Example <select id="example"></select></label>
@@ -32,8 +32,13 @@
   <div id="surface-switcher" class="surface-switcher"><span>Surface:</span><button type="button" data-surface="wen" class="quiet">文</button><button type="button" data-surface="zh" class="quiet">中文</button><button type="button" data-surface="ascii" class="quiet">EN</button></div>
   <span class="spacer"></span>
   <button id="reset" class="quiet">Reset</button>
-  <button id="run" class="primary">Prove &amp; verify</button>
+  <button id="run" class="primary">Prove &amp; mirror</button>
   <button id="stop" hidden>Stop</button>
+</div>
+<div id="elab-tamper-controls" class="toolbar">
+  <label>Tamper Injection <select id="elab-tamper"><option value="none">None (valid .dcert)</option><option value="checksum">Corrupt .dcert checksum (1-bit flip)</option><option value="root_goal">Corrupt root goal (.goal.dcert mismatch)</option><option value="taint_drop">Inject Stratum::U taint (re-sealed FW2)</option><option value="budget">Tight memory budget (max_alloc=16)</option></select></label>
+  <button type="button" id="elab-tamper-run" class="quiet">Test Tamper Rejection</button>
+  <span class="badge">Mirrors: Rust v1.1 ⇄ wen-kernel.wasm</span>
 </div>
 <div id="dcert-controls" class="toolbar" hidden>
   <label>Load .dcert <input id="dcert-file" type="file" accept=".dcert,.bin"></label>

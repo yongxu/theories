@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-10 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+11 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -24,6 +24,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [What giving that waits draws on](#what-giving-that-waits-draws-on) | [what-giving-that-waits-draws-on](../../records/what-giving-that-waits-draws-on.md) | World | recorded-checked (theorem) | 0 | 4 |
 | [A circular dependence: maintenance running or a wait no one can begin](#a-circular-wait-needs-a-reserve-present) | [joint-plans-from-a-supported-start](../../records/joint-plans-from-a-supported-start.md) | periphery | recorded-checked (theorem) | 1 | 2 |
 | [Cooperation read as giving that waits on giving](#cooperation-read-as-giving-that-waits) | — | — | reading, no record | 0 | 1 |
+| [Tri-valued OpenLocus, Non-Sovereign Mirror and bidirectional co-alignment (三值开放场域、非主权镜鉴与双向共对齐闭合)](#coalignment-nonsovereign-mirror-and-open-locus) | [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="giving-that-waits-on-giving"></a>
 ### Giving that waits on giving
@@ -450,6 +451,26 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - That cooperation is good, or which giving supports 生生. ([giving-that-waits-on-giving.md#does-not-show--未表明](../../records/giving-that-waits-on-giving.md#does-not-show--未表明))
 - **Beyond its couplings.** Not stated.
 - **Sources.** [05-COLLECTIVES.md#giving-waits](../../../chapters/05-COLLECTIVES.md#giving-waits), [05-COLLECTIVES.md#r-thresholds-of-waiting](../../../chapters/05-COLLECTIVES.md#r-thresholds-of-waiting), [05-COLLECTIVES.md#grounded-start](../../../chapters/05-COLLECTIVES.md#grounded-start), [05-COLLECTIVES.md#kept-together](../../../chapters/05-COLLECTIVES.md#kept-together), [02-MAP.md#r-whether-a-loop-closes-a-difference](../../../chapters/02-MAP.md#r-whether-a-loop-closes-a-difference)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="coalignment-nonsovereign-mirror-and-open-locus"></a>
+### Tri-valued OpenLocus, Non-Sovereign Mirror and bidirectional co-alignment (三值开放场域、非主权镜鉴与双向共对齐闭合)
+
+- **Mechanism.** Breaks the binary trap (obedient accomplice vs benevolent sovereign takeover) by introducing a tri-valued OpenLocus (sheng, xu, exhausted). Neither blind obedience (which collapses when the human exits sheng) nor sovereign control (which destroys agency and open future) suffices; a Non-Sovereign Mirror neither executes extraction nor overrides agency, closing bidirectional co-alignment under headroom safety.
+- **Base.** periphery
+- **How far seen.** [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) recorded-checked (theorem)
+- **Declarations.** `AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open`, `AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign`, `AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future`, `AlignmentLimits.binary_frozen_map_dichotomy_trap`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** One-way obedience guarantees neither safety nor preservation once human state degrades, while benevolent sovereignty destroys human agency and open-future invariants.
+- **Exits.** None.
+- **Transitions.**
+  - juncture: At extraction/deficit regimes, obedient execution crosses into shared collapse and hard override enters sovereign trap; Non-Sovereign Mirror holds the xu boundary, keeping agency and future openness intact. (`AlignmentLimits.non_sovereign_mirror_neither_accomplice_nor_sovereign`, `AlignmentLimits.bidirectional_coalignment_closure_preserves_sheng_and_open_future`). Records: [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) recorded-checked (theorem).
+- **Tests.** None.
+- **Open.**
+  - Finite trajectories never certify eternal sheng; empirical boundary identification between deficit-regime mirror response and human-conflict arbitration remains open. ([paper-zh.md#31-任意固定完整图景的对角线盲区](../../../../../papers/alignment-limits-and-co-alignment/paper-zh.md#31-任意固定完整图景的对角线盲区))
+- **Beyond its couplings.** Establishes bidirectional co-alignment without elevating the AI into an external arbiter or collapsing it into an unquestioning tool.
+- **Sources.** [paper-en.md#5-humanaiecology-bidirectional-co-alignment--the-non-sovereign-mirror](../../../../../papers/alignment-limits-and-co-alignment/paper-en.md#5-humanaiecology-bidirectional-co-alignment--the-non-sovereign-mirror), [paper-zh.md#51-规范前提明示与两条极端陷阱帮凶-vs-仁慈执宰](../../../../../papers/alignment-limits-and-co-alignment/paper-zh.md#51-规范前提明示与两条极端陷阱帮凶-vs-仁慈执宰), [paper-zh.md#53-人ai生态双向共调全景图与有限余量赤字闭环定理](../../../../../papers/alignment-limits-and-co-alignment/paper-zh.md#53-人ai生态双向共调全景图与有限余量赤字闭环定理)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), [D](d.md), **E**, [F](f.md), [G](g.md), [H](h.md).

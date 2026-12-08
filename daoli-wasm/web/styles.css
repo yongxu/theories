@@ -100,5 +100,17 @@ footer p{max-width:48rem;margin:0}
 .trace-loss-list{display:flex;flex-direction:column;gap:.25rem}
 .trace-loss-item{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;padding:.2rem .45rem;border:1px solid #2b3d36;border-radius:2px;background:#172520;color:#c9d8d1}
 .trace-loss-item.is-blind{border-color:#9e5949;color:var(--coral);background:#2a1917}
+/* Dual-Mirror Certificate & Wall-4 Inspector (文 3.0) */
+.badge.warn{border-color:#8a7e4a;color:#e9d8a6;background:#282414}
+.dual-mirror-panel{padding:.75rem .9rem;border:1px solid var(--line);background:#14211c;border-radius:3px;display:flex;flex-direction:column;gap:.6rem}
+.dual-mirror-panel.is-ok{border-color:#53886d}
+.dual-mirror-panel.is-rejected{border-color:#9e5949;background:#211615}
+.dual-mirror-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.6rem}
+.dual-mirror-card{padding:.6rem .75rem;border:1px solid #2b3d36;background:#101b17;border-radius:3px;display:flex;flex-direction:column;gap:.35rem}
+.dual-mirror-card.is-ok{border-color:#3a6450}
+.dual-mirror-card.is-bad{border-color:#9e5949;background:#241615}
+.dual-mirror-hdr{display:flex;align-items:center;justify-content:space-between;gap:.45rem;font-size:.8rem;color:#e4efe8;font-weight:600}
+.dual-mirror-hex{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;padding:.35rem .5rem;border:1px solid #263630;border-radius:2px;background:#0e1715;color:#a7d9bf;overflow-wrap:anywhere}
+.dual-mirror-bounds{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:#c9d8d1;line-height:1.5}
 @media(max-width:850px){.local{display:none}.intro{gap:1.5rem;padding:1.8rem 0}.lede{max-width:20rem;font-size:.95rem}.tabs{gap:.4rem}.tabs button{font-size:.85rem}.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}textarea{min-height:280px}.engine{display:none}footer{display:block}footer p{margin-top:.5rem}}
 @media(max-width:540px){.intro{display:block}.lede{margin-top:1.2rem;max-width:none}.brand{font-size:1.2rem}.tabs{margin:0 -4vw;padding:0 4vw}.pane-title span:last-child{display:none}.toolbar .spacer{display:none}h1{font-size:2.4rem}.context{align-items:start}}

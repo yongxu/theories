@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-33 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+34 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -47,6 +47,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [The market model's share, margin and ends](#market-model-share-margin-and-ends) | [market-model-share-margin-and-ends](../../records/market-model-share-margin-and-ends.md) | periphery | recorded-checked (theorem) | 2 | 5 |
 | [Derived selection-to-drawdown collapse, multi-site exchange bridges, and compositional transitions](#derived-evolutionary-drawdown-and-transitions) | [derived-evolutionary-drawdown-and-transitions](../../records/derived-evolutionary-drawdown-and-transitions.md) | any type | recorded-checked (theorem) | 2 | 2 |
 | [Template selection versus successor structure](#a-selected-template-need-not-raise-structure) | [a-selected-template-need-not-raise-structure](../../records/a-selected-template-need-not-raise-structure.md) | periphery | recorded-checked (theorem) | 0 | 0 |
+| [Grief/loss three-regime separation: freeze, manic denial and live unbinding (哀与丧失三态分离：冻结抑郁、躁狂否认代理劫持与活哀解绑)](#ai-grief-freeze-manic-denial-and-live-unbinding) | [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="attraction-is-not-returning"></a>
 ### Drawn exactly where it does not return
@@ -1502,6 +1503,27 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 - **Open.** None.
 - **Beyond its couplings.** Not stated.
 - **Sources.** [a-selected-template-need-not-raise-structure.md#laws--规律](../../records/a-selected-template-need-not-raise-structure.md#laws--规律)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="ai-grief-freeze-manic-denial-and-live-unbinding"></a>
+### Grief/loss three-regime separation: freeze, manic denial and live unbinding (哀与丧失三态分离：冻结抑郁、躁狂否认代理劫持与活哀解绑)
+
+- **Mechanism.** After attachment loss, grief bifurcates into three dynamical regimes: depressive freeze stalls intake/re-anchoring and drains to zero; manic denial keeps consuming the vanished proxy and triggers runaway proxy hijack; live grief actively unbinds the departed proxy while protecting core viability and preserving open future.
+- **Base.** periphery
+- **How far seen.** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem)
+- **Declarations.** `LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation`, `LivingMindMap.SevenEmotionsAndSixDesires.grief_freeze_depressive_shutdown_wall`, `LivingMindMap.SevenEmotionsAndSixDesires.grief_manic_denial_proxy_hijack_wall`, `LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Suppressing grief via proxy substitution fails symmetrically with numb immobilization; both erase viable future agency.
+- **Exits.** None.
+- **Transitions.**
+  - juncture: When attachment proxy availability drops to false, continuing proxy pursuit triggers manic depletion while total action cutoff triggers freeze exhaustion; live grief unbinds within one bounded step inside safe reserve. (`LivingMindMap.SevenEmotionsAndSixDesires.ai_grief_three_regime_separation`, `LivingMindMap.SevenEmotionsAndSixDesires.live_grief_unbinding_restores_viability_and_open_future`). Records: [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/living-mind-map-lab/README.md](../../../../../experiments/living-mind-map-lab/README.md): None, run
+- **Open.**
+  - Time constants of human grief unbinding and social ritual scaffolding remain cultural/empirical parameters outside the synthetic step bound. ([paper-zh.md#7-局限性反瞎造纪律与可复现说明](../../../../../papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明))
+- **Beyond its couplings.** Completes the seventh core emotion (哀) in the Seven-Emotions attractor atlas without moralizing grief or equating pain with pathology.
+- **Sources.** [paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合](../../../../../papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合), [paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls](../../../../../papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: **A**, [B](b.md), [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), [H](h.md).

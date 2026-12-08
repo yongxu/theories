@@ -12,6 +12,7 @@ from fractions import Fraction
 from typing import Any, Mapping, Sequence
 
 from .proposal_audit import (
+    OVERALL_CERTIFICATION,
     CheckItem,
     DiagnosticReport,
     Verdict,
@@ -864,6 +865,12 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
     kind = spec.get("kind")
     if kind == "structural_case" or (kind is None and is_structural_case_spec(spec)):
         return _eval_structural_case_spec(spec)
+
+    if "overall_certification" in spec and spec["overall_certification"] != OVERALL_CERTIFICATION:
+        raise FidelityError(
+            f"Forged overall_certification {spec['overall_certification']!r}; "
+            f"must be {OVERALL_CERTIFICATION!r}"
+        )
 
     extra_anchors = _extract_optional_spec_anchors(spec)
     if kind == "strict_kernel":

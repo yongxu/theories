@@ -57,6 +57,8 @@ Models how bounded cognitive selection locks into craving ratchets, positional s
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Uses Becoming.Unrestricted and ParamIndep in cognitive_firewall2_dynamics_never_entail_normative_care.
 - **formal-reuse**: [affective-attractors-and-moral-alignment](affective-attractors-and-moral-alignment.md). Extends affective-attractor reserve and ratchet mechanics to theory-of-mind and positional dynamics.
 
+**Used by:** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) (interpretive)
+
 <a id="sources--来源"></a>
 ### Sources
 

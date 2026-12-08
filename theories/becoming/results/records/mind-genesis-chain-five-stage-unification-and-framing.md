@@ -65,6 +65,8 @@ Formalizes Row MG1 (Paper 25) as a zero-axiom subtractive chain integrating the 
 - **formal-reuse**: [order-condensation-seeing-vs-counting-and-awakening](order-condensation-seeing-vs-counting-and-awakening.md). Stage 4 veto-guarded condensation leg.
 - **formal-reuse**: [intersubjective-scope-widening-lexicon-ferry-mirror](intersubjective-scope-widening-lexicon-ferry-mirror.md). Stage 5 intersubjective open-mirror leg.
 
+**Used by:** [attention-commons-concurrent-framing-and-aggregate-gate](attention-commons-concurrent-framing-and-aggregate-gate.md) · [living-mind-pedagogy-attention-and-seven-emotions-six-desires](living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) (interpretive)
+
 <a id="sources--来源"></a>
 ### Sources
 

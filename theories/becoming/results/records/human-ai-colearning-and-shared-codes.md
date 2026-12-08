@@ -67,6 +67,8 @@ Models structural failure modes of asymmetric human-AI instruction (propagated t
 - **formal-reuse**: [evaluative-independence-universal](evaluative-independence-universal.md). Imports Becoming.EvaluativeIndependence for the Firewall 2 theorems.
 - **formal-reuse**: [open-ontology-and-scale-condensation](open-ontology-and-scale-condensation.md). Imports OpenOntology.Core for universal non-sealing extension.
 
+**Used by:** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](living-mind-pedagogy-attention-and-seven-emotions-six-desires.md)
+
 <a id="sources--来源"></a>
 ### Sources
 
