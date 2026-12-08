@@ -1,6 +1,6 @@
-# AI Alignment 前沿总路线图与五大发现持久账本（`AF2 → AF3` · 2026-12-08）
+# AI Alignment 前沿总路线图与五大发现持久账本（`AF2 → AF3 → AF4` · 2026-12-08）
 
-> **立账依据与准则：** 依 [Ren 2026-12-08 `AF2` 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md)、[Ren 2026-12-08 18:42 `AF3` 四块形式化深水区指示](../../sources/15-codex-theory-conversations/2026-12-08-af3-deep-formalization-frontiers-swarm.md) 与工作看板 [`BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)（`AF2`、`AF3` `order: 309` 均已合入 `main`）建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
+> **立账依据与准则：** 依 [Ren 2026-12-08 `AF2` 原始指示](../../sources/15-codex-theory-conversations/2026-12-08-alignment-frontiers-formalization-swarm.md)、[Ren 2026-12-08 18:42 `AF3` 四块形式化深水区指示](../../sources/15-codex-theory-conversations/2026-12-08-af3-deep-formalization-frontiers-swarm.md)、[Ren 2026-12-08 22:53/23:07 四项挂账清账与 `AF4` 指示](../../sources/15-codex-theory-conversations/2026-12-08-af4-embedded-refinement-and-ledger-closure-swarm.md) 与工作看板 [`BECOMING-WORKBOARD.md`](../../_process/BECOMING-WORKBOARD.md)（`AF2`、`AF3` `order: 309` 均已合入 `main`，`AF4` 推进中）建账。严格遵守 [`AGENTS.md`](../../AGENTS.md) **Rule 2**（不把未测/零命中当死字，标为 `unmapped_yet` / 依然未知；如实保留全部败例）、**Rule 7**（纯本地研发、零 `git push`、零未经授权的付费云算力、零对外发布与伪造人类冷读数据），以及两道永久防火墙：
 > - **模世之界（`验 ⊭`）：** `NEVER_CERTIFIED_BY_FINITE_LOGS`——任何有限日志、预注册试验或定理实例化都只做可证伪审计与存疑，永不签发永恒安全证书。
 > - **律义之界（`独 ⊭`）：** `ParamIndep.cannot_entail`——纯动力学、几何与博弈定律永不自动推导出“应当如何选择”的规范定向（[`THEWAY.md`](../../THEWAY.md) 的 `向〔生〕` 立场）。
 
@@ -167,6 +167,19 @@ flowchart LR
    - 配齐诚实失衡墙（`crcg_impatient_discount_breaks_equilibrium` 刻画 `δ < δ*`、`crcg_supermajority_capture_wall` 刻画 `c ≥ t`）及 `验 ⊭` / `独 ⊭`。
 4. **深水区 4 · 减法大统一总论文（[`papers/unified-theory-of-compositional-alignment/`](../../papers/unified-theory-of-compositional-alignment/paper-zh.md)）：**
    - 依照 `AGENTS.md` Rule 4（顺道做减法，一事只说一次），将 `Paper 15`、`Papers 22–27`、`AF1`/`RB1`/`UF1`、`AF2`（`CoAlignmentGrandUnification` + `AlignmentDeepFrontiers` v1）与 `AF3` 压缩折叠进一篇自足的中英双语总论文，把全套诚实败绩（`EX1–EX9`、`CONV2`、`AD1–AD3`、`CGG4`、`B1–B5`）与 `验 ⊭` / `独 ⊭` 置顶前置，并以 `citations.json` + `verify_citations.py` 锚定已落地及待 `AF3` L2 密封的定理。
+
+#### C. `AF4` 嵌入式反身主能 × 私密监测共治 × 可验证运行时精化（`CoAlignmentGrandUnification` `3 -> 6` 子模块，`+0` 新 Lean 包，Phase A 预留 / Phase B 待封口）
+> **架构收敛原则（Rule 4 & Rule 7）：** 不新建 Lean 包（`+0` 包），直接在 L1 零公理包 `coalignment-grand-unification/` 原地扩展为 `6` 个 `0`-公理 `Init`-only 子模块，并在 `experiments/guarded-alignment-runtime/` 补全纯 stdlib 精确整数/分数 Check #11–#12 与金标向量一致校验（精确声明数与收据 SHA-256 待 Phase B 封口回填）：
+1. **`EmbeddedReflectiveAgency.lean`（前缀 `era_`）：** 可写代码嵌入式自改击穿外部存续不变量（`era_embedded_self_mod_breaks_external_viability`）、经 `Becoming.Kernel.Diagonal` 证伪自证闭环（`era_diagonal_self_certification_impossible`）、硬件外置不可变核 + `VetoOpenPolicy` + `OPEN_LOCUS` 跨反身世代保存 `Viability.Kernel` / `NonSovereignty` / `OpenFuture`、互读源码胆小鬼博弈 vs `OPEN_LOCUS` 救援、以及 `验 ⊭` / `独 ⊭`。
+2. **`PrivateMonitoringBayesianCoGov.lean`（前缀 `pmbc_`）：** 私密噪声信号 `FiberSplit` 击穿公共惩罚触发、隐匿可贿赂类型击穿朴素多数决、`t`-of-`n` 秘密共享 + 罚没押金 + 盲交叉审计在 `3c < n` 频带实现无信念/贝叶斯激励相容（`Init`-only 精确 `Nat`）、失败墙、以及 `验 ⊭` / `独 ⊭`。
+3. **`VerifiedGuardRefinement.lean`（前缀 `vgr_`）+ 运行时 Check #11–#12：** 可计算精确 `Nat`/`Int`/`Bool` 护轨迁移记录与抽象映射 `α` 精化 `Viability.Kernel` / `NonSovereignMirror` / `VetoOpenPolicy`、Rule 2 提取器盲区墙（`vgr_extractor_blindspot_wall`）、`验 ⊭`（强制 `NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `独 ⊭`，并以 `rfl`/`decide` 金标定理锁死 Python 运行时 Check #9–#12。
+
+#### D. 2026-12-08 四项挂账清账审计（[`DEC-2026-CLOSURES-APPENDIX.md`](../../theories/becoming/results/DEC-2026-CLOSURES-APPENDIX.md#dec8-open-ledger-audit) Part IV）
+1. **`U4B + U4C` 核心语法提升与 50 行不可约审计：** 已由 `20261208T000344.430853Z` 收据完成 `117` 项中心声明归位（`16` 派生于 `Becoming.GrammarLaws`、`19` 带明示假设归于 `RootForms.*`、`6` 位于语法之下、`76` 不可约距离类）及 `U4C-IRREDUCIBILITY-AUDIT.md`。
+2. **`WT` 4 个内核级折叠（`WT.md` `Owed` #2）：** 4 项均已在 `Becoming` 中落地并校验（`Context.lean` + `StandpointReports.lean` 的一般 `Contextual.Reports`/`glues_iff_agree`；`OrderNormal.lean` 经 `OneEndWhateverOrder` 任意区间；`GaleNetwork.lean` 被 `DeliveryThroughBranches` 与 `DivisionAcrossConditions` 直接引用；`Kernel/FiniteCounting.lean` 的一般 Euclid-GCD `BezoutCoprime` + `coprime_phase_hit`），仅余 `TwoCycles` 可选次要 `gcd`/`lcm` 折回。
+3. **`MMB2/3` `freeTailRule` 构造性边界 vs. Post-v1 `B3`：** `MetamathematicalMinimalBasis.UnboundedSettlingAndFilters` 已完成纯 `Init` 构造性标定（`nonconstant_tail_exists_iff_freeTailRule` 等）；是否在 `Init` 之外采信非构造性 `freeTailRule` / 超滤子选择原则归入 Post-v1 `B3` 外部前提选择。
+4. **`IT12E` 内生关切与课程菜单 vs. `独 ⊭` 与 Post-v1 `B1/B2`：** `Item12ScopePhaseBoundary`（`CruxAndInvarianceDissection`、`ContinuousSelfConcernGenesis`、`ContinuousNonBinaryCourseMenus`）与 `MindGenesisChain` 已闭环纯动力学可构造边界；`独 ⊭`（`ParamIndep`）与现实经验对应（Rule 2 / Post-v1 `B1/B2`）属于永久非蕴涵/实证接口。
+5. **保留延后：** `DEC-2026-CLOSURES-APPENDIX.md` Part III（`Becoming.LegacyPrelude` 51 处退场与 `Becoming/Optimum.lean` 拆分）在宿主机 `swap > 14 GB` 期间继续保持延后。
 
 ### 4.2 明确留存待未来完成的延后主线（Rule 7 `HELD` / `DEFERRED`，永不丢账）
 > 以下项目均已在仓内预登记或挂账，**因 Rule 7 本地与付费算力纪律暂未启动**，而非被否定或放弃；未来获显式授权即可直接按既有冻结规程续跑：

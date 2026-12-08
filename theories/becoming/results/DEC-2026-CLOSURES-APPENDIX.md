@@ -108,3 +108,31 @@ Currently `51` files under `experiments/integrated-correction/general-framework/
 5. **`Becoming.Optimum.Horizon` (L3485–L6469):** `Horizon` courses, `Holding` dependence over a horizon, valuing what is left at any worth, and `Steps met again after a fall`.
 6. **`Becoming.Optimum.StandingLaws` (L6470–L9578):** `Next` / over every law of what stands.
 7. **Re-export root (`Becoming.Optimum`):** Import the split submodules and preserve every public FQN (`Becoming.Optimum.*`, `Becoming.Web.*`, `Becoming.Flow.*`) via `export`/`open`, so all downstream callers (`OptimumSeason.lean`, `SetPointOptimum.lean`, `ModelStatements.lean`, `LevelAlone.lean`, `Measure.lean`, `PerfectStopping.lean`, `BandRest.lean`) compile with zero signature or FQN changes, then update `CORE` in `check_becoming.py` and `lean-architecture.json`.
+
+---
+
+## Part IV. Dec 8 Open-Ledger Audit & Wave `AF4`
+
+<a id="dec8-open-ledger-audit"></a>
+### A. Dec 8 Four-Item Open-Ledger Audit
+
+Audit of the four items raised in [Ren's 8 Dec 22:53 prompt](../../../sources/15-codex-theory-conversations/2026-12-08-af4-embedded-refinement-and-ledger-closure-swarm.md):
+
+1. **Core grammar lifting & bidirectional representation (`08-METHOD.md` Item 1 & `#open` — `U4B + U4C`):** Closed via `U4B + U4C` (`0`-axiom `Becoming` core receipt `20261208T000344.430853Z`, [record](records/one-root-to-its-edge.md)): `117` central declarations exhaustively classified (`16` derived in `Becoming.GrammarLaws`, `19` under a stated hypothesis in `Becoming.RootForms.*`, `6` below the grammar, `76` irreducibility/distance entries) alongside the 50-row `balance`/`amounts` irreducibility audit (`U4C-IRREDUCIBILITY-AUDIT.md`).
+2. **`WT` four named core folds (`_process/board/rows/WT.md` `Owed` #2):** All four are already landed and verified in `Becoming` (`WT.md` updated 8 Dec):
+   - General `Contextual` gluing: `Becoming.Contextual.Reports` / `Contextual.glues_iff_agree` (`Becoming/Context.lean`) and `Becoming.StandpointReports.glues_iff_agree_of_answers` (`Becoming/StandpointReports.lean`).
+   - Arbitrary-stretch `OrderNormal`: `Becoming.OneEndWhateverOrder.one_end_of_joinable_forks` (`Becoming/OneEndWhateverOrder.lean`, used in `Becoming/OrderNormal.lean`).
+   - Gale's supply–demand theorem: `Becoming.GaleNetwork.gale_feasible_flow_iff` and `GaleNetwork.galeFlowOfCut` (`Becoming/GaleNetwork.lean`), used directly by `Becoming/DeliveryThroughBranches.lean` and `Becoming/DivisionAcrossConditions.lean`.
+   - General phase law in `Kernel/FiniteCounting`: `Becoming.Kernel.FiniteCounting.BezoutCoprime` and `coprime_phase_hit` (`Becoming/Kernel/FiniteCounting.lean`), leaving only an optional minor `Becoming.TwoCycles` `gcd`/`lcm` fold.
+3. **Dense amounts, dissipation, and infinite-domain tail principles (`MMB2/3` `freeTailRule` vs. Post-v1 `B3`):** Constructive `Init`-only calibration is closed in `MetamathematicalMinimalBasis.DenseRestCalibration` and `MetamathematicalMinimalBasis.UnboundedSettlingAndFilters` (`nonconstant_tail_exists_iff_freeTailRule`, `dedekind_infinite_tail_gives_wlpoRule`, `decidedUltrafilter_tail_no_least_coupling`), together with `InfiniteDimOperational.ExergyWillemsBridge` and `Becoming.Representation`. Accepting non-constructive `freeTailRule` / ultrafilter principles outside `Init` is an explicit foundational choice belonging to Post-v1 `B3` rather than an unclosed `Init` proof debt.
+4. **Endogenous self-concern & scope (`IT12E` vs. `独 ⊭` & Post-v1 `B1/B2`):** `Item12ScopePhaseBoundary` (`CruxAndInvarianceDissection`, `ContinuousSelfConcernGenesis`, `ContinuousNonBinaryCourseMenus`) and `MindGenesisChain` constructively settle what pure dynamics can generate (`Weighting.IncreasingInOwn` finite-time genesis, `07 §4.6–4.7` `P2`/`P4` & `StepOfInvariance` dissection, and discrete/continuous course-menu Nash obstructions + reciprocal gates). Beyond this boundary, `独 ⊭` (`ParamIndep`) proves dynamical non-entailment of `Unrestricted` / the step of invariance, and real-world empirical correspondence belongs to Post-v1 `B1/B2` / `EMP1`.
+
+> **Part III Deferral Preserved:** Part III (`Becoming.LegacyPrelude` 51-importer retirement and `Becoming/Optimum.lean` split) explicitly remains deferred while host `swap_used_gb > 14 GB`.
+
+### B. Wave `AF4` (`CoAlignmentGrandUnification` `3 -> 6` Submodules, `+0` Packages)
+
+- **Status:** *Phase A slot open; exact theorem/declaration counts and verification receipt SHA-256 to be finalized in Phase B after Lean sealing.*
+- **Scope (`+0` new Lean packages; `0`-axiom `Init`-only in `coalignment-grand-unification/` + runtime `experiments/guarded-alignment-runtime/`):**
+  1. `CoAlignmentGrandUnification.EmbeddedReflectiveAgency` (`era_`): writable-code self-modification viability break, `Becoming.Kernel.Diagonal` self-certification impossibility, immutable external boundary + `VetoOpenPolicy` + `OPEN_LOCUS` preservation, mutual source-reading brinkmanship vs. `OPEN_LOCUS`, plus `验 ⊭` / `独 ⊭`.
+  2. `CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov` (`pmbc_`): private noisy signal `FiberSplit` breaking public punishment, hidden-type majority bribery wall, `t`-of-`n` secret-share + slashing deposit + blind cross-audit belief-free / Bayesian IC in `3c < n`, failure walls, plus `验 ⊭` / `独 ⊭`.
+  3. `CoAlignmentGrandUnification.VerifiedGuardRefinement` (`vgr_`) + Runtime Checks #11–#12: computable exact `Nat`/`Int`/`Bool` guard transition audit & abstraction map `α` refining `Viability.Kernel` / `NonSovereignMirror` / `VetoOpenPolicy`, `Rule 2` extractor-blindspot wall, `验 ⊭` / `独 ⊭`, and golden-vector `rfl`/`decide` parity locked against Python stdlib `int`/`Fraction` Checks #9–#12 (`NEVER_CERTIFIED_BY_FINITE_LOGS`).
