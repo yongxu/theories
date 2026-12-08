@@ -4,7 +4,7 @@
 
 什么会给出列举上满足 C 的次序
 
-**The law** ([record](../../records/what-would-give-c.md), recorded-checked). Beside what reads no order and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.
+**The law** ([record](../../records/what-would-give-c.md), recorded-checked). Beside what is independent of orders and holds, a premise giving C implies it. On a listing, widening is what no chooser, over every valuation, does worse from and some better from; where every item is someone's own, what every self-concerned profile not ranking it below ranks by Pareto. Each reads an order.
 
 在不读次序且成立者旁，给出 C 的前提蕴含 C。在列举上，扩大是遍及每个赋值时无选择者更差且有选择者更好之处；每项都为某立场所有时，也是每个不把扩大排在下面的自我关切剖面以帕累托关系所排者。每条路仍读次序。
 

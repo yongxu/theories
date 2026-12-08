@@ -4,7 +4,7 @@
 
 损失所除之读者，与锁之引其出
 
-**The law** ([record](../../records/the-lock-draws-its-readers-out.md), recorded-checked). Readers of a loss, standing while it is below a bound, are removed by it, not readmitted; past it the course is the share's own loop. With all monotone and the readers never above the share-readers, a share not lower draws a loss not lower, so they go no later; going sooner leaves it not lower.
+**The law** ([record](../../records/the-lock-draws-its-readers-out.md), recorded-checked). Readers of a loss, standing while it is below a bound, are removed by it and stay out; past it the course is the share's own loop. With all monotone and the readers never above the share-readers, a share not lower draws a loss not lower, so they go no later; going sooner leaves it not lower.
 
 损失之读者于其在界下时立，为其所除且不复召；界后进程即份额自身之环。诸者皆单调、读者从不比份额读者更偏时，份额不低则其去不迟；其去早则份额不低。
 

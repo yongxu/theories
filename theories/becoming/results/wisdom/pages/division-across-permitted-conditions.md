@@ -6,9 +6,29 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 4 | 4 | 3 | 4 | 0 | 0 | 0 | 4 | 0 | 3 of 4 |
+| 6 | 6 | 4 | 6 | 0 | 2 | 0 | 4 | 0 | 5 of 6 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
+
+## Where the sayings meet it
+
+### English (`eng`)
+
+#### science/mathematics/combinatorics
+
+- *the original is withheld (copyright)*  
+  Philip Hall, On Representatives of Subsets, Theorem 1, p. 27, the condition for a complete system of distinct representatives., 1935; withheld (copyright), Journal of the London Mathematical Society 10 (1935), 26–30, paper reproduced in PDF; saying `s-science-hall-eligible-subsets`, independent line s-science-hall-eligible-subsets
+  - **scope**: Hall's subset condition for a complete system of distinct representatives. — Step 1: speaks directly to DivisionAcrossConditions, whose Law 4 (assignment_iff_hall, indexed_assignment_iff_hall) proves the exact Hall equivalence on distinct finite lists with decidable equality. Step 4: Hall's theorem states one core equivalence inside the broader flow-division record (which also covers multi-unit provision and flow takes), so scope. (read by Antigravity (Row FM3, 8 Dec 2026))
+  - **checked** by a second reader
+
+### Literary Chinese (`lzh`)
+
+#### chinese/statecraft/qingzhong
+
+- <span lang="lzh-Hant">計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。</span>  
+  管子, 國蓄 73, V3M04:23, late Warring States to Han, c. 3rd–1st century BCE; stored, verbatim; saying `s-chinese-guanzi-held-grain`, independent line s-chinese-guanzi-held-grain
+  - **scope**: 計本量委則足矣，然而民有飢餓不食者，何也？穀有所藏也。. — Step 1: speaks directly to DivisionAcrossConditions (feasible_flow_iff_reachable_provision, Rations.assignment_after_release). When aggregate supply suffices in total yet access is restricted ('grain is held back'), a permitted allocation fails Hall's reachable-provision condition and becomes feasible once release opens eligibility. No value judgment is asserted beyond the allocation obstruction: scope. (read by Antigravity (Row FM3, 8 Dec 2026))
+  - **checked** by a second reader
 
 ## Where they diverge from it or read it contrary
 

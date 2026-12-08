@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "id": "institutional-dynamics-exit-voice-and-generational-rate-race",
+  "title": {
+    "en": "Institutional dynamics: Hirschman exit-vs-voice feedback and Ibn Khaldun / Hong Liangji generational rate races",
+    "zh": "制度动力学：赫希曼退出–发声反馈与伊本·赫勒敦 / 洪亮吉代际速率竞赛"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F04",
+  "reviewed_at_utc": "2026-12-08T10:57:00+00:00",
+  "statement": {
+    "en": "InstitutionalDynamics formalizes two zero-axiom Init-only L1 institutional mechanisms in discrete natural-number dynamics: (1) Hirschman exit-vs-voice feedback (ExitVsVoiceFeedback: internal voice is blind under coarse equivalence via Becoming.Kernel.Modal.merged_reads_alike, inductive partition invariance holds across step projections, credible external exit drives finite-step reserve drain across the correction threshold to trigger repair, whereas blocked exit exitCap = 0 leaves unchecked capture forever); and (2) Ibn Khaldun generational solidarity erosion and Hong Liangji demographic-vs-carrying-capacity rate races (GenerationalRateRace: positive net inflow stabilizes reserve inside Modal.Closed / Modal.Gfp, strict drain forces exact exhaustion within ceilSteps (r0 - floor) (drain - inflow) steps, overshoot breaks invariance, onset-shift erodes solidarity within bound, and post-crossover growth depletes reserves), preserving `验 ⊭` (FinitePrefixFirewall) and `独 ⊭` (EvaluativeIndependence).",
+    "zh": "InstitutionalDynamics 在零公理纯 Init 的 L1 离散自然数动力学中形式化两条制度机制：（1）赫希曼退出–发声反馈（ExitVsVoiceFeedback：内部发声在粗等价下经 Becoming.Kernel.Modal.merged_reads_alike 致盲，归纳划分在步进投影下保持不变，可信外部退出在有限步内驱动储备降至触发纠偏阈值，而被封锁的退出 exitCap = 0 使未受检捕获永久持续）；（2）伊本·赫勒敦代际凝聚力侵蚀与洪亮吉人口–承载力速率竞赛（GenerationalRateRace：正净流入将储备稳定于 Modal.Closed / Modal.Gfp 内，严格净耗散在 ceilSteps (r0 - floor) (drain - inflow) 步内必然耗尽，过冲壁垒破坏不变性，代际转折侵蚀与交叉后人口超载均在确界内耗尽储备），并严格保持 `验 ⊭`（FinitePrefixFirewall）与 `独 ⊭`（EvaluativeIndependence）。"
+  },
+  "laws": [
+    {
+      "en": "Hirschman exit-vs-voice feedback (InstitutionalDynamics.ExitVsVoiceFeedback, Init 0-ax): internal voice channels cannot separate captured degradation when projections collide (`internal_voice_blind_to_captured_degradation`, `captured_voice_trace_stays_silent`, `inductive_partition_voice_invariance`); credible external exit forces reserve below threshold within constructive finite steps (`credible_exit_reaches_drain_threshold`, `credible_exit_triggers_finite_step_correction`) while blocked exit (`exitCap = 0`) permits eternal unchecked capture (`monopoly_blocked_exit_unchecked_forever`), preserving `验 ⊭` and `独 ⊭` (`exit_voice_finite_prefix_never_certifies`, `exit_voice_mechanics_never_entails_value`).",
+      "declarations": [
+        "InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value"
+      ]
+    },
+    {
+      "en": "Ibn Khaldun generational erosion and Hong Liangji rate race (InstitutionalDynamics.GenerationalRateRace, Init 0-ax): positive net inflow maintains `Modal.Closed` stability (`rate_race_stability_invariant`), strict net drain exhausts headroom in at most `ceilSteps (r0 - floor) (drain - inflow)` steps (`rate_race_exhaustion_bound`) with sharp overshoot violation (`rate_race_overshoot_wall`); Khaldun onset shift after an early quiet prefix erodes reserve within bound (`khaldun_prefix_matches_stable`, `khaldun_erosion_breaches_within_bound`) and Hong Liangji demographic crossover forces post-crossover depletion (`hong_rate_race_crossover_and_depletion`), preserving `验 ⊭` and `独 ⊭` (`generational_finite_prefix_never_certifies`, `generational_mechanics_never_entails_value`).",
+      "declarations": [
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant",
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall",
+        "InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable",
+        "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+        "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
+        "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
+        "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 InstitutionalDynamics package (`0`-axiom `Init`-only L1): discrete natural-number steps, reserve levels, exit capacity `exitCap`, inflow, and drain parameters."
+    },
+    {
+      "en": "Coarse voice projection equality (`merged_reads_alike`) and explicit net-drain vs net-inflow thresholds hold within the stated discrete model."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirically that any real polity, dynasty, firm, or open-source governance community obeys the discrete natural-number parameters or fixed `exitCap` assumed in the model (Rule 2 correspondence)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite passing prefixes never certify eternal viability (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and institutional mechanics never entail normative commitments (`独 ⊭`)."
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "experiments/institutional-dynamics-lab/RESULTS.md",
+      "detail": {
+        "en": "Pre-registered deterministic boundary lab confirming `WALL_ID1_excess_friction` (exit lag exceeding headroom), `WALL_ID2_aliased_voice_and_exit` (aliased probe + blocked exit capture), and `WALL_ID3_late_detection_overshoot` (post-alarm mitigation lag exceeding headroom)."
+      }
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2 (`institutional-dynamics-verification.json`: `status=passed`, `authored_union_axioms: []`, `-DwarningAsError=true`, `tampers_checked: true`), paired with `experiments/institutional-dynamics-lab/`."
+  },
+  "correspondence": {
+    "en": "Formalizes Hirschman exit-vs-voice feedback (`s-cybernetics-sty-fork-without-amnesia`), Ibn Khaldun generational *aṣabiyyah* erosion (`s-abrahamic-khaldun-dynasty`), and Hong Liangji demographic-vs-carrying-capacity rate divergence (`s-chinese-hong-mouths-and-fields`)."
+  },
+  "next_delta": {
+    "en": "Extend `InstitutionalDynamics` with power-splitting/consensus (`M1`), second-order belief & common knowledge (`M2`), two-timescale habituation & hormesis (`M3`), perturbative observation & finite presence (`M4`), and regime-drift/plurality (`M5`)."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean",
+  "aliases": [
+    "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+    "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+    "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+    "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+    "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion"
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "ac68b141a33c185121f50abfbdbb03074b5aa7f006da29962ce25878692f3dc0"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean",
+      "role": "proof",
+      "declarations": [
+        "InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies",
+        "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value"
+      ],
+      "sha256": "c5adf26f976b3d767a18d50be8a0783df28c78d277f5edb0f92250688a7d11cb"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean",
+      "role": "proof",
+      "declarations": [
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant",
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+        "InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall",
+        "InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable",
+        "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+        "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
+        "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
+        "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value"
+      ],
+      "sha256": "bcb9a06e431bf0f6833b2f1edf605ecca198dec6e6a1057a1d9e49d5a40b6f5b"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/institutional-dynamics-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "57e7953fb45dc6d08cf7a7d2d8a840aad9e8c6099492662655f44662e9316a7f"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/check_institutional_dynamics.py",
+      "role": "integration",
+      "sha256": "9eeebd54d7e9597fb47a10e4ebd2f9e23a375c77b0772ef42209757a52c85204"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/test_institutional_dynamics_tampers.py",
+      "role": "provenance",
+      "sha256": "ee7342ee2d225584b136f2fb7d03e1731f432ba29d269a3c420bdac55cf188cf"
+    },
+    {
+      "path": "experiments/institutional-dynamics-lab/RESULTS.md",
+      "role": "counterexample",
+      "sha256": "f84358753538f82aabd5d8138f3a3b792abdb9cc477fcceea926ea98c4d6cc53"
+    },
+    {
+      "path": "experiments/institutional-dynamics-lab/results.json",
+      "role": "counterexample",
+      "sha256": "29d722c00f254434df5b50831d2bf42a7f7ab641758a5208f7d7f7c99d3366d6"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/institutional-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/InstitutionalDynamics",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/ExitVsVoiceFeedback.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/institutional-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/InstitutionalDynamics.ExitVsVoiceFeedback",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/InstitutionalDynamics/GenerationalRateRace.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/institutional-dynamics/institutional-dynamics-verification.json",
+      "sha256_pointer": "/source_sha256/InstitutionalDynamics.GenerationalRateRace",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-08 (Row FM3): Added Schema-2 result record for landed InstitutionalDynamics (`ExitVsVoiceFeedback` and `GenerationalRateRace`, `institutional-dynamics-verification.json`). AI-written."
+    }
+  ]
+}

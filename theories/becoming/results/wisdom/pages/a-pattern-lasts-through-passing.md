@@ -4,7 +4,7 @@
 
 比承载者更持久的样式经传递而持续
 
-**The law** ([record](../../records/a-pattern-lasts-through-passing.md), recorded-checked). A pattern present from T on whose carriers are brief for d lets no d consecutive steps pass without a carrier beginning (in double-negation form); under the passing premise it is passed across one of every d steps, one empty step ends it, and if passing stops it ends within d steps.
+**The law** ([record](../../records/a-pattern-lasts-through-passing.md), recorded-checked). A pattern present from T on whose carriers are brief for d has a carrier beginning within every d consecutive steps, in double-negation form: it lets no d consecutive steps pass without one; under the passing premise it is passed across one of every d steps, one empty step ends it, and if passing stops it ends within d steps.
 
 从 T 起存在、其承载者对 d 短暂的样式，不会连续 d 步都没有承载者开始（双重否定的形式）；在传递前提下，它在每 d 步中的一步被传递，一步无承载者即结束，传递停止则在 d 步之内结束。
 

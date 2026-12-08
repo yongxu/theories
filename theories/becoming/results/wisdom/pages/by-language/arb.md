@@ -11,7 +11,7 @@
 | [abrahamic/islamic/falsafa](../by-system/abrahamic.md) | 1 | 1 | 1 |
 | [abrahamic/islamic/hadith](../by-system/abrahamic.md) | 7 | 7 | 7 |
 | [abrahamic/islamic/hanbali](../by-system/abrahamic.md) | 1 | 1 | 1 |
-| [abrahamic/islamic/history](../by-system/abrahamic.md) | 9 | 9 | 9 |
+| [abrahamic/islamic/history](../by-system/abrahamic.md) | 9 | 9 | 10 |
 | [abrahamic/islamic/imami](../by-system/abrahamic.md) | 1 | 1 | 0 |
 | [abrahamic/islamic/jurisprudence](../by-system/abrahamic.md) | 6 | 8 | 8 |
 | [abrahamic/islamic/kalam](../by-system/abrahamic.md) | 1 | 1 | 2 |
@@ -107,6 +107,15 @@
 - `s-abrahamic-rushd-causation` · independent line `s-abrahamic-ghazali-causation` · [abrahamic/islamic/falsafa](../by-system/abrahamic.md)
 - Source: Ibn Rushd, Tahāfut al-tahāfut, Discussion XVII, p. 292, Dār al-Fikr, Arabic text
 - [finite-fallible-inquiry-necessity](../finite-fallible-inquiry-necessity.md) · **divergence** · not read by a second reader — فمن رفع الأسباب فقد رفع العقل: whoever does away with causes does away with the intellect, read as: where nothing connects what is to be known to the knower by any cause, knowing fails. It meets the record's eleventh law, a consequence: over listed weighted alternatives, each a pair of balanced courses alike on what couples in beyond the varying part's responsive reach, a reader whose answer lies beyond that reach commits exactly as much weight as it errs on; with the tenth law, what an answer gets right is bounded by its errors plus the weight within reach. The saying states only the limiting case, no causal route and so no knowledge, not the bound where a route exists.
+
+
+## [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md)
+
+<span lang="arb-Arab" dir="rtl">إلّا أنّ الدّولة في الغالب لا تعدو أعمار ثلاثة أجيال والجيل هو عمر شخص واحد من العمر الوسط فيكون أربعين</span>
+
+- `s-abrahamic-khaldun-dynasty` · independent line `s-abrahamic-khaldun-dynasty` · [abrahamic/islamic/history](../by-system/abrahamic.md)
+- Source: Ibn Khaldūn, al-Muqaddimah, III.12, Franz Rosenthal, The Muqaddimah (1958)
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — usually does not exceed three generations (each forty years)
 
 
 ## [odd-jury-error](../odd-jury-error.md)

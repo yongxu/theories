@@ -38,8 +38,11 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### indian/jain
 
-- *the original text is owed*  
-  Tattvārthasūtra, 10.2–5; text owed; saying `s-indian-jain-tattvartha-10-2-5`, independent line s-indian-jain-tattvartha-10-2-5
+- <span lang="san-Deva">बन्धहेत्व भावनिर्जराभ्यां कृत्स्न कर्मविप्रमोक्षो मोक्षः।।
+औपशमिकादिभव्यत्वानां च।
+अन्यत्र केवल सम्यक्त्वज्ञान दर्शन सिद्धत्वेभ्यः।।
+तदनन्तरमूर्ध्वं गच्छत्यालोगन्तात्।।</span>  
+  Tattvārthasūtra, 10.2–5; stored, verbatim through `mediawiki` at `ws-even`; saying `s-indian-jain-tattvartha-10-2-5`, independent line s-indian-jain-tattvartha-10-2-5
   - **divergence**: From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the dispositional states other than perfect faith, knowledge, vision and accomplishment; then the soul goes upward to the end of the world (Tattvārthasūtra 10.2–5, TITUS text). The stock part meets the record: with nothing given to the stock and positive uptake at each step, the level falls by at least one a step. — Read at TITUS (the packet's text was empty and the work is not among the stored editions). The source adds the definition of release, the survival of perfect knowledge and faith, and the soul's upward course, none of which the record has. Recognition set aside: karma read as a stock, inflow as giving, wearing away as uptake. The record does not prove that the wearing continues until the stock is empty, only that it cannot outlast it. Version 7 re-read r-ur3-08: The packet owes the original passage, and the stock bound can limit a continuing drain without settling the further spiritual consequences attributed to it in the prior rendering. Blind read: There is no local passage, rendering or edition in the item. A comparison of ending karmic bondage with depletion would depend on exactly what the verses attribute to stopping influx, shedding prior karma and liberation. Modeling karma as a natural-number stock with a gate would itself need justification. Decision: The blind reader could not recover the claim independently from the supplied sources. The original relation and binding remain provisional. (read by UR-L08 (Claude Opus))
   - second reader could not judge (There is no local passage, rendering or edition in the item. A comparison of ending karmic bondage with depletion would depend on exactly what the verses attribute to stopping influx, shedding prior karma and liberation. Modeling karma as a natural-number stock with a gate would itself need justification.)
 - <span lang="san-Latn">kr̥tsnakarmakṣayo mokṣaḥ</span>  

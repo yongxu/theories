@@ -17,7 +17,7 @@
 | buddhist/korea/hwajaeng | 1 | 1 | 1 |
 | buddhist/korea/seon | 1 | 1 | 1 |
 | buddhist/madhyamaka | 8 | 17 | 17 |
-| buddhist/pali/anguttara | 1 | 1 | 1 |
+| buddhist/pali/anguttara | 1 | 1 | 2 |
 | buddhist/pali/digha | 2 | 3 | 3 |
 | buddhist/pali/majjhima | 1 | 1 | 1 |
 | buddhist/pali/samyutta | 18 | 22 | 23 |
@@ -158,7 +158,7 @@
 <span lang="lzh-Jpan">本願名号正定業　至心信楽願為因</span>
 
 - `s-buddhist-shinran-vow-verse` · independent line `s-buddhist-shinran-gift-of-entrusting` · [lzh](../by-language/lzh.md)
-- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Hongwanji-ha annotated scriptures, pp. 670–674, online text
+- Source: Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文, Notes on the Inscriptions §17, opening hymn lines, Japanese Wikisource, 正信偈 (revid 177970)
 - No counterpart · **no-counterpart** · not read by a second reader
 
 
@@ -302,6 +302,7 @@ Original text owed
 
 - `s-buddhist-lute-and-effort` · independent line `s-buddhist-lute-and-effort` · [pli](../by-language/pli.md)
 - Source: Aṅguttara Nikāya · Soṇasutta, AN 6.55 §6.1–7.1, SuttaCentral, Mahāsaṅgīti Pali edition (Bilara published root)
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati
 - [w-measure](../w-measure.md) · **divergence** · **checked** by a second reader — Overstraining and slackening effort lead to restlessness and laziness respectively.
 
 

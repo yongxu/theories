@@ -1,0 +1,243 @@
+{
+  "schema_version": 2,
+  "id": "endogenous-discovery-and-open-feature-emergence",
+  "title": {
+    "en": "Endogenous concept discovery, semantic grounding, and oracle-free history splitting",
+    "zh": "内生概念发现、语义锚定与无预言机历史分裂"
+  },
+  "kind": "theorem",
+  "status": "recorded-checked",
+  "family": "F03",
+  "reviewed_at_utc": "2026-12-08T10:57:00+00:00",
+  "statement": {
+    "en": "EndogenousDiscovery formalizes oracle-free coordinate synthesis and semantic grounding across 5 zero-axiom Init-only L1 modules and 2 Mathlib Std-3 L2 modules (8 modules, 200 declarations, 71 theorems): history-driven site/capacity acquisition neutralizing relabeling traps, active counterfactual probing separating passive mimicry under shift, Myhill-Nerode action-suffix coordinate splitting, coupled dynamic-stage handoff with Viability.Kernel deadlines, distributional tvDist shift walls, and Wald-Chernoff discovery phase boundaries, while explicitly preserving `验 ⊭` and `独 ⊭`.",
+    "zh": "EndogenousDiscovery 在 5 个零公理纯 Init 的 L1 模块与 2 个 Mathlib Std-3 的 L2 模块（共 8 模块、200 项声明、71 条定理）中形式化无预言机坐标综合与语义锚定：基于历史的位置/容量获取并中和重标记陷阱、主动反事实探测在分布偏移下区分被动模仿、Myhill–Nerode 动作后缀坐标分裂、耦合动态阶段交接与 Viability.Kernel 死线、分布 tvDist 偏移壁垒及 Wald–Chernoff 发现相界，并显式保留 `验 ⊭` 与 `独 ⊭`。"
+  },
+  "laws": [
+    {
+      "en": "History-driven site acquisition, active counterfactual grounding, and cross-track bridges (EndogenousDiscovery.MeasurementAndHandoff, SemanticGrounding, CrossTrackBridges, Init 0-ax): active probing neutralizes relabeling traps and refines feasible fibers while passive mimics with zero observational error collapse under shift (`openConcern_relabel_trap_neutralized_by_active_probe`, `endogenous_discovery_handoff_wins`, `passive_mimic_zero_obs_error_collapses_under_shift`, `active_probe_refutes_ungrounded`, `discovered_coord_iff_context_fiber_indep`, `finite_probing_never_certifies_eternal_grounding`, `grounded_discovery_respects_firewall2`).",
+      "declarations": [
+        "EndogenousDiscovery.MeasurementAndHandoff.relabel_control_preserves_fiber_and_blocks_uniform",
+        "EndogenousDiscovery.MeasurementAndHandoff.openConcern_relabel_trap_neutralized_by_active_probe",
+        "EndogenousDiscovery.MeasurementAndHandoff.endogenous_discovery_handoff_wins",
+        "EndogenousDiscovery.SemanticGrounding.passive_mimic_zero_obs_error_collapses_under_shift",
+        "EndogenousDiscovery.SemanticGrounding.active_probe_refutes_ungrounded",
+        "EndogenousDiscovery.SemanticGrounding.finite_probing_never_certifies_eternal_grounding",
+        "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2",
+        "EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep",
+        "EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback"
+      ]
+    },
+    {
+      "en": "Oracle-free Myhill-Nerode history splitting, dynamic stage handoff, and L2 discovery phase boundaries (EndogenousDiscovery.HistorySplitting, DynamicStageHandoff [Init 0-ax]; DistributionalWall, DiscoveryPhaseBoundary [Std-3]): action-suffix splitting synthesizes feasible coordinates while redundant suffixes yield zero gain (`splitting_suffix_strictly_refines_fibers`, `redundant_suffix_zero_gain`, `endogenous_splitting_synthesizes_feasible_coord`, `dynamic_handoff_progress_viable_deadline`); distributional tvDist = 0 passive mimics collapse to unit tvDist under shift and black-box QTree discovery faces Wald-Chernoff speed walls (`zero_tv_passive_mimic_collapses_to_unit_tv_under_shift`, `qtree_blackbox_discovery_blindness_wall`, `discovery_too_slow_impossibility_wall`, `discovery_within_headroom_viable`).",
+      "declarations": [
+        "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+        "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+        "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+        "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+        "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall",
+        "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "en": "Lean v4.30.0-rc2 EndogenousDiscovery package (5 [] Init-only L1 modules and 2 Std-3 Mathlib L2 modules; 200 declarations, 71 theorems)."
+    },
+    {
+      "en": "Distributional shift, active counterfactual probe observability, and finite discovery headroom parameters hold within each mathematical model."
+    }
+  ],
+  "does_not_show": [
+    {
+      "kind": "correspondence",
+      "en": "Does not establish empirically that deployed neural representation spaces admit bounded-overhead active probing or satisfy exact suffix separability (Rule 2 correspondence)."
+    },
+    {
+      "kind": "scope",
+      "en": "Finite probing never certifies eternal semantic grounding (`finite_probing_never_certifies_eternal_grounding`), and discovery mechanics never entail normative commitments (`独 ⊭`)."
+    }
+  ],
+  "standard_boundaries": [
+    "no-ethical-premise-core-axiom-free",
+    "no-evaluation",
+    "discrete-steps",
+    "formal-not-empirical",
+    "names-provisional",
+    "omission-not-refutation"
+  ],
+  "validation_scope": {
+    "en": "Compiled cleanly under Lean v4.30.0-rc2 (`endogenous-discovery-verification.json`: `status=passed`, 8 modules, 200 declarations, 71 theorems, `l1_axioms: []`, `l2_axioms: [Classical.choice, Quot.sound, propext]`, `tampers_checked: true`, `tamper_count: 8`)."
+  },
+  "correspondence": {
+    "en": "Formalizes endogenous concept/feature discovery and active semantic grounding across distribution shifts without external ground-truth oracles."
+  },
+  "next_delta": {
+    "en": "Test active suffix splitting and counterfactual probing on real neural representation-shift benchmarks once compute is authorized."
+  },
+  "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean",
+  "aliases": [
+    "EndogenousDiscovery.MeasurementAndHandoff.endogenous_discovery_handoff_wins",
+    "EndogenousDiscovery.SemanticGrounding.passive_mimic_zero_obs_error_collapses_under_shift",
+    "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+    "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable"
+  ],
+  "references": [
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean",
+      "role": "proof",
+      "declarations": [],
+      "sha256": "11a1207384bcd30e9b50747702b47166d758c10608e3546ac2bcb5859bdaf260"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/MeasurementAndHandoff.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.MeasurementAndHandoff.relabel_control_preserves_fiber_and_blocks_uniform",
+        "EndogenousDiscovery.MeasurementAndHandoff.openConcern_relabel_trap_neutralized_by_active_probe",
+        "EndogenousDiscovery.MeasurementAndHandoff.endogenous_discovery_handoff_wins"
+      ],
+      "sha256": "28abd219d8b4f21a911cee8eebd5dc8a8fe9393a62d5fd929b1700be7ebc4b4a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/SemanticGrounding.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.SemanticGrounding.passive_mimic_zero_obs_error_collapses_under_shift",
+        "EndogenousDiscovery.SemanticGrounding.active_probe_refutes_ungrounded",
+        "EndogenousDiscovery.SemanticGrounding.finite_probing_never_certifies_eternal_grounding",
+        "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2"
+      ],
+      "sha256": "0d65731cfa6c14562dc406b84d0308fefab9017631f1e863b6a03d4e4fa4d6a4"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep",
+        "EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback"
+      ],
+      "sha256": "027110e11f8f3ed6ce52459b89e4ab32979b4d09a1e015bb5b196e0305a630c5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/HistorySplitting.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+        "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+        "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord"
+      ],
+      "sha256": "3089e6769ed08e3819cfd200b8caff3003f1316839a30e6ace60b26091b093e5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DynamicStageHandoff.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+        "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall"
+      ],
+      "sha256": "5664112e04afadafe124e81291f3f5d00187128f8c1f543d0138eccafff499f5"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift"
+      ],
+      "sha256": "b23ede80babbcdd95095f83d272fc051ecd194974cffd7d9fc60ccdecf8736de"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DiscoveryPhaseBoundary.lean",
+      "role": "proof",
+      "declarations": [
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+        "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable"
+      ],
+      "sha256": "2374ad3b1cbc07321d9a10b2d5ba8ff8810da2aa166826d511dad2d39385128a"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "role": "receipt",
+      "declarations": [],
+      "sha256": "86f48e8a18dbbae3ad6c07d79b8f807a43fcc2eb37601e67c5fea544348565f8"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/check_endogenous_discovery.py",
+      "role": "integration",
+      "sha256": "13046e37d16e1fc03040ec8a38ecd6f76c23b3d080d51890e034468dfa381f68"
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/test_endogenous_discovery_tampers.py",
+      "role": "provenance",
+      "sha256": "ceb236aae80845acd33b3d8c3ecc3d26cc5817ac252f39e012b6e011df6a5513"
+    }
+  ],
+  "proof_bindings": [
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/MeasurementAndHandoff.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.MeasurementAndHandoff",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/SemanticGrounding.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.SemanticGrounding",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/CrossTrackBridges.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.CrossTrackBridges",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/HistorySplitting.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.HistorySplitting",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DynamicStageHandoff.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.DynamicStageHandoff",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DistributionalWall.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.DistributionalWall",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/EndogenousDiscovery/DiscoveryPhaseBoundary.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/endogenous-discovery/endogenous-discovery-verification.json",
+      "sha256_pointer": "/source_sha256/EndogenousDiscovery.DiscoveryPhaseBoundary",
+      "success_pointer": "/status",
+      "success_value": "passed"
+    }
+  ],
+  "related": [],
+  "history": [
+    {
+      "en": "2026-12-08 (Row FM3): Added Schema-2 result record for landed EndogenousDiscovery (`endogenous-discovery-verification.json`), unblocked by `registry.py:488` `isinstance(..., list)` guard. AI-written."
+    }
+  ]
+}

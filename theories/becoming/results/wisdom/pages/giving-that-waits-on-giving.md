@@ -76,7 +76,7 @@ An independent line counts sayings that come from one another (translation, comm
 #### science/anthropology/gift
 
 - <span lang="fra-Latn">en théorie volontaires, en réalité obligatoirement faits et rendus</span>  
-  Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., 1925; cited; saying `s-science-mauss-gift-obligations`, independent line s-science-mauss-gift-obligations
+  Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., 1925; stored, verbatim through `mediawiki` at `ws-even`; saying `s-science-mauss-gift-obligations`, independent line s-science-mauss-gift-obligations
   - **divergence**: Mauss describes gifts as voluntary in theory but obligatory in their actual making and return. — Mauss's claim is that actual exchanges have the form of obligatory giving and return, which restricted to the law's premises says only that the exchanges meet the law's premise (giving waits on giving): a recognition, which the law assumes and does not prove. His contrast of the theory (voluntary) with the reality (obligatory) is a further claim about how the practice is described by those in it. The law adds what such a relation does once it holds: a withholding spreads along chains of waits and, without memory, returns around loops. Version 7 re-read r-ur3-10: A dependence between acts of giving can transmit a withholding without creating an obligation, while Mauss explicitly distinguishes how exchanges are represented from what participants are bound to do. (read by UR-L10 (Claude Opus))
   - not read by a second reader
 

@@ -4,7 +4,7 @@
 
 需求在更新中所剩：崩落，或永不静止的交替
 
-**The law** ([record](../../records/what-demand-leaves-of-renewal.md), recorded-checked). Where the next level is what the level's demand leaves of the renewal at that level, demand rising strictly and renewal not rising, either demand at level zero takes the whole renewal and every run is at zero after one step, or every start that is not a rest moves at every step for ever and, from a start up to R(0), is between the same two levels from step 2·R(0) on. Where the level instead adds what it takes, a run can climb to where renewal is nothing and stay there; in one conserving two-stock model whose level is the take, one run has period three.
+**The law** ([record](../../records/what-demand-leaves-of-renewal.md), recorded-checked). Where the next level is what the level's demand leaves of the renewal at that level, demand rising strictly and renewal steady or falling, either demand at level zero takes the whole renewal and every run is at zero after one step, or every start other than a rest moves at every step for ever and, from a start up to R(0), is between the same two levels from step 2·R(0) on. Where the level instead adds what it takes, a run can climb to where renewal is nothing and stay there; in one conserving two-stock model whose level is the take, one run has period three.
 
 下一水平为本水平的需求在本水平的更新中所剩；需求严格上升而更新不升时，二者恰有其一：或者水平为零时的需求取尽更新，每个运行一步后即为零；或者每个非静止的起点每一步都动，永远如此，且起点至多 R(0) 者自第 2·R(0) 步起在同样两个水平之间。若水平改为加上其所取，有运行可升至更新为零之处并停在那里；在一个以所取为水平的守恒二存量模型中，有一个运行周期为三。
 

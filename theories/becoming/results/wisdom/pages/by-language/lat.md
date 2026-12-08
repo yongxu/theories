@@ -255,10 +255,11 @@ Original withheld (copyright)
 
 ## [what-the-step-across-standpoints-reaches](../what-the-step-across-standpoints-reaches.md)
 
-Original text owed
+<span lang="lat">Nil igitur mors est ad nos neque pertinet hilum,
+quandoquidem natura animi mortalis habetur.</span>
 
 - `s-roman-lucretius-death` · independent line `s-greek-epicurus-death` · [roman/epicurean](../by-system/roman.md)
-- Source: Lucretius, De rerum natura, III.830–831, William Ellery Leonard, 1916, English translation
+- Source: Lucretius, De rerum natura, III.830–831, The Latin Library, T. Lucreti Cari De rerum natura liber tertius (public domain)
 - [what-the-step-across-standpoints-reaches](../what-the-step-across-standpoints-reaches.md) · **divergence** · not read by a second reader — De rerum natura III.830–831, Lucretius denies that death concerns us and gives the mortality of mind as his reason.
 
 
@@ -324,8 +325,13 @@ Original text owed
 - Source: Duns Scotus, Ordinatio, III, supplement, distinction 37, sole question, pp. 378–80, Allan B. Wolter translation, linked anthology
 - No counterpart · **no-counterpart** · not read by a second reader — Ordinatio III d. 37 (Vivès text): not all precepts of the second table belong to the law of nature strictly speaking; the first two of the first table do; the third is doubtful; all belong to it speaking broadly, as highly consonant with the first practical principles known from their terms.
 
-Original text owed
+<span lang="lat">respice item quam nil ad nos ante acta vetustas
+temporis aeterni fuerit, quam nascimur ante.
+hoc igitur speculum nobis natura futuri
+temporis exponit post mortem denique nostram.
+numquid ibi horribile apparet, num triste videtur
+quicquam, non omni somno securius exstat?</span>
 
 - `s-roman-lucretius-prenatal-mirror` · independent line `s-greek-epicurus-death-sensation` · [roman/epicurean](../by-system/roman.md)
-- Source: Lucretius, De rerum natura, III.972–977, William Ellery Leonard, 1916, English translation
+- Source: Lucretius, De rerum natura, III.972–977, The Latin Library, T. Lucreti Cari De rerum natura liber tertius (public domain)
 - No counterpart · **no-counterpart** · not read by a second reader — De rerum natura III.972–977, the pre-birth past held up as a mirror of the future after our deaths.
