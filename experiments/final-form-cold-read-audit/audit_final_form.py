@@ -62,6 +62,10 @@ THREE_DOORS_AND_CONVERGENCE_PATHS = (
     "theories/becoming/daoli/WISDOM-KERNEL.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md",
     "theories/becoming/topics/HUMAN-AUDIT-GUIDE.md",
+    "theories/becoming/review/README.zh.md",
+    "theories/becoming/review/README.md",
+    "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.zh.md",
+    "theories/becoming/review/EXTERNAL-COLD-READ-INVITATION.md",
     "theories/becoming/topics/FINAL-FORM-CONVERGENCE.zh.md",
     "theories/becoming/topics/FINAL-FORM-CONVERGENCE.md",
 )
@@ -500,19 +504,23 @@ def audit_front_pages(root: Path = REPO_ROOT, receipts: dict[str, Any] | None = 
 
         prose = re.sub(r"\]\([^)]+\)", "]", text)
 
-        # 1. Stale 489 runtime unit tests or 677 sum
+        # 1. Stale runtime unit tests or sum (e.g. 489/490/493/500 or wrong total 677/678/681/688)
         _add_line_findings(
             findings,
             rel,
             prose,
-            re.compile(r"(?:489[^\n]{0,120}677|490[^\n]{0,120}677|\{\{runtime:tests\}\}[^\n]{0,120}677)"),
+            re.compile(
+                rf"(?:(?:489|490|493|500)\s*[`*]*[^\n]{{0,120}}(?:677|678|681|688)|"
+                rf"\{{\{{runtime:tests\}}\}}[^\n]{{0,120}}(?:677|678|681|688)|"
+                rf"{unit_n}\s*[`*]*[^\n]{{0,120}}(?:677|678|681|688))"
+            ),
             finding_id_prefix=f"RT-{Path(rel).name}",
             severity="HIGH",
             category="runtime_test_count",
             expected_from_receipt=f"{unit_n} core unit + {e2e_n} E2E = {total_rt} tests under -O",
             suggested_fix=(
                 f"Update hardcoded runtime test counts to `{unit_n}` core unit + `{e2e_n}` E2E = `{total_rt}` "
-                f"(and in templates `_process/navigation/README-*.md`, fix `= 677` to `= {total_rt}`)."
+                f"(and in templates `_process/navigation/README-*.md`, fix stale total to `{total_rt}`)."
             ),
         )
 
@@ -536,17 +544,17 @@ def audit_front_pages(root: Path = REPO_ROOT, receipts: dict[str, Any] | None = 
                 ),
             )
 
-        # 3. Post-MW1 816 vs 819 registered results
+        # 3. Stale registered result counts (816 / 819 / 824 vs live)
         _add_line_findings(
             findings,
             rel,
             prose,
-            re.compile(r"(?:816\s*results\s*register|816\s*条结果登记)"),
+            re.compile(r"(?:816|819|824)\s*(?:results\s*register|条结果登记)"),
             finding_id_prefix=f"MW1-{Path(rel).name}",
             severity="MEDIUM",
             category="post_mw1_record_count",
             expected_from_receipt=f"{reg_n} registered results ({rec['checked']} recorded-checked)",
-            suggested_fix=f"Update `816` to `{reg_n}` (`{rec['checked']}` `recorded-checked`) post-MW1.",
+            suggested_fix=f"Update stale result count to `{reg_n}` (`{rec['checked']}` `recorded-checked`).",
         )
 
         # 4. Stale 158 vs 164+ active experiments directories
@@ -766,7 +774,7 @@ def render_hc1_sync_notes(receipts: dict[str, Any], findings: list[Discrepancy])
         "",
         "## Summary of Verified Live Ground Truth",
         "",
-        f"- **Alignment Guard Runtime tests:** **`{rt['unit_tests']}`** core unit (`tests/test_*.py`) + **`{rt['e2e_tests']}`** E2E (`tests/e2e_prc/test_*.py`) = **`{rt['total_tests']}`** total `-O` tests (`490 + 188 = 678`, NOT `489` and NOT `677`).",
+        f"- **Alignment Guard Runtime tests:** **`{rt['unit_tests']}`** core unit (`tests/test_*.py`) + **`{rt['e2e_tests']}`** E2E (`tests/e2e_prc/test_*.py`) = **`{rt['total_tests']}`** total `-O` tests (must reconcile `{rt['unit_tests']} + {rt['e2e_tests']} = {rt['total_tests']}`, never stale `489/490/493/500` or `677/681/688`).",
         f"- **`P1.1` `oracle_known_quirk`:** `matrix.json` `P1.1.status == \"{mat['p1_1_status']}\"` — `{mat['p1_1_honest_boundary']}`",
         f"- **Post-`MW1` Canonical Records:** **`{rec['registered']}`** registered results (`{rec['checked']}` `recorded-checked`), **`{receipts['atlas']['dynamics']}`** atlas dynamics, **`{receipts['atlas']['crosswalk']:,}`** crosswalk readings.",
         f"- **Active `experiments/` subdirectories:** **`{exp['active_dirs']}`** (matching `experiments/README.md`, excluding `history/`).",

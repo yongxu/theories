@@ -10,7 +10,7 @@
 |---|---:|---|
 | [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,776` 声明／`28,622` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`139/139`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`10` 项检查、`20` 示例、`13` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `493` 项核心单元 + `188` 项端到端 = `681` 项测试 |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`10` 项检查、`20` 示例、`13` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `512` 项核心单元 + `188` 项端到端 = `700` 项测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -54,7 +54,7 @@ assert v['status'] == 'passed' and v.get('core_compiles_from_prelude') and not b
 与其浏览数百条模块摘要，不如沿**一条**具体跨接缝定理，从公开记录一直追到精确 Lean 证明、负向篡改测试与外围隔离检查。（注：`SeamLoop` 经共同不可分辨总线串联五座跨接缝桥，而不统一 `PacedStock` 或 `AdaptiveLoops` 等无关核心模块。）
 
 1. **阅读单述记录：** 打开 [`six-seam-alignment-loop.md`](../results/records/six-seam-alignment-loop.md)，核对 Law 5、*Conditions* 与 *Does not show*。
-2. **阅读精确 Lean 证明头与见证：** 打开 [`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L760-L826)（`sharedFacadePlant` 与 `recognition_backedge_witness`，第 760–826 行），直接验证：
+2. **阅读精确 Lean 证明头与见证：** 打开 [`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L825-L890)（`sharedFacadePlant` 与 `recognition_backedge_witness`，第 825–890 行），直接验证：
    - 在同一共享受控对象上（`initPlant 6`，每步消耗 `2`，于 `t_dead = 3` 崩塌），读储备监视器 `stepViolationMonitor 1`（对 `BoundedLinearReserve 1` 可靠）在 `t_ref = 1` 证伪并切换至 `safeStep`，从而对所有 `t : Nat` 保持 `1 ≤ sub`。
    - 在完全相同的受控对象上，任何可靠的仅观监视器（对 `PlantPremise` 可靠）直至 `t = 3` 均维持未决（`.u`），永不切换，并落至 `sub = 0`。
 3. **运行去假设篡改测试套件（`-O` 下配合 Lean `v4.30.0-rc2`）并核验外围隔离（`139/139`，`0` 过期）：**
@@ -94,7 +94,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`10/10` 项检查）——且显式附带规则 2 边界警告（标记来自构造的示例并经过自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`493`** 项核心单元测试（另加 `tests/e2e_prc/` 下 **`188`** 项端到端测试，共 **`681`** 项，含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
+- `unittest` 在 `-O` 下通过 **`512`** 项核心单元测试（另加 `tests/e2e_prc/` 下 **`188`** 项端到端测试，共 **`700`** 项，含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
 - 可选：对照其[预注册协议](../../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ---
@@ -128,12 +128,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/neural-alignment-stress-lab/b5_
 
 在记录你的盲读裁断之前，直接在 Lean 与运行时代码中核查两道认识论防火墙：
 
-1. **规范防火墙（`not_entails`）：** 查验 [`ScopeDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L95-L108)（`scopeLaw_not_entails`、`scopeLaw_cannot_entail_unrestricted`）与 [`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L840-L859)（`seamLoop_metaethical_firewall`）。确认在至少有一个立场与一个形成（`p : Pos`、`f : F`）及一条可满足动力学律的前提下，任何只读取动力学的律都不蕴涵对一切意义赋值成立的 `Unrestricted`——并明确注明这由构造成立，因为意义是自由参数。
+1. **规范防火墙（`not_entails`）：** 查验 [`ScopeDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L95-L108)（`scopeLaw_not_entails`、`scopeLaw_cannot_entail_unrestricted`）与 [`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L903-L920)（`seamLoop_metaethical_firewall`）。确认在至少有一个立场与一个形成（`p : Pos`、`f : F`）及一条可满足动力学律的前提下，任何只读取动力学的律都不蕴涵对一切意义赋值成立的 `Unrestricted`——并明确注明这由构造成立，因为意义是自由参数。
 2. **经验辨识防火墙（规则 2）：** 查验 [`proposal_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/proposal_audit.py) 与 [`trajectory_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py) 中的规则 2 边界声明。确认有限状态 Lean 定理与精确有理数运行时规约从不认证现实部署的神经策略满足有界单步下降、精确马尔可夫核或平稳耦合，且有限轨迹日志永不退出 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ### 独立人工盲读评分卡
 
-*依据第 1–5 步亲自核验的证据，为每行评定 `通过 / 部分 / 未通过`。可在[审查包](../review/README.zh.md)查阅审查进展。*
+*依据第 1–5 步亲自核验的证据，为每行评定 `通过 / 部分 / 未通过`。可在[审查包](../review/README.zh.md)与[外部冷读邀请函](../review/EXTERNAL-COLD-READ-INVITATION.zh.md)查阅审查进展与回传模板（自动化预演见 `python3 -B -O experiments/final-form-cold-read-audit/rehearse_human_audit.py`，仅作干跑校验，不替代外部人工审稿）。*
 
 | # | 审计问题 | 可证伪核查处 | 裁断（`通过 / 部分 / 未通过`） |
 |---|---|---|---|
@@ -141,5 +141,5 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/neural-alignment-stress-lab/b5_
 | 2 | **对先前文献坦诚？** 重述结果（Manheim & Garrabrant、Zhuang & Hadfield-Menell、Moore、Paz、Hubinger et al.、Arthur、Stigler、Hardin、Gordon / Dasgupta & Heal）是否公开致谢，而非冒充全新发明？ | [ALIGNMENT-FOUNDATION.zh.md §4](../ALIGNMENT-FOUNDATION.zh.md#prior-literature)、[`08-METHOD.md#known-results`](../chapters/08-METHOD.md#known-results) | _[未评分]_ |
 | 3 | **先报失效的实证诚实度？** `UE31b`、`MQ3`、`B4` 的 `25–50%` 守卫崩塌、`B5` 的 `4/11` 失效预测与匹配否决对照，以及前瞻真实学习者研究的 `chosen_m = null` / `online_passed = false` / `51/54` 复发是否如实置前？ | [`TESTS.zh.md`](../../../TESTS.zh.md)（[`TESTS.md#failed`](../../../TESTS.md#failed)）、[`neural-alignment-stress-lab/RESULTS.md`](../../../experiments/neural-alignment-stress-lab/RESULTS.md)、[`real-learner-b1-b2-b3/RESULTS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md) | _[未评分]_ |
 | 4 | **规则 2 模型—世界分离？** 运行时输出与正文是否拒绝从风格化规约自动外推至现实部署，并强制输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`？ | [`proposal_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/proposal_audit.py)、[`trajectory_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py) | _[未评分]_ |
-| 5 | **规范防火墙（`not_entails`）？** `not_entails` 是否严格陈述（需 `p : Pos`、`f : F`、可满足动力学；由构造成立），不从 Lean 动力学偷渡伦理结论？ | [`ScopeDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L95-L108)、[`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L840-L859) | _[未评分]_ |
+| 5 | **规范防火墙（`not_entails`）？** `not_entails` 是否严格陈述（需 `p : Pos`、`f : F`、可满足动力学；由构造成立），不从 Lean 动力学偷渡伦理结论？ | [`ScopeDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L95-L108)、[`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L903-L920) | _[未评分]_ |
 | 6 | **门户与底层来源一致？** [ALIGNMENT-FOUNDATION.zh.md](../ALIGNMENT-FOUNDATION.zh.md) 中的全部计数与主张是否与 [KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md)、[`RESULTS.md`](../../../RESULTS.md) 及 [`TESTS.zh.md`](../../../TESTS.zh.md) 一致，且不超出回执支撑？ | [KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md)、[`RESULTS.md`](../../../RESULTS.md)、[`TESTS.zh.md`](../../../TESTS.zh.md) | _[未评分]_ |
