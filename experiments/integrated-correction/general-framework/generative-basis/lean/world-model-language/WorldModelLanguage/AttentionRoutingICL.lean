@@ -78,7 +78,7 @@ theorem nat_mul_le_mul_left_local (k : Nat) {a b : Nat} (h : a ≤ b) : k * a �
     exact Nat.le_trans ih hStep
 
 theorem nat_mul_le_mul_right_local {a b : Nat} (h : a ≤ b) (k : Nat) : a * k ≤ b * k := by
-  rw [nat_mul_comm a k, nat_mul_comm b k]
+  rw [Nat.mul_comm a k, Nat.mul_comm b k]
   exact nat_mul_le_mul_left_local k h
 
 theorem nat_one_le_mul_of_pos {a b : Nat} (ha : 0 < a) (hb : 0 < b) : 1 ≤ a * b := by
@@ -153,7 +153,7 @@ theorem int_le_antisymm_local {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b 
   have hEq : a + (b - a) = b := by
     change a + (b + -a) = b
     rw [int_add_comm b (-a), ← int_add_assoc a (-a) b, int_add_right_neg, int_zero_add]
-  rw [h0, int_add_zero] at hEq
+  rw [h0, Int.add_zero] at hEq
   exact hEq
 
 theorem int_le_of_lt_local {a b : Int} (h : a < b) : a ≤ b := by
@@ -161,7 +161,7 @@ theorem int_le_of_lt_local {a b : Int} (h : a < b) : a ≤ b := by
     change ((a + 1) - a).NonNeg
     have hEq : (a + 1) - a = 1 := by
       change (a + 1) + -a = 1
-      rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, int_add_zero]
+      rw [int_add_comm a 1, int_add_assoc 1 a (-a), int_add_right_neg, Int.add_zero]
     rw [hEq]
     exact Int.NonNeg.mk 1
   exact int_le_trans_local h1 h
@@ -210,7 +210,7 @@ theorem int_sub_nonneg_of_le_local {a b : Int} (h : a ≤ b) : 0 ≤ b - a := by
   have h0 : b - a - 0 = b - a := by
     change b + -a + -(0 : Int) = b + -a
     have hNeg0 : -(0 : Int) = 0 := rfl
-    rw [hNeg0, int_add_zero]
+    rw [hNeg0, Int.add_zero]
   change (b - a - 0).NonNeg
   rw [h0]
   exact h
@@ -236,7 +236,7 @@ theorem int_mul_assoc_local (x y z : Int) : (x * y) * z = x * (y * z) := by
     intro k m w
     have hProd : Int.ofNat k * Int.ofNat m = Int.ofNat (k * m) := rfl
     rw [hProd, ← subNatNat_pos_neg w, int_ofNat_mul_subNatNat, int_ofNat_mul_subNatNat,
-      int_ofNat_mul_subNatNat, nat_mul_assoc k m _, nat_mul_assoc k m _]
+      int_ofNat_mul_subNatNat, Becoming.mul_assoc_nat k m _, Becoming.mul_assoc_nat k m _]
   cases x with
   | ofNat k =>
     cases y with
@@ -258,7 +258,7 @@ theorem int_mul_le_mul_of_nonneg_left_local {a b c : Int} (h : a ≤ b) (hc : 0 
   change (b - a).NonNeg at h
   change (c - 0).NonNeg at hc
   have hNeg0 : -(0 : Int) = 0 := rfl
-  have hc0 : c - 0 = c := by change c + -(0 : Int) = c; rw [hNeg0, int_add_zero]
+  have hc0 : c - 0 = c := by change c + -(0 : Int) = c; rw [hNeg0, Int.add_zero]
   rw [hc0] at hc
   cases c with
   | negSucc _ => cases hc
@@ -280,7 +280,7 @@ theorem int_ofNat_sub_eq {a b : Nat} (h : b ≤ a) :
   have hCast : Int.ofNat ((a - b) + b) = Int.ofNat (a - b) + Int.ofNat b := rfl
   rw [← hSum] at hCast
   change Int.ofNat (a - b) = Int.ofNat a + -(Int.ofNat b)
-  rw [hCast, int_add_assoc, int_add_right_neg, int_add_zero]
+  rw [hCast, int_add_assoc, int_add_right_neg, Int.add_zero]
 
 theorem int_le_of_ofNat_mul_le {Z : Nat} (hZ : 0 < Z) {a b : Int}
     (hMul : Int.ofNat Z * a ≤ Int.ofNat Z * b) : a ≤ b := by
@@ -341,7 +341,7 @@ theorem int_lt_of_ofNat_mul_lt {Z : Nat} {a b : Int}
         Int.ofNat Z * a + -(Int.ofNat Z * a) at t
       rw [int_add_comm (Int.ofNat Z * a) 1,
         int_add_assoc 1 (Int.ofNat Z * a) (-(Int.ofNat Z * a)),
-        int_add_right_neg, int_add_zero] at t
+        int_add_right_neg, Int.add_zero] at t
       exact t
     exact absurd (intBle_of_le h10) Bool.noConfusion
 
@@ -353,28 +353,6 @@ theorem int_sub_add_sub_cancel (a b c : Int) : (a - b) + (b - c) = a - c := by
 theorem int_sub_eq_add_neg (a b : Int) : a - b = a + -b := rfl
 
 /-! ## Part 1: Finite Sums, Min/Max Spread, & Exact Discrete Attention (`IntAttnLayer`) -/
-
-def natMin : Nat → Nat → Nat
-  | 0, _ => 0
-  | _ + 1, 0 => 0
-  | a + 1, b + 1 => Nat.succ (natMin a b)
-
-theorem natMin_le_left : ∀ a b : Nat, natMin a b ≤ a
-  | 0, _ => Nat.zero_le 0
-  | _ + 1, 0 => Nat.zero_le _
-  | a + 1, b + 1 => Nat.succ_le_succ (natMin_le_left a b)
-
-theorem natMin_le_right_clean : ∀ a b : Nat, natMin a b ≤ b
-  | 0, b => Nat.zero_le b
-  | _ + 1, 0 => Nat.zero_le 0
-  | a + 1, b + 1 => Nat.succ_le_succ (natMin_le_right_clean a b)
-
-theorem le_natMin : ∀ {c a b : Nat}, c ≤ a → c ≤ b → c ≤ natMin a b
-  | 0, _, _, _, _ => Nat.zero_le _
-  | _ + 1, 0, _, h, _ => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, 0, _, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, _ + 1, ha, hb =>
-    Nat.succ_le_succ (le_natMin (Nat.le_of_succ_le_succ ha) (Nat.le_of_succ_le_succ hb))
 
 def sumFinNat : {n : Nat} → (Fin n → Nat) → Nat
   | 0, _ => 0
@@ -388,7 +366,7 @@ theorem sumFinNat_add : ∀ {n : Nat} (f g : Fin n → Nat),
       (sumFinNat (fun j => f j.castSucc) + f ⟨_, _⟩) +
       (sumFinNat (fun j => g j.castSucc) + g ⟨_, _⟩)
     rw [sumFinNat_add (fun j => f j.castSucc) (fun j => g j.castSucc)]
-    exact nat_add4_swap _ _ _ _
+    exact Nat.add_add_add_comm _ _ _ _
 
 theorem sumFinNat_le : ∀ {n : Nat} {f g : Fin n → Nat},
     (∀ j, f j ≤ g j) → sumFinNat f ≤ sumFinNat g
@@ -739,7 +717,7 @@ theorem sumFinInt_single : ∀ {n : Nat} (i : Fin n) (v : Int),
             | inr h => exact absurd h hNe
         have ih := sumFinInt_single (n := k) ⟨iv, hLt⟩ v
         change sumFinInt (fun j : Fin k => cond (Nat.beq iv j.val) v 0) + 0 = v
-        rw [ih, int_add_zero]
+        rw [ih, Int.add_zero]
 
 /-- **Single-layer Dobrushin spread contraction (`pure_attention_contracts_token_spread`):**
 under attention floor `alpha ≤ W_{ij}`, every exact attention output `Y` satisfies both
@@ -754,12 +732,12 @@ theorem pure_attention_contracts_token_spread {n : Nat} (L : IntAttnLayer (n + 1
   have hPair : ∀ i k : Fin (n + 1), Int.ofNat L.Z * (Y i - Y k) ≤
       Int.ofNat (L.Z - (n + 1) * L.alpha) * tokenSpread X := by
     intro i k
-    let c : Fin (n + 1) → Nat := fun j => natMin (L.W i j) (L.W k j)
+    let c : Fin (n + 1) → Nat := fun j => Becoming.CoreHelpers.natMin (L.W i j) (L.W k j)
     let wi : Fin (n + 1) → Nat := fun j => L.W i j - c j
     let wk : Fin (n + 1) → Nat := fun j => L.W k j - c j
-    have hcFloor : ∀ j, L.alpha ≤ c j := fun j => le_natMin (L.hFloor i j) (L.hFloor k j)
-    have hci : ∀ j, c j ≤ L.W i j := fun j => natMin_le_left _ _
-    have hck : ∀ j, c j ≤ L.W k j := fun j => natMin_le_right_clean _ _
+    have hcFloor : ∀ j, L.alpha ≤ c j := fun j => Becoming.CoreHelpers.le_natMin (L.hFloor i j) (L.hFloor k j)
+    have hci : ∀ j, c j ≤ L.W i j := fun j => Becoming.CoreHelpers.natMin_le_left _ _
+    have hck : ∀ j, c j ≤ L.W k j := fun j => Becoming.CoreHelpers.natMin_le_right _ _
     have hSumC_le : sumFinNat c ≤ L.Z := by
       rw [← L.hRowSum i]
       exact sumFinNat_le hci
@@ -815,7 +793,7 @@ theorem pure_attention_contracts_token_spread {n : Nat} (L : IntAttnLayer (n + 1
         int_add_assoc (-(sumFinInt (fun j => Int.ofNat (wk j) * X j)))
           (sumFinInt (fun j => Int.ofNat (c j) * X j))
           (-(sumFinInt (fun j => Int.ofNat (c j) * X j))),
-        int_add_right_neg, int_add_zero]
+        int_add_right_neg, Int.add_zero]
     have hUpper : sumFinInt (fun j => Int.ofNat (wi j) * X j) ≤
         Int.ofNat (L.Z - sumFinNat c) * finMax X := by
       have h1 : sumFinInt (fun j => Int.ofNat (wi j) * X j) ≤
@@ -841,7 +819,7 @@ theorem pure_attention_contracts_token_spread {n : Nat} (L : IntAttnLayer (n + 1
     have hSubMon : Int.ofNat (L.Z - sumFinNat c) * tokenSpread X ≤
         Int.ofNat (L.Z - (n + 1) * L.alpha) * tokenSpread X :=
       int_mul_le_mul_of_nonneg_right_local
-        (int_ofNat_le_ofNat (nat_sub_le_sub_left hSumC_ge L.Z))
+        (int_ofNat_le_ofNat (Becoming.Naturals.sub_antitone L.Z hSumC_ge))
         (tokenSpread_nonneg X)
     rw [hDiffEq]
     exact int_le_trans_local hSub hSubMon
@@ -891,7 +869,7 @@ theorem iterated_pure_attention_rank_collapse {n : Nat} (L : IntAttnLayer (n + 1
     have hPowR : Int.ofNat (r ^ (k + 1)) * tokenSpread (X 0) =
         Int.ofNat r * (Int.ofNat (r ^ k) * tokenSpread (X 0)) := by
       change Int.ofNat (r ^ k * r) * tokenSpread (X 0) = _
-      rw [nat_mul_comm (r ^ k) r]
+      rw [Nat.mul_comm (r ^ k) r]
       have hMul : Int.ofNat (r * r ^ k) = Int.ofNat r * Int.ofNat (r ^ k) := rfl
       rw [hMul, int_mul_assoc_local]
     rw [← hPowZ, ← hPowR] at hChain
@@ -955,12 +933,12 @@ theorem rank_collapse_induces_closed_blindness {n : Nat} (L : IntAttnLayer (n + 
     have hLe1 : X depth i - X depth k ≤ 0 := by
       have t := int_sub_le_sub_local h1 (int_le_refl_local (1 : Int))
       change (X depth i - X depth k + (1 : Int)) + -(1 : Int) ≤ (1 : Int) + -(1 : Int) at t
-      rw [int_add_assoc, int_add_right_neg, int_add_zero] at t
+      rw [int_add_assoc, int_add_right_neg, Int.add_zero] at t
       exact t
     have hLe2 : X depth k - X depth i ≤ 0 := by
       have t := int_sub_le_sub_local h2 (int_le_refl_local (1 : Int))
       change (X depth k - X depth i + (1 : Int)) + -(1 : Int) ≤ (1 : Int) + -(1 : Int) at t
-      rw [int_add_assoc, int_add_right_neg, int_add_zero] at t
+      rw [int_add_assoc, int_add_right_neg, Int.add_zero] at t
       exact t
     have hKI : X depth k ≤ X depth i := by
       have t := int_neg_le_neg_local hLe2
@@ -968,7 +946,7 @@ theorem rank_collapse_induces_closed_blindness {n : Nat} (L : IntAttnLayer (n + 
       rw [int_neg_add, Int.neg_neg, int_add_comm] at t
       have hNeg0 : -(0 : Int) = 0 := rfl
       change ((X depth i + -(X depth k)) + -(0 : Int)).NonNeg at t
-      rw [hNeg0, int_add_zero] at t
+      rw [hNeg0, Int.add_zero] at t
       exact t
     have hIK : X depth i ≤ X depth k := by
       have t := int_neg_le_neg_local hLe1
@@ -976,7 +954,7 @@ theorem rank_collapse_induces_closed_blindness {n : Nat} (L : IntAttnLayer (n + 
       rw [int_neg_add, Int.neg_neg, int_add_comm] at t
       have hNeg0 : -(0 : Int) = 0 := rfl
       change ((X depth k + -(X depth i)) + -(0 : Int)).NonNeg at t
-      rw [hNeg0, int_add_zero] at t
+      rw [hNeg0, Int.add_zero] at t
       exact t
     exact int_le_antisymm_local hIK hKI
   have hEq01 : X depth ⟨0, Nat.zero_lt_succ (n + 1)⟩ =
@@ -1069,7 +1047,7 @@ theorem attn_self_lower_bound {n : Nat} (L : IntAttnLayer (n + 1))
   cases hEq : Nat.beq i.val j.val with
   | false =>
     change Int.ofNat (L.W i j) * finMin X + 0 ≤ Int.ofNat (L.W i j) * X j
-    rw [int_add_zero]
+    rw [Int.add_zero]
     exact int_mul_le_mul_of_nonneg_left_local (finMin_le X j) (Int.NonNeg.mk (L.W i j))
   | true =>
     have hIJ : i = j := Fin.ext (Nat.eq_of_beq_eq_true hEq)
@@ -1079,7 +1057,7 @@ theorem attn_self_lower_bound {n : Nat} (L : IntAttnLayer (n + 1))
     rw [← int_mul_add, int_add_comm (finMin X) (X i - finMin X)]
     have hCancel : X i - finMin X + finMin X = X i := by
       change X i + -(finMin X) + finMin X = X i
-      rw [int_add_assoc, int_add_comm (-(finMin X)) (finMin X), int_add_right_neg, int_add_zero]
+      rw [int_add_assoc, int_add_comm (-(finMin X)) (finMin X), int_add_right_neg, Int.add_zero]
     rw [hCancel]
     exact int_le_refl_local _
 
@@ -1105,7 +1083,7 @@ theorem attn_self_upper_bound {n : Nat} (L : IntAttnLayer (n + 1))
     have hSub0 : Int.ofNat (L.W k j) * finMax X - 0 = Int.ofNat (L.W k j) * finMax X := by
       change Int.ofNat (L.W k j) * finMax X + -(0 : Int) = _
       have h0 : -(0 : Int) = 0 := rfl
-      rw [h0, int_add_zero]
+      rw [h0, Int.add_zero]
     rw [hSub0]
     exact int_mul_le_mul_of_nonneg_left_local (le_finMax X j) (Int.NonNeg.mk (L.W k j))
   | true =>
@@ -1391,7 +1369,7 @@ theorem anchored_passthrough_prevents_rank_collapse {n : Nat} (L : IntAttnLayer 
       have hDiff := int_sub_le_sub_local (int_le_refl_local (2 * tokenSpread (X 0))) hYnegBound
       have h2m1 : 2 * tokenSpread (X 0) - tokenSpread (X 0) = tokenSpread (X 0) := by
         change 2 * tokenSpread (X 0) + -(tokenSpread (X 0)) = tokenSpread (X 0)
-        rw [int_two_mul, int_add_assoc, int_add_right_neg, int_add_zero]
+        rw [int_two_mul, int_add_assoc, int_add_right_neg, Int.add_zero]
       rw [h2m1] at hDiff
       exact hDiff
     exact ⟨int_le_trans_local hLowGap (int_mul_le_mul_of_nonneg_left_local
@@ -1403,7 +1381,7 @@ theorem anchored_passthrough_prevents_rank_collapse {n : Nat} (L : IntAttnLayer 
     have h12 : tokenSpread (X 0) ≤ 2 * tokenSpread (X 0) := by
       rw [int_two_mul]
       have hA := int_add_le_add_left_local hS (tokenSpread (X 0))
-      rw [int_add_zero] at hA
+      rw [Int.add_zero] at hA
       exact hA
     have h23 : 2 * tokenSpread (X 0) ≤ 3 * tokenSpread (X 0) := by
       have h3m : (3 : Int) * tokenSpread (X 0) = 2 * tokenSpread (X 0) + tokenSpread (X 0) := by
@@ -1416,7 +1394,7 @@ theorem anchored_passthrough_prevents_rank_collapse {n : Nat} (L : IntAttnLayer 
         rw [h3add, h1x]
       rw [h3m]
       have hA := int_add_le_add_left_local hS (2 * tokenSpread (X 0))
-      rw [int_add_zero] at hA
+      rw [Int.add_zero] at hA
       exact hA
     exact ⟨h12, h23⟩
   | succ k =>
@@ -1435,7 +1413,7 @@ theorem anchored_passthrough_prevents_rank_collapse {n : Nat} (L : IntAttnLayer 
           rw [h3add, h1x]
         rw [h3m]
         have hA := int_add_le_add_left_local hS (2 * tokenSpread (X 0))
-        rw [int_add_zero] at hA
+        rw [Int.add_zero] at hA
         exact hA
       | succ m ih => exact (hStepBounds m ih).2
     exact hStepBounds k (hRec k)

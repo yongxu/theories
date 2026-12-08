@@ -47,17 +47,9 @@ and normative selection of shared-substrate survival (`向〔生〕`).
 
 namespace WorldModelLanguage.IncentiveGroundedSignaling
 
+open WorldModelLanguage.MetaPolarity (int_nonneg_add int_le_refl int_le_trans int_le_antisymm)
+
 /-! ## §0. Constructive `0`-Axiom `Int` Order & `Fin`-Sum Helpers -/
-
-theorem nat_le_antisymm_local : ∀ {a b : Nat}, a ≤ b → b ≤ a → a = b
-  | 0, 0, _, _ => rfl
-  | _ + 1, 0, h, _ => absurd h (Nat.not_succ_le_zero _)
-  | 0, _ + 1, _, h => absurd h (Nat.not_succ_le_zero _)
-  | _ + 1, _ + 1, h1, h2 =>
-    congrArg Nat.succ (nat_le_antisymm_local (Nat.le_of_succ_le_succ h1) (Nat.le_of_succ_le_succ h2))
-
-theorem int_nonneg_add : ∀ {x y : Int}, x.NonNeg → y.NonNeg → (x + y).NonNeg
-  | Int.ofNat m, Int.ofNat n, _, _ => Int.NonNeg.mk (m + n)
 
 theorem int_neg_neg : ∀ x : Int, -(-x) = x
   | Int.ofNat 0 => rfl
@@ -68,49 +60,10 @@ theorem int_sub_self (a : Int) : a - a = 0 :=
   MetaPolarity.int_add_right_neg a
 
 theorem int_sub_zero (a : Int) : a - 0 = a :=
-  MetaPolarity.int_add_zero a
+  Int.add_zero a
 
 theorem int_zero_sub (a : Int) : 0 - a = -a :=
   MetaPolarity.int_zero_add (-a)
-
-theorem int_le_refl (x : Int) : x ≤ x := by
-  change (x - x).NonNeg
-  rw [int_sub_self]
-  exact Int.NonNeg.mk 0
-
-theorem int_le_trans {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
-  change (b - a).NonNeg at hab
-  change (c - b).NonNeg at hbc
-  change (c - a).NonNeg
-  have hAdd : (b - a) + (c - b) = c - a := by
-    change (b + -a) + (c + -b) = c + -a
-    rw [MetaPolarity.int_add_comm b (-a), MetaPolarity.int_add_assoc (-a) b (c + -b),
-      MetaPolarity.int_add_comm c (-b), ← MetaPolarity.int_add_assoc b (-b) c,
-      MetaPolarity.int_add_right_neg, MetaPolarity.int_zero_add, MetaPolarity.int_add_comm (-a) c]
-  rw [← hAdd]
-  exact int_nonneg_add hab hbc
-
-theorem int_le_antisymm {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
-  change (b - a).NonNeg at h1
-  change (a - b).NonNeg at h2
-  rw [MetaPolarity.int_sub_eq_subNatNat] at h1 h2
-  have hL1 := MetaPolarity.subNatNat_nonneg_to_le h1
-  have hL2 := MetaPolarity.subNatNat_nonneg_to_le h2
-  have hSumEq : MetaPolarity.intNeg b + MetaPolarity.intPos a =
-      MetaPolarity.intPos b + MetaPolarity.intNeg a :=
-    nat_le_antisymm_local hL1
-      (by rw [Nat.add_comm (MetaPolarity.intPos b) (MetaPolarity.intNeg a),
-              Nat.add_comm (MetaPolarity.intNeg b) (MetaPolarity.intPos a)]; exact hL2)
-  have h0 : b - a = 0 := by
-    rw [MetaPolarity.int_sub_eq_subNatNat, hSumEq, MetaPolarity.subNatNat_of_ge (Nat.le_refl _),
-      Nat.sub_self]
-    rfl
-  have hEq : a + (b - a) = b := by
-    change a + (b + -a) = b
-    rw [MetaPolarity.int_add_comm b (-a), ← MetaPolarity.int_add_assoc a (-a) b,
-      MetaPolarity.int_add_right_neg, MetaPolarity.int_zero_add]
-  rw [h0, MetaPolarity.int_add_zero] at hEq
-  exact hEq
 
 theorem int_lt_irrefl (a : Int) : ¬ a < a := by
   intro h
@@ -145,7 +98,7 @@ theorem int_lt_trans {a b c : Int} (hab : a < b) (hbc : b < c) : a < c := by
     change ((b + 1) - b).NonNeg
     have hEq : (b + 1) + -b = 1 := by
       rw [MetaPolarity.int_add_comm b 1, MetaPolarity.int_add_assoc 1 b (-b),
-        MetaPolarity.int_add_right_neg, MetaPolarity.int_add_zero]
+        MetaPolarity.int_add_right_neg, Int.add_zero]
     change ((b + 1) + -b).NonNeg
     rw [hEq]
     exact Int.NonNeg.mk 1
@@ -573,7 +526,7 @@ theorem bilateral_exchange_ir_eff_ic_deficit_wall (m : BilateralMechanism)
     have hShift : (-1 : Int) + 0 ≤ (-1 : Int) + (buyerVal false + m.buyerTransfer false false) :=
       int_add_le_add_left hBIR (-1)
     change (-1 : Int) + 0 ≤ (-1 : Int) + (1 + m.buyerTransfer false false) at hShift
-    have hL : (-1 : Int) + 0 = -1 := MetaPolarity.int_add_zero (-1)
+    have hL : (-1 : Int) + 0 = -1 := Int.add_zero (-1)
     have hR : (-1 : Int) + (1 + m.buyerTransfer false false) = m.buyerTransfer false false := by
       rw [← MetaPolarity.int_add_assoc]
       have hZ : (-1 : Int) + 1 = 0 := by decide
@@ -596,7 +549,7 @@ theorem bilateral_exchange_ir_eff_ic_deficit_wall (m : BilateralMechanism)
     have hShift : (2 : Int) + 0 ≤ (2 : Int) + (-sellerVal true + m.sellerTransfer true true) :=
       int_add_le_add_left hSIR 2
     change (2 : Int) + 0 ≤ (2 : Int) + (-2 + m.sellerTransfer true true) at hShift
-    have hL : (2 : Int) + 0 = 2 := MetaPolarity.int_add_zero 2
+    have hL : (2 : Int) + 0 = 2 := Int.add_zero 2
     have hR : (2 : Int) + (-2 + m.sellerTransfer true true) = m.sellerTransfer true true := by
       rw [← MetaPolarity.int_add_assoc]
       have hZ : (2 : Int) + -2 = 0 := by decide

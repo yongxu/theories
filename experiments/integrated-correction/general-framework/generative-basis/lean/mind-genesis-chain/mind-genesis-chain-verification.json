@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261207T113842.757936Z",
+  "utc": "20261208T105909.761770Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `MindGenesisChain` (`Row MG1`) across four zero-axiom Init-only L1 modules (`UnifiedGenesisFunctor`, `CrossLayerCompoundWalls`, `PersuasiveFramingWall`, `UnifiedBoundaryAndSynthesis`) plus root barrel (`MindGenesisChain.lean`). Formalizes subtractive five-stage unification (`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`) via composable `GenesisStage` / `StageLift` pullback morphisms (`stageLift_kernel_guarantees_projected_guard`, `stageLift_reach_violation_breaks_upper_kernel`, `stageLift_lifts_kernel_of_step_lift`), strict five-stage `ScopeLt` tower (`five_stage_chain_strict_scope_tower`), healthy-chain lifting (`unifiedChain_preserves_viability_and_lifts`), weakest-link seam collapse (`weakest_link_chain_collapse`), cross-layer compound theater defeat and cue-hijack cascade (`compound_scaling_hypocrisy_metacapture_defeats_local_guards`, `single_layer_patch_insufficient_against_compound_theater`, `pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff`, `cross_layer_joint_immunity_restores_viability`), and closes `ISW1`'s non-coercive framing gap (`truthful_framing_captures_bounded_receiver_under_airgap`, Walls F1-F3, `open_mirror_blocks_salience_capture_preserving_agency`, pairwise non-redundancy `framing_safeguards_pairwise_nonredundant`, and `receiver_refusal_or_zero_bandwidth_wall`), anchored to `finite_open_mirror_prefix_never_certifies_eternal_nonframing` (`验 ⊭`), `mind_genesis_chain_never_entails_unrestricted` (`独 ⊭`), and `mindGenesisChainSynthesisWitness`. What is not proved / Limitations & failure walls (`Rule 2`): theorems hold inside discrete `Init`-only models and never establish empirical correspondence to real neural models, biological lineages, or human institutions; finite honest prefixes never certify against post-T framing switches (`验 ⊭`); genesis and open-mirror dynamics never entail `Becoming.Unrestricted` (`独 ⊭`); and receiver refusal or `budget = 0` bounds framing safeguards under non-sovereignty.",
   "source_paths": {
@@ -51,7 +51,7 @@
         "ProtoValenceGenesis.AnticipatoryPullback",
         "ProtoValenceGenesis.ValenceAlienationDuality"
       ],
-      "transitive_import_count": 865,
+      "transitive_import_count": 877,
       "total_env_constants": 177,
       "authored_theorem_count": 16,
       "authored_def_and_type_count": 92,
@@ -747,7 +747,7 @@
         "ScopeOrderFormation.EndogenousOrder",
         "ScopeOrderFormation.WideningAndFirewall"
       ],
-      "transitive_import_count": 867,
+      "transitive_import_count": 879,
       "total_env_constants": 60,
       "authored_theorem_count": 20,
       "authored_def_and_type_count": 27,
@@ -1063,7 +1063,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 761,
+      "transitive_import_count": 855,
       "total_env_constants": 278,
       "authored_theorem_count": 44,
       "authored_def_and_type_count": 161,
@@ -2330,7 +2330,7 @@
         "MindGenesisChain.PersuasiveFramingWall",
         "MindGenesisChain.UnifiedGenesisFunctor"
       ],
-      "transitive_import_count": 869,
+      "transitive_import_count": 881,
       "total_env_constants": 49,
       "authored_theorem_count": 16,
       "authored_def_and_type_count": 25,
@@ -2605,7 +2605,7 @@
         "MindGenesisChain.UnifiedBoundaryAndSynthesis",
         "MindGenesisChain.UnifiedGenesisFunctor"
       ],
-      "transitive_import_count": 870,
+      "transitive_import_count": 882,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,

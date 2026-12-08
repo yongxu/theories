@@ -343,6 +343,195 @@ example : ∀ (K : ℕ) (cert : (ℕ → ℕ) → Prop), Closed (rankPrefixAgree
        (∀ f, cert f → UniformlyFiniteDim K f)) :=
   @LorentzianSpacetimeGravity.mogni_wall3_finite_rank_prefix_wall
 
+/-! LorentzianSpacetimeGravity.PalatiniVariation -/
+
+example : ∀ {n : Type*} [Fintype n] [DecidableEq n]
+    (M : ℝ → Matrix n n ℝ) (M' : Matrix n n ℝ) (t₀ : ℝ)
+    (_ : ∀ i j : n, HasDerivAt (fun t => M t i j) (M' i j) t₀),
+    HasDerivAt (fun t => (M t).det) ((Matrix.adjugate (M t₀) * M').trace) t₀ :=
+  @LorentzianSpacetimeGravity.det_curve_hasDerivAt
+
+example : ∀ {n : Type*} [Fintype n] [DecidableEq n]
+    (g gInv dg : Matrix n n ℝ) (_ : gInv * g = 1),
+    HasDerivAt (fun eps : ℝ => (g + eps • dg).det) (g.det * (gInv * dg).trace) 0 :=
+  @LorentzianSpacetimeGravity.jacobi_det_directional_hasDerivAt
+
+example : ∀ (g gInv dg : SpacetimeTensor)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0),
+    deriv (fun eps : ℝ => (g + eps • dg).det) 0 = g.det * (gInv * dg).trace :=
+  @LorentzianSpacetimeGravity.jacobi_det4_directional_deriv
+
+example : ∀ {n : Type*} [Fintype n] [DecidableEq n]
+    (M : ℝ → Matrix n n ℝ) (M' : Matrix n n ℝ) (t₀ : ℝ)
+    (_ : (M t₀).det ≠ 0)
+    (_ : ∀ i j : n, HasDerivAt (fun t => M t i j) (M' i j) t₀)
+    (i j : n),
+    HasDerivAt (fun t => (M t)⁻¹ i j) (-((M t₀)⁻¹ * M' * (M t₀)⁻¹) i j) t₀ :=
+  @LorentzianSpacetimeGravity.nonsing_inv_curve_hasDerivAt
+
+example : ∀ (g gInv dg : SpacetimeTensor)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0)
+    (_ : g.det < 0),
+    HasDerivAt (fun eps : ℝ => Real.sqrt (-(g + eps • dg).det))
+      ((1 / 2 : ℝ) * Real.sqrt (-g.det) * (gInv * dg).trace) 0 :=
+  @LorentzianSpacetimeGravity.sqrt_neg_det_directional_hasDerivAt
+
+example : ∀ (g gInv dg R_conn : SpacetimeTensor)
+    (_ : ∀ μ ν : Fin 4, g μ ν = g ν μ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0)
+    (_ : g.det < 0),
+    HasDerivAt (fun eps : ℝ => palatiniEHDensity (g + eps • dg) R_conn)
+      (-(Real.sqrt (-g.det) *
+        ∑ α : Fin 4, ∑ β : Fin 4,
+          (gInv * (R_conn - ((1 / 2 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, gInv a b * R_conn a b) • g) * gInv) α β *
+            dg α β)) 0 :=
+  @LorentzianSpacetimeGravity.palatiniEHDensity_metric_hasDerivAt
+
+example : ∀ (G : ℝ) (matterDensity : SpacetimeTensor → ℝ)
+    (g gInv dg R_conn T_stress : SpacetimeTensor)
+    (_ : G ≠ 0)
+    (_ : ∀ μ ν : Fin 4, g μ ν = g ν μ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0)
+    (_ : g.det < 0)
+    (_ : ∀ μ ν : Fin 4, dg μ ν = dg ν μ)
+    (_ : HasHilbertStressEnergy g gInv T_stress matterDensity),
+    HasDerivAt (fun eps : ℝ => palatiniTotalDensity G matterDensity (g + eps • dg) R_conn)
+      (-(1 / (16 * Real.pi * G)) * Real.sqrt (-g.det) *
+        ∑ α : Fin 4, ∑ β : Fin 4,
+          (gInv * (R_conn - ((1 / 2 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, gInv a b * R_conn a b) • g -
+            (8 * Real.pi * G) • T_stress) * gInv) α β * dg α β) 0 :=
+  @LorentzianSpacetimeGravity.palatiniTotalDensity_metric_hasDerivAt
+
+example : ∀ (G : ℝ) (matterDensity : SpacetimeTensor → ℝ)
+    (g gInv R_conn T_stress : SpacetimeTensor)
+    (_ : G ≠ 0)
+    (_ : ∀ μ ν : Fin 4, g μ ν = g ν μ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0)
+    (_ : g.det < 0)
+    (_ : HasHilbertStressEnergy g gInv T_stress matterDensity)
+    (_ : ∀ dg : SpacetimeTensor, (∀ μ ν : Fin 4, dg μ ν = dg ν μ) →
+      deriv (fun eps : ℝ => palatiniTotalDensity G matterDensity (g + eps • dg) R_conn) 0 = 0),
+    let E := R_conn - ((1 / 2 : ℝ) * ∑ a : Fin 4, ∑ b : Fin 4, gInv a b * R_conn a b) • g -
+      (8 * Real.pi * G) • T_stress
+    ∀ μ ν : Fin 4, E μ ν + E ν μ = 0 :=
+  @LorentzianSpacetimeGravity.palatini_metric_stationarity_derives_symmetrized_einstein
+
+example : ∀ (G : ℝ) (matterDensity : SpacetimeTensor → ℝ)
+    (g gInv R_conn T_stress : SpacetimeTensor)
+    (_ : G ≠ 0)
+    (_ : ∀ μ ν : Fin 4, g μ ν = g ν μ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv lam sig * g sig rho) = if lam = rho then 1 else 0)
+    (_ : g.det < 0)
+    (_ : ∀ μ ν : Fin 4, R_conn μ ν = R_conn ν μ)
+    (_ : ∀ μ ν : Fin 4, T_stress μ ν = T_stress ν μ)
+    (_ : HasHilbertStressEnergy g gInv T_stress matterDensity)
+    (_ : ∀ dg : SpacetimeTensor, (∀ μ ν : Fin 4, dg μ ν = dg ν μ) →
+      deriv (fun eps : ℝ => palatiniTotalDensity G matterDensity (g + eps • dg) R_conn) 0 = 0)
+    (μ ν : Fin 4),
+    R_conn μ ν - (1 / 2 : ℝ) * (∑ a : Fin 4, ∑ b : Fin 4, gInv a b * R_conn a b) * g μ ν =
+      (8 * Real.pi * G) * T_stress μ ν :=
+  @LorentzianSpacetimeGravity.palatini_metric_stationarity_derives_hVar
+
+example : ∀ (Gamma dGamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ) (x : Fin 4 → ℝ)
+    (_ : ∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), Gamma y rho μ ν = Gamma y rho ν μ)
+    (_ : ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => Gamma (Function.update x α t) rho μ ν) (x α))
+    (_ : ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => dGamma (Function.update x α t) rho μ ν) (x α))
+    (μ ν : Fin 4),
+    HasDerivAt
+      (fun eps : ℝ => connRicci4 (fun y r a b => Gamma y r a b + eps * dGamma y r a b) x μ ν)
+      (∑ rho : Fin 4,
+        (connCovDeriv12 Gamma dGamma x rho rho ν μ -
+          connCovDeriv12 Gamma dGamma x ν rho rho μ)) 0 :=
+  @LorentzianSpacetimeGravity.palatini_ricci_variation_hasDerivAt
+
+example : ∀ (g gInv : MetricField4) (x : Fin 4 → ℝ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv x lam sig * g x sig rho) = if lam = rho then 1 else 0)
+    (_ : (g x).det < 0)
+    (α : Fin 4)
+    (_ : ∀ μ ν : Fin 4, DifferentiableAt ℝ (fun t => g (Function.update x α t) μ ν) (x α))
+    (μ ν : Fin 4),
+    HasDerivAt (fun t => palatiniMetricDensity g (Function.update x α t) μ ν)
+      (Real.sqrt (-(g x).det) *
+        ((1 / 2 : ℝ) * (gInv x * Matrix.of (metricPartial4 g α · · x)).trace * gInv x μ ν -
+          (gInv x * Matrix.of (metricPartial4 g α · · x) * gInv x) μ ν)) (x α) :=
+  @LorentzianSpacetimeGravity.palatiniMetricDensity_coordDeriv
+
+example : ∀ (P : (Fin 4 → ℝ) → SpacetimeTensor)
+    (Gamma dGamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ) (x : Fin 4 → ℝ)
+    (_ : ∀ (y : Fin 4 → ℝ) (μ ν : Fin 4), P y μ ν = P y ν μ)
+    (_ : ∀ α μ ν : Fin 4, DifferentiableAt ℝ (fun t => P (Function.update x α t) μ ν) (x α))
+    (_ : ∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), Gamma y rho μ ν = Gamma y rho ν μ)
+    (_ : ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => Gamma (Function.update x α t) rho μ ν) (x α))
+    (_ : ∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), dGamma y rho μ ν = dGamma y rho ν μ)
+    (_ : ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => dGamma (Function.update x α t) rho μ ν) (x α)),
+    HasDerivAt
+      (fun eps : ℝ => ∑ μ : Fin 4, ∑ ν : Fin 4,
+        P x μ ν * connRicci4 (fun y r a b => Gamma y r a b + eps * dGamma y r a b) x μ ν)
+      (palatiniConnDivergence P dGamma x -
+        ∑ rho : Fin 4, ∑ μ : Fin 4, ∑ ν : Fin 4,
+          palatiniConnELResidual P Gamma x rho μ ν * dGamma x rho μ ν) 0 :=
+  @LorentzianSpacetimeGravity.palatini_conn_variation_ibp
+
+example : ∀ (g gInv : MetricField4) (Gamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ) (x : Fin 4 → ℝ)
+    (_ : ∀ (y : Fin 4 → ℝ) (μ ν : Fin 4), g y μ ν = g y ν μ)
+    (_ : ∀ lam rho : Fin 4, (∑ sig : Fin 4, gInv x lam sig * g x sig rho) = if lam = rho then 1 else 0)
+    (_ : (g x).det < 0)
+    (_ : ∀ α μ ν : Fin 4, DifferentiableAt ℝ (fun t => g (Function.update x α t) μ ν) (x α))
+    (_ : ∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), Gamma y rho μ ν = Gamma y rho ν μ)
+    (_ : ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => Gamma (Function.update x α t) rho μ ν) (x α))
+    (_ : ∀ dGamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ,
+      (∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), dGamma y rho μ ν = dGamma y rho ν μ) →
+      (∀ α rho μ ν : Fin 4,
+        DifferentiableAt ℝ (fun t => dGamma (Function.update x α t) rho μ ν) (x α)) →
+      palatiniConnDivergence (palatiniMetricDensity g) dGamma x = 0 →
+      deriv (fun eps : ℝ =>
+        palatiniEHDensity (g x)
+          (Matrix.of (connRicci4 (fun y r a b => Gamma y r a b + eps * dGamma y r a b) x))) 0 = 0),
+    (∀ lam μ ν : Fin 4,
+      palatiniMetricityResidual (g x) (Gamma x)
+        (fun a => Matrix.of (metricPartial4 g a · · x)) lam μ ν = 0) ∧
+    (∀ lam μ ν : Fin 4, Gamma x lam μ ν = christoffel4 g gInv x lam μ ν) :=
+  @LorentzianSpacetimeGravity.palatini_conn_stationarity_derives_metricity
+
+example : ∀ (g gInv : MetricField4) (Gamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ)
+    (T_stress : (Fin 4 → ℝ) → SpacetimeTensor) (matterDensity : SpacetimeTensor → ℝ) (G : ℝ)
+    (_ : G ≠ 0)
+    (_ : ∀ (y : Fin 4 → ℝ) (μ ν : Fin 4), g y μ ν = g y ν μ)
+    (_ : ∀ (y : Fin 4 → ℝ) (lam rho : Fin 4),
+      (∑ sig : Fin 4, gInv y lam sig * g y sig rho) = if lam = rho then 1 else 0)
+    (_ : ∀ y : Fin 4 → ℝ, (g y).det < 0)
+    (_ : ∀ y : Fin 4 → ℝ, ∀ α μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => g (Function.update y α t) μ ν) (y α))
+    (_ : ∀ (y : Fin 4 → ℝ) (rho μ ν : Fin 4), Gamma y rho μ ν = Gamma y rho ν μ)
+    (_ : ∀ y : Fin 4 → ℝ, ∀ α rho μ ν : Fin 4,
+      DifferentiableAt ℝ (fun t => Gamma (Function.update y α t) rho μ ν) (y α))
+    (x : Fin 4 → ℝ)
+    (_ : ∀ μ ν : Fin 4, connRicci4 Gamma x μ ν = connRicci4 Gamma x ν μ)
+    (_ : ∀ μ ν : Fin 4, T_stress x μ ν = T_stress x ν μ)
+    (_ : HasHilbertStressEnergy (g x) (gInv x) (T_stress x) matterDensity)
+    (_ : ∀ dg : SpacetimeTensor, (∀ μ ν : Fin 4, dg μ ν = dg ν μ) →
+      deriv (fun eps : ℝ =>
+        palatiniTotalDensity G matterDensity (g x + eps • dg) (Matrix.of (connRicci4 Gamma x))) 0 = 0)
+    (_ : ∀ y : Fin 4 → ℝ, ∀ dGamma : (Fin 4 → ℝ) → Fin 4 → Fin 4 → Fin 4 → ℝ,
+      (∀ (z : Fin 4 → ℝ) (rho μ ν : Fin 4), dGamma z rho μ ν = dGamma z rho ν μ) →
+      (∀ α rho μ ν : Fin 4,
+        DifferentiableAt ℝ (fun t => dGamma (Function.update y α t) rho μ ν) (y α)) →
+      palatiniConnDivergence (palatiniMetricDensity g) dGamma y = 0 →
+      deriv (fun eps : ℝ =>
+        palatiniEHDensity (g y)
+          (Matrix.of (connRicci4 (fun z r a b => Gamma z r a b + eps * dGamma z r a b) y))) 0 = 0),
+    (∀ (y : Fin 4 → ℝ) (lam μ ν : Fin 4),
+      palatiniMetricityResidual (g y) (Gamma y)
+        (fun a => Matrix.of (metricPartial4 g a · · y)) lam μ ν = 0) ∧
+    (∀ (y : Fin 4 → ℝ) (lam μ ν : Fin 4), Gamma y lam μ ν = christoffel4 g gInv y lam μ ν) ∧
+    nonlinearEinstein4 g gInv x = (8 * Real.pi * G) • T_stress x :=
+  @LorentzianSpacetimeGravity.palatini_variational_bootstrap_derives_nonlinear_einstein
+
 /-! LorentzianSpacetimeGravity.FourDimAndSyntheticTCD -/
 
 example : ∀ {c_act : ℝ} (_ : 0 < c_act), 0 < criticalBetaKR c_act :=

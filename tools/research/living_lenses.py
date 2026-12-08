@@ -318,6 +318,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "EndogenousOrderEscape",
             "ScaleIrreducibility",
             "RemainingFormalClosures",
+            "ExchangeLawRepresentation",
             "LivingMindMap",
         ],
         "razor": {
@@ -418,7 +419,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "ApproxHSMIAndEffectiveQNEC",
             "DiscreteCausalSpacetime",
             "LorentzianSpacetimeGravity",
-            "ApproxHSMIAndFiniteCapacityQNEC",
+            "MultiObserverQRFGluing",
         ],
         "razor": {
             "native_predicament_en": "What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?",

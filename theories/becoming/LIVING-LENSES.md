@@ -4,7 +4,7 @@
 
 [Home](../../README.md) · [中文](LIVING-LENSES.zh.md) · [Formal Kernel](KERNEL.md) · [Start Here](topics/START-HERE.md) · [Terminology](../../TERMINOLOGY.md) · [Wisdom Kernel](daoli/WISDOM-KERNEL.md) · [Tests](../../TESTS.md) · [Direction](../../_process/DIRECTION.md)
 
-> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**138** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
+> **One generative tension, four irreducible mathematical pillars (the Warp), open situational toolboxes (the Weft), joined by one open common ground.** Generated directly by [`tools/research/living_lenses.py`](../../tools/research/living_lenses.py) scanning `periphery-manifest.json` (**139** active domains) and actual Lean `import` graphs—adding `+0` wrapper packages and keeping all sealed receipts intact.
 
 ## 1. Three Doors In (Enter From Your Question)
 
@@ -43,7 +43,7 @@ All older top-level lists converge cleanly onto one orthogonal coordinate system
 
 ## 4. The Weft: Open Situational Lenses & Irreducible Carrier Razor
 
-Current `periphery-manifest.json` count: **138** active domains (`spine=6` · `living-lens=122` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
+Current `periphery-manifest.json` count: **139** active domains (`spine=6` · `living-lens=123` across 6 open situational clusters · `transverse-bridge=6` · `archived-capstone=4` · `unmapped_yet=0`).
 
 Every top-level lens earns its seat via four non-negotiable cards (**Irreducible Carrier Razor**): *(1) Native Predicament · (2) Irreducible Carrier Structure beyond bare `Becoming.Kernel.*` · (3) Static Import-Verified Spine Pillars · (4) Divergence & Failure Walls (`TESTS.md`)*.
 
@@ -55,11 +55,11 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **4. Divergence & Failure Walls:** Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.
 - **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
-### Individuation, Living Recurrence & Genesis of Concern (`L-life-mind` · `20` domains: `11` 0-ax / `9` Mathlib)
+### Individuation, Living Recurrence & Genesis of Concern (`L-life-mind` · `21` domains: `12` 0-ax / `9` Mathlib)
 
 - **1. Native Predicament:** How do discrete boundaries (`物`) turn into self-maintaining life (`生`), proto-valence, compressed concern, and genuine shift from merely seeing losses to counting them—without stealing normative authority?
 - **2. Irreducible Carrier:** Autopoietic boundary screening (`Bdy`/`Interior`), split/merge carrier lineages (`OpenCarrierIdentity`), replicator thresholds, compression-spillover scaling de-generalization walls, and `FourWallEnvelope`.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:20, P2:19, P3:17, P4:16` (`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain`, `OpenCarrierEmergence` (+12 more; **20** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:21, P2:20, P3:17, P4:17` (`BipolarOpenTower`, `BipolarOpenTowerContinuous`, `EndogenousOrderEscape`, `EvolutionaryWay`, `ExchangeLawRepresentation`, `Item12ScopePhaseBoundary`, `LivingMindMap`, `MindGenesisChain` (+13 more; **21** total))
 - **4. Divergence & Failure Walls:** Flour-beetle life-stage refutation (`UE31b`) defeated our coarse 3-number summary (`0.83` vs `0.004`), and `CS1` proved scale capacity can shrink generalized care back into parasitic lookup.
 - **Entry Points:** [Chapter 8 Method](chapters/08-METHOD.md) · [Paper 25 (MG1)](../../papers/mind-genesis-chain-and-persuasive-framing/README.md) · [Paper 23 (OC1)](../../papers/seeing-to-counting-and-awakening/README.md)
 
@@ -75,7 +75,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 
 - **1. Native Predicament:** What survives renormalization coarse-graining, continuous quantum ontic constraints, C*-algebraic non-broadcasting, and curved Wasserstein transport where flat TV distance cannot distinguish states?
 - **2. Irreducible Carrier:** Continuous `[MeasurableSpace]`, complex Hilbert/C*-algebras, `W₁` & `MeanWidth` convex geometry, discrete gauge holonomy / holographic QEC cuts, and DV-to-minimax `θ`-interpolation.
-- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:25, P3:23, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `ApproxHSMIAndFiniteCapacityQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification` (+19 more; **27** total))
+- **3. Verified Spine Pillar Coverage (static imports):** `P1:25, P2:25, P3:23, P4:18` (`AlgebraicCancellation`, `ApproxHSMIAndEffectiveQNEC`, `CFP9AnalyticFrontiers`, `CFP9DiscreteGaugeGravity`, `CausalFlowPhysics`, `CausalSpaceProjection`, `CrossScaleUnification`, `DiscreteCausalSpacetime` (+19 more; **27** total))
 - **4. Divergence & Failure Walls:** Explicitly carries Mathlib analytic axioms (`propext`, `Classical.choice`, `Quot.sound`) outside L0 zero-axiom reach, and `ScaleRenormalization` / `CFP9` fail wherever RG flow loses Markov closure or gauge slicing hits Gribov horizons.
 - **Entry Points:** [Cross-Scale Unification](results/records/cross-scale-unification-windows-and-conditioning.md) · [Quantum Deep Foundations](results/records/quantum-deep-foundations-measure-pbr-highdim-microcausality.md) · [Infinite-Dim OperationalSpace](results/records/infinite-dimensional-operational-base-and-exergy-bridge.md)
 

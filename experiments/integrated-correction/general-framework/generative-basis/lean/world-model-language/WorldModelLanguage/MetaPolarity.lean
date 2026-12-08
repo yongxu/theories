@@ -1,4 +1,6 @@
 import Init
+import Becoming.Prelude
+import Becoming.CoreHelpers
 import Becoming.Kernel.Modal
 
 /-!
@@ -140,16 +142,8 @@ theorem Certificate.viable {S A : Type} {P : Process S A} {guard K : S → Prop}
 def Unrestricted (sig : Bool → Prop) : Prop :=
   ∀ b, sig b
 
-theorem nat_mul_comm (a : Nat) : ∀ b : Nat, a * b = b * a
-  | 0 => (Nat.zero_mul a).symm
-  | b + 1 => by change a * b + a = (b + 1) * a; rw [nat_mul_comm a b]; exact (Nat.succ_mul b a).symm
-
-theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
-  rw [nat_mul_comm (a + b) c, Nat.mul_add, nat_mul_comm c a, nat_mul_comm c b]
-
-theorem nat_mul_assoc (a b : Nat) : ∀ c : Nat, (a * b) * c = a * (b * c)
-  | 0 => rfl
-  | c + 1 => by change (a * b) * c + a * b = a * (b * c + b); rw [nat_mul_assoc a b c, Nat.mul_add]
+theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c :=
+  Becoming.add_mul_split a b c
 
 theorem nat_add_sub_cancel_left : ∀ n m : Nat, n + m - n = m
   | 0, m => by rw [Nat.zero_add, Nat.sub_zero]
@@ -172,30 +166,11 @@ theorem nat_le_of_add_le_add_left {a b c : Nat} (h : c + a ≤ c + b) : a ≤ b 
   rw [Nat.add_comm c a, Nat.add_comm c b] at h
   exact nat_le_of_add_le_add_right h
 
-theorem nat_add_left_cancel {a b : Nat} : ∀ {c : Nat}, c + a = c + b → a = b
-  | 0, h => by rw [Nat.zero_add, Nat.zero_add] at h; exact h
-  | _ + 1, h => by rw [Nat.succ_add, Nat.succ_add] at h; exact nat_add_left_cancel (Nat.succ.inj h)
-
-theorem nat_add_right_cancel {a b c : Nat} (h : a + c = b + c) : a = b :=
-  nat_add_left_cancel (by rw [Nat.add_comm c a, Nat.add_comm c b]; exact h)
-
-theorem nat_sub_le_sub_left : ∀ {a b : Nat}, a ≤ b → ∀ c : Nat, c - b ≤ c - a
-  | 0, b, _, c => Nat.sub_le c b
-  | a + 1, 0, h, _ => absurd h (Nat.not_succ_le_zero a)
-  | _ + 1, _ + 1, _, 0 => by rw [Nat.zero_sub, Nat.zero_sub]; exact Nat.le_refl 0
-  | a + 1, b + 1, h, c + 1 => by
-    rw [Nat.succ_sub_succ, Nat.succ_sub_succ]
-    exact nat_sub_le_sub_left (Nat.le_of_succ_le_succ h) c
-
 theorem nat_add_sub_add_right (a b : Nat) : ∀ c : Nat, (a + c) - (b + c) = a - b
   | 0 => rfl
   | c + 1 => by
     change ((a + c) + 1) - ((b + c) + 1) = a - b
     rw [Nat.succ_sub_succ]; exact nat_add_sub_add_right a b c
-
-theorem nat_add4_swap (a b c d : Nat) : (a + b) + (c + d) = (a + c) + (b + d) := by
-  rw [Nat.add_assoc a b (c + d), ← Nat.add_assoc b c d, Nat.add_comm b c,
-    Nat.add_assoc c b d, ← Nat.add_assoc a c (b + d)]
 
 /-- Computable integer halving (`⌊n / 2⌋`), `[]`-axiom clean. -/
 def div2 : Nat → Nat
@@ -250,7 +225,7 @@ theorem sub_le_add_sub_nat : ∀ x y z : Nat, x - z ≤ (x - y) + (y - z)
       cases Nat.le_total y z with
       | inl hyz =>
         rw [sub_eq_zero_of_le_nat hyz, Nat.add_zero]
-        exact nat_sub_le_sub_left hyz x
+        exact Becoming.Naturals.sub_antitone x hyz
       | inr hzy =>
         have hxz : z ≤ x := Nat.le_trans hzy hyx
         have hStep : (x - z) + z ≤ ((x - y) + (y - z)) + z := by
@@ -327,7 +302,7 @@ theorem subNatNat_eq_if_add_eq : ∀ {a b c d : Nat}, a + d = c + b →
     cases Nat.le_total b a with
     | inl hba =>
       obtain ⟨k, hk⟩ := Nat.le.dest hba
-      have hkd : k + d = c := nat_add_left_cancel (c := b) (by
+      have hkd : k + d = c := Becoming.Naturals.add_left_cancel (k := b) (by
         rw [← Nat.add_assoc, hk, h, Nat.add_comm c b])
       rw [← hk, ← hkd, subNatNat_of_ge (Nat.le_add_right b k),
         subNatNat_of_ge (Nat.le_add_left d k), nat_add_sub_cancel_left,
@@ -335,14 +310,14 @@ theorem subNatNat_eq_if_add_eq : ∀ {a b c d : Nat}, a + d = c + b →
     | inr hab =>
       cases Nat.eq_or_lt_of_le hab with
       | inl heq =>
-        have hcd : d = c := nat_add_left_cancel (c := a) (by rw [h, ← heq, Nat.add_comm c a])
+        have hcd : d = c := Becoming.Naturals.add_left_cancel (k := a) (by rw [h, ← heq, Nat.add_comm c a])
         rw [heq, hcd, subNatNat_of_ge (Nat.le_refl b), subNatNat_of_ge (Nat.le_refl c),
           Nat.sub_self, Nat.sub_self]
       | inr hlt =>
         obtain ⟨k, hk⟩ := Nat.le.dest hlt
         have hb : a + (k + 1) = b := by
           rw [← hk, Nat.succ_add, Nat.add_comm k 1, ← Nat.add_assoc]; exact Nat.succ_add a k
-        have hcd : c + (k + 1) = d := nat_add_left_cancel (c := a) (by
+        have hcd : c + (k + 1) = d := Becoming.Naturals.add_left_cancel (k := a) (by
           rw [← Nat.add_assoc, Nat.add_comm a c, Nat.add_assoc c a (k + 1), hb, h])
         rw [← hb, ← hcd, subNatNat_lt_succ a k, subNatNat_lt_succ c k]
 
@@ -374,9 +349,9 @@ theorem subNatNat_add (a b c d : Nat) :
         exact (subNatNat_lt_succ 0 (k + m + 1)).symm
       rw [h0]
       apply subNatNat_eq_if_add_eq
-      rw [Nat.zero_add, nat_add4_swap a (k + 1) c (m + 1)]
+      rw [Nat.zero_add, Nat.add_add_add_comm a (k + 1) c (m + 1)]
       apply congrArg ((a + c) + ·)
-      rw [nat_add4_swap k 1 m 1, ← Nat.add_assoc (k + m) 1 1]
+      rw [Nat.add_add_add_comm k 1 m 1, ← Nat.add_assoc (k + m) 1 1]
     | inr hdc =>
       obtain ⟨m, hm⟩ := Nat.le.dest hdc
       rw [← hm, subNatNat_of_ge (Nat.le_add_right d m), nat_add_sub_cancel_left]
@@ -411,7 +386,7 @@ theorem subNatNat_add (a b c d : Nat) :
         exact hg.symm
       rw [h0]
       apply subNatNat_eq_if_add_eq
-      rw [Nat.add_zero, Nat.add_comm (k + m) (b + d), nat_add4_swap b k d m]
+      rw [Nat.add_zero, Nat.add_comm (k + m) (b + d), Nat.add_add_add_comm b k d m]
 
 theorem subNatNat_neg (a b : Nat) : -Int.subNatNat a b = Int.subNatNat b a := by
   cases Nat.lt_or_ge a b with
@@ -444,9 +419,6 @@ theorem int_add_assoc (x y z : Int) : (x + y) + z = x + (y + z) := by
 theorem int_zero_add (x : Int) : 0 + x = x := by
   have h0 : (0 : Int) = Int.subNatNat 0 0 := rfl
   rw [← subNatNat_pos_neg x, h0, subNatNat_add, Nat.zero_add, Nat.zero_add, subNatNat_pos_neg]
-
-theorem int_add_zero (x : Int) : x + 0 = x := by
-  rw [int_add_comm, int_zero_add]
 
 theorem int_add_right_neg (x : Int) : x + (-x) = 0 := by
   rw [← subNatNat_pos_neg x, subNatNat_neg, subNatNat_add, Nat.add_comm (intNeg x) (intPos x)]
@@ -491,12 +463,12 @@ theorem int_two_mul (z : Int) : (2 : Int) * z = z + z := by
   | ofNat n =>
     change Int.ofNat (2 * n) = Int.ofNat (n + n)
     have h2 : 2 * n = n + n := by
-      rw [nat_mul_comm 2 n, Nat.mul_add n 1 1, Nat.mul_one]
+      rw [Nat.mul_comm 2 n, Nat.mul_add n 1 1, Nat.mul_one]
     rw [h2]
   | negSucc n =>
     change Int.negSucc (2 * (n + 1) - 1) = Int.negSucc (n + n + 1)
     have hM : 2 * (n + 1) = (n + n + 1) + 1 := by
-      rw [nat_mul_comm 2 (n + 1), Nat.mul_add (n + 1) 1 1, Nat.mul_one,
+      rw [Nat.mul_comm 2 (n + 1), Nat.mul_add (n + 1) 1 1, Nat.mul_one,
         ← Nat.add_assoc (n + 1) n 1, Nat.add_assoc n 1 n, Nat.add_comm 1 n, ← Nat.add_assoc n n 1]
     rw [hM]
     rfl
@@ -509,7 +481,7 @@ theorem int_mul_comm (x y : Int) : x * y = y * x := by
   cases x with
   | ofNat m =>
     cases y with
-    | ofNat n => exact congrArg Int.ofNat (nat_mul_comm m n)
+    | ofNat n => exact congrArg Int.ofNat (Nat.mul_comm m n)
     | negSucc n =>
       cases m with
       | zero =>
@@ -517,7 +489,7 @@ theorem int_mul_comm (x y : Int) : x * y = y * x := by
         rw [Nat.zero_mul, Nat.mul_zero]
       | succ m' =>
         change -(Int.ofNat ((m' + 1) * (n + 1))) = -(Int.ofNat ((n + 1) * (m' + 1)))
-        rw [nat_mul_comm (m' + 1) (n + 1)]
+        rw [Nat.mul_comm (m' + 1) (n + 1)]
   | negSucc m =>
     cases y with
     | ofNat n =>
@@ -527,10 +499,10 @@ theorem int_mul_comm (x y : Int) : x * y = y * x := by
         rw [Nat.mul_zero, Nat.zero_mul]
       | succ n' =>
         change -(Int.ofNat ((m + 1) * (n' + 1))) = -(Int.ofNat ((n' + 1) * (m + 1)))
-        rw [nat_mul_comm (m + 1) (n' + 1)]
+        rw [Nat.mul_comm (m + 1) (n' + 1)]
     | negSucc n =>
       change Int.ofNat ((m + 1) * (n + 1)) = Int.ofNat ((n + 1) * (m + 1))
-      rw [nat_mul_comm (m + 1) (n + 1)]
+      rw [Nat.mul_comm (m + 1) (n + 1)]
 
 theorem int_natAbs_mul (x y : Int) : (x * y).natAbs = x.natAbs * y.natAbs := by
   cases x with
@@ -668,6 +640,43 @@ theorem int_sub_eq_subNatNat (a b : Int) :
     congrArg (fun y => Int.subNatNat (intPos b) (intNeg b) + (-y)) (subNatNat_pos_neg a).symm
   rw [h1.trans h2, subNatNat_neg, subNatNat_add]
 
+theorem int_nonneg_add : ∀ {x y : Int}, x.NonNeg → y.NonNeg → (x + y).NonNeg
+  | Int.ofNat m, Int.ofNat n, _, _ => Int.NonNeg.mk (m + n)
+
+theorem int_le_refl (x : Int) : x ≤ x := by
+  change (x + -x).NonNeg
+  rw [int_add_right_neg]
+  exact Int.NonNeg.mk 0
+
+theorem int_le_trans {a b c : Int} (hab : a ≤ b) (hbc : b ≤ c) : a ≤ c := by
+  change (b - a).NonNeg at hab
+  change (c - b).NonNeg at hbc
+  change (c - a).NonNeg
+  have hAdd : (b - a) + (c - b) = c - a := by
+    change (b + -a) + (c + -b) = c + -a
+    rw [int_add_comm b (-a), int_add_assoc (-a) b (c + -b), int_add_comm c (-b),
+      ← int_add_assoc b (-b) c, int_add_right_neg, int_zero_add, int_add_comm (-a) c]
+  rw [← hAdd]
+  exact int_nonneg_add hab hbc
+
+theorem int_le_antisymm {a b : Int} (h1 : a ≤ b) (h2 : b ≤ a) : a = b := by
+  change (b - a).NonNeg at h1
+  change (a - b).NonNeg at h2
+  rw [int_sub_eq_subNatNat] at h1 h2
+  have hL1 := subNatNat_nonneg_to_le h1
+  have hL2 := subNatNat_nonneg_to_le h2
+  have hSumEq : intNeg b + intPos a = intPos b + intNeg a :=
+    Nat.le_antisymm hL1
+      (by rw [Nat.add_comm (intPos b) (intNeg a), Nat.add_comm (intNeg b) (intPos a)]; exact hL2)
+  have h0 : b - a = 0 := by
+    rw [int_sub_eq_subNatNat, hSumEq, subNatNat_of_ge (Nat.le_refl _), Nat.sub_self]
+    rfl
+  have hEq : a + (b - a) = b := by
+    change a + (b + -a) = b
+    rw [int_add_comm b (-a), ← int_add_assoc a (-a) b, int_add_right_neg, int_zero_add]
+  rw [h0, Int.add_zero] at hEq
+  exact hEq
+
 theorem intBle_of_le {a b : Int} (h : a ≤ b) : intBle a b = true := by
   change (b - a).NonNeg at h
   rw [int_sub_eq_subNatNat] at h
@@ -742,7 +751,7 @@ theorem intBle_neg_of_lt {a b : Int} (h : a < b) : intBle b a = false := by
           rw [Nat.zero_add, Nat.add_zero]
     have hE1 : (intNeg b + intPos (a + 1)) + (intNeg a + intPos b) =
         (intNeg b + intPos b) + (intPos (a + 1) + intNeg a) := by
-      rw [nat_add4_swap (intNeg b) (intPos (a + 1)) (intNeg a) (intPos b),
+      rw [Nat.add_add_add_comm (intNeg b) (intPos (a + 1)) (intNeg a) (intPos b),
         Nat.add_comm (intNeg b) (intNeg a), Nat.add_assoc (intNeg a) (intNeg b) _,
         Nat.add_comm (intNeg a) _,
         Nat.add_assoc (intNeg b) (intPos (a + 1) + intPos b) (intNeg a),
@@ -754,7 +763,7 @@ theorem intBle_neg_of_lt {a b : Int} (h : a < b) : intBle b a = false := by
     have hE2 : (intPos b + intNeg (a + 1)) + (intPos a + intNeg b) =
         (intNeg b + intPos b) + (intNeg (a + 1) + intPos a) := by
       rw [Nat.add_comm (intPos a) (intNeg b),
-        nat_add4_swap (intPos b) (intNeg (a + 1)) (intNeg b) (intPos a),
+        Nat.add_add_add_comm (intPos b) (intNeg (a + 1)) (intNeg b) (intPos a),
         Nat.add_comm (intPos b) (intNeg b)]
     rw [hE1, hE2, hA1] at hStep
     exact Nat.not_succ_le_self _ (nat_le_of_add_le_add_left hStep)
@@ -1097,7 +1106,7 @@ theorem weierstrass_pair {k m s : Nat} (hms : m + s ≤ k) :
       Nat.mul_add (s + r) m r, nat_add_mul s r m, nat_add_mul s r r]
     have hcomm : s * m + r * m + (s * r + r * r) =
         (m * r + s * r + r * r) + s * m := by
-      rw [nat_mul_comm r m, Nat.add_assoc (s * m) (m * r) (s * r + r * r),
+      rw [Nat.mul_comm r m, Nat.add_assoc (s * m) (m * r) (s * r + r * r),
         Nat.add_comm (s * m) (m * r + (s * r + r * r)), Nat.add_assoc (m * r) (s * r) (r * r)]
     rw [hcomm]
     exact Nat.le_add_right _ _
@@ -1116,19 +1125,19 @@ theorem weierstrass_list (k : Nat) :
     change natPow k (ms.length + 1) * (k - (m + listSum ms)) ≤ k * ((k - m) * prodCompl k ms)
     have hpow : natPow k (ms.length + 1) = natPow k ms.length * k := by
       change k * natPow k ms.length = natPow k ms.length * k
-      exact nat_mul_comm k (natPow k ms.length)
-    rw [hpow, nat_mul_assoc]
+      exact Nat.mul_comm k (natPow k ms.length)
+    rw [hpow, Becoming.mul_assoc_nat]
     have h1 : natPow k ms.length * (k * (k - (m + listSum ms))) ≤
         natPow k ms.length * ((k - m) * (k - listSum ms)) :=
       Nat.mul_le_mul_left _ hpair
     have h2 : natPow k ms.length * ((k - m) * (k - listSum ms)) =
         (k - m) * (natPow k ms.length * (k - listSum ms)) := by
-      rw [← nat_mul_assoc, nat_mul_comm (natPow k ms.length) (k - m), nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (natPow k ms.length) (k - m), Becoming.mul_assoc_nat]
     have h3 : (k - m) * (natPow k ms.length * (k - listSum ms)) ≤
         (k - m) * (k * prodCompl k ms) :=
       Nat.mul_le_mul_left _ ih
     have h4 : (k - m) * (k * prodCompl k ms) = k * ((k - m) * prodCompl k ms) := by
-      rw [← nat_mul_assoc, nat_mul_comm (k - m) k, nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (k - m) k, Becoming.mul_assoc_nat]
     exact Nat.le_trans h1
       (Eq.subst (motive := fun n => _ ≤ n) h4 (Eq.subst (motive := fun n => n ≤ _) h2.symm h3))
 
@@ -1141,7 +1150,7 @@ theorem int_sub_add_decomp (x y fx fy : Int) :
     change (x + fx) + (-(y + fy)) = (x + (-y)) + (fx + (-fy))
     rw [int_neg_add, int_add_assoc x fx (-y + -fy), ← int_add_assoc fx (-y) (-fy),
       int_add_comm fx (-y), int_add_assoc (-y) fx (-fy), ← int_add_assoc x (-y) (fx + -fy)]
-  rw [h1, int_add_assoc, int_add_right_neg, int_add_zero]
+  rw [h1, int_add_assoc, int_add_right_neg, Int.add_zero]
 
 theorem residual_passthrough_lower {k m : Nat} {f : Int → Int}
     (hLip : LipBound k m f) (hm : m ≤ k) (x y : Int) :
@@ -1203,14 +1212,14 @@ theorem residual_stack_prod_lower (k : Nat) :
         (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs
     have h1 : ((k - L.m) * prodCompl k (stackBounds k ls)) * (x - y).natAbs =
         prodCompl k (stackBounds k ls) * ((k - L.m) * (x - y).natAbs) := by
-      rw [nat_mul_assoc, nat_mul_comm (k - L.m) (prodCompl k (stackBounds k ls) * (x - y).natAbs),
-        nat_mul_assoc, nat_mul_comm (x - y).natAbs (k - L.m)]
+      rw [Becoming.mul_assoc_nat, Nat.mul_comm (k - L.m) (prodCompl k (stackBounds k ls) * (x - y).natAbs),
+        Becoming.mul_assoc_nat, Nat.mul_comm (x - y).natAbs (k - L.m)]
     have h2 : prodCompl k (stackBounds k ls) * ((k - L.m) * (x - y).natAbs) ≤
         prodCompl k (stackBounds k ls) * (k * (applyResidual k L x - applyResidual k L y).natAbs) :=
       Nat.mul_le_mul_left _ hHead
     have h3 : prodCompl k (stackBounds k ls) * (k * (applyResidual k L x - applyResidual k L y).natAbs) =
         k * (prodCompl k (stackBounds k ls) * (applyResidual k L x - applyResidual k L y).natAbs) := by
-      rw [← nat_mul_assoc, nat_mul_comm (prodCompl k (stackBounds k ls)) k, nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (prodCompl k (stackBounds k ls)) k, Becoming.mul_assoc_nat]
     have h4 : k * (prodCompl k (stackBounds k ls) * (applyResidual k L x - applyResidual k L y).natAbs) ≤
         k * (natPow k ls.length *
           (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs) :=
@@ -1219,7 +1228,7 @@ theorem residual_stack_prod_lower (k : Nat) :
           (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs) =
         (k * natPow k ls.length) *
           (applyStack k ls (applyResidual k L x) - applyStack k ls (applyResidual k L y)).natAbs := by
-      rw [← nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat]
     exact Nat.le_trans (Eq.subst (motive := fun n => n ≤ _) h1.symm h2)
       (Eq.subst (motive := fun n => _ ≤ n) h5
         (Eq.subst (motive := fun n => n ≤ _) h3.symm h4))
@@ -1240,7 +1249,7 @@ theorem residual_stack_uniform_floor {k : Nat} (hk : 0 < k)
     Nat.mul_le_mul_right _ hWeier
   have h2 : (k * prodCompl k (stackBounds k ls)) * (x - y).natAbs =
       k * (prodCompl k (stackBounds k ls) * (x - y).natAbs) := by
-    rw [nat_mul_assoc]
+    rw [Becoming.mul_assoc_nat]
   have h3 : k * (prodCompl k (stackBounds k ls) * (x - y).natAbs) ≤
       k * (natPow k ls.length * (applyStack k ls x - applyStack k ls y).natAbs) :=
     Nat.mul_le_mul_left k hProd
@@ -1249,10 +1258,10 @@ theorem residual_stack_uniform_floor {k : Nat} (hk : 0 < k)
       natPow k ls.length * (k * (applyStack k ls x - applyStack k ls y).natAbs) := by
     have hL : natPow k ls.length * ((k - listSum (stackBounds k ls)) * (x - y).natAbs) =
         (natPow k ls.length * (k - listSum (stackBounds k ls))) * (x - y).natAbs := by
-      rw [← nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat]
     have hR : natPow k ls.length * (k * (applyStack k ls x - applyStack k ls y).natAbs) =
         k * (natPow k ls.length * (applyStack k ls x - applyStack k ls y).natAbs) := by
-      rw [← nat_mul_assoc, nat_mul_comm (natPow k ls.length) k, nat_mul_assoc]
+      rw [← Becoming.mul_assoc_nat, Nat.mul_comm (natPow k ls.length) k, Becoming.mul_assoc_nat]
     rw [hL, hR]
     exact Nat.le_trans h1 (Eq.subst (motive := fun n => n ≤ _) h2.symm h3)
   exact Nat.le_of_mul_le_mul_left hCombine hPowPos
@@ -1273,7 +1282,7 @@ theorem cancellation_wall_witness :
     rfl
   · have h2 : ∀ z : Int, 2 * z + (-z) = z := fun z => by
       have hTwo : (2 : Int) * z = z + z := int_two_mul z
-      rw [hTwo, int_add_assoc, int_add_right_neg, int_add_zero]
+      rw [hTwo, int_add_assoc, int_add_right_neg, Int.add_zero]
     rw [h2 x, h2 y]
     exact Nat.le_refl _
 
@@ -2034,13 +2043,13 @@ def GuardedResidualSim.comp {S A Q₁ B₁ Q₂ B₂ : Type}
             rw [← hv1Len, hvSum, hvLen]
           have hAdd2 : (σ₁ (j + 1) - σ₁ j) + (σ₁ (j + (m + 1)) - σ₁ (j + 1)) =
               σ₁ (j + (m + 1)) - σ₁ j := by
-            apply nat_add_left_cancel (c := σ₁ j)
+            apply Becoming.Naturals.add_left_cancel (k := σ₁ j)
             rw [← Nat.add_assoc, Nat.add_comm (σ₁ j) (σ₁ (j + 1) - σ₁ j), sub_add_cancel_nat hle]
             rw [Nat.add_comm (σ₁ (j + 1)) (σ₁ (j + (m + 1)) - σ₁ (j + 1)), sub_add_cancel_nat hleJM]
             rw [Nat.add_comm (σ₁ j) _, sub_add_cancel_nat (Nat.le_trans hle hleJM)]
           have hCancel : (σ₁ (j + 1) - σ₁ j) + v₂.length =
               (σ₁ (j + 1) - σ₁ j) + (σ₁ (j + (m + 1)) - σ₁ (j + 1)) := hAdd1.trans hAdd2.symm
-          have hv2' := nat_add_left_cancel hCancel
+          have hv2' := Becoming.Naturals.add_left_cancel hCancel
           have hIdx : j + (m + 1) = (j + 1) + m := by rw [Nat.add_assoc, Nat.add_comm m 1, ← Nat.add_assoc]
           exact hv2'.trans (congrArg (fun z => σ₁ z - σ₁ (j + 1)) hIdx)
         obtain ⟨q₁', bs₁, hR1Rest, hbs1Len, hdEnd⟩ :=
@@ -2285,13 +2294,14 @@ theorem one_step_layer1_bound (q₁ q₂ : Nat) (hq₂ : q₂ ≤ 1) :
         have hEq : div2 q₁ + 1 - q₂ + q₂ = (div2 q₁ - q₂ + 1) + q₂ := by
           rw [sub_add_cancel_nat (Nat.le_trans hQ (Nat.le_succ _)), Nat.add_right_comm,
             sub_add_cancel_nat hQ]
-        exact nat_add_right_cancel hEq
+        exact Becoming.add_right_cancel q₂ hEq
       rw [hAdd] at hSub
       rw [distNat_of_ge hQ]
       exact hSub
     | inr hQ =>
       have h1 : (div2 q₁ + 1) - q₂ ≤ 1 := by
-        have hAdd : (div2 q₁ + 1) - q₂ ≤ (div2 q₁ + 1) - div2 q₁ := nat_sub_le_sub_left hQ _
+        have hAdd : (div2 q₁ + 1) - q₂ ≤ (div2 q₁ + 1) - div2 q₁ :=
+          Becoming.Naturals.sub_antitone (div2 q₁ + 1) hQ
         have hEq : (div2 q₁ + 1) - div2 q₁ = 1 := by
           rw [Nat.add_comm (div2 q₁) 1, nat_add_sub_cancel_right]
         exact Eq.subst (motive := fun k => (div2 q₁ + 1) - q₂ ≤ k) hEq hAdd

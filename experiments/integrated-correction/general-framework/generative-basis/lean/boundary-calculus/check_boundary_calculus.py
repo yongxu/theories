@@ -26,6 +26,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -81,11 +82,9 @@ INTERNAL_SPLITTER_MARKERS = ("._match_", ".match_", "._proof_", "._simp_", ".eq_
 
 EXPECTED_CORE_THEOREMS = frozenset({
     "BoundaryCalculus.natLeBool_true_iff",
-    "BoundaryCalculus.natLtBool_true_iff",
     "BoundaryCalculus.natLeBool_false_iff",
     "BoundaryCalculus.le_sub_of_add_le",
     "BoundaryCalculus.sub_eq_zero_of_le",
-    "BoundaryCalculus.sub_mul_eq_zero_of_pos",
     "BoundaryCalculus.detOrbit_shift",
     "BoundaryCalculus.reach_detStepProc_iff_orbit",
     "BoundaryCalculus.nonPossessiveLove_witness_exists",
@@ -196,21 +195,61 @@ def scan_source(path: Path, forbidden_imports: tuple[str, ...]) -> None:
             )
 
 
+def resolve_becoming_olean_dir() -> Path:
+    """Locate prebuilt `Becoming` `.olean` directory dynamically via git-common-dir or local fallback."""
+    proc = subprocess.run(
+        ["git", "-C", str(LEAN_ROOT), "rev-parse", "--git-common-dir"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        git_common = Path(proc.stdout.strip())
+        if not git_common.is_absolute():
+            git_common = (LEAN_ROOT / git_common).resolve()
+        else:
+            git_common = git_common.resolve()
+        common_repo = git_common.parent
+        candidate = (
+            common_repo
+            / "experiments/integrated-correction/general-framework/generative-basis/lean/.lake/build/lib/lean"
+        )
+        if (candidate / "Becoming.olean").is_file() or candidate.is_dir():
+            return candidate
+    local_candidate = LEAN_ROOT / ".lake/build/lib/lean"
+    if (local_candidate / "Becoming.olean").is_file() or local_candidate.is_dir():
+        return local_candidate
+    raise RuntimeError(
+        "VERIFICATION FAILURE: Could not locate prebuilt Becoming .olean directory via git-common-dir or local .lake"
+    )
+
+
+def find_elan_bin() -> str:
+    found = shutil.which("elan")
+    if found:
+        return found
+    home_elan = Path.home() / ".elan/bin/elan"
+    if home_elan.is_file():
+        return str(home_elan)
+    raise RuntimeError("VERIFICATION FAILURE: Could not locate `elan` binary on PATH or under ~/.elan/bin")
+
+
 def run_lean_cmd(args: list[str], extra_lean_path: Path | None = None) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
+    env["LEAN_NUM_THREADS"] = "1"
+    env["BECOMING_LEAN_THREADS"] = "1"
+    env["BECOMING_LEAN_SLOTS"] = "1"
+    env["BECOMING_JOBS"] = "1"
+    becoming_dir = resolve_becoming_olean_dir()
+    parts: list[str] = []
     if extra_lean_path is not None:
-        cmd = [
-            "lake",
-            f"+{TOOLCHAIN}",
-            "env",
-            "sh",
-            "-c",
-            f'LEAN_PATH="{extra_lean_path}:$LEAN_PATH" exec lean "$@"',
-            "sh",
-            *args,
-        ]
-    else:
-        cmd = ["lake", f"+{TOOLCHAIN}", "env", "lean", *args]
+        parts.append(str(extra_lean_path))
+    parts.append(str(becoming_dir))
+    existing = env.get("LEAN_PATH", "")
+    if existing:
+        parts.append(existing)
+    env["LEAN_PATH"] = os.pathsep.join(parts)
+    cmd = [find_elan_bin(), "run", TOOLCHAIN, "lean", *args]
     return subprocess.run(
         cmd,
         cwd=str(LEAN_ROOT),

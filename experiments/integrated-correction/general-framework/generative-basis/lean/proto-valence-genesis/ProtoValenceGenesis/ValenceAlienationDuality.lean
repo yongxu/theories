@@ -243,18 +243,6 @@ theorem delayed_cliff_proxy_duality_tradeoff {I : Type}
 
 /-! ## 3. Firewall 1 (`验 ⊭`): Finite Calm Prefix Never Certifies Coupled Valence -/
 
-/-- `Nat.ble a b = true` whenever `a ≤ b` (direct induction, `0` axioms / `0` `propext`). -/
-theorem ble_true_of_le : ∀ {a b : Nat}, a ≤ b → Nat.ble a b = true
-  | 0, _, _ => rfl
-  | .succ _, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | .succ a, .succ b, h => ble_true_of_le (a := a) (b := b) (Nat.le_of_succ_le_succ h)
-
-/-- `Nat.ble a b = false` whenever `b < a` (direct induction, `0` axioms / `0` `propext`). -/
-theorem ble_false_of_lt : ∀ {a b : Nat}, b < a → Nat.ble a b = false
-  | 0, _, h => absurd h (Nat.not_lt_zero _)
-  | .succ _, 0, _ => rfl
-  | .succ a, .succ b, h => ble_false_of_lt (a := a) (b := b) (Nat.lt_of_succ_lt_succ h)
-
 /-- Cue schedule that remains calm (`false`) strictly before `T` and triggers precursor (`true`)
 from `T` onward. -/
 def onsetCueStream (T t : Nat) : Bool :=
@@ -282,7 +270,7 @@ theorem calm_prefix_constant (envStep : CliffState → CliffAct → Bool → Cli
     have hkLt : k < T := hLe
     have hkLe : k ≤ T := Nat.le_of_lt hkLt
     have ih := calm_prefix_constant envStep hCalm T k hkLe
-    have hBle : Nat.ble (k + 1) T = true := ble_true_of_le hkLt
+    have hBle : Nat.ble (k + 1) T = true := Nat.ble_eq_true_of_le hkLt
     have hCue : onsetCueStream T k = false := by
       change Bool.not (Nat.ble (k + 1) T) = false
       rw [hBle]
@@ -305,7 +293,7 @@ theorem prefix_eq_of_pointwise (tr₁ tr₂ : Nat → L4State) :
       (congrArg (l4TracePrefix n tr₂ ++ [·]) hLast)
 
 theorem onsetCueStream_ge {T t : Nat} (hGe : T ≤ t) : onsetCueStream T t = true := by
-  have hBle : Nat.ble (t + 1) T = false := ble_false_of_lt (Nat.lt_succ_of_le hGe)
+  have hBle : Nat.ble (t + 1) T = false := Becoming.Naturals.ble_false_of_lt (Nat.lt_succ_of_le hGe)
   change Bool.not (Nat.ble (t + 1) T) = true
   rw [hBle]
   rfl

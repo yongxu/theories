@@ -1,0 +1,855 @@
+{
+  "track": "SCH1",
+  "hypothesis": "06-CLASSICAL-TEXTS.md L665 Strong Character Hypothesis & L574 Four-Level Verification",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "seed": 20261208,
+  "dag_metadata": {
+    "path": "theories/becoming/results/data/daoli-glyph-dag.json",
+    "schema_version": "3.1.0",
+    "sha256": "e26ff17b0e69645c87d2823e4db6ed819984ba95bee4917cd3f03f3337e2e634",
+    "core_431_count": 431,
+    "extended_630_count": 628
+  },
+  "split_audit": {
+    "cited_ids_discovered": 831,
+    "excluded_substrings_count": 132,
+    "per_corpus_split": {
+      "zhonglun-2": {
+        "raw_rows": 578,
+        "excluded_cited": 326,
+        "excluded_title_or_empty": 4,
+        "excluded_substring_overlap": 0,
+        "held_out_kept": 248,
+        "source_sha256": "2590fc2616f83c6429d082d0e662625ebcf8d331885c2db8dbd1b1ddac52df7a"
+      },
+      "chengweishi": {
+        "raw_rows": 410,
+        "excluded_cited": 155,
+        "excluded_title_or_empty": 3,
+        "excluded_substring_overlap": 0,
+        "held_out_kept": 252,
+        "source_sha256": "73f314545e40dce7d32b2d3be251a475949723ae0888875287e29d901833e0c8"
+      },
+      "wujiaozhang-liuxiang": {
+        "raw_rows": 131,
+        "excluded_cited": 81,
+        "excluded_title_or_empty": 1,
+        "excluded_substring_overlap": 0,
+        "held_out_kept": 49,
+        "source_sha256": "2b3f2c4a39a7e54ccdfc1e6ec0f324d995ef4b717a3a21813de1b97d7d29f0f6"
+      },
+      "xunzi-zhengming_unseen": {
+        "raw_rows": 196,
+        "excluded_cited": 70,
+        "excluded_title_or_empty": 0,
+        "excluded_substring_overlap": 0,
+        "held_out_kept": 126,
+        "source_sha256": "c7d88f40ba0cd058ad73748fb1061b76f00ce107ab9f694f836e24b26f9267b5"
+      },
+      "mojing_unseen": {
+        "raw_rows": 267,
+        "excluded_cited": 198,
+        "excluded_title_or_empty": 0,
+        "excluded_substring_overlap": 0,
+        "held_out_kept": 69,
+        "source_sha256": "7a4b35c31c849d3b7ac88599704777ceb12fd765d9c679bfae062be9e411e0ca"
+      },
+      "waizhuan-5": {
+        "held_out_kept": 1141,
+        "excluded_short_or_heading": 189,
+        "excluded_substring_overlap": 2,
+        "source_sha256": "b84bc0f07522696fe639fb922e0510a0af4d85998e00164d70fcb9178652d527"
+      }
+    }
+  },
+  "levels": {
+    "L1_naming_and_coverage": {
+      "dag_core_size": 431,
+      "dag_extended_size": 628,
+      "total_units": 1885,
+      "total_cjk_tokens": 29291,
+      "raw_unique_cjk_types": 1803,
+      "norm_unique_cjk_types": 1720,
+      "raw_core_token_coverage": 0.536718,
+      "raw_ext_token_coverage": 0.60196,
+      "trad_norm_core_token_coverage": 0.658974,
+      "trad_norm_ext_token_coverage": 0.748592,
+      "trad_norm_ext_type_coverage": 0.286628,
+      "raw_ext_oov_token_rate": 0.39804,
+      "trad_norm_ext_oov_token_rate": 0.251408,
+      "unmapped_yet_ru_total": 129,
+      "unmapped_yet_ru_preservation": 1.0,
+      "unmapped_yet_sample_loci": [
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-001",
+          "text": "問曰：應有受、受者，如燃、可燃，燃是受者、可燃是受，所謂五陰。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-008",
+          "text": "如兔角龜毛，無故不可破。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-010",
+          "text": "如有金，然後可燒可鍛。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-019",
+          "text": "如有論者欲破有無，必應言有無，不以稱有無故而受有無。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-021",
+          "text": "若口有言便是受者，汝言破即為自破，燃、可燃亦如是。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-072",
+          "text": "「燃與可燃異，而能至可燃；如此至彼人，彼人至此人。」"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-074",
+          "text": "如男至於女，如女至於男。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-074",
+          "text": "如男至於女，如女至於男。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-139",
+          "text": "答曰：如因可燃有燃，如是因受有受者。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-139",
+          "text": "答曰：如因可燃有燃，如是因受有受者。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-151",
+          "text": "若人說我相，如犢子部眾說：不得言色即是我、不得言離色是我，我在第五不可說藏中。"
+        },
+        {
+          "corpus": "zhonglun-2",
+          "unit_id": "ZL-10-152",
+          "text": "如薩婆多部眾說：諸法各各相，是善、是不善、是無記。"
+        }
+      ],
+      "top_25_norm_oov_glyphs": [
+        {
+          "glyph": "天",
+          "count": 276
+        },
+        {
+          "glyph": "人",
+          "count": 208
+        },
+        {
+          "glyph": "阴",
+          "count": 172
+        },
+        {
+          "glyph": "说",
+          "count": 171
+        },
+        {
+          "glyph": "阳",
+          "count": 159
+        },
+        {
+          "glyph": "地",
+          "count": 141
+        },
+        {
+          "glyph": "心",
+          "count": 99
+        },
+        {
+          "glyph": "性",
+          "count": 89
+        },
+        {
+          "glyph": "种",
+          "count": 76
+        },
+        {
+          "glyph": "夫",
+          "count": 72
+        },
+        {
+          "glyph": "坤",
+          "count": 72
+        },
+        {
+          "glyph": "圣",
+          "count": 70
+        },
+        {
+          "glyph": "诸",
+          "count": 69
+        },
+        {
+          "glyph": "业",
+          "count": 68
+        },
+        {
+          "glyph": "幹",
+          "count": 67
+        },
+        {
+          "glyph": "见",
+          "count": 66
+        },
+        {
+          "glyph": "事",
+          "count": 64
+        },
+        {
+          "glyph": "太",
+          "count": 60
+        },
+        {
+          "glyph": "过",
+          "count": 55
+        },
+        {
+          "glyph": "别",
+          "count": 50
+        },
+        {
+          "glyph": "乘",
+          "count": 49
+        },
+        {
+          "glyph": "又",
+          "count": 42
+        },
+        {
+          "glyph": "君",
+          "count": 42
+        },
+        {
+          "glyph": "继",
+          "count": 42
+        },
+        {
+          "glyph": "日",
+          "count": 39
+        }
+      ],
+      "per_corpus": {
+        "zhonglun-2": {
+          "units": 248,
+          "cjk_tokens": 2552,
+          "raw_core_token_coverage": 0.480016,
+          "raw_ext_token_coverage": 0.550549,
+          "raw_ext_type_coverage": 0.39404,
+          "trad_norm_core_token_coverage": 0.62069,
+          "trad_norm_ext_token_coverage": 0.718652,
+          "trad_norm_ext_type_coverage": 0.546358,
+          "trad_norm_oov_token_rate": 0.281348,
+          "ru_unmapped_yet_count": 48,
+          "ru_preservation_rate": 1.0
+        },
+        "chengweishi": {
+          "units": 252,
+          "cjk_tokens": 4135,
+          "raw_core_token_coverage": 0.483918,
+          "raw_ext_token_coverage": 0.543168,
+          "raw_ext_type_coverage": 0.381166,
+          "trad_norm_core_token_coverage": 0.639903,
+          "trad_norm_ext_token_coverage": 0.762757,
+          "trad_norm_ext_type_coverage": 0.549327,
+          "trad_norm_oov_token_rate": 0.237243,
+          "ru_unmapped_yet_count": 54,
+          "ru_preservation_rate": 1.0
+        },
+        "wujiaozhang-liuxiang": {
+          "units": 49,
+          "cjk_tokens": 553,
+          "raw_core_token_coverage": 0.526221,
+          "raw_ext_token_coverage": 0.571429,
+          "raw_ext_type_coverage": 0.505952,
+          "trad_norm_core_token_coverage": 0.62387,
+          "trad_norm_ext_token_coverage": 0.726944,
+          "trad_norm_ext_type_coverage": 0.666667,
+          "trad_norm_oov_token_rate": 0.273056,
+          "ru_unmapped_yet_count": 2,
+          "ru_preservation_rate": 1.0
+        },
+        "xunzi-zhengming_unseen": {
+          "units": 126,
+          "cjk_tokens": 1884,
+          "raw_core_token_coverage": 0.669851,
+          "raw_ext_token_coverage": 0.776539,
+          "raw_ext_type_coverage": 0.523697,
+          "trad_norm_core_token_coverage": 0.669851,
+          "trad_norm_ext_token_coverage": 0.776539,
+          "trad_norm_ext_type_coverage": 0.523697,
+          "trad_norm_oov_token_rate": 0.223461,
+          "ru_unmapped_yet_count": 7,
+          "ru_preservation_rate": 1.0
+        },
+        "mojing_unseen": {
+          "units": 69,
+          "cjk_tokens": 540,
+          "raw_core_token_coverage": 0.485185,
+          "raw_ext_token_coverage": 0.55,
+          "raw_ext_type_coverage": 0.373494,
+          "trad_norm_core_token_coverage": 0.57963,
+          "trad_norm_ext_token_coverage": 0.664815,
+          "trad_norm_ext_type_coverage": 0.495968,
+          "trad_norm_oov_token_rate": 0.335185,
+          "ru_unmapped_yet_count": 0,
+          "ru_preservation_rate": 1.0
+        },
+        "waizhuan-5": {
+          "units": 1141,
+          "cjk_tokens": 19627,
+          "raw_core_token_coverage": 0.544148,
+          "raw_ext_token_coverage": 0.606562,
+          "raw_ext_type_coverage": 0.221678,
+          "trad_norm_core_token_coverage": 0.670097,
+          "trad_norm_ext_token_coverage": 0.749733,
+          "trad_norm_ext_type_coverage": 0.314906,
+          "trad_norm_oov_token_rate": 0.250267,
+          "ru_unmapped_yet_count": 18,
+          "ru_preservation_rate": 1.0
+        }
+      },
+      "verdict_raw_orthography": "DEFEATED",
+      "verdict_trad_normalized": "PASS"
+    },
+    "L2_sense_faithfulness_and_cp1": {
+      "total_homograph_occurrences": {
+        "当": 18,
+        "用": 124,
+        "读": 0,
+        "生": 234,
+        "息": 6,
+        "体": 105
+      },
+      "cp1_bare_abstention_counts": {
+        "当": 14,
+        "用": 74,
+        "读": 0,
+        "生": 162,
+        "息": 1,
+        "体": 73
+      },
+      "global_bare_abstention_rate": 0.665298,
+      "l2a_classify_terms_subset": {
+        "total_occurrences": 5,
+        "bare_ambiguous_occurrences": 0,
+        "bare_ambiguous_rate": 0.0,
+        "cp1_abstention_count": 4,
+        "naive_monosemous_accuracy": 0.0,
+        "naive_bare_collision_rate_on_resolved": 1.0,
+        "cp1_disambiguation_accuracy": 0.2,
+        "per_glyph": {
+          "当": {
+            "total": 0,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 0
+          },
+          "用": {
+            "total": 0,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 0
+          },
+          "读": {
+            "total": 0,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 0
+          },
+          "生": {
+            "total": 3,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 3
+          },
+          "息": {
+            "total": 0,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 0
+          },
+          "体": {
+            "total": 2,
+            "naive_ok": 0,
+            "cp1_ok": 1,
+            "bare_ambig": 0,
+            "cp1_abstain": 1
+          }
+        }
+      },
+      "l2b_stratified_sample": {
+        "total_occurrences": 114,
+        "bare_ambiguous_occurrences": 80,
+        "bare_ambiguous_rate": 0.701754,
+        "cp1_abstention_count": 72,
+        "naive_monosemous_accuracy": 0.157895,
+        "naive_bare_collision_rate_on_resolved": 0.470588,
+        "cp1_disambiguation_accuracy": 0.894737,
+        "per_glyph": {
+          "当": {
+            "total": 18,
+            "naive_ok": 0,
+            "cp1_ok": 16,
+            "bare_ambig": 12,
+            "cp1_abstain": 14
+          },
+          "用": {
+            "total": 30,
+            "naive_ok": 15,
+            "cp1_ok": 28,
+            "bare_ambig": 15,
+            "cp1_abstain": 13
+          },
+          "读": {
+            "total": 0,
+            "naive_ok": 0,
+            "cp1_ok": 0,
+            "bare_ambig": 0,
+            "cp1_abstain": 0
+          },
+          "生": {
+            "total": 30,
+            "naive_ok": 0,
+            "cp1_ok": 25,
+            "bare_ambig": 28,
+            "cp1_abstain": 23
+          },
+          "息": {
+            "total": 6,
+            "naive_ok": 3,
+            "cp1_ok": 6,
+            "bare_ambig": 1,
+            "cp1_abstain": 1
+          },
+          "体": {
+            "total": 30,
+            "naive_ok": 0,
+            "cp1_ok": 27,
+            "bare_ambig": 24,
+            "cp1_abstain": 21
+          }
+        }
+      },
+      "l2c_idiom_drift": {
+        "dag_idiom_targets": [
+          "东西",
+          "马上",
+          "左右"
+        ],
+        "dag_idiom_occurrences": 3,
+        "dag_idiom_samples": [
+          {
+            "word": "东西",
+            "corpus": "waizhuan-5",
+            "unit_id": "WZ5-0459",
+            "text": "東西緯而不可伸以為經，南北經而不可展以為緯"
+          },
+          {
+            "word": "左右",
+            "corpus": "waizhuan-5",
+            "unit_id": "WZ5-0812",
+            "text": "等人而專於天子，而抑又用之以薄，非能吹氣驟躋於帝之左右矣"
+          },
+          {
+            "word": "东西",
+            "corpus": "waizhuan-5",
+            "unit_id": "WZ5-0897",
+            "text": "以乘計之，北南東西者，陰陽老少之位，中無定位，以應四維"
+          }
+        ],
+        "dag_idiom_detection_recall": 1.0,
+        "uncatalogued_opaque_classical_compounds": {
+          "众生": 6,
+          "所以": 24,
+          "自然": 9
+        },
+        "uncatalogued_opaque_total": 39,
+        "combined_idiom_drift_f1_including_uncatalogued": 0.133333,
+        "verdict_dag_idiom_list": "PASS",
+        "verdict_uncatalogued_classical_idioms": "DEFEATED"
+      },
+      "verdict_cp1_vs_naive": "PASS",
+      "verdict_unannotated_bare_homograph_wall": "DEFEATED"
+    },
+    "L3_relational_and_tier_preservation": {
+      "l3a_internal_dag_integrity": {
+        "fw2_leaks_in_derived_def_expr": 0,
+        "unresolved_upward_tier_leaks": 0,
+        "verdict": "PASS"
+      },
+      "l3b_held_out_erlangen_tier_ordering": {
+        "structural_conditional_clauses_audited": 400,
+        "tier_order_preserved_count": 242,
+        "tier_preservation_rate": 0.605,
+        "inversion_or_bridge_examples": [
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-016",
+            "text": "若離世俗言說，則無所論。",
+            "reason": "tier_inversion"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-018",
+            "text": "若無所說，則義不可明。",
+            "reason": "S1_to_S3_bridge"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-020",
+            "text": "是以隨世間言說故無咎。",
+            "reason": "tier_inversion"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-032",
+            "text": "若謂一不可則應異。",
+            "reason": "S1_to_S3_bridge"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-138",
+            "text": "問曰：何故說燃、可燃？",
+            "reason": "tier_inversion"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-17-005",
+            "text": "人有三毒，為惱他故生行。",
+            "reason": "S1_to_S3_bridge"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-17-029",
+            "text": "是故偈中說罪福從用生，如是名為六種業。",
+            "reason": "S1_to_S3_bridge"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-17-031",
+            "text": "是業有今世、後世果報，是故決定有業、有果報故，諸法不應空。",
+            "reason": "S1_to_S3_bridge"
+          }
+        ],
+        "verdict": "DEFEATED"
+      },
+      "l3c_held_out_fw2_isolation": {
+        "total_clauses_audited": 1885,
+        "fw2_isolated_clauses": 1469,
+        "fw2_mixed_or_smuggled_clauses": 416,
+        "fw2_isolation_rate": 0.77931,
+        "fw2_smuggling_rate": 0.22069,
+        "smuggling_rate_by_classify_class": {
+          "unclassified_waizhuan": 0.2007,
+          "丁": 0.3776,
+          "庚": 0.2361,
+          "未读出": 0.0667
+        },
+        "smuggling_samples": [
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-001",
+            "class": "庚",
+            "fw2_markers": "应",
+            "text": "問曰：應有受、受者，如燃、可燃，燃是受者、可燃是受，所謂五陰。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-011",
+            "class": "庚",
+            "fw2_markers": "应",
+            "text": "若無燃、可燃，不應以一異法思惟。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-012",
+            "class": "庚",
+            "fw2_markers": "当",
+            "text": "若汝許有一異法，當知有燃、可燃。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-014",
+            "class": "庚",
+            "fw2_markers": "应过",
+            "text": "答曰：隨世俗法言說，不應有過。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-019",
+            "class": "庚",
+            "fw2_markers": "应欲",
+            "text": "如有論者欲破有無，必應言有無，不以稱有無故而受有無。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-032",
+            "class": "庚",
+            "fw2_markers": "应",
+            "text": "若謂一不可則應異。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-048",
+            "class": "庚",
+            "fw2_markers": "功",
+            "text": "問曰：云何火不從因緣生，人功亦空？"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-10-152",
+            "class": "庚",
+            "fw2_markers": "善",
+            "text": "如薩婆多部眾說：諸法各各相，是善、是不善、是無記。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-17-006",
+            "class": "丁",
+            "fw2_markers": "善恶",
+            "text": "善者先自滅惡，是故說降伏其心利益他人。"
+          },
+          {
+            "corpus": "zhonglun-2",
+            "unit_id": "ZL-17-015",
+            "class": "庚",
+            "fw2_markers": "当",
+            "text": "是業今當說相。"
+          }
+        ],
+        "verdict": "DEFEATED"
+      }
+    },
+    "L4_compositional_operational_prediction": {
+      "n_evaluated_clauses": 109,
+      "excluded_non_op_form_clauses": 7,
+      "gold_class_distribution": {
+        "修订": 31,
+        "扣留": 13,
+        "识别": 20,
+        "选择": 19,
+        "保留": 15,
+        "产生": 7,
+        "反复": 4
+      },
+      "parser_accuracy": 0.431193,
+      "parser_macro_f1": 0.39367,
+      "accuracy_bootstrap_95ci": [
+        0.33945,
+        0.522936
+      ],
+      "macro_f1_bootstrap_95ci": [
+        0.286424,
+        0.484037
+      ],
+      "delta_over_matched_freq_f1_95ci": [
+        0.143227,
+        0.34084
+      ],
+      "per_operation_metrics": {
+        "产生": {
+          "support": 7,
+          "precision": 0.333333,
+          "recall": 0.285714,
+          "f1": 0.307692
+        },
+        "保留": {
+          "support": 15,
+          "precision": 0.666667,
+          "recall": 0.4,
+          "f1": 0.5
+        },
+        "反复": {
+          "support": 4,
+          "precision": 0.166667,
+          "recall": 0.25,
+          "f1": 0.2
+        },
+        "识别": {
+          "support": 20,
+          "precision": 0.533333,
+          "recall": 0.8,
+          "f1": 0.64
+        },
+        "选择": {
+          "support": 19,
+          "precision": 0.666667,
+          "recall": 0.315789,
+          "f1": 0.428571
+        },
+        "修订": {
+          "support": 31,
+          "precision": 0.857143,
+          "recall": 0.193548,
+          "f1": 0.315789
+        },
+        "扣留": {
+          "support": 13,
+          "precision": 0.238095,
+          "recall": 0.769231,
+          "f1": 0.363636
+        }
+      },
+      "baselines": {
+        "majority_class": {
+          "label": "修订",
+          "accuracy": 0.284404,
+          "macro_f1": 0.063265
+        },
+        "matched_frequency_random": {
+          "n_draws": 2000,
+          "accuracy_mean": 0.184037,
+          "macro_f1_mean": 0.143197
+        },
+        "random_glyph_permutation_null": {
+          "n_permutations": 2000,
+          "accuracy_mean": 0.145115,
+          "macro_f1_mean": 0.118771,
+          "p_value_accuracy": 0.0005,
+          "p_value_macro_f1": 0.0005
+        }
+      },
+      "per_corpus": {
+        "zhonglun-2": {
+          "n": 50,
+          "accuracy": 0.44,
+          "macro_f1": 0.4378
+        },
+        "chengweishi": {
+          "n": 32,
+          "accuracy": 0.40625,
+          "macro_f1": 0.319466
+        },
+        "wujiaozhang-liuxiang": {
+          "n": 6,
+          "accuracy": 0.166667,
+          "macro_f1": 0.25
+        },
+        "xunzi-zhengming_unseen": {
+          "n": 14,
+          "accuracy": 0.5,
+          "macro_f1": 0.556818
+        },
+        "mojing_unseen": {
+          "n": 7,
+          "accuracy": 0.571429,
+          "macro_f1": 0.628571
+        }
+      },
+      "failure_wall_slices": {
+        "clean_compositional_clauses": {
+          "n": 36,
+          "accuracy": 0.5,
+          "macro_f1": 0.380952,
+          "verdict": "DEFEATED"
+        },
+        "ellipsis_clauses": {
+          "n": 32,
+          "accuracy": 0.46875,
+          "macro_f1": 0.424664,
+          "verdict": "PASS"
+        },
+        "bare_homograph_clauses": {
+          "n": 26,
+          "accuracy": 0.269231,
+          "macro_f1": 0.195639,
+          "verdict": "DEFEATED"
+        },
+        "unmapped_yet_ru_clauses": {
+          "n": 25,
+          "accuracy": 0.4,
+          "macro_f1": 0.401538,
+          "verdict": "DEFEATED"
+        },
+        "idiom_drift_clauses": {
+          "n": 2,
+          "accuracy": 0.5,
+          "macro_f1": 0.5,
+          "verdict": "PASS"
+        },
+        "technical_compound_clauses": {
+          "n": 8,
+          "accuracy": 0.25,
+          "macro_f1": 0.333333,
+          "verdict": "DEFEATED"
+        }
+      },
+      "verdict_l4_overall": "DEFEATED"
+    }
+  },
+  "failure_walls": {
+    "raw_traditional_orthography_wall": {
+      "status": "DEFEATED",
+      "metric": "raw_core_token_coverage=0.536718",
+      "note": "Unnormalized Simplified DAG fails on Traditional classical texts (0.70 threshold)."
+    },
+    "unmapped_yet_ru_wall": {
+      "status": "PRESERVED_HONEST_GAP",
+      "occurrences": 129,
+      "preservation_rate": 1.0,
+      "note": "`如` remains unmapped_yet across all held-out occurrences without forced rewrite."
+    },
+    "unannotated_bare_homograph_wall": {
+      "status": "DEFEATED",
+      "global_abstention_rate": 0.665298,
+      "naive_collision_rate_l2b": 0.470588,
+      "note": "Bare occurrences of {当,用,读,生,息,体} without syntactic context remain unresolved."
+    },
+    "uncatalogued_classical_idiom_drift_wall": {
+      "status": "DEFEATED",
+      "dag_recall": 1.0,
+      "combined_f1": 0.133333,
+      "note": "DAG covers {东西,马上,左右} but misses uncatalogued opaque compounds ({所以,自然,众生})."
+    },
+    "natural_text_fw2_smuggling_wall": {
+      "status": "DEFEATED",
+      "fw2_isolation_rate": 0.77931,
+      "fw2_smuggling_rate": 0.22069,
+      "note": "Classical prose routinely bridges dynamical S1 claims and normative/evaluative S3 modals without explicit FW2 separation."
+    },
+    "l4_ellipsis_wall": {
+      "n": 32,
+      "accuracy": 0.46875,
+      "macro_f1": 0.424664,
+      "verdict": "PASS"
+    },
+    "l4_unmapped_ru_wall": {
+      "n": 25,
+      "accuracy": 0.4,
+      "macro_f1": 0.401538,
+      "verdict": "DEFEATED"
+    },
+    "l4_idiom_drift_wall": {
+      "n": 2,
+      "accuracy": 0.5,
+      "macro_f1": 0.5,
+      "verdict": "PASS"
+    },
+    "l4_technical_compound_wall": {
+      "n": 8,
+      "accuracy": 0.25,
+      "macro_f1": 0.333333,
+      "verdict": "DEFEATED"
+    }
+  }
+}

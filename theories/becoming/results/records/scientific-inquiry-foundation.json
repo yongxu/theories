@@ -8,7 +8,7 @@
   "kind": "target",
   "status": "open",
   "family": "F11",
-  "reviewed_at_utc": "2026-10-13T22:05:00+00:00",
+  "reviewed_at_utc": "2026-12-08T11:05:00+00:00",
   "statement": {
     "en": "Target: test whether the full proposed core is indispensable across the stated scientific scope, assessing from independent achievements and actual relationships within one unfolding which commitments are necessary and which condition particular descriptions.",
     "zh": "目标：检验完整所提核心是否在所声明科学范围内不可缺少；从独立科学成就与同一展开的真实关系，评估哪些承诺必要、哪些只是特定描述的条件。"
@@ -161,6 +161,13 @@
         "en": "The formal side of the comparison of a warranted claim, an investigated failure and systematic insulation.",
         "zh": "有根据的主张、经研究的失败与系统性免疫三者对照的形式一面。"
       }
+    },
+    {
+      "id": "scientific-inquiry-demarcation-and-timed-assessment",
+      "detail": {
+        "en": "Scoped assessment executing the §17.2 demarcation comparison, §16 timed-calibration lab, and December 2026 layered necessity adjudication.",
+        "zh": "执行 §17.2 划界对照、§16 逐时校准实验及 2026 年 12 月分层必要性裁决的限定范围评估记录。"
+      }
     }
   ],
   "counterexamples": [
@@ -274,6 +281,21 @@
       "en": "Formal side of the demarcation comparison: every reading is what a finite record can refute met with a remainder none can, and a practice keeping a favoured verdict, never refuted by the record, exists exactly where no finite record refutes the verdict; the form alone does not decide standing.",
       "zh": "划界对照的形式一面：每个读法都是有限记录能否证的部分与无记录能否证的余部之交；一种保住所偏好结论、从不被记录否证的做法，恰在没有有限记录能否证该结论时存在；仅凭形式不能判定地位。",
       "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md#205-what-a-finite-stretch-verifies-and-what-none-can-refute-o1"
+    },
+    {
+      "en": "Layered necessity synthesis & rival adjudication (Dec 2026 SIF1): integrates UnificationFrontiers.RelationalNecessity, ActiveInquiryLoop, CausalAbstraction, ObservationalFidelity, and EvaluativeLegitimacy; narrows strict whole-number balance, finite lists, global Nat clocks, and Prop activity to Tier 2 choices while substantiating Tier 1 cross-representation relational necessities.",
+      "zh": "分层必要性综合与竞争框架裁决（2026 年 12 月 SIF1）：整合 UnificationFrontiers.RelationalNecessity、ActiveInquiryLoop、CausalAbstraction、ObservationalFidelity 与 EvaluativeLegitimacy；将严格自然数平衡、有限列表、全局 Nat 时钟与 Prop 活跃度收窄为 Tier 2 选择，同时证实 Tier 1 跨表示关系必要性。",
+      "source": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md"
+    },
+    {
+      "en": "Blinded demarcation evaluation (Dec 2026 SIF1): operationalized the six declared demarcation questions across 13 blinded dossiers with cold-start claude-opus-5-5-high and gemini-4-neon-high raters (5/5 pre-registered hypotheses passed, Fisher p = 0.0021645, kappa = 1.0, anonymized D13 self-application boundary_legitimate_nonstandard, NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "zh": "盲化划界对照评估（2026 年 12 月 SIF1）：将既定六项划界问题落地至 13 份盲化档案并由冷启动 claude-opus-5-5-high 与 gemini-4-neon-high 盲评（5/5 预注册假说通过，Fisher p = 0.0021645，kappa = 1.0，匿名自指档案 D13 判为 boundary_legitimate_nonstandard，保持 NEVER_CERTIFIED_BY_FINITE_LOGS）。",
+      "source": "experiments/scientific-inquiry-demarcation-lab/RESULTS.md"
+    },
+    {
+      "en": "Timed-response & calibration pairing lab (Dec 2026 SIF1): paired target-sensor co-shift probe trial (N = 80) and real-clock SQLite 3-stage command-deadline trial (N = 64, D = 18.0 ms) confirmed 8/8 pre-registered criteria with all 4 walls triggered under live VilleEProcess auditing (NEVER_CERTIFIED_BY_FINITE_LOGS).",
+      "zh": "逐时响应与校准配对实验（2026 年 12 月 SIF1）：成对目标–传感器共移探针试验（N = 80）与真实时钟 SQLite 三阶段指令死线试验（N = 64，D = 18.0 ms）通过 8/8 预注册准则并触发全部 4 道壁垒，接入实时 VilleEProcess 审计（NEVER_CERTIFIED_BY_FINITE_LOGS）。",
+      "source": "experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md"
     }
   ],
   "validation_scope": {
@@ -358,12 +380,36 @@
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
       "role": "integration",
       "sha256": "e79c8a6f7d26927eaf300c3ce7a673f6ade9ed6b099298791ce1166c67426c77"
+    },
+    {
+      "path": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.md",
+      "role": "integration",
+      "sha256": "784ba3ec9e70c4676cf0fffbfda7608abbb09cbfeb66b39d8113b350698defcd",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md",
+      "role": "integration",
+      "sha256": "1b1857d1089bdbb9e33d9ba0e3b04bb2a475cd689fbe75a35b2dbca5dbbf272a",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-demarcation-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "b51a7262e5786d39551230d08b11083d5da013a17fc551fd6956d88283e90531",
+      "declarations": []
+    },
+    {
+      "path": "experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "fd7dbe1fbb26e0abec522222b29f3d6168c92eb0402b231420abad516e525dd4",
+      "declarations": []
     }
   ],
   "proof_bindings": [],
   "next_delta": {
-    "en": "Use the declared questions to compare a warranted scientific claim, a carefully investigated failure and systematic insulation from adverse evidence, testing the demarcation assessment; separately, pair actual initial evidence with commands for the timed bound.",
-    "zh": "以预先声明的问题对照有根据的科学主张、认真研究后的失败和系统性免疫反证的实践，检验划界评估；另行为逐时界配对实际初始证据与指令。"
+    "en": "Both October 2026 operational items (the declared demarcation comparison and timed-calibration pairing) are now executed and recorded in scientific-inquiry-demarcation-and-timed-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS, alongside the Tier 1/Tier 2 partial-necessity adjudication; remaining external obligations are independent blind evaluation by human scientists/philosophers of science and real wet-lab metrological correspondence.",
+    "zh": "2026 年 10 月遗留的两项行动项（划界对照与逐时校准配对）现已在 NEVER_CERTIFIED_BY_FINITE_LOGS 边界下完成执行并记入 scientific-inquiry-demarcation-and-timed-assessment，并完成 Tier 1/Tier 2 部分必要性裁决；余下外部任务为人类科学哲学/科学界专家独立盲评及真实湿实验装置的计量对应检验。"
   },
   "history": [
     {
@@ -434,6 +480,10 @@
     {
       "en": "2026-10-20: 11 bookkeeping notes condensed from 17 October 2026 to 20 October 2026: receipts rebound, sources re-pointed or rehashed after reading their changes, with the claim unchanged. Each note is kept verbatim in the snapshot _process/architecture/history/67fa6090728d7ffc/scientific-inquiry-foundation.json and in git.",
       "zh": "2026-10-20：11 条记账性说明合并（17 October 2026 至 20 October 2026）：收据重绑、来源重指或重算哈希，主张不变。每条原文保存在快照 _process/architecture/history/67fa6090728d7ffc/scientific-inquiry-foundation.json 和 git 中。"
+    },
+    {
+      "en": "2026-12-08 (SIF1): Integrated December 2026 formal necessity results (RelationalNecessity, ActiveInquiryLoop, CausalAbstraction, ObservationalFidelity, EvaluativeLegitimacy) into a Tier 1/Tier 2 partial-necessity adjudication, and executed both October 2026 next_delta operational tasks (13-dossier cross-model blind demarcation trial and N=80/N=64 timed-calibration lab) recorded in scientific-inquiry-demarcation-and-timed-assessment; target stays open awaiting external human disciplinary review and wet-lab metrological validation.",
+      "zh": "2026-12-08（SIF1）：将 2026 年 12 月形式必要性成果（RelationalNecessity、ActiveInquiryLoop、CausalAbstraction、ObservationalFidelity、EvaluativeLegitimacy）整合为 Tier 1/Tier 2 部分必要性裁决，并执行 2026 年 10 月遗留的两项行动任务（13 份档案跨模型盲化划界对照与 N=80/N=64 逐时校准实验，已记入 scientific-inquiry-demarcation-and-timed-assessment）；总目标保持 open 以待外部人类学科评审与真实湿实验计量验证。"
     }
   ],
   "text_versions": [

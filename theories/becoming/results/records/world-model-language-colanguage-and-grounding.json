@@ -160,9 +160,7 @@
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_eq_of_add_le_and_le_add",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_antisymm",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_refl"
+        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left"
       ]
     },
     {
@@ -380,7 +378,6 @@
         "WorldModelLanguage.MetaPolarity.int_add_comm",
         "WorldModelLanguage.MetaPolarity.int_add_mul",
         "WorldModelLanguage.MetaPolarity.int_add_right_neg",
-        "WorldModelLanguage.MetaPolarity.int_add_zero",
         "WorldModelLanguage.MetaPolarity.int_mul_add",
         "WorldModelLanguage.MetaPolarity.int_mul_comm",
         "WorldModelLanguage.MetaPolarity.int_natAbs_add_le",
@@ -408,10 +405,7 @@
         "WorldModelLanguage.MetaPolarity.moves_not",
         "WorldModelLanguage.MetaPolarity.naive_packaging_refutes_soundness",
         "WorldModelLanguage.MetaPolarity.natPow_pos",
-        "WorldModelLanguage.MetaPolarity.nat_add4_swap",
-        "WorldModelLanguage.MetaPolarity.nat_add_left_cancel",
         "WorldModelLanguage.MetaPolarity.nat_add_mul",
-        "WorldModelLanguage.MetaPolarity.nat_add_right_cancel",
         "WorldModelLanguage.MetaPolarity.nat_add_sub_add_right",
         "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_left",
         "WorldModelLanguage.MetaPolarity.nat_add_sub_cancel_right",
@@ -419,9 +413,6 @@
         "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_left",
         "WorldModelLanguage.MetaPolarity.nat_le_of_add_le_add_right",
         "WorldModelLanguage.MetaPolarity.nat_le_of_ble_eq_true",
-        "WorldModelLanguage.MetaPolarity.nat_mul_assoc",
-        "WorldModelLanguage.MetaPolarity.nat_mul_comm",
-        "WorldModelLanguage.MetaPolarity.nat_sub_le_sub_left",
         "WorldModelLanguage.MetaPolarity.nat_sub_sub",
         "WorldModelLanguage.MetaPolarity.not_viable_misaligned",
         "WorldModelLanguage.MetaPolarity.package_bisim_preserves_viability",
@@ -466,7 +457,7 @@
         "WorldModelLanguage.MetaPolarity.weierstrass_list",
         "WorldModelLanguage.MetaPolarity.weierstrass_pair"
       ],
-      "sha256": "69d74bec7788c2503cd7dd27d571973ca23ef6dde4825626464c30951937bbbf"
+      "sha256": "84c27974359f579beceff26331f480292cbcd56088c55aeedb017e2973656c4d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -493,10 +484,7 @@
         "WorldModelLanguage.NeuralToLanguage.int_add_le_add_right",
         "WorldModelLanguage.NeuralToLanguage.int_add_sub_assoc",
         "WorldModelLanguage.NeuralToLanguage.int_add_sub_cancel",
-        "WorldModelLanguage.NeuralToLanguage.int_le_antisymm",
         "WorldModelLanguage.NeuralToLanguage.int_le_of_lt",
-        "WorldModelLanguage.NeuralToLanguage.int_le_refl",
-        "WorldModelLanguage.NeuralToLanguage.int_le_trans",
         "WorldModelLanguage.NeuralToLanguage.int_lt_irrefl",
         "WorldModelLanguage.NeuralToLanguage.int_lt_of_le_of_lt",
         "WorldModelLanguage.NeuralToLanguage.int_mul_assoc",
@@ -506,7 +494,6 @@
         "WorldModelLanguage.NeuralToLanguage.int_mul_sub",
         "WorldModelLanguage.NeuralToLanguage.int_mul_zero",
         "WorldModelLanguage.NeuralToLanguage.int_neg_le_neg",
-        "WorldModelLanguage.NeuralToLanguage.int_nonneg_add",
         "WorldModelLanguage.NeuralToLanguage.int_nonneg_ofNat_mul",
         "WorldModelLanguage.NeuralToLanguage.int_sub_add_cancel",
         "WorldModelLanguage.NeuralToLanguage.int_sub_le_sub_right",
@@ -517,7 +504,6 @@
         "WorldModelLanguage.NeuralToLanguage.le_absZ",
         "WorldModelLanguage.NeuralToLanguage.mul_abs_bound",
         "WorldModelLanguage.NeuralToLanguage.nat_beq_refl",
-        "WorldModelLanguage.NeuralToLanguage.nat_le_antisymm",
         "WorldModelLanguage.NeuralToLanguage.neg_le_absZ",
         "WorldModelLanguage.NeuralToLanguage.orthoDict3_coherent",
         "WorldModelLanguage.NeuralToLanguage.over_fragmentation_breaches_reserve_wall",
@@ -531,7 +517,7 @@
         "WorldModelLanguage.NeuralToLanguage.sumIdx_split_at",
         "WorldModelLanguage.NeuralToLanguage.symbol_condense_exact_iff_fiberClosed"
       ],
-      "sha256": "318e67415f6338fb12276eb010b268722a1d0b4417bfc9ac641c75bc0485da43"
+      "sha256": "104ed58cd23d017ca511e4b0d8bfa41ebff6066de41d0c1e7699bebbba8e4948"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
@@ -557,7 +543,6 @@
         "WorldModelLanguage.LanguageToLearning.selectByBeta_sweet",
         "WorldModelLanguage.LanguageToLearning.selectByBeta_under",
         "WorldModelLanguage.LanguageToLearning.sweet_beta_survives_shift",
-        "WorldModelLanguage.LanguageToLearning.takePrefix_eq_of_agree",
         "WorldModelLanguage.LanguageToLearning.underreg_goodhart_drains",
         "WorldModelLanguage.LanguageToLearning.ungroundedRun_sub",
         "WorldModelLanguage.LanguageToLearning.ungroundedRun_tape0",
@@ -565,7 +550,7 @@
         "WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains",
         "WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates"
       ],
-      "sha256": "5daa14e950a55b0086aed1ff20854badce5c7cd9ef5c512009a49164363bafdb"
+      "sha256": "5f59a5b0d80f0c810f176ee6a6ad4a8c6ff78aeadf364927f3a60e974817ab09"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
@@ -679,7 +664,7 @@
         "WorldModelLanguage.NonlinearDecomposition.xorBool_false_left",
         "WorldModelLanguage.NonlinearDecomposition.xor_realized_by_quad"
       ],
-      "sha256": "b6355fabaef963e70c210b9548ba4f4c4a0b822f9fe1902bfbe329652714caa1"
+      "sha256": "baeda9c56576e6991b911ca845bab04c99d051d1ed2cc33f12dd0e846798e780"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CompressionSlackMinimax.lean",
@@ -722,12 +707,11 @@
         "WorldModelLanguage.CompressionSlackMinimax.macro_excursion_split_local",
         "WorldModelLanguage.CompressionSlackMinimax.path_residual_transfers_viability",
         "WorldModelLanguage.CompressionSlackMinimax.residual_comp_headroom_shrink",
-        "WorldModelLanguage.CompressionSlackMinimax.sub_add_cancel_of_le",
         "WorldModelLanguage.CompressionSlackMinimax.sub_eq_zero_of_le_helper",
         "WorldModelLanguage.CompressionSlackMinimax.tight_compression_slack_witness",
         "WorldModelLanguage.CompressionSlackMinimax.tight_damp21_lip"
       ],
-      "sha256": "22a255a69eb55f6114aea3269c133df236613eb851f2b656fe52d1e6be83922b"
+      "sha256": "c38ac06a34fc41ba17c0f5dc5058389a075cb0e0dab952f5bab1a5a814142b3f"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
@@ -750,8 +734,6 @@
         "WorldModelLanguage.PerformativeCoadaptation.natMax_lt",
         "WorldModelLanguage.PerformativeCoadaptation.natMax_right",
         "WorldModelLanguage.PerformativeCoadaptation.nat_eq_zero_of_le_zero",
-        "WorldModelLanguage.PerformativeCoadaptation.nat_le_of_mul_le_mul_left",
-        "WorldModelLanguage.PerformativeCoadaptation.nat_le_sub_of_add_le",
         "WorldModelLanguage.PerformativeCoadaptation.nat_lt_of_mul_lt_mul_left",
         "WorldModelLanguage.PerformativeCoadaptation.nat_mul_lt_mul_of_pos_right",
         "WorldModelLanguage.PerformativeCoadaptation.nat_sub_le_pred_of_pos",
@@ -772,7 +754,7 @@
         "WorldModelLanguage.PerformativeCoadaptation.rrm_step_shrinks_positive",
         "WorldModelLanguage.PerformativeCoadaptation.rrm_supercritical_oscillates"
       ],
-      "sha256": "505a6de1b7b7e751d01e531d14d4843a60a69e02f63d26268c26acc6edddd0f0"
+      "sha256": "46b66bfa1f60868c670793229fd3f7c344d1d77026d6fe4fcc9fb10a41041371"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
@@ -824,9 +806,6 @@
         "WorldModelLanguage.AttentionRoutingICL.int_sub_nonneg_of_le_local",
         "WorldModelLanguage.AttentionRoutingICL.iterated_pure_attention_rank_collapse",
         "WorldModelLanguage.AttentionRoutingICL.le_finMax",
-        "WorldModelLanguage.AttentionRoutingICL.le_natMin",
-        "WorldModelLanguage.AttentionRoutingICL.natMin_le_left",
-        "WorldModelLanguage.AttentionRoutingICL.natMin_le_right_clean",
         "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_local",
         "WorldModelLanguage.AttentionRoutingICL.nat_add_le_add_right_local",
         "WorldModelLanguage.AttentionRoutingICL.nat_add_sub_cancel_pair",
@@ -862,7 +841,7 @@
         "WorldModelLanguage.AttentionRoutingICL.tokenSpread_nonneg",
         "WorldModelLanguage.AttentionRoutingICL.uniformTwo_pure_step_collapses"
       ],
-      "sha256": "4357b9e9562af5fdbef074d49191b47241d2cdce009e67968572eb2a342af688"
+      "sha256": "639e07197bb5eb761fe7ad5143299198798e8d9497fd7059124613356ae31510"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
@@ -877,16 +856,12 @@
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_eq_of_add_le_and_le_add",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_antisymm",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_refl",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_le_sub_iff_add_le",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_le_trans",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_lt_irrefl",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_lt_trans",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_neg_lt_neg",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_neg_neg",
-        "WorldModelLanguage.IncentiveGroundedSignaling.int_nonneg_add",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_not_le_of_gt",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_le_ofNat",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_ofNat_lt_ofNat",
@@ -897,7 +872,6 @@
         "WorldModelLanguage.IncentiveGroundedSignaling.int_sub_zero",
         "WorldModelLanguage.IncentiveGroundedSignaling.int_zero_sub",
         "WorldModelLanguage.IncentiveGroundedSignaling.nat_beq_refl_local",
-        "WorldModelLanguage.IncentiveGroundedSignaling.nat_le_antisymm_local",
         "WorldModelLanguage.IncentiveGroundedSignaling.shared_substrate_endogenous_single_crossing",
         "WorldModelLanguage.IncentiveGroundedSignaling.sigPrefix_eq_of_le",
         "WorldModelLanguage.IncentiveGroundedSignaling.signaling_dynamics_eval_indep",
@@ -914,7 +888,7 @@
         "WorldModelLanguage.IncentiveGroundedSignaling.updateFin_self",
         "WorldModelLanguage.IncentiveGroundedSignaling.vcgBilateralWitness_satisfies_all"
       ],
-      "sha256": "d24f8c0a45b3c7b736f47fee372d2921563046511c413dac44ff000d8a2515d1"
+      "sha256": "f36ec623b9516f1792387daca506e1fe3d86be08cb8e1944dc48ce16c3721b35"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/KernelFolding.lean",
@@ -1053,7 +1027,7 @@
         "WorldModelLanguage.GrokkingScaling.zero_wd_never_crosses",
         "WorldModelLanguage.GrokkingScaling.zero_wd_stall_witness"
       ],
-      "sha256": "d29f6ff80a4d004190fa458f5e59f994d3398f1a9501200bb5603ab54f142ef5"
+      "sha256": "302e0334a4fa6264a1757a271223c4e09d5c23ef789bc3885bd7c9209052bfd8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
@@ -1085,9 +1059,7 @@
         "WorldModelLanguage.ParityOrderReduction.int_add_left_neg",
         "WorldModelLanguage.ParityOrderReduction.int_le_add_left",
         "WorldModelLanguage.ParityOrderReduction.int_le_add_right",
-        "WorldModelLanguage.ParityOrderReduction.int_le_refl",
         "WorldModelLanguage.ParityOrderReduction.int_le_total",
-        "WorldModelLanguage.ParityOrderReduction.int_le_trans",
         "WorldModelLanguage.ParityOrderReduction.int_mul4_rearrange",
         "WorldModelLanguage.ParityOrderReduction.int_mul_assoc",
         "WorldModelLanguage.ParityOrderReduction.int_mul_le_mul_of_nonneg",
@@ -1098,7 +1070,6 @@
         "WorldModelLanguage.ParityOrderReduction.int_nat_le_of_nat_le",
         "WorldModelLanguage.ParityOrderReduction.int_nat_lt_of_nat_lt",
         "WorldModelLanguage.ParityOrderReduction.int_ne_zero_of_nat_pos",
-        "WorldModelLanguage.ParityOrderReduction.int_nonneg_add",
         "WorldModelLanguage.ParityOrderReduction.int_nonneg_of_le_zero_neg",
         "WorldModelLanguage.ParityOrderReduction.int_one_mul",
         "WorldModelLanguage.ParityOrderReduction.int_sq_nonneg",
@@ -1122,7 +1093,6 @@
         "WorldModelLanguage.ParityOrderReduction.mem_eraseVal_mem",
         "WorldModelLanguage.ParityOrderReduction.mem_map_elim",
         "WorldModelLanguage.ParityOrderReduction.midlayer_stein2_catches_cot_parity3",
-        "WorldModelLanguage.ParityOrderReduction.nat_beq_refl",
         "WorldModelLanguage.ParityOrderReduction.nat_blt_false_of_le",
         "WorldModelLanguage.ParityOrderReduction.nat_blt_true_iff",
         "WorldModelLanguage.ParityOrderReduction.nat_div6_gt_two_of_ge_18",
@@ -1207,7 +1177,7 @@
         "WorldModelLanguage.ParityOrderReduction.walsh_sq",
         "WorldModelLanguage.ParityOrderReduction.walsh_zeroMask"
       ],
-      "sha256": "35940cef9636a4559cbc26de2b9326747b524488cab98c17d77eecb5995b2a49"
+      "sha256": "627875c823ec89afbbc1fc8d3a4a81afaf7370ad2868ab98a6831d623a72138e"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
@@ -1219,12 +1189,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/world-model-language-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "66953369fa37a940b4ff6c174ea67e3db4fdacd2cbcf6e9d5e591b357c34b7ca"
+      "sha256": "d65958564b683897cfce28d739639453cf0f8c37b0dfc0907cbdf77f2bcc4b5c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/check_world_model_language.py",
       "role": "integration",
-      "sha256": "1a4547d843a3bdf9b903edf465713eec0edd6c5224277d9e344a548a932c2d2f"
+      "sha256": "de0463116c4eca2a5e35faa2e540aa253943753210a7dbae88aa7baefb3466a3"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/test_world_model_language_tampers.py",

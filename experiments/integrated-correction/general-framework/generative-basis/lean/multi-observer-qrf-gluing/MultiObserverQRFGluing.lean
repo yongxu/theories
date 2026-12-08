@@ -1,0 +1,265 @@
+import MultiObserverQRFGluing.RelationalGluingCore
+import MultiObserverQRFGluing.CLPWMultiObserverBridge
+import Becoming.Kernel.Modal
+import Becoming.FinitePrefixFirewall
+import OperationalSpace.Base
+import CFP9AnalyticFrontiers.UnifiedMotherLaw
+import Mathlib.Tactic
+
+/-!
+# MultiObserverQRFGluing — Multi-Observer QRF & Gravitational Dressing Gluing Obstruction (`Route 3A`)
+
+Unifies the `0`-axiom relational Čech/holonomy gluing core (`MultiObserverQRFGluing.RelationalGluingCore`)
+with concrete CLPW Type II crossed-product gravitational dressing on `L2Real` and
+`CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem` (`MultiObserverQRFGluing.CLPWMultiObserverBridge`):
+
+1. **`MultiObserverQRFGluing.RelationalGluingCore` (`0` axioms `[]`):**
+   - Multi-observer QRF Čech 1-cocycle / cycle-holonomy gluing equivalence
+     (`QRFPatchCover.qrf_cech_cocycle_gluing_iff`),
+   - Direct `Becoming.LinearGluing` obstruction on 3-observer overlap triangles
+     (`qrf_triangle_nonzero_holonomy_contradicts_linear_gluing`, `qrf_triangle_linear_gluing_iff`,
+     `qrf_triangle_nonzero_holonomy_met_le_two`),
+   - Crossed-branch multi-observer anti-scalarity via
+     `Becoming.Kernel.Enriched.total_refutes_crossed_relations`
+     (`crossed_observer_branches_refute_scalar_preorder`, `superposed_causal_branches_anti_scalarity`),
+   - Single-observer marginal blindness via `Becoming.Kernel.Modal.FiberSplit`
+     (`single_observer_blind_to_holonomy`) and empirical finite-prefix boundary `验 ⊭`
+     (`finite_holonomy_log_cannot_certify_global_gluing`).
+2. **`MultiObserverQRFGluing.CLPWMultiObserverBridge` (Mathlib `Std 3`):**
+   - Exact `G = 0` / flat holonomy gluing recovery on `L2Real` (`flat_holonomy_recovers_exact_clpw_gluing`),
+   - Curved `G > 0` gravitational dressing commutator and triangle holonomy lower-bound no-go
+     `gluingDefect ≥ |G * Phi_ABC|` (`curved_gravitational_dressing_gluing_nogo`),
+   - Approximate `eps_QRF` gluing corridor folded into `CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem`
+     (`qrfCorridorMotherSystem`, `qrf_mother_system_corridor_and_fiber_split`).
+3. **Root Synthesis & Non-Overclaim `ParamIndep` Boundaries:**
+   - `MultiObserverQRFGluingConfig`, `MultiObserverQRFGluingLaw`, `multiObserverQRFGluingLaw_holds`,
+     `multiObserverQRFGluingLaw_inhabited`,
+   - Wall 1 (`multi_observer_qrf_cannot_entail_4d_continuum_qft`),
+   - Strong Wall 2 (`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`),
+   - Boundary 1 `验 ⊭` (`finite_qrf_window_cannot_certify_global_gluing`),
+   - Boundary 2 `独 ⊭` (`multi_observer_qrf_evaluative_non_entails`,
+     `multi_observer_qrf_cannot_entail_target`).
+
+**Explicit Scope, Limitations & Non-Overclaim Boundaries (`Not proved`):**
+- **Not proved — 4D continuum interacting QFT existence (Wall 1):** Finite-dimensional observer
+  clock models and `L2Real` affine shifts never prove existence of continuum 4D interacting
+  Wightman/Haag–Kastler QFTs (`multi_observer_qrf_cannot_entail_4d_continuum_qft`).
+- **Not proved — Strong non-perturbative quantum gravity (Strong Wall 2):** Semiclassical CLPW
+  perturbative dressing bounds inside `eps_QRF` corridors never entail full non-perturbative
+  quantum gravity (`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`).
+- **Not proved — Finite-window global certification (`验 ⊭`):** Finite-horizon holonomy checks
+  never certify global zero holonomy (`finite_qrf_window_cannot_certify_global_gluing`).
+- **Is–Ought Boundary (`独 ⊭`):** Descriptive QRF gluing laws never entail `Becoming.Unrestricted`
+  or any normative orientation (`multi_observer_qrf_evaluative_non_entails`,
+  `multi_observer_qrf_cannot_entail_target`).
+-/
+
+namespace MultiObserverQRFGluing
+
+open Becoming.Kernel.Modal
+open Becoming.Kernel.Enriched
+open Becoming.FinitePrefixFirewall
+open OperationalSpace
+open QuantumFrontierFoundations
+open TypeIIIQNEC
+open CFP9AnalyticFrontiers
+
+noncomputable section
+
+/-! ## Section 1: Inhabited Root Configuration & Joint Law -/
+
+set_option genSizeOfSpec false in
+/-- Root configuration pairing a concrete `MultiObserverCLPWConfig` with a 3-observer bare
+integer cover parameter `bareShift : Int`. -/
+structure MultiObserverQRFGluingConfig where
+  clpw : MultiObserverCLPWConfig
+  bareShift : Int
+
+set_option genSizeOfSpec false in
+/-- Joint structural law uniting the `0`-axiom relational Čech/anti-scalarity/fiber-split core
+with the CLPW `MotherSystem` corridor and `ParamIndep` clock-shift invariance. -/
+structure MultiObserverQRFGluingLaw (cfg : MultiObserverQRFGluingConfig) : Prop where
+  coreBundle : RelationalGluingCoreBundle
+  motherSummary : QRFMotherCorridorSummary cfg.clpw
+  clpwParamIndep : ParamIndep CrossedProductDynamicsLaw
+  crossedLawHolds : CrossedProductDynamicsLaw cfg.clpw.crossedData cfg.clpw.cShift
+  holonomyDefectBound :
+    cfg.clpw.sAB + cfg.clpw.sBC + cfg.clpw.sCA = 0 →
+    |cfg.clpw.G * cfg.clpw.triangleFlux| ≤ cfg.clpw.gluingDefect
+
+theorem multiObserverQRFGluingLaw_holds (cfg : MultiObserverQRFGluingConfig) :
+    MultiObserverQRFGluingLaw cfg where
+  coreBundle := relationalGluingCoreBundle_holds
+  motherSummary := qrf_mother_system_corridor_and_fiber_split cfg.clpw
+  clpwParamIndep := crossed_product_law_paramIndep
+  crossedLawHolds := crossed_product_law_holds cfg.clpw.crossedData cfg.clpw.cShift
+  holonomyDefectBound hBare := cfg.clpw.gluingDefect_ge_holonomy_of_bare_flat hBare
+
+/-- Concrete inhabited witness configuration for `MultiObserverQRFGluingLaw`. -/
+def multiObserverQRFGluingConfigWitness : MultiObserverQRFGluingConfig where
+  clpw :=
+    { G := 0
+      hG := le_rfl
+      sAB := 0
+      sBC := 0
+      sCA := 0
+      aAB := 1
+      aBC := 0
+      aCA := 0
+      eps_QRF := 0
+      heps := le_rfl
+      loopResidual := 0
+      hRes := le_rfl
+      alg := canonicalObserverClockAlgebra
+      crossedData := canonicalCrossedProductData
+      cShift := 0 }
+  bareShift := 0
+
+theorem multiObserverQRFGluingLaw_inhabited :
+    MultiObserverQRFGluingLaw multiObserverQRFGluingConfigWitness :=
+  multiObserverQRFGluingLaw_holds multiObserverQRFGluingConfigWitness
+
+/-! ## Section 2: Open-Frontier Non-Overclaim (`ParamIndep`) -/
+
+section OpenFrontierLocks
+
+set_option genSizeOfSpec false in
+/-- Specification for `a = 0` 4D continuum interacting constructive QFT existence (Wall 1). -/
+structure MultiObserverQRFContinuumSpec where
+  coupling : ℝ
+  continuumLimitExists : Prop
+
+def unprovedQRFContinuumQFT : MultiObserverQRFContinuumSpec where
+  coupling := 1
+  continuumLimitExists := False
+
+def MultiObserverLawWith4DContinuum (cfg : MultiObserverQRFGluingConfig)
+    (_ : MultiObserverQRFContinuumSpec) : Prop :=
+  MultiObserverQRFGluingLaw cfg
+
+def QRFContinuumCertified (spec : MultiObserverQRFContinuumSpec) : Prop :=
+  spec.continuumLimitExists
+
+/-- **Wall 1 Non-Overclaim (`multi_observer_qrf_cannot_entail_4d_continuum_qft`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, finite-dimensional CLPW and `L2Real` multi-observer QRF
+gluing laws never entail existence of 4D interacting continuum QFT. -/
+theorem multi_observer_qrf_cannot_entail_4d_continuum_qft
+    (spec : MultiObserverQRFContinuumSpec) :
+    ParamIndep MultiObserverLawWith4DContinuum ∧
+    ¬ ∀ cfg s, MultiObserverLawWith4DContinuum cfg s → QRFContinuumCertified s := by
+  have hInd : ParamIndep MultiObserverLawWith4DContinuum := fun _ _ _ h => h
+  have hWit : MultiObserverLawWith4DContinuum multiObserverQRFGluingConfigWitness spec :=
+    multiObserverQRFGluingLaw_inhabited
+  have hFail : ¬ QRFContinuumCertified unprovedQRFContinuumQFT := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := multiObserverQRFGluingConfigWitness) (v := spec) (v₀ := unprovedQRFContinuumQFT)
+    hWit hFail⟩
+
+set_option genSizeOfSpec false in
+/-- Specification for general non-perturbative quantum-gravity gluing beyond `eps_QRF` (Strong Wall 2). -/
+structure MultiObserverStrongQGSpec where
+  nonperturbativeScale : ℝ
+  strongQGCertified : Prop
+
+def unprovedQRFStrongQG : MultiObserverStrongQGSpec where
+  nonperturbativeScale := 1
+  strongQGCertified := False
+
+def MultiObserverLawWithStrongQG (cfg : MultiObserverQRFGluingConfig)
+    (_ : MultiObserverStrongQGSpec) : Prop :=
+  MultiObserverQRFGluingLaw cfg
+
+def QRFStrongQGCertified (spec : MultiObserverStrongQGSpec) : Prop :=
+  spec.strongQGCertified
+
+/-- **Strong Wall 2 Non-Overclaim (`multi_observer_qrf_cannot_entail_nonperturbative_strong_qg`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, semiclassical CLPW QRF gluing laws never entail general
+strong non-perturbative quantum gravity. -/
+theorem multi_observer_qrf_cannot_entail_nonperturbative_strong_qg
+    (spec : MultiObserverStrongQGSpec) :
+    ParamIndep MultiObserverLawWithStrongQG ∧
+    ¬ ∀ cfg s, MultiObserverLawWithStrongQG cfg s → QRFStrongQGCertified s := by
+  have hInd : ParamIndep MultiObserverLawWithStrongQG := fun _ _ _ h => h
+  have hWit : MultiObserverLawWithStrongQG multiObserverQRFGluingConfigWitness spec :=
+    multiObserverQRFGluingLaw_inhabited
+  have hFail : ¬ QRFStrongQGCertified unprovedQRFStrongQG := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := multiObserverQRFGluingConfigWitness) (v := spec) (v₀ := unprovedQRFStrongQG)
+    hWit hFail⟩
+
+end OpenFrontierLocks
+
+/-! ## Section 3: Boundary 1 (`验 ⊭`) & Boundary 2 (`独 ⊭`) -/
+
+section EpistemicBoundaries
+
+def boundedQRFDefectForever (seq : ℕ → ℝ) (tol : ℝ) : Prop :=
+  ∀ n : ℕ, seq n ≤ tol
+
+def qrfDefectPrefixAgree (N : ℕ) (a b : ℕ → ℝ) : Prop :=
+  ∀ n : ℕ, n ≤ N → a n = b n
+
+/-- **Boundary 1 (`验 ⊭` — `finite_qrf_window_cannot_certify_global_gluing`):**
+Via `Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier`, any certificate invariant under
+finite-horizon holonomy-defect checks (`n ≤ N`) cannot be both sound and complete for global
+`eps_QRF`-corridor gluing. -/
+theorem finite_qrf_window_cannot_certify_global_gluing (N : ℕ) (tol : ℝ)
+    (cert : (ℕ → ℝ) → Prop) (hClosed : Closed (qrfDefectPrefixAgree N) cert) :
+    ¬ ((∀ s, boundedQRFDefectForever s tol → cert s) ∧
+       (∀ s, cert s → boundedQRFDefectForever s tol)) := by
+  let a : ℕ → ℝ := fun _ => tol
+  let b : ℕ → ℝ := fun n => if n ≤ N then tol else tol + 1
+  have hAgree : qrfDefectPrefixAgree N a b := fun n hn => by
+    change tol = if n ≤ N then tol else tol + 1
+    rw [if_pos hn]
+  have hYes : boundedQRFDefectForever a tol := fun _ => le_rfl
+  have hNo : ¬ boundedQRFDefectForever b tol := by
+    intro hAll
+    have hBad := hAll (N + 1)
+    change (if N + 1 ≤ N then tol else tol + 1) ≤ tol at hBad
+    rw [if_neg (Nat.not_succ_le_self N)] at hBad
+    linarith
+  exact (agree_refutes_exact_classifier hAgree hYes hNo cert hClosed).2.2
+
+/-- Inhabited `OperationalSpace.MetaethicalFirewallWitness` over `MultiObserverQRFGluingConfig`. -/
+def multiObserverBoundaryWitness {Pos F : Type} (p : Pos) (f : F) :
+    OperationalSpace.MetaethicalFirewallWitness Pos F MultiObserverQRFGluingConfig where
+  Law := MultiObserverQRFGluingLaw
+  d := multiObserverQRFGluingConfigWitness
+  holds := multiObserverQRFGluingLaw_inhabited
+  p := p
+  f := f
+  adverseEval := fun _ t _ => t ≠ 0
+  notUnrestricted := fun hall => hall (p, 0, f) rfl
+
+/-- **Boundary 2 (`独 ⊭` — `multi_observer_qrf_evaluative_non_entails`):**
+Via `OperationalSpace.metaethical_firewall_universal`, descriptive QRF gluing laws never entail
+`Becoming.Unrestricted`, keeping normative orientation (`生生`) outside physical laws. -/
+theorem multi_observer_qrf_evaluative_non_entails {Pos F : Type} (p : Pos) (f : F) :
+    let w := multiObserverBoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    ¬ Becoming.Unrestricted w.adverseEval := by
+  have h := OperationalSpace.metaethical_firewall_universal (multiObserverBoundaryWitness p f)
+  exact ⟨h.1, h.2⟩
+
+/-- **Boundary 2 Parameter Independence (`multi_observer_qrf_cannot_entail_target`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, `MultiObserverQRFGluingLaw` never entails any evaluative
+target falsified at a counter-parameter `v₀ : Eval`. -/
+theorem multi_observer_qrf_cannot_entail_target {Eval : Type}
+    (target : Eval → Prop) (v v₀ : Eval) (hFail : ¬ target v₀) :
+    ParamIndep (fun (cfg : MultiObserverQRFGluingConfig) (_ : Eval) =>
+      MultiObserverQRFGluingLaw cfg) ∧
+    ¬ ∀ cfg e, MultiObserverQRFGluingLaw cfg → target e := by
+  let indLaw : MultiObserverQRFGluingConfig → Eval → Prop :=
+    fun cfg _ => MultiObserverQRFGluingLaw cfg
+  have hInd : ParamIndep indLaw := fun _ _ _ h => h
+  have hWit : indLaw multiObserverQRFGluingConfigWitness v :=
+    multiObserverQRFGluingLaw_inhabited
+  exact ⟨hInd, hInd.cannot_entail
+    (d := multiObserverQRFGluingConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
+
+end EpistemicBoundaries
+
+end
+
+end MultiObserverQRFGluing

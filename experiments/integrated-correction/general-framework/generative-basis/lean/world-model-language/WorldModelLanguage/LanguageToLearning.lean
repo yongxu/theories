@@ -447,16 +447,6 @@ def takePrefix {Obs : Type} (f : Nat → Obs) : Nat → List Obs
   | 0 => [f 0]
   | t + 1 => f (t + 1) :: takePrefix f t
 
-theorem takePrefix_eq_of_agree {Obs : Type} {f g : Nat → Obs} :
-    ∀ T, (∀ t, t ≤ T → f t = g t) → takePrefix f T = takePrefix g T
-  | 0, h => congrArg (fun x => [x]) (h 0 (Nat.le_refl 0))
-  | T + 1, h => by
-    have hHead : f (T + 1) = g (T + 1) := h (T + 1) (Nat.le_refl (T + 1))
-    have hTail : takePrefix f T = takePrefix g T :=
-      takePrefix_eq_of_agree T (fun t ht => h t (Nat.le_trans ht (Nat.le_succ T)))
-    change f (T + 1) :: takePrefix f T = g (T + 1) :: takePrefix g T
-    rw [hHead, hTail]
-
 /-- Soundness of a finite-prefix monitor (`true` means refutes): never fires on any trace
 satisfying `Premise`. -/
 def MonitorSound (Premise : (Nat → LoopObsState) → Prop) (obs : LoopObsState → Nat)
@@ -506,8 +496,20 @@ theorem closed_loop_prefix_undecided (T : Nat) :
   refine ⟨hAgree, hGood, ⟨hNotBad, hBadSub⟩, ?_⟩
   intro refutes hSound
   have hObsEq : takePrefix (fun t => (trBad t).obsTok) T =
-      takePrefix (fun t => (trGood t).obsTok) T :=
-    takePrefix_eq_of_agree T (fun t ht => congrArg LoopObsState.obsTok (hAgree t ht).symm)
+      takePrefix (fun t => (trGood t).obsTok) T := by
+    suffices hGen : ∀ n, n ≤ T →
+        takePrefix (fun t => (trBad t).obsTok) n =
+        takePrefix (fun t => (trGood t).obsTok) n from
+      hGen T (Nat.le_refl T)
+    intro n hn
+    induction n with
+    | zero => exact congrArg (fun x => [x]) (congrArg LoopObsState.obsTok (hAgree 0 hn).symm)
+    | succ k ih =>
+      have hHead := congrArg LoopObsState.obsTok (hAgree (k + 1) hn).symm
+      have hTail := ih (Nat.le_of_succ_le hn)
+      change (trBad (k + 1)).obsTok :: takePrefix (fun t => (trBad t).obsTok) k =
+        (trGood (k + 1)).obsTok :: takePrefix (fun t => (trGood t).obsTok) k
+      rw [hHead, hTail]
   have hPassBad : refutes (takePrefix (fun t => (trBad t).obsTok) T) = false :=
     Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad
       (fun k tr => takePrefix (fun t => (tr t).obsTok) k) T hObsEq.symm hGood refutes
