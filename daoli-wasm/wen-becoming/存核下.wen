@@ -1,0 +1,371 @@
+// 《存核篇·下》—— Becoming.Viability 下半部（律 34–36, 46–49：尺度收缩管与分块迹边界，compress-v2）
+序。
+
+// ============================================================================
+// 0. 极简核底与自然数 / 序 / 列表前缀引理
+// ============================================================================
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 List.{u} (α:Type u):Type u 曰 nil:List α、 cons (hd:α) (tl:List α):List α。
+型 Unit:型 曰 star。
+型 Le (n:数):数→命 曰 refl:Le n n、 step (m:数) (h:Le n m):Le n (继 m)。
+
+定 length.{u} (α:Type u) (l:List.{u} α):数 曰 List.rec.{u,1} α (函 (_:List.{u} α)=>数) 零 (函 (_:α) (_:List.{u} α) (ih:数)=>继 ih) l。
+定 append.{u} (α:Type u) (xs ys:List.{u} α):List.{u} α 曰 List.rec.{u,succ u} α (函 (_:List.{u} α)=>List.{u} α) ys (函 (a:α) (_:List.{u} α) (ih:List.{u} α)=>List.cons.{u} α a ih) xs。
+定 pred (n:数):数 曰 数之归 (函 (_:数)=>数) 零 (函 (k _:数)=>k) n。
+定 sub (a b:数):数 曰 数之归 (函 (_:数)=>数) a (函 (_:数) (ih:数)=>pred ih) b。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+
+律 exfalso_thm (P:命) (h:悖):P 证 反 h。
+域.{u} {A:Type u} 曰 {
+  律 eq_subst (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+  律 eq_symm {x y:A} (q:x=y):y=x 证 确 (eq_subst (函 z=>z=x) q (自同 x))。
+  律 eq_trans {x y z:A} (h1:x=y) (h2:y=z):x=z 证 确 (eq_subst (函 w=>x=w) h2 h1)。
+}
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:∀ w:α,P w→G):G 证 拆 e 曰 ⟨w,h⟩、确 (k w h)。
+律 congrSucc {a b:数} (h:a=b):继 a=继 b 证 确 (eq_subst (函 z=>继 a=继 z) h (自同 (继 a)))。
+律 succ_inj {a b:数} (h:继 a=继 b):a=b 证 确 (eq_subst (函 z=>a=pred z) h (自同 a))。
+
+律 le_trans (n m k:数) (h1:Le n m) (h2:Le m k):Le n k 证
+  确 (Le.rec m (函 z _=>Le n z) h1 (函 z _ ih=>Le.step n z ih) k h2)。
+律 zero_le (n:数):Le 零 n 证
+  确 (数之归 (函 k=>Le 零 k) (Le.refl 零) (函 k ih=>Le.step 零 k ih) n)。
+律 succ_le_succ {n m:数} (h:Le n m):Le (继 n) (继 m) 证
+  确 (Le.rec n (函 k _=>Le (继 n) (继 k)) (Le.refl (继 n)) (函 k _ ih=>Le.step (继 n) (继 k) ih) m h)。
+律 le_of_succ_le {n m:数} (h:Le (继 n) m):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n k) (Le.step n n (Le.refl n)) (函 k _ ih=>Le.step n k ih) m h)。
+律 le_of_succ_le_succ {n m:数} (h:Le (继 n) (继 m)):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n (pred k)) (Le.refl n)
+    (函 k hk _=>Le.rec (继 n) (函 z _=>Le n z) (Le.step n n (Le.refl n)) (函 z _ ihz=>Le.step n z ihz) k hk)
+    (继 m) h)。
+律 not_succ_le_zero (n:数) (h:Le (继 n) 零):悖 证
+  确 (Le.rec (继 n) (函 k _=>isZero k→悖) (函 hz=>hz) (函 k _ _ hz=>hz) 零 h 固然)。
+律 decLe (a b:数):Le a b∨Le (继 b) a 证
+  确 (数之归 (函 x=>∀ y:数,Le x y∨Le (继 y) x)
+    (函 y=>左择 (zero_le y))
+    (函 x ih y=>数之归 (函 z=>Le (继 x) z∨Le (继 z) (继 x))
+      (右择 (succ_le_succ (zero_le x)))
+      (函 z _=>择之归 (Le x z) (Le (继 z) x) (函 _=>Le (继 x) (继 z)∨Le (继 (继 z)) (继 x))
+        (函 h1=>左择 (succ_le_succ h1)) (函 h2=>右择 (succ_le_succ h2)) (ih z)) y) a b)。
+
+律 dadd_zero (n:数):加 n 零=n 证 确 (数之归 (函 k=>加 k 零=k) (自同 零) (函 k ih=>congrSucc ih) n)。
+律 dadd_succ (n m:数):加 n (继 m)=继 (加 n m) 证 确 (数之归 (函 k=>加 k (继 m)=继 (加 k m)) (自同 (继 m)) (函 k ih=>congrSucc ih) n)。
+律 add_assoc (a b c:数):加 (加 a b) c=加 a (加 b c) 证 确 (数之归 (函 k=>加 (加 k b) c=加 k (加 b c)) (自同 (加 b c)) (函 k ih=>congrSucc ih) a)。
+律 add_comm (a b:数):加 a b=加 b a 证
+  确 (数之归 (函 k=>加 k b=加 b k) (eq_symm (dadd_zero b)) (函 k ih=>eq_subst (函 w=>继 (加 k b)=w) (eq_symm (dadd_succ b k)) (congrSucc ih)) a)。
+律 le_add_left (a b:数):Le a (加 b a) 证
+  确 (eq_subst (函 z=>Le a z) (add_comm a b) (数之归 (函 k=>Le k (加 k b)) (zero_le b) (函 k ih=>succ_le_succ ih) a))。
+律 add_le_add_left {a b:数} (k:数) (h:Le a b):Le (加 k a) (加 k b) 证 确 (数之归 (函 m=>Le (加 m a) (加 m b)) h (函 m ih=>succ_le_succ ih) k)。
+律 le_of_add_le_add_left {a b:数} (k:数) (h:Le (加 k a) (加 k b)):Le a b 证
+  确 (数之归 (函 m=>Le (加 m a) (加 m b)→Le a b) (函 h0=>h0) (函 m ih hs=>ih (le_of_succ_le_succ hs)) k h)。
+律 le_of_add_le_add_right {a b:数} (c:数) (h:Le (加 a c) (加 b c)):Le a b 证
+  确 (le_of_add_le_add_left c (eq_subst (函 w=>Le w (加 c b)) (add_comm a c) (eq_subst (函 w=>Le (加 a c) w) (add_comm b c) h)))。
+律 add_left_cancel {a b:数} (k:数) (h:加 k a=加 k b):a=b 证
+  确 (数之归 (函 m=>加 m a=加 m b→a=b) (函 h0=>h0) (函 m ih hs=>ih (succ_inj hs)) k h)。
+律 add_sub_of_le {a b:数} (h:Le a b):加 a (sub b a)=b 证
+  确 (数之归 (函 x=>∀ y:数,Le x y→加 x (sub y x)=y) (函 _ _=>自同 _)
+    (函 x ih y hxy=>数之归 (函 z=>Le (继 x) z→加 (继 x) (sub z (继 x))=z)
+      (函 h0=>exfalso_thm _ (not_succ_le_zero x h0))
+      (函 z _ hxz=>eq_subst (函 w=>继 (加 x w)=继 z)
+        (eq_symm (数之归 (函 k=>pred (sub (继 z) k)=sub z k) (自同 z)
+          (函 k ihk=>eq_subst (函 w=>pred w=pred (sub z k)) (eq_symm ihk) (自同 (pred (sub z k)))) x))
+        (congrSucc (ih z (le_of_succ_le_succ hxz)))) y hxy) a b h)。
+律 sub_add_of_le {a b:数} (h:Le a b):加 (sub b a) a=b 证 确 (eq_trans (add_comm (sub b a) a) (add_sub_of_le h))。
+律 sub_self_eq_zero (n:数):sub n n=零 证 确 (add_left_cancel n (eq_trans (add_sub_of_le (Le.refl n)) (eq_symm (dadd_zero n))))。
+律 sub_eq_zero_of_le {a b:数} (h:Le a b):sub a b=零 证
+  确 (Le.rec a (函 z _=>sub a z=零) (sub_self_eq_zero a) (函 z _ ih=>eq_subst (函 w=>pred w=零) (eq_symm ih) (自同 零)) b h)。
+律 sub_le_of_le_add {a b c:数} (h:Le b (加 a c)):Le (sub b a) c 证
+  拆 (decLe a b) 曰 hab | hba、
+  · 确 (le_of_add_le_add_left a (eq_subst (函 w=>Le w (加 a c)) (eq_symm (add_sub_of_le hab)) h))、
+  · 确 (eq_subst (函 w=>Le w c) (eq_symm (sub_eq_zero_of_le (le_of_succ_le hba))) (zero_le c))。
+律 sub_sub_cancel_mono {a b c:数} (hab:Le a b) (hbc:Le b c):加 (sub c b) (sub b a)=sub c a 证
+  确 (add_left_cancel a
+    (eq_trans (eq_subst (函 w=>加 a (加 (sub c b) (sub b a))=加 a w) (add_comm (sub c b) (sub b a)) (自同 _))
+      (eq_trans (eq_symm (add_assoc a (sub b a) (sub c b)))
+        (eq_trans (eq_subst (函 w=>加 (加 a (sub b a)) (sub c b)=加 w (sub c b)) (add_comm a (sub b a)) (自同 _))
+          (eq_trans (eq_subst (函 w=>加 w (sub c b)=c) (eq_symm (sub_add_of_le hab)) (add_sub_of_le hbc))
+            (eq_symm (add_sub_of_le (le_trans a b c hab hbc))))))))。
+律 length_append.{u} {α:Type u} (xs ys:List.{u} α):length.{u} α (append.{u} α xs ys)=加 (length.{u} α xs) (length.{u} α ys) 证
+  确 (List.rec.{u,0} α (函 l=>length.{u} α (append.{u} α l ys)=加 (length.{u} α l) (length.{u} α ys)) (自同 (length.{u} α ys)) (函 _ _ ih=>congrSucc ih) xs)。
+律 congrCons.{u} {α:Type u} (a:α) {x y:List.{u} α} (h:x=y):List.cons.{u} α a x=List.cons.{u} α a y 证
+  确 (eq_subst (函 z=>List.cons.{u} α a x=List.cons.{u} α a z) h (自同 _))。
+
+// 过程、迹与存续核底座
+型 Process.{u,v} (S:Type u) (A:Type v):Type (max u v) 曰 mk (step:S→A→S→命)。
+定 Process.step.{u,v}:∀ (S:Type u) (A:Type v) (P:Process.{u,v} S A),S→A→S→命 曰
+  函 S A P=>Process.rec.{u,v,max (succ u) (succ v)} S A (函 (_:Process S A)=>S→A→S→命) (函 (st:S→A→S→命)=>st) P。
+型 Trace.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A):S→List.{v} A→S→命 曰
+  nil (s:S):Trace.{u,v} S A P s (List.nil.{v} A) s、
+  cons (s m t:S) (a:A) (as:List.{v} A) (hs:Process.step.{u,v} S A P s a m) (ht:Trace.{u,v} S A P m as t):Trace.{u,v} S A P s (List.cons.{v} A a as) t。
+定 Box.{u} (S:Type u) (R:S→S→命) (P:S→命) (x:S):命 曰 ∀ y:S,R x y→P y。
+定 Closed.{u} (S:Type u) (R:S→S→命) (P:S→命):命 曰 ∀ x:S,P x→Box.{u} S R P x。
+定 PostFixed.{u} (S:Type u) (F:(S→命)→S→命) (K:S→命):命 曰 ∀ x:S,K x→F K x。
+定 Gfp.{u} (S:Type u) (F:(S→命)→S→命) (x:S):命 曰 Exists.{succ u} (函 (K:S→命)=>PostFixed.{u} S F K∧K x)。
+定 guardBoxOp.{u} (S:Type u) (R:S→S→命) (guard K:S→命) (x:S):命 曰 guard x∧Box.{u} S R K x。
+定 procStepRel.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (s t:S):命 曰 Exists.{succ v} (函 (a:A)=>Process.step.{u,v} S A P s a t)。
+定 Kernel.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (guard:S→命) (s:S):命 曰 Gfp.{u} S (guardBoxOp.{u} S (procStepRel.{u,v} S A P) guard) s。
+定 Certificate.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (guard K:S→命):命 曰 (∀ s:S,K s→guard s)∧Closed.{u} S (procStepRel.{u,v} S A P) K。
+定 Invariant.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (I:S→命):命 曰 ∀ (s:S) (a:A) (t:S),Process.step.{u,v} S A P s a t→I s→I t。
+律 Certificate.kernel.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (guard K:S→命) (hCert:Certificate.{u,v} S A P guard K) (s:S) (hs:K s):Kernel.{u,v} S A P guard s 证 确 ⟨K,⟨函 x hx=>⟨(fstP hCert) x hx,(sndP hCert) x hx⟩,hs⟩⟩。
+定 iterMap.{u} (S:Type u) (g:S→S) (n:数) (x:S):S 曰 数之归 (函 (_:数)=>S→S) (函 (z:S)=>z) (函 (_:数) (ih:S→S) (z:S)=>ih (g z)) n x。
+定 detProcess.{u} (S:Type u) (g:S→S):Process.{u,0} S Unit 曰 Process.mk.{u,0} S Unit (函 (s:S) (_:Unit) (s':S)=>s'=g s)。
+型 OrderedScale.{u} (V:Type u):Type u 曰
+  mk (zero:V) (add:V→V→V) (le:V→V→命) (le_refl:∀ a:V,le a a) (le_trans:∀ a b c:V,le a b→le b c→le a c)
+     (zero_add:∀ a:V,add zero a=a) (add_zero:∀ a:V,add a zero=a) (add_le_add:∀ a b c d:V,le a b→le c d→le (add a c) (add b d))。
+定 OS_zero.{u} (V:Type u) (M:OrderedScale.{u} V):V 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale V)=>V) (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>z) M。
+定 OS_add.{u} (V:Type u) (M:OrderedScale.{u} V):V→V→V 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale V)=>V→V→V) (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>ad) M。
+定 OS_le.{u} (V:Type u) (M:OrderedScale.{u} V):V→V→命 曰 OrderedScale.rec.{u,succ u} V (函 (_:OrderedScale V)=>V→V→命) (函 (z:V) (ad:V→V→V) (le:V→V→命) (_:∀ a:V,le a a) (_:∀ a b c:V,le a b→le b c→le a c) (_:∀ a:V,ad z a=a) (_:∀ a:V,ad a z=a) (_:∀ a b c d:V,le a b→le c d→le (ad a c) (ad b d))=>le) M。
+律 OS_le_refl.{u} (V:Type u) (M:OrderedScale.{u} V) (a:V):OS_le V M a a 证 确 (OrderedScale.rec.{u,0} V (函 m=>OS_le V m a a) (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>hr a) M)。
+律 OS_le_trans.{u} (V:Type u) (M:OrderedScale.{u} V) (a b c:V) (h1:OS_le V M a b) (h2:OS_le V M b c):OS_le V M a c 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>OS_le V m a b→OS_le V m b c→OS_le V m a c) (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>ht a b c) M h1 h2)。
+律 OS_add_le_add.{u} (V:Type u) (M:OrderedScale.{u} V) (a b c d:V) (h1:OS_le V M a b) (h2:OS_le V M c d):OS_le V M (OS_add V M a c) (OS_add V M b d) 证
+  确 (OrderedScale.rec.{u,0} V (函 m=>OS_le V m a b→OS_le V m c d→OS_le V m (OS_add V m a c) (OS_add V m b d)) (函 (z:V) (ad:V→V→V) (le:V→V→命) (hr:∀ x:V,le x x) (ht:∀ x y w:V,le x y→le y w→le x w) (hza:∀ x:V,ad z x=x) (haz:∀ x:V,ad x z=x) (ha:∀ w x y z0:V,le w x→le y z0→le (ad w y) (ad x z0))=>ha a b c d) M h1 h2)。
+
+// 律 34–36: ScaleTube.toViabilityInvariant, toViabilityCertificate, certifies_kernel
+型 ScaleTube.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v):Type (max u v) 曰
+  mk (d:S→S→V) (qrefl:∀ x:S,d x x=OS_zero.{u} V M) (qtri:∀ x y z:S,OS_le.{u} V M (d x z) (OS_add.{u} V M (d x y) (d y z)))
+     (step:S→S) (ref:S→S) (viable:S→命) (gain:V→V) (eps:V) (radius:V)
+     (gain_mono:∀ r1 r2:V,OS_le.{u} V M r1 r2→OS_le.{u} V M (gain r1) (gain r2))
+     (radius_closed:OS_le.{u} V M (OS_add.{u} V M (gain radius) eps) radius)
+     (step_contract:∀ s:S,OS_le.{u} V M (d (step s) (ref (step s))) (OS_add.{u} V M (gain (d s (ref s))) eps))
+     (tube_sound:∀ s:S,OS_le.{u} V M (d s (ref s)) radius→viable s)。
+定 ST_step.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S):S→S 曰
+  ScaleTube.rec.{u,v,succ v} V M S (函 (_:ScaleTube.{u,v} V M S)=>S→S)
+    (函 (d:S→S→V) (_:∀ x:S,d x x=OS_zero V M) (_:∀ x y z:S,OS_le V M (d x z) (OS_add V M (d x y) (d y z))) (st rf:S→S) (vb:S→命) (gn:V→V) (ep rd:V)
+      (_:∀ r1 r2:V,OS_le V M r1 r2→OS_le V M (gn r1) (gn r2)) (_:OS_le V M (OS_add V M (gn rd) ep) rd)
+      (_:∀ s:S,OS_le V M (d (st s) (rf (st s))) (OS_add V M (gn (d s (rf s))) ep)) (_:∀ s:S,OS_le V M (d s (rf s)) rd→vb s)=>st) T。
+定 ST_viable.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S):S→命 曰
+  ScaleTube.rec.{u,v,succ v} V M S (函 (_:ScaleTube.{u,v} V M S)=>S→命)
+    (函 (d:S→S→V) (_:∀ x:S,d x x=OS_zero V M) (_:∀ x y z:S,OS_le V M (d x z) (OS_add V M (d x y) (d y z))) (st rf:S→S) (vb:S→命) (gn:V→V) (ep rd:V)
+      (_:∀ r1 r2:V,OS_le V M r1 r2→OS_le V M (gn r1) (gn r2)) (_:OS_le V M (OS_add V M (gn rd) ep) rd)
+      (_:∀ s:S,OS_le V M (d (st s) (rf (st s))) (OS_add V M (gn (d s (rf s))) ep)) (_:∀ s:S,OS_le V M (d s (rf s)) rd→vb s)=>vb) T。
+定 ScaleTube.tubeSet.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S) (s:S):命 曰
+  ScaleTube.rec.{u,v,1} V M S (函 (_:ScaleTube.{u,v} V M S)=>命)
+    (函 (d:S→S→V) (_:∀ x:S,d x x=OS_zero V M) (_:∀ x y z:S,OS_le V M (d x z) (OS_add V M (d x y) (d y z))) (st rf:S→S) (vb:S→命) (gn:V→V) (ep rd:V)
+      (_:∀ r1 r2:V,OS_le V M r1 r2→OS_le V M (gn r1) (gn r2)) (_:OS_le V M (OS_add V M (gn rd) ep) rd)
+      (_:∀ s0:S,OS_le V M (d (st s0) (rf (st s0))) (OS_add V M (gn (d s0 (rf s0))) ep)) (_:∀ s0:S,OS_le V M (d s0 (rf s0)) rd→vb s0)=>OS_le V M (d s (rf s)) rd) T。
+
+律 st_inv_aux.{u,v} {V:Type u} {S:Type v} (le:V→V→命) (add:V→V→V)
+  (le_refl:∀ a:V,le a a) (le_trans:∀ a b c:V,le a b→le b c→le a c) (add_le_add:∀ a b c d:V,le a b→le c d→le (add a c) (add b d))
+  (phi:S→V) (st:S→S) (gn:V→V) (ep rd:V) (gm:∀ r1 r2:V,le r1 r2→le (gn r1) (gn r2))
+  (rc:le (add (gn rd) ep) rd) (sc:∀ s:S,le (phi (st s)) (add (gn (phi s)) ep))
+  (s:S) (t:S) (hEq:t=st s) (hs:le (phi s) rd):le (phi t) rd 证
+  确 (eq_subst (函 w=>le (phi w) rd) (eq_symm hEq) (le_trans _ _ _ (sc s) (le_trans _ _ _ (add_le_add _ _ _ _ (gm _ _ hs) (le_refl ep)) rc)))。
+律 st_sound_aux.{u,v} {V:Type u} {S:Type v} (le:V→V→命) (phi:S→V) (vb:S→命) (rd:V) (ts:∀ s:S,le (phi s) rd→vb s) (s:S) (hs:le (phi s) rd):vb s 证 确 (ts s hs)。
+
+律 ScaleTube.toViabilityInvariant.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S):
+  Invariant.{v,0} S Unit (detProcess.{v} S (ST_step V M S T)) (ScaleTube.tubeSet V M S T) 证
+  确 (ScaleTube.rec.{u,v,0} V M S (函 m=>Invariant.{v,0} S Unit (detProcess S (ST_step V M S m)) (ScaleTube.tubeSet V M S m))
+    (函 d _ _ st rf vb gn ep rd gm rc sc _ s _ t hEq hs=>st_inv_aux (OS_le V M) (OS_add V M) (OS_le_refl V M) (OS_le_trans V M) (OS_add_le_add V M) (函 x=>d x (rf x)) st gn ep rd gm rc sc s t hEq hs) T)。
+
+律 ScaleTube.toViabilityCertificate.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S):
+  Certificate.{v,0} S Unit (detProcess.{v} S (ST_step V M S T)) (ST_viable V M S T) (ScaleTube.tubeSet V M S T) 证
+  立、
+  确 (ScaleTube.rec.{u,v,0} V M S (函 m=>∀ s:S,ScaleTube.tubeSet V M S m s→ST_viable V M S m s)
+    (函 d _ _ _ rf vb _ _ rd _ _ _ ts s hs=>st_sound_aux (OS_le V M) (函 x=>d x (rf x)) vb rd ts s hs) T)、
+  入 s hs t hEx、拆 hEx 曰 ⟨_,hEq⟩、确 (ScaleTube.toViabilityInvariant V M S T s Unit.star t hEq hs)。
+
+律 ScaleTube.certifies_kernel.{u,v} (V:Type u) (M:OrderedScale.{u} V) (S:Type v) (T:ScaleTube.{u,v} V M S)
+  (s:S) (hs:ScaleTube.tubeSet.{u,v} V M S T s):
+  Kernel.{v,0} S Unit (detProcess.{v} S (ST_step V M S T)) (ST_viable V M S T) s 证
+  确 (Certificate.kernel S Unit (detProcess S (ST_step V M S T)) (ST_viable V M S T) (ScaleTube.tubeSet V M S T)
+    (ScaleTube.toViabilityCertificate V M S T) s hs)。
+
+// ============================================================================
+
+// ============================================================================
+// 4. 分块迹拆分与尺度-时间界定理（律 46–49）
+// ============================================================================
+律 trace_split.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (m:数) (s t:S) (w:List.{v} A)
+  (hm:Le m (length.{v} A w)) (hTr:Trace.{u,v} S A P s w t):
+  Exists.{succ u} (函 (u0:S)=>Exists.{succ v} (函 (w1:List.{v} A)=>Exists.{succ v} (函 (w2:List.{v} A)=>
+    append.{v} A w1 w2=w∧(length.{v} A w1=m∧(Trace.{u,v} S A P s w1 u0∧Trace.{u,v} S A P u0 w2 t))))) 证
+  确 (数之归 (函 k=>∀ s0:S,∀ w0:List.{v} A,Le k (length.{v} A w0)→Trace S A P s0 w0 t→
+      Exists.{succ u} (函 (u0:S)=>Exists.{succ v} (函 (w1:List.{v} A)=>Exists.{succ v} (函 (w2:List.{v} A)=>append.{v} A w1 w2=w0∧(length.{v} A w1=k∧(Trace S A P s0 w1 u0∧Trace S A P u0 w2 t))))))
+    (函 s0 w0 _ hT=>⟨s0,List.nil.{v} A,w0,自同 w0,自同 零,Trace.nil S A P s0,hT⟩)
+    (函 k ih s0 w0 hk hT=>Trace.rec S A P
+      (函 u0 ys0 v0 _=>Le (继 k) (length.{v} A ys0)→v0=t→Exists.{succ u} (函 (u1:S)=>Exists.{succ v} (函 (w1:List.{v} A)=>Exists.{succ v} (函 (w2:List.{v} A)=>append.{v} A w1 w2=ys0∧(length.{v} A w1=继 k∧(Trace S A P u0 w1 u1∧Trace S A P u1 w2 t))))))
+      (函 u0 hNil _=>exfalso_thm _ (not_succ_le_zero k hNil))
+      (函 u0 m0 v0 a0 ys0 hSt hRest _ hLen hV=>ex_elim (ih m0 ys0 (le_of_succ_le_succ hLen) (eq_subst (函 z=>Trace S A P m0 ys0 z) hV hRest))
+        (函 u1 hw1=>ex_elim hw1 (函 w1 hw2=>ex_elim hw2 (函 w2 hp=>
+          ⟨u1,List.cons.{v} A a0 w1,w2,congrCons a0 (fstP hp),congrSucc (fstP (sndP hp)),
+           Trace.cons S A P u0 m0 u1 a0 w1 hSt (fstP (sndP (sndP hp))),sndP (sndP (sndP hp))⟩))))
+      s0 w0 t hT hk (自同 t)) m s w hm hTr)。
+
+律 epochTrace.{u,v} (S:Type u) (A:Type v) (P:Process.{u,v} S A) (E:数→S→命)
+  (estep:∀ t:数,∀ s:S,∀ a:A,∀ u0:S,E t s→Process.step.{u,v} S A P s a u0→E (继 t) u0)
+  (n:数) (s t:S) (w:List.{v} A) (hE:E n s) (hTr:Trace.{u,v} S A P s w t):E (加 n (length.{v} A w)) t 证
+  确 (Trace.rec S A P (函 s0 w0 t0 _=>∀ m:数,E m s0→E (加 m (length.{v} A w0)) t0)
+    (函 s0 m hm=>eq_subst (函 z=>E z s0) (eq_symm (dadd_zero m)) hm)
+    (函 s0 m0 t0 a0 ws0 hSt _ ih m hm=>
+      eq_subst (函 z=>E z t0) (eq_symm (dadd_succ m (length.{v} A ws0))) (ih (继 m) (estep m s0 a0 m0 hm hSt)))
+    s w t hTr n hE)。
+
+定 BlockStep.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V):命 曰
+  ∀ (k:数) (s:S) (q:Q) (r:V) (w:List.{v} A) (u0:S),
+    E (σ k) s→F k q→near s q r→length.{v} A w=sub (σ (继 k)) (σ k)→Trace.{u,v} S A P s w u0→
+    Exists.{succ z} (函 (b:B)=>Exists.{succ w} (函 (q':Q)=>Process.step.{w,z} Q B R q b q'∧(F (继 k) q'∧near u0 q' (gain r))))。
+
+定 BlockBody.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (k j:数) (q0:Q) (r0:V) (w0:List.{v} A) (t:S) (u0:S) (wr:List.{v} A) (bs:List.{z} B) (q':Q):命 曰
+  加 (length.{v} A wr) (sub (σ (加 j k)) (σ j))=length.{v} A w0∧
+  (length.{z} B bs=k∧(Trace.{w,z} Q B R q0 bs q'∧(Trace.{u,v} S A P u0 wr t∧
+    (E (σ (加 j k)) u0∧(F (加 j k) q'∧near u0 q' (iterMap.{q} V gain k r0))))))。
+定 BlockEx.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (k j:数) (q0:Q) (r0:V) (w0:List.{v} A) (t:S):命 曰
+  Exists.{succ u} (函 (u0:S)=>Exists.{succ v} (函 (wr:List.{v} A)=>Exists.{succ z} (函 (bs:List.{z} B)=>Exists.{succ w} (函 (q':Q)=>
+    BlockBody.{u,v,w,z,q} S A Q B V P R σ E F near gain k j q0 r0 w0 t u0 wr bs q'))))。
+定 BtbEx.{u,w,z,q} (S:Type u) (Q:Type w) (B:Type z) (V:Type q) (R:Process.{w,z} Q B) (σ:数→数) (F:数→Q→命) (gain:V→V)
+  (after:S→Q→V→命) (lenW:数) (t:S) (q0:Q) (r0:V):命 曰
+  Exists.{1} (函 (k0:数)=>Exists.{succ w} (函 (q1:Q)=>Exists.{succ z} (函 (bs1:List.{z} B)=>
+    length.{z} B bs1=k0∧(Le (σ k0) (加 (σ 零) lenW)∧(Le (继 (加 (σ 零) lenW)) (σ (继 k0))∧
+      (F k0 q1∧(Trace.{w,z} Q B R q0 bs1 q1∧after t q1 (iterMap.{q} V gain k0 r0))))))))。
+律 blockAdvance_base.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (j0:数) (s0:S) (q0:Q) (r0:V) (w0:List.{v} A) (t:S)
+  (e0:E (σ j0) s0) (f0:F j0 q0) (n0:near s0 q0 r0) (tr0:Trace.{u,v} S A P s0 w0 t):
+  BlockEx.{u,v,w,z,q} S A Q B V P R σ E F near gain 零 j0 q0 r0 w0 t 证
+  立 s0、立 w0、立 (List.nil.{z} B)、立 q0、
+  确 (令 hz:sub (σ (加 j0 零)) (σ j0)=零:=eq_subst (函 z=>sub (σ z) (σ j0)=零) (eq_symm (dadd_zero j0)) (sub_self_eq_zero (σ j0));
+    ⟨eq_trans (eq_subst (函 z=>加 (length.{v} A w0) z=加 (length.{v} A w0) 零) (eq_symm hz) (自同 _)) (dadd_zero (length.{v} A w0)),
+     自同 零,Trace.nil Q B R q0,tr0,
+     eq_subst (函 z=>E (σ z) s0) (eq_symm (dadd_zero j0)) e0,
+     eq_subst (函 z=>F z q0) (eq_symm (dadd_zero j0)) f0,n0⟩)。
+律 ba_tel (σ:数→数) (mono:∀ i j:数,Le i j→Le (σ i) (σ j)) (j0 k:数):
+  加 (sub (σ (加 j0 (继 k))) (σ (继 j0))) (sub (σ (继 j0)) (σ j0))=sub (σ (加 j0 (继 k))) (σ j0) 证
+  确 (sub_sub_cancel_mono (mono j0 (继 j0) (Le.step j0 j0 (Le.refl j0)))
+    (eq_subst (函 z=>Le (σ (继 j0)) (σ z)) (eq_symm (dadd_succ j0 k))
+      (mono (继 j0) (加 (继 j0) k) (eq_subst (函 z=>Le (继 j0) z) (add_comm k (继 j0)) (le_add_left (继 j0) k)))))。
+律 ba_hw_len.{v} (A:Type v) (σ:数→数) (j0:数) (w0 w1 w2:List.{v} A)
+  (hw:append.{v} A w1 w2=w0) (hw1:length.{v} A w1=sub (σ (继 j0)) (σ j0)):
+  length.{v} A w0=加 (length.{v} A w2) (sub (σ (继 j0)) (σ j0)) 证
+  确 (eq_trans (eq_subst (函 l=>length.{v} A w0=length.{v} A l) (eq_symm hw) (自同 _))
+    (eq_trans (length_append w1 w2)
+      (eq_subst (函 z=>加 (length.{v} A w1) (length.{v} A w2)=加 (length.{v} A w2) z) hw1 (add_comm (length.{v} A w1) (length.{v} A w2)))))。
+律 ba_rem_le.{v} (A:Type v) (σ:数→数) (mono:∀ i j:数,Le i j→Le (σ i) (σ j)) (j0 k:数)
+  (w0 w1 w2:List.{v} A) (hw:append.{v} A w1 w2=w0) (hw1:length.{v} A w1=sub (σ (继 j0)) (σ j0))
+  (hl0:Le (sub (σ (加 j0 (继 k))) (σ j0)) (length.{v} A w0)):
+  Le (sub (σ (加 (继 j0) k)) (σ (继 j0))) (length.{v} A w2) 证
+  确 (eq_subst (函 z=>Le (sub (σ z) (σ (继 j0))) (length.{v} A w2)) (dadd_succ j0 k)
+    (le_of_add_le_add_right (sub (σ (继 j0)) (σ j0))
+      (eq_subst (函 z=>Le (加 (sub (σ (加 j0 (继 k))) (σ (继 j0))) (sub (σ (继 j0)) (σ j0))) z) (ba_hw_len A σ j0 w0 w1 w2 hw hw1)
+        (eq_subst (函 z=>Le z (length.{v} A w0)) (eq_symm (ba_tel σ mono j0 k)) hl0))))。
+律 ba_hw_tot.{v} (A:Type v) (σ:数→数) (mono:∀ i j:数,Le i j→Le (σ i) (σ j)) (j0 k:数)
+  (w0 w1 w2 wr:List.{v} A) (hw:append.{v} A w1 w2=w0) (hw1:length.{v} A w1=sub (σ (继 j0)) (σ j0))
+  (hwr:加 (length.{v} A wr) (sub (σ (加 (继 j0) k)) (σ (继 j0)))=length.{v} A w2):
+  加 (length.{v} A wr) (sub (σ (加 j0 (继 k))) (σ j0))=length.{v} A w0 证
+  确 (令 hwr':加 (length.{v} A wr) (sub (σ (加 j0 (继 k))) (σ (继 j0)))=length.{v} A w2:=
+      eq_subst (函 z=>加 (length.{v} A wr) (sub (σ z) (σ (继 j0)))=length.{v} A w2) (eq_symm (dadd_succ j0 k)) hwr;
+    eq_trans (eq_subst (函 z=>加 (length.{v} A wr) z=加 (length.{v} A wr) (加 (sub (σ (加 j0 (继 k))) (σ (继 j0))) (sub (σ (继 j0)) (σ j0)))) (ba_tel σ mono j0 k) (自同 _))
+      (eq_trans (eq_symm (add_assoc (length.{v} A wr) (sub (σ (加 j0 (继 k))) (σ (继 j0))) (sub (σ (继 j0)) (σ j0))))
+        (eq_trans (eq_subst (函 z=>加 z (sub (σ (继 j0)) (σ j0))=加 (length.{v} A w2) (sub (σ (继 j0)) (σ j0))) (eq_symm hwr') (自同 _))
+          (eq_symm (ba_hw_len A σ j0 w0 w1 w2 hw hw1)))))。
+律 ba_pack_body.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (mono:∀ i j:数,Le i j→Le (σ i) (σ j)) (j0 k:数) (q0 q1:Q) (r0:V) (b:B) (stepR:Process.step.{w,z} Q B R q0 b q1)
+  (w0 w1 w2:List.{v} A) (hw:append.{v} A w1 w2=w0) (hw1:length.{v} A w1=sub (σ (继 j0)) (σ j0)) (t:S)
+  (u:S) (wr:List.{v} A) (bs:List.{z} B) (q':Q)
+  (hrp:BlockBody.{u,v,w,z,q} S A Q B V P R σ E F near gain k (继 j0) q1 (gain r0) w2 t u wr bs q'):
+  BlockEx.{u,v,w,z,q} S A Q B V P R σ E F near gain (继 k) j0 q0 r0 w0 t 证
+  立 u、立 wr、立 (List.cons.{z} B b bs)、立 q'、
+  确 (令 h1:=sndP hrp; 令 h2:=sndP h1; 令 h3:=sndP h2; 令 h4:=sndP h3; 令 h5:=sndP h4;
+    ⟨ba_hw_tot A σ mono j0 k w0 w1 w2 wr hw hw1 (fstP hrp),congrSucc (fstP h1),Trace.cons Q B R q0 q1 q' b bs stepR (fstP h2),fstP h3,
+     eq_subst (函 z=>E (σ z) u) (eq_symm (dadd_succ j0 k)) (fstP h4),
+     eq_subst (函 z=>F z q') (eq_symm (dadd_succ j0 k)) (fstP h5),sndP h5⟩)。
+律 blockAdvance_step.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (mono:∀ i j:数,Le i j→Le (σ i) (σ j))
+  (estep:∀ t:数,∀ s:S,∀ a:A,∀ u0:S,E t s→Process.step.{u,v} S A P s a u0→E (继 t) u0)
+  (block:BlockStep.{u,v,w,z,q} S A Q B V P R σ E F near gain)
+  (t:S) (k:数)
+  (ih:∀ j0:数,∀ s0:S,∀ q0:Q,∀ r0:V,∀ w0:List.{v} A,
+      E (σ j0) s0→F j0 q0→near s0 q0 r0→Le (sub (σ (加 j0 k)) (σ j0)) (length.{v} A w0)→Trace.{u,v} S A P s0 w0 t→
+      BlockEx.{u,v,w,z,q} S A Q B V P R σ E F near gain k j0 q0 r0 w0 t)
+  (j0:数) (s0:S) (q0:Q) (r0:V) (w0:List.{v} A)
+  (e0:E (σ j0) s0) (f0:F j0 q0) (n0:near s0 q0 r0) (hl0:Le (sub (σ (加 j0 (继 k))) (σ j0)) (length.{v} A w0)) (tr0:Trace.{u,v} S A P s0 w0 t):
+  BlockEx.{u,v,w,z,q} S A Q B V P R σ E F near gain (继 k) j0 q0 r0 w0 t 证
+  拆 (trace_split S A P (sub (σ (继 j0)) (σ j0)) s0 t w0
+      (le_trans _ _ _ (le_add_left _ _) (eq_subst (函 z=>Le z (length.{v} A w0)) (eq_symm (ba_tel σ mono j0 k)) hl0)) tr0)
+    曰 ⟨u1,hu1⟩、拆 hu1 曰 ⟨w1,hw2⟩、拆 hw2 曰 ⟨w2,hwp⟩、
+  拆 (block j0 s0 q0 r0 w1 u1 e0 f0 n0 (fstP (sndP hwp)) (fstP (sndP (sndP hwp)))) 曰 ⟨b,hbq1⟩、拆 hbq1 曰 ⟨q1,hq1⟩、
+  确 (ex_elim (ih (继 j0) u1 q1 (gain r0) w2
+      (eq_subst (函 z=>E z u1) (add_sub_of_le (mono j0 (继 j0) (Le.step j0 j0 (Le.refl j0))))
+        (eq_subst (函 z=>E (加 (σ j0) z) u1) (fstP (sndP hwp)) (epochTrace S A P E estep (σ j0) s0 u1 w1 e0 (fstP (sndP (sndP hwp))))))
+      (fstP (sndP hq1)) (sndP (sndP hq1))
+      (ba_rem_le A σ mono j0 k w0 w1 w2 (fstP hwp) (fstP (sndP hwp)) hl0)
+      (sndP (sndP (sndP hwp)))) (函 u hr1=>
+    ex_elim hr1 (函 wr hr2=>ex_elim hr2 (函 bs hr3=>ex_elim hr3 (函 q' hrp=>
+      ba_pack_body S A Q B V P R σ E F near gain mono j0 k q0 q1 r0 b (fstP hq1) w0 w1 w2 (fstP hwp) (fstP (sndP hwp)) t u wr bs q' hrp)))))。
+律 blockAdvance.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (mono:∀ i j:数,Le i j→Le (σ i) (σ j))
+  (estep:∀ t:数,∀ s:S,∀ a:A,∀ u0:S,E t s→Process.step.{u,v} S A P s a u0→E (继 t) u0)
+  (block:BlockStep.{u,v,w,z,q} S A Q B V P R σ E F near gain)
+  (m j:数) (s:S) (q:Q) (r:V) (w:List.{v} A) (t:S)
+  (hE:E (σ j) s) (hF:F j q) (hNear:near s q r) (hLen:Le (sub (σ (加 j m)) (σ j)) (length.{v} A w)) (hTr:Trace.{u,v} S A P s w t):
+  Exists.{succ u} (函 (u0:S)=>Exists.{succ v} (函 (wr:List.{v} A)=>Exists.{succ z} (函 (bs:List.{z} B)=>Exists.{succ w} (函 (q':Q)=>
+    加 (length.{v} A wr) (sub (σ (加 j m)) (σ j))=length.{v} A w∧
+    (length.{z} B bs=m∧(Trace.{w,z} Q B R q bs q'∧(Trace.{u,v} S A P u0 wr t∧
+      (E (σ (加 j m)) u0∧(F (加 j m) q'∧near u0 q' (iterMap.{q} V gain m r)))))))))) 证
+  确 (数之归 (函 k=>∀ j0:数,∀ s0:S,∀ q0:Q,∀ r0:V,∀ w0:List.{v} A,
+      E (σ j0) s0→F j0 q0→near s0 q0 r0→Le (sub (σ (加 j0 k)) (σ j0)) (length.{v} A w0)→Trace.{u,v} S A P s0 w0 t→
+      BlockEx.{u,v,w,z,q} S A Q B V P R σ E F near gain k j0 q0 r0 w0 t)
+    (函 j0 s0 q0 r0 w0 e0 f0 n0 _ tr0=>blockAdvance_base S A Q B V P R σ E F near gain j0 s0 q0 r0 w0 t e0 f0 n0 tr0)
+    (函 k ih=>blockAdvance_step S A Q B V P R σ E F near gain mono estep block t k ih)
+    m j s q r w hE hF hNear hLen hTr)。
+律 btb_wr_lt.{v} (A:Type v) (σ:数→数) (mono:∀ i j:数,Le i j→Le (σ i) (σ j)) (k:数) (w wr:List.{v} A)
+  (hwr:加 (length.{v} A wr) (sub (σ (加 零 k)) (σ 零))=length.{v} A w)
+  (hk_hi:Le (继 (加 (σ 零) (length.{v} A w))) (σ (继 k))):
+  Le (继 (length.{v} A wr)) (sub (σ (继 k)) (σ k)) 证
+  确 (令 h0k:Le (σ 零) (σ k):=mono 零 k (zero_le k);
+    令 htot:加 (σ 零) (length.{v} A w)=加 (length.{v} A wr) (σ k):=
+      eq_trans (eq_subst (函 z=>加 (σ 零) z=加 (σ 零) (加 (length.{v} A wr) (sub (σ k) (σ 零)))) hwr (自同 _))
+        (eq_trans (eq_symm (add_assoc (σ 零) (length.{v} A wr) (sub (σ k) (σ 零))))
+          (eq_trans (eq_subst (函 z=>加 z (sub (σ k) (σ 零))=加 (length.{v} A wr) (加 (σ 零) (sub (σ k) (σ 零)))) (eq_symm (add_comm (σ 零) (length.{v} A wr))) (add_assoc (length.{v} A wr) (σ 零) (sub (σ k) (σ 零))))
+            (eq_subst (函 z=>加 (length.{v} A wr) z=加 (length.{v} A wr) (σ k)) (eq_symm (add_sub_of_le h0k)) (自同 _))));
+    令 hlt_add:Le (继 (加 (length.{v} A wr) (σ k))) (加 (sub (σ (继 k)) (σ k)) (σ k)):=
+      eq_subst (函 z=>Le (继 (加 (length.{v} A wr) (σ k))) z) (eq_symm (sub_add_of_le (mono k (继 k) (Le.step k k (Le.refl k)))))
+        (eq_subst (函 z=>Le (继 z) (σ (继 k))) htot hk_hi);
+    @le_of_add_le_add_right (继 (length.{v} A wr)) (sub (σ (继 k)) (σ k)) (σ k) hlt_add)。
+律 btb_pack.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (after:S→Q→V→命) (mono:∀ i j:数,Le i j→Le (σ i) (σ j))
+  (exc:∀ (k:数) (s:S) (q:Q) (r:V) (w:List.{v} A) (u0:S),
+    E (σ k) s→F k q→near s q r→Le (继 (length.{v} A w)) (sub (σ (继 k)) (σ k))→Trace.{u,v} S A P s w u0→after u0 q r)
+  (t:S) (q0:Q) (r0:V) (w:List.{v} A) (k:数) (hk_lo:Le (σ k) (加 (σ 零) (length.{v} A w))) (hk_hi:Le (继 (加 (σ 零) (length.{v} A w))) (σ (继 k)))
+  (u:S) (wr:List.{v} A) (bs:List.{z} B) (q:Q)
+  (hrp:BlockBody.{u,v,w,z,q} S A Q B V P R σ E F near gain k 零 q0 r0 w t u wr bs q):
+  BtbEx.{u,w,z,q} S Q B V R σ F gain after (length.{v} A w) t q0 r0 证
+  立 k、立 q、立 bs、
+  确 (令 h1:=sndP hrp; 令 h2:=sndP h1; 令 h3:=sndP h2; 令 h4:=sndP h3; 令 h5:=sndP h4;
+    ⟨fstP h1,hk_lo,hk_hi,fstP h5,fstP h2,exc k u q (iterMap V gain k r0) wr t (fstP h4) (fstP h5) (sndP h5) (btb_wr_lt A σ mono k w wr (fstP hrp) hk_hi) (fstP h3)⟩)。
+律 blockTraceBound.{u,v,w,z,q} (S:Type u) (A:Type v) (Q:Type w) (B:Type z) (V:Type q)
+  (P:Process.{u,v} S A) (R:Process.{w,z} Q B) (σ:数→数) (E:数→S→命) (F:数→Q→命) (near:S→Q→V→命) (gain:V→V)
+  (after:S→Q→V→命)
+  (mono:∀ i j:数,Le i j→Le (σ i) (σ j))
+  (cover:∀ n:数,Exists.{1} (函 (k:数)=>Le (σ k) (加 (σ 零) n)∧Le (继 (加 (σ 零) n)) (σ (继 k))))
+  (estep:∀ t:数,∀ s:S,∀ a:A,∀ u0:S,E t s→Process.step.{u,v} S A P s a u0→E (继 t) u0)
+  (block:BlockStep.{u,v,w,z,q} S A Q B V P R σ E F near gain)
+  (exc:∀ (k:数) (s:S) (q:Q) (r:V) (w:List.{v} A) (u0:S),
+    E (σ k) s→F k q→near s q r→Le (继 (length.{v} A w)) (sub (σ (继 k)) (σ k))→Trace.{u,v} S A P s w u0→after u0 q r)
+  (s0 t:S) (q0:Q) (r0:V) (w:List.{v} A) (he:E (σ 零) s0) (hf:F 零 q0) (hn:near s0 q0 r0) (hTr:Trace.{u,v} S A P s0 w t):
+  Exists.{1} (函 (k:数)=>Exists.{succ w} (函 (q:Q)=>Exists.{succ z} (函 (bs:List.{z} B)=>
+    length.{z} B bs=k∧(Le (σ k) (加 (σ 零) (length.{v} A w))∧(Le (继 (加 (σ 零) (length.{v} A w))) (σ (继 k))∧
+      (F k q∧(Trace.{w,z} Q B R q0 bs q∧after t q (iterMap.{q} V gain k r0)))))))) 证
+  拆 (cover (length.{v} A w)) 曰 ⟨k,hkc⟩、
+  确 (令 hk_lo:=fstP hkc; 令 hk_hi:=sndP hkc;
+    ex_elim (blockAdvance S A Q B V P R σ E F near gain mono estep block k 零 s0 q0 r0 w t he hf hn (sub_le_of_le_add hk_lo) hTr) (函 u hr1=>
+      ex_elim hr1 (函 wr hr2=>ex_elim hr2 (函 bs hr3=>ex_elim hr3 (函 q hrp=>
+        btb_pack S A Q B V P R σ E F near gain after mono exc t q0 r0 w k hk_lo hk_hi u wr bs q hrp)))))。
+
+// ============================================================================
+// 5. 下半部总束律 ViabilityPart2_all（覆盖 34–36, 46–49）
+// ============================================================================
+律 ViabilityPart2_all (P:命) (h:P):P 证
+  确 (令 t35:=@ScaleTube.toViabilityCertificate.{0,0};
+      令 t36:=@ScaleTube.certifies_kernel.{0,0};
+      令 t49:=@blockTraceBound.{0,0,0,0,0}; h)。
