@@ -15,9 +15,9 @@
   },
   "theories/becoming/ALIGNMENT-FOUNDATION.zh.md": {
    "revised": "2026-12-08",
-   "english": "75a173297f0bfd7f72c5b3935b9181fd9666490d84aa6c81c8893f4a5a0d2db9",
-   "chinese": "3233de3ec8a84a2f58a5556739c694efbf38ce02739da6746b62eb45eef8fcaa",
-   "english_commit": "a92eabf95e"
+   "english": "0cfa8156073d79983f665b8bb8ef7bb153b6adedb9b19620ac9101b37e2bacba",
+   "chinese": "2fb382e572afa202ff2e85e544cc1d774151ba48f9f3fa501826fd8feb284aff",
+   "english_commit": "3ccb69ce36"
   },
   "theories/becoming/KERNEL.zh.md": {
    "revised": "2026-12-08",
@@ -33,9 +33,9 @@
   },
   "theories/becoming/daoli/THE-MAP-OF-WISDOM.zh.md": {
    "revised": "2026-12-08",
-   "english": "e6fcb90b1d278aba5d25293abd26b042d24cdf505d6e8c7caa1aa8a3fe148b87",
-   "chinese": "d35095de971042d3e3c8d31a393fac4fb1eee02ee46ce705f404820922775f57",
-   "english_commit": "38b4fbff0d"
+   "english": "af7ddb03aed9d7d0e892768be1baa1bbd61b69a559227f700eb118b1915f1139",
+   "chinese": "30fb4faa3c961292841b7ec4b59f7d91df6f1625d1d952829c8a37c115b964b4",
+   "english_commit": "0ab9a21824"
   },
   "theories/becoming/review/README.zh.md": {
    "revised": "2026-12-08",
