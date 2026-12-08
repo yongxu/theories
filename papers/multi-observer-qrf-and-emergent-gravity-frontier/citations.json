@@ -5,7 +5,7 @@
   "receipts": {
     "MultiObserverQRFGluing": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
-      "receipt_sha256": "3dc995b4fdf20c0573dd56cd3a659f1b578e3757c5abc20130694b232d19b632"
+      "receipt_sha256": "b826a322f12c9762d9fafad0957a76c7bac40344429a730c4e82d89fefc62834"
     },
     "ApproxHSMIAndEffectiveQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",
@@ -17,7 +17,7 @@
     },
     "TypeIIIQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/typeiii-qnec/typeiii-qnec-verification.json",
-      "receipt_sha256": "ef7d53a1040ad9d850b385a96540679f8e323ba9ba8d258d2836bd81d31c6f52"
+      "receipt_sha256": "7b2460ec8fb24258addb90485ca53031d445e5111ee7e574e98755173bf45de4"
     }
   },
   "anchors": [
@@ -148,7 +148,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multiObserverQRFGluingLaw_holds",
-      "line": 90,
+      "line": 112,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Root MultiObserverQRFGluing unification law"
@@ -159,7 +159,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_cannot_entail_nonperturbative_strong_qg",
-      "line": 178,
+      "line": 202,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Strong Wall 2 ParamIndep lock: perturbative/corridor QRF gluing never solves non-perturbative QG"
@@ -170,7 +170,7 @@
       "module": "MultiObserverQRFGluing",
       "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "full_name": "MultiObserverQRFGluing.multi_observer_qrf_evaluative_non_entails",
-      "line": 238,
+      "line": 262,
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Is-Ought ParamIndep boundary for multi-observer QRF dynamics"
@@ -361,6 +361,204 @@
       "kind": "theorem",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "claim": "Baseline CLPW crossed-product Type III QNEC to Type II QFC lift (whose hArea2 assumption is peeled in PF2)"
+    },
+    {
+      "id": "F32",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.nonabelian_qrf_gauge_covariance",
+      "line": 304,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "0-axiom non-Abelian 1-cocycle walk holonomy covariance under local observer gauge changes"
+    },
+    {
+      "id": "F33",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.nonabelian_qrf_cech_cocycle_gluing_iff",
+      "line": 444,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "0-axiom non-Abelian Cech 1-cocycle gluing equivalence across closed cycles"
+    },
+    {
+      "id": "F34",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.nonabelian_commutator_abelianization_fiber_split",
+      "line": 540,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "0-axiom Abelianization FiberSplit: scalar flux sum collapses commutator holonomy and refutes closed certs"
+    },
+    {
+      "id": "F35",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.d3_abelianization_blind_to_commutator_holonomy",
+      "line": 676,
+      "kind": "theorem",
+      "axioms": [],
+      "claim": "0-axiom concrete D3 parity Abelianization FiberSplit refuting scalar-flux decoders"
+    },
+    {
+      "id": "F36",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.su2_exp_formula",
+      "line": 873,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Exact SU(2) exponential formula exp(i t Q) = cos t I + i sin t Q proved via HasDerivAt"
+    },
+    {
+      "id": "F37",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.su2_unitary_saturation_ceiling",
+      "line": 1011,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Strong-coupling SU(2) saturation ceiling ||U - 1|| <= 2 breaking linear scaling above |G*Phi| > 20/9 (P_QRF_2)"
+    },
+    {
+      "id": "F38",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.su2_dressed_loop_gauge_covariance",
+      "line": 1043,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Gauge covariance and unitary-norm invariance of dressed SU(2) triangle holonomy"
+    },
+    {
+      "id": "F39",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.su2_bch_quadratic_curvature_hasDerivAt",
+      "line": 1334,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Irreducible O(G^2 |phi1*phi2|) BCH curvature lower bound via HasDerivAt on zero-flux commutator loop"
+    },
+    {
+      "id": "F40",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.pauli_triangle_zero_flux_nonabelian_obstruction",
+      "line": 1603,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Zero-scalar-flux (sigma_x, sigma_y, sigma_z) triangle holonomy obstruction via BCH second derivative (P_QRF_6)"
+    },
+    {
+      "id": "F41",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.pqrf6_concrete_balanced_flux_defeat",
+      "line": 1804,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Concrete (4/5, 3/5, -7/5) zero-flux falsification witness matching P_QRF_6"
+    },
+    {
+      "id": "F42",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.nonabelian_qrf_mother_system_fiber_split",
+      "line": 1917,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "MotherSystem fold & zero-flux Abelianization FiberSplit refuting scalar-flux gluing certificates"
+    },
+    {
+      "id": "F43",
+      "receipt_key": "MultiObserverQRFGluing",
+      "module": "MultiObserverQRFGluing.NonAbelianQRFHolonomy",
+      "file": "multi-observer-qrf-gluing/MultiObserverQRFGluing/NonAbelianQRFHolonomy.lean",
+      "full_name": "MultiObserverQRFGluing.nonabelian_qrf_cannot_entail_nonperturbative_strong_qg",
+      "line": 2055,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Strong Wall 2 ParamIndep lock for non-Abelian SU(2) QRF holonomy"
+    },
+    {
+      "id": "F44",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.raychaudhuri_einstein_area_second_deriv",
+      "line": 56,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "C03 peel: Mathlib HasDerivAt derivation of (area/(4G))'' from null Raychaudhuri + Einstein balance"
+    },
+    {
+      "id": "F45",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.raychaudhuri_clpw_stationary_focusing",
+      "line": 118,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "C03 peel: stationary-cut (theta = 0) cShift-invariant Type II QFC focusing from Raychaudhuri + QNEC"
+    },
+    {
+      "id": "F46",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.raychaudhuri_feeds_clpw_bridge",
+      "line": 178,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "C03 peel: discharges hArea1/hArea2 of clpw_crossed_product_qnec_to_qfc via derived Raychaudhuri witnesses"
+    },
+    {
+      "id": "F47",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.out_of_stationarity_expansion_breaks_area_concavity",
+      "line": 238,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "C03 peel: theta^2/2 > sigmaSq breaks naive area concavity unless QNEC margin absorbs expansion excess"
+    },
+    {
+      "id": "F48",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.out_of_stationarity_expansion_witness",
+      "line": 318,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "C03 peel: explicit smooth vacuum congruence (1+x)^2 countermodel breaking area concavity and absorbing via sOut"
+    },
+    {
+      "id": "F49",
+      "receipt_key": "TypeIIIQNEC",
+      "module": "TypeIIIQNEC.RaychaudhuriCLPWBackreaction",
+      "file": "typeiii-qnec/TypeIIIQNEC/RaychaudhuriCLPWBackreaction.lean",
+      "full_name": "TypeIIIQNEC.semiclassical_raychaudhuri_cannot_entail_nonperturbative_backreaction",
+      "line": 495,
+      "kind": "theorem",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "claim": "Wall 2 ParamIndep lock keeping non-perturbative quantum stress-tensor backreaction explicitly open"
     }
   ]
 }

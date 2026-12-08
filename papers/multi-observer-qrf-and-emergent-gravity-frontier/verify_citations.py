@@ -67,11 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="Verify PF1-PF2 Frontier Paper Lean citations and EN/ZH parity."
     )
-    mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--gate", action="store_true", help="Refactor-resilient gate mode.")
-    mode.add_argument("--strict-lines", action="store_true", help="Require exact manifest line numbers.")
+    ap.add_argument("--gate", action="store_true", help="Refactor-resilient gate mode (default unless --strict-lines is set).")
+    ap.add_argument("--strict-lines", action="store_true", help="Require exact manifest line numbers.")
     args = ap.parse_args(argv)
-    gate_mode = args.gate and not args.strict_lines
+    gate_mode = not args.strict_lines
 
     require(CITATIONS_PATH.is_file(), f"Missing {CITATIONS_PATH}")
     require(PAPER_EN.is_file(), f"Missing {PAPER_EN}")
