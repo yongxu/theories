@@ -68,20 +68,20 @@ def natSemiringFiber : SemiringFiber Nat where
   add_assoc := Nat.add_assoc
   one := 1
   mul := Nat.mul
-  mul_assoc := nat_mul_assoc
-  one_mul := nat_one_mul
-  mul_one := nat_zero_add
-  zero_mul := nat_zero_mul
-  mul_zero := fun _ => rfl
-  left_distrib := nat_left_distrib
-  right_distrib := nat_right_distrib
+  mul_assoc := Becoming.mul_assoc_nat
+  one_mul := Nat.one_mul
+  mul_one := Nat.mul_one
+  zero_mul := Nat.zero_mul
+  mul_zero := Nat.mul_zero
+  left_distrib := Becoming.CoreHelpers.mul_add_nat
+  right_distrib := Becoming.add_mul_split
   mul_mono h₁ h₂ := Nat.mul_le_mul h₁ h₂
 
 theorem natSemiringFiber_comm_add : Commutative natSemiringFiber.toAddBase :=
-  nat_add_comm
+  Nat.add_comm
 
 theorem natSemiringFiber_comm_mul : Commutative natSemiringFiber.toMulBase :=
-  nat_mul_comm
+  Nat.mul_comm
 
 /-- Two-operation commutative field fiber whose order agrees with equality (`0` axioms). -/
 structure FieldFiber (F : Type u) extends SemiringFiber F where
@@ -143,7 +143,7 @@ theorem FieldFiber.add_cancel {F : Type u} (Fd : FieldFiber F) {a b c : F}
     _ = Fd.add b Fd.zero := congrArg (Fd.add b) (Fd.add_neg c)
     _ = b := Fd.add_zero b
 
-theorem FieldFiber.inv_mul {F : Type u} (Fd : FieldFiber F) {a : F} (hne : a ≠ Fd.zero) :
+private theorem fieldFiber_inv_mul {F : Type u} (Fd : FieldFiber F) {a : F} (hne : a ≠ Fd.zero) :
     Fd.mul (Fd.inv a) a = Fd.one :=
   (Fd.mul_comm (Fd.inv a) a).trans (Fd.mul_inv a hne)
 
@@ -228,7 +228,7 @@ theorem fieldFiber_eliminate_coef {C : Type u} {F : Type v} (Fd : FieldFiber F)
           = Fd.add
               (Fd.mul (Fd.neg (Fd.mul (r.coef x) (Fd.inv (p.coef x)))) (p.coef x))
               (Fd.mul (Fd.mul (r.coef x) (Fd.inv (p.coef x))) (p.coef x)) := by
-            rw [Fd.mul_assoc, Fd.inv_mul hp, Fd.mul_one]
+            rw [Fd.mul_assoc, fieldFiber_inv_mul Fd hp, Fd.mul_one]
         _ = Fd.mul
               (Fd.add (Fd.neg (Fd.mul (r.coef x) (Fd.inv (p.coef x))))
                 (Fd.mul (r.coef x) (Fd.inv (p.coef x))))
@@ -262,16 +262,16 @@ theorem shareLe_trans {p q r : SharePair} (hpq : shareLe p q) (hqr : shareLe q r
     Nat.mul_le_mul_right r.other hpq
   have h2 : q.carrier * r.other * p.other ≤ r.carrier * q.other * p.other :=
     Nat.mul_le_mul_right p.other hqr
-  have hmid : q.carrier * p.other * r.other = q.carrier * r.other * p.other := by
-    rw [nat_mul_assoc, nat_mul_comm p.other r.other, ← nat_mul_assoc]
-  have htop : r.carrier * q.other * p.other = r.carrier * p.other * q.other := by
-    rw [nat_mul_assoc, nat_mul_comm q.other p.other, ← nat_mul_assoc]
-  have hleft : p.carrier * q.other * r.other = p.carrier * r.other * q.other := by
-    rw [nat_mul_assoc, nat_mul_comm q.other r.other, ← nat_mul_assoc]
+  have hmid : q.carrier * p.other * r.other = q.carrier * r.other * p.other :=
+    Becoming.Naturals.mul_right_comm q.carrier p.other r.other
+  have htop : r.carrier * q.other * p.other = r.carrier * p.other * q.other :=
+    Becoming.Naturals.mul_right_comm r.carrier q.other p.other
+  have hleft : p.carrier * q.other * r.other = p.carrier * r.other * q.other :=
+    Becoming.Naturals.mul_right_comm p.carrier q.other r.other
   have hcomb : p.carrier * r.other * q.other ≤ r.carrier * p.other * q.other := by
     rw [← hleft, ← htop]
     exact Nat.le_trans h1 (hmid ▸ h2)
-  exact nat_le_of_mul_le_mul_right q.other_pos hcomb
+  exact Nat.le_of_mul_le_mul_right hcomb q.other_pos
 
 def selectStep (p : SharePair) (a m : Nat) (ha : 0 < a) : SharePair where
   carrier := p.carrier * (a + m)
@@ -285,10 +285,7 @@ theorem paced_margin_rises_strictly (p : SharePair) (a m : Nat)
   dsimp [shareLt, selectStep]
   have h1 : p.carrier * p.other * a < p.carrier * p.other * (a + m) :=
     Nat.mul_lt_mul_of_pos_left (Nat.lt_add_of_pos_right hm) (Nat.mul_pos hc p.other_pos)
-  have hl : p.carrier * (p.other * a) = p.carrier * p.other * a := (nat_mul_assoc _ _ _).symm
-  have hr : p.carrier * (a + m) * p.other = p.carrier * p.other * (a + m) := by
-    rw [nat_mul_assoc, nat_mul_comm (a + m) p.other, ← nat_mul_assoc]
-  rw [hl, hr]
+  rw [(Becoming.mul_assoc_nat _ _ _).symm, Becoming.Naturals.mul_right_comm p.carrier (a + m) p.other]
   exact h1
 
 /-! ## 5. Triangular Identity & Cantor Pairing Injectivity (`#093`, `#094`) -/
@@ -298,54 +295,40 @@ def tri : Nat → Nat
   | 0 => 0
   | n + 1 => tri n + (n + 1)
 
-theorem tri_twice : ∀ n : Nat, tri n * 2 = n * (n + 1)
-  | 0 => rfl
-  | n + 1 => by
-    dsimp [tri]
-    rw [nat_right_distrib, tri_twice n, nat_mul_comm n (n + 1), ← nat_left_distrib]
-
-theorem tri_mono : ∀ {a b : Nat}, a ≤ b → tri a ≤ tri b
+private theorem tri_mono_aux : ∀ {a b : Nat}, a ≤ b → tri a ≤ tri b
   | 0, _, _ => Nat.zero_le _
   | a + 1, 0, h => False.elim (Nat.not_succ_le_zero a h)
   | _ + 1, _ + 1, h =>
-    Nat.add_le_add (tri_mono (Nat.le_of_succ_le_succ h)) h
+    Nat.add_le_add (tri_mono_aux (Nat.le_of_succ_le_succ h)) h
 
-theorem tri_lt_step {s t : Nat} (h : s < t) : tri s + s < tri t := by
-  have hs1 : s + 1 ≤ t := h
-  have hm : tri (s + 1) ≤ tri t := tri_mono hs1
-  have hstep : tri s + s < tri s + (s + 1) := Nat.add_lt_add_left (Nat.lt_succ_self s) (tri s)
-  exact Nat.lt_of_lt_of_le hstep hm
+private theorem tri_lt_step {s t : Nat} (h : s < t) : tri s + s < tri t :=
+  Nat.lt_of_lt_of_le (Nat.add_lt_add_left (Nat.lt_succ_self s) (tri s)) (tri_mono_aux h)
 
 /-- Cantor pairing bijection into `Nat` (`0` axioms). -/
 def pairCode (a b : Nat) : Nat :=
   tri (a + b) + a
 
-theorem pairCode_lt_of_sum_lt {a b c d : Nat} (hsum : a + b < c + d) :
-    pairCode a b < pairCode c d := by
-  dsimp [pairCode]
-  have ha : a ≤ a + b := Nat.le_add_right a b
-  have h1 : tri (a + b) + a ≤ tri (a + b) + (a + b) := Nat.add_le_add_left ha _
-  have h2 : tri (a + b) + (a + b) < tri (c + d) := tri_lt_step hsum
-  have h3 : tri (c + d) ≤ tri (c + d) + c := Nat.le_add_right _ _
-  exact Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt h1 h2) h3
+private theorem pairCode_lt_of_sum_lt_aux {a b c d : Nat} (hsum : a + b < c + d) :
+    pairCode a b < pairCode c d :=
+  Nat.lt_of_lt_of_le
+    (Nat.lt_of_le_of_lt (Nat.add_le_add_left (Nat.le_add_right a b) _) (tri_lt_step hsum))
+    (Nat.le_add_right _ _)
 
 /-- Injectivity of Cantor `pairCode` (`#094`: `GenerativeViability.Core.pairCode_inj`). -/
 theorem pairCode_inj {a b c d : Nat} (h : pairCode a b = pairCode c d) :
     a = c ∧ b = d := by
-  match nat_trichotomy (a + b) (c + d) with
+  match Nat.lt_trichotomy (a + b) (c + d) with
   | Or.inl hlt =>
-    exact False.elim (Nat.not_lt_of_le (Nat.le_of_eq h.symm) (pairCode_lt_of_sum_lt hlt))
+    exact False.elim (Nat.not_lt_of_le (Nat.le_of_eq h.symm) (pairCode_lt_of_sum_lt_aux hlt))
   | Or.inr (Or.inr hgt) =>
-    exact False.elim (Nat.not_lt_of_le (Nat.le_of_eq h) (pairCode_lt_of_sum_lt hgt))
+    exact False.elim (Nat.not_lt_of_le (Nat.le_of_eq h) (pairCode_lt_of_sum_lt_aux hgt))
   | Or.inr (Or.inl hsum) =>
     have htri : tri (a + b) + a = tri (a + b) + c := by
       have h0 : pairCode a b = tri (c + d) + c := h
       rw [← hsum] at h0
       exact h0
-    have hac : a = c := nat_add_left_cancel htri
-    have hbd : b = d := by
-      have hsum' : a + b = a + d := by rw [← hac] at hsum; exact hsum
-      exact nat_add_left_cancel hsum'
+    have hac : a = c := Becoming.Naturals.add_left_cancel htri
+    have hbd : b = d := Becoming.Naturals.add_left_cancel (hac ▸ hsum)
     exact ⟨hac, hbd⟩
 
 end CognitiveSubstrate

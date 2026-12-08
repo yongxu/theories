@@ -85,18 +85,9 @@ theorem kernelStratum_joinIsolated_forbids_mixed_u (s : KernelStratum) (hNonU : 
   | S3 => exact ⟨rfl, rfl⟩
   | U => exact absurd rfl hNonU
 
-def memNat (x : Nat) (xs : List Nat) : Bool :=
-  match xs with
-  | [] => false
-  | y :: ys =>
-    match natEq x y with
-    | true => true
-    | false => memNat x ys
+abbrev memNat (x : Nat) (xs : List Nat) : Bool := xs.contains x
 
-def subsetNat (xs ys : List Nat) : Bool :=
-  match xs with
-  | [] => true
-  | x :: rest => memNat x ys && subsetNat rest ys
+abbrev subsetNat (xs ys : List Nat) : Bool := xs.all (fun x => ys.contains x)
 
 structure Taint where
   stratum : Stratum
@@ -107,17 +98,9 @@ def Taint.cleanS1 : Taint :=
   { stratum := .s1, offers := [], effVars := [] }
 
 def Taint.isCleanS1 (t : Taint) : Bool :=
-  match t.stratum with
-  | .s1 =>
-    match t.offers with
-    | [] =>
-      match t.effVars with
-      | [] => true
-      | _ :: _ => false
-    | _ :: _ => false
-  | .s2 => false
-  | .s3 => false
-  | .u => false
+  match t.stratum, t.offers, t.effVars with
+  | .s1, [], [] => true
+  | _, _, _ => false
 
 def Taint.le (a b : Taint) : Bool :=
   Stratum.le a.stratum b.stratum &&
@@ -155,10 +138,8 @@ theorem embedTaint_projectTaint (t : Taint) :
 
 def KernelTaintEffect.forbidReadingU (k : KernelTaintEffect) : Bool :=
   match k.stratum with
-  | .S1 => true
-  | .S2 => true
-  | .S3 => true
   | .U => false
+  | _ => true
 
 theorem embedTaint_forbids_u (k : KernelTaintEffect) :
     k.forbidReadingU = false ↔ (embedTaint k).stratum = .u := by
@@ -260,38 +241,17 @@ def projectRoleSlot : RoleSlot → KernelRoleSlot
   | .scale => .domain
 
 def roleSubTag : RoleSlot → RoleSubTag
-  | .agent => .primary
-  | .patient => .primary
   | .subject => .subjectSub
-  | .means => .primary
-  | .target => .primary
-  | .context => .primary
   | .rel => .relSub
   | .scale => .scaleSub
-  | .domain => .primary
-  | .result => .primary
-  | .body => .primary
+  | _ => .primary
 
 def restoreRoleSlot11 (k : KernelRoleSlot) (tag : RoleSubTag) : RoleSlot :=
-  match k with
-  | .domain =>
-    match tag with
-    | .subjectSub => .subject
-    | .scaleSub => .scale
-    | .primary => embedRoleSlot .domain
-    | .relSub => embedRoleSlot .domain
-  | .premise =>
-    match tag with
-    | .relSub => .rel
-    | .primary => embedRoleSlot .premise
-    | .subjectSub => embedRoleSlot .premise
-    | .scaleSub => embedRoleSlot .premise
-  | .any => embedRoleSlot .any
-  | .witness => embedRoleSlot .witness
-  | .value => embedRoleSlot .value
-  | .proof => embedRoleSlot .proof
-  | .motive => embedRoleSlot .motive
-  | .elim => embedRoleSlot .elim
+  match k, tag with
+  | .domain, .subjectSub => .subject
+  | .domain, .scaleSub => .scale
+  | .premise, .relSub => .rel
+  | k, _ => embedRoleSlot k
 
 def projectZhRoleSlot : ZhRoleSlot → RoleSlot
   | .subject => .subject
@@ -562,63 +522,27 @@ def CGGExpr.family : CGGExpr → Family
 def CGGExpr.taint : CGGExpr → Taint
   | .var _ => Taint.cleanS1
   | .root _ t => t
-  | .seq a b => Taint.join a.taint b.taint
-  | .meet a b => Taint.join a.taint b.taint
-  | .prod a b => Taint.join a.taint b.taint
-  | .converse e => e.taint
-  | .mutual e => e.taint
-  | .guard p b => Taint.join p.taint b.taint
-  | .restrict d b => Taint.join d.taint b.taint
-  | .domProj r => r.taint
-  | .codProj r => r.taint
-  | .bearer p => p.taint
-  | .roleApp _ f a => Taint.join f.taint a.taint
-  | .classPack e => e.taint
-  | .contPack r c => Taint.join r.taint c.taint
-  | .closedPack r p => Taint.join r.taint p.taint
-  | .quotPack _ e => e.taint
-  | .reify e => e.taint
-  | .unfold e => e.taint
-  | .metaLift f b => Taint.join f.taint b.taint
-  | .reach r => r.taint
-  | .box r p => Taint.join r.taint p.taint
-  | .dia r p => Taint.join r.taint p.taint
-  | .lfp f => f.taint
-  | .gfp f => f.taint
-  | .redup _ e => e.taint
-  | .atCtx _ e => e.taint
+  | .seq a b | .meet a b | .prod a b | .guard a b | .restrict a b | .roleApp _ a b
+  | .contPack a b | .closedPack a b | .metaLift a b | .box a b | .dia a b =>
+      Taint.join a.taint b.taint
+  | .converse e | .mutual e | .domProj e | .codProj e | .bearer e | .classPack e
+  | .quotPack _ e | .reify e | .unfold e | .reach e | .lfp e | .gfp e | .redup _ e
+  | .atCtx _ e =>
+      e.taint
   | .monitor _ _ e => Taint.join { stratum := .s2, offers := [], effVars := [] } e.taint
   | .offerNode id _ => { stratum := .s3, offers := [id], effVars := [] }
 
 def CGGExpr.loss : CGGExpr → LossTag
-  | .var _ | .root _ _ => .exact
-  | .seq a b => LossTag.join a.loss b.loss
-  | .meet a b => LossTag.join a.loss b.loss
-  | .prod a b => LossTag.join a.loss b.loss
-  | .converse e => e.loss
-  | .mutual e => e.loss
-  | .guard p b => LossTag.join p.loss b.loss
-  | .restrict d b => LossTag.join d.loss b.loss
-  | .domProj r => r.loss
-  | .codProj r => r.loss
-  | .bearer p => p.loss
-  | .roleApp _ f a => LossTag.join f.loss a.loss
-  | .classPack e => LossTag.join .coarsened e.loss
+  | .var _ | .root _ _ | .offerNode _ _ => .exact
+  | .seq a b | .meet a b | .prod a b | .guard a b | .restrict a b | .roleApp _ a b
+  | .closedPack a b | .metaLift a b | .box a b | .dia a b =>
+      LossTag.join a.loss b.loss
+  | .converse e | .mutual e | .domProj e | .codProj e | .bearer e | .reify e | .unfold e
+  | .reach e | .lfp e | .gfp e | .redup _ e | .atCtx _ e =>
+      e.loss
+  | .classPack e | .quotPack _ e => LossTag.join .coarsened e.loss
   | .contPack r c => LossTag.join .coarsened (LossTag.join r.loss c.loss)
-  | .closedPack r p => LossTag.join r.loss p.loss
-  | .quotPack _ e => LossTag.join .coarsened e.loss
-  | .reify e => e.loss
-  | .unfold e => e.loss
-  | .metaLift f b => LossTag.join f.loss b.loss
-  | .reach r => r.loss
-  | .box r p => LossTag.join r.loss p.loss
-  | .dia r p => LossTag.join r.loss p.loss
-  | .lfp f => f.loss
-  | .gfp f => f.loss
-  | .redup _ e => e.loss
-  | .atCtx _ e => e.loss
   | .monitor _ h e => LossTag.join (.finiteWindow h) e.loss
-  | .offerNode _ _ => .exact
 
 def CGGExpr.isCleanS1 (e : CGGExpr) : Bool :=
   e.taint.isCleanS1

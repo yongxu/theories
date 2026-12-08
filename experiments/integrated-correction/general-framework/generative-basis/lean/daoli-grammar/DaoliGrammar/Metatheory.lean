@@ -10,29 +10,6 @@ namespace CognitiveGrammar
 
 universe u v
 
-/-! ## Elementary Boolean & Nat Helpers (Aliases onto CognitiveSubstrate) -/
-
-abbrev bool_and_true {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true :=
-  CognitiveSubstrate.bool_and_true
-
-abbrev natEq_refl (n : Nat) : natEq n n = true :=
-  CognitiveSubstrate.natEq_refl n
-
-abbrev eq_of_natEq {m n : Nat} : natEq m n = true → m = n :=
-  CognitiveSubstrate.eq_of_natEq
-
-abbrev natLe_refl (n : Nat) : natLe n n = true :=
-  CognitiveSubstrate.natLe_refl n
-
-abbrev natLe_min_left (a b : Nat) : natLe (natMin a b) a = true :=
-  CognitiveSubstrate.natLe_min_left a b
-
-abbrev natLe_min_right (a b : Nat) : natLe (natMin a b) b = true :=
-  CognitiveSubstrate.natLe_min_right a b
-
-abbrev natMin_comm (a b : Nat) : natMin a b = natMin b a :=
-  CognitiveSubstrate.natMin_comm a b
-
 /-! ## T1: Exact Lossless Higher-Order Reification (Abstraction II) -/
 
 theorem reify_unfold_id {α : Type u} {β : Type v} (f : α → β) :
@@ -62,28 +39,20 @@ theorem shengTower_roundtrip {α : Type u} (step : α → α) :
 theorem coarsening_blindness {X : Type u} {S : Type v}
     (π : X → S) (P : X → Prop)
     (hfac : FactorsThrough π P) {x y : X} (hmerge : π x = π y) :
-    P x ↔ P y := by
-  rcases hfac with ⟨Q, hQ⟩
-  have hx := hQ x
-  have hy := hQ y
-  rw [hmerge] at hx
-  exact Iff.trans hx hy.symm
+    P x ↔ P y :=
+  ((Becoming.Kernel.Modal.reads_off_iff_fibers π P).mp hfac) x y hmerge
 
 theorem exact_nominalization_iff_fiber_constant {X : Type u} {S : Type v}
     (π : X → S) (sec : S → X) (hsec : HasSection π sec) (P : X → Prop) :
-    FactorsThrough π P ↔ (∀ x y, π x = π y → (P x ↔ P y)) := by
-  constructor
-  · intro hfac x y hmerge
-    exact coarsening_blindness π P hfac hmerge
-  · intro hconst
-    refine ⟨fun s => P (sec s), fun x => ?_⟩
-    exact hconst x (sec (π x)) (hsec x).symm
+    FactorsThrough π P ↔ (∀ x y, π x = π y → (P x ↔ P y)) :=
+  ⟨(Becoming.Kernel.Modal.reads_off_iff_fibers π P).mp,
+   fun hconst => ⟨fun s => P (sec s), fun x => hconst x (sec (π x)) (hsec x).symm⟩⟩
 
 theorem lossTag_le_refl (l : LossTag) : LossTag.le l l = true := by
   cases l with
   | exact => rfl
   | coarsened => rfl
-  | finiteWindow h => exact natLe_refl h
+  | finiteWindow h => exact CognitiveSubstrate.natLe_refl h
 
 theorem coarsening_loss_monotone_left (l r : LossTag) :
     LossTag.le l (LossTag.join l r) = true := by
@@ -96,9 +65,9 @@ theorem coarsening_loss_monotone_left (l r : LossTag) :
     | finiteWindow _ => rfl
   | finiteWindow h1 =>
     cases r with
-    | exact => exact natLe_refl h1
-    | coarsened => exact natLe_refl h1
-    | finiteWindow h2 => exact natLe_min_left h1 h2
+    | exact => exact CognitiveSubstrate.natLe_refl h1
+    | coarsened => exact CognitiveSubstrate.natLe_refl h1
+    | finiteWindow h2 => exact CognitiveSubstrate.natLe_min_left h1 h2
 
 theorem coarsening_loss_monotone_right (l r : LossTag) :
     LossTag.le r (LossTag.join l r) = true := by
@@ -111,9 +80,9 @@ theorem coarsening_loss_monotone_right (l r : LossTag) :
     | finiteWindow _ => rfl
   | finiteWindow h2 =>
     cases l with
-    | exact => exact natLe_refl h2
-    | coarsened => exact natLe_refl h2
-    | finiteWindow h1 => exact natLe_min_right h1 h2
+    | exact => exact CognitiveSubstrate.natLe_refl h2
+    | coarsened => exact CognitiveSubstrate.natLe_refl h2
+    | finiteWindow h1 => exact CognitiveSubstrate.natLe_min_right h1 h2
 
 theorem lossTag_join_comm (l r : LossTag) :
     LossTag.join l r = LossTag.join r l := by
@@ -126,15 +95,14 @@ theorem lossTag_join_comm (l r : LossTag) :
     cases r with
     | exact => rfl
     | coarsened => rfl
-    | finiteWindow h2 => exact congrArg LossTag.finiteWindow (natMin_comm h1 h2)
+    | finiteWindow h2 => exact congrArg LossTag.finiteWindow (CognitiveSubstrate.natMin_comm h1 h2)
 
 /-! ## T3: Dynamics-as-Structure & River Persistence (河流定理) -/
 
 theorem closed_along_reach {α : Type u} (R : Rel α) (P : α → Prop)
     (hclosed : closedPred R P) {x y : α} (hx : P x) (hreach : Reach R x y) :
     P y :=
-  Reach.recOn (motive := fun a b => P a → P b) hreach (fun _ h => h)
-    (fun hab _ ih ha => ih (hclosed _ ha _ hab)) hx
+  CognitiveSubstrate.vclosed_along_reach R P hclosed hreach hx
 
 theorem gfp_greatest_invariant {α : Type u} (R : Rel α) (G K : α → Prop)
     (hguard : ∀ x, K x → G x) (hclosed : closedPred R K) :
@@ -180,97 +148,33 @@ theorem river_cont_gfp (s0 : RiverState) :
 
 theorem self_reification_diagonal_wall {A : Type u} {B : Type v}
     (say : A → A → B) (shift : B → B) (hmove : ∀ b, shift b ≠ b) :
-    ¬ ∃ a, ∀ x, say a x = shift (say x x) := by
-  intro h
-  rcases h with ⟨a, ha⟩
-  exact hmove (say a a) (ha a).symm
+    ¬ ∃ a, ∀ x, say a x = shift (say x x) :=
+  Becoming.Kernel.Diagonal.gap_unsaid (same := Eq) (f := shift) (fun b h => hmove b h.symm) say
 
 theorem prop_self_reification_incomplete {A : Type u} (repr : A → (A → Prop)) :
-    ¬ ∃ a, ∀ x, repr a x ↔ ¬ repr x x := by
-  intro h
-  rcases h with ⟨a, ha⟩
-  have hdiag := ha a
-  exact (hdiag.mp (hdiag.mpr (fun hself => hdiag.mp hself hself)))
-    (hdiag.mpr (fun hself => hdiag.mp hself hself))
+    ¬ ∃ a, ∀ x, repr a x ↔ ¬ repr x x :=
+  Becoming.Kernel.Diagonal.claims_gap repr
 
 /-! ## T5: Dual Firewalls & Taint Lattice Laws -/
 
-private theorem memNat_true_of_append_left (x : Nat) (xs ys : List Nat) :
-    memNat x xs = true → memNat x (xs ++ ys) = true := by
-  induction xs with
-  | nil => intro h; cases h
-  | cons a rest ih =>
-    intro h
-    change (match natEq x a with | true => true | false => memNat x (rest ++ ys)) = true
-    cases hEq : natEq x a with
-    | true => rfl
-    | false =>
-      change (match natEq x a with | true => true | false => memNat x rest) = true at h
-      rw [hEq] at h
-      exact ih h
-
-private theorem memNat_true_of_append_right (x : Nat) (xs ys : List Nat) :
-    memNat x ys = true → memNat x (xs ++ ys) = true := by
-  induction xs with
-  | nil => intro h; exact h
-  | cons a rest ih =>
-    intro h
-    change (match natEq x a with | true => true | false => memNat x (rest ++ ys)) = true
-    cases natEq x a with
-    | true => rfl
-    | false => exact ih h
-
-private theorem memNat_subset {x : Nat} {xs ys : List Nat} :
-    memNat x xs = true → subsetNat xs ys = true → memNat x ys = true := by
-  induction xs with
-  | nil => intro h _; cases h
-  | cons a rest ih =>
-    intro hmem hsub
-    have hpair := bool_and_true.mp hsub
-    change (match natEq x a with | true => true | false => memNat x rest) = true at hmem
-    cases hEq : natEq x a with
-    | true =>
-      have hxa := eq_of_natEq hEq
-      subst hxa
-      exact hpair.1
-    | false =>
-      rw [hEq] at hmem
-      exact ih hmem hpair.2
-
-private theorem subsetNat_of_forall {xs ys : List Nat}
-    (h : ∀ x, memNat x xs = true → memNat x ys = true) :
-    subsetNat xs ys = true := by
-  induction xs with
-  | nil => rfl
-  | cons a rest ih =>
-    apply bool_and_true.mpr
-    constructor
-    · apply h
-      change (match natEq a a with | true => true | false => memNat a rest) = true
-      rw [natEq_refl a]
-    · apply ih
-      intro x hx
-      apply h
-      change (match natEq x a with | true => true | false => memNat x rest) = true
-      cases natEq x a with
-      | true => rfl
-      | false => exact hx
-
 theorem subsetNat_refl (xs : List Nat) : subsetNat xs xs = true :=
-  subsetNat_of_forall (fun _ h => h)
+  Becoming.ListTests.all_true_iff.mpr fun _ hx => Becoming.ListTests.contains_true_iff.mpr hx
 
 theorem subsetNat_trans {xs ys zs : List Nat}
     (h1 : subsetNat xs ys = true) (h2 : subsetNat ys zs = true) :
     subsetNat xs zs = true :=
-  subsetNat_of_forall (fun _ hx => memNat_subset (memNat_subset hx h1) h2)
+  Becoming.ListTests.all_true_iff.mpr fun _ hx =>
+    Becoming.ListTests.all_mem h2 (Becoming.ListTests.contains_true_iff.mp (Becoming.ListTests.all_mem h1 hx))
 
 theorem subsetNat_append_left (xs ys : List Nat) :
     subsetNat xs (xs ++ ys) = true :=
-  subsetNat_of_forall (fun x hx => memNat_true_of_append_left x xs ys hx)
+  Becoming.ListTests.all_true_iff.mpr fun _ hx =>
+    Becoming.ListTests.contains_true_iff.mpr (Becoming.ListTests.mem_append_iff.mpr (.inl hx))
 
 theorem subsetNat_append_right (xs ys : List Nat) :
     subsetNat ys (xs ++ ys) = true :=
-  subsetNat_of_forall (fun x hx => memNat_true_of_append_right x xs ys hx)
+  Becoming.ListTests.all_true_iff.mpr fun _ hx =>
+    Becoming.ListTests.contains_true_iff.mpr (Becoming.ListTests.mem_append_iff.mpr (.inr hx))
 
 theorem stratum_le_refl (s : Stratum) : Stratum.le s s = true := by
   cases s <;> rfl
@@ -289,41 +193,32 @@ theorem stratum_join_le_right (a b : Stratum) :
     Stratum.le b (Stratum.join a b) = true := by
   cases a <;> cases b <;> rfl
 
-theorem taint_le_refl (t : Taint) : Taint.le t t = true := by
-  apply bool_and_true.mpr
-  constructor
-  · apply bool_and_true.mpr
-    exact ⟨stratum_le_refl _, subsetNat_refl _⟩
-  · exact subsetNat_refl _
+theorem taint_le_refl (t : Taint) : Taint.le t t = true :=
+  Becoming.ListTests.and_true_iff.mpr
+    ⟨Becoming.ListTests.and_true_iff.mpr ⟨stratum_le_refl _, subsetNat_refl _⟩, subsetNat_refl _⟩
 
 theorem taint_le_trans {a b c : Taint}
     (h1 : Taint.le a b = true) (h2 : Taint.le b c = true) :
-    Taint.le a c = true := by
-  have p1 := bool_and_true.mp h1
-  have q1 := bool_and_true.mp p1.1
-  have p2 := bool_and_true.mp h2
-  have q2 := bool_and_true.mp p2.1
-  apply bool_and_true.mpr
-  constructor
-  · apply bool_and_true.mpr
-    exact ⟨stratum_le_trans q1.1 q2.1, subsetNat_trans q1.2 q2.2⟩
-  · exact subsetNat_trans p1.2 p2.2
+    Taint.le a c = true :=
+  let p1 := Becoming.ListTests.and_true_iff.mp h1
+  let q1 := Becoming.ListTests.and_true_iff.mp p1.1
+  let p2 := Becoming.ListTests.and_true_iff.mp h2
+  let q2 := Becoming.ListTests.and_true_iff.mp p2.1
+  Becoming.ListTests.and_true_iff.mpr
+    ⟨Becoming.ListTests.and_true_iff.mpr ⟨stratum_le_trans q1.1 q2.1, subsetNat_trans q1.2 q2.2⟩,
+     subsetNat_trans p1.2 p2.2⟩
 
 theorem taint_join_le_left (a b : Taint) :
-    Taint.le a (Taint.join a b) = true := by
-  apply bool_and_true.mpr
-  constructor
-  · apply bool_and_true.mpr
-    exact ⟨stratum_join_le_left _ _, subsetNat_append_left _ _⟩
-  · exact subsetNat_append_left _ _
+    Taint.le a (Taint.join a b) = true :=
+  Becoming.ListTests.and_true_iff.mpr
+    ⟨Becoming.ListTests.and_true_iff.mpr ⟨stratum_join_le_left _ _, subsetNat_append_left _ _⟩,
+     subsetNat_append_left _ _⟩
 
 theorem taint_join_le_right (a b : Taint) :
-    Taint.le b (Taint.join a b) = true := by
-  apply bool_and_true.mpr
-  constructor
-  · apply bool_and_true.mpr
-    exact ⟨stratum_join_le_right _ _, subsetNat_append_right _ _⟩
-  · exact subsetNat_append_right _ _
+    Taint.le b (Taint.join a b) = true :=
+  Becoming.ListTests.and_true_iff.mpr
+    ⟨Becoming.ListTests.and_true_iff.mpr ⟨stratum_join_le_right _ _, subsetNat_append_right _ _⟩,
+     subsetNat_append_right _ _⟩
 
 theorem cleanS1_join {a b : Taint}
     (ha : a.isCleanS1 = true) (hb : b.isCleanS1 = true) :
@@ -480,10 +375,6 @@ def decodeNatListAux : Nat → List Nat → Option (List Nat × List Nat)
           | none => none
       | _ + 2 => none
 
-theorem encodeNatList_pos : ∀ xs : List Nat, 1 ≤ (encodeNatList xs).length
-  | [] => Nat.le_refl 1
-  | _ :: _ => Nat.succ_le_succ (Nat.zero_le _)
-
 theorem decodeNatListAux_encodeNatList (xs rest : List Nat) :
     ∀ fuel : Nat, (encodeNatList xs).length ≤ fuel →
       decodeNatListAux fuel (encodeNatList xs ++ rest) = some (xs, rest) := by
@@ -553,130 +444,92 @@ def encodeWall3AST : Wall3AST → List Nat
   | .fw2Gate p b => 7 :: p :: encodeWall3AST b
   | .wall4Gate s b => 8 :: s :: encodeWall3AST b
 
-theorem encodeWall3AST_pos : ∀ t : Wall3AST, 1 ≤ (encodeWall3AST t).length
-  | .atom _ _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .appPi _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .sigmaRefine _ _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .prodSym _ _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .quotientFiber _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .fixpoint _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .fw1Gate _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .fw2Gate _ _ => Nat.succ_le_succ (Nat.zero_le _)
-  | .wall4Gate _ _ => Nat.succ_le_succ (Nat.zero_le _)
+private def mapWall3 (f : Wall3AST → Wall3AST) :
+    Option (Wall3AST × List Nat) → Option (Wall3AST × List Nat)
+  | none => none
+  | some (t, rem) => some (f t, rem)
+
+private def decodeWall3Bin (rec : List Nat → Option (Wall3AST × List Nat))
+    (mk : Wall3AST → Wall3AST → Wall3AST) (xs : List Nat) : Option (Wall3AST × List Nat) :=
+  match rec xs with
+  | none => none
+  | some (a, rem1) => mapWall3 (mk a) (rec rem1)
+
+private def decodeWall3Nat (rec : List Nat → Option (Wall3AST × List Nat))
+    (mk : Nat → Wall3AST → Wall3AST) : List Nat → Option (Wall3AST × List Nat)
+  | [] => none
+  | n :: rest => mapWall3 (mk n) (rec rest)
 
 def decodeWall3Aux : Nat → List Nat → Option (Wall3AST × List Nat)
   | 0, _ => none
-  | fuel + 1, toks =>
-    match toks with
-    | [] => none
-    | tag :: tail =>
-      match tag with
-      | 0 =>
-        match tail with
-        | [] => none
-        | cid :: tail1 =>
-          match tail1 with
-          | [] => none
-          | nid :: tail2 =>
-            match tail2 with
-            | [] => none
-            | stCode :: rest =>
-              match CombinatorSymbol.ofConstId? cid with
-              | none => none
-              | some sym =>
-                match decodeStratum? stCode with
-                | none => none
-                | some st => some (.atom sym nid st, rest)
-      | 1 =>
-        match decodeWall3Aux fuel tail with
+  | _ + 1, [] => none
+  | fuel + 1, tag :: tail =>
+    match tag with
+    | 0 =>
+      match tail with
+      | cid :: nid :: stCode :: rest =>
+        match CombinatorSymbol.ofConstId? cid, decodeStratum? stCode with
+        | some sym, some st => some (.atom sym nid st, rest)
+        | _, _ => none
+      | _ => none
+    | 1 => decodeWall3Bin (decodeWall3Aux fuel) .appPi tail
+    | 2 =>
+      match tail with
+      | [] => none
+      | rCode :: rest =>
+        match decodeRoleSlot? rCode with
         | none => none
-        | some (fn, rem1) =>
-          match decodeWall3Aux fuel rem1 with
+        | some r => decodeWall3Bin (decodeWall3Aux fuel) (fun d c => .sigmaRefine d c r) rest
+    | 3 =>
+      match tail with
+      | [] => none
+      | stCode :: rest =>
+        match decodeStratum? stCode with
+        | none => none
+        | some st =>
+          match decodeNatListAux fuel rest with
           | none => none
-          | some (arg, rem2) => some (.appPi fn arg, rem2)
-      | 2 =>
-        match tail with
-        | [] => none
-        | rCode :: rest =>
-          match decodeRoleSlot? rCode with
-          | none => none
-          | some r =>
-            match decodeWall3Aux fuel rest with
+          | some (offs, rem1) =>
+            match decodeNatListAux fuel rem1 with
             | none => none
-            | some (d, rem1) =>
-              match decodeWall3Aux fuel rem1 with
-              | none => none
-              | some (c, rem2) => some (.sigmaRefine d c r, rem2)
-      | 3 =>
-        match tail with
-        | [] => none
-        | stCode :: rest =>
-          match decodeStratum? stCode with
-          | none => none
-          | some st =>
-            match decodeNatListAux fuel rest with
-            | none => none
-            | some (offs, rem1) =>
-              match decodeNatListAux fuel rem1 with
-              | none => none
-              | some (effs, rem2) =>
-                match decodeWall3Aux fuel rem2 with
-                | none => none
-                | some (l, rem3) =>
-                  match decodeWall3Aux fuel rem3 with
-                  | none => none
-                  | some (r, rem4) =>
-                    some (.prodSym l r { stratum := st, offers := offs, effVars := effs }, rem4)
-      | 4 =>
-        match decodeLossTagAux tail with
-        | none => none
-        | some (l, rem1) =>
-          match decodeWall3Aux fuel rem1 with
-          | none => none
-          | some (b, rem2) => some (.quotientFiber b l, rem2)
-      | 5 =>
-        match decodeWall3Aux fuel tail with
-        | none => none
-        | some (s, rem1) =>
-          match decodeWall3Aux fuel rem1 with
-          | none => none
-          | some (st, rem2) => some (.fixpoint s st, rem2)
-      | 6 =>
-        match tail with
-        | [] => none
-        | w :: rest =>
-          match decodeWall3Aux fuel rest with
-          | none => none
-          | some (b, rem) => some (.fw1Gate w b, rem)
-      | 7 =>
-        match tail with
-        | [] => none
-        | p :: rest =>
-          match decodeWall3Aux fuel rest with
-          | none => none
-          | some (b, rem) => some (.fw2Gate p b, rem)
-      | 8 =>
-        match tail with
-        | [] => none
-        | s :: rest =>
-          match decodeWall3Aux fuel rest with
-          | none => none
-          | some (b, rem) => some (.wall4Gate s b, rem)
-      | _ + 9 => none
+            | some (effs, rem2) =>
+              decodeWall3Bin (decodeWall3Aux fuel)
+                (fun l r => .prodSym l r { stratum := st, offers := offs, effVars := effs }) rem2
+    | 4 =>
+      match decodeLossTagAux tail with
+      | none => none
+      | some (l, rem1) => mapWall3 (fun b => .quotientFiber b l) (decodeWall3Aux fuel rem1)
+    | 5 => decodeWall3Bin (decodeWall3Aux fuel) .fixpoint tail
+    | 6 => decodeWall3Nat (decodeWall3Aux fuel) .fw1Gate tail
+    | 7 => decodeWall3Nat (decodeWall3Aux fuel) .fw2Gate tail
+    | 8 => decodeWall3Nat (decodeWall3Aux fuel) .wall4Gate tail
+    | _ + 9 => none
 
 def decodeWall3AST (toks : List Nat) : Option Wall3AST :=
   match decodeWall3Aux toks.length toks with
-  | none => none
-  | some (t, rem) =>
-    match rem with
-    | [] => some t
-    | _ :: _ => none
+  | some (t, []) => some t
+  | _ => none
 
-private theorem le_of_add_le_left {a b k : Nat} (h : a + b ≤ k) : a ≤ k :=
-  Nat.le_trans (Nat.le_add_right a b) h
+private theorem decodeWall3_bin_step {mk : Wall3AST → Wall3AST → Wall3AST} {a b : Wall3AST}
+    {k : Nat} {rest : List Nat}
+    (ihA : ∀ r m, (encodeWall3AST a).length ≤ m → decodeWall3Aux m (encodeWall3AST a ++ r) = some (a, r))
+    (ihB : ∀ r m, (encodeWall3AST b).length ≤ m → decodeWall3Aux m (encodeWall3AST b ++ r) = some (b, r))
+    (hSum : (encodeWall3AST a).length + (encodeWall3AST b).length ≤ k) :
+    decodeWall3Bin (decodeWall3Aux k) mk ((encodeWall3AST a ++ encodeWall3AST b) ++ rest) =
+      some (mk a b, rest) := by
+  unfold decodeWall3Bin
+  rw [Becoming.ListTests.append_assoc,
+      ihA (encodeWall3AST b ++ rest) k (Becoming.Naturals.le_of_add_le_right hSum)]
+  show mapWall3 (mk a) (decodeWall3Aux k (encodeWall3AST b ++ rest)) = some (mk a b, rest)
+  rw [ihB rest k (Becoming.Naturals.le_of_add_le_left hSum)]; rfl
 
-private theorem le_of_add_le_right {a b k : Nat} (h : a + b ≤ k) : b ≤ k :=
-  Nat.le_trans (Nat.le_add_left b a) h
+private theorem decodeWall3_gate_step {mk : Nat → Wall3AST → Wall3AST} {n : Nat} {b : Wall3AST}
+    {k : Nat} {rest : List Nat}
+    (ihB : ∀ r m, (encodeWall3AST b).length ≤ m → decodeWall3Aux m (encodeWall3AST b ++ r) = some (b, r))
+    (hfuel : ((encodeWall3AST b).length + 1) + 1 ≤ k + 1) :
+    decodeWall3Nat (decodeWall3Aux k) mk (n :: (encodeWall3AST b ++ rest)) = some (mk n b, rest) := by
+  show mapWall3 (mk n) (decodeWall3Aux k (encodeWall3AST b ++ rest)) = some (mk n b, rest)
+  rw [ihB rest k (Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hfuel))]; rfl
 
 theorem decodeWall3Aux_encodeWall3AST (t : Wall3AST) :
     ∀ rest : List Nat, ∀ fuel : Nat, (encodeWall3AST t).length ≤ fuel →
@@ -686,172 +539,91 @@ theorem decodeWall3Aux_encodeWall3AST (t : Wall3AST) :
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
-    | succ k =>
-      change decodeWall3Aux (k + 1) (0 :: sym.constId :: nid :: encodeStratum st :: rest) =
-        some (.atom sym nid st, rest)
-      dsimp only [decodeWall3Aux]
-      rw [combinatorSymbol_ofConstId_roundtrip sym]
-      dsimp only
-      rw [decodeStratum_encodeStratum st]
+    | succ _ =>
+      show (match CombinatorSymbol.ofConstId? sym.constId, decodeStratum? (encodeStratum st) with
+        | some s, some st' => some (.atom s nid st', rest)
+        | _, _ => none) = some (.atom sym nid st, rest)
+      rw [combinatorSymbol_ofConstId_roundtrip sym, decodeStratum_encodeStratum st]
   | appPi fn arg ihFn ihArg =>
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
     | succ k =>
-      have hLen : (encodeWall3AST fn ++ encodeWall3AST arg).length + 1 ≤ k + 1 := hfuel
       have hSum : (encodeWall3AST fn).length + (encodeWall3AST arg).length ≤ k := by
-        rw [← CognitiveSubstrate.listLengthAppend (encodeWall3AST fn) (encodeWall3AST arg)]
-        exact Nat.le_of_succ_le_succ hLen
-      have hFn : (encodeWall3AST fn).length ≤ k := le_of_add_le_left hSum
-      have hArg : (encodeWall3AST arg).length ≤ k := le_of_add_le_right hSum
-      change decodeWall3Aux (k + 1) (1 :: ((encodeWall3AST fn ++ encodeWall3AST arg) ++ rest)) =
-        some (.appPi fn arg, rest)
-      rw [CognitiveSubstrate.listAppendAssoc (encodeWall3AST fn) (encodeWall3AST arg) rest]
-      dsimp only [decodeWall3Aux]
-      rw [ihFn (encodeWall3AST arg ++ rest) k hFn]
-      dsimp only
-      rw [ihArg rest k hArg]
+        rw [← Becoming.ListTests.length_append]; exact Nat.le_of_succ_le_succ hfuel
+      exact decodeWall3_bin_step ihFn ihArg hSum
   | sigmaRefine d c r ihD ihC =>
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
     | succ k =>
-      have hLen : ((encodeWall3AST d ++ encodeWall3AST c).length + 1) + 1 ≤ k + 1 := hfuel
       have hSum : (encodeWall3AST d).length + (encodeWall3AST c).length ≤ k := by
-        rw [← CognitiveSubstrate.listLengthAppend (encodeWall3AST d) (encodeWall3AST c)]
-        exact Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hLen)
-      have hD : (encodeWall3AST d).length ≤ k := le_of_add_le_left hSum
-      have hC : (encodeWall3AST c).length ≤ k := le_of_add_le_right hSum
-      change decodeWall3Aux (k + 1)
-          (2 :: encodeRoleSlot r :: ((encodeWall3AST d ++ encodeWall3AST c) ++ rest)) =
-        some (.sigmaRefine d c r, rest)
-      rw [CognitiveSubstrate.listAppendAssoc (encodeWall3AST d) (encodeWall3AST c) rest]
-      dsimp only [decodeWall3Aux]
+        rw [← Becoming.ListTests.length_append]
+        exact Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hfuel)
+      show (match decodeRoleSlot? (encodeRoleSlot r) with
+        | none => none
+        | some r' => decodeWall3Bin (decodeWall3Aux k) (fun d c => .sigmaRefine d c r')
+            ((encodeWall3AST d ++ encodeWall3AST c) ++ rest)) = some (.sigmaRefine d c r, rest)
       rw [decodeRoleSlot_encodeRoleSlot r]
-      dsimp only
-      rw [ihD (encodeWall3AST c ++ rest) k hD]
-      dsimp only
-      rw [ihC rest k hC]
+      exact decodeWall3_bin_step ihD ihC hSum
   | prodSym l r t ihL ihR =>
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
     | succ k =>
-      have hLen :
-          (((encodeNatList t.offers ++ encodeNatList t.effVars ++
-              encodeWall3AST l ++ encodeWall3AST r).length) + 1) + 1 ≤ k + 1 := hfuel
-      have hTot :
-          ((encodeNatList t.offers).length + (encodeNatList t.effVars).length) +
+      have hLen : (((encodeNatList t.offers ++ encodeNatList t.effVars ++
+            encodeWall3AST l ++ encodeWall3AST r).length) + 1) + 1 ≤ k + 1 := hfuel
+      have hTot : ((encodeNatList t.offers).length + (encodeNatList t.effVars).length) +
             ((encodeWall3AST l).length + (encodeWall3AST r).length) ≤ k := by
-        rw [← CognitiveSubstrate.listLengthAppend (encodeNatList t.offers) (encodeNatList t.effVars)]
-        rw [← CognitiveSubstrate.listLengthAppend (encodeWall3AST l) (encodeWall3AST r)]
-        rw [← CognitiveSubstrate.listLengthAppend
-          (encodeNatList t.offers ++ encodeNatList t.effVars)
-          (encodeWall3AST l ++ encodeWall3AST r)]
-        rw [← CognitiveSubstrate.listAppendAssoc
-          (encodeNatList t.offers ++ encodeNatList t.effVars)
-          (encodeWall3AST l) (encodeWall3AST r)]
+        rw [← Becoming.ListTests.length_append (encodeNatList t.offers),
+            ← Becoming.ListTests.length_append (encodeWall3AST l),
+            ← Becoming.ListTests.length_append, ← Becoming.ListTests.append_assoc]
         exact Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hLen)
-      have hLeftLists : (encodeNatList t.offers).length + (encodeNatList t.effVars).length ≤ k :=
-        le_of_add_le_left hTot
-      have hRightAsts : (encodeWall3AST l).length + (encodeWall3AST r).length ≤ k :=
-        le_of_add_le_right hTot
-      have hOff : (encodeNatList t.offers).length ≤ k := le_of_add_le_left hLeftLists
-      have hEff : (encodeNatList t.effVars).length ≤ k := le_of_add_le_right hLeftLists
-      have hL : (encodeWall3AST l).length ≤ k := le_of_add_le_left hRightAsts
-      have hR : (encodeWall3AST r).length ≤ k := le_of_add_le_right hRightAsts
-      change decodeWall3Aux (k + 1)
-          (3 :: encodeStratum t.stratum ::
-            (((encodeNatList t.offers ++ encodeNatList t.effVars) ++
-              encodeWall3AST l ++ encodeWall3AST r) ++ rest)) =
-        some (.prodSym l r t, rest)
-      rw [CognitiveSubstrate.listAppendAssoc _ (encodeWall3AST r) rest]
-      rw [CognitiveSubstrate.listAppendAssoc _ (encodeWall3AST l) (encodeWall3AST r ++ rest)]
-      rw [CognitiveSubstrate.listAppendAssoc (encodeNatList t.offers) (encodeNatList t.effVars)
-        (encodeWall3AST l ++ (encodeWall3AST r ++ rest))]
+      have hLeft := Becoming.Naturals.le_of_add_le_right hTot
+      have hRight := Becoming.Naturals.le_of_add_le_left hTot
+      change decodeWall3Aux (k + 1) (3 :: encodeStratum t.stratum ::
+          (((encodeNatList t.offers ++ encodeNatList t.effVars) ++
+            encodeWall3AST l ++ encodeWall3AST r) ++ rest)) = some (.prodSym l r t, rest)
+      rw [Becoming.ListTests.append_assoc _ (encodeWall3AST r) rest,
+          Becoming.ListTests.append_assoc _ (encodeWall3AST l) (encodeWall3AST r ++ rest),
+          Becoming.ListTests.append_assoc (encodeNatList t.offers) (encodeNatList t.effVars)]
       dsimp only [decodeWall3Aux]
       rw [decodeStratum_encodeStratum t.stratum]
       dsimp only
-      rw [decodeNatListAux_encodeNatList t.offers
-        (encodeNatList t.effVars ++ (encodeWall3AST l ++ (encodeWall3AST r ++ rest))) k hOff]
+      rw [decodeNatListAux_encodeNatList t.offers _ k (Becoming.Naturals.le_of_add_le_right hLeft)]
       dsimp only
-      rw [decodeNatListAux_encodeNatList t.effVars
-        (encodeWall3AST l ++ (encodeWall3AST r ++ rest)) k hEff]
+      rw [decodeNatListAux_encodeNatList t.effVars _ k (Becoming.Naturals.le_of_add_le_left hLeft)]
       dsimp only
-      rw [ihL (encodeWall3AST r ++ rest) k hL]
-      dsimp only
-      rw [ihR rest k hR]
+      rw [← Becoming.ListTests.append_assoc (encodeWall3AST l) (encodeWall3AST r) rest]
+      exact decodeWall3_bin_step ihL ihR hRight
   | quotientFiber b l ihB =>
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
     | succ k =>
-      have hLen : (encodeLossTag l ++ encodeWall3AST b).length + 1 ≤ k + 1 := hfuel
       have hSum : (encodeLossTag l).length + (encodeWall3AST b).length ≤ k := by
-        rw [← CognitiveSubstrate.listLengthAppend (encodeLossTag l) (encodeWall3AST b)]
-        exact Nat.le_of_succ_le_succ hLen
-      have hB : (encodeWall3AST b).length ≤ k := le_of_add_le_right hSum
-      change decodeWall3Aux (k + 1) (4 :: ((encodeLossTag l ++ encodeWall3AST b) ++ rest)) =
+        rw [← Becoming.ListTests.length_append]; exact Nat.le_of_succ_le_succ hfuel
+      show (match decodeLossTagAux ((encodeLossTag l ++ encodeWall3AST b) ++ rest) with
+        | none => none
+        | some (l', rem1) => mapWall3 (fun b => .quotientFiber b l') (decodeWall3Aux k rem1)) =
         some (.quotientFiber b l, rest)
-      rw [CognitiveSubstrate.listAppendAssoc (encodeLossTag l) (encodeWall3AST b) rest]
-      dsimp only [decodeWall3Aux]
-      rw [decodeLossTagAux_encodeLossTag l (encodeWall3AST b ++ rest)]
-      dsimp only
-      rw [ihB rest k hB]
+      rw [Becoming.ListTests.append_assoc, decodeLossTagAux_encodeLossTag l]
+      show mapWall3 (fun b => .quotientFiber b l) (decodeWall3Aux k (encodeWall3AST b ++ rest)) = _
+      rw [ihB rest k (Becoming.Naturals.le_of_add_le_left hSum)]; rfl
   | fixpoint s st ihS ihSt =>
     intro rest fuel hfuel
     cases fuel with
     | zero => cases hfuel
     | succ k =>
-      have hLen : (encodeWall3AST s ++ encodeWall3AST st).length + 1 ≤ k + 1 := hfuel
       have hSum : (encodeWall3AST s).length + (encodeWall3AST st).length ≤ k := by
-        rw [← CognitiveSubstrate.listLengthAppend (encodeWall3AST s) (encodeWall3AST st)]
-        exact Nat.le_of_succ_le_succ hLen
-      have hS : (encodeWall3AST s).length ≤ k := le_of_add_le_left hSum
-      have hSt : (encodeWall3AST st).length ≤ k := le_of_add_le_right hSum
-      change decodeWall3Aux (k + 1) (5 :: ((encodeWall3AST s ++ encodeWall3AST st) ++ rest)) =
-        some (.fixpoint s st, rest)
-      rw [CognitiveSubstrate.listAppendAssoc (encodeWall3AST s) (encodeWall3AST st) rest]
-      dsimp only [decodeWall3Aux]
-      rw [ihS (encodeWall3AST st ++ rest) k hS]
-      dsimp only
-      rw [ihSt rest k hSt]
-  | fw1Gate w b ihB =>
-    intro rest fuel hfuel
-    cases fuel with
-    | zero => cases hfuel
-    | succ k =>
-      have hLen : ((encodeWall3AST b).length + 1) + 1 ≤ k + 1 := hfuel
-      have hB : (encodeWall3AST b).length ≤ k :=
-        Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hLen)
-      change decodeWall3Aux (k + 1) (6 :: w :: (encodeWall3AST b ++ rest)) =
-        some (.fw1Gate w b, rest)
-      dsimp only [decodeWall3Aux]
-      rw [ihB rest k hB]
-  | fw2Gate p b ihB =>
-    intro rest fuel hfuel
-    cases fuel with
-    | zero => cases hfuel
-    | succ k =>
-      have hLen : ((encodeWall3AST b).length + 1) + 1 ≤ k + 1 := hfuel
-      have hB : (encodeWall3AST b).length ≤ k :=
-        Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hLen)
-      change decodeWall3Aux (k + 1) (7 :: p :: (encodeWall3AST b ++ rest)) =
-        some (.fw2Gate p b, rest)
-      dsimp only [decodeWall3Aux]
-      rw [ihB rest k hB]
-  | wall4Gate s b ihB =>
-    intro rest fuel hfuel
-    cases fuel with
-    | zero => cases hfuel
-    | succ k =>
-      have hLen : ((encodeWall3AST b).length + 1) + 1 ≤ k + 1 := hfuel
-      have hB : (encodeWall3AST b).length ≤ k :=
-        Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ hLen)
-      change decodeWall3Aux (k + 1) (8 :: s :: (encodeWall3AST b ++ rest)) =
-        some (.wall4Gate s b, rest)
-      dsimp only [decodeWall3Aux]
-      rw [ihB rest k hB]
+        rw [← Becoming.ListTests.length_append]; exact Nat.le_of_succ_le_succ hfuel
+      exact decodeWall3_bin_step ihS ihSt hSum
+  | fw1Gate _ _ ihB =>
+    intro _ fuel hfuel; cases fuel with | zero => cases hfuel | succ _ => exact decodeWall3_gate_step ihB hfuel
+  | fw2Gate _ _ ihB =>
+    intro _ fuel hfuel; cases fuel with | zero => cases hfuel | succ _ => exact decodeWall3_gate_step ihB hfuel
+  | wall4Gate _ _ ihB =>
+    intro _ fuel hfuel; cases fuel with | zero => cases hfuel | succ _ => exact decodeWall3_gate_step ihB hfuel
 
 /-- **Canonical Wall 3 AST Lossless Round-Trip (`0` axioms):**
 Prefix-free serialization and bounded-fuel decoding recover every `Wall3AST` identically. -/
@@ -859,11 +631,7 @@ theorem wall3_ast_decode_encode_roundtrip (t : Wall3AST) :
     decodeWall3AST (encodeWall3AST t) = some t := by
   unfold decodeWall3AST
   have h := decodeWall3Aux_encodeWall3AST t [] (encodeWall3AST t).length (Nat.le_refl _)
-  have hAppend : encodeWall3AST t ++ [] = encodeWall3AST t := by
-    induction encodeWall3AST t with
-    | nil => rfl
-    | cons _ _ ih => exact congrArg (_ :: ·) ih
-  rw [hAppend] at h
+  rw [Becoming.ListTests.append_nil] at h
   rw [h]
 
 /-! ## Padoa Two-Model Independence Across All 8 Wall 3 Generators (`K_1..K_5 + K_6a/b/c`) -/
@@ -950,49 +718,35 @@ theorem evalSemWall3_agree_without (g : Wall3Generator) (I₁ I₂ : Wall3Interp
     ∀ t : Wall3AST, t.withoutGen g = true → evalSemWall3 I₁ t = evalSemWall3 I₂ t := by
   intro t ht
   induction t with
-  | atom sym n st =>
-    change I₁.evalAtom sym n st = I₂.evalAtom sym n st
-    rw [hAtom]
-  | appPi fn arg ihFn ihArg =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    have h2 := CognitiveSubstrate.bool_and_true.mp h1.1
-    change I₁.opK1App (evalSemWall3 I₁ fn) (evalSemWall3 I₁ arg) =
-      I₂.opK1App (evalSemWall3 I₂ fn) (evalSemWall3 I₂ arg)
-    rw [hK1 h2.1, ihFn h2.2, ihArg h1.2]
-  | sigmaRefine d c r ihD ihC =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    have h2 := CognitiveSubstrate.bool_and_true.mp h1.1
-    change I₁.opK2Sigma (evalSemWall3 I₁ d) (evalSemWall3 I₁ c) r =
-      I₂.opK2Sigma (evalSemWall3 I₂ d) (evalSemWall3 I₂ c) r
-    rw [hK2 h2.1, ihD h2.2, ihC h1.2]
-  | prodSym l r t ihL ihR =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    have h2 := CognitiveSubstrate.bool_and_true.mp h1.1
-    change I₁.opK3Prod (evalSemWall3 I₁ l) (evalSemWall3 I₁ r) t =
-      I₂.opK3Prod (evalSemWall3 I₂ l) (evalSemWall3 I₂ r) t
-    rw [hK3 h2.1, ihL h2.2, ihR h1.2]
-  | quotientFiber b l ihB =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    change I₁.opK4Quot (evalSemWall3 I₁ b) l = I₂.opK4Quot (evalSemWall3 I₂ b) l
-    rw [hK4 h1.1, ihB h1.2]
-  | fixpoint s st ihS ihSt =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    have h2 := CognitiveSubstrate.bool_and_true.mp h1.1
-    change I₁.opK5Fix (evalSemWall3 I₁ s) (evalSemWall3 I₁ st) =
-      I₂.opK5Fix (evalSemWall3 I₂ s) (evalSemWall3 I₂ st)
-    rw [hK5 h2.1, ihS h2.2, ihSt h1.2]
-  | fw1Gate w b ihB =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    change I₁.opK6aFw1 w (evalSemWall3 I₁ b) = I₂.opK6aFw1 w (evalSemWall3 I₂ b)
-    rw [hK6a h1.1, ihB h1.2]
-  | fw2Gate p b ihB =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    change I₁.opK6bFw2 p (evalSemWall3 I₁ b) = I₂.opK6bFw2 p (evalSemWall3 I₂ b)
-    rw [hK6b h1.1, ihB h1.2]
-  | wall4Gate s b ihB =>
-    have h1 := CognitiveSubstrate.bool_and_true.mp ht
-    change I₁.opK6cWall4 s (evalSemWall3 I₁ b) = I₂.opK6cWall4 s (evalSemWall3 I₂ b)
-    rw [hK6c h1.1, ihB h1.2]
+  | atom _ _ _ => dsimp [evalSemWall3]; rw [hAtom]
+  | appPi _ _ ih1 ih2 =>
+    have ⟨h12, h3⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp h12
+    dsimp [evalSemWall3]; rw [hK1 h1, ih1 h2, ih2 h3]
+  | sigmaRefine _ _ _ ih1 ih2 =>
+    have ⟨h12, h3⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp h12
+    dsimp [evalSemWall3]; rw [hK2 h1, ih1 h2, ih2 h3]
+  | prodSym _ _ _ ih1 ih2 =>
+    have ⟨h12, h3⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp h12
+    dsimp [evalSemWall3]; rw [hK3 h1, ih1 h2, ih2 h3]
+  | quotientFiber _ _ ih =>
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    dsimp [evalSemWall3]; rw [hK4 h1, ih h2]
+  | fixpoint _ _ ih1 ih2 =>
+    have ⟨h12, h3⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp h12
+    dsimp [evalSemWall3]; rw [hK5 h1, ih1 h2, ih2 h3]
+  | fw1Gate _ _ ih =>
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    dsimp [evalSemWall3]; rw [hK6a h1, ih h2]
+  | fw2Gate _ _ ih =>
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    dsimp [evalSemWall3]; rw [hK6b h1, ih h2]
+  | wall4Gate _ _ ih =>
+    have ⟨h1, h2⟩ := CognitiveSubstrate.bool_and_true.mp ht
+    dsimp [evalSemWall3]; rw [hK6c h1, ih h2]
 
 theorem evalWall3_agree_without (g : Wall3Generator) (I₁ I₂ : Wall3Interp)
     (hX : I₁.probeX = I₂.probeX) (hY : I₁.probeY = I₂.probeY)
@@ -1020,16 +774,7 @@ theorem padoa_undefinable_of_split {g : Wall3Generator} {w : Wall3AST}
 
 def RoleSlot.isDomain : RoleSlot → Bool
   | .domain => true
-  | .agent => false
-  | .patient => false
-  | .subject => false
-  | .means => false
-  | .target => false
-  | .context => false
-  | .rel => false
-  | .scale => false
-  | .result => false
-  | .body => false
+  | _ => false
 
 def baseWall3Interp : Wall3Interp where
   probeX := 0
@@ -1046,109 +791,92 @@ def baseWall3Interp : Wall3Interp where
 
 private def baseWitnessAtom : Wall3AST := .atom .coreRoot 1 .s1
 
-/-- `K_1` (`App / Π`) Padoa independence: two semantic models (`fun F A x y => F x (idx A)` vs
-constant `fun _ _ _ _ => true`) agree on `K_2..K_6c` and atoms while splitting on `.appPi`,
-paired with `Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep` over application dependence. -/
+private theorem padoa_pack {g : Wall3Generator} (I₁ I₂ : Wall3Interp) (w : Wall3AST)
+    (hAgree : ∀ t, t.withoutGen g = true → evalWall3 I₁ t = evalWall3 I₂ t)
+    (hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w) :
+    ∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
+      (∀ t, t.withoutGen g = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
+      evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
+      ∀ u, u.withoutGen g = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w) :=
+  ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+
+/-- `K_1` (`App / Π`) Padoa independence. -/
 theorem wall3_k1_app_pi_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
       (∀ t, t.withoutGen .k1 = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k1 = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
-    ¬ (∀ (d : Bool) (f : Bool → Bool), d = true → f false = true) := by
-  refine ⟨?_, ?_⟩
-  · let I₁ := { baseWall3Interp with probeX := 0, probeY := 0 }
-    let I₂ := { I₁ with opK1App := fun _ _ _ _ => true }
-    let w : Wall3AST := .appPi (.atom .k1App 1 .s1) (.atom .coreRoot 3 .s1)
-    have hAgree : ∀ t, t.withoutGen .k1 = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-      evalWall3_agree_without .k1 I₁ I₂ rfl rfl rfl (fun h => Bool.noConfusion h)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-    exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
-  · exact Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep
-      (law := fun (d : Bool) (_ : Bool → Bool) => d = true)
-      (fun _ _ _ h => h)
-      (Target := fun (_ : Bool) (f : Bool → Bool) => f false = true)
-      (d := true) (v := fun _ => true) (v₀ := fun x => x) rfl
-      (fun h => Bool.noConfusion h)
+    ¬ (∀ (d : Bool) (f : Bool → Bool), d = true → f false = true) :=
+  ⟨let I₁ := { baseWall3Interp with probeX := 0, probeY := 0 }
+   let I₂ := { I₁ with opK1App := fun _ _ _ _ => true }
+   padoa_pack I₁ I₂ (.appPi (.atom .k1App 1 .s1) (.atom .coreRoot 3 .s1))
+     (evalWall3_agree_without .k1 I₁ I₂ rfl rfl rfl (fun h => Bool.noConfusion h)
+       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep
+     (law := fun (d : Bool) (_ : Bool → Bool) => d = true) (fun _ _ _ h => h)
+     (Target := fun (_ : Bool) (f : Bool → Bool) => f false = true)
+     (d := true) (v := fun _ => true) (v₀ := fun x => x) rfl (fun h => Bool.noConfusion h)⟩
 
-/-- `K_2` (`Σ / Restrict`) Padoa independence: refined `{b : Bool // b = true}` vs unrefined carrier
-holding `K_1, K_3..K_6c` fixed, paired with `ParamIndep.cannot_entail_dep`. -/
+/-- `K_2` (`Σ / Restrict`) Padoa independence. -/
 theorem wall3_k2_sigma_refine_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
       (∀ t, t.withoutGen .k2 = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k2 = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
-    ((∀ b : {b : Bool // b = true}, b.1 = true) ∧ ¬ (∀ b : Bool, b = true)) := by
-  refine ⟨?_, ⟨fun b => b.2, fun hAll => Bool.noConfusion (hAll false)⟩⟩
-  · let I₁ := baseWall3Interp
-    let I₂ := { baseWall3Interp with opK2Sigma := fun _ C _ x y => C x y }
-    let w : Wall3AST := .sigmaRefine (.atom .k2Restrict 3 .s1) (.atom .coreRoot 4 .s1) .domain
-    have hAgree : ∀ t, t.withoutGen .k2 = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-      evalWall3_agree_without .k2 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun h => Bool.noConfusion h)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-    exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+    ((∀ b : {b : Bool // b = true}, b.1 = true) ∧ ¬ (∀ b : Bool, b = true)) :=
+  ⟨let I₁ := baseWall3Interp
+   let I₂ := { baseWall3Interp with opK2Sigma := fun _ C _ x y => C x y }
+   padoa_pack I₁ I₂ (.sigmaRefine (.atom .k2Restrict 3 .s1) (.atom .coreRoot 4 .s1) .domain)
+     (evalWall3_agree_without .k2 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun h => Bool.noConfusion h)
+       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   ⟨fun b => b.2, fun hAll => Bool.noConfusion (hAll false)⟩⟩
 
-/-- `K_3` (`× / 相` Symmetric Mutual Product) Padoa independence: `R x y && R y x` vs `R x y`
-on asymmetric `semRelAsym (0,1)=true, (1,0)=false`, paired with `ParamIndep.cannot_entail_dep`. -/
+/-- `K_3` (`× / 相` Symmetric Mutual Product) Padoa independence. -/
 theorem wall3_k3_prod_sym_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
       (∀ t, t.withoutGen .k3 = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k3 = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
-    ¬ (∀ (R : Nat → Nat → Bool) (symCheck : Bool), R 0 1 = true → symCheck = R 1 0 → symCheck = true) := by
-  refine ⟨?_, ?_⟩
-  · let I₁ := baseWall3Interp
-    let I₂ := { baseWall3Interp with opK3Prod := fun L _ _ x y => L x y }
-    let w : Wall3AST := .prodSym baseWitnessAtom baseWitnessAtom Taint.cleanS1
-    have hAgree : ∀ t, t.withoutGen .k3 = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-      evalWall3_agree_without .k3 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-        (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-    exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
-  · intro hAll
-    exact Bool.noConfusion (hAll semRelAsym false rfl rfl)
+    ¬ (∀ (R : Nat → Nat → Bool) (symCheck : Bool), R 0 1 = true → symCheck = R 1 0 → symCheck = true) :=
+  ⟨let I₁ := baseWall3Interp
+   let I₂ := { baseWall3Interp with opK3Prod := fun L _ _ x y => L x y }
+   padoa_pack I₁ I₂ (.prodSym baseWitnessAtom baseWitnessAtom Taint.cleanS1)
+     (evalWall3_agree_without .k3 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
+       (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   fun hAll => Bool.noConfusion (hAll semRelAsym false rfl rfl)⟩
 
-/-- `K_4` (`Quot / 类`) Padoa independence: `Prod.fst` quotient projection (`B x 0`) vs collapsed
-`const true`, paired with `ParamIndep.cannot_entail_dep` over fiber collapse. -/
+/-- `K_4` (`Quot / 类`) Padoa independence. -/
 theorem wall3_k4_quotient_fiber_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
       (∀ t, t.withoutGen .k4 = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k4 = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
-    ¬ (∀ (p q : Nat × Nat), p.1 = q.1 → p.2 = q.2) := by
-  refine ⟨?_, fun hAll => Nat.noConfusion (hAll (0, 0) (0, 1) rfl)⟩
-  · let I₁ := { baseWall3Interp with probeX := 1, probeY := 1 }
-    let I₂ := { I₁ with opK4Quot := fun _ _ _ _ => true }
-    let w : Wall3AST := .quotientFiber baseWitnessAtom .exact
-    have hAgree : ∀ t, t.withoutGen .k4 = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-      evalWall3_agree_without .k4 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-        (fun _ => rfl) (fun h => Bool.noConfusion h) (fun _ => rfl)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-    exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+    ¬ (∀ (p q : Nat × Nat), p.1 = q.1 → p.2 = q.2) :=
+  ⟨let I₁ := { baseWall3Interp with probeX := 1, probeY := 1 }
+   let I₂ := { I₁ with opK4Quot := fun _ _ _ _ => true }
+   padoa_pack I₁ I₂ (.quotientFiber baseWitnessAtom .exact)
+     (evalWall3_agree_without .k4 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+       (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   fun hAll => Nat.noConfusion (hAll (0, 0) (0, 1) rfl)⟩
 
-/-- `K_5` (`Gfp / Reach`) Padoa independence: transitive `semReach3` vs 1-step `semRelChain2`
-at `(0, 2)`, proving 1-step edge equality does not entail 2-step transitive reachability. -/
+/-- `K_5` (`Gfp / Reach`) Padoa independence. -/
 theorem wall3_k5_fixpoint_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
       (∀ t, t.withoutGen .k5 = true → evalWall3 I₁ t = evalWall3 I₂ t) ∧
       evalWall3 I₁ w ≠ evalWall3 I₂ w ∧
       ∀ u, u.withoutGen .k5 = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
-    ¬ (∀ x y : Nat, semRelChain2 x y = true ↔ semReach3 semRelChain2 x y = true) := by
-  refine ⟨?_, fun hAll => Bool.noConfusion ((hAll 0 2).mpr rfl)⟩
-  · let I₁ := { baseWall3Interp with probeX := 0, probeY := 2 }
-    let I₂ := { I₁ with opK5Fix := fun _ R x y => R x y }
-    let w : Wall3AST := .fixpoint (.atom .k5Reach 0 .s1) (.atom .k5Reach 0 .s1)
-    have hAgree : ∀ t, t.withoutGen .k5 = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-      evalWall3_agree_without .k5 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-        (fun _ => rfl) (fun _ => rfl) (fun h => Bool.noConfusion h)
-        (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-    have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-    exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+    ¬ (∀ x y : Nat, semRelChain2 x y = true ↔ semReach3 semRelChain2 x y = true) :=
+  ⟨let I₁ := { baseWall3Interp with probeX := 0, probeY := 2 }
+   let I₂ := { I₁ with opK5Fix := fun _ R x y => R x y }
+   padoa_pack I₁ I₂ (.fixpoint (.atom .k5Reach 0 .s1) (.atom .k5Reach 0 .s1))
+     (evalWall3_agree_without .k5 I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+       (fun _ => rfl) (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   fun hAll => Bool.noConfusion ((hAll 0 2).mpr rfl)⟩
 
 theorem wall3_k6a_fw1_gate_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
@@ -1158,18 +886,15 @@ theorem wall3_k6a_fw1_gate_independent :
     (∀ (T : Nat) (M P : (Nat → Bool) → Prop),
       WindowClosed T M →
       ∀ (tr1 tr2 : Nat → Bool), WindowEq T tr1 tr2 → P tr1 → ¬ P tr2 →
-      ¬ (∀ tr, M tr ↔ P tr)) := by
-  refine ⟨?_, fun T M P hClosed tr1 tr2 hWin hp1 hp2 =>
-    firewall1_finite_prefix_cannot_certify_eternal T M P hClosed hWin hp1 hp2⟩
-  let I₁ := { baseWall3Interp with opK6aFw1 := fun w B x y => B x y && natLe 1 w }
-  let I₂ := { baseWall3Interp with opK6aFw1 := fun w _ _ _ => natEq w 0 }
-  let w : Wall3AST := .fw1Gate 1 baseWitnessAtom
-  have hAgree : ∀ t, t.withoutGen .k6a = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-    evalWall3_agree_without .k6a I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-      (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-      (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl)
-  have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-  exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+      ¬ (∀ tr, M tr ↔ P tr)) :=
+  ⟨let I₁ := { baseWall3Interp with opK6aFw1 := fun w B x y => B x y && natLe 1 w }
+   let I₂ := { baseWall3Interp with opK6aFw1 := fun w _ _ _ => natEq w 0 }
+   padoa_pack I₁ I₂ (.fw1Gate 1 baseWitnessAtom)
+     (evalWall3_agree_without .k6a I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+       (fun _ => rfl) (fun _ => rfl) (fun h => Bool.noConfusion h) (fun _ => rfl) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   fun T M P hClosed _ _ hWin hp1 hp2 =>
+     firewall1_finite_prefix_cannot_certify_eternal T M P hClosed hWin hp1 hp2⟩
 
 theorem wall3_k6b_fw2_gate_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
@@ -1178,18 +903,15 @@ theorem wall3_k6b_fw2_gate_independent :
       ∀ u, u.withoutGen .k6b = true → ¬ (∀ I, evalWall3 I u = evalWall3 I w)) ∧
     (∀ (D : Type u) (V : Type v) (law target : D → V → Prop),
       Becoming.Kernel.Modal.ParamIndep law → ∀ (d : D) (v v0 : V), law d v → ¬ target d v0 →
-      ¬ (∀ d' v', law d' v' → target d' v')) := by
-  refine ⟨?_, fun _ _ law target hInd _ _ _ hWit hCounter =>
-    Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep hInd hWit hCounter⟩
-  let I₁ := baseWall3Interp
-  let I₂ := { baseWall3Interp with opK6bFw2 := fun _ _ _ _ => false }
-  let w : Wall3AST := .fw2Gate 0 baseWitnessAtom
-  have hAgree : ∀ t, t.withoutGen .k6b = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-    evalWall3_agree_without .k6b I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-      (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-      (fun _ => rfl) (fun h => Bool.noConfusion h) (fun _ => rfl)
-  have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-  exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+      ¬ (∀ d' v', law d' v' → target d' v')) :=
+  ⟨let I₁ := baseWall3Interp
+   let I₂ := { baseWall3Interp with opK6bFw2 := fun _ _ _ _ => false }
+   padoa_pack I₁ I₂ (.fw2Gate 0 baseWitnessAtom)
+     (evalWall3_agree_without .k6b I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun h => Bool.noConfusion h) (fun _ => rfl))
+     (fun h => Bool.noConfusion h),
+   fun _ _ _ _ hInd _ _ _ hWit hCounter =>
+     Becoming.Kernel.Modal.ParamIndep.cannot_entail_dep hInd hWit hCounter⟩
 
 theorem wall3_k6c_wall4_gate_independent :
     (∃ (I₁ I₂ : Wall3Interp) (w : Wall3AST),
@@ -1199,16 +921,13 @@ theorem wall3_k6c_wall4_gate_independent :
     (∀ {A : Type u} {B : Type v} {same : B → B → Prop} {f : B → B},
       Becoming.Kernel.Diagonal.Moves same f →
       ∀ (ψ : A → A → B),
-        ¬ Becoming.Kernel.Diagonal.Says same ψ (Becoming.Kernel.Diagonal.gap f ψ)) := by
-  refine ⟨?_, fun hMoves ψ => Becoming.Kernel.Diagonal.gap_unsaid hMoves ψ⟩
-  let I₁ := { baseWall3Interp with opK6cWall4 := fun lvl B x y => B x y && natLe lvl 1 }
-  let I₂ := { baseWall3Interp with opK6cWall4 := fun lvl B x y => B x y && natLe lvl 0 }
-  let w : Wall3AST := .wall4Gate 1 baseWitnessAtom
-  have hAgree : ∀ t, t.withoutGen .k6c = true → evalWall3 I₁ t = evalWall3 I₂ t :=
-    evalWall3_agree_without .k6c I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl)
-      (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-      (fun _ => rfl) (fun _ => rfl) (fun h => Bool.noConfusion h)
-  have hSplit : evalWall3 I₁ w ≠ evalWall3 I₂ w := fun h => Bool.noConfusion h
-  exact ⟨I₁, I₂, w, hAgree, hSplit, padoa_undefinable_of_split hAgree hSplit⟩
+        ¬ Becoming.Kernel.Diagonal.Says same ψ (Becoming.Kernel.Diagonal.gap f ψ)) :=
+  ⟨let I₁ := { baseWall3Interp with opK6cWall4 := fun lvl B x y => B x y && natLe lvl 1 }
+   let I₂ := { baseWall3Interp with opK6cWall4 := fun lvl B x y => B x y && natLe lvl 0 }
+   padoa_pack I₁ I₂ (.wall4Gate 1 baseWitnessAtom)
+     (evalWall3_agree_without .k6c I₁ I₂ rfl rfl rfl (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) (fun h => Bool.noConfusion h))
+     (fun h => Bool.noConfusion h),
+   fun hMoves ψ => Becoming.Kernel.Diagonal.gap_unsaid hMoves ψ⟩
 
 end CognitiveGrammar

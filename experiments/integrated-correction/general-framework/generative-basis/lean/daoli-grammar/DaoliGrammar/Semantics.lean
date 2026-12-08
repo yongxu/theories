@@ -3,6 +3,7 @@ Cognitive-Generative Grammar (CGG v1.0) — Relational & Stratified Semantics.
 Init-only (0 axioms).
 -/
 import DaoliGrammar.Syntax
+import DaoliGrammar.UniversalCombinators
 import Becoming.Kernel.Modal
 import Becoming.Kernel.FiniteCounting
 import Becoming.Kernel.DissipativeOpen
@@ -60,30 +61,23 @@ abbrev diaOp {α : Type u} (R : Rel α) (P : α → Prop) : α → Prop :=
 abbrev closedPred {α : Type u} (R : Rel α) (P : α → Prop) : Prop :=
   Becoming.Kernel.Modal.Closed R P
 
-/-- Reflexive-transitive reachability grounded onto `Becoming.Kernel.FiniteCounting.Reach`. -/
+/-- Reflexive-transitive reachability aliased onto unified `CognitiveSubstrate.VReach`. -/
 abbrev Reach {α : Type u} (R : Rel α) (x y : α) : Prop :=
-  x = y ∨ Becoming.Kernel.FiniteCounting.Reach R x y
+  CognitiveSubstrate.VReach R x y
 
-theorem Reach.refl {α : Type u} {R : Rel α} (x : α) : Reach R x x :=
-  Or.inl rfl
+abbrev Reach.refl {α : Type u} {R : Rel α} (x : α) : Reach R x x :=
+  CognitiveSubstrate.VReach.refl x
 
-theorem Reach.step {α : Type u} {R : Rel α} {x y z : α}
+abbrev Reach.step {α : Type u} {R : Rel α} {x y z : α}
     (hxy : R x y) (hyz : Reach R y z) : Reach R x z :=
-  match hyz with
-  | .inl hEq => Or.inr (.one (hEq ▸ hxy))
-  | .inr hMore => Or.inr (.more hxy hMore)
+  CognitiveSubstrate.VReach.step hxy hyz
 
-theorem Reach.recOn {α : Type u} {R : Rel α} {motive : α → α → Prop}
+abbrev Reach.recOn {α : Type u} {R : Rel α} {motive : α → α → Prop}
     {x y : α} (h : Reach R x y)
     (hrefl : ∀ z, motive z z)
     (hstep : ∀ {a b c : α}, R a b → Reach R b c → motive b c → motive a c) :
-    motive x y := by
-  cases h with
-  | inl hEq => exact hEq ▸ hrefl x
-  | inr hr =>
-    induction hr with
-    | one rab => exact hstep rab (Reach.refl _) (hrefl _)
-    | more rab rbc ih => exact hstep rab (Or.inr rbc) ih
+    motive x y :=
+  CognitiveSubstrate.VReach.recOn h hrefl hstep
 
 /-- Grounded directly onto `Becoming.Kernel.Modal.MonotoneOp` (`rfl` identity). -/
 abbrev MonotoneOp {α : Type u} (F : (α → Prop) → (α → Prop)) : Prop :=

@@ -60,28 +60,18 @@ theorem natAddBase_not_idempotent : ¬ Idempotent natAddBase := by
 /-! ## Phase Split 2: Four-Term Interchange vs. Non-Commutative Operators -/
 
 theorem interchange_implies_comm {V : Type u} (M : ValueBase V) (hI : Interchange M) :
-    Commutative M := by
-  intro a b
-  have h1 : M.add (M.add M.zero a) (M.add b M.zero) =
-      M.add (M.add M.zero b) (M.add a M.zero) := hI M.zero a b M.zero
-  rw [M.zero_add, M.add_zero, M.zero_add, M.add_zero] at h1
-  exact h1
+    Commutative M :=
+  Becoming.Kernel.DissipativeOpen.OrderedScale.add_comm_of_interchange M hI
 
 theorem interchange_implies_assoc {V : Type u} (M : ValueBase V) (hI : Interchange M) :
-    Associative M := by
-  intro a b c
-  have h1 : M.add (M.add a b) (M.add M.zero c) =
-      M.add (M.add a M.zero) (M.add b c) := hI a b M.zero c
-  rw [M.zero_add, M.add_zero] at h1
-  exact h1
+    Associative M :=
+  Becoming.Kernel.DissipativeOpen.OrderedScale.add_assoc_of_interchange M hI
 
-theorem mat2Base_not_commutative : ¬ Commutative mat2Base := by
-  intro hComm
-  exact matA_mul_matB_ne_matB_mul_matA (hComm matA matB)
+theorem mat2Base_not_commutative : ¬ Commutative mat2Base :=
+  fun hComm => matA_mul_matB_ne_matB_mul_matA (hComm matA matB)
 
-theorem mat2Base_not_interchange : ¬ Interchange mat2Base := by
-  intro hI
-  exact mat2Base_not_commutative (interchange_implies_comm mat2Base hI)
+theorem mat2Base_not_interchange : ¬ Interchange mat2Base :=
+  fun hI => mat2Base_not_commutative (interchange_implies_comm mat2Base hI)
 
 /-! ## Phase Split 3: Crossed Contexts & Product Fibers vs. 1D Total Order -/
 
@@ -90,17 +80,14 @@ theorem crossed_contexts_refute_total {V : Type u} {M : ValueBase V}
     (L : Ctx → Act → Prop) (hTot : TotalOrder M)
     (c d : Ctx) (a b : Act)
     (hca : L c a) (hncb : ¬ L c b) (hdb : L d b) (hnda : ¬ L d a) :
-    ∀ f : Act → V, ¬ (∀ x y, M.le (f x) (f y) → ∀ k, L k x → L k y) := by
-  intro f hPres
-  cases hTot (f a) (f b) with
-  | inl hab => exact hncb (hPres a b hab c hca)
-  | inr hba => exact hnda (hPres b a hba d hdb)
+    ∀ f : Act → V, ¬ (∀ x y, M.le (f x) (f y) → ∀ k, L k x → L k y) :=
+  fun f => Becoming.Kernel.Enriched.total_refutes_crossed_relations L
+    (fun x y => M.le (f x) (f y)) (fun x y => hTot (f x) (f y)) hca hncb hdb hnda
 
-theorem prodNatBase_not_total : ¬ TotalOrder prodNatBase := by
-  intro hTot
-  cases hTot (0, 1) (1, 0) with
-  | inl h => exact Nat.not_succ_le_zero 0 h.2
-  | inr h => exact Nat.not_succ_le_zero 0 h.1
+theorem prodNatBase_not_total : ¬ TotalOrder prodNatBase := fun hTot =>
+  match hTot (0, 1) (1, 0) with
+  | .inl h => Nat.not_succ_le_zero 0 h.2
+  | .inr h => Nat.not_succ_le_zero 0 h.1
 
 /-! ## Phase Split 4: Universal Epistemic & Firewall Boundaries Across Every Substrate -/
 
@@ -145,8 +132,7 @@ theorem v_diagonal_unsaid {A : Type u} {B : Type v}
     (Says : A → (A → B) → Prop) (f : B → B)
     (hMoves : ∀ b, f b ≠ b) (ψ : A → A → B)
     (hExt : ∀ a g, Says a g → g a = ψ a a) :
-    ¬ (∃ a, Says a (fun x => f (ψ x x))) := by
-  rintro ⟨a, ha⟩
-  exact hMoves (ψ a a) (hExt a (fun x => f (ψ x x)) ha)
+    ¬ (∃ a, Says a (fun x => f (ψ x x))) :=
+  fun ⟨a, ha⟩ => hMoves (ψ a a) (hExt a (fun x => f (ψ x x)) ha)
 
 end CognitiveSubstrate

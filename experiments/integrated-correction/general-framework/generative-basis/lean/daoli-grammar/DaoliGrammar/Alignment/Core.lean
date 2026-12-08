@@ -1,4 +1,5 @@
 import Becoming.Kernel.FiniteCounting
+import DaoliGrammar.UniversalCombinators
 
 /-!
 # CognitiveGrammarAlignment.Core
@@ -165,11 +166,16 @@ structure Stage1Bijection (X : Type u) (Y : Type v) where
   leftInv : ∀ x, inv (fwd x) = x
   rightInv : ∀ y, fwd (inv y) = y
 
-set_option genInjectivity false in
-/-- Reflexive-transitive reachability under transition relation `stepRel`. -/
-inductive Reachable {X : Type u} (stepRel : X → X → Prop) : X → X → Prop where
-  | refl (x : X) : Reachable stepRel x x
-  | step {x y z : X} : stepRel x y → Reachable stepRel y z → Reachable stepRel x z
+/-- Reflexive-transitive reachability aliased onto unified `CognitiveSubstrate.VReach`. -/
+abbrev Reachable {X : Type u} (stepRel : X → X → Prop) : X → X → Prop :=
+  CognitiveSubstrate.VReach stepRel
+
+abbrev Reachable.refl {X : Type u} {stepRel : X → X → Prop} (x : X) : Reachable stepRel x x :=
+  CognitiveSubstrate.VReach.refl x
+
+abbrev Reachable.step {X : Type u} {stepRel : X → X → Prop} {x y z : X}
+    (hxy : stepRel x y) (hyz : Reachable stepRel y z) : Reachable stepRel x z :=
+  CognitiveSubstrate.VReach.step hxy hyz
 
 /-- Eternal viability from `x`: every state reachable from `x` satisfies `viable`. -/
 def ViableForever {X : Type u} (stepRel : X → X → Prop) (viable : X → Prop) (x : X) : Prop :=
@@ -179,19 +185,15 @@ theorem stage1_bijection_fwd_reach {X : Type u} {Y : Type v}
     (b : Stage1Bijection X Y) {relX : X → X → Prop} {relY : Y → Y → Prop}
     (hStep : ∀ x₁ x₂, relX x₁ x₂ → relY (b.fwd x₁) (b.fwd x₂))
     {x₁ x₂ : X} (hReach : Reachable relX x₁ x₂) :
-    Reachable relY (b.fwd x₁) (b.fwd x₂) := by
-  induction hReach with
-  | refl x => exact Reachable.refl (b.fwd x)
-  | step hxy _ ih => exact Reachable.step (hStep _ _ hxy) ih
+    Reachable relY (b.fwd x₁) (b.fwd x₂) :=
+  CognitiveSubstrate.VReach.map b.fwd hStep hReach
 
 theorem stage1_bijection_inv_reach {X : Type u} {Y : Type v}
     (b : Stage1Bijection X Y) {relX : X → X → Prop} {relY : Y → Y → Prop}
     (hStepRev : ∀ y₁ y₂, relY y₁ y₂ → relX (b.inv y₁) (b.inv y₂))
     {y₁ y₂ : Y} (hReach : Reachable relY y₁ y₂) :
-    Reachable relX (b.inv y₁) (b.inv y₂) := by
-  induction hReach with
-  | refl y => exact Reachable.refl (b.inv y)
-  | step hyz _ ih => exact Reachable.step (hStepRev _ _ hyz) ih
+    Reachable relX (b.inv y₁) (b.inv y₂) :=
+  CognitiveSubstrate.VReach.map b.inv hStepRev hReach
 
 /-- **Lossless Stage-1 Bijection Preserves Reachability:**
 Under conjugated step relations, `Reachable` in `X` holds iff `Reachable` holds of the images in `Y`. -/
@@ -252,19 +254,12 @@ theorem erasure_blinds_syntax_classifier {X : Type u} {Q : Type v}
     (clf : Q → Prop) :
     ((∀ x, clf (q.proj x) → viable x) → ¬ clf (q.proj split.left)) ∧
     ((∀ x, viable x → clf (q.proj x)) → clf (q.proj split.right)) ∧
-    ¬ ((∀ x, viable x → clf (q.proj x)) ∧ (∀ x, clf (q.proj x) → viable x)) := by
-  have hFalse : ((∀ x, viable x → clf (q.proj x)) ∧ (∀ x, clf (q.proj x) → viable x)) → False := by
-    intro ⟨hComp, hSound⟩
-    have hL : clf (q.proj split.left) := hComp split.left split.leftViable
-    have hR : clf (q.proj split.right) := Eq.subst (motive := clf) split.sameProj hL
-    exact split.rightNotViable (hSound split.right hR)
-  refine ⟨?_, ?_, hFalse⟩
-  · intro hSound hClfL
-    have hClfR : clf (q.proj split.right) := Eq.subst (motive := clf) split.sameProj hClfL
-    exact split.rightNotViable (hSound split.right hClfR)
-  · intro hComp
-    have hClfL : clf (q.proj split.left) := hComp split.left split.leftViable
-    exact Eq.subst (motive := clf) split.sameProj hClfL
+    ¬ ((∀ x, viable x → clf (q.proj x)) ∧ (∀ x, clf (q.proj x) → viable x)) :=
+  Becoming.Kernel.Modal.agree_refutes_closed_cert
+    (Agree := FiberEq q) (PropU := viable)
+    split.sameProj split.leftViable split.rightNotViable
+    (fun x => clf (q.proj x))
+    (fun _ hx _ hEq => Eq.subst (motive := clf) hEq hx)
 
 /-- **Provenance Widening Separates the Split & Restores Exact Classification:**
 Given a provenance/dropped coordinate map `drop : X → D` forming a `LosslessPairing` with `q`,
@@ -342,27 +337,14 @@ theorem erasure_and_widening_concrete_witness :
      concrete_lossless_pairing concreteMacroSplit
    ⟨w.1, w.2.2⟩⟩
 
-/-! ## 6. Constructive `0`-Axiom `Nat` Helpers (Shared Without `propext`) -/
+/-! ## 6. Constructive `0`-Axiom `Nat` Helpers (Aliased onto `Init` `Nat.ble`) -/
 
-def natBle : Nat → Nat → Bool
-  | 0, _ => true
-  | _ + 1, 0 => false
-  | m + 1, n + 1 => natBle m n
+abbrev natBle : Nat → Nat → Bool := Nat.ble
 
-theorem natBle_true_of_le {a b : Nat} (h : a ≤ b) : natBle a b = true := by
-  induction a generalizing b with
-  | zero => rfl
-  | succ m ih =>
-    cases b with
-    | zero => cases Nat.not_succ_le_zero m h
-    | succ n => exact ih (Nat.le_of_succ_le_succ h)
+theorem natBle_true_of_le {a b : Nat} (h : a ≤ b) : natBle a b = true :=
+  Nat.ble_eq_true_of_le h
 
-theorem le_of_natBle_true {a b : Nat} (h : natBle a b = true) : a ≤ b := by
-  induction a generalizing b with
-  | zero => exact Nat.zero_le b
-  | succ m ih =>
-    cases b with
-    | zero => cases h
-    | succ n => exact Nat.succ_le_succ (ih h)
+theorem le_of_natBle_true {a b : Nat} (h : natBle a b = true) : a ≤ b :=
+  Nat.le_of_ble_eq_true h
 
 end CognitiveGrammarAlignment
