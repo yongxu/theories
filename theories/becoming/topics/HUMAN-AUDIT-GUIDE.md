@@ -1,6 +1,6 @@
 # Independent 60-Minute External Audit Guide
 
-[Home](../../../README.md) · [中文](HUMAN-AUDIT-GUIDE.zh.md) · **Human audit guide** · [Alignment foundation](../ALIGNMENT-FOUNDATION.md) · [Formal kernel](../KERNEL.md) · [Kernel index](../results/KERNEL-INDEX.md) · [Living lenses](../LIVING-LENSES.md) · [One page](../ONE-PAGE.md) · [Results](../../../RESULTS.md) · [Tests](../../../TESTS.md) · [Reviewers](../review/README.md)
+[Home](../../../README.md) · [中文](HUMAN-AUDIT-GUIDE.zh.md) · **Human audit guide** · [Provenance](PROVENANCE.md) · [Alignment foundation](../ALIGNMENT-FOUNDATION.md) · [Formal kernel](../KERNEL.md) · [Kernel index](../results/KERNEL-INDEX.md) · [Living lenses](../LIVING-LENSES.md) · [One page](../ONE-PAGE.md) · [Results](../../../RESULTS.md) · [Tests](../../../TESTS.md) · [Reviewers](../review/README.md)
 
 *Allow about **60 minutes** on a clean checkout to reproduce the proofs, runtime checks and failure cases behind the [alignment foundation](../ALIGNMENT-FOUNDATION.md).*
 
@@ -8,11 +8,24 @@
 
 | Step | Time | What You Verify Directly |
 |---|---:|---|
+| [Step 0](#step-0-3-min--palomar-thin-challenge--provenance-matrix) | ~3 min | `0`-import, `≤100`-line [Challenge.lean](../../../palomar/Challenge.lean) (`12` core theorems) checked `0`-axiom against `Solution.lean` (`verify_palomar.py`) + classical vs. original [PROVENANCE.md](PROVENANCE.md) matrix |
 | [Step 1](#step-1-10-min--core-0-axiom-receipt--authored-vs-generated-axiom-audit) | ~10 min | Core `0`-axiom receipt (`619` closure / `596` core / `40,776` decls / `28,622` thms / `0` authored axioms) + separate `generated_axiom_dependencies` audit |
 | [Step 2](#step-2-10-min--follow-one-connected-claim-end-to-end-seamlooprecognition_backedge_witness) | ~10 min | One connected claim end-to-end (`SeamLoop.recognition_backedge_witness`): record → Lean proof → tamper suites → periphery isolation (`140/140`, `0` stale) |
 | [Step 3](#step-3-15-min--run-the-guarded-runtime--anti-green-light-trajectory-auditor) | ~15 min | Guarded runtime (`10` checks, `20` examples, `13` stylised proposals) + unified `tools/daoli.py`, Ville trajectory auditor (`NEVER_CERTIFIED_BY_FINITE_LOGS`), and `512` core unit + `188` E2E = `700` tests under `-O` |
 | [Step 4](#step-4-15-min--recover-a-failed-prediction--its-original-scope) | ~15 min | Failed empirical predictions & stress walls kept upfront (`UE31b`, `B4`/`B5` + `b5_controls.py`, and Prospective Real-Learner Study `chosen_m = null` / `online_passed = false`) |
 | [Step 5](#step-5-10-min--inspect-the-two-firewalls--complete-the-reviewer-scorecard) | ~10 min | Normative firewall (`not_entails`), empirical recognition boundary (Rule 2), and independent cold-read scorecard |
+
+---
+
+## Step 0 (~3 min) — Palomar Thin Challenge & Provenance Matrix
+
+Before digging into the 619-module closure, inspect the whole mathematical core on one screen in [Challenge.lean](../../../palomar/Challenge.lean) (`96 ≤ 100` lines, `0` imports, `12` core theorems) and check its precedent-vs-novelty ledger in [PROVENANCE.md](PROVENANCE.md) (see [palomar/README.md](../../../palomar/README.md) for the Palomar comparator layout).
+
+```bash
+python3 -B -O palomar/verify_palomar.py
+```
+
+Look for `"status": "passed"`, `"axioms": []`, `"theorems_verified": 12`, `"comparator_status": "PASSED"`, and `2/2` tamper rejections (`challenge_flipped_conclusion`, `solution_sorry_injection`).
 
 ---
 
