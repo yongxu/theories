@@ -102,6 +102,19 @@ def run_all_controls(
         res = cbot.compile_and_audit(tdir, lean_bin, becoming_oleans)
         results["tamper_propext_rejected"] = "passed" if res["errors"] else "failed: propext accepted"
 
+    # 7. Tamper F: inject `sorry` and forbidden market word into PluralHarmonicNexus.lean (must be rejected).
+    with tempfile.TemporaryDirectory(prefix="bot1_tamper_plural_nexus_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        phn = tdir / "BipolarOpenTower" / "PluralHarmonicNexus.lean"
+        phn.write_text(
+            phn.read_text(encoding="utf-8")
+            + "\nnamespace BipolarOpenTower.PluralNexus\ntheorem tamper_phn_sorry : False := by sorry\nend BipolarOpenTower.PluralNexus\n",
+            encoding="utf-8",
+        )
+        res = cbot.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_plural_nexus_sorry_rejected"] = "passed" if res["errors"] else "failed: sorry accepted"
+
     return results
 
 

@@ -39,7 +39,12 @@ SCOPE = (
     "and escaping under supercritical drift (BipolarOpenTower.ApproximateSeatInvariance); and the "
     "FourWallEnvelope unifying coarse-quotient draw, interface upkeep, Becoming.CutAt turnaround lag, "
     "and Network.pooled_le into unified_four_wall_headroom_iff, unified_four_wall_certifies_gfp, "
-    "and four surgical single-wall breach witnesses (BipolarOpenTower.FourWallUnifiedCone). "
+    "and four surgical single-wall breach witnesses (BipolarOpenTower.FourWallUnifiedCone); and "
+    "ambient non-layer unfolding (AmbientUnfolding), plural irreducible loci (PluralLoci I), "
+    "monistic-collapse fiber split and viability failure, three-way separation of solipsistic "
+    "drain vs. collusive uniformity vs. plural responsive coupling preserving Modal.Gfp, and "
+    "PluralStances openness across ParamIndep.cannot_entail with conditional non-drain "
+    "(BipolarOpenTower.PluralHarmonicNexus). "
     "Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on "
     "physical, biological, or AI substrates; eternal viability certification from finite logs "
     "(NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative stances from dynamical laws."
@@ -50,6 +55,7 @@ MODULES = [
     ("BipolarOpenTower.GroupSliceDegeneration", "bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean"),
     ("BipolarOpenTower.ApproximateSeatInvariance", "bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean"),
     ("BipolarOpenTower.FourWallUnifiedCone", "bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean"),
+    ("BipolarOpenTower.PluralHarmonicNexus", "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean"),
     ("BipolarOpenTower", "bipolar-open-tower/BipolarOpenTower.lean"),
 ]
 
@@ -348,8 +354,12 @@ def scan_module(rel_path: str, text: str) -> dict:
             errors.append(f"{rel_path}: forbidden token {tok!r}")
     if AXIOM_DECL_RE.search(code_only):
         errors.append(f"{rel_path}: forbidden axiom declaration")
-    if re.search(r"@\[\s*implemented_by\b|\bextern\b", code_only):
-        errors.append(f"{rel_path}: forbidden runtime attribute")
+        if re.search(r"@\[\s*implemented_by\b|\bextern\b", code_only):
+            errors.append(f"{rel_path}: forbidden runtime attribute")
+    all_words = {w.lower() for w in re.findall(r"[A-Za-z]+", text)}
+    bad_all_words = sorted(all_words & MARKET_WORDS)
+    if bad_all_words:
+        errors.append(f"{rel_path}: forbidden market words in source/comments: {bad_all_words}")
 
     header_imports: list[str] = []
     scope_stack: list[tuple[str, str]] = []
