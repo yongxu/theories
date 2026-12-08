@@ -845,8 +845,9 @@ def render_dw_audit_note(candidates: list[DWCandidate]) -> str:
             lines.append("")
             continue
         for c in items:
+            safe_excerpt = c.excerpt.replace("``", "` `")
             lines.append(f"- **Line {c.line} (`{c.category}`, matched `{c.matched_phrase}`):**")
-            lines.append(f"  - *Current:* {c.excerpt}")
+            lines.append(f"  - *Current:* `` {safe_excerpt} ``")
             lines.append(f"  - *Candidate relational rewrite:* {c.candidate_rewrite}")
         lines.append("")
 
