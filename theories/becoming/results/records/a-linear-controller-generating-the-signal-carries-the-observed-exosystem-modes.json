@@ -322,7 +322,7 @@
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "6b53417748e0cd6324a1d1682408f993d28adf3ebaca3ead6eec78448c252f3f",
+      "sha256": "19455c264322bc25f18f915a2a7e5d6baaebd3faea073c02bfebfef46035ed0b",
       "declarations": []
     }
   ],

@@ -72,7 +72,7 @@ Mathematically, both non-entailments are specializations of **`P1`'s `Closed.can
 - **Executable Runtime & Chinese Compiler:** Deterministic checkers compiled from zero-import `wasm32` (`daoli-kernel` v1.1 `0`-axiom checker, `daoli-smt`, `daoli-cgg` `Op 14`/`Op 15` 4-fate parser preserving `OPEN_LOCUS` unknowns) power [tools/daoli.py](../../tools/daoli.py) and [ALIGNMENT-FOUNDATION.md](ALIGNMENT-FOUNDATION.md).
 - **Quick CLI check:** `python3 -B tools/daoli.py diagnose ecological_fishery_mussel_bed`
 - **Full Ledger & History:**
-  - Four-Pillar Warp & Open Situational Weft (`142` extended domains classified by actual imports): **[LIVING-LENSES.md](LIVING-LENSES.md)**
+  - Four-Pillar Warp & Open Situational Weft (`137` extended domains classified by actual imports): **[LIVING-LENSES.md](LIVING-LENSES.md)**
   - All `Becoming.*` logical layers, hub fan-in counts, and refactoring backlog: **[KERNEL-INDEX.md](results/KERNEL-INDEX.md)**
   - Tiered 825 results register (792 checked): **[RESULTS.md](../../RESULTS.md)** · Theory Graph: **[THEORY-GRAPH.md](results/THEORY-GRAPH.md)**
   - Verbatim full Nov/Dec 2026 catalog preserved for provenance: **[history/KERNEL-2026-12-07.md](history/KERNEL-2026-12-07.md)**

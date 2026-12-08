@@ -216,16 +216,16 @@
       ]
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "role": "receipt",
-      "sha256": "e5e209ba80444b5df0350a4af7961b14a2105a5b4466cb1b3253b77a4f15a295",
+      "sha256": "19455c264322bc25f18f915a2a7e5d6baaebd3faea073c02bfebfef46035ed0b",
       "declarations": []
     }
   ],
   "proof_bindings": [
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/RobustInternalModel.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "sha256_pointer": "/source_sha256/RobustInternalModel",
       "success_pointer": "/status",
       "success_value": "passed"

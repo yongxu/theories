@@ -374,9 +374,9 @@
       "sha256": "4298106eb6f836ff5c8ef9453b5ea2655e931373aa84943789b0d6a83c76fa89"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_expected_free_energy_reals.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "role": "integration",
-      "sha256": "b2c31f482dd216f1596f077a1b7242d51e07d48e2a7b286dbbada87660361f61"
+      "sha256": "363676cf82c206150f4cf929178a7ba3cc9ed0a5a1998c051722123885825d63"
     },
     {
       "path": "_process/research/2026-10-05-generative-foundation-review/root-foundation/BECOMING-RENEWAL-READING.md",
@@ -430,15 +430,9 @@
       "declarations": []
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
-      "role": "receipt",
-      "sha256": "fc90b63cf963293dfcaab1e49f2b6f8d3df1dc672e61a059b8b71fc88862a710",
-      "declarations": []
-    },
-    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "role": "receipt",
-      "sha256": "11851e34a1bcb7b5218bc9b2c901e388f1820f882344ebc2e2be50df80332260",
+      "sha256": "52c523db752c1cfa12492287af07101a0f59cc184865d74d22f0a2a6af99089d",
       "declarations": []
     }
   ],
@@ -452,7 +446,7 @@
     },
     {
       "source": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/ExpectedFreeEnergyReals.lean",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "sha256_pointer": "/source_sha256/ExpectedFreeEnergyReals",
       "success_pointer": "/status",
       "success_value": "passed"

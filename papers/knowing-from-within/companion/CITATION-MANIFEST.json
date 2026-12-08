@@ -17,44 +17,14 @@
       "notes": "Groups 1,2,5,6,7 + FS2 + PT1 (Core L0/L1 Init-only, 605 closure modules / 583 core, 27874 thms / 39704 decls, 0 authored axioms, 469 generated injEq propext; includes Becoming.PassThroughDiscovery 17 thms / 40 decls)"
     },
     {
-      "id": "linear-blankets",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_linear_blankets.py",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261205T001600.737262Z",
-      "expected_status": "passed",
-      "dossier_group_0_core_15": true,
-      "notes": "Group 2 (LinearBlankets, 62 thms, Std 3)"
-    },
-    {
       "id": "linear-internal-model",
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_linear_internal_model.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261203T224954.188304Z",
+      "utc": "20261208T212022.206388Z",
       "expected_status": "passed",
       "dossier_group_0_core_15": true,
-      "notes": "Group 1 MP8/MP9 (64 thms, Std 3)"
-    },
-    {
-      "id": "robust-internal-model",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_robust_internal_model.py",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261203T225008.074160Z",
-      "expected_status": "passed",
-      "dossier_group_0_core_15": true,
-      "notes": "Group 1 MP9 (48 thms, Std 3)"
-    },
-    {
-      "id": "learned-internal-model",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
-      "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/check_learned_internal_model.py",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261203T225016.635914Z",
-      "expected_status": "passed",
-      "dossier_group_0_core_15": true,
-      "notes": "Group 1 MP10 (20 thms, Std 3)"
+      "notes": "Group 1 MP8–MP10 consolidated (LinearInternalModel 67 thms / 79 decls + RobustInternalModel 50 thms / 64 decls + LearnedInternalModel 21 thms / 26 decls = 138 thms / 169 decls, 6/6 tampers, Std 3)"
     },
     {
       "id": "dual-gluing",
@@ -188,9 +158,9 @@
       "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "checker": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "utc": "20261205T001449.376007Z",
+      "utc": "20261208T212520.201841Z",
       "expected_status": "passed",
-      "notes": "Auto-added for migrated Wave B split package"
+      "notes": "Group 2 consolidated (FreeEnergyReals 71 thms / 77 decls + ExpectedFreeEnergyReals 49 thms / 68 decls + CellsUnderNoise 57 thms / 76 decls + LinearBlankets 62 thms / 92 decls = 239 thms / 313 decls, 8/8 tampers, Std 3)"
     },
     {
       "id": "realdynamics",
@@ -2306,7 +2276,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "LearnedInternalModel.annihilates_of_check",
         "annihilates_of_check"
@@ -2324,7 +2294,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "LearnedInternalModel.augment_carries",
         "augment_carries"
@@ -2343,7 +2313,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "LearnedInternalModel.delayed_impulse_wall",
         "delayed_impulse_wall"
@@ -2362,7 +2332,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "LearnedInternalModel.learned_internal_model",
         "learned_internal_model"
@@ -2381,7 +2351,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "LearnedInternalModel.learned_regulates",
         "learned_regulates"
@@ -2460,7 +2430,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "Autonomous.em_loses_active_external",
         "LinearBlankets.Autonomous.em_loses_active_external",
@@ -2480,7 +2450,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "Autonomous.em_loses_internal_external",
         "LinearBlankets.Autonomous.em_loses_internal_external",
@@ -2500,7 +2470,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "Autonomous.precision_zero",
         "precision_zero"
@@ -2519,7 +2489,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "Circulating.helmholtz",
         "helmholtz"
@@ -2538,7 +2508,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "LagRelay.helmholtz",
         "helmholtz"
@@ -2557,7 +2527,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "Unsparse.helmholtz",
         "helmholtz"
@@ -2576,7 +2546,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "em_keeps_four_part"
       ],
@@ -2594,7 +2564,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "em_steady"
       ],
@@ -2612,7 +2582,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "helmholtz_of_lyapunov"
       ],
@@ -2630,7 +2600,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "precision_zero_of_autonomous"
       ],
@@ -2648,7 +2618,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "precision_zero_of_footnote13"
       ],
@@ -3429,7 +3399,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "CarriesInternalModel.regulates_plant",
         "RobustInternalModel.CarriesInternalModel.regulates_plant",
@@ -3448,7 +3418,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RegulatedCourse.intertwines",
         "RobustInternalModel.RegulatedCourse.intertwines"
@@ -3467,7 +3437,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.eigenspace_embedding",
         "eigenspace_embedding"
@@ -3486,7 +3456,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.finite_cyclic_copies",
         "finite_cyclic_copies"
@@ -3505,7 +3475,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.minpoly_dvd",
         "minpoly_dvd"
@@ -3524,7 +3494,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.regulates_all_iff_carries",
         "regulates_all_iff_carries"
@@ -3543,7 +3513,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.resonant_loop_wall",
         "resonant_loop_wall"
@@ -3562,7 +3532,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.resonant_plant_wall",
         "resonant_plant_wall"
@@ -14178,7 +14148,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.Nonresonant",
         "Nonresonant"
@@ -14196,7 +14166,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/linear-internal-model-verification.json",
       "aliases": [
         "RobustInternalModel.RegulatedCourse",
         "RegulatedCourse"
@@ -14215,7 +14185,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "LinearBlankets.SparseCoupling",
         "SparseCoupling"
@@ -14234,7 +14204,7 @@
         "propext"
       ],
       "status": "main",
-      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/linear-blankets-verification.json",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/free-energy-reals-verification.json",
       "aliases": [
         "LinearBlankets.Autonomous.em_keeps",
         "Autonomous.em_keeps",

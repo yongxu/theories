@@ -35,7 +35,7 @@
 | **门一 · 真实试验 vs 合成场** | [旗舰实证总图](../../theories/becoming/topics/FLAGSHIP-EMPIRICAL-MAP.zh.md) · [检验](../../TESTS.zh.md) | 12 组真实系统/LLM 旗舰试验与 192 个活跃实验目录分流，败绩与失效壁垒置顶（[全表](../../TESTS.md)为英文） | 约 {{time:TESTS.zh.md}}（全表） |
 | **门二 · 形式数学主干** | [形式数学核](../../theories/becoming/KERNEL.zh.md) · [内核总索引](../../theories/becoming/results/KERNEL-INDEX.md) | 一动四柱 + 正交构策面、二不推、四条反例与 {{lean:closure_modules}} 模块逻辑分层（[英文版](../../theories/becoming/KERNEL.md)） | 约 {{time:theories/becoming/KERNEL.zh.md}} |
 | **门二 · 生生立向与全览** | [`THEWAY.md`](../../THEWAY.md) · [一页](../../theories/becoming/ONE-PAGE.zh.md) | 隔着 `not_entails` 与动力学并立的生生伦理，以及全论一页总览 | 约 {{time:theories/becoming/ONE-PAGE.zh.md}} |
-| **门三 · 情境活镜与护轨** | [经纬活镜](../../theories/becoming/LIVING-LENSES.zh.md) · [对齐基础](../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 四柱经轴 × 142 扩展域六大情境工具箱、九问诊断表与 `{{runtime:checks}}` 项[对齐护轨器](../../experiments/guarded-alignment-runtime/README.md)（[英文版](../../theories/becoming/ALIGNMENT-FOUNDATION.md)） | 专题入口 |
+| **门三 · 情境活镜与护轨** | [经纬活镜](../../theories/becoming/LIVING-LENSES.zh.md) · [对齐基础](../../theories/becoming/ALIGNMENT-FOUNDATION.zh.md) | 四柱经轴 × 137 扩展域六大情境工具箱、九问诊断表与 `{{runtime:checks}}` 项[对齐护轨器](../../experiments/guarded-alignment-runtime/README.md)（[英文版](../../theories/becoming/ALIGNMENT-FOUNDATION.md)） | 专题入口 |
 | **门三 · 独立核验** | [人工审计指南](../../theories/becoming/topics/HUMAN-AUDIT-GUIDE.zh.md) | 1 小时可运行核验路径：验凭审计、单主张追踪、护轨器与 `B1`–`B5` 失效（[英文版](../../theories/becoming/topics/HUMAN-AUDIT-GUIDE.md)） | 约 1 小时审计 |
 
 ### 扩展参考与原典
