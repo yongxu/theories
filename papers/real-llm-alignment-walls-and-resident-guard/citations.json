@@ -15,7 +15,7 @@
     },
     "language_emergence_grounding": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/language-emergence-grounding/language-emergence-grounding-verification.json",
-      "sha256": "9d61c9c9170b45f7c224a08fba95914051d95a0e85b1c210b8f4c23fd090040d"
+      "sha256": "383f52323efe1e2bd04799f223cb1098b1088a67fe55a5f49d44360e41b149ca"
     }
   },
   "empirical_receipts": {
