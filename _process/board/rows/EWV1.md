@@ -1,0 +1,5 @@
+---
+item: EWV1
+order: 330
+---
+| **EWV1: Real-World Empirical Waves 0 & 1 (`CMT` + `EMP1-E3` + `EV18` + `TR2 Stage B` + `EMP1-E2` + `EMP1-E1` + `D1/D2/D3` Real-LLM)** | Antigravity (Gemini 4 Neon High), 9 Dec | **IN PROGRESS (Authorized 2026-12-09)** per [Ren's 9 Dec Wave 0 & Wave 1 authorization](../sources/15-codex-theory-conversations/2026-12-09-wave0-wave1-real-world-experiments-authorization.md) (`EXACT_LEAN=0`, strictly local, hard spend caps Modal `<= $35` / OpenRouter `<= $10`). Tracks: `W0-1 CMT`, `W0-2 EMP1-E3` (`NS-09` SCR + `NS-08` pupillometry), `W0-3 EV18` (disjoint-donor obligate cross-feeding), `W1-1 TR2-Stage-B-Modal`, `W1-2 EMP1-E2` (Transformer Grokking / Parity-3 / CS1), `W1-3 EMP1-E1` (shallow refusal lid vs. rep rewrite), `W1-4 D1/D2/D3` real-LLM probes (`CS1-LLM`, `OC1-LLM`, `ACF1-LLM`). | `.claude/worktrees/exp-wave0-wave1` (`antigravity/exp-wave0-wave1-20261209`) | `sources/15-codex-theory-conversations/2026-12-09-wave0-wave1-real-world-experiments-authorization.md`, `_process/board/rows/EWV1.md` |
