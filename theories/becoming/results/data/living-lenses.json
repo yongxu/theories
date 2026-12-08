@@ -1494,7 +1494,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-harmony-society",
-      "fan_in": 7,
+      "fan_in": 8,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3489,10 +3489,11 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 12,
+      "file_count": 13,
       "direct_pillars": [
         "P1",
-        "P2"
+        "P2",
+        "P3"
       ],
       "transitive_pillars": [
         "P1",
@@ -3502,7 +3503,8 @@
       ],
       "periphery_deps": [
         "AlignmentFrontiers",
-        "AlignmentLimits"
+        "AlignmentLimits",
+        "OverlappingBoundaries"
       ]
     },
     {
@@ -4098,7 +4100,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 11,
+      "file_count": 12,
       "direct_pillars": [
         "P1",
         "P2",
