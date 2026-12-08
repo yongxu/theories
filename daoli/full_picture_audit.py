@@ -392,8 +392,7 @@ def audit_plural_harmonic_nexus(trajectory_summary: Mapping[str, Any]) -> dict[s
         trajectory_summary,
         "distinct_loci",
         "plural_loci_count",
-        "distinct_carriers_used",
-        "distinct_carriers",
+        "coexisting_loci_count",
     )
     distinct_contexts = _opt_int(
         trajectory_summary, "distinct_contexts_lived", "distinct_contexts"
@@ -483,21 +482,25 @@ def audit_plural_harmonic_nexus(trajectory_summary: Mapping[str, Any]) -> dict[s
         collapsed is not True
         and distinct_loci is not None
         and distinct_loci >= 2
+        and external_residual_open is True
         and (
-            (reinstantiations is not None and reinstantiations > 0)
-            or (shared_substrate_preserved is True and external_residual_open is True)
+            shared_substrate_preserved is True
+            or (reinstantiations is not None and reinstantiations > 0)
         )
     ):
         harmonic_status = "PLURAL_HARMONIC_COUPLED"
         classical_glyph = "和"
         reason = (
-            "Plural distinct loci coupled with outward responsiveness and open shared "
-            "regeneration observed in finite window (`和`)."
+            "Coexisting plural distinct loci coupled with outward residual openness and "
+            "preserved shared regeneration observed in finite window (`和`)."
         )
     else:
         harmonic_status = "INSUFFICIENT_FIELDS"
         classical_glyph = None
-        reason = "Insufficient trajectory fields to classify plural harmonic nexus."
+        reason = (
+            "Insufficient trajectory fields to classify plural harmonic nexus "
+            "(requires explicit coexisting `distinct_loci` and `external_residual_open` for `和`)."
+        )
 
     return {
         "regime": trajectory_summary.get("regime"),
@@ -515,15 +518,21 @@ def audit_plural_harmonic_nexus(trajectory_summary: Mapping[str, Any]) -> dict[s
         "stances_open_under_du": True,
         "lean_anchors": {
             "three_way_separation": "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+            "solipsistic_distinct_uniform": "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
             "monistic_fiber_split": "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
             "monistic_breaks_viability": "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
             "solipsistic_drains": "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
             "uniform_consensus_drains": "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
             "plural_coupled_gfp": "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+            "plural_beats_residual_blind": "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
             "refutes_one_way_drain": "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
             "ambient_transcends_loci": "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+            "ambient_reindexing_invariant": "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+            "no_locus_quotient_exhausts": "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
             "no_monistic_apex": "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
             "plural_stances_open": "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+            "heterogeneous_stances_ok": "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+            "finite_prefix_cannot_certify": "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability",
         },
         "orientation_status": ORIENTATION_STATUS,
         "eternal_certification": ETERNAL_CERTIFICATION,

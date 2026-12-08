@@ -430,7 +430,37 @@ class FullPictureGuardTests(unittest.TestCase):
         self.assertEqual(live_int["repo_queue_stream"]["unobserved_tail_status"], "UNOBSERVED_FIELDS")
 
     def test_plural_harmonic_nexus_three_way_separation_and_firewalls(self) -> None:
-        steward = audit_plural_harmonic_nexus(self.outcomes["steward_L4_plural"])
+        # Sequential `distinct_carriers_used` without coexisting `distinct_loci` and
+        # explicit `external_residual_open` must NOT be promoted to `和`.
+        seq_only = audit_plural_harmonic_nexus(self.outcomes["steward_L4_plural"])
+        self._assert_firewalls(seq_only)
+        self.assertEqual(seq_only["harmonic_status"], "INSUFFICIENT_FIELDS")
+        self.assertIsNone(seq_only["classical_glyph"])
+        self.assertIsNone(seq_only["distinct_loci"])
+
+        # Missing `external_residual_open` (None) even with explicit `distinct_loci >= 2`
+        # must NOT return `和` or claim outward responsiveness.
+        missing_residual_open = audit_plural_harmonic_nexus(
+            {
+                "regime": "loci_without_residual_flag",
+                "distinct_loci": 3,
+                "collapsed": False,
+                "reinstantiations": 40,
+            }
+        )
+        self._assert_firewalls(missing_residual_open)
+        self.assertEqual(missing_residual_open["harmonic_status"], "INSUFFICIENT_FIELDS")
+        self.assertIsNone(missing_residual_open["classical_glyph"])
+
+        steward_with_plural_fields = dict(self.outcomes["steward_L4_plural"])
+        steward_with_plural_fields.update(
+            {
+                "distinct_loci": 4,
+                "shared_substrate_preserved": True,
+                "external_residual_open": True,
+            }
+        )
+        steward = audit_plural_harmonic_nexus(steward_with_plural_fields)
         self._assert_firewalls(steward)
         self.assertEqual(steward["harmonic_status"], "PLURAL_HARMONIC_COUPLED")
         self.assertEqual(steward["classical_glyph"], "和")
@@ -463,10 +493,12 @@ class FullPictureGuardTests(unittest.TestCase):
         self.assertEqual(cartel["classical_glyph"], "同")
         self.assertTrue(cartel["monistic_collapse_detected"])
 
-        monoculture = audit_plural_harmonic_nexus(self.outcomes["monoculture_self_only"])
-        self._assert_firewalls(monoculture)
-        self.assertEqual(monoculture["harmonic_status"], "MONISTIC_COLLAPSE_TONG")
-        self.assertEqual(monoculture["classical_glyph"], "同")
+        single_locus = audit_plural_harmonic_nexus(
+            {"regime": "single_locus_lock", "distinct_loci": 1, "reinstantiations": 12}
+        )
+        self._assert_firewalls(single_locus)
+        self.assertEqual(single_locus["harmonic_status"], "MONISTIC_COLLAPSE_TONG")
+        self.assertEqual(single_locus["classical_glyph"], "同")
 
         explicit_tong = audit_plural_harmonic_nexus(
             {"regime": "forced_uniformity", "distinct_loci": 3, "monistic_collapse": True}
@@ -478,6 +510,7 @@ class FullPictureGuardTests(unittest.TestCase):
         for luan_key in (
             "adversarial_L4_one_way_extractor",
             "extractive_L3",
+            "monoculture_self_only",
             "wall_D1_renewal_without_arising",
             "wall_D2_l4_latency_too_late",
             "wall_D3_eval_aware_probe_evasion",
