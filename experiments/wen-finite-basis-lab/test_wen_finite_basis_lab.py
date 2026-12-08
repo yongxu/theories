@@ -126,6 +126,35 @@ class TestAdversarialTriPartitionAndScopeGuard(unittest.TestCase):
         self.assertEqual(elevated, ())
         self.assertIs(guard.records["grasped_object"].status, re_eng.PartitionBucket.SAFELY_OMITTED)
 
+    def test_scope_guard_preserves_is_required_frame_slot_across_shift(self) -> None:
+        sigma_1 = re_eng.SituationModel(
+            situation_id="verified_single_value_sigma1",
+            domain="physical_contact",
+            worlds=(
+                re_eng.SituationWorld("r1", {"grasped_object": "handrail", "motion_freedom": "blocked"}, "STABLE"),
+            ),
+            verified_invariant_slots=frozenset({"grasped_object"}),
+        )
+        sigma_2_unverified = re_eng.SituationModel(
+            situation_id="unverified_single_world_sigma2",
+            domain="physical_contact",
+            worlds=(
+                re_eng.SituationWorld("r2", {"grasped_object": "unknown_fixture", "motion_freedom": "blocked"}, "STABLE"),
+            ),
+            verified_invariant_slots=frozenset(),
+        )
+        guard = re_eng.ScopeGuard(sigma_1, re_eng.SituationCondition.eq("motion_freedom", "blocked"))
+        rec = guard.register_omission("grasped_object", is_required_frame_slot=True)
+        self.assertTrue(rec.is_required_frame_slot)
+        self.assertIs(rec.status, re_eng.PartitionBucket.SAFELY_OMITTED)
+
+        elevated = guard.transition_situation(sigma_2_unverified)
+        self.assertEqual(len(elevated), 1)
+        self.assertEqual(elevated[0].slot_name, "grasped_object")
+        self.assertTrue(elevated[0].is_required_frame_slot)
+        self.assertIs(elevated[0].elevated_from, re_eng.PartitionBucket.SAFELY_OMITTED)
+        self.assertIs(elevated[0].status, re_eng.PartitionBucket.NEEDS_GUIDANCE)
+
     def test_conflicting_guidance_yields_conflict_bottom_not_intact(self) -> None:
         sit = sc.build_grasp_mixed_situation()
         expr = re_eng.parse_wen_expression(
@@ -173,7 +202,7 @@ class TestAdversarialTriPartitionAndScopeGuard(unittest.TestCase):
         with self.assertRaises(ValueError):
             re_eng.validate_and_load_basis_table(bad_missing_ru)
 
-        # Reject S3 lean_anchors smuggling (FW2 `独 ⊭`)
+        # Reject S3 lean_anchors smuggling in primitives (FW2 `独 ⊭`)
         bad_fw2 = dict(
             valid_sample,
             primitives=[
@@ -182,6 +211,25 @@ class TestAdversarialTriPartitionAndScopeGuard(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             re_eng.validate_and_load_basis_table(bad_fw2)
+
+        # Reject S3/U lean_anchors smuggling in macro_expansions
+        bad_macro_s3 = dict(
+            valid_sample,
+            macro_expansions=[
+                {"word": "生生[∅_dyn]", "stratum": "S3", "lean_anchors": ["smuggled_anchor"]}
+            ],
+        )
+        with self.assertRaises(ValueError):
+            re_eng.validate_and_load_basis_table(bad_macro_s3)
+
+        bad_macro_u = dict(
+            valid_sample,
+            macro_expansions=[
+                {"word": "读俗", "stratum": "S1 | U", "forbid_lean_anchors": False, "lean_anchors": ["smuggled_u"]}
+            ],
+        )
+        with self.assertRaises(ValueError):
+            re_eng.validate_and_load_basis_table(bad_macro_u)
 
         # Reject dead-character label
         bad_dead = dict(valid_sample, unmapped_yet=[{"glyph": "如", "status": "dead_character"}])

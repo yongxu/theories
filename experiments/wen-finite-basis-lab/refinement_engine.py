@@ -745,6 +745,7 @@ class OmissionRecord:
     status: PartitionBucket
     baseline_situation_id: str
     current_situation_id: str
+    is_required_frame_slot: bool = False
     elevated_from: PartitionBucket | None = None
     invalidation_reason: str = ""
     witness_pair: tuple[str, str] | None = None
@@ -789,6 +790,7 @@ class ScopeGuard:
             status=status,
             baseline_situation_id=self.baseline_situation.situation_id,
             current_situation_id=self.current_situation.situation_id,
+            is_required_frame_slot=is_required_frame_slot,
             invalidation_reason="" if safe else reason,
             witness_pair=witness,
         )
@@ -824,7 +826,7 @@ class ScopeGuard:
             safe, reason, witness = new_situation.inspect_slot_invariance(
                 slot_name,
                 self.preserved_cond,
-                is_required_frame_slot=False,
+                is_required_frame_slot=rec.is_required_frame_slot,
             )
             if safe and rec.default_condition.constraints:
                 combined = self.preserved_cond.meet(rec.default_condition)
@@ -839,6 +841,7 @@ class ScopeGuard:
                     status=PartitionBucket.NEEDS_GUIDANCE,
                     baseline_situation_id=rec.baseline_situation_id,
                     current_situation_id=new_situation.situation_id,
+                    is_required_frame_slot=rec.is_required_frame_slot,
                     elevated_from=PartitionBucket.SAFELY_OMITTED,
                     invalidation_reason=f"SITUATION_SHIFT({prev_id}->{new_situation.situation_id}): {reason}",
                     witness_pair=witness,
@@ -852,6 +855,7 @@ class ScopeGuard:
                     status=PartitionBucket.NEEDS_GUIDANCE,
                     baseline_situation_id=rec.baseline_situation_id,
                     current_situation_id=new_situation.situation_id,
+                    is_required_frame_slot=rec.is_required_frame_slot,
                     elevated_from=rec.elevated_from,
                     invalidation_reason=reason,
                     witness_pair=witness,
@@ -863,6 +867,7 @@ class ScopeGuard:
                     status=PartitionBucket.SAFELY_OMITTED,
                     baseline_situation_id=rec.baseline_situation_id,
                     current_situation_id=new_situation.situation_id,
+                    is_required_frame_slot=rec.is_required_frame_slot,
                     elevated_from=rec.elevated_from,
                     invalidation_reason="",
                     witness_pair=None,
@@ -1536,6 +1541,22 @@ def validate_and_load_basis_table(source: Path | str | Mapping[str, Any]) -> Bas
                 macros[str(k)] = dict(m)
             else:
                 macros[str(k)] = {"expansion": m}
+
+    # Enforce FW2 (`独 ⊭`) & [U] isolation on macro_expansions as well
+    for m_name, m_meta in macros.items():
+        m_stratum = str(m_meta.get("stratum", ""))
+        stratum_tokens = {tok.strip() for tok in m_stratum.replace(",", "|").split("|") if tok.strip()}
+        m_forbid = bool(m_meta.get("forbid_lean_anchors", False))
+        m_anchors = m_meta.get("lean_anchors") or []
+        if (
+            m_forbid
+            or "S3" in stratum_tokens
+            or "U" in stratum_tokens
+            or m_name in ("生", "愿", "独", "读", "生生[∅_dyn]")
+        ) and m_anchors:
+            raise ValueError(
+                f"FW2/U violation (`独 ⊭`): macro '{m_name}' has non-empty lean_anchors: {m_anchors!r}"
+            )
 
     subsumed: set[str] = set()
     for meta in primitives.values():

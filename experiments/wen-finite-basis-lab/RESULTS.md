@@ -56,11 +56,11 @@
 
 ## 4. Verification & Frozen Manifest Digests
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 10 tests in 0.030s` (`OK`, `0` skipped, `0` warnings)**
+- `PYTHONDONTWRITEBYTECODE=1 python3 -B -O -W error -m unittest discover -s experiments/wen-finite-basis-lab -v` → **`Ran 11 tests in 0.030s` (`OK`, `0` skipped, `0` warnings)**
 - `PYTHONDONTWRITEBYTECODE=1 python3 -B -O experiments/wen-finite-basis-lab/freeze_and_verify.py verify` → **`VERIFY_OK: 4 frozen SHA-256 files verified, 12/12 pre-registered scenarios PASS, certification=NEVER_CERTIFIED_BY_FINITE_LOGS`**
 - Frozen SHA-256 digests (`FROZEN_MANIFEST.json`):
-  - `refinement_engine.py`: `1536c1510b29839d69ce9e5a4ccace4ac98966901275d4486c29d356ce50ba9c`
+  - `refinement_engine.py`: `bdc9878a573c6223f93bd95d9d8ed4296261e7f41c6f305363efc3900ca84249`
   - `scenarios.py`: `dd155ab547d4a4ecc05fa90aa10caccb5bf8edf21a8db9399364a4728582e97f`
-  - `test_wen_finite_basis_lab.py`: `69f9135df25e2f164a583cd3d177e0a4b6bb265dea0b7021dcf07a17877ac0e2`
+  - `test_wen_finite_basis_lab.py`: `f401e11ef39fd1eb3a4ca459d4b4ee8cce7d4741c6d85528240311463caff8c5`
   - `freeze_and_verify.py`: `b7d23ea4b00739247af2e00639c06bf25c40c4d18d8e17d0b69b828c7d26835f`
   - Read-only upstream `experiments/strong-character-blind-trial/results/blind_trial_receipt.json`: `f7f7272a0eb54b6cf07215bca6da9ba5906f43ddbb1f4542a44a00a45810456c`
