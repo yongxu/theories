@@ -1990,6 +1990,34 @@
       "receipt": "transition-gluing-split/transition-gluing-split-verification.json",
       "checker": "transition-gluing-split/check_transition_gluing_split.py",
       "tamper_test": "transition-gluing-split/test_transition_gluing_split_tampers.py"
+    },
+    {
+      "module": "BecomingPalomarFacade",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-palomar-protocol-comparator-facade-and-external-2026-ai-formal-proofs-bridge",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "becoming-palomar-facade/BecomingPalomarFacade.lean",
+      "receipt": "becoming-palomar-facade/becoming-palomar-facade-verification.json",
+      "checker": "becoming-palomar-facade/check_becoming_palomar_facade.py",
+      "tamper_test": "becoming-palomar-facade/test_becoming_palomar_facade_tampers.py"
+    },
+    {
+      "module": "NativeStructuralBridges",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-native-structural-bridges-memory-funnel-cyclic-permanence-switching-cone-obstruction-locality-and-truncation",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "native-structural-bridges/NativeStructuralBridges.lean",
+      "receipt": "native-structural-bridges/native-structural-bridges-verification.json",
+      "checker": "native-structural-bridges/check_native_structural_bridges.py",
+      "tamper_test": "native-structural-bridges/test_native_structural_bridges_tampers.py"
     }
   ]
 }

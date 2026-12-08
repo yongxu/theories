@@ -288,7 +288,9 @@
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
         "ExchangeLawRepresentation",
-        "TransitionGluingSplit"
+        "TransitionGluingSplit",
+        "BecomingPalomarFacade",
+        "NativeStructuralBridges"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -379,7 +381,9 @@
         "CoAlignmentGrandUnification",
         "AlignmentDeepFrontiers",
         "ExchangeLawRepresentation",
-        "TransitionGluingSplit"
+        "TransitionGluingSplit",
+        "BecomingPalomarFacade",
+        "NativeStructuralBridges"
       ],
       "compat_alias_modules": []
     }
