@@ -374,7 +374,7 @@
       "sha256": "4298106eb6f836ff5c8ef9453b5ea2655e931373aa84943789b0d6a83c76fa89"
     },
     {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_expected_free_energy_reals.py",
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/check_free_energy_reals.py",
       "role": "integration",
       "sha256": "b2c31f482dd216f1596f077a1b7242d51e07d48e2a7b286dbbada87660361f61"
     },
@@ -427,12 +427,6 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
       "role": "receipt",
       "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da",
-      "declarations": []
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/free-energy/expected-free-energy-reals-verification.json",
-      "role": "receipt",
-      "sha256": "fc90b63cf963293dfcaab1e49f2b6f8d3df1dc672e61a059b8b71fc88862a710",
       "declarations": []
     },
     {

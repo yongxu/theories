@@ -92,9 +92,6 @@
         "MovingFeatureCone",
         "ResourceSpectrum",
         "FreeEnergyReals",
-        "ExpectedFreeEnergyReals",
-        "CellsUnderNoise",
-        "LinearBlankets",
         "SlowingDown"
       ],
       "compat_alias_modules": []
@@ -176,8 +173,6 @@
         "DualGluing",
         "KolmogorovCodes",
         "LinearInternalModel",
-        "RobustInternalModel",
-        "LearnedInternalModel",
         "PlaneFixedPoint",
         "RobustInternalModelStability",
         "StatisticalLearningBounds",

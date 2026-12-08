@@ -86,7 +86,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "internal-model/robust-internal-model-verification.json",
+    "receipt": "internal-model/linear-internal-model-verification.json",
     "header_signature": "theorem minpoly_dvd [Nontrivial Y] [FiniteDimensional 𝕜 V] (hr : ∀ D, Regulates L S 0 D) (hn : Nonresonant L.A S) : minpoly 𝕜 S ∣ minpoly 𝕜 L.F"
   },
   {
@@ -100,7 +100,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "internal-model/robust-internal-model-verification.json",
+    "receipt": "internal-model/linear-internal-model-verification.json",
     "header_signature": "theorem regulates_all_iff_carries (hn : Nonresonant (loopStep L) S) : (∀ E D, Regulates L S E D) ↔ CarriesInternalModel L.F L.G S"
   },
   {
@@ -114,7 +114,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "internal-model/robust-internal-model-verification.json",
+    "receipt": "internal-model/linear-internal-model-verification.json",
     "header_signature": "theorem resonant_loop_wall : let I : Module.End 𝕜 𝕜 := 1 let L : Loop 𝕜 𝕜 𝕜 𝕜 𝕜 := ⟨I, 0, 0, I, I, 0⟩ CarriesInternalModel L.F L.G I ∧ (∀ D, ¬ Regulates L I I D) ∧ ¬ Nonresonant (loopStep L) I"
   },
   {
@@ -128,7 +128,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "internal-model/learned-internal-model-verification.json",
+    "receipt": "internal-model/linear-internal-model-verification.json",
     "header_signature": "theorem learned_internal_model : aeval S b = 0 ∧ CarriesInternalModel (companionStep b Y) (companionInput b hd Y) S ∧ CarriesInternalModel (augmentStep (companionStep b Y) F H) (augmentInput (companionInput b hd Y) G) S"
   },
   {
@@ -142,7 +142,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "internal-model/learned-internal-model-verification.json",
+    "receipt": "internal-model/linear-internal-model-verification.json",
     "header_signature": "theorem delayed_impulse_wall (b : 𝕜[X]) (hm : b.Monic) (N : ℕ) : let o : ℕ → 𝕜 := fun n => if n = N + b.natDegree then 1 else 0 (∀ t < N, (b ⋆ o) t = 0) ∧ (b ⋆ o) N = 1 ∧ b ⋆ o ≠ 0"
   },
   {
@@ -262,7 +262,7 @@
       "Quot.sound",
       "propext"
     ],
-    "receipt": "free-energy/linear-blankets-verification.json",
+    "receipt": "free-energy/free-energy-reals-verification.json",
     "header_signature": "theorem em_loses_internal_external : emM 3 0 = -27800 / 984581 ∧ P 3 0 = 0"
   },
   {

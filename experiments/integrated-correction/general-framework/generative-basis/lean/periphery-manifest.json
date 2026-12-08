@@ -34,48 +34,6 @@
       "record": "free-energy-bounds-surprisal"
     },
     {
-      "module": "ExpectedFreeEnergyReals",
-      "region": "knowing",
-      "layer": "L2-continuous",
-      "package": "BecomingMath",
-      "role": "domain-bridge",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "free-energy/ExpectedFreeEnergyReals.lean",
-      "receipt": "free-energy/expected-free-energy-reals-verification.json",
-      "checker": "free-energy/check_expected_free_energy_reals.py",
-      "record": "expected-free-energy-and-its-terms"
-    },
-    {
-      "module": "CellsUnderNoise",
-      "region": "knowing",
-      "layer": "L2-continuous",
-      "package": "BecomingMath",
-      "role": "domain-bridge",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "free-energy/CellsUnderNoise.lean",
-      "receipt": "free-energy/cells-under-noise-verification.json",
-      "checker": "free-energy/check_cells_under_noise.py",
-      "record": "identical-cells-under-noise"
-    },
-    {
-      "module": "LinearBlankets",
-      "region": "knowing",
-      "layer": "L2-continuous",
-      "package": "BecomingMath",
-      "role": "domain-bridge",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "free-energy/LinearBlankets.lean",
-      "receipt": "free-energy/linear-blankets-verification.json",
-      "checker": "free-energy/check_linear_blankets.py",
-      "record": "the-blanket-in-a-linear-steady-state"
-    },
-    {
       "module": "EntropyProduction",
       "region": "root",
       "layer": "bridges-domain",
@@ -277,34 +235,6 @@
       "receipt": "internal-model/linear-internal-model-verification.json",
       "checker": "internal-model/check_linear_internal_model.py",
       "record": "a-linear-controller-generating-the-signal-carries-the-observed-exosystem-modes"
-    },
-    {
-      "module": "RobustInternalModel",
-      "region": "knowing",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "domain-bridge",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "internal-model/RobustInternalModel.lean",
-      "receipt": "internal-model/robust-internal-model-verification.json",
-      "checker": "internal-model/check_robust_internal_model.py",
-      "record": "regulation-under-every-coupling-forces-the-exosystem-into-the-controller"
-    },
-    {
-      "module": "LearnedInternalModel",
-      "region": "knowing",
-      "layer": "bridges-domain",
-      "package": "BecomingBridges",
-      "role": "domain-bridge",
-      "axiom_policy": "standard-mathlib",
-      "toolchain": "leanprover/lean4:v4.30.0-rc2",
-      "mathlib": true,
-      "source": "internal-model/LearnedInternalModel.lean",
-      "receipt": "internal-model/learned-internal-model-verification.json",
-      "checker": "internal-model/check_learned_internal_model.py",
-      "record": "a-controller-comes-to-carry-the-model-by-growing-an-error-driven-copy-learned-within-a-bound"
     },
     {
       "module": "PlaneFixedPoint",

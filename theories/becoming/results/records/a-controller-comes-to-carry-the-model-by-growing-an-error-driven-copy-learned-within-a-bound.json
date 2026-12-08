@@ -214,12 +214,6 @@
         "Becoming.LearnedInternalModel.least_dvd_iff_annihilates",
         "Becoming.LearnedInternalModel.exists_passing_generator"
       ]
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/learned-internal-model-verification.json",
-      "role": "receipt",
-      "sha256": "824eacf37446753cd3bd22da6d2a386ae54a483509de33af251c7148cc8d94fd",
-      "declarations": []
     }
   ],
   "proof_bindings": [

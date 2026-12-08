@@ -227,12 +227,6 @@
         "Becoming.RobustInternalModel.resonant_loop_wall",
         "Becoming.RobustInternalModel.annihilator_of_run_errors"
       ]
-    },
-    {
-      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/internal-model/robust-internal-model-verification.json",
-      "role": "receipt",
-      "sha256": "e5e209ba80444b5df0350a4af7961b14a2105a5b4466cb1b3253b77a4f15a295",
-      "declarations": []
     }
   ],
   "proof_bindings": [
