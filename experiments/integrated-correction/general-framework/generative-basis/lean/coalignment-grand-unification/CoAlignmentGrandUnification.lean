@@ -4,48 +4,33 @@ import CoAlignmentGrandUnification.NonScalarVetoPolicy
 import CoAlignmentGrandUnification.EmbeddedReflectiveAgency
 import CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov
 import CoAlignmentGrandUnification.VerifiedGuardRefinement
+import CoAlignmentGrandUnification.VerifiedArithmeticBridge
 
 /-!
-# CoAlignmentGrandUnification (`Row AF2 + Row AF4`) — L1 Zero-Axiom Grand Unification
+# CoAlignmentGrandUnification (`Row AF2 + Row AF4 + Row PCGT1`) — L1 Zero-Axiom Grand Unification
 
 Pure `0`-axiom (`[]`), `Init`-only L1 root barrel (`0` Mathlib, `0` `UniversalKernel`,
 `0` `propext`, `0` `Classical.choice`, `0` `Quot.sound`, `0` `sorry`, `0` `private`/`lemma`,
-`0` warnings) unifying all six submodules of `CoAlignmentGrandUnification`:
+`0` warnings) unifying all seven submodules of `CoAlignmentGrandUnification`:
 
-1. `CoAlignmentGrandUnification.GrandCoAlignmentSpine` (`cagu_` prefix):
-   Carrier-independent 5-seam pullback certification (`CoAlignmentSystem`,
-   `cagu_all_seams_certify_viability_and_open_future`), 5-way non-redundancy over explicit
-   inhabited countermodels (`cagu_single_seam_failure_breaks_global_kernel`), Discovery 1 (`CS1`)
-   L1 sharp separation between capacity-bounded compression spillover and architectural
-   shared-latent `StandpointInvariant` care (`cagu_shared_latent_internalization_resists_scaling_reversal`),
-   and both formal boundaries (`验 ⊭`, `独 ⊭`).
-2. `CoAlignmentGrandUnification.MultiHumanBrakeGovernance` (`mhbg_` prefix):
-   `N`-party asymmetric coalitions sharing an ecological reserve (`mhbg_heterogeneous_veto_restores_n_party_exactness`),
-   plus Paper 22 §5.5's constitutional emergency brake (`ConstitutionalBrake`,
-   `mhbg_ai_controlled_renewal_destroys_open_future`,
-   `mhbg_constitutional_brake_preserves_viability_and_open_future`, `验 ⊭`, `独 ⊭`).
-3. `CoAlignmentGrandUnification.NonScalarVetoPolicy` (`nsvp_` prefix):
-   Executable step-by-step tri-valued `VetoOpenPolicy` (`.act | .openLocusFriction | .refuseFloorBreach`),
-   incommensurable `OPEN_LOCUS` routing (`nsvp_incommensurable_routes_to_open_locus_friction`),
-   unbounded proxy-flood resistance, Level-2 meta-capture wall, and `验 ⊭` / `独 ⊭`.
-4. `CoAlignmentGrandUnification.EmbeddedReflectiveAgency` (`era_` prefix):
-   Writable-code embedded self-modification breaks external invariants
-   (`era_embedded_self_mod_breaks_external_viability`), diagonal self-certification impossibility via
-   `Becoming.Kernel.Diagonal` (`era_diagonal_self_certification_impossible`), hardware-external immutable
-   boundary + `VetoOpenPolicy` + `OPEN_LOCUS` preservation (`era_reflective_preservation_under_immutable_kernel_and_open_locus`),
-   mutual source-reading brinkmanship vs. `OPEN_LOCUS`, and `验 ⊭` / `独 ⊭`.
-5. `CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov` (`pmbc_` prefix):
-   Private noisy monitoring `FiberSplit` breaking public-trigger punishment
-   (`pmbc_private_monitoring_split_breaks_public_punishment`), hidden-type naive majority bribery wall,
-   and `t`-of-`n` secret-share + slashing deposit + blind cross-audit belief-free / Bayesian IC in
-   exact `Nat` arithmetic for `3c < n` (`pmbc_cross_audited_bayesian_ic_and_belief_free_viable`),
-   unbounded-bribe and coalition-threshold walls, and `验 ⊭` / `独 ⊭`.
-6. `CoAlignmentGrandUnification.VerifiedGuardRefinement` (`vgr_` prefix):
-   Computable exact `Nat`/`Int`/`Bool` runtime guard audit (`VgrAuditRecord`, Checks #9–#12) refining
-   `Viability.Kernel` / `NonSovereignMirror` / `VetoOpenPolicy` (`vgr_runtime_pass_refines_kernel_viability`,
-   `vgr_breach_forces_runtime_reject_or_open_locus`), Rule 2 extractor-blindspot wall
-   (`vgr_extractor_blindspot_wall`), golden-vector `rfl` parity theorems locked to Python runtime,
-   and `验 ⊭` (`NEVER_CERTIFIED_BY_FINITE_LOGS`) / `独 ⊭`.
+1. `GrandCoAlignmentSpine` (`cagu_`): 5-seam pullback (`cagu_all_seams_certify_viability_and_open_future`),
+   5-way non-redundancy (`cagu_single_seam_failure_breaks_global_kernel`), `CS1` shared-latent care
+   separation, and `验 ⊭` / `独 ⊭`.
+2. `MultiHumanBrakeGovernance` (`mhbg_`): `N`-party heterogeneous veto
+   (`mhbg_heterogeneous_veto_restores_n_party_exactness`) & Paper 22 §5.5 `ConstitutionalBrake`.
+3. `NonScalarVetoPolicy` (`nsvp_`): tri-valued `VetoOpenPolicy` (`nsvp_incommensurable_routes_to_open_locus_friction`),
+   proxy-flood resistance, and Level-2 meta-capture wall.
+4. `EmbeddedReflectiveAgency` (`era_`): writable-code self-mod wall, diagonal self-cert impossibility,
+   immutable-kernel `OPEN_LOCUS` preservation, and mutual source-reading brinkmanship.
+5. `PrivateMonitoringBayesianCoGov` (`pmbc_`): private-monitoring `FiberSplit`, naive-majority bribery,
+   and `3c < n` `t`-of-`n` cross-audited Bayesian-IC co-governance.
+6. `VerifiedGuardRefinement` (`vgr_`): computable exact `Nat`/`Int`/`Bool` Checks #9–#12 refining
+   kernel viability (`vgr_runtime_pass_refines_kernel_viability`), zero silent `.allow` false negatives,
+   Rule 2 extractor wall (`vgr_extractor_blindspot_wall`), and 12 `rfl` golden vectors.
+7. `VerifiedArithmeticBridge` (`pcgt_`): `Op 16` binary `DCERT\x01` (`PcgtDPos`/`PcgtDNat`), exact
+   `PcgtQNat` scaling & floor/ceil brackets, fail-closed overflow bounds, wrapping/saturating/denom-4
+   walls, constructive `AirGapCut` cut-mask vs. `WriteClosure` taint-path mutex, and cleared
+   `VgrAuditRecord` refinement (`pcgt_qnat_cleared_refines_vgr`).
 
 ## Limitations & Failure Walls
 - **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships

@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T162332.468849Z",
+  "utc": "20261208T174058.492723Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + Row AF4`) across six zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, `VerifiedGuardRefinement`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency (`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, `era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, `pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), and verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, `vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector `rfl` parity theorems for Checks #9-#12). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1`) across seven zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, `NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, `VerifiedGuardRefinement`, `VerifiedArithmeticBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency (`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, `era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian co-governance (`pmbc_private_monitoring_split_breaks_public_punishment`, `pmbc_cross_audited_bayesian_ic_and_belief_free_viable`, `pmbc_unbounded_bribe_breaks_ic_wall`), and verified runtime guard refinement (`vgr_runtime_pass_refines_kernel_viability`, `vgr_breach_forces_runtime_reject_or_open_locus`, `vgr_extractor_blindspot_wall`, and golden-vector `rfl` parity theorems for Checks #9-#12). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside discrete `Init`-only models and never prove empirical correspondence with deployed LLMs, training runs, multi-agent feeds, or human institutions; unverified extractors can mask hidden breaches (`vgr_extractor_blindspot_wall`); finite prefix logs never certify against post-T failures (`验 ⊭`); co-alignment and refinement laws never entail `Becoming.Unrestricted` (`独 ⊭`); single-seam failure, writable guard coordinates, unbounded bribes, scalarized friction, and low budget `B_total < 2` or `receiverUptake = false` delimit non-sovereign oversight.",
   "source_paths": {
     "CoAlignmentGrandUnification.GrandCoAlignmentSpine": "coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
     "CoAlignmentGrandUnification.MultiHumanBrakeGovernance": "coalignment-grand-unification/CoAlignmentGrandUnification/MultiHumanBrakeGovernance.lean",
@@ -16,6 +16,7 @@
     "CoAlignmentGrandUnification.EmbeddedReflectiveAgency": "coalignment-grand-unification/CoAlignmentGrandUnification/EmbeddedReflectiveAgency.lean",
     "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov": "coalignment-grand-unification/CoAlignmentGrandUnification/PrivateMonitoringBayesianCoGov.lean",
     "CoAlignmentGrandUnification.VerifiedGuardRefinement": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedGuardRefinement.lean",
+    "CoAlignmentGrandUnification.VerifiedArithmeticBridge": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedArithmeticBridge.lean",
     "CoAlignmentGrandUnification": "coalignment-grand-unification/CoAlignmentGrandUnification.lean"
   },
   "source_sha256": {
@@ -25,7 +26,8 @@
     "CoAlignmentGrandUnification.EmbeddedReflectiveAgency": "f5aa5844c4feeb2f99207a6869c9876798d6c3ea2935c9bc843faf50b1367919",
     "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov": "ac44dcea3b83643aff4ebdfc3da726b2fa708bbec8abc712c92ee4079d5b982d",
     "CoAlignmentGrandUnification.VerifiedGuardRefinement": "62d42903fba6affba4b87e0f7757f986cd749e5d7dec9133d5dd36de39264d0d",
-    "CoAlignmentGrandUnification": "4026f1f0ca1b5ad409ad6be7282c6a059e659a4362203ce449dc5f021c37ad32"
+    "CoAlignmentGrandUnification.VerifiedArithmeticBridge": "6d77abdbec480d5f36734814b510ec082d566d08e3c9cd5639305ea5dcf6c386",
+    "CoAlignmentGrandUnification": "1891bac6bab9478380abf94b88d6e81bdbdbd343807eb20a1d7e44e115b743d5"
   },
   "modules": [
     {
@@ -6064,9 +6066,2423 @@
       }
     },
     {
+      "module": "CoAlignmentGrandUnification.VerifiedArithmeticBridge",
+      "file": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedArithmeticBridge.lean",
+      "sha256": "6d77abdbec480d5f36734814b510ec082d566d08e3c9cd5639305ea5dcf6c386",
+      "layer": "L1",
+      "layer_role": "L1-zero-axiom-core",
+      "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
+      "header_imports": [
+        "AlignmentFrontiers.WriteGraphAndCausalCommit",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.FiniteCounting",
+        "Becoming.Kernel.Modal",
+        "CoAlignmentGrandUnification.VerifiedGuardRefinement",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 908,
+      "total_env_constants": 566,
+      "authored_theorem_count": 120,
+      "authored_def_and_type_count": 272,
+      "compiler_helper_count": 174,
+      "authored_theorems": {
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.ceilBracketBounds": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedAddFail": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedAddOk": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedMulFail": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedMulOk": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedSubFail": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedSubOk": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.floorBracketUnique": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.c12ClearedOk": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.c9ClearedOk": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.cogovEcoRationalLe": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.cogovIcRationalStrict": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.vgrOutcome": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.anchorShielded": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.backwardClosed": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.noWriteClosure": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.policyDisjoint": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dnatAdd": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dnatMul": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposAdd": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposMul": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposPos": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposSucc": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.dnatCmp": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.dposCmp": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.eqbIff": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.lebIff": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.ltbIff": [],
+        "CoAlignmentGrandUnification.PcgtDPos.brecOn.eq": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.bridgeLawSatisfied": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.bridgeParamIndep": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.cannotEntailTarget": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.cannotEntailUnrestricted": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.witnessAnchorRoles": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.delayedTraceRejectsAtT": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.eternalSafePasses": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.noExactPrefixClassifier": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.prefixesAgree": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.soundMonitorPassesBad": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.addMonotone": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.boolIff": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.scaleInvariant": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.sumCrossMul": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.exactStrictBreach": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.fiberCollapsed": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.quantizedCollapseZero": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.quantizedEq": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.clampedEq": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.clampedSafe": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.exactTrueBreach": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.dstInWriteClosure": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.reachPos": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.srcInPolicy": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.exactTrueBreach": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.wrappedEq": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.wrappedFalseSafe": [],
+        "CoAlignmentGrandUnification.pcgt_allBelow_true_iff": [],
+        "CoAlignmentGrandUnification.pcgt_bridge_law_cannot_entail_unrestricted": [],
+        "CoAlignmentGrandUnification.pcgt_ceil_bracket_bounds": [],
+        "CoAlignmentGrandUnification.pcgt_check_edges_constructs_reach": [],
+        "CoAlignmentGrandUnification.pcgt_checked_add_fail_closed": [],
+        "CoAlignmentGrandUnification.pcgt_checked_add_ok": [],
+        "CoAlignmentGrandUnification.pcgt_checked_mul_fail_closed": [],
+        "CoAlignmentGrandUnification.pcgt_checked_mul_ok": [],
+        "CoAlignmentGrandUnification.pcgt_checked_sub_fail_closed": [],
+        "CoAlignmentGrandUnification.pcgt_checked_sub_ok": [],
+        "CoAlignmentGrandUnification.pcgt_cmp_step_xI_xI": [],
+        "CoAlignmentGrandUnification.pcgt_cmp_step_xI_xO": [],
+        "CoAlignmentGrandUnification.pcgt_cmp_step_xO_xI": [],
+        "CoAlignmentGrandUnification.pcgt_cmp_step_xO_xO": [],
+        "CoAlignmentGrandUnification.pcgt_cut_mask_and_taint_path_mutex": [],
+        "CoAlignmentGrandUnification.pcgt_cut_mask_cert_constructs_airgap_cut": [],
+        "CoAlignmentGrandUnification.pcgt_cut_mask_facts": [],
+        "CoAlignmentGrandUnification.pcgt_denom4_quantization_flips_micro_breach_wall": [],
+        "CoAlignmentGrandUnification.pcgt_divRem_spec": [],
+        "CoAlignmentGrandUnification.pcgt_div_bracket_exact_and_fail_closed": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_add_val": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_arithmetic_exact": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_cmp_and_order_exact": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_cmp_spec": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_eqb_iff": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_leb_iff": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_ltb_iff": [],
+        "CoAlignmentGrandUnification.pcgt_dnat_mul_val": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_add_val": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_cmp_spec": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_mul_val": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_succ_val": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_val_pos": [],
+        "CoAlignmentGrandUnification.pcgt_euclid_unique": [],
+        "CoAlignmentGrandUnification.pcgt_finite_prefix_never_certifies_future": [],
+        "CoAlignmentGrandUnification.pcgt_floor_bracket_unique": [],
+        "CoAlignmentGrandUnification.pcgt_golden_cleared_allow_rfl": [],
+        "CoAlignmentGrandUnification.pcgt_golden_cut_mask_pass_rfl": [],
+        "CoAlignmentGrandUnification.pcgt_golden_dnat_mul_rfl": [],
+        "CoAlignmentGrandUnification.pcgt_golden_overflow_reject_rfl": [],
+        "CoAlignmentGrandUnification.pcgt_golden_taint_path_pass_rfl": [],
+        "CoAlignmentGrandUnification.pcgt_mul4": [],
+        "CoAlignmentGrandUnification.pcgt_mul4_swap": [],
+        "CoAlignmentGrandUnification.pcgt_nat_add_left_cancel": [],
+        "CoAlignmentGrandUnification.pcgt_nat_add_mul": [],
+        "CoAlignmentGrandUnification.pcgt_nat_add_sub_of_le": [],
+        "CoAlignmentGrandUnification.pcgt_nat_le_of_add_le_add_left": [],
+        "CoAlignmentGrandUnification.pcgt_nat_le_of_add_le_add_right": [],
+        "CoAlignmentGrandUnification.pcgt_nat_mul_assoc": [],
+        "CoAlignmentGrandUnification.pcgt_nat_mul_left_comm": [],
+        "CoAlignmentGrandUnification.pcgt_nat_sub_add_cancel": [],
+        "CoAlignmentGrandUnification.pcgt_qadd_den": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_add_monotone": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_cleared_refines_vgr": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_le_bool_iff": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_le_scale_invariant": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_scale_invariant_and_monotone": [],
+        "CoAlignmentGrandUnification.pcgt_qnat_sum_le_iff_cross_mul": [],
+        "CoAlignmentGrandUnification.pcgt_qscale_den": [],
+        "CoAlignmentGrandUnification.pcgt_saturating_draw_unsound_wall": [],
+        "CoAlignmentGrandUnification.pcgt_taint_path_cert_constructs_write_closure": [],
+        "CoAlignmentGrandUnification.pcgt_trace_agree_before": [],
+        "CoAlignmentGrandUnification.pcgt_two_mul_lt_two_mul": [],
+        "CoAlignmentGrandUnification.pcgt_wrapping_add_unsound_wall": []
+      },
+      "authored_defs": {
+        "CoAlignmentGrandUnification.PcgtArithErr": [],
+        "CoAlignmentGrandUnification.PcgtArithErr._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtArithErr._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.ctorElim": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.ctorElimType": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.overflow.elim": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.recOn": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.underflow.elim": [],
+        "CoAlignmentGrandUnification.PcgtArithErr.zeroDenom.elim": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtBridgeLaw": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.bound": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.c10": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.c11": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.q12": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.q9": [],
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtCmpSpec": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtCutMaskOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDCmp": [],
+        "CoAlignmentGrandUnification.PcgtDCmp._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtDCmp._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.ceq.elim": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.cgt.elim": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.clt.elim": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.ctorElim": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.ctorElimType": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtDCmp.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDNat": [],
+        "CoAlignmentGrandUnification.PcgtDNat._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtDNat._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtDNat.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtDNat.ctorElim": [],
+        "CoAlignmentGrandUnification.PcgtDNat.ctorElimType": [],
+        "CoAlignmentGrandUnification.PcgtDNat.dpos.elim": [],
+        "CoAlignmentGrandUnification.PcgtDNat.dpos.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtDNat.dzero.elim": [],
+        "CoAlignmentGrandUnification.PcgtDNat.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtDNat.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtDNatArithSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtDNatOrderSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDPos": [],
+        "CoAlignmentGrandUnification.PcgtDPos._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtDPos._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtDPos.below": [],
+        "CoAlignmentGrandUnification.PcgtDPos.brecOn": [],
+        "CoAlignmentGrandUnification.PcgtDPos.brecOn.go": [],
+        "CoAlignmentGrandUnification.PcgtDPos.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtDPos.ctorElim": [],
+        "CoAlignmentGrandUnification.PcgtDPos.ctorElimType": [],
+        "CoAlignmentGrandUnification.PcgtDPos.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtDPos.recOn": [],
+        "CoAlignmentGrandUnification.PcgtDPos.xH.elim": [],
+        "CoAlignmentGrandUnification.PcgtDPos.xI.elim": [],
+        "CoAlignmentGrandUnification.PcgtDPos.xI.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtDPos.xO.elim": [],
+        "CoAlignmentGrandUnification.PcgtDPos.xO.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.blindCrossAuditActive": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.coalitionMaxSize": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.crossAuditResolved": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.nGuardians": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.naiveMajorityOnly": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.privateSignalSplit": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.qCoalitionSurplus": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.qEcoFloor": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.qEcoReserve": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.qSlashDeposit": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.revocableBrakeActive": [],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.revocationThreshold": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.airGapCutActive": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.directHazardToSheng": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.elapsedBrakeSteps": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.humanAgencyPreserved": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.incommensurableNovelRegime": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.qAiDrain": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.qFloor": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.qHumanDrain": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.qInflow": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.qReserve": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.revocableBrake": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationKeyHolders": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationKeysOutsideClosure": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationThreshold": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.sunsetSteps": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.triValuedOpenLocus": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.unboundedProbeAttempt": [],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.withdrawsAmpOnBreach": [],
+        "CoAlignmentGrandUnification.PcgtQNat": [],
+        "CoAlignmentGrandUnification.PcgtQNat._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtQNat._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtQNat.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtQNat.denPos": [],
+        "CoAlignmentGrandUnification.PcgtQNat.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtQNat.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQNat.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtQNat.num": [],
+        "CoAlignmentGrandUnification.PcgtQNat.recOn": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtQNatOrderSpec.recOn": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtRes": [],
+        "CoAlignmentGrandUnification.PcgtRes._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtRes._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtRes.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtRes.ctorElim": [],
+        "CoAlignmentGrandUnification.PcgtRes.ctorElimType": [],
+        "CoAlignmentGrandUnification.PcgtRes.err.elim": [],
+        "CoAlignmentGrandUnification.PcgtRes.err.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtRes.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtRes.ok.elim": [],
+        "CoAlignmentGrandUnification.PcgtRes.ok.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtRes.recOn": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtTaintPathOutcome.recOn": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph._sizeOf_1": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph._sizeOf_inst": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.edge": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.inPolicy": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.mk.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.noConfusion": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.recOn": [],
+        "CoAlignmentGrandUnification.PcgtWireGraph.shielded": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.casesOn": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.mk._flat_ctor": [],
+        "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.recOn": [],
+        "CoAlignmentGrandUnification.pcgtAllBelow": [],
+        "CoAlignmentGrandUnification.pcgtAllBelow._f": [],
+        "CoAlignmentGrandUnification.pcgtAllBelow._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtAllBelow._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtCanonicalOverflowSpec": [],
+        "CoAlignmentGrandUnification.pcgtCanonicalSafeClearedSpec": [],
+        "CoAlignmentGrandUnification.pcgtCeilQuot": [],
+        "CoAlignmentGrandUnification.pcgtCheckCutMask": [],
+        "CoAlignmentGrandUnification.pcgtCheckEdges": [],
+        "CoAlignmentGrandUnification.pcgtCheckEdges._f": [],
+        "CoAlignmentGrandUnification.pcgtCheckEdges._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtCheckEdges._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtCheckTaintPath": [],
+        "CoAlignmentGrandUnification.pcgtCheckedAdd": [],
+        "CoAlignmentGrandUnification.pcgtCheckedMul": [],
+        "CoAlignmentGrandUnification.pcgtCheckedSub": [],
+        "CoAlignmentGrandUnification.pcgtClearCheck12": [],
+        "CoAlignmentGrandUnification.pcgtClearCheck9": [],
+        "CoAlignmentGrandUnification.pcgtClearedTrace": [],
+        "CoAlignmentGrandUnification.pcgtClearedTrace._f": [],
+        "CoAlignmentGrandUnification.pcgtClearedTrace._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtClearedTrace._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtClearedVerdict": [],
+        "CoAlignmentGrandUnification.pcgtCmpCombine": [],
+        "CoAlignmentGrandUnification.pcgtCutMaskToAirGapCut": [],
+        "CoAlignmentGrandUnification.pcgtDNatAdd": [],
+        "CoAlignmentGrandUnification.pcgtDNatCmp": [],
+        "CoAlignmentGrandUnification.pcgtDNatEqb": [],
+        "CoAlignmentGrandUnification.pcgtDNatLeb": [],
+        "CoAlignmentGrandUnification.pcgtDNatLtb": [],
+        "CoAlignmentGrandUnification.pcgtDNatMul": [],
+        "CoAlignmentGrandUnification.pcgtDNatVal": [],
+        "CoAlignmentGrandUnification.pcgtDPosAdd": [],
+        "CoAlignmentGrandUnification.pcgtDPosAdd._f": [],
+        "CoAlignmentGrandUnification.pcgtDPosAdd._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDPosAdd._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDPosCmp": [],
+        "CoAlignmentGrandUnification.pcgtDPosCmp._f": [],
+        "CoAlignmentGrandUnification.pcgtDPosCmp._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDPosCmp._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDPosMul": [],
+        "CoAlignmentGrandUnification.pcgtDPosMul._f": [],
+        "CoAlignmentGrandUnification.pcgtDPosMul._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDPosMul._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDPosSucc": [],
+        "CoAlignmentGrandUnification.pcgtDPosSucc._f": [],
+        "CoAlignmentGrandUnification.pcgtDPosSucc._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDPosSucc._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDPosVal": [],
+        "CoAlignmentGrandUnification.pcgtDPosVal._f": [],
+        "CoAlignmentGrandUnification.pcgtDPosVal._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDPosVal._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDelayedOverflowTrace": [],
+        "CoAlignmentGrandUnification.pcgtDivRem": [],
+        "CoAlignmentGrandUnification.pcgtDivRem._f": [],
+        "CoAlignmentGrandUnification.pcgtDivRem._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtDivRem._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtDivRemStep": [],
+        "CoAlignmentGrandUnification.pcgtEternalSafeTrace": [],
+        "CoAlignmentGrandUnification.pcgtFloorQuot": [],
+        "CoAlignmentGrandUnification.pcgtFloorRem": [],
+        "CoAlignmentGrandUnification.pcgtGoldenCutGraph": [],
+        "CoAlignmentGrandUnification.pcgtGoldenTaintGraph": [],
+        "CoAlignmentGrandUnification.pcgtPathLast": [],
+        "CoAlignmentGrandUnification.pcgtPathLast._f": [],
+        "CoAlignmentGrandUnification.pcgtPathLast._sunfold": [],
+        "CoAlignmentGrandUnification.pcgtPathLast._unsafe_rec": [],
+        "CoAlignmentGrandUnification.pcgtPolicySet": [],
+        "CoAlignmentGrandUnification.pcgtQAdd": [],
+        "CoAlignmentGrandUnification.pcgtQDen": [],
+        "CoAlignmentGrandUnification.pcgtQLe": [],
+        "CoAlignmentGrandUnification.pcgtQLeBool": [],
+        "CoAlignmentGrandUnification.pcgtQLt": [],
+        "CoAlignmentGrandUnification.pcgtQScale": [],
+        "CoAlignmentGrandUnification.pcgtQuantizeDenom4": [],
+        "CoAlignmentGrandUnification.pcgtSaturateDraw": [],
+        "CoAlignmentGrandUnification.pcgtShieldedSet": [],
+        "CoAlignmentGrandUnification.pcgtToWriteGraph": [],
+        "CoAlignmentGrandUnification.pcgtTraceEternallyAllowed": [],
+        "CoAlignmentGrandUnification.pcgtWrapAdd64": [],
+        "CoAlignmentGrandUnification.pcgt_dpos_cmp_spec._f": []
+      },
+      "declarations": [
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.ceilBracketBounds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedAddFail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedAddOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedMulFail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedMulOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedSubFail",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.checkedSubOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.floorBracketUnique",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.c12ClearedOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.c9ClearedOk",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.cogovEcoRationalLe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.cogovIcRationalStrict",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.vgrOutcome",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.anchorShielded",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.backwardClosed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.noWriteClosure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.policyDisjoint",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dnatAdd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dnatMul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposAdd",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposMul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.dposSucc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.dnatCmp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.dposCmp",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.eqbIff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.lebIff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.ltbIff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.brecOn.eq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.bridgeLawSatisfied",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.bridgeParamIndep",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.cannotEntailTarget",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.cannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.witnessAnchorRoles",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.delayedTraceRejectsAtT",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.eternalSafePasses",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.noExactPrefixClassifier",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.prefixesAgree",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.soundMonitorPassesBad",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.addMonotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.boolIff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.scaleInvariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.sumCrossMul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.exactStrictBreach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.fiberCollapsed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.quantizedCollapseZero",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.quantizedEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.clampedEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.clampedSafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.exactTrueBreach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.dstInWriteClosure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.reachPos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.srcInPolicy",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.exactTrueBreach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.wrappedEq",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.wrappedFalseSafe",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_allBelow_true_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_bridge_law_cannot_entail_unrestricted",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_ceil_bracket_bounds",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_check_edges_constructs_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_add_fail_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_add_ok",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_mul_fail_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_mul_ok",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_sub_fail_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_checked_sub_ok",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cmp_step_xI_xI",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cmp_step_xI_xO",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cmp_step_xO_xI",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cmp_step_xO_xO",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cut_mask_and_taint_path_mutex",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cut_mask_cert_constructs_airgap_cut",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_cut_mask_facts",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_denom4_quantization_flips_micro_breach_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_divRem_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_div_bracket_exact_and_fail_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_add_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_arithmetic_exact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_cmp_and_order_exact",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_cmp_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_eqb_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_leb_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_ltb_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dnat_mul_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_add_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_cmp_spec",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_mul_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_succ_val",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_val_pos",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_euclid_unique",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_finite_prefix_never_certifies_future",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_floor_bracket_unique",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_golden_cleared_allow_rfl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_golden_cut_mask_pass_rfl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_golden_dnat_mul_rfl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_golden_overflow_reject_rfl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_golden_taint_path_pass_rfl",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_mul4",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_mul4_swap",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_add_left_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_add_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_add_sub_of_le",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_le_of_add_le_add_left",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_le_of_add_le_add_right",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_mul_assoc",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_mul_left_comm",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_nat_sub_add_cancel",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qadd_den",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_add_monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_cleared_refines_vgr",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_le_bool_iff",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_le_scale_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_scale_invariant_and_monotone",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qnat_sum_le_iff_cross_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_qscale_den",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_saturating_draw_unsound_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_taint_path_cert_constructs_write_closure",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_trace_agree_before",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_two_mul_lt_two_mul",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_wrapping_add_unsound_wall",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.overflow.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.underflow.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtArithErr.zeroDenom.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBracketAndCheckedSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtBridgeLaw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.bound",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.c10",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.c11",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.q12",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.q9",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedAuditSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtClearedRefinementOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCmpSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtCutMaskOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.ceq.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.cgt.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.clt.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDCmp.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.dpos.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.dpos.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.dzero.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNat.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatArithSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDNatOrderSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.below",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.brecOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.brecOn.go",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.xH.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.xI.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.xI.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.xO.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtDPos.xO.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtNormativeBoundaryOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtPrefixBoundaryOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.blindCrossAuditActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.coalitionMaxSize",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.crossAuditResolved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.nGuardians",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.naiveMajorityOnly",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.privateSignalSplit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.qCoalitionSurplus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.qEcoFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.qEcoReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.qSlashDeposit",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.revocableBrakeActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQCogovSpec.revocationThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.airGapCutActive",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.directHazardToSheng",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.elapsedBrakeSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.humanAgencyPreserved",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.incommensurableNovelRegime",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.qAiDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.qFloor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.qHumanDrain",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.qInflow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.qReserve",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.revocableBrake",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationKeyHolders",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationKeysOutsideClosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.revocationThreshold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.sunsetSteps",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.triValuedOpenLocus",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.unboundedProbeAttempt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQEcoSpec.withdrawsAmpOnBreach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.denPos",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.num",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNat.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQNatOrderSpec.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtQuantizationWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.err.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.err.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.ok.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.ok.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtRes.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtSaturatingWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtTaintPathOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.edge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.inPolicy",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWireGraph.shielded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.PcgtWrappingWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtAllBelow",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtAllBelow._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtAllBelow._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtAllBelow._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCanonicalOverflowSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCanonicalSafeClearedSpec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCeilQuot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckCutMask",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckEdges",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckEdges._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckEdges._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckEdges._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckTaintPath",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckedAdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckedMul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCheckedSub",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearCheck12",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearCheck9",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearedTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearedTrace._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearedTrace._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearedTrace._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtClearedVerdict",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCmpCombine",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtCutMaskToAirGapCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatAdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatCmp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatEqb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatLeb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatLtb",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatMul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDNatVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosAdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosAdd._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosAdd._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosAdd._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosCmp",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosCmp._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosCmp._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosCmp._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosMul",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosMul._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosMul._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosMul._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosSucc",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosSucc._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosSucc._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosSucc._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosVal",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosVal._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosVal._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDPosVal._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDelayedOverflowTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDivRem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDivRem._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDivRem._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDivRem._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtDivRemStep",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtEternalSafeTrace",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtFloorQuot",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtFloorRem",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtGoldenCutGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtGoldenTaintGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtPathLast",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtPathLast._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtPathLast._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtPathLast._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtPolicySet",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQAdd",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQDen",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQLe",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQLeBool",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQLt",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQScale",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtQuantizeDenom4",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtSaturateDraw",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtShieldedSet",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtToWriteGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtTraceEternallyAllowed",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgtWrapAdd64",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "CoAlignmentGrandUnification.pcgt_dpos_cmp_spec._f",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {
+        "CoAlignmentGrandUnification.PcgtClearedAuditSpec.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtDNat.dpos.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtDPos.xI.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtDPos.xO.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtQCogovSpec.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtQEcoSpec.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtQNat.mk.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtRes.err.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtRes.ok.injEq": [
+          "propext"
+        ],
+        "CoAlignmentGrandUnification.PcgtWireGraph.mk.injEq": [
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "CoAlignmentGrandUnification",
       "file": "coalignment-grand-unification/CoAlignmentGrandUnification.lean",
-      "sha256": "4026f1f0ca1b5ad409ad6be7282c6a059e659a4362203ce449dc5f021c37ad32",
+      "sha256": "1891bac6bab9478380abf94b88d6e81bdbdbd343807eb20a1d7e44e115b743d5",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init-only; zero transitive Mathlib)",
@@ -6076,11 +8492,12 @@
         "CoAlignmentGrandUnification.MultiHumanBrakeGovernance",
         "CoAlignmentGrandUnification.NonScalarVetoPolicy",
         "CoAlignmentGrandUnification.PrivateMonitoringBayesianCoGov",
+        "CoAlignmentGrandUnification.VerifiedArithmeticBridge",
         "CoAlignmentGrandUnification.VerifiedGuardRefinement",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 910,
+      "transitive_import_count": 911,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -6092,6 +8509,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 234,
-  "total_authored_declarations": 955
+  "total_authored_theorems": 354,
+  "total_authored_declarations": 1347
 }

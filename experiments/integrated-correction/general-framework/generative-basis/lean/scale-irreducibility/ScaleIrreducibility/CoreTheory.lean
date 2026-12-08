@@ -52,100 +52,29 @@ open Generative
 
 /-! ## Part 0: Constructive `0`-Axiom Arithmetic & List Helpers -/
 
-theorem natBle_true_to_le : ∀ {a b : Nat}, Nat.ble a b = true → a ≤ b
-  | 0, _, _ => Nat.zero_le _
-  | Nat.succ _, 0, h => Bool.noConfusion h
-  | Nat.succ a, Nat.succ b, h => Nat.succ_le_succ (@natBle_true_to_le a b h)
+theorem natBle_true_to_le {a b : Nat} : Nat.ble a b = true → a ≤ b :=
+  Nat.le_of_ble_eq_true
 
-theorem le_to_natBle_true : ∀ {a b : Nat}, a ≤ b → Nat.ble a b = true
-  | 0, _, _ => rfl
-  | Nat.succ _, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | Nat.succ a, Nat.succ b, h => @le_to_natBle_true a b (Nat.le_of_succ_le_succ h)
+theorem le_to_natBle_true {a b : Nat} : a ≤ b → Nat.ble a b = true :=
+  Nat.ble_eq_true_of_le
 
-theorem nat_add_one_sub_of_le : ∀ {t T0 : Nat}, T0 ≤ t → t + 1 - T0 = (t - T0) + 1
-  | _, 0, _ => rfl
-  | 0, Nat.succ _, h => absurd h (Nat.not_succ_le_zero _)
-  | Nat.succ t, Nat.succ T0, h =>
-      (Nat.succ_sub_succ (t + 1) T0).trans
-        ((nat_add_one_sub_of_le (Nat.le_of_succ_le_succ h)).trans
-          (congrArg (· + 1) (Nat.succ_sub_succ t T0).symm))
+theorem nat_add_one_sub_of_le {t T0 : Nat} (h : T0 ≤ t) : t + 1 - T0 = (t - T0) + 1 :=
+  add_right_cancel T0
+    ((Naturals.sub_add_cancel (Nat.le_succ_of_le h)).trans
+      ((congrArg (· + 1) (Naturals.sub_add_cancel h).symm).trans
+        (Nat.add_right_comm (t - T0) 1 T0).symm))
 
-theorem nat_sub_add_eq_sub_sub : ∀ (a c b : Nat), a - (b + c) = a - b - c
-  | a, _, 0 => (Nat.zero_add _).symm ▸ (Nat.sub_zero a).symm ▸ rfl
-  | 0, c, Nat.succ _ => (Nat.zero_sub _).trans ((Nat.zero_sub _).symm ▸ (Nat.zero_sub c).symm)
-  | Nat.succ a, c, Nat.succ b =>
-      (Nat.succ_add b c).symm ▸ (Nat.succ_sub_succ a (b + c)).symm ▸
-        (Nat.succ_sub_succ a b).symm ▸ nat_sub_add_eq_sub_sub a c b
-
-theorem nat_sub_mono_left : ∀ {a b c : Nat}, a ≤ b → a - c ≤ b - c
-  | _, _, 0, h => h
-  | 0, _, c + 1, _ => (Nat.zero_sub (c + 1)).symm ▸ Nat.zero_le _
-  | a + 1, b + 1, c + 1, h =>
-      (Nat.succ_sub_succ a c).symm ▸ (Nat.succ_sub_succ b c).symm ▸
-        nat_sub_mono_left (Nat.le_of_succ_le_succ h)
-
-theorem nat_sub_anti_right : ∀ {x a b : Nat}, a ≤ b → x - b ≤ x - a
-  | _, 0, _, _ => Nat.sub_le _ _
-  | 0, a + 1, b + 1, _ =>
-      (Nat.zero_sub (b + 1)).symm ▸ (Nat.zero_sub (a + 1)).symm ▸ Nat.le_refl 0
-  | x + 1, a + 1, b + 1, h =>
-      (Nat.succ_sub_succ x b).symm ▸ (Nat.succ_sub_succ x a).symm ▸
-        nat_sub_anti_right (Nat.le_of_succ_le_succ h)
-
-theorem nat_le_sub_of_add_le : ∀ {a b c : Nat}, a + b ≤ c → a ≤ c - b
-  | _, 0, _, h => h
-  | _, _ + 1, 0, h => absurd h (Nat.not_succ_le_zero _)
-  | a, b + 1, c + 1, h =>
-      let step : a + b + 1 ≤ c + 1 := (Nat.add_assoc a b 1).symm ▸ h
-      let subLe : a + b ≤ c := Nat.le_of_succ_le_succ step
-      (Nat.succ_sub_succ c b).symm ▸ nat_le_sub_of_add_le subLe
+theorem nat_sub_add_eq_sub_sub (a c b : Nat) : a - (b + c) = a - b - c :=
+  (Naturals.sub_sub a b c).symm
 
 theorem nat_sub_lt_of_lt_add : ∀ {a b c : Nat}, 0 < b → a < b + c → a - c < b
-  | _, _, 0, _, h => h
-  | 0, b' + 1, c' + 1, _, _ => (Nat.zero_sub (c' + 1)).symm ▸ Nat.zero_lt_succ b'
-  | a' + 1, b' + 1, c' + 1, hb, h =>
-      let step : a' + 1 < ((b' + 1) + c') + 1 := (Nat.add_assoc (b' + 1) c' 1).symm ▸ h
-      let subLt : a' < (b' + 1) + c' := Nat.lt_of_succ_lt_succ step
-      (Nat.succ_sub_succ a' c').symm ▸ nat_sub_lt_of_lt_add hb subLt
+  | _, 0, _, hb, _ => absurd hb (Nat.lt_irrefl 0)
+  | _, b' + 1, c, _, h =>
+      Nat.lt_succ_of_le
+        (Naturals.sub_le_of_le_add (Nat.add_comm b' c ▸ Nat.le_of_lt_succ (Nat.succ_add b' c ▸ h)))
 
-def sumList {α : Type} (xs : List α) (f : α → Nat) : Nat :=
-  match xs with
-  | [] => 0
-  | x :: rest => f x + sumList rest f
-
-theorem exists_pos_of_pos_sumList {α : Type} {f : α → Nat} :
-    ∀ {xs : List α}, 1 ≤ sumList xs f → ∃ x, x ∈ xs ∧ 1 ≤ f x
-  | [], h => absurd h (Nat.not_succ_le_zero 0)
-  | x :: rest, h =>
-      match Nat.lt_or_ge 0 (f x) with
-      | .inl hPos => ⟨x, .head rest, hPos⟩
-      | .inr hZero =>
-          have hFx0 : f x = 0 := Nat.le_antisymm hZero (Nat.zero_le _)
-          have hRest : 1 ≤ sumList rest f := by
-            dsimp only [sumList] at h
-            rw [hFx0, Nat.zero_add] at h
-            exact h
-          match exists_pos_of_pos_sumList hRest with
-          | ⟨y, hMem, hY⟩ => ⟨y, .tail x hMem, hY⟩
-
-theorem eq_of_natBeq : ∀ {x y : Nat}, Nat.beq x y = true → x = y
-  | 0, 0, _ => rfl
-  | 0, _ + 1, h => Bool.noConfusion h
-  | _ + 1, 0, h => Bool.noConfusion h
-  | _ + 1, _ + 1, h => congrArg Nat.succ (eq_of_natBeq h)
-
-theorem mem_flatMap_iff {α β : Type} {f : α → List β} {b : β} :
-    ∀ {xs : List α}, b ∈ xs.flatMap f ↔ ∃ a, a ∈ xs ∧ b ∈ f a
-  | [] => Iff.intro (fun h => nomatch h) (fun ⟨_, ha, _⟩ => nomatch ha)
-  | a :: rest =>
-      Iff.intro
-        (fun h => match ListTests.mem_append_iff.mp h with
-          | .inl hb => ⟨a, .head rest, hb⟩
-          | .inr hb => match mem_flatMap_iff.mp hb with
-            | ⟨a', ha', hb'⟩ => ⟨a', .tail a ha', hb'⟩)
-        (fun ⟨a', ha', hb'⟩ => match ListTests.mem_cons_iff.mp ha' with
-          | .inl heq => ListTests.mem_append_iff.mpr (.inl (heq ▸ hb'))
-          | .inr htl => ListTests.mem_append_iff.mpr (.inr (mem_flatMap_iff.mpr ⟨a', htl, hb'⟩)))
+abbrev sumList {α : Type} (xs : List α) (f : α → Nat) : Nat :=
+  total xs f
 
 /-! ## Part 1: Universal Contextual Viability & Rescue Obstruction -/
 
@@ -205,22 +134,17 @@ theorem nonExact_gives_fiberSplit {C S Q : Type} (live : C → S → Prop) (q : 
 
 /-! ## Part 2: General Irreducibility & Anti-Ranking Fortress -/
 
-structure TotalPreorder (S : Type) where
-  le : S → S → Prop
-  refl : ∀ s, le s s
-  trans : ∀ {a b c}, le a b → le b c → le a c
-  total : ∀ s t, le s t ∨ le t s
+abbrev TotalPreorder (S : Type) :=
+  _root_.Becoming.Kernel.Enriched.TotalPreorder S
 
-structure Preorder (S : Type) where
-  le : S → S → Prop
-  refl : ∀ s, le s s
-  trans : ∀ {a b c}, le a b → le b c → le a c
+abbrev Preorder (S : Type) :=
+  _root_.Becoming.Kernel.Enriched.Preorder S
 
-def SafeOrder {C S : Type} (live : C → S → Prop) (le : S → S → Prop) : Prop :=
-  ∀ c s t, le s t → live c s → live c t
+abbrev SafeOrder {C S : Type} (live : C → S → Prop) (le : S → S → Prop) : Prop :=
+  _root_.Becoming.Kernel.Enriched.SafeOrder live le
 
-def NestedProfiles {C S : Type} (live : C → S → Prop) : Prop :=
-  ∀ s t, ContextDominates live s t ∨ ContextDominates live t s
+abbrev NestedProfiles {C S : Type} (live : C → S → Prop) : Prop :=
+  _root_.Becoming.Kernel.Enriched.NestedProfiles live
 
 /-- Crossed contexts defeat every context-independent total preorder (Rule 9 fold onto
 `Becoming.Kernel.Enriched.total_refutes_crossed_relations`). -/
@@ -229,22 +153,14 @@ theorem crossed_contexts_no_total_safe {C S : Type} (live : C → S → Prop)
     {c d : C} {a b : S}
     (hCA : live c a) (hCnB : ¬ live c b) (hDB : live d b) (hDnA : ¬ live d a) :
     ¬ SafeOrder live le :=
-  fun hSafe =>
-    _root_.Becoming.Kernel.Enriched.total_refutes_crossed_relations live le total
-      hCA hCnB hDB hDnA (fun x y hxy ctx hx => hSafe ctx x y hxy hx)
+  _root_.Becoming.Kernel.Enriched.total_refutes_crossed_relations live le total hCA hCnB hDB hDnA
 
 theorem total_safe_iff_nested_profiles {C S : Type} (live : C → S → Prop) :
-    (∃ P : TotalPreorder S, SafeOrder live P.le) ↔ NestedProfiles live := by
-  have hK := _root_.Becoming.Kernel.Enriched.total_safe_iff_nested live
-  refine ⟨?_, ?_⟩
-  · rintro ⟨P, hSafe⟩
-    exact hK.mp ⟨⟨P.le, P.refl, P.trans, P.total⟩, fun x y hxy c hx => hSafe c x y hxy hx⟩
-  · intro hNest
-    obtain ⟨P, hSafe⟩ := hK.mpr hNest
-    exact ⟨⟨P.le, P.refl, P.trans, P.total⟩, fun c x y hxy hx => hSafe x y hxy c hx⟩
+    (∃ P : TotalPreorder S, SafeOrder live P.le) ↔ NestedProfiles live :=
+  _root_.Becoming.Kernel.Enriched.total_safe_iff_nested live
 
-def UpwardClosed {V : Type} (P : TotalPreorder V) (Cert : V → V → Prop) : Prop :=
-  ∀ x1 x2 y1 y2, P.le x1 x2 → P.le y1 y2 → Cert x1 y1 → Cert x2 y2
+abbrev UpwardClosed {V : Type} (P : TotalPreorder V) (Cert : V → V → Prop) : Prop :=
+  _root_.Becoming.Kernel.Enriched.UpwardClosed P Cert
 
 /-- Monotone scalar collapse: defeats ANY total-preorder solo score + upward-closed cert
 (Rule 9 fold onto `Becoming.Kernel.Enriched.monotone_scalar_collapse`). -/
@@ -253,8 +169,7 @@ theorem monotone_scalar_collapse {α V : Type}
     {a b : α} (hComp : Viab a b) (hCloneA : ¬ Viab a a) (hCloneB : ¬ Viab b b)
     (J : α → V) (Cert : V → V → Prop) (hUp : UpwardClosed P Cert) :
     ¬ ((∀ x y, Viab x y → Cert (J x) (J y)) ∧ (∀ x y, Cert (J x) (J y) → Viab x y)) :=
-  _root_.Becoming.Kernel.Enriched.monotone_scalar_collapse
-    ⟨P.le, P.refl, P.trans, P.total⟩ Viab hComp hCloneA hCloneB J Cert hUp
+  _root_.Becoming.Kernel.Enriched.monotone_scalar_collapse P Viab hComp hCloneA hCloneB J Cert hUp
 
 /-- Monotone aggregator collapse: any componentwise-monotone `G : V → V → W` scores some clone at
 least as high as the complementary pair `(a, b)` (Rule 9 fold onto
@@ -264,23 +179,15 @@ theorem monotone_aggregator_clone_dominates {α V W : Type}
     (hMono : ∀ x1 x2 y1 y2, P.le x1 x2 → P.le y1 y2 → Q.le (G x1 y1) (G x2 y2))
     (J : α → V) (a b : α) :
     Q.le (G (J a) (J b)) (G (J a) (J a)) ∨ Q.le (G (J a) (J b)) (G (J b) (J b)) :=
-  _root_.Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates
-    ⟨P.le, P.refl, P.trans, P.total⟩ ⟨Q.le, Q.refl, Q.trans⟩ G hMono J a b
+  _root_.Becoming.Kernel.Enriched.monotone_aggregator_clone_dominates P Q G hMono J a b
 
-def PairwiseContextDistinct {C S : Type} (live : C → S → Prop) : List S → Prop
-  | [] => True
-  | x :: xs => (∀ y, y ∈ xs → ¬ ContextEq live x y) ∧ PairwiseContextDistinct live xs
-
-theorem distinctUnder_of_pairwiseContextDistinct {C S : Type} {live : C → S → Prop} :
-    ∀ {xs : List S}, PairwiseContextDistinct live xs → DistinctUnder (ContextEq live) xs
-  | [], _ => trivial
-  | _ :: _, ⟨hApart, hRest⟩ => ⟨hApart, distinctUnder_of_pairwiseContextDistinct hRest⟩
+abbrev PairwiseContextDistinct {C S : Type} (live : C → S → Prop) : List S → Prop :=
+  DistinctUnder (ContextEq live)
 
 theorem distinct_of_pairwiseContextDistinct {C S : Type} {live : C → S → Prop}
     {xs : List S} (h : PairwiseContextDistinct live xs) : Distinct xs :=
   _root_.Becoming.Kernel.FiniteCounting.distinct_of_distinctUnder
-    (contextEq_is_grammar_class live).refl
-    (distinctUnder_of_pairwiseContextDistinct h)
+    (contextEq_is_grammar_class live).refl h
 
 /-- Constructive `0`-axiom summary lower bound (Rule 9 fold onto
 `Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep`). -/
@@ -293,33 +200,26 @@ theorem exactSummary_card_lower_bound {C S Q : Type} (live : C → S → Prop)
   _root_.Becoming.Kernel.FiniteCounting.card_lower_bound_of_pairwise_sep
     (contextEq_is_grammar_class live).refl
     (fun h => (contextEq_is_grammar_class live).symm h)
-    (distinctUnder_of_pairwiseContextDistinct hDistinct) q hCover
+    hDistinct q hCover
     (fun x y _ _ hEq => (exactSummary_iff_fibers live q).mp hExact x y hEq)
 
-def rangeList : Nat → List Nat
-  | 0 => []
-  | n + 1 => n :: rangeList n
+abbrev rangeList : Nat → List Nat :=
+  Undecided.upto
 
 theorem mem_rangeList_iff {k : Nat} : ∀ {n : Nat}, k ∈ rangeList n ↔ k < n
   | 0 => Iff.intro (fun h => nomatch h) (fun h => absurd h (Nat.not_lt_zero k))
   | n + 1 =>
-      Iff.intro
-        (fun h => match ListTests.mem_cons_iff.mp h with
+      ⟨(fun h => match ListTests.mem_cons_iff.mp h with
           | .inl heq => heq ▸ Nat.lt_succ_self n
-          | .inr htl => Nat.lt_trans (mem_rangeList_iff.mp htl) (Nat.lt_succ_self n))
-        (fun hlt => match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hlt) with
-          | .inl heq => by
-              rw [heq]
-              exact .head (rangeList n)
-          | .inr hlt' => .tail n (mem_rangeList_iff.mpr hlt'))
+          | .inr htl => Nat.lt_trans (mem_rangeList_iff.mp htl) (Nat.lt_succ_self n)),
+       Undecided.mem_upto⟩
 
 theorem distinct_rangeList : ∀ n : Nat, Distinct (rangeList n)
   | 0 => trivial
   | n + 1 => ⟨fun hMem => Nat.lt_irrefl n (mem_rangeList_iff.mp hMem), distinct_rangeList n⟩
 
-theorem rangeList_length : ∀ n : Nat, (rangeList n).length = n
-  | 0 => rfl
-  | n + 1 => congrArg Nat.succ (rangeList_length n)
+theorem rangeList_length (n : Nat) : (rangeList n).length = n :=
+  _root_.Becoming.Kernel.FiniteCounting.upto_length n
 
 /-- Constructive `0`-axiom pigeonhole for `J : Nat → Nat` bounded below `M` (Rule 9 fold onto
 `Becoming.Kernel.FiniteCounting.nat_pigeonhole_bounded`). -/
@@ -394,7 +294,7 @@ theorem conservative_mfold_clone_impossible {E : Type} (A : OpenSys E)
   have hLen0 : ss.length = (route e0 ss).length := (hLen e0 ss).symm
   have hSumPos : 1 ≤ sumList (route e0 ss) (fun e' => stress e' c) :=
     Nat.le_trans hShock (hCons e0 ss hNonempty)
-  obtain ⟨e', hMemE, hStress⟩ := exists_pos_of_pos_sumList hSumPos
+  obtain ⟨e', hMemE, hStress⟩ := total_pos _ hSumPos
   obtain ⟨s, hMemNext⟩ := mem_zipWith_of_mem_left A.next hLen0 hMemE
   have hReach : Reach (Viability.disturbed (mfoldStep A route) A.adm) ss (mfoldStep A route ss e0) :=
     Reach.of_step (a := e0) ⟨hAdm, rfl⟩
@@ -428,24 +328,6 @@ theorem twoCoupler_dead_partner_exposes {E : Type} {A B : OpenSys E}
     1 ≤ stress (Φ.toA e sA sB) c :=
   Nat.le_trans hShock (Φ.noCorpseA e sA sB c hDeadB)
 
-theorem nat_sub_le_sub_right {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a - c ≤ b - c
-  | 0 => h
-  | c + 1 => by
-    have ih := nat_sub_le_sub_right h c
-    have ha : a - (c + 1) = a - c - 1 := (Naturals.sub_sub a c 1).symm
-    have hb : b - (c + 1) = b - c - 1 := (Naturals.sub_sub b c 1).symm
-    rw [ha, hb]
-    cases hx : a - c with
-    | zero => exact Nat.zero_le _
-    | succ x =>
-      cases hy : b - c with
-      | zero =>
-        rw [hx, hy] at ih
-        exact absurd ih (Nat.not_succ_le_zero x)
-      | succ y =>
-        rw [hx, hy] at ih
-        exact Nat.le_of_succ_le_succ ih
-
 /-- Additive saturating drain conservation (`0` axioms, inhabited by `r t := r₀ - t * δ`):
 any reserve sequence dropping by at least `δ > 0` each step (`r (t + 1) ≤ r t - δ`) reaches `0`
 by step `r 0`. -/
@@ -459,7 +341,7 @@ theorem additive_drain_breaches_pos (r : Nat → Nat) (δ : Nat) (hδ : 0 < δ)
     | zero => rw [Nat.zero_mul]; exact Nat.le_refl _
     | succ t ih =>
       have h1 : r (t + 1) ≤ (r 0 - t * δ) - δ :=
-        Nat.le_trans (hStep t) (nat_sub_le_sub_right ih δ)
+        Nat.le_trans (hStep t) (Nat.sub_le_sub_right ih δ)
       have h2 : (r 0 - t * δ) - δ = r 0 - (t + 1) * δ :=
         (Naturals.sub_sub (r 0) (t * δ) δ).trans (congrArg (r 0 - ·) (Nat.succ_mul t δ).symm)
       exact h2 ▸ h1
@@ -513,7 +395,7 @@ theorem distinct_append_flatMap : ∀ {xs : List Nat} {f : Nat → List (List Na
         (distinct_append_flatMap hDistRest (fun x hx => hEach x (.tail a hx))
           (fun x y b hx hy => hDisj x y b (.tail a hx) (.tail a hy)))
         (fun b hb hMemRest =>
-          let ⟨a', ha', hb'⟩ := mem_flatMap_iff.mp hMemRest
+          let ⟨a', ha', hb'⟩ := ListTests.mem_flatMap_iff.mp hMemRest
           have hNe : a ≠ a' := fun hEq => hFresh (hEq ▸ ha')
           hDisj a a' b (.head rest) (.tail a ha') hNe hb hb')
 
@@ -543,7 +425,7 @@ theorem allWords_mem_iff : ∀ {d m : Nat} {w : List Nat},
         (fun ⟨hLen, _⟩ => match w, hLen with | [], _ => .head _)
   | d + 1, m, w =>
       ⟨fun hw => by
-        obtain ⟨v, hv, hMap⟩ := mem_flatMap_iff.mp hw
+        obtain ⟨v, hv, hMap⟩ := ListTests.mem_flatMap_iff.mp hw
         obtain ⟨tl, htl, hEq⟩ := preimage_of_mem_map hMap
         have hTail := (allWords_mem_iff (d := d) (m := m) (w := tl)).mp htl
         have hvLe : v ≤ m := Nat.le_of_lt_succ (mem_rangeList_iff.mp hv)
@@ -564,7 +446,7 @@ theorem allWords_mem_iff : ∀ {d m : Nat} {w : List Nat},
             have htl : tl ∈ allWords d m :=
               (allWords_mem_iff (d := d) (m := m) (w := tl)).mpr ⟨hTailLen, hTailBnd⟩
             have hv : v ∈ rangeList (m + 1) := mem_rangeList_iff.mpr (Nat.lt_succ_of_le hvLe)
-            exact mem_flatMap_iff.mpr ⟨v, hv, ListTests.mem_map_iff.mpr ⟨tl, htl, rfl⟩⟩⟩
+            exact ListTests.mem_flatMap_iff.mpr ⟨v, hv, ListTests.mem_map_iff.mpr ⟨tl, htl, rfl⟩⟩⟩
 
 /-- Causal draw-before-replenishment cross-supply run (`1` unit of `b` per round for A, `q` units
 of `a_i` per round for B). -/
@@ -729,37 +611,9 @@ theorem getNat_eq_of_lt_length : ∀ {u v : List Nat} {d : Nat},
           (fun i hi => hEq (i + 1) (Nat.succ_lt_succ hi))
       rw [hHead, hTail]
 
-def natMin (a b : Nat) : Nat :=
-  match Nat.ble a b with
-  | true => a
-  | false => b
-
-theorem natMin_le_right (a b : Nat) : natMin a b ≤ b := by
-  dsimp only [natMin]
-  cases h : Nat.ble a b with
-  | true => exact natBle_true_to_le h
-  | false => exact Nat.le_refl b
-
-theorem natMin_le_left (a b : Nat) : natMin a b ≤ a := by
-  dsimp only [natMin]
-  cases h : Nat.ble a b with
-  | true => exact Nat.le_refl a
-  | false =>
-      cases Nat.lt_or_ge b a with
-      | inl hLt => exact Nat.le_of_lt hLt
-      | inr hGe =>
-          have hTrue : Nat.ble a b = true := le_to_natBle_true hGe
-          rw [h] at hTrue
-          exact Bool.noConfusion hTrue
-
-theorem natMin_eq_left_of_le {a b : Nat} (h : a ≤ b) : natMin a b = a := by
-  dsimp only [natMin]
-  have hTrue : Nat.ble a b = true := le_to_natBle_true h
-  rw [hTrue]
-
 def clampWordFrom (start : Nat) : Nat → Nat → List Nat → List Nat
   | 0, _, _ => []
-  | d + 1, m, u => natMin (getNat u start) m :: clampWordFrom (start + 1) d m u
+  | d + 1, m, u => CoreHelpers.natMin (getNat u start) m :: clampWordFrom (start + 1) d m u
 
 /-- Globally finite summary encoder projecting ANY list `u` into `allWords d m` of cardinality
 `(m + 1) ^ d`. -/
@@ -772,21 +626,21 @@ theorem clampWordFrom_length (start : Nat) : ∀ d m : Nat, ∀ u : List Nat,
   | d + 1, m, u => congrArg Nat.succ (clampWordFrom_length (start + 1) d m u)
 
 theorem getNat_clampWordFrom : ∀ (d start m i : Nat) (u : List Nat), i < d →
-    getNat (clampWordFrom start d m u) i = natMin (getNat u (start + i)) m
+    getNat (clampWordFrom start d m u) i = CoreHelpers.natMin (getNat u (start + i)) m
   | 0, _, _, _, _, hi => absurd hi (Nat.not_lt_zero _)
   | _ + 1, start, m, 0, u, _ =>
       (Nat.add_zero start).symm ▸ rfl
   | d + 1, start, m, i + 1, u, hi => by
       have hRec := getNat_clampWordFrom d (start + 1) m i u (Nat.lt_of_succ_lt_succ hi)
       have hAssoc : start + 1 + i = start + (i + 1) := Nat.add_right_comm start 1 i
-      exact hRec.trans (congrArg (fun idx => natMin (getNat u idx) m) hAssoc)
+      exact hRec.trans (congrArg (fun idx => CoreHelpers.natMin (getNat u idx) m) hAssoc)
 
 theorem clampWord_mem_allWords (d m : Nat) (u : List Nat) : clampWord d m u ∈ allWords d m := by
   apply (allWords_mem_iff (d := d) (m := m) (w := clampWord d m u)).mpr
   refine ⟨clampWordFrom_length 0 d m u, ?_⟩
   intro i hi
   rw [clampWord, getNat_clampWordFrom d 0 m i u hi]
-  exact natMin_le_right _ m
+  exact CoreHelpers.natMin_le_right _ m
 
 /-- Sharp exponential interface bound `(m + 1) ^ d`: lower bound AND globally finite constructive
 attainment via `clampWord d m`. -/
@@ -853,15 +707,12 @@ theorem crossSupply_exact_summary_sharp_bound (d m : Nat) :
       have hLeClamp : ctx.2 ≤ getNat (clampWord d m u) ctx.1 :=
         (crossSupply_context_iff (clampWord d m u) ctx.1 ctx.2 hqPos).mp hLiveZ
       rw [clampWord, getNat_clampWordFrom d 0 m ctx.1 u hi, Nat.zero_add] at hLeClamp
-      exact Nat.le_trans hLeClamp (natMin_le_left _ m)
+      exact Nat.le_trans hLeClamp (CoreHelpers.natMin_le_left _ m)
     · rintro ⟨hi, hqPos, hqLe, hLiveU⟩
       refine ⟨hi, hqPos, hqLe, (crossSupply_context_iff (clampWord d m u) ctx.1 ctx.2 hqPos).mpr ?_⟩
       have hLeU : ctx.2 ≤ getNat u ctx.1 := (crossSupply_context_iff u ctx.1 ctx.2 hqPos).mp hLiveU
       rw [clampWord, getNat_clampWordFrom d 0 m ctx.1 u hi, Nat.zero_add]
-      dsimp only [natMin]
-      cases hCmp : Nat.ble (getNat u ctx.1) m with
-      | true => exact hLeU
-      | false => exact hqLe
+      exact CoreHelpers.le_natMin hLeU hqLe
 
 theorem sat_drain_bound (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 ≤ q)
     (hDyn : ∀ t, f (t + 1) = f t + g t - q) (hZ : ∀ t, T0 ≤ t → g t = 0) (hf0 : f T0 = r0) :
@@ -876,8 +727,8 @@ theorem sat_drain_bound (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 ≤ q)
         rw [hG0, Nat.add_zero] at hD
         exact hD
       calc f (T0 + (d + 1)) = f (T0 + d) - q := hStep
-        _ ≤ f (T0 + d) - 1 := nat_sub_anti_right hq
-        _ ≤ (r0 - d) - 1 := nat_sub_mono_left ih
+        _ ≤ f (T0 + d) - 1 := Naturals.sub_antitone _ hq
+        _ ≤ (r0 - d) - 1 := Nat.sub_le_sub_right ih 1
         _ = r0 - (d + 1) := rfl
 
 theorem sat_drain_hits_zero_forever (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 ≤ q)
@@ -888,7 +739,7 @@ theorem sat_drain_hits_zero_forever (f g : Nat → Nat) (q T0 r0 : Nat) (hq : 1 
     (Nat.add_assoc T0 r0 (t - (T0 + r0))).symm ▸ add_sub_of_le ht
   have hBnd := sat_drain_bound f g q T0 r0 hq hDyn hZ hf0 (r0 + (t - (T0 + r0)))
   have hZero : r0 - (r0 + (t - (T0 + r0))) = 0 :=
-    Nat.le_antisymm (Nat.le_trans (nat_sub_anti_right (Nat.le_add_right r0 _))
+    Nat.le_antisymm (Nat.le_trans (Naturals.sub_antitone _ (Nat.le_add_right r0 _))
       (Nat.le_of_eq (Nat.sub_self r0))) (Nat.zero_le _)
   rw [hSum] at hBnd
   exact Nat.le_antisymm (hZero ▸ hBnd) (Nat.zero_le _)

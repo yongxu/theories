@@ -7,8 +7,8 @@
   "status": "passed",
   "tampers_checked": true,
   "tamper_count": 3,
-  "utc": "20261208T020720.621824Z",
-  "verified_utc": "2026-12-08T02:07:20Z",
+  "utc": "20261208T173821.346582Z",
+  "verified_utc": "2026-12-08T17:38:21Z",
   "scope": "Closed 307-character 0-OOV native Chinese glyph×math Lean 4 layer covering 41 zero-axiom theorems in DaoliNativeKernel (Core Kernel I, Firewalls 1–2, OpenFuture), 10 theorems in DaoliNativePeriphery (OperationalSpace, Donsker–Varadhan, Willems small-gain, quantum no-broadcasting and Petz/Bayes reversibility, FreeEnergyReals, SlowingDown), and 10 theorems in DaoliNativeSynthesis (PartialObs, APS with k : ℕ+, Ville, Wald–Chernoff, BarrierCrossing, moving-target SGD), each with a 1:1 ASCII mirror (61/61), alongside 58 pinned glyph abbreviations and 52 scoped-notation app_unexpander roundtrips (52/52). Not proved: no normative Stratum-3 commitments are derived (Firewall 2 forbids lean_anchors on normative claims), and whether any physical, neural, or social system satisfies these theorem premises is an empirical correspondence, not checked.",
   "source_unchanged_during_check": true,
   "source_paths": {
@@ -531,7 +531,7 @@
     "RelationalRenewal": "b97719c886e3dcd0f143a23db62fb7b8556dac35ec5c312fcdf7e14d47cee1d4",
     "ScaleIrreducibility.Core": "49bc3e7b9569a0ae9a427c8626352c458c14cabdd274485d587324c88dbf8442",
     "ScaleIrreducibility.CoreCatalytic": "6fe8b2283f267d196e960f16a3c06e83ecad7ce793a1b62a2e362b955b1e1b71",
-    "ScaleIrreducibility.CoreTheory": "5348abdcd34de5dac94d2e9fc5a921302a4b99c4f91801b2c9682e3abce245d8",
+    "ScaleIrreducibility.CoreTheory": "7bfd224758211f3514a7776397519d70065986d12005f1146a09c4294f5c823e",
     "ScaleIrreducibility.CoreWitnesses": "727c0dfc2975f2774cb9062147a5e309b02741d2b6172b00fbe9cdbc9f6b9669",
     "SlowingDown": "f1305abe3b8cf360b2ca0f05fb022f29d925838c3e8f77004a5ff8d9bac0fa57"
   },

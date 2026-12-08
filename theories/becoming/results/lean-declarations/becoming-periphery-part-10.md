@@ -11,6 +11,37 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 ## Becoming active periphery, part 10 of 10
 
+<a id="module-691114c47f9f"></a>
+
+<details>
+<summary>DeepMatrixBalanceAndRank.lean — 12 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean) · [Theory](../../topics/DEEP-FORMAL-CLOSURES.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean`
+
+Imports: `Mathlib.Data.Matrix.Basic`, `Mathlib.Data.Matrix.Mul`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Comp`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.SpecialFunctions.ExpDeriv`, `Mathlib.Analysis.SpecialFunctions.Log.Deriv`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_aboveProd_step](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L66) | 66 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_layer_balance_deriv_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L93) | 93 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_layer_balance_conserved](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L173) | 173 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_logisticSol_props](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L195) | 195 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_logistic_eq_sol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L248) | 248 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_logistic_odds_formula](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L364) | 364 |
+| [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_depth2_mode_exponential_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L409) | 409 |
+
+Definitions and types:
+
+- `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_belowProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L45) (L45)
+- `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_aboveProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L53) (L53)
+- `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_balanceMatrix](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L75) (L75)
+- `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_GradFlowAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L82) (L82)
+- `def` [StatisticalLearningBounds.DeepMatrixBalanceAndRank.deepMat_logisticSol](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds/DeepMatrixBalanceAndRank.lean#L191) (L191)
+
+</details>
+
 <a id="module-71f539e6dc78"></a>
 
 <details>

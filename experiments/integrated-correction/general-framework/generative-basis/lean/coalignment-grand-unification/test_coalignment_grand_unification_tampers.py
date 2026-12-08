@@ -191,6 +191,30 @@ class TestCoAlignmentGrandUnificationTampers(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, err_re):
                     checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
 
+    def test_19_rejects_missing_expected_pcgt_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "CoAlignmentGrandUnification.VerifiedArithmeticBridge"
+        ]
+        files.append((
+            "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedArithmeticBridge.lean",
+            "namespace CoAlignmentGrandUnification\ntheorem pcgt_only_one : True := trivial\nend CoAlignmentGrandUnification\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
+
+    def test_20_rejects_pcgt_submodule_tampers(self) -> None:
+        for fname, bad_body, err_re in (
+            ("VerifiedArithmeticBridge.lean", "theorem pcgt_bad : True := by sorry\n", "Forbidden token"),
+            ("VerifiedArithmeticBridge.lean", "import Mathlib.Data.Rat.Defs\ntheorem pcgt_bad : True := trivial\n", "Forbidden import"),
+            ("VerifiedArithmeticBridge.lean", "theorem pcgt_bad : True := by native_decide\n", "Forbidden token"),
+        ):
+            with tempfile.TemporaryDirectory(prefix="_cagu_pcgt_", dir=str(HERE)) as td:
+                p = _write_temp_lean(td, fname, bad_body)
+                with self.assertRaisesRegex(RuntimeError, err_re):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
 
 if __name__ == "__main__":
     unittest.main()

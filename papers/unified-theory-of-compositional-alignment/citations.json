@@ -43,11 +43,11 @@
     },
     "coalignment_grand_unification": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/coalignment-grand-unification-verification.json",
-      "sha256": "c783127d7f61c377e71a290fffe403769481da7fd3282d412ff02c1e535a9264"
+      "sha256": "c1af50aa01424fee9dcc36705d14e607c6fa0e66bad587eaf6458a6594af15b6"
     },
     "alignment_deep_frontiers": {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
-      "sha256": "e6c43220bcbfaaf9178c032075e7b04b6123abec890fe2477944dc36635295c2"
+      "sha256": "a8987eda2139b5425f9785418536d41eb78e16d68b368ec94fb05af671499bd9"
     }
   },
   "empirical_receipts": {

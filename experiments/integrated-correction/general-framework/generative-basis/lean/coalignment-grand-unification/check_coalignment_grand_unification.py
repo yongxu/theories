@@ -102,10 +102,10 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + Row AF4`) across "
-    "six zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `CoAlignmentGrandUnification` (`Row AF2 + AF4 + PCGT1`) across "
+    "seven zero-axiom Init-only L1 modules (`GrandCoAlignmentSpine`, `MultiHumanBrakeGovernance`, "
     "`NonScalarVetoPolicy`, `EmbeddedReflectiveAgency`, `PrivateMonitoringBayesianCoGov`, "
-    "`VerifiedGuardRefinement`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). "
+    "`VerifiedGuardRefinement`, `VerifiedArithmeticBridge`) plus 0-decl root barrel (`CoAlignmentGrandUnification.lean`). "
     "Unifies Discoveries 1, 3, and 4, closes Paper 22 §5.5, and adds AF4 embedded reflective agency "
     "(`era_embedded_self_mod_breaks_external_viability`, `era_diagonal_self_certification_impossible`, "
     "`era_reflective_preservation_under_immutable_kernel_and_open_locus`), private-monitoring Bayesian "
@@ -238,6 +238,31 @@ MODULE_SPECS = [
             "CoAlignmentGrandUnification.vgr_golden_check12_allow",
             "CoAlignmentGrandUnification.vgr_golden_check12_open_locus",
             "CoAlignmentGrandUnification.vgr_golden_check12_reject_capture",
+        }),
+    },
+    {
+        "mod": "CoAlignmentGrandUnification.VerifiedArithmeticBridge",
+        "rel": "coalignment-grand-unification/CoAlignmentGrandUnification/VerifiedArithmeticBridge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "CoAlignmentGrandUnification.pcgt_dnat_arithmetic_exact",
+            "CoAlignmentGrandUnification.pcgt_dnat_cmp_and_order_exact",
+            "CoAlignmentGrandUnification.pcgt_qnat_scale_invariant_and_monotone",
+            "CoAlignmentGrandUnification.pcgt_div_bracket_exact_and_fail_closed",
+            "CoAlignmentGrandUnification.pcgt_wrapping_add_unsound_wall",
+            "CoAlignmentGrandUnification.pcgt_saturating_draw_unsound_wall",
+            "CoAlignmentGrandUnification.pcgt_denom4_quantization_flips_micro_breach_wall",
+            "CoAlignmentGrandUnification.pcgt_cut_mask_cert_constructs_airgap_cut",
+            "CoAlignmentGrandUnification.pcgt_taint_path_cert_constructs_write_closure",
+            "CoAlignmentGrandUnification.pcgt_cut_mask_and_taint_path_mutex",
+            "CoAlignmentGrandUnification.pcgt_qnat_cleared_refines_vgr",
+            "CoAlignmentGrandUnification.pcgt_finite_prefix_never_certifies_future",
+            "CoAlignmentGrandUnification.pcgt_bridge_law_cannot_entail_unrestricted",
+            "CoAlignmentGrandUnification.pcgt_golden_dnat_mul_rfl",
+            "CoAlignmentGrandUnification.pcgt_golden_cut_mask_pass_rfl",
+            "CoAlignmentGrandUnification.pcgt_golden_taint_path_pass_rfl",
+            "CoAlignmentGrandUnification.pcgt_golden_cleared_allow_rfl",
+            "CoAlignmentGrandUnification.pcgt_golden_overflow_reject_rfl",
         }),
     },
     {
