@@ -4149,7 +4149,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 7,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",
