@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 4 L2 Mathlib modules).
+"""Hardened `-O`-safe verifier for `PnPFrontierBridge` (3 L1 0-axiom modules + 5 L2 Mathlib modules).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Supports:
@@ -66,40 +66,34 @@ FROZEN_PREFIXES = (
 SCOPE = (
     "Constructive P vs NP Frontier Lean 4 bridge under Seeing the Way across three zero-axiom "
     "Init+Becoming.Kernel L1 modules (SpatialPackingWall, MetaComplexityKt, WilliamsBridge) and "
-    "four standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, "
-    "SuperlinearWireTC0FastCAPP, root PnPFrontierBridge). Per CC2 cross-session deduplication "
-    "arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry (dist_1 <= T -> Omega(L)) "
-    "lives authoritatively in OGP1 (OverlapGapGluing). This package covers: (1) 3D lattice packing "
-    "radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; (2) Ryan Williams FastCAPP and "
-    "EasyWitness contradiction for NEXP not subset C plus concrete GF(2) affine parity #SAT "
-    "witness; (3) clocked K^t Symmetry-of-Information defect, conditional Liu-Pass adaptive "
-    "n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code access; "
-    "(4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register catalytic "
-    "commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 "
+    "five standard-Mathlib L2 modules (CatalyticAndConvexityWalls, WhiteBoxTC0FastCAPP, "
+    "SuperlinearWireTC0FastCAPP, WhiteBoxSeamAndDepth3TC0, root PnPFrontierBridge). Per CC2 cross-session "
+    "deduplication arbitration (6 Dec 2026), 2D Manhattan physical light-cone geometry "
+    "(dist_1 <= T -> Omega(L)) lives authoritatively in OGP1 (OverlapGapGluing). This package covers: "
+    "(1) 3D lattice packing radius wall 2^n <= (2*R + 1)^3 and poly-time 1D TM compliance; "
+    "(2) Ryan Williams FastCAPP and EasyWitness contradiction for NEXP not subset C plus concrete "
+    "GF(2) affine parity #SAT witness; (3) clocked K^t Symmetry-of-Information defect, conditional "
+    "Liu-Pass adaptive n-query prefix inversion, and CHOPRS locality barrier vs non-black-box code "
+    "access; (4) HJKP convexity ceilings vs Parity_3 (10 > 9), Cook-Mertz ZMod m 3-register "
+    "catalytic commutator restoration, collision-bounded randomized gap < 1, and noisy majority-3 "
     "amplification; (5) Tier 1.3 white-box TC^0[s_1 = O(n / log n)] arbitrary-weight LTF "
-    "quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, "
-    "and Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width "
-    "and superlinear-wire white-box TC^0 FastCAPP breaking PNP4's s_1 = O(n / log n) Wall 1B via "
-    "Route 1A exact 0.0-error IS-Collapse (|K| >= n / (1 + D_2), superlinear width s_1 = n^(1+delta) "
-    "and balanced wires w = n^(1+delta), wired into WilliamsBridge.williams_algo_to_lb_contradiction), "
-    "Route 1B integer-safe Hoeffding-margin integrality, cross-gate union-bound freezing soundness, "
-    "critical-index leaf-partition certified error, leaf Q-MITM budget, and the exponent-balancing "
-    "arithmetic cores for unbalanced wires (w = n^(9/8-gamma) under explicit "
-    "ServedioRegularityPremise, w = n^(6/5-gamma) general regular, w = n^(5/4-gamma) regular with "
-    "fan-in gap; Hoeffding exponential tail, Berry-Esseen, Servedio junta, and MCE potential "
-    "lemmas remain cited from TC0-2), Route 2 exact rank-1 and constant-rank W = U*V "
-    "latent collapse eliminating exponential (2*B)^s_1 empty-cell blowup + Gaussian sketch "
-    "counterexample, and Route 3 sharp Wall 1B-2 dense full-rank expander obstruction (w = s_1*n, "
-    "G_C = K_n, |K| <= 1, s_1 <= r, plus Route 1B single-round leaf-capacity arithmetic core). "
-    "Limitations and failure walls: "
-    "Wall 1B-2 (dense full-rank regular THR o THR at s_1 = Theta(n), w = Theta(n^2)), the "
-    "depth-independent wire exponent required for general NEXP not subset TC^0 / HasSuccinctCookLevin, "
-    "GAP_1 general CAPP, and GAP_2 NEXP-to-NP non-entailment remain open; depth-2 superlinear-wire "
-    "separations never entail general TC^0 separation, the 4-link OWF-to-NP-completeness missing "
-    "middle is unclosed, finite empirical benchmarks never certify eternal asymptotic separation "
-    "(Finite not-entails Eternal), complexity bounds never entail normative orientation (Dynamics "
-    "not-entails Orientation), and 3D packing bounds never rule out poly-time SAT "
-    "(SpatialPacking not-entails P != NP)."
+    "quantile/boundary-refinement FastCAPP wired via WilliamsBridge, Wall 1B budget boundary, and "
+    "Theorem A4a-c anti-CHOPRS conservation; (6) Tier 2 (PNP5 / TC0-2) superlinear-width and "
+    "superlinear-wire white-box TC^0 FastCAPP breaking PNP4's Wall 1B via Route 1A IS-Collapse, "
+    "Route 1B integer-safe Hoeffding freezing + CI-BranchPrune, Route 2 low-rank latent collapse, "
+    "and Route 3 Wall 1B-2 dense full-rank expander obstruction; (7) WhiteBoxSeamAndDepth3TC0 "
+    "bridging MetaComplexityKt (pK^t / SoI) x Wall 1C SPN de-obfuscation & GAP_2 Murray-Williams "
+    "NQP pushdown + fixed-poly vs padded P=NP wall, internalizing quantitative Hoeffding exponential "
+    "tails & Berry-Esseen/Gaussian smoothing constants on {0,1}^m, extending IS-Collapse and "
+    "Derandomized-RR-CI from depth d=2 to general depth d=3 (s_2 arbitrary via recursive collapse "
+    "and two-stage freezing), and proving exact Rademacher characteristic-function cosine-product "
+    "factorization, Gram orthogonality/spectral-gap decoupling, and Fourier-smoothing CAPP bounds "
+    "probing Wall 1B-2 on concrete Hadamard expanders. Limitations and failure walls: Wall 1B-2 "
+    "(dense full-rank regular THR o THR and depth-independent wire exponent for general NEXP not "
+    "subset TC^0), Wall 1C (incompressible SPN-obfuscated witnesses without low-pK^t de-obfuscation), "
+    "GAP_1 (general P/poly CAPP), GAP_2 (NQP / NEXP lower bounds never entail NP not subset P/poly), "
+    "the 4-link OWF-to-NP-completeness missing middle, Finite not-entails Eternal (验 ⊭), Dynamics "
+    "not-entails Orientation (独 ⊭), and SpatialPacking not-entails P != NP."
 )
 
 COMPILER_SUFFIXES = (
@@ -282,6 +276,60 @@ MODULE_SPECS = [
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_finite_benchmarks_never_entail_asymptotic_separation",
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_bounds_never_entail_orientation",
             "PnPFrontierBridge.SuperlinearWireTC0FastCAPP.superlinear_tc0_not_entails_orientation",
+        }),
+    },
+    {
+        "mod": "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0",
+        "rel": "pnp-frontier-bridge/PnPFrontierBridge/WhiteBoxSeamAndDepth3TC0.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.deobf_is_seam_gives_bounded_described",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_is_deobfuscation_exact_eval",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_rank_deobfuscation_exact_eval",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_subexp_ops_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_incompressible_spn_resists_low_pkt",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_deobfuscation_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_pushdown_crossover",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.murray_williams_nqp_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.concrete_murray_williams_nqp_crossover",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fixed_poly_vs_padded_pnp_noncontradiction",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.rademacher_cosh_mgf_le",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fair_bernoulli_weight_mgf_le",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.dotInt_centered_mgf_le",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_upper_tail_bitcube",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_lower_tail_bitcube",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_disagreement_exp_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.hoeffding_freezing_internalized_union_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.sumListReal_sq_dotInt_centered_eq",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.one_div_sqrt_two_pi_le_half",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.berry_esseen_smoothing_interval_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.evalDepth3_eq_upperThresholdCircuit",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_exact_depth2_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_ltf_equiv",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_exact_sat_soundness",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_recursive_is_collapse_subexp_ops",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_is_collapse_williams_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_ci_branch_prune_certified_error",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_two_stage_freezing_union_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_route1b_two_stage_saving_positive",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.depth3_derandomized_leaf_budget_subexp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.charFunCos_eq_prod_cos",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_orthogonal_decouples_quad_form",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gram_spectral_gap_sandwiches_quad_form",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.orthogonal_hadamard_2x2_is_wall1b2_and_orthogonal",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_capp_certified_error",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_smoothing_decides_capp_promise",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.fourier_truncation_subexp_ops_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_fourier_probe_never_entails_general_tc0",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1b2_depth3_and_fourier_not_entails_general_tc0",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_low_pkt_seam_never_entails_unconditional_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.wall_1c_not_entails_unconditional_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_never_entails_general_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap1_structured_capp_not_entails_general_capp",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.gap2_nqp_lower_bound_never_entails_np_lower_bound",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_finite_benchmarks_never_entail_eternal_separation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_complexity_invariants_never_entail_orientation",
+            "PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0.seam_not_entails_orientation",
         }),
     },
     {
