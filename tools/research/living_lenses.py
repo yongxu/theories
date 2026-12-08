@@ -290,6 +290,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
         },
         "entry_links": [
             ("ALIGNMENT-FOUNDATION.md", "Alignment Foundation"),
+            ("topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md", "Strategic Struggle & Game Dynamics"),
             ("../../papers/alignment-limits-and-co-alignment/README.md", "Paper 22 (AL1/AL2)"),
             ("../../experiments/live-gpu-resident-guard/README.md", "GPU Resident Guard"),
         ],

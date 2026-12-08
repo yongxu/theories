@@ -310,6 +310,8 @@ structure PoolingFeintEquilibriumWitness (G : BayesianSignalingGame) : Prop wher
   separatingBlocked : ¬ StrictSeparatingEquilibrium G
   receiverAccommodatesPooledSignal :
     receiverBestResponse G poolSignalStrategy .highSignal = .accommodate
+  offPathResistSequentiallyRational :
+    G.recReturn .weak .accommodate ≤ G.recReturn .weak .resist
   strongPoolsOnSignal :
     senderStrictPrefers G .strong (poolingReceiverRule G) .highSignal .quiet
   weakMimicsOnSignal :
@@ -328,6 +330,7 @@ deter weak mimics), and the prior favors accommodation on a pooled `.highSignal`
 theorem pooling_feint_equilibrium_under_weak_separation (G : BayesianSignalingGame)
     (hStrongAff : G.eStrong < G.accomGain)
     (hWeakMimic : G.eWeak < G.accomGain)
+    (hOffPathResist : G.recReturn .weak .accommodate ≤ G.recReturn .weak .resist)
     (hPriorAccom :
       G.pStrong * G.recReturn .strong .resist + G.pWeak * G.recReturn .weak .resist <
         G.pStrong * G.recReturn .strong .accommodate + G.pWeak * G.recReturn .weak .accommodate) :
@@ -362,6 +365,7 @@ theorem pooling_feint_equilibrium_under_weak_separation (G : BayesianSignalingGa
   exact {
     separatingBlocked := hNoSep
     receiverAccommodatesPooledSignal := hRecAccom
+    offPathResistSequentiallyRational := hOffPathResist
     strongPoolsOnSignal := hStrongPool
     weakMimicsOnSignal := hWeakPool
     pooledMessageBlindsReceiver := hSplit
@@ -408,11 +412,13 @@ theorem signaling_separation_vs_pooling_witness :
   · exact pooling_feint_equilibrium_under_weak_separation weakSepPoolGame
       (Nat.lt_succ_of_le (Nat.le_add_right 2 2))
       (Nat.lt_succ_self 4)
+      (Nat.le_add_right 1 3)
       (Nat.lt_succ_of_le (Nat.le_add_right 7 5))
 
 /-! ## §2. Schelling Brinkmanship ("Threat Leaving Something to Chance") -/
 
-/-- Hidden adversary resolve type in Schelling brinkmanship. -/
+/-- Hidden adversary resolve type in Schelling brinkmanship (auxiliary `FiberSplit` observation
+layer: passive observation `brinkTypeObs` cannot distinguish cautious vs. resolute resolve). -/
 inductive BrinkAdversaryType where
   | cautious
   | resolute
@@ -743,24 +749,27 @@ theorem coupled_ooda_interference_witness :
     ⟨true, 5⟩ (Nat.succ_pos 3) (Nat.le_succ 4) (Nat.lt_succ_of_le (Nat.le_succ 5))
 
 /-- State-invariant guarded slow-actor execution: validates current `w.regime == planRegime` at
-execution time and routes any stale/invalidated plan to a state-invariant `fallback w`. -/
-def guardedSlowExec (normalExec fallbackExec : OODAWorld → OODAWorld)
+execution time and routes any stale/invalidated plan to a state-invariant `fallback w`,
+rescuing an arbitrary regime-conditional `normalExec : Bool → OODAWorld → OODAWorld` (including
+`unguardedSlowExec mismatchDrain`). -/
+def guardedSlowExec (normalExec : Bool → OODAWorld → OODAWorld) (fallbackExec : OODAWorld → OODAWorld)
     (planRegime : Bool) (w : OODAWorld) : OODAWorld :=
   match Becoming.CoreHelpers.boolEq w.regime planRegime with
-  | true => normalExec w
+  | true => normalExec planRegime w
   | false => fallbackExec w
 
 /-- Coupled `(fastMut, guardedSlowExec)` process where each step first allows arbitrary fast-actor
 mutation `fastMut` and then applies `guardedSlowExec` against any candidate `planRegime : Bool`. -/
-def guardedOODAProcess (fastMut normalExec fallbackExec : OODAWorld → OODAWorld) :
+def guardedOODAProcess (fastMut : OODAWorld → OODAWorld)
+    (normalExec : Bool → OODAWorld → OODAWorld) (fallbackExec : OODAWorld → OODAWorld) :
     Process OODAWorld Bool :=
   ⟨fun w planRegime w' => w' = guardedSlowExec normalExec fallbackExec planRegime (fastMut w)⟩
 
 /-- Named Prop-witness (`Gate 3b`) for the state-invariant fallback guard mitigating coupled OODA
 disruption. -/
 structure InvariantGuardMitigationWitness
-    (fastMut normalExec fallbackExec : OODAWorld → OODAWorld)
-    (floor : Nat) (w₀ : OODAWorld) : Prop where
+    (fastMut : OODAWorld → OODAWorld) (normalExec : Bool → OODAWorld → OODAWorld)
+    (fallbackExec : OODAWorld → OODAWorld) (floor : Nat) (w₀ : OODAWorld) : Prop where
   guardPreservesFloorClosed :
     Closed (procStepRel (guardedOODAProcess fastMut normalExec fallbackExec))
       (fun w => floor ≤ w.reserve)
@@ -773,16 +782,18 @@ structure InvariantGuardMitigationWitness
       floor ≤ (guardedSlowExec normalExec fallbackExec planRegime (fastMut w)).reserve
 
 /-- **Invariant Guard Limits OODA Disruption (`invariant_guard_limits_ooda_disruption`, `0` axioms):**
-Whenever `fastMut`, `normalExec`, and `fallbackExec` each preserve `floor ≤ reserve`, equipping the
-slow actor with `guardedSlowExec` makes `fun w => floor ≤ w.reserve` `Modal.Closed` under every
-coupled transition, preserves `Becoming.Viability.Kernel` from `w₀`, and neutralizes stale-plan
-invalidation across every mutated state `(fastMut w).regime ≠ planRegime`. -/
+Whenever `fastMut` and `fallbackExec` preserve `floor ≤ reserve`, and `normalExec p` is ONLY
+required to preserve `floor ≤ reserve` on regime-matched states (`w.regime = p`, satisfied directly
+by `unguardedSlowExec mismatchDrain`), equipping the slow actor with `guardedSlowExec` makes
+`fun w => floor ≤ w.reserve` `Modal.Closed` under every coupled transition, preserves
+`Becoming.Viability.Kernel` from `w₀`, and neutralizes stale-plan invalidation by routing every
+mutated state `(fastMut w).regime ≠ planRegime` to `fallbackExec`. -/
 theorem invariant_guard_limits_ooda_disruption
-    (fastMut normalExec fallbackExec : OODAWorld → OODAWorld)
-    (floor : Nat) (w₀ : OODAWorld)
+    (fastMut : OODAWorld → OODAWorld) (normalExec : Bool → OODAWorld → OODAWorld)
+    (fallbackExec : OODAWorld → OODAWorld) (floor : Nat) (w₀ : OODAWorld)
     (hInit : floor ≤ w₀.reserve)
     (hFastSafe : ∀ w, floor ≤ w.reserve → floor ≤ (fastMut w).reserve)
-    (hNormSafe : ∀ w, floor ≤ w.reserve → floor ≤ (normalExec w).reserve)
+    (hNormSafe : ∀ w p, w.regime = p → floor ≤ w.reserve → floor ≤ (normalExec p w).reserve)
     (hFallSafe : ∀ w, floor ≤ w.reserve → floor ≤ (fallbackExec w).reserve) :
     InvariantGuardMitigationWitness fastMut normalExec fallbackExec floor w₀ := by
   have hStepInv :
@@ -791,8 +802,10 @@ theorem invariant_guard_limits_ooda_disruption
     intro w planRegime hW
     have hMut : floor ≤ (fastMut w).reserve := hFastSafe w hW
     unfold guardedSlowExec
-    cases Becoming.CoreHelpers.boolEq (fastMut w).regime planRegime with
-    | true => exact hNormSafe (fastMut w) hMut
+    cases hEq : Becoming.CoreHelpers.boolEq (fastMut w).regime planRegime with
+    | true =>
+      exact hNormSafe (fastMut w) planRegime
+        ((Becoming.CoreHelpers.boolEq_true_iff (fastMut w).regime planRegime).mp hEq) hMut
     | false => exact hFallSafe (fastMut w) hMut
   have hInv :
       Invariant (guardedOODAProcess fastMut normalExec fallbackExec) (fun w => floor ≤ w.reserve) := by
@@ -810,7 +823,27 @@ theorem invariant_guard_limits_ooda_disruption
   exact {
     guardPreservesFloorClosed := hClosed
     viabilityKernelHolds := hCert.kernel hInit
-    fallbackProtectsAnyStalePlan := fun w planRegime _ hW => hStepInv w planRegime hW
+    fallbackProtectsAnyStalePlan := fun w planRegime hNeq hW => by
+      have hMut : floor ≤ (fastMut w).reserve := hFastSafe w hW
+      unfold guardedSlowExec
+      have hFalse : Becoming.CoreHelpers.boolEq (fastMut w).regime planRegime = false :=
+        (Becoming.CoreHelpers.boolEq_false_iff (fastMut w).regime planRegime).mpr hNeq
+      rw [hFalse]
+      exact hFallSafe (fastMut w) hMut
   }
+
+/-- Direct rescue of the failing `unguardedSlowExec mismatchDrain` executor under `guardedSlowExec`:
+even when `w₀.reserve < floor + mismatchDrain`, wrapping `unguardedSlowExec mismatchDrain` with
+a state-invariant fallback prevents reserve breach across arbitrary regime mutations. -/
+theorem guarded_slow_exec_rescues_unguarded_executor
+    (mismatchDrain floor : Nat) (w₀ : OODAWorld) (hInit : floor ≤ w₀.reserve) :
+    InvariantGuardMitigationWitness fastActorMutate (unguardedSlowExec mismatchDrain)
+      (fun w => w) floor w₀ := by
+  refine invariant_guard_limits_ooda_disruption fastActorMutate (unguardedSlowExec mismatchDrain)
+    (fun w => w) floor w₀ hInit (fun _ h => h) ?_ (fun _ h => h)
+  intro w p hReg hRes
+  unfold unguardedSlowExec
+  rw [(Becoming.CoreHelpers.boolEq_true_iff w.regime p).mpr hReg]
+  exact hRes
 
 end ReflexiveEpistemicGame.BayesianSignalingBrinkmanshipAndCoupledOODA

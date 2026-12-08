@@ -328,8 +328,8 @@
       "p_value": 8.271806125530277e-25,
       "metrics": {
         "low_effort_separating": 0.0,
-        "high_effort_separating": 0.9594,
-        "interior_transition_points": 3,
+        "high_effort_separating": 0.9375,
+        "interior_transition_points": 2,
         "effort_curve": [
           {
             "effort_ratio": 0.4,
@@ -343,27 +343,27 @@
           },
           {
             "effort_ratio": 0.85,
-            "mean_separating_rate": 0.151,
+            "mean_separating_rate": 0.1443,
             "mean_weak_feint_rate": 0.8373
           },
           {
             "effort_ratio": 1.0,
-            "mean_separating_rate": 0.4896,
+            "mean_separating_rate": 0.4771,
             "mean_weak_feint_rate": 0.5061
           },
           {
             "effort_ratio": 1.15,
-            "mean_separating_rate": 0.7474,
+            "mean_separating_rate": 0.7307,
             "mean_weak_feint_rate": 0.2463
           },
           {
             "effort_ratio": 1.35,
-            "mean_separating_rate": 0.8984,
+            "mean_separating_rate": 0.8781,
             "mean_weak_feint_rate": 0.0873
           },
           {
             "effort_ratio": 1.65,
-            "mean_separating_rate": 0.9594,
+            "mean_separating_rate": 0.9375,
             "mean_weak_feint_rate": 0.017
           }
         ]
@@ -556,5 +556,5 @@
       "summary": "80/80 seeds lost wartime phase when error-channel floor=0.62 starved survival"
     }
   ],
-  "sim_sd2_py_sha256": "444392d0dda5c6fc53c79e185214ad6284ee1c2cba90320ff8a37b6ba445d69d"
+  "sim_sd2_py_sha256": "fa17a6314a40e5160af673e0c86f843117359efdf1af9a668b639e0afc7aa085"
 }

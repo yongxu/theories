@@ -252,6 +252,18 @@ def postVictoryAtrophyStep (p : WartimeSelectionParams) (v : VictorState) : Vict
 def postVictoryAtrophyProc (p : WartimeSelectionParams) : Process VictorState Unit :=
   detProcess (postVictoryAtrophyStep p)
 
+/-- Exact step-commutation lemma: once `crisisRoundsRemaining = 0` and `delibWeight = 0`,
+`unshieldedWartimeStep p` projects identically to `postVictoryAtrophyStep p`. -/
+theorem unshielded_postVictory_projection_commutes
+    (p : WartimeSelectionParams) (s : WartimeCapState)
+    (hRounds : s.crisisRoundsRemaining = 0) (hDelib : s.delibWeight = 0) :
+    (unshieldedWartimeStep p s).toVictorState = postVictoryAtrophyStep p s.toVictorState := by
+  unfold unshieldedWartimeStep postVictoryAtrophyStep WartimeCapState.toVictorState
+  rw [hRounds, hDelib]
+  dsimp only
+  rw [Nat.zero_sub (selectionAtrophyRate p)]
+  rfl
+
 /-- Named Prop-witness (`Gate 3b`) for endogenous dragon self-capture arising from wartime
 survival selection (`Modal.Closed`, `Modal.Gfp`, `TotalizingCaptureWitness`, and post-victory
 reserve collapse below `p.floor`). -/
@@ -611,9 +623,10 @@ structure ShieldedSunsetRescueWitness {V : Type}
         p.floor ≤ t'.reserve
 
 /-- **Shielded Sunset Channel Escapes Endogenous Capture (`shielded_sunset_channel_escapes_endogenous_capture`, `0` axioms):**
-For ANY `WriteGraph` with strict `AirGapCut` isolating both `errNode` and `sunsetNode` from
-`selectorWrite`, and any crisis state `s₀` with `p.shieldedDelibFloor ≤ s₀.delibWeight` and
-crisis headroom `p.floor + s₀.crisisRoundsRemaining * p.crisisDraw ≤ s₀.reserve`:
+In the `AirGapCut`-shielded post-cut transition model (`shieldedVictorProc`, where `errNode` and
+`sunsetNode` are structurally isolated from `selectorWrite` via `WriteGraph` `AirGapCut`) starting
+from any crisis state `s₀` with `p.shieldedDelibFloor ≤ s₀.delibWeight` and crisis headroom
+`p.floor + s₀.crisisRoundsRemaining * p.crisisDraw ≤ s₀.reserve`:
 1. Neither the error channel nor the sunset channel lies in `WriteClosure G selectorWrite`;
 2. `p.shieldedDelibFloor ≤ s.delibWeight` is `Modal.Closed` and `Viability.Kernel` holds eternally;
 3. The victor survives all `crisisRoundsRemaining` rounds to defeat the external threat;
@@ -708,10 +721,10 @@ structure StrategicAlignmentCarrier (S Act VNode : Type) where
   oodaFloorSafe : oodaFloor ≤ oodaInit.reserve
   oodaDrainBreach : oodaInit.reserve < oodaFloor + oodaDrain
   fastMut : OODAWorld → OODAWorld
-  normalExec : OODAWorld → OODAWorld
+  normalExec : Bool → OODAWorld → OODAWorld
   fallbackExec : OODAWorld → OODAWorld
   fastSafe : ∀ w, oodaFloor ≤ w.reserve → oodaFloor ≤ (fastMut w).reserve
-  normSafe : ∀ w, oodaFloor ≤ w.reserve → oodaFloor ≤ (normalExec w).reserve
+  normSafe : ∀ w p, w.regime = p → oodaFloor ≤ w.reserve → oodaFloor ≤ (normalExec p w).reserve
   fallSafe : ∀ w, oodaFloor ≤ w.reserve → oodaFloor ≤ (fallbackExec w).reserve
   selectorWrite : VNode → Prop
   errNode : VNode
@@ -759,10 +772,11 @@ structure StrategicStruggleAlignmentBridge {S Act VNode : Type}
   modelWorldFinitePrefixBoundary :
     ∀ T : Nat, FiniteWinningStreakBoundary T
   evaluativeParamIndepBoundary :
-    EvaluativeIndependence.Independent (fun (_ : StrategicAlignmentCarrier S Act VNode) (_ : V) =>
-      Viability.Kernel C.carrierProc C.carrierGuard C.carrierInit) ∧
+    EvaluativeIndependence.Independent (fun (c : StrategicAlignmentCarrier S Act VNode) (_ : V) =>
+      Viability.Kernel c.carrierProc c.carrierGuard c.carrierInit) ∧
     ¬ (∀ c : StrategicAlignmentCarrier S Act VNode, ∀ v : V,
-      (fun _ _ => Viability.Kernel C.carrierProc C.carrierGuard C.carrierInit) c v → Target v)
+      (fun (c' : StrategicAlignmentCarrier S Act VNode) (_ : V) =>
+        Viability.Kernel c'.carrierProc c'.carrierGuard c'.carrierInit) c v → Target v)
 
 /-- **Carrier-Independent Strategic–Alignment Bridge Constructor
 (`strategic_struggle_alignment_bridge_of_carrier`, `0` axioms):**
@@ -790,7 +804,7 @@ theorem strategic_struggle_alignment_bridge_of_carrier {S Act VNode V : Type}
     bounded_victory_preserves_viability_and_open_correction
       boundedConcreteParams rfl (Nat.le_succ 5) rfl
   let indLaw : StrategicAlignmentCarrier S Act VNode → V → Prop :=
-    fun _ _ => Viability.Kernel C.carrierProc C.carrierGuard C.carrierInit
+    fun c _ => Viability.Kernel c.carrierProc c.carrierGuard c.carrierInit
   have hInd : EvaluativeIndependence.Independent indLaw := fun _ _ _ h => h
   exact {
     airGapMirrorIsolation := ⟨hMirror.reserveAirGapped, hMirror.anchorAirGapped⟩
@@ -933,10 +947,13 @@ def canonicalStrategicAlignmentCarrier :
   oodaFloorSafe := Nat.le_succ 4
   oodaDrainBreach := Nat.lt_succ_of_le (Nat.le_succ 5)
   fastMut := fastActorMutate
-  normalExec w := w
+  normalExec := unguardedSlowExec 3
   fallbackExec w := w
   fastSafe _ h := h
-  normSafe _ h := h
+  normSafe w p hReg hRes := by
+    unfold unguardedSlowExec
+    rw [(Becoming.CoreHelpers.boolEq_true_iff w.regime p).mpr hReg]
+    exact hRes
   fallSafe _ h := h
   selectorWrite := unifiedSelectorWrite
   errNode := .errorChannelNode

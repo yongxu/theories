@@ -36,4 +36,4 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 
 ## 5. Next
 
-[Warp & Weft Living Lenses (4 Pillars + Toolkits)](../LIVING-LENSES.md) · [Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [3-Layer Bipolar × Plural-Harmonic Nexus](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).
+[Warp & Weft Living Lenses (4 Pillars + Toolkits)](../LIVING-LENSES.md) · [Formal Kernel (~15–20 min)](../KERNEL.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Alignment Guard](../ALIGNMENT-FOUNDATION.md) · [Strategic Struggle & Game Dynamics](STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [3-Layer Bipolar × Plural-Harmonic Nexus](CAUSAL-RECURRENCE-AND-LIVING-DYNAMICS.md) · [1-Hour Audit](HUMAN-AUDIT-GUIDE.md) · [All Tests](../../../TESTS.md) · [Contribute](../../../_process/RESULT-WORKFLOW.md#bringing-a-first-contribution) ([Commons](../../../COMMONS.md)).

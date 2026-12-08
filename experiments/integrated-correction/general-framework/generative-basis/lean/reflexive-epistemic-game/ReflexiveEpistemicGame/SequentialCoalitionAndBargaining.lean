@@ -57,7 +57,6 @@ and swing-force reservation concession (`swingReservation`). -/
 structure UnitedFrontBargainModel where
   ourForce : Nat
   principalEnemy : Nat
-  secondaryRival : Nat
   middleForce : Nat
   allyBonus : Nat
   isolationBurden : Nat
@@ -292,8 +291,9 @@ theorem round1_responder_bound (G : AlternatingBargainGame) (yA yB : Nat)
   rw [hTotal] at hLower
   exact hLower
 
-/-- Round-0 subgame-perfect acceptance condition for `B` against `B`'s maximal Round-1
-continuation `round1MaxRemB G`: cross-multiplied `numB * round1MaxRemB G ≤ denA * denB * xB`. -/
+/-- Round-0 subgame-perfect acceptance condition for `B` against the rational Round-1
+continuation ceiling `round1MaxRemB G / denA` (cross-multiplied `numB * round1MaxRemB G ≤
+denA * denB * xB`, i.e., integer-rounded upper bound rather than floor-rounded achievable `yB`). -/
 def Round0SPAcceptable (G : AlternatingBargainGame) (xA xB : Nat) : Prop :=
   xA + xB = G.totalSurplus ∧
   G.discountB.num * round1MaxRemB G ≤ G.discountA.den * G.discountB.den * xB
@@ -516,9 +516,7 @@ structure SequentialLianhengOrderWitness {P : Type} (G : SeqLianhengGame P)
   pivotalOrderStrictlyLessDrain :
     (runSeqLianheng G initStrength [p, q]).2 < (runSeqLianheng G initStrength [q, p]).2
   reserveBandSeparatesOrders :
-    ∀ diploReserve,
-      (runSeqLianheng G initStrength [p, q]).2 ≤ diploReserve →
-      diploReserve < (runSeqLianheng G initStrength [q, p]).2 →
+    ∃ diploReserve,
       (runSeqLianheng G initStrength [p, q]).2 ≤ diploReserve ∧
       ¬ ((runSeqLianheng G initStrength [q, p]).2 ≤ diploReserve)
 
@@ -566,9 +564,71 @@ theorem sequential_lianheng_pivotal_order_dominates {P : Type} (G : SeqLianhengG
     pivotalBreaksInOneStep := by rw [hStepP]; exact hPivotal
     nonPivotalLeavesBlocking := by rw [hStepQ]; exact hNonPivotal
     pivotalOrderStrictlyLessDrain := hStrict
-    reserveBandSeparatesOrders := fun _ hPass hFail =>
-      ⟨hPass, Nat.not_le_of_gt hFail⟩
+    reserveBandSeparatesOrders :=
+      ⟨(runSeqLianheng G initStrength [p, q]).2, Nat.le_refl _, Nat.not_le_of_gt hStrict⟩
   }
+
+theorem seqLianheng_run_append {P : Type} (G : SeqLianhengGame P) :
+    ∀ (xs ys : List P) (st : Nat × Nat),
+      runSeqLianhengFrom G st (xs ++ ys) = runSeqLianhengFrom G (runSeqLianhengFrom G st xs) ys
+  | [], _, _ => rfl
+  | p :: xs, ys, st => seqLianheng_run_append G xs ys (seqLianhengStep G st p)
+
+theorem seqLianheng_add_drain {P : Type} (G : SeqLianhengGame P) :
+    ∀ (xs : List P) (r d₁ d₂ : Nat), d₁ ≤ d₂ →
+      (runSeqLianhengFrom G (r, d₁) xs).2 ≤ (runSeqLianhengFrom G (r, d₂) xs).2 ∧
+      ((d₁ < d₂) → (runSeqLianhengFrom G (r, d₁) xs).2 < (runSeqLianhengFrom G (r, d₂) xs).2)
+  | [], _, _, _, hLe => ⟨hLe, fun hLt => hLt⟩
+  | p :: xs, r, d₁, d₂, hLe => by
+    unfold runSeqLianhengFrom seqLianhengStep
+    dsimp only
+    let sd := if G.blockThreshold ≤ r then G.fullInducement p else G.exposedInducement p
+    have hLe' : d₁ + sd ≤ d₂ + sd := Nat.add_le_add_right hLe sd
+    have hRec := seqLianheng_add_drain G xs (r - G.power p) (d₁ + sd) (d₂ + sd) hLe'
+    exact ⟨hRec.1, fun hLt => hRec.2 (Nat.add_lt_add_right hLt sd)⟩
+
+/-- Every step costs at most `G.fullInducement p` (`G.exposedLeFull`). -/
+theorem seqLianheng_broken_step_le_full {P : Type} (G : SeqLianhengGame P) (st : Nat × Nat) (p : P) :
+    (seqLianhengStep G st p).2 ≤ st.2 + G.fullInducement p := by
+  unfold seqLianhengStep
+  dsimp only
+  match Nat.lt_or_ge st.1 G.blockThreshold with
+  | .inl hLt =>
+    rw [if_neg (Nat.not_le_of_gt hLt)]
+    exact Nat.add_le_add_left (G.exposedLeFull p) st.2
+  | .inr hGe =>
+    rw [if_pos hGe]
+    exact Nat.le_refl _
+
+/-- General `List P` extension of `sequential_lianheng_pivotal_order_dominates`: peeling pivotal `p`
+before non-pivotal `q` strictly lowers total drain across ANY suffix `rest : List P`. -/
+theorem sequential_lianheng_tail_prefix_dominates {P : Type} (G : SeqLianhengGame P)
+    (initStrength : Nat) (p q : P) (rest : List P)
+    (hInit : G.blockThreshold ≤ initStrength)
+    (hPivotal : initStrength - G.power p < G.blockThreshold)
+    (hNonPivotal : G.blockThreshold ≤ initStrength - G.power q)
+    (hExposedDrop : G.exposedInducement q < G.fullInducement q) :
+    (runSeqLianheng G initStrength ([p, q] ++ rest)).2 <
+      (runSeqLianheng G initStrength ([q, p] ++ rest)).2 := by
+  have hDom := sequential_lianheng_pivotal_order_dominates G initStrength p q
+    hInit hPivotal hNonPivotal hExposedDrop
+  have hRemEq : (runSeqLianheng G initStrength [p, q]).1 =
+      (runSeqLianheng G initStrength [q, p]).1 := by
+    show initStrength - G.power p - G.power q = initStrength - G.power q - G.power p
+    rw [Naturals.sub_sub, Nat.add_comm (G.power p) (G.power q), ← Naturals.sub_sub]
+  unfold runSeqLianheng
+  rw [seqLianheng_run_append, seqLianheng_run_append]
+  have hPair1 :
+      runSeqLianhengFrom G (initStrength, 0) [p, q] =
+        ((runSeqLianheng G initStrength [p, q]).1, (runSeqLianheng G initStrength [p, q]).2) :=
+    rfl
+  have hPair2 :
+      runSeqLianhengFrom G (initStrength, 0) [q, p] =
+        ((runSeqLianheng G initStrength [q, p]).1, (runSeqLianheng G initStrength [q, p]).2) :=
+    rfl
+  rw [hPair1, hPair2, ← hRemEq]
+  exact (seqLianheng_add_drain G rest _ _ _ (Nat.le_of_lt hDom.pivotalOrderStrictlyLessDrain)).2
+    hDom.pivotalOrderStrictlyLessDrain
 
 /-! ## 4. Evaluative Independence (`独 ⊭`, `ParamIndep`) -/
 
@@ -597,7 +657,6 @@ structure SequentialBargainCore where
 def canonicalUnitedBargain : UnitedFrontBargainModel where
   ourForce := 10
   principalEnemy := 4
-  secondaryRival := 3
   middleForce := 3
   allyBonus := 2
   isolationBurden := 2

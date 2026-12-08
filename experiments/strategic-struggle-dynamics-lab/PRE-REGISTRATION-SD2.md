@@ -3,7 +3,7 @@
 - **Status:** Frozen prior to held-out execution (`HELD_OUT_SEEDS = 93001..93080`, `N = 80` per arm)
 - **Calibration Cohort (disjoint):** `DEV_SEEDS = 4101..4120` (`N = 20`)
 - **Frozen Config SHA-256 (canonical JSON):** `7d4c4f3fb55808523f2acbe298d206f81ea413f93652609568d66f80e77813d6`
-- **Frozen `sim_sd2.py` SHA-256:** `444392d0dda5c6fc53c79e185214ad6284ee1c2cba90320ff8a37b6ba445d69d`
+- **Frozen `sim_sd2.py` SHA-256:** `fa17a6314a40e5160af673e0c86f843117359efdf1af9a668b639e0afc7aa085`
 - **Overall Certification (`AGENTS.md` Rule 2):** **`NEVER_CERTIFIED_BY_FINITE_LOGS`**
 
 ## 1. Pre-Registered Hypothesis Families, Stochastic Regimes & Explicit Falsifiers

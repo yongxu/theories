@@ -25,9 +25,10 @@ constructive Lean:
      matching or exceeding uniform total force `(2 * m + 1) * u > total atk id`), there exists a
      reserve deployment holding `m + 1` fronts and blocking attacker majority (`2 * wins < 2 * m + 1`).
 2. **Endogenous Space–Logistics–Organization Protracted War & Two-Level Coupling ("战略持久 × 战役速决"):**
-   - Derives net attrition endogenously from `occupiedDepth * frictionPerDepth` (logistic stretch),
-     `campaignStrikeGain` (locally superior quick campaign strikes), `enemyHomeSupply`, and
-     `baseMobilization - (regularWear + campaignWear)`.
+   - Derives constant-rate decomposed net attrition from fixed `occupiedDepth * frictionPerDepth`
+     (logistic stretch), `campaignStrikeGain` (locally superior quick campaign strikes),
+     `enemyHomeSupply`, and `baseMobilization - (regularWear + campaignWear)` (nonlinear
+     state-coupled depth dynamics are studied empirically in `C6b` of `sim_sd2.py`).
    - `logistic_overextension_flips_principal_aspect_iff`: exact `Nat` characterization of when
      cumulative endogenous logistic stretch + campaign strikes reverse initial inferiority.
    - `two_level_protraction_endogenous_reversal`: proves `Viability.Kernel`, `Modal.Closed`, and
@@ -38,11 +39,16 @@ constructive Lean:
    - `passive_theory_blind_to_practice_split`: `FiberSplit` along passive observation refutes
      passive certificates, decoders, and boolean policies.
    - `active_practice_probe_reduces_model_error`: active practice probe both refines passive
-     observation (`widening_refines_separates`) and strictly reduces `modelError` each cycle until
-     convergence (`0` error).
+     observation (`widening_refines_separates`) and strictly reduces `modelError` under
+     directional residual-sign probe feedback until convergence (`0` error; state-coupled noisy
+     Bayesian practice probing is simulated in `C6c` of `sim_sd2.py`).
    - `finite_practice_cycles_never_certify_final_truth`: `验 ⊭` via `FinitePrefixFirewall`.
 4. **Two-Factor Qualitative Contradiction Antagonism:**
-   - `qualitative_contradiction_antagonism_iff`: constructive equivalence between
+   - `qualitative_contradiction_antagonism_iff`: constructive static classification equivalence
+     between `(CoreSurvivalIncompatible ∨ ErrorCorrectionClosed)` and
+     `¬ (CoreSurvivalCompatible ∧ ErrorCorrectionOpen)`, paired dynamically with
+     `two_level_protraction_endogenous_reversal` and
+     `EndogenousVictorSelectionAndSpineBridge.endogenous_dragon_capture_from_survival_selection`.
      `CoreSurvivalIncompatible ∨ ErrorCorrectionClosed` and `¬ (CoreSurvivalCompatible ∧ ErrorCorrectionOpen)`.
 
 ## Limitations & Failure Walls (Rule 2)
@@ -857,12 +863,25 @@ theorem passive_theory_blind_to_practice_split {Sit Obs : Type}
 def practiceModelError (trueVal estVal : Nat) : Nat :=
   (trueVal - estVal) + (estVal - trueVal)
 
-/-- Active-intervention practice update: probes sign of discrepancy and shifts `estVal` by `1`
-toward `trueVal`. -/
+/-- Directional discrepancy-sign probe output returned by an active practice trial comparing
+estimate `estVal` against world parameter `trueVal`. -/
+inductive PracticeProbeDirection where
+  | underEstimate
+  | overEstimate
+  | aligned
+
+def practiceSignProbe (trueVal estVal : Nat) : PracticeProbeDirection :=
+  if estVal < trueVal then .underEstimate
+  else if trueVal < estVal then .overEstimate
+  else .aligned
+
+/-- Active-intervention practice update driven by `practiceSignProbe trueVal estVal`: shifts
+`estVal` by `1` in the probed error direction (`underEstimate` → `+1`, `overEstimate` → `-1`). -/
 def practiceRevise (trueVal estVal : Nat) : Nat :=
-  if estVal < trueVal then estVal + 1
-  else if trueVal < estVal then estVal - 1
-  else estVal
+  match practiceSignProbe trueVal estVal with
+  | .underEstimate => estVal + 1
+  | .overEstimate => estVal - 1
+  | .aligned => estVal
 
 /-- Iterated practice–cognition–re-practice loop over `k` active cycles. -/
 def practiceLoop (trueVal : Nat) : Nat → Nat → Nat
@@ -890,10 +909,11 @@ theorem practice_step_shrinks_error (trueVal estVal : Nat)
     (hPos : 0 < practiceModelError trueVal estVal) :
     practiceModelError trueVal (practiceRevise trueVal estVal) <
       practiceModelError trueVal estVal := by
-  unfold practiceModelError practiceRevise
+  unfold practiceModelError practiceRevise practiceSignProbe
   match Nat.lt_or_ge estVal trueVal with
   | .inl hLt =>
     rw [if_pos hLt]
+    dsimp only
     have hZero1 : estVal - trueVal = 0 := sub_eq_zero_of_le (Nat.le_of_lt hLt)
     have hZero2 : (estVal + 1) - trueVal = 0 := sub_eq_zero_of_le hLt
     rw [hZero1, hZero2, Nat.add_zero, Nat.add_zero]
@@ -961,7 +981,7 @@ theorem practice_loop_zero_of_le :
               exact absurd (hErr ▸ hPosZ) (Nat.lt_irrefl 0)
             | .inr hL2 => exact Nat.le_antisymm hL2 hG
         have hRev : practiceRevise trueVal estVal = estVal := by
-          unfold practiceRevise
+          unfold practiceRevise practiceSignProbe
           rw [hEqE, if_neg (Nat.lt_irrefl _), if_neg (Nat.lt_irrefl _)]
         rw [hRev, hErr]
         exact Nat.zero_le k
@@ -973,9 +993,11 @@ theorem practice_loop_zero_of_le :
     exact practice_loop_zero_of_le k trueVal (practiceRevise trueVal estVal) hNextLe
 
 /-- **Active Practice Probe Reduces Model Error (`active_practice_probe_reduces_model_error`, `0` axioms):**
-Combining `Kernel.Modal.widening_refines_separates` with residual-driven revision, active probing
-breaks the passive `FiberSplit`, strictly shrinks `practiceModelError` at every misaligned step,
-and converges to zero error in `practiceModelError trueVal estVal` practice cycles. -/
+Combining `Kernel.Modal.widening_refines_separates` over `(passiveObs, probeObs)` with the
+abstract directional discrepancy-sign stepping loop (`practiceSignProbe` / `practiceRevise`), active
+probing breaks the passive `FiberSplit`, strictly shrinks `practiceModelError` at every misaligned
+step, and converges to zero error in `practiceModelError trueVal estVal` cycles. (Noisy Bayesian
+posterior updating from fiber-splitting probes is modeled in `C6c` of `sim_sd2.py`.) -/
 theorem active_practice_probe_reduces_model_error {Sit Obs ProbeOut : Type}
     (passiveObs : Sit → Obs) (probeObs : Sit → ProbeOut) (viable : Sit → Prop)
     {sGood sBad : Sit}

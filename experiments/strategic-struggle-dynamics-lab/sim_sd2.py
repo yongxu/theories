@@ -454,12 +454,10 @@ def run_sd6_practice_probe(arm: str, probe_noise: float, seed: int) -> dict[str,
         new_post = []
         for s in range(n_states):
             like_c = (1.0 - p_obs_noise) if (s // 2 == obs_coarse) else p_obs_noise
-            if arm == "active_practice_probe":
-                # Active probe splits parity within the fiber: (s % 2)
-                pass
             new_post.append(posterior[s] * like_c)
 
         if arm == "active_practice_probe":
+            # Active probe splits parity within the fiber: (s % 2)
             true_parity = true_state % 2
             obs_parity = true_parity if rng.random() >= probe_noise else (1 - true_parity)
             for s in range(n_states):
@@ -519,15 +517,11 @@ def run_sd7_bayesian_signaling(effort_ratio: float, seed: int) -> dict[str, Any]
             if weak_mimics:
                 weak_feint_count += 1
 
-        # Receiver Bayesian best response: if Weak does not mimic & Strong signals, obs=True separates Strong
-        p_s_given_sent = 1.0 if (strong_signals and not weak_mimics) else (p_strong if (strong_signals and weak_mimics) else 0.0)
-        # Receiver concedes when obs is high and posterior exceeds threshold 0.55
-        if strong_signals and (not weak_mimics) and obs:
-            separating_count += 1
-        elif strong_signals and (not weak_mimics) and (not is_strong) and (not obs):
-            separating_count += 1
-        elif p_s_given_sent >= 0.99 and is_strong and obs:
-            separating_count += 1
+        # Receiver Bayesian best response: if Weak does not mimic & Strong signals,
+        # obs=True raises posterior P(Strong | obs=True) strictly above threshold 0.55 and separates Strong
+        if strong_signals and (not weak_mimics):
+            if (is_strong and obs) or ((not is_strong) and (not obs)):
+                separating_count += 1
 
     return {
         "effort_ratio": effort_ratio,
@@ -548,13 +542,13 @@ def run_sd7_brinkmanship(risk_q: float, seed: int) -> dict[str, Any]:
     for _ in range(n_ep):
         resolve = float(p["resolve_min"]) + (float(p["resolve_max"]) - float(p["resolve_min"])) * rng.random()
         concede_thresh = float(p["resolve_slope"]) * resolve + rng.gauss(0.0, 0.04)
-        challenger_concedes = risk_q >= concede_thresh
+        adversary_concedes = risk_q >= concede_thresh
 
-        p_ruin = min(0.96, max(0.0, (0.95 * risk_q) if challenger_concedes else (1.30 * risk_q)))
+        p_ruin = min(0.96, max(0.0, (0.95 * risk_q) if adversary_concedes else (1.30 * risk_q)))
         if rng.random() < p_ruin:
             ruin_count += 1
             total_payoff += float(p["mutual_ruin_payoff"])
-        elif challenger_concedes:
+        elif adversary_concedes:
             concede_count += 1
             total_payoff += float(p["concede_payoff"])
         else:
@@ -588,7 +582,7 @@ def run_sd7_coupled_ooda(arm: str, tempo_ratio: int, seed: int) -> dict[str, Any
             slow_obs_w = w
             slow_ready_at = t + tempo_ratio - 1
 
-        # Fast actor mutates shared state before slow actor commits (except t==slow_ready_at concurrency)
+        # Fast actor mutates shared state before slow actor commits (including at t==slow_ready_at)
         if rng.random() < float(p["fast_mutate_prob"]):
             w = (w + 1 + rng.randrange(3)) % n_sectors
         if rng.random() < float(p["env_drift_prob"]):

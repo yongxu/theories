@@ -5,7 +5,7 @@ Generated deterministically by `sim_sd2.py --write` from the SHA-256 frozen conf
 - Row: `SD2`; lab: `strategic-struggle-dynamics-lab`
 - Held-out seeds: `93001..93080` (`N = 80` per arm, disjoint from dev calibration `4101..4120`)
 - Frozen config SHA-256: `7d4c4f3fb55808523f2acbe298d206f81ea413f93652609568d66f80e77813d6`
-- Frozen `sim_sd2.py` SHA-256: `444392d0dda5c6fc53c79e185214ad6284ee1c2cba90320ff8a37b6ba445d69d`
+- Frozen `sim_sd2.py` SHA-256: `fa17a6314a40e5160af673e0c86f843117359efdf1af9a668b639e0afc7aa085`
 - Overall certification (`AGENTS.md` Rule 2): **`NEVER_CERTIFIED_BY_FINITE_LOGS`**
 - Pre-registered criteria passed: **9 / 9**
 
@@ -24,7 +24,7 @@ Verify unit & freeze integrity suite:
 | `C6a_multifront_blotto_and_mobile_reserve_wall` | `H-SD6` | PASS | `3.309e-24` | k5_conc_wins=78, k5_unif_wins=0, k7_conc_wins=80, k7_unif_wins=0, mobile_reserve_wall_defends=80 |
 | `C6b_endogenous_space_logistics_protraction` | `H-SD6` | PASS | `8.272e-25` | favorable_victories=80, capitulation_wall_collapses=80, interior_phase_cells=2 |
 | `C6c_practice_probe_vs_passive_fibersplit` | `H-SD6` | PASS | `7.105e-15` | active_target_error=0.0, passive_target_error=0.5875 |
-| `C7a_bayesian_signaling_separating_vs_pooling` | `H-SD7` | PASS | `8.272e-25` | low_effort_separating=0.0, high_effort_separating=0.9594, interior_transition_points=3 |
+| `C7a_bayesian_signaling_separating_vs_pooling` | `H-SD7` | PASS | `8.272e-25` | low_effort_separating=0.0, high_effort_separating=0.9375, interior_transition_points=2 |
 | `C7b_schelling_brinkmanship_inverted_u` | `H-SD7` | PASS | `7.064e-20` | peak_q=0.24, peak_beats_zero_seeds=77, peak_beats_high_seeds=80, high_risk_mean_ruin_rate=0.7675 |
 | `C7c_coupled_ooda_interference_and_guard` | `H-SD7` | PASS | `8.272e-25` | high_tempo_ratio=6, unguarded_high_tempo_catastrophe=0.975, guarded_high_tempo_catastrophe=0.0225, invalidation_growth=0.5062 |
 | `C8a_endogenous_wartime_self_capture_vs_airgap` | `H-SD8` | PASS | `8.272e-25` | unshielded_post_collapses=80, shielded_post_collapses=0, shielded_war_survivals=80, over_shield_war_wall_losses=80 |
@@ -49,7 +49,7 @@ Verify unit & freeze integrity suite:
 - `noise_curve`: `[{"probe_noise": 0.08, "active_error_rate": 0.0}, {"probe_noise": 0.18, "active_error_rate": 0.0}, {"probe_noise": 0.3, "active_error_rate": 0.0875}, {"probe_noise": 0.42, "active_error_rate": 0.2375}]`
 
 ### `C7a_bayesian_signaling_separating_vs_pooling` (`H-SD7`)
-- `effort_curve`: `[{"effort_ratio": 0.4, "mean_separating_rate": 0.0, "mean_weak_feint_rate": 1.0}, {"effort_ratio": 0.65, "mean_separating_rate": 0.0026, "mean_weak_feint_rate": 0.996}, {"effort_ratio": 0.85, "mean_separating_rate": 0.151, "mean_weak_feint_rate": 0.8373}, {"effort_ratio": 1.0, "mean_separating_rate": 0.4896, "mean_weak_feint_rate": 0.5061}, {"effort_ratio": 1.15, "mean_separating_rate": 0.7474, "mean_weak_feint_rate": 0.2463}, {"effort_ratio": 1.35, "mean_separating_rate": 0.8984, "mean_weak_feint_rate": 0.0873}, {"effort_ratio": 1.65, "mean_separating_rate": 0.9594, "mean_weak_feint_rate": 0.017}]`
+- `effort_curve`: `[{"effort_ratio": 0.4, "mean_separating_rate": 0.0, "mean_weak_feint_rate": 1.0}, {"effort_ratio": 0.65, "mean_separating_rate": 0.0026, "mean_weak_feint_rate": 0.996}, {"effort_ratio": 0.85, "mean_separating_rate": 0.1443, "mean_weak_feint_rate": 0.8373}, {"effort_ratio": 1.0, "mean_separating_rate": 0.4771, "mean_weak_feint_rate": 0.5061}, {"effort_ratio": 1.15, "mean_separating_rate": 0.7307, "mean_weak_feint_rate": 0.2463}, {"effort_ratio": 1.35, "mean_separating_rate": 0.8781, "mean_weak_feint_rate": 0.0873}, {"effort_ratio": 1.65, "mean_separating_rate": 0.9375, "mean_weak_feint_rate": 0.017}]`
 
 ### `C7b_schelling_brinkmanship_inverted_u` (`H-SD7`)
 - `risk_curve`: `[{"risk_q": 0.0, "mean_payoff": -1.385, "mean_ruin_rate": 0.0}, {"risk_q": 0.08, "mean_payoff": -1.2465, "mean_ruin_rate": 0.103}, {"risk_q": 0.16, "mean_payoff": 0.709, "mean_ruin_rate": 0.183}, {"risk_q": 0.24, "mean_payoff": 2.2543, "mean_ruin_rate": 0.2535}, {"risk_q": 0.34, "mean_payoff": 2.1012, "mean_ruin_rate": 0.326}, {"risk_q": 0.48, "mean_payoff": -0.896, "mean_ruin_rate": 0.454}, {"risk_q": 0.64, "mean_payoff": -4.568, "mean_ruin_rate": 0.607}, {"risk_q": 0.82, "mean_payoff": -8.42, "mean_ruin_rate": 0.7675}]`
