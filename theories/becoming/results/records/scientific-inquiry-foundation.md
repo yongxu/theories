@@ -18,6 +18,9 @@
 6. Timely response: pre-deadline exchange order joins the fallible bound under common all-initial-state and prefix-mechanism conditions; timely routes are not sufficient control, and no physical duration or causal identification is supplied. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md#16-a-distinction-must-arrive-before-the-answer-that-uses-it)
 7. Scientific standing: completed causal-access bounds inform an assessment separating truth, evidential strength and operative correction; science is not defined by accepting this theory, and representing all outcomes is not confirmation. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-CONDITIONS.md#17-stronger-foundations-and-the-assessment-of-scientific-standing)
 8. Formal side of the demarcation comparison: every reading is what a finite record can refute met with a remainder none can, and a practice keeping a favoured verdict, never refuted by the record, exists exactly where no finite record refutes the verdict; the form alone does not decide standing. [study](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/205.md#205-what-a-finite-stretch-verifies-and-what-none-can-refute-o1)
+9. Layered necessity synthesis & rival adjudication (Dec 2026 SIF1): integrates UnificationFrontiers.RelationalNecessity, ActiveInquiryLoop, CausalAbstraction, ObservationalFidelity, and EvaluativeLegitimacy; narrows strict whole-number balance, finite lists, global Nat clocks, and Prop activity to Tier 2 choices while substantiating Tier 1 cross-representation relational necessities. [study](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md)
+10. Blinded demarcation evaluation (Dec 2026 SIF1): operationalized the six declared demarcation questions across 13 blinded dossiers with cold-start claude-opus-5-5-high and gemini-4-neon-high raters (5/5 pre-registered hypotheses passed, Fisher p = 0.0021645, kappa = 1.0, anonymized D13 self-application boundary_legitimate_nonstandard, NEVER_CERTIFIED_BY_FINITE_LOGS). [study](../../../../experiments/scientific-inquiry-demarcation-lab/RESULTS.md)
+11. Timed-response & calibration pairing lab (Dec 2026 SIF1): paired target-sensor co-shift probe trial (N = 80) and real-clock SQLite 3-stage command-deadline trial (N = 64, D = 18.0 ms) confirmed 8/8 pre-registered criteria with all 4 walls triggered under live VilleEProcess auditing (NEVER_CERTIFIED_BY_FINITE_LOGS). [study](../../../../experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md)
 
 <a id="conditions--条件"></a>
 ## Conditions
@@ -55,7 +58,7 @@ Canonical source: [SCIENTIFIC-PHILOSOPHY.md](../../history/SCIENTIFIC-PHILOSOPHY
 <a id="next--下一步"></a>
 ## Next
 
-Use the declared questions to compare a warranted scientific claim, a carefully investigated failure and systematic insulation from adverse evidence, testing the demarcation assessment; separately, pair actual initial evidence with commands for the timed bound.
+Both October 2026 operational items (the declared demarcation comparison and timed-calibration pairing) are now executed and recorded in scientific-inquiry-demarcation-and-timed-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS, alongside the Tier 1/Tier 2 partial-necessity adjudication; remaining external obligations are independent blind evaluation by human scientists/philosophers of science and real wet-lab metrological correspondence.
 
 <details><summary>Correspondence, dependencies, sources and history</summary>
 
@@ -84,6 +87,9 @@ Map independent scientific achievements to the shared spine’s discrimination, 
 - **interpretive**: [timely-response-necessity](timely-response-necessity.md). The proved timed bound supplies the concrete command task; actual correspondence and full-core necessity remain separate.
 - related, not a proved adapter: [multivalued-joining-common-structure](multivalued-joining-common-structure.md). Reuse the common-structure result for one joining law without assuming that all scientific explanations undertake its question scope.
 - related, not a proved adapter: [what-a-finite-stretch-verifies](what-a-finite-stretch-verifies.md). The formal side of the comparison of a warranted claim, an investigated failure and systematic insulation.
+- related, not a proved adapter: [scientific-inquiry-demarcation-and-timed-assessment](scientific-inquiry-demarcation-and-timed-assessment.md). Scoped assessment executing the §17.2 demarcation comparison, §16 timed-calibration lab, and December 2026 layered necessity adjudication.
+
+**Used by:** [scientific-inquiry-demarcation-and-timed-assessment](scientific-inquiry-demarcation-and-timed-assessment.md) (interpretive)
 
 <a id="sources--来源"></a>
 ### Sources
@@ -102,6 +108,10 @@ Map independent scientific achievements to the shared spine’s discrimination, 
 | review | [SCIENTIFIC-INQUIRY-TIMING-REVIEW.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-TIMING-REVIEW.json) | — |
 | review | [SCIENTIFIC-INQUIRY-DEMARCATION-REVIEW.json](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/SCIENTIFIC-INQUIRY-DEMARCATION-REVIEW.json) | — |
 | integration | [BECOMING-RENEWAL-READING.md](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/README.md) (generated mirror); its history names sections [112](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/112.zh.md) (Chinese), [205](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/205.md), [221](../../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/mirror/BECOMING-RENEWAL-READING/221.md) | — |
+| integration | [SCIENTIFIC-INQUIRY-FOUNDATION.md](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.md) | — |
+| integration | [SCIENTIFIC-INQUIRY-FOUNDATION.zh.md](../../topics/SCIENTIFIC-INQUIRY-FOUNDATION.zh.md) | — |
+| integration | [RESULTS.md](../../../../experiments/scientific-inquiry-demarcation-lab/RESULTS.md) | — |
+| integration | [RESULTS.md](../../../../experiments/scientific-inquiry-timed-calibration-lab/RESULTS.md) | — |
 
 Aliases: —
 
@@ -123,6 +133,7 @@ Aliases: —
 - 18 October 2026, the N6 reading pass (board item N6, proposed to Ren and not landed; the vocabulary adopted in section 7 of the naming study): prose read by sense, no statement changed. This record's live fields are read in the adopted words; its id is unchanged. Changed by the pass, in docstrings or prose only: FallibleInquiry.lean. The claim is unchanged.
 - 19 October 2026, O1: progress entry for the formal side of the demarcation comparison (record what-a-finite-stretch-verifies, study section 205). The target, its status and its next step are unchanged: the comparison on actual inquiries remains.
 - 20 October 2026, R30 (one notion, one name: names that stated a meaning the statement does not have, or collided, renamed by one table, development/r30-names/RENAME-TABLE.json): Re-pointed after reading the change: BECOMING-RENEWAL-READING.md, section 221 added; the links of earlier sections to the renamed modules' files follow the table, their text unchanged. The claim is unchanged.
+- 2026-12-08 (SIF1): Integrated December 2026 formal necessity results (RelationalNecessity, ActiveInquiryLoop, CausalAbstraction, ObservationalFidelity, EvaluativeLegitimacy) into a Tier 1/Tier 2 partial-necessity adjudication, and executed both October 2026 next_delta operational tasks (13-dossier cross-model blind demarcation trial and N=80/N=64 timed-calibration lab) recorded in scientific-inquiry-demarcation-and-timed-assessment; target stays open awaiting external human disciplinary review and wet-lab metrological validation.
 - 3 rebinding entries (2026-10-14 to 2026-10-20): receipts re-pointed or sources rehashed after reading their changes, with the claim unchanged. Each is kept in the [record](scientific-inquiry-foundation.json).
 
 <a id="earlier-text--早期文本"></a>
@@ -133,4 +144,4 @@ Aliases: —
 
 </details>
 
-Documentary review UTC: `2026-10-13T22:05:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
+Documentary review UTC: `2026-12-08T11:05:00+00:00`. Hashes in the record bind the reviewed sources; the checker does not audit transitive Lean imports or establish premise warrant, and this page is not a proof receipt.
