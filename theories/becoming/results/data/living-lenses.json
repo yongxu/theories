@@ -315,6 +315,10 @@
           "Alignment Foundation"
         ],
         [
+          "topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md",
+          "Strategic Struggle & Game Dynamics"
+        ],
+        [
           "../../papers/alignment-limits-and-co-alignment/README.md",
           "Paper 22 (AL1/AL2)"
         ],
@@ -3580,7 +3584,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 12,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4071,7 +4075,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4095,7 +4099,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 1,
-      "file_count": 7,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4155,7 +4159,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",

@@ -53,7 +53,7 @@ Every top-level lens earns its seat via four non-negotiable cards (**Irreducible
 - **2. Irreducible Carrier:** Write-provenance DAGs & `AirGapCut`, eval-aware `δ`-leakage bounds, `QTree` / nonlinear evasion probes, `OPEN_LOCUS` tri-valued governance, and serialized multi-agent substrate gates.
 - **3. Verified Spine Pillar Coverage (static imports):** `P1:13, P2:13, P3:12, P4:10` (`AlignmentDeepFrontiers`, `AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure` (+7 more; **15** total))
 - **4. Divergence & Failure Walls:** Real open-weight GPU trials (`EX3`/`EX5` in `TESTS.md`) broke linear subspace ablation via non-linear semantic deception, and 10-step lag / 96% probe aliasing broke `WE1-PNG` guards `30/30` times.
-- **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
+- **Entry Points:** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Strategic Struggle & Game Dynamics](topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
 ### Individuation, Living Recurrence & Genesis of Concern (`L-life-mind` · `21` domains: `12` 0-ax / `9` Mathlib)
 

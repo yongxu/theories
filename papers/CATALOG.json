@@ -516,6 +516,23 @@
     {
       "id": "paper32",
       "series_number": 32,
+      "title": "Unclaimed Physics Frontiers Wave 3: Interacting Many-Body QNEC, Gauge Confinement Edge Modes, 4D Causal-Set Obstructions, B03/BMS Formalization, and SI-Unit Quantum Gravity Reach (PF3)",
+      "language": "en+zh",
+      "row": "PF3",
+      "status": "on_main",
+      "directory": "papers/unclaimed-physics-frontiers-wave3",
+      "manuscripts": [
+        "papers/unclaimed-physics-frontiers-wave3/paper-en.md",
+        "papers/unclaimed-physics-frontiers-wave3/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/unclaimed-physics-frontiers-wave3/citations.json",
+      "verifier": "papers/unclaimed-physics-frontiers-wave3/verify_citations.py",
+      "notes": "PF3 bilingual frontier synthesis across all four empirical and formal tracks: (i) PGA4 Track 1 interacting many-body C99 DMRG/TEBD2/Krylov ED across XXZ (L=32,64 Bethe spinon null-ray QNEC), chaotic Mixed-Field Ising vs TFIM, Schwinger U(1) confinement, and 2+1D Z2 gauge center edge-mode split (5 SUPPORTED / 2 DEFEATED verbatim), (ii) PGA4 Track 2A 4D BDG unconstrained poset MCMC & trans-dimensional transition (0 SUPPORTED / 6 DEFEATED verbatim), (iii) Track 2B Lean 4 extensions in DiscreteCausalSpacetime (0-ax P_2D_6 FiberSplit & KR Boltzmann suppression) and LorentzianSpacetimeGravity (B03 Poisson sprinkling concentration peel + infinite-dim l1 BMS supertranslation QRF bridge), and (iv) PGA4 Track 3 exact CODATA SI-unit predictions across BMV, atom interferometers, BBH horizon echoes, GRB LIV, and analogue quantum simulators (5 SUPPORTED / 4 DEFEATED verbatim)."
+    },
+    {
+      "id": "paper33",
+      "series_number": 33,
       "title": "Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls",
       "language": "en+zh",
       "row": "PP8",
@@ -528,11 +545,11 @@
       "manifest_kind": "citations_json_script",
       "manifest": "papers/emergent-spacetime-and-gravity-window/citations.json",
       "verifier": "papers/emergent-spacetime-and-gravity-window/verify_citations.py",
-      "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 5 post-PGS1 folded gravity/spacetime packages on main (DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, LorentzianSpacetimeGravity Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib; 534 authored theorems / 1,076 declarations) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
+      "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 5 post-PGS1 folded gravity/spacetime packages on main (DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, LorentzianSpacetimeGravity Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib; 606 authored theorems / 1,200 declarations) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
     },
     {
-      "id": "paper33",
-      "series_number": 33,
+      "id": "paper34",
+      "series_number": 34,
       "title": "Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language",
       "language": "en+zh",
       "row": "PP8",
@@ -548,8 +565,8 @@
       "notes": "PP8 Companion Paper B: machine-checked cross-domain synthesis across 8 main receipts (Becoming 0-ax core, DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib, DaoliGrammar 0-ax, AlignmentFrontiers 0-ax/Mathlib, HarmonyAesthetics Mathlib) plus live tools/daoli.py CLI and semantic-compiler witness outputs."
     },
     {
-      "id": "paper34",
-      "series_number": 34,
+      "id": "paper35",
+      "series_number": 35,
       "title": "Dynamic Cut Reconfiguration and Five Full-Picture Frontiers: Moving Cuts, Coupled Co-Reconfiguration, Metabolic Historicity, Spatial Damping, Adversarial Coercion, and Empirical Seam Discovery (UF2)",
       "language": "en+zh",
       "row": "UF2",

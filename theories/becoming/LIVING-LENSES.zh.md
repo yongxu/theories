@@ -53,7 +53,7 @@
 - **② 不可约载体独见：** 写回因果图与 `AirGapCut`、评估感知泄漏上界、非线性规避探针、`OPEN_LOCUS` 三值监督与多主体共享底座序列化闸门。
 - **③ 实扫所映母柱（静态 `import` 计数）：** `P1:13, P2:13, P3:12, P4:10`（覆盖域：`AlignmentDeepFrontiers`, `AlignmentFrontiers`, `AlignmentLimits`, `AlignmentReals`, `AttentionCommonsFraming`, `BatchCoordination`, `CoAlignmentGrandUnification`, `CryptoClosure` 等共 **15** 域）
 - **④ 相分与失败墙：** 开源大模型真实 GPU 试验（`EX3`/`EX5`）以非线性语义欺骗击穿了线性子空间消融；10 步滞后与 96% 探针混叠各自以 `30/30` 击穿 `WE1-PNG` 护轨（`TESTS.md`）。
-- **直接入口：** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
+- **直接入口：** [Alignment Foundation](ALIGNMENT-FOUNDATION.md) · [Strategic Struggle & Game Dynamics](topics/STRATEGIC-STRUGGLE-AND-GAME-DYNAMICS.md) · [Paper 22 (AL1/AL2)](../../papers/alignment-limits-and-co-alignment/README.md) · [GPU Resident Guard](../../experiments/live-gpu-resident-guard/README.md)
 
 ### 个体化、活系统与立心发生（`L-life-mind` · `21` 域：`12` 零公理 / `9` Mathlib）
 
