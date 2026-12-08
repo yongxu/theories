@@ -1,275 +1,142 @@
-// 《对角篇》—— Becoming.Kernel.Diagonal 全十八律（纯古典文，跨宇宙多态，daoli-goal 独立校验，双核零公理导出）
+// 《对角篇》—— Becoming.Kernel.Diagonal 全十八律（compress-v2 古典文，daoli-goal 独立校验，双核零公理导出）
 序。
-// 0. 核底构造与极简引理（Exists / Dec / Le / natEq / Bool）
-型 Exists.{u} (α 为 Sort u) (P 为 由 α 至 命) 为 命 曰
-  mk (w 为 α) (h 为 P w)。
-型 Dec (p 为 命) 为 型 曰
-  isFalse (h 为 非 p)、 isTrue (h 为 p)。
-型 Le (n 为 数) 为 由 数 至 命 曰
-  refl 为 Le n n、 step (m 为 数) (h 为 Le n m) 为 Le n (继 m)。
+// 0. 核底构造与引理
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 Dec (p:命):型 曰 isFalse (h:~p)、 isTrue (h:p)。
+型 Le (n:数):数→命 曰 refl:Le n n、 step (m:数) (h:Le n m):Le n (继 m)。
 
-律 exfalso_thm (P 为 命) (h 为 悖) 为 P 证
-  确 (悖之归 (函 (_ 为 悖) => P) h)。
-律 eq_subst.{u} (A 为 Type u) (P 为 由 A 至 命) (x 为 A) (y 为 A) (hEq 为 x 同于 y) (hx 为 P x) 为 P y 证
-  确 (@同之归.{succ u, 0} A x (函 (z 为 A) (_ 为 x 同于 z) => P z) hx y hEq)。
-律 eq_symm.{u} (A 为 Type u) (x 为 A) (y 为 A) (hEq 为 x 同于 y) 为 y 同于 x 证
-  确 (eq_subst.{u} A (函 (z 为 A) => z 同于 x) x y hEq (@自同.{succ u} A x))。
-律 eq_trans.{u} (A 为 Type u) (x 为 A) (y 为 A) (z 为 A) (h1 为 x 同于 y) (h2 为 y 同于 z) 为 x 同于 z 证
-  确 (eq_subst.{u} A (函 (w 为 A) => x 同于 w) y z h2 h1)。
-律 congrSucc (a 为 数) (b 为 数) (h 为 a 同于 b) 为 继 a 同于 继 b 证
-  确 (eq_subst.{0} 数 (函 (z 为 数) => 继 a 同于 继 z) a b h (@自同.{1} 数 (继 a)))。
-律 dadd_zero (n 为 数) 为 加 n 零 同于 n 证
-  确 (数之归 (函 (k 为 数) => 加 k 零 同于 k) (@自同.{1} 数 零) (函 (k 为 数) (ih 为 加 k 零 同于 k) => congrSucc (加 k 零) k ih) n)。
-律 dadd_succ (n 为 数) (m 为 数) 为 加 n (继 m) 同于 继 (加 n m) 证
-  确 (数之归 (函 (k 为 数) => 加 k (继 m) 同于 继 (加 k m)) (@自同.{1} 数 (继 m)) (函 (k 为 数) (ih 为 加 k (继 m) 同于 继 (加 k m)) => congrSucc (加 k (继 m)) (继 (加 k m)) ih) n)。
-律 fstP (A 为 命) (B 为 命) (h 为 并 A B) 为 A 证
-  确 (并之归 A B (函 (_ 为 并 A B) => A) (函 (a 为 A) (_ 为 B) => a) h)。
-律 sndP (A 为 命) (B 为 命) (h 为 并 A B) 为 B 证
-  确 (并之归 A B (函 (_ 为 并 A B) => B) (函 (_ 为 A) (b 为 B) => b) h)。
-律 ex_elim.{u} (α 为 Sort u) (P 为 由 α 至 命) (G 为 命) (hEx 为 Exists.{u} α P) (k 为 凡 (w 为 α)，P w 即 G) 为 G 证
-  确 (Exists.rec.{u} α P (函 (_ 为 Exists.{u} α P) => G) k hEx)。
-律 iff_refl (P 为 命) 为 (P ↔ P) 证
-  确 (@并证 (P 即 P) (P 即 P) (函 (h 为 P) => h) (函 (h 为 P) => h))。
+律 exfalso_thm (P:命) (h:悖):P 证 反 h。
+域.{u} {A:Type u} 曰 {
+  律 eq_subst (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+  律 eq_symm {x y:A} (q:x=y):y=x 证 确 (eq_subst (函 z=>z=x) q (自同 x))。
+  律 eq_trans {x y z:A} (h1:x=y) (h2:y=z):x=z 证 确 (eq_subst (函 w=>x=w) h2 h1)。
+}
+律 congrSucc {a b:数} (h:a=b):继 a=继 b 证 确 (eq_subst (函 z=>继 a=继 z) h (自同 (继 a)))。
+律 dadd_zero (n:数):加 n 零=n 证 归 n、自反、确 (congrSucc ih)。
+律 dadd_succ (n m:数):加 n (继 m)=继 (加 n m) 证 归 n、自反、确 (congrSucc ih)。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists P) (k:∀ w:α,P w→G):G 证 拆 e 曰 ⟨w,h⟩、确 (k w h)。
+律 iff_refl (P:命):P↔P 证 确 ⟨函 h=>h,函 h=>h⟩。
 
-定 pred (n 为 数) 为 数 曰
-  数之归 (函 (_ 为 数) => 数) 零 (函 (k 为 数) (_ 为 数) => k) n。
-定 isZero (n 为 数) 为 命 曰
-  数之归 (函 (_ 为 数) => 命) 固 (函 (_ 为 数) (_ 为 命) => 悖) n。
-定 isTrueB (b 为 然否) 为 命 曰
-  然否之归 (函 (_ 为 然否) => 命) 悖 固 b。
-律 bool_false_ne_true (h 为 否 同于 然) 为 悖 证
-  确 (eq_subst.{0} 然否 isTrueB 然 否 (eq_symm.{0} 然否 否 然 h) 固然)。
-律 bool_ne_true_to_false (b 为 然否) (h 为 非 (b 同于 然)) 为 b 同于 否 证
-  确 (然否之归 (函 (z 为 然否) => 非 (z 同于 然) 即 z 同于 否)
-    (函 _ => @自同.{1} 然否 否)
-    (函 hEq => exfalso_thm (然 同于 否) (hEq (@自同.{1} 然否 然)))
-    b h)。
-律 le_of_succ_le (n 为 数) (m 为 数) (h 为 Le (继 n) m) 为 Le n m 证
-  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n k) (Le.step n n (Le.refl n)) (函 (k 为 数) (_ 为 Le (继 n) k) (ih 为 Le n k) => Le.step n k ih) m h)。
-律 le_pred (n 为 数) (m 为 数) (h 为 Le (继 n) (继 m)) 为 Le n m 证
-  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => Le n (pred k))
-    (Le.refl n) (函 (k 为 数) (hk 为 Le (继 n) k) (_ 为 Le n (pred k)) => le_of_succ_le n k hk)
-    (继 m) h)。
-律 le_succ_ne_zero (n 为 数) (h 为 Le (继 n) 零) 为 悖 证
-  确 (Le.rec (继 n) (函 (k 为 数) (_ 为 Le (继 n) k) => isZero k 即 悖)
-    (函 hz => hz) (函 (k 为 数) (_ 为 Le (继 n) k) (_ 为 isZero k 即 悖) (hz 为 isZero (继 k)) => hz)
-    零 h 固然)。
+定 pred (n:数):数 曰 数之归 (函 (_:数)=>数) 零 (函 (k _:数)=>k) n。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 isTrueB (b:然否):命 曰 然否之归 (函 (_:然否)=>命) 悖 固 b。
+律 bool_false_ne_true (h:否=然):悖 证 确 (eq_subst isTrueB (eq_symm h) 固然)。
+律 bool_ne_true_to_false (b:然否):~(b=然)→b=否 证 归 b、入 _、自反、入 h、反 (h (自同 然))。
+律 le_of_succ_le {n m:数} (h:Le (继 n) m):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n k) (Le.step n n (Le.refl n)) (函 k _ ih=>Le.step n k ih) m h)。
+律 le_pred {n m:数} (h:Le (继 n) (继 m)):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n (pred k)) (Le.refl n) (函 k hk _=>le_of_succ_le hk) (继 m) h)。
+律 le_succ_ne_zero (n:数) (h:Le (继 n) 零):悖 证
+  确 (Le.rec (继 n) (函 k _=>isZero k→悖) (函 hz=>hz) (函 k _ _ hz=>hz) 零 h 固然)。
 
-定 condBool (b 为 然否) (t 为 然否) (e 为 然否) 为 然否 曰
-  然否之归 (函 (_ 为 然否) => 然否) e t b。
-定 natEq (a 为 数) (b 为 数) 为 然否 曰
-  数之归 (函 (_ 为 数) => 由 数 至 然否)
-    (函 (y 为 数) => 数之归 (函 (_ 为 数) => 然否) 然 (函 (_ 为 数) (_ 为 然否) => 否) y)
-    (函 (_ 为 数) (ih 为 由 数 至 然否) (y 为 数) =>
-      数之归 (函 (_ 为 数) => 然否) 否 (函 (y' 为 数) (_ 为 然否) => ih y') y)
-    a b。
-律 natEq_refl (n 为 数) 为 natEq n n 同于 然 证
-  确 (数之归 (函 (k 为 数) => natEq k k 同于 然) (@自同.{1} 然否 然)
-    (函 (k 为 数) (ih 为 natEq k k 同于 然) => ih) n)。
-律 natEq_eq (a 为 数) (b 为 数) (h 为 natEq a b 同于 然) 为 a 同于 b 证
-  确 (数之归 (函 (x 为 数) => 凡 (y 为 数)，natEq x y 同于 然 即 x 同于 y)
-    (函 (y 为 数) => 数之归 (函 (z 为 数) => natEq 零 z 同于 然 即 零 同于 z)
-      (函 _ => @自同.{1} 数 零)
-      (函 (z' 为 数) (_ 为 natEq 零 z' 同于 然 即 零 同于 z') (hf 为 否 同于 然) => exfalso_thm (零 同于 继 z') (bool_false_ne_true hf))
-      y)
-    (函 (x' 为 数) (ih 为 凡 (y 为 数)，natEq x' y 同于 然 即 x' 同于 y) (y 为 数) =>
-      数之归 (函 (z 为 数) => natEq (继 x') z 同于 然 即 继 x' 同于 z)
-        (函 (hf 为 否 同于 然) => exfalso_thm (继 x' 同于 零) (bool_false_ne_true hf))
-        (函 (z' 为 数) (_ 为 natEq (继 x') z' 同于 然 即 继 x' 同于 z') (hxy 为 natEq x' z' 同于 然) =>
-          congrSucc x' z' (ih z' hxy))
-        y)
-    a b h)。
-律 natEq_false_of_ne (a 为 数) (b 为 数) (h 为 非 (a 同于 b)) 为 natEq a b 同于 否 证
-  确 (bool_ne_true_to_false (natEq a b) (函 ht => h (natEq_eq a b ht)))。
-律 natEq_ne_of_lt (m 为 数) (a 为 数) (h 为 Le (继 m) a) 为 natEq a m 同于 否 证
-  确 (数之归 (函 (k 为 数) => 凡 (x 为 数)，Le (继 k) x 即 natEq x k 同于 否)
-    (函 (x 为 数) => 数之归 (函 (z 为 数) => Le (继 零) z 即 natEq z 零 同于 否)
-      (函 h0 => exfalso_thm (natEq 零 零 同于 否) (le_succ_ne_zero 零 h0))
-      (函 (z' 为 数) (_ 为 Le (继 零) z' 即 natEq z' 零 同于 否) (_ 为 Le (继 零) (继 z')) => @自同.{1} 然否 否)
-      x)
-    (函 (k' 为 数) (ih 为 凡 (x 为 数)，Le (继 k') x 即 natEq x k' 同于 否) (x 为 数) =>
-      数之归 (函 (z 为 数) => Le (继 (继 k')) z 即 natEq z (继 k') 同于 否)
-        (函 h0 => exfalso_thm (natEq 零 (继 k') 同于 否) (le_succ_ne_zero (继 k') h0))
-        (函 (z' 为 数) (_ 为 Le (继 (继 k')) z' 即 natEq z' (继 k') 同于 否) (hSz 为 Le (继 (继 k')) (继 z')) => ih z' (le_pred (继 k') z' hSz))
-        x)
-    m a h)。
-定 decEqNat (a 为 数) (b 为 数) 为 Dec (a 同于 b) 曰
-  数之归 (函 (x 为 数) => 凡 (y 为 数)，Dec (x 同于 y))
-    (函 (y 为 数) => 数之归 (函 (z 为 数) => Dec (零 同于 z))
-      (Dec.isTrue (零 同于 零) (@自同.{1} 数 零))
-      (函 (z' 为 数) (_ 为 Dec (零 同于 z')) => Dec.isFalse (零 同于 继 z') (函 (h 为 零 同于 继 z') => @同之归.{1, 0} 数 零 (函 (w 为 数) (_ 为 零 同于 w) => isZero w) 固然 (继 z') h))
-      y)
-    (函 (x' 为 数) (ih 为 凡 (y 为 数)，Dec (x' 同于 y)) (y 为 数) =>
-      数之归 (函 (z 为 数) => Dec (继 x' 同于 z))
-        (Dec.isFalse (继 x' 同于 零) (函 (h 为 继 x' 同于 零) => @同之归.{1, 0} 数 (继 x') (函 (w 为 数) (_ 为 继 x' 同于 w) => 数之归 (函 (_ 为 数) => 命) 悖 (函 (_ 为 数) (_ 为 命) => 固) w) 固然 零 h))
-        (函 (z' 为 数) (_ 为 Dec (继 x' 同于 z')) =>
-          Dec.rec.{1} (x' 同于 z') (函 (_ 为 Dec (x' 同于 z')) => Dec (继 x' 同于 继 z'))
-            (函 (hne 为 非 (x' 同于 z')) => Dec.isFalse (继 x' 同于 继 z') (函 (h 为 继 x' 同于 继 z') => hne (@同之归.{1, 0} 数 (继 x') (函 (w 为 数) (_ 为 继 x' 同于 w) => x' 同于 pred w) (@自同.{1} 数 x') (继 z') h)))
-            (函 (heq 为 x' 同于 z') => Dec.isTrue (继 x' 同于 继 z') (@同之归.{1, 0} 数 x' (函 (w 为 数) (_ 为 x' 同于 w) => 继 x' 同于 继 w) (@自同.{1} 数 (继 x')) z' heq))
-            (ih z'))
-        y)
-    a b。
+定 condBool (b t e:然否):然否 曰 然否之归 (函 (_:然否)=>然否) e t b。
+定 natEq (a b:数):然否 曰
+  数之归 (函 (_:数)=>数→然否) (函 (y:数)=>数之归 (函 (_:数)=>然否) 然 (函 (_:数) (_:然否)=>否) y)
+    (函 (_:数) (ih:数→然否) (y:数)=>数之归 (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+律 natEq_refl (n:数):natEq n n=然 证 归 n、自反、确 ih。
+律 natEq_eq (a b:数) (h:natEq a b=然):a=b 证
+  确 (数之归 (函 x=>∀ y:数,natEq x y=然→x=y)
+    (函 y=>数之归 (函 z=>natEq 零 z=然→零=z) (函 _=>自同 零) (函 z' _ hf=>exfalso_thm _ (bool_false_ne_true hf)) y)
+    (函 x' ih y=>数之归 (函 z=>natEq (继 x') z=然→继 x'=z)
+      (函 hf=>exfalso_thm _ (bool_false_ne_true hf)) (函 z' _ hxy=>congrSucc (ih z' hxy)) y) a b h)。
+律 natEq_false_of_ne (a b:数) (h:~(a=b)):natEq a b=否 证 确 (bool_ne_true_to_false (natEq a b) (函 ht=>h (natEq_eq a b ht)))。
+律 natEq_ne_of_lt (m a:数) (h:Le (继 m) a):natEq a m=否 证
+  确 (数之归 (函 k=>∀ x:数,Le (继 k) x→natEq x k=否)
+    (函 x=>数之归 (函 z=>Le (继 零) z→natEq z 零=否) (函 h0=>exfalso_thm _ (le_succ_ne_zero 零 h0)) (函 _ _ _=>自同 否) x)
+    (函 k' ih x=>数之归 (函 z=>Le (继 (继 k')) z→natEq z (继 k')=否)
+      (函 h0=>exfalso_thm _ (le_succ_ne_zero (继 k') h0)) (函 z' _ hSz=>ih z' (le_pred hSz)) x) m a h)。
+定 decEqNat (a b:数):Dec (a=b) 曰
+  数之归 (函 (x:数)=>∀ y:数,Dec (x=y))
+    (函 (y:数)=>数之归 (函 (z:数)=>Dec (零=z)) (Dec.isTrue (零=零) (自同 零))
+      (函 (z':数) (_:Dec (零=z'))=>Dec.isFalse (零=继 z') (函 (h:零=继 z')=>@同之归.{1,0} 数 零 (函 (w:数) (_:零=w)=>isZero w) 固然 (继 z') h)) y)
+    (函 (x':数) (ih:∀ y:数,Dec (x'=y)) (y:数)=>数之归 (函 (z:数)=>Dec (继 x'=z))
+      (Dec.isFalse (继 x'=零) (函 (h:继 x'=零)=>@同之归.{1,0} 数 (继 x') (函 (w:数) (_:继 x'=w)=>数之归 (函 (_:数)=>命) 悖 (函 (_:数) (_:命)=>固) w) 固然 零 h))
+      (函 (z':数) (_:Dec (继 x'=z'))=>Dec.rec.{1} (x'=z') (函 (_:Dec (x'=z'))=>Dec (继 x'=继 z'))
+        (函 (hne:~(x'=z'))=>Dec.isFalse (继 x'=继 z') (函 (h:继 x'=继 z')=>hne (@同之归.{1,0} 数 (继 x') (函 (w:数) (_:继 x'=w)=>x'=pred w) (自同 x') (继 z') h)))
+        (函 (heq:x'=z')=>Dec.isTrue (继 x'=继 z') (@同之归.{1,0} 数 x' (函 (w:数) (_:x'=w)=>继 x'=继 w) (自同 (继 x')) z' heq)) (ih z')) y) a b。
 
-// 1. Lawvere 对角隙 (Says / gap / Moves)
-定 Says.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (ψ 为 由 A 至 由 A 至 B) (g 为 由 A 至 B) 为 命 曰
-  Exists.{succ u} A (函 (a 为 A) => 凡 (x 为 A)，same (ψ a x) (g x))。
-定 gap.{u, v} (A 为 Type u) (B 为 Type v) (f 为 由 B 至 B) (ψ 为 由 A 至 由 A 至 B) (x 为 A) 为 B 曰
-  f (ψ x x)。
-定 Moves.{v} (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) 为 命 曰
-  凡 (b 为 B)，非 same b (f b)。
+// 1-4. Lawvere 对角隙 / 自指 / 完备性 / 开放展开
+域.{u,v} {A:Type u} {B:Type v} (same:B→B→命) 曰 {
+  定 Says (ψ:A→A→B) (g:A→B):命 曰 Exists (函 (a:A)=>∀ x:A,same (ψ a x) (g x))。
+  定 gap (f:B→B) (ψ:A→A→B) (x:A):B 曰 f (ψ x x)。
+  定 Moves (f:B→B):命 曰 ∀ b:B,~same b (f b)。
 
-// 律 1: gap_unsaid
-律 gap_unsaid.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (moves 为 Moves.{v} B same f) (ψ 为 由 A 至 由 A 至 B) 为
-    非 (Says.{u, v} A B same ψ (gap.{u, v} A B f ψ)) 证
-  入 hEx、施 (ex_elim.{succ u} _ _ _ hEx)、入 a h、确 (moves (ψ a a) (h a))。
+  // 律 1-3
+  律 gap_unsaid (f:B→B) (mv:Moves same f) (ψ:A→A→B):~Says same ψ (gap f ψ) 证
+    入 hEx、拆 hEx 曰 ⟨a,h⟩、确 (mv (ψ a a) (h a))。
+  律 fixed_of_complete (ψ:A→A→B) (all:∀ g:A→B,Says same ψ g) (f:B→B):Exists (函 (b:B)=>same b (f b)) 证
+    拆 (all (gap f ψ)) 曰 ⟨a,h⟩、确 ⟨ψ a a,h a⟩。
+  律 Says.congr (tr:∀ b b' b'':B,same b b'→same b' b''→same b b'') (ψ:A→A→B) (g g':A→B) (h:Says same ψ g) (e:∀ x:A,same (g x) (g' x)):Says same ψ g' 证
+    拆 h 曰 ⟨a,ha⟩、确 ⟨a,函 x=>tr (ψ a x) (g x) (g' x) (ha x) (e x)⟩。
+}
 
-// 律 2: fixed_of_complete
-律 fixed_of_complete.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (ψ 为 由 A 至 由 A 至 B) (all 为 凡 (g 为 由 A 至 B)，Says.{u, v} A B same ψ g) (f 为 由 B 至 B) 为
-    Exists.{succ v} B (函 (b 为 B) => same b (f b)) 证
-  施 (ex_elim.{succ u} _ _ _ (all (gap.{u, v} A B f ψ)))、入 a h、
-  确 (Exists.mk.{succ v} B (函 (b 为 B) => same b (f b)) (ψ a a) (h a))。
+// 律 4-6
+律 moves_not:Moves (函 (P Q:命)=>P↔Q) (函 (P:命)=>~P) 证
+  入 P h、确 (令 np:~P:=(函 p=>(fstP h) p p); np ((sndP h) np))。
+域.{u} {A:Type u} (ψ:A→A→命) 曰 {
+  律 claims_incomplete:~(∀ g:A→命,Says (函 (P Q:命)=>P↔Q) ψ g) 证
+    入 all、拆 (fixed_of_complete (函 (P Q:命)=>P↔Q) ψ all (函 (P:命)=>~P)) 曰 ⟨P,h⟩、确 (moves_not P h)。
+  律 claims_gap:~Says (函 (P Q:命)=>P↔Q) ψ (函 (x:A)=>~ψ x x) 证
+    确 (gap_unsaid (函 (P Q:命)=>P↔Q) (函 (P:命)=>~P) moves_not ψ)。
+}
 
-// 律 3: Says.congr
-律 Says.congr.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (trans 为 凡 (b 为 B) (b' 为 B) (b'' 为 B)，same b b' 即 same b' b'' 即 same b b'') (ψ 为 由 A 至 由 A 至 B) (g 为 由 A 至 B) (g' 为 由 A 至 B) (h 为 Says.{u, v} A B same ψ g) (e 为 凡 (x 为 A)，same (g x) (g' x)) 为
-    Says.{u, v} A B same ψ g' 证
-  施 (ex_elim.{succ u} _ _ _ h)、入 a ha、
-  确 (Exists.mk.{succ u} A (函 (a' 为 A) => 凡 (x 为 A)，same (ψ a' x) (g' x)) a (函 x => trans (ψ a x) (g x) (g' x) (ha x) (e x)))。
+// 律 7-9
+域.{u,v} {A:Type u} {B:Type v} 曰 {
+  律 alike_of_complete (ψ:A→A→B) (all:∀ g:A→B,Says (函 (x y:B)=>x=y) ψ g) (b b':B) (dec:∀ x:B,Dec (x=b)):b'=b 证
+    拆 (fixed_of_complete (函 x y=>x=y) ψ all (函 x=>Dec.rec.{succ v} (x=b) (函 _=>B) (函 _=>b) (函 _=>b') (dec x))) 曰 ⟨x,fx⟩、
+    确 (Dec.rec.{0} (x=b) (函 d=>x=Dec.rec.{succ v} (x=b) (函 _=>B) (函 _=>b) (函 _=>b') d→b'=b)
+      (函 df h=>exfalso_thm _ (df h)) (函 sm h=>eq_trans (eq_symm h) sm) (dec x) fx)。
+  律 complete_of_alike (a0:A) (b0:B) (alike:∀ b b':B,b=b'):Exists.{succ (max u v)} (函 (ψ:A→A→B)=>∀ g:A→B,Says (函 (x y:B)=>x=y) ψ g) 证
+    确 ⟨函 _ _=>b0,函 g=>⟨a0,函 x=>alike b0 (g x)⟩⟩。
+  律 complete_iff_alike (decEq:∀ x y:B,Dec (x=y)) (a0:A) (b0:B):Exists.{succ (max u v)} (函 (ψ:A→A→B)=>∀ g:A→B,Says (函 (x y:B)=>x=y) ψ g)↔(∀ b b':B,b=b') 证
+    立、
+    入 h b b'、拆 h 曰 ⟨ψ,all⟩、确 (alike_of_complete ψ all b' b (函 x=>decEq x b'))、
+    确 (complete_of_alike a0 b0)。
+}
 
-// 2. 命题自指 (moves_not / claims_incomplete / claims_gap)
-// 律 4: moves_not
-律 moves_not 为 Moves.{0} 命 (函 (P 为 命) (Q 为 命) => P ↔ Q) (函 (P 为 命) => 非 P) 证
-  入 P h、
-  确 (令 np : 非 P := (函 p => (fstP (P 即 非 P) (非 P 即 P) h) p p)、np ((sndP (P 即 非 P) (非 P 即 P) h) np))。
+构 Unfolds.{u,v} {A:Type u} {B:Type v} (same:B→B→命) (f:B→B) (φ:数→A→A→B):命 曰
+  keeps:∀ n:数,∀ g:A→B,@Says.{u,v} A B same (φ n) g→@Says.{u,v} A B same (φ (继 n)) g、
+  chases:∀ n:数,@Says.{u,v} A B same (φ (继 n)) (@gap.{u,v} A B f (φ n))。
 
-// 律 5: claims_incomplete
-律 claims_incomplete.{u} (A 为 Type u) (ψ 为 由 A 至 由 A 至 命) 为 非 (凡 (g 为 由 A 至 命)，Says.{u, 0} A 命 (函 (P 为 命) (Q 为 命) => P ↔ Q) ψ g) 证
-  入 all、
-  施 (ex_elim.{1} _ _ _ (fixed_of_complete.{u, 0} A 命 (函 (P 为 命) (Q 为 命) => P ↔ Q) ψ all (函 (P 为 命) => 非 P)))、
-  入 P h、确 (moves_not P h)。
-
-// 律 6: claims_gap
-律 claims_gap.{u} (A 为 Type u) (ψ 为 由 A 至 由 A 至 命) 为 非 (Says.{u, 0} A 命 (函 (P 为 命) (Q 为 命) => P ↔ Q) ψ (函 (x 为 A) => 非 (ψ x x))) 证
-  确 (gap_unsaid.{u, 0} A 命 (函 (P 为 命) (Q 为 命) => P ↔ Q) (函 (P 为 命) => 非 P) moves_not ψ)。
-
-// 3. 完备性刻画 (alike_of_complete / complete_of_alike / complete_iff_alike)
-// 律 7: alike_of_complete
-律 alike_of_complete.{u, v} (A 为 Type u) (B 为 Type v) (ψ 为 由 A 至 由 A 至 B) (all 为 凡 (g 为 由 A 至 B)，Says.{u, v} A B (函 (x 为 B) (y 为 B) => x 同于 y) ψ g) (b 为 B) (b' 为 B) (decided 为 凡 (x 为 B)，Dec (x 同于 b)) 为
-    b' 同于 b 证
-  施 (ex_elim.{succ v} _ _ _ (fixed_of_complete.{u, v} A B (函 (x 为 B) (y 为 B) => x 同于 y) ψ all (函 (x 为 B) => Dec.rec.{succ v} (x 同于 b) (函 (_ 为 Dec (x 同于 b)) => B) (函 (_ 为 非 (x 同于 b)) => b) (函 (_ 为 x 同于 b) => b') (decided x))))、
-  入 x fixed、
-  确 (Dec.rec.{0} (x 同于 b) (函 (d 为 Dec (x 同于 b)) => x 同于 Dec.rec.{succ v} (x 同于 b) (函 (_ 为 Dec (x 同于 b)) => B) (函 (_ 为 非 (x 同于 b)) => b) (函 (_ 为 x 同于 b) => b') d 即 b' 同于 b)
-    (函 differ hEq => exfalso_thm (b' 同于 b) (differ hEq))
-    (函 same hEq => eq_trans.{v} B b' x b (eq_symm.{v} B x b' hEq) same)
-    (decided x) fixed)。
-
-// 律 8: complete_of_alike
-律 complete_of_alike.{u, v} (A 为 Type u) (B 为 Type v) (a0 为 A) (b0 为 B) (alike 为 凡 (b 为 B) (b' 为 B)，b 同于 b') 为
-    Exists.{succ (max u v)} (由 A 至 由 A 至 B) (函 (ψ 为 由 A 至 由 A 至 B) => 凡 (g 为 由 A 至 B)，Says.{u, v} A B (函 (x 为 B) (y 为 B) => x 同于 y) ψ g) 证
-  施 (Exists.mk.{succ (max u v)} (由 A 至 由 A 至 B) _ (函 (_ 为 A) (_ 为 A) => b0))、
-  入 g、施 (Exists.mk.{succ u} A _ a0)、入 x、确 (alike b0 (g x))。
-
-// 律 9: complete_iff_alike
-律 complete_iff_alike.{u, v} (A 为 Type u) (B 为 Type v) (decEq 为 凡 (x 为 B) (y 为 B)，Dec (x 同于 y)) (a0 为 A) (b0 为 B) 为
-    (Exists.{succ (max u v)} (由 A 至 由 A 至 B) (函 (ψ 为 由 A 至 由 A 至 B) => 凡 (g 为 由 A 至 B)，Says.{u, v} A B (函 (x 为 B) (y 为 B) => x 同于 y) ψ g) ↔ (凡 (b 为 B) (b' 为 B)，b 同于 b')) 证
-  施 并证、
-  入 hEx b b'、施 (ex_elim.{succ (max u v)} _ _ _ hEx)、入 ψ all、
-  确 (alike_of_complete.{u, v} A B ψ all b' b (函 x => decEq x b'))、
-  确 (complete_of_alike.{u, v} A B a0 b0)。
-
-// 4. 开放对角展开 (Unfolds)
-构 Unfolds.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) 为 命 曰
-  keeps 为 凡 (n 为 数) (g 为 由 A 至 B)，Says.{u, v} A B same (φ n) g 即 Says.{u, v} A B same (φ (继 n)) g、
-  chases 为 凡 (n 为 数)，Says.{u, v} A B same (φ (继 n)) (gap.{u, v} A B f (φ n))。
-
-// 律 10: Unfolds.keeps_on
-律 Unfolds.keeps_on.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) (U 为 Unfolds.{u, v} A B same f φ) (g 为 由 A 至 B) (n 为 数) (k 为 数) (h 为 Says.{u, v} A B same (φ n) g) 为
-    Says.{u, v} A B same (φ (加 n k)) g 证
-  确 (数之归 (函 (m 为 数) => Says.{u, v} A B same (φ (加 n m)) g)
-    (eq_subst.{0} 数 (函 (z 为 数) => Says.{u, v} A B same (φ z) g) n (加 n 零) (eq_symm.{0} 数 (加 n 零) n (dadd_zero n)) h)
-    (函 (m 为 数) (ih 为 Says.{u, v} A B same (φ (加 n m)) g) =>
-      eq_subst.{0} 数 (函 (z 为 数) => Says.{u, v} A B same (φ z) g) (继 (加 n m)) (加 n (继 m)) (eq_symm.{0} 数 (加 n (继 m)) (继 (加 n m)) (dadd_succ n m))
-        ((@Unfolds.keeps.{u, v} A B same f φ U) (加 n m) g ih))
-    k)。
-
-// 律 11: Unfolds.incomplete
-律 Unfolds.incomplete.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) (_ 为 Unfolds.{u, v} A B same f φ) (moves 为 Moves.{v} B same f) (n 为 数) 为
-    非 (Says.{u, v} A B same (φ n) (gap.{u, v} A B f (φ n))) 证
-  确 (gap_unsaid.{u, v} A B same f moves (φ n))。
-
-// 律 12: Unfolds.gap_new
-律 Unfolds.gap_new.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) (U 为 Unfolds.{u, v} A B same f φ) (moves 为 Moves.{v} B same f) (m 为 数) (k 为 数) 为
-    非 (Says.{u, v} A B same (φ m) (gap.{u, v} A B f (φ (加 m k)))) 证
-  入 h、确 (gap_unsaid.{u, v} A B same f moves (φ (加 m k)) (Unfolds.keeps_on.{u, v} A B same f φ U (gap.{u, v} A B f (φ (加 m k))) m k h))。
-
-// 律 13: Unfolds.gaps_differ
-律 Unfolds.gaps_differ.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) (U 为 Unfolds.{u, v} A B same f φ) (moves 为 Moves.{v} B same f) (trans 为 凡 (b 为 B) (b' 为 B) (b'' 为 B)，same b b' 即 same b' b'' 即 same b b'') (m 为 数) (k 为 数) 为
-    非 (凡 (x 为 A)，same (gap.{u, v} A B f (φ m) x) (gap.{u, v} A B f (φ (加 (继 m) k)) x)) 证
-  入 e、确 (gap_unsaid.{u, v} A B same f moves (φ (加 (继 m) k))
-    (Says.congr.{u, v} A B same trans (φ (加 (继 m) k)) (gap.{u, v} A B f (φ m)) (gap.{u, v} A B f (φ (加 (继 m) k)))
-      (Unfolds.keeps_on.{u, v} A B same f φ U (gap.{u, v} A B f (φ m)) (继 m) k ((@Unfolds.chases.{u, v} A B same f φ U) m)) e))。
-
-// 律 14: Unfolds.never_returns
-律 Unfolds.never_returns.{u, v} (A 为 Type u) (B 为 Type v) (same 为 由 B 至 由 B 至 命) (f 为 由 B 至 B) (φ 为 由 数 至 由 A 至 由 A 至 B) (U 为 Unfolds.{u, v} A B same f φ) (moves 为 Moves.{v} B same f) (n 为 数) (k 为 数) 为
-    非 (凡 (g 为 由 A 至 B)，Says.{u, v} A B same (φ (加 (继 n) k)) g 即 Says.{u, v} A B same (φ n) g) 证
-  入 back、确 (gap_unsaid.{u, v} A B same f moves (φ n)
-    (back (gap.{u, v} A B f (φ n)) (Unfolds.keeps_on.{u, v} A B same f φ U (gap.{u, v} A B f (φ n)) (继 n) k ((@Unfolds.chases.{u, v} A B same f φ U) n))))。
+域.{u,v} {A:Type u} {B:Type v} (same:B→B→命) (f:B→B) (φ:数→A→A→B) 曰 {
+  // 律 10-14
+  律 Unfolds.keeps_on (U:Unfolds same f φ) (g:A→B) (n k:数) (h:Says same (φ n) g):Says same (φ (加 n k)) g 证
+    确 (数之归 (函 m=>Says same (φ (加 n m)) g)
+      (eq_subst (函 z=>Says same (φ z) g) (eq_symm (dadd_zero n)) h)
+      (函 m ih=>eq_subst (函 z=>Says same (φ z) g) (eq_symm (dadd_succ n m)) ((Unfolds.keeps U) (加 n m) g ih)) k)。
+  律 Unfolds.incomplete (_:Unfolds same f φ) (mv:Moves same f) (n:数):~Says same (φ n) (gap f (φ n)) 证
+    确 (gap_unsaid same f mv (φ n))。
+  律 Unfolds.gap_new (U:Unfolds same f φ) (mv:Moves same f) (m k:数):~Says same (φ m) (gap f (φ (加 m k))) 证
+    入 h、确 (gap_unsaid same f mv (φ (加 m k)) (Unfolds.keeps_on same f φ U _ m k h))。
+  律 Unfolds.gaps_differ (U:Unfolds same f φ) (mv:Moves same f) (tr:∀ b b' b'':B,same b b'→same b' b''→same b b'') (m k:数):~(∀ x:A,same (gap f (φ m) x) (gap f (φ (加 (继 m) k)) x)) 证
+    入 e、确 (gap_unsaid same f mv (φ (加 (继 m) k)) (Says.congr same tr (φ (加 (继 m) k)) (gap f (φ m)) _ (Unfolds.keeps_on same f φ U _ (继 m) k ((Unfolds.chases U) m)) e))。
+  律 Unfolds.never_returns (U:Unfolds same f φ) (mv:Moves same f) (n k:数):~(∀ g:A→B,Says same (φ (加 (继 n) k)) g→Says same (φ n) g) 证
+    入 bk、确 (gap_unsaid same f mv (φ n) (bk _ (Unfolds.keeps_on same f φ U _ (继 n) k ((Unfolds.chases U) n))))。
+}
 
 // 5. 构造性非空见证 (unfolding)
-定 unfolding (n 为 数) (a 为 数) (x 为 数) 为 然否 曰
-  数之归 (函 (_ 为 数) => 由 数 至 由 数 至 然否)
-    (函 (_ 为 数) (_ 为 数) => 否)
-    (函 (k 为 数) (ih 为 由 数 至 由 数 至 然否) (a' 为 数) (x' 为 数) =>
-      condBool (natEq a' (继 k)) (反 (ih x' x')) (ih a' x'))
-    n a x。
-
-// 律 15: unfolding_fresh
-律 unfolding_fresh (n 为 数) (a 为 数) (h 为 Le (继 n) a) (x 为 数) 为 unfolding n a x 同于 否 证
-  确 (数之归 (函 (k 为 数) => 凡 (y 为 数)，Le (继 k) y 即 凡 (z 为 数)，unfolding k y z 同于 否)
-    (函 _ _ _ => @自同.{1} 然否 否)
-    (函 (k 为 数) (ih 为 凡 (y 为 数)，Le (继 k) y 即 凡 (z 为 数)，unfolding k y z 同于 否) (y 为 数) (hy 为 Le (继 (继 k)) y) (z 为 数) =>
-      eq_trans.{0} 然否 (condBool (natEq y (继 k)) (反 (unfolding k z z)) (unfolding k y z)) (unfolding k y z) 否
-        (eq_subst.{0} 然否 (函 (b 为 然否) => condBool b (反 (unfolding k z z)) (unfolding k y z) 同于 unfolding k y z)
-          否 (natEq y (继 k)) (eq_symm.{0} 然否 (natEq y (继 k)) 否 (natEq_ne_of_lt (继 k) y hy)) (@自同.{1} 然否 (unfolding k y z)))
-        (ih y (le_of_succ_le (继 k) y hy) z))
-    n a h x)。
-
-// 律 16: unfolding_zero
-律 unfolding_zero (n 为 数) (x 为 数) 为 unfolding n 零 x 同于 否 证
-  确 (数之归 (函 (k 为 数) => 凡 (z 为 数)，unfolding k 零 z 同于 否)
-    (函 _ => @自同.{1} 然否 否)
-    (函 (k 为 数) (ih 为 凡 (z 为 数)，unfolding k 零 z 同于 否) (z 为 数) => ih z)
-    n x)。
-
-// 律 17: flip_moves
-律 flip_moves 为 Moves.{0} 然否 (函 (a 为 然否) (b 为 然否) => a 同于 b) 反 证
-  入 b、确 (然否之归 (函 (z 为 然否) => 非 (z 同于 反 z))
-    (函 h => bool_false_ne_true h)
-    (函 h => bool_false_ne_true (eq_symm.{0} 然否 然 否 h))
-    b)。
-
-// 律 18: unfolding_unfolds
-律 unfolding_unfolds 为 Unfolds.{0, 0} 数 然否 (函 (a 为 然否) (b 为 然否) => a 同于 b) 反 unfolding 证
-  施 Unfolds.mk.{0, 0}、
-  入 n g hEx、施 (ex_elim.{1} _ _ _ hEx)、入 a ha、
-  确 (Dec.rec.{0} (a 同于 继 n)
-    (函 (_ 为 Dec (a 同于 继 n)) => Says.{0, 0} 数 然否 (函 (x 为 然否) (y 为 然否) => x 同于 y) (unfolding (继 n)) g)
-    (函 hne => Exists.mk.{1} 数 (函 (w 为 数) => 凡 (x 为 数)，unfolding (继 n) w x 同于 g x) a (函 x =>
-      eq_trans.{0} 然否 (condBool (natEq a (继 n)) (反 (unfolding n x x)) (unfolding n a x)) (unfolding n a x) (g x)
-        (eq_subst.{0} 然否 (函 (b 为 然否) => condBool b (反 (unfolding n x x)) (unfolding n a x) 同于 unfolding n a x)
-          否 (natEq a (继 n)) (eq_symm.{0} 然否 (natEq a (继 n)) 否 (natEq_false_of_ne a (继 n) hne)) (@自同.{1} 然否 (unfolding n a x)))
-        (ha x)))
-    (函 heq => Exists.mk.{1} 数 (函 (w 为 数) => 凡 (x 为 数)，unfolding (继 n) w x 同于 g x) 零 (函 x =>
-      eq_trans.{0} 然否 (unfolding (继 n) 零 x) (unfolding n a x) (g x)
-        (eq_trans.{0} 然否 (unfolding (继 n) 零 x) 否 (unfolding n a x)
-          (unfolding_zero (继 n) x)
-          (eq_symm.{0} 然否 (unfolding n a x) 否
-            (unfolding_fresh n a (eq_subst.{0} 数 (函 (z 为 数) => Le (继 n) z) (继 n) a (eq_symm.{0} 数 a (继 n) heq) (Le.refl (继 n))) x)))
-        (ha x)))
+定 unfolding (n a x:数):然否 曰
+  数之归 (函 (_:数)=>数→数→然否) (函 (_ _:数)=>否) (函 (k:数) (ih:数→数→然否) (a' x':数)=>condBool (natEq a' (继 k)) (反 (ih x' x')) (ih a' x')) n a x。
+// 律 15-18
+律 unfolding_fresh (n a:数) (h:Le (继 n) a) (x:数):unfolding n a x=否 证
+  确 (数之归 (函 k=>∀ y:数,Le (继 k) y→∀ z:数,unfolding k y z=否) (函 _ _ _=>自同 否)
+    (函 k ih y hy z=>eq_trans (eq_subst (函 b=>condBool b (反 (unfolding k z z)) (unfolding k y z)=unfolding k y z)
+      (eq_symm (natEq_ne_of_lt (继 k) y hy)) (自同 _)) (ih y (le_of_succ_le hy) z)) n a h x)。
+律 unfolding_zero (n x:数):unfolding n 零 x=否 证 归 n、自反、确 ih。
+律 flip_moves:Moves (函 (a b:然否)=>a=b) 反 证 入 b、归 b、入 h、确 (bool_false_ne_true h)、入 h、确 (bool_false_ne_true (eq_symm h))。
+律 unfolding_unfolds:Unfolds (函 (a b:然否)=>a=b) 反 unfolding 证
+  立、
+  入 n g hEx、拆 hEx 曰 ⟨a,ha⟩、
+  确 (Dec.rec.{0} (a=继 n) (函 _=>Says (函 x y=>x=y) (unfolding (继 n)) g)
+    (函 hne=>⟨a,函 x=>eq_trans (eq_subst (函 b=>condBool b (反 (unfolding n x x)) (unfolding n a x)=unfolding n a x)
+      (eq_symm (natEq_false_of_ne a (继 n) hne)) (自同 _)) (ha x)⟩)
+    (函 heq=>⟨零,函 x=>eq_trans (eq_trans (unfolding_zero (继 n) x) (eq_symm (unfolding_fresh n a (eq_subst (函 z=>Le (继 n) z) (eq_symm heq) (Le.refl (继 n))) x))) (ha x)⟩)
     (decEqNat a (继 n)))、
-  入 n、施 (Exists.mk.{1} 数 _ (继 n))、入 x、确 (
-    eq_subst.{0} 然否 (函 (b 为 然否) => condBool b (反 (unfolding n x x)) (unfolding n (继 n) x) 同于 反 (unfolding n x x))
-      然 (natEq (继 n) (继 n)) (eq_symm.{0} 然否 (natEq (继 n) (继 n)) 然 (natEq_refl (继 n))) (@自同.{1} 然否 (反 (unfolding n x x))))。
+  入 n、确 ⟨继 n,函 x=>eq_subst (函 b=>condBool b (反 (unfolding n x x)) (unfolding n (继 n) x)=反 (unfolding n x x))
+    (eq_symm (natEq_refl (继 n))) (自同 _)⟩。
 
 // 6. 总束律
-律 Diagonal_all (P 为 命) (h 为 P) 为 P 证
-  确 (令 t1 := @gap_unsaid.{0, 0}、令 t2 := @fixed_of_complete.{0, 0}、令 t3 := @Says.congr.{0, 0}、令 t4 := moves_not、令 t5 := @claims_incomplete.{0}、令 t6 := @claims_gap.{0}、令 t7 := @alike_of_complete.{0, 0}、令 t8 := @complete_of_alike.{0, 0}、令 t9 := @complete_iff_alike.{0, 0}、令 t10 := @Unfolds.keeps_on.{0, 0}、令 t11 := @Unfolds.incomplete.{0, 0}、令 t12 := @Unfolds.gap_new.{0, 0}、令 t13 := @Unfolds.gaps_differ.{0, 0}、令 t14 := @Unfolds.never_returns.{0, 0}、令 t15 := unfolding_fresh、令 t16 := unfolding_zero、令 t17 := flip_moves、令 t18 := unfolding_unfolds、h)。
+律 Diagonal_all (P:命) (h:P):P 证
+  确 (令 t1:=@gap_unsaid.{0,0}; 令 t2:=@fixed_of_complete.{0,0}; 令 t3:=@Says.congr.{0,0}; 令 t4:=moves_not; 令 t5:=@claims_incomplete.{0}; 令 t6:=@claims_gap.{0}; 令 t7:=@alike_of_complete.{0,0}; 令 t8:=@complete_of_alike.{0,0}; 令 t9:=@complete_iff_alike.{0,0}; 令 t10:=@Unfolds.keeps_on.{0,0}; 令 t11:=@Unfolds.incomplete.{0,0}; 令 t12:=@Unfolds.gap_new.{0,0}; 令 t13:=@Unfolds.gaps_differ.{0,0}; 令 t14:=@Unfolds.never_returns.{0,0}; 令 t15:=unfolding_fresh; 令 t16:=unfolding_zero; 令 t17:=flip_moves; 令 t18:=unfolding_unfolds; h)。

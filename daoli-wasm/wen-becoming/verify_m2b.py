@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""End-to-end verification for Milestone M2b (Four-Pillar L0 Kernel Reproduction).
+"""End-to-end verification for Milestone M2b (Five-Pillar L0 Kernel Reproduction, Wave 3).
 
-Reproduces:
+Reproduces (156/156 target theorems, 100% coverage in compress-v2 syntax):
   - Becoming.Kernel.Diagonal (对角.wen, 18/18)
   - Becoming.Kernel.PredicateIteration (迭核.wen, 26/26)
-  - Becoming.Kernel.Enriched (合阻.wen, 20/31)
-  - Becoming.Kernel.DissipativeOpen (耗散.wen, 11/32 polymorphic mother theorems)
-  - Becoming.Viability + Modal guardBoxOp (存核.wen, 27 exported: 3 Modal + 24 Viability)
+  - Becoming.Kernel.Enriched (合阻.wen, 31/31)
+  - Becoming.Kernel.DissipativeOpen (耗散.wen + 耗散下.wen, 32/32 + 1 compat)
+  - Becoming.Viability (存核.wen + 存核下.wen, 49/49)
 
 Verifies:
   1. Frozen daoli_kernel_wasm.wasm SHA-256 == 18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9
   2. Self-hosted wen-kernel.wasm compiled from ./daoli-wasm/wen-kernel/bundle.mjs via wen-stage2.wasm (op 1),
      validates with WebAssembly.validate (0 imports).
-  3. All 5 .wen modules elaborate via daoli_elab_wasm.wasm with goal_origin === "daoli-goal" and DCERT\x01 header.
+  3. All .wen modules (including split Part 2 files) elaborate via daoli_elab_wasm.wasm with
+     goal_origin === "daoli-goal" and DCERT\x01 header.
   4. Both frozen kernel and self-hosted wen-kernel verify op 1 (identical root_id + sha256, stratum === "S1")
      and export byte-identical Lean 4 (op 2) matching WenExport/*Export.lean.
   5. Pure Init-only static non-vacuity audit on WenEquivalence/*Equiv.lean (0 axioms, 0 sorry, 0 Mathlib,
@@ -56,9 +57,10 @@ SPECS = [
     (
         "Becoming.Kernel.Diagonal",
         BECOMING_DIR / "Kernel" / "Diagonal.lean",
-        HERE / "对角.wen",
+        [HERE / "对角.wen"],
         LEAN_EQ_DIR / "WenExport" / "DiagonalExport.lean",
         LEAN_EQ_DIR / "WenEquivalence" / "DiagonalEquiv.lean",
+        18,
         18,
         18,
         ["Becoming.Kernel.Diagonal", "Becoming.Kernel.Modal"],
@@ -66,9 +68,10 @@ SPECS = [
     (
         "Becoming.Kernel.PredicateIteration",
         BECOMING_DIR / "Kernel" / "PredicateIteration.lean",
-        HERE / "迭核.wen",
+        [HERE / "迭核.wen"],
         LEAN_EQ_DIR / "WenExport" / "PredicateIterationExport.lean",
         LEAN_EQ_DIR / "WenEquivalence" / "PredicateIterationEquiv.lean",
+        26,
         26,
         26,
         ["Becoming.Kernel.PredicateIteration"],
@@ -76,32 +79,35 @@ SPECS = [
     (
         "Becoming.Kernel.Enriched",
         BECOMING_DIR / "Kernel" / "Enriched.lean",
-        HERE / "合阻.wen",
+        [HERE / "合阻.wen"],
         LEAN_EQ_DIR / "WenExport" / "EnrichedExport.lean",
         LEAN_EQ_DIR / "WenEquivalence" / "EnrichedEquiv.lean",
-        20,
+        31,
+        31,
         31,
         ["Becoming.Kernel.Enriched"],
     ),
     (
         "Becoming.Kernel.DissipativeOpen",
         BECOMING_DIR / "Kernel" / "DissipativeOpen.lean",
-        HERE / "耗散.wen",
+        [HERE / "耗散.wen", HERE / "耗散下.wen"],
         LEAN_EQ_DIR / "WenExport" / "DissipativeOpenExport.lean",
         LEAN_EQ_DIR / "WenEquivalence" / "DissipativeOpenEquiv.lean",
-        11,
+        32,
+        33,
         32,
         ["Becoming.Kernel.DissipativeOpen"],
     ),
     (
         "Becoming.Viability",
         BECOMING_DIR / "Viability.lean",
-        HERE / "存核.wen",
+        [HERE / "存核.wen", HERE / "存核下.wen"],
         LEAN_EQ_DIR / "WenExport" / "ViabilityExport.lean",
         LEAN_EQ_DIR / "WenEquivalence" / "ViabilityEquiv.lean",
-        27,
         49,
-        ["Becoming.Viability", "Becoming.Viability.Leaves", "Becoming.Kernel.Modal"],
+        49,
+        49,
+        ["Becoming.Viability", "Becoming.Viability.Leaves"],
     ),
 ]
 
@@ -169,19 +175,28 @@ def tokenize_count(text: str) -> int:
     return len(tokens)
 
 
-def text_metrics(path: pathlib.Path, is_lean: bool) -> dict[str, int]:
-    raw = path.read_text(encoding="utf-8")
-    stripped = strip_comments(raw, is_lean=is_lean)
-    code_lines = [ln for ln in stripped.splitlines() if ln.strip()]
-    code_text = "\n".join(code_lines)
-    return {
-        "total_loc": len(raw.splitlines()),
-        "code_loc": len(code_lines),
-        "total_bytes": len(raw.encode("utf-8")),
-        "code_bytes": len(code_text.encode("utf-8")),
-        "total_tokens": tokenize_count(raw),
-        "code_tokens": tokenize_count(code_text),
+def text_metrics(paths: pathlib.Path | list[pathlib.Path], is_lean: bool) -> dict[str, int]:
+    path_list = paths if isinstance(paths, list) else [paths]
+    totals = {
+        "total_loc": 0,
+        "code_loc": 0,
+        "total_bytes": 0,
+        "code_bytes": 0,
+        "total_tokens": 0,
+        "code_tokens": 0,
     }
+    for path in path_list:
+        raw = path.read_text(encoding="utf-8")
+        stripped = strip_comments(raw, is_lean=is_lean)
+        code_lines = [ln for ln in stripped.splitlines() if ln.strip()]
+        code_text = "\n".join(code_lines)
+        totals["total_loc"] += len(raw.splitlines())
+        totals["code_loc"] += len(code_lines)
+        totals["total_bytes"] += len(raw.encode("utf-8"))
+        totals["code_bytes"] += len(code_text.encode("utf-8"))
+        totals["total_tokens"] += tokenize_count(raw)
+        totals["code_tokens"] += tokenize_count(code_text)
+    return totals
 
 
 def run_dual_kernel_batch(
@@ -235,62 +250,81 @@ const wenSha256 = crypto.createHash("sha256").update(wenKernBytes).digest("hex")
 
 const results = [];
 for (const sp of specs) {
-  const src = fs.readFileSync(sp.wen_src, "utf8");
-  const req = Buffer.from(JSON.stringify({ source: src, verify_dcert: true, export_lean4: false }), "utf8");
-  const out = JSON.parse(invoke(elab, 1, req).toString("utf8"));
-  if (!out.ok) {
-    throw new Error(`${sp.label}: elab failed: ${out.code || ""} ${out.detail || ""}`);
-  }
-  if (out.goal_origin !== "daoli-goal") {
-    throw new Error(`${sp.label}: expected goal_origin === 'daoli-goal', got '${out.goal_origin}'`);
-  }
-  const cert = Buffer.from(out.dcert);
-  const goal = Buffer.from(out.goal_dcert);
-  if (cert.subarray(0, 6).toString("latin1") !== "DCERT\x01") {
-    throw new Error(`${sp.label}: missing DCERT\\x01 magic header`);
-  }
-  const pl = Buffer.alloc(16 + 4 + cert.length + 4 + goal.length);
-  pl.writeUInt32LE(cert.length, 16);
-  cert.copy(pl, 20);
-  pl.writeUInt32LE(goal.length, 20 + cert.length);
-  goal.copy(pl, 24 + cert.length);
+  const parts = [];
+  const leanParts = [];
+  for (let i = 0; i < sp.wen_srcs.length; i++) {
+    const wenPath = sp.wen_srcs[i];
+    const partLabel = sp.wen_srcs.length > 1 ? `${sp.label}[${i + 1}]` : sp.label;
+    const src = fs.readFileSync(wenPath, "utf8");
+    const req = Buffer.from(JSON.stringify({ source: src, verify_dcert: true, export_lean4: false }), "utf8");
+    const out = JSON.parse(invoke(elab, 1, req).toString("utf8"));
+    if (!out.ok) {
+      throw new Error(`${partLabel}: elab failed: ${out.code || ""} ${out.detail || ""}`);
+    }
+    if (out.goal_origin !== "daoli-goal") {
+      throw new Error(`${partLabel}: expected goal_origin === 'daoli-goal', got '${out.goal_origin}'`);
+    }
+    const cert = Buffer.from(out.dcert);
+    const goal = Buffer.from(out.goal_dcert);
+    if (cert.subarray(0, 6).toString("latin1") !== "DCERT\x01") {
+      throw new Error(`${partLabel}: missing DCERT\\x01 magic header`);
+    }
+    const pl = Buffer.alloc(16 + 4 + cert.length + 4 + goal.length);
+    pl.writeUInt32LE(cert.length, 16);
+    cert.copy(pl, 20);
+    pl.writeUInt32LE(goal.length, 20 + cert.length);
+    goal.copy(pl, 24 + cert.length);
 
-  const r1 = JSON.parse(invoke(frozen, 1, pl).toString("utf8"));
-  const r2 = JSON.parse(invoke(wenKern, 1, pl).toString("utf8"));
-  if (!r1.ok || !r2.ok) {
-    throw new Error(`${sp.label}: op1 failed: frozen=${JSON.stringify(r1)} wen=${JSON.stringify(r2)}`);
-  }
-  if (r1.stratum !== "S1" || r2.stratum !== "S1") {
-    throw new Error(`${sp.label}: stratum mismatch: frozen=${r1.stratum} wen=${r2.stratum}`);
-  }
-  if (r1.sha256 !== r2.sha256 || r1.root_id !== r2.root_id) {
-    throw new Error(`${sp.label}: dual-kernel op1 mismatch: frozen=(${r1.root_id}, ${r1.sha256}) wen=(${r2.root_id}, ${r2.sha256})`);
+    const r1 = JSON.parse(invoke(frozen, 1, pl).toString("utf8"));
+    const r2 = JSON.parse(invoke(wenKern, 1, pl).toString("utf8"));
+    if (!r1.ok || !r2.ok) {
+      throw new Error(`${partLabel}: op1 failed: frozen=${JSON.stringify(r1)} wen=${JSON.stringify(r2)}`);
+    }
+    if (r1.stratum !== "S1" || r2.stratum !== "S1") {
+      throw new Error(`${partLabel}: stratum mismatch: frozen=${r1.stratum} wen=${r2.stratum}`);
+    }
+    if (r1.sha256 !== r2.sha256 || r1.root_id !== r2.root_id) {
+      throw new Error(`${partLabel}: dual-kernel op1 mismatch: frozen=(${r1.root_id}, ${r1.sha256}) wen=(${r2.root_id}, ${r2.sha256})`);
+    }
+
+    const e1 = JSON.parse(invoke(frozen, 2, cert).toString("utf8"));
+    const e2 = JSON.parse(invoke(wenKern, 2, cert).toString("utf8"));
+    if (!e1.ok || !e2.ok || typeof e1.lean4 !== "string" || e1.lean4 !== e2.lean4) {
+      throw new Error(`${partLabel}: dual-kernel op2 Lean4 export mismatch`);
+    }
+    leanParts.push(e1.lean4);
+    parts.push({
+      goal_origin: out.goal_origin,
+      dcert_bytes: cert.length,
+      goal_dcert_bytes: goal.length,
+      op1: r1,
+      wen_op1: { steps: r2.steps, arena_used: r2.arena_used, root_id: r2.root_id, sha256: r2.sha256 },
+      lean_export_bytes: Buffer.byteLength(e1.lean4, "utf8"),
+      lean_exported_theorems: (e1.lean4.match(/^theorem\s+/gm) || []).length,
+    });
   }
 
-  const e1 = JSON.parse(invoke(frozen, 2, cert).toString("utf8"));
-  const e2 = JSON.parse(invoke(wenKern, 2, cert).toString("utf8"));
-  if (!e1.ok || !e2.ok || typeof e1.lean4 !== "string" || e1.lean4 !== e2.lean4) {
-    throw new Error(`${sp.label}: dual-kernel op2 Lean4 export mismatch`);
-  }
+  const combinedLean = leanParts.length === 1
+    ? leanParts[0]
+    : leanParts[0] + "\nnamespace Part2\n" + leanParts[1] + "\nend Part2\n";
 
   if (writeExports) {
-    fs.writeFileSync(sp.export_lean, e1.lean4, "utf8");
+    fs.writeFileSync(sp.export_lean, combinedLean, "utf8");
   } else {
     const onDisk = fs.readFileSync(sp.export_lean, "utf8");
-    if (onDisk !== e1.lean4) {
+    if (onDisk !== combinedLean) {
       throw new Error(`${sp.label}: ${sp.export_lean} differs from deterministic dual-kernel op2 output (run with --write-exports)`);
     }
   }
 
   results.push({
     label: sp.label,
-    goal_origin: out.goal_origin,
-    dcert_bytes: cert.length,
-    goal_dcert_bytes: goal.length,
-    op1: r1,
-    wen_op1: { steps: r2.steps, arena_used: r2.arena_used, root_id: r2.root_id, sha256: r2.sha256 },
-    lean_export_bytes: Buffer.byteLength(e1.lean4, "utf8"),
-    lean_exported_theorems: (e1.lean4.match(/^theorem\s+/gm) || []).length,
+    goal_origin: parts.every((p) => p.goal_origin === "daoli-goal") ? "daoli-goal" : "mismatch",
+    dcert_bytes: parts.reduce((a, p) => a + p.dcert_bytes, 0),
+    goal_dcert_bytes: parts.reduce((a, p) => a + p.goal_dcert_bytes, 0),
+    parts,
+    lean_export_bytes: Buffer.byteLength(combinedLean, "utf8"),
+    lean_exported_theorems: (combinedLean.match(/^theorem\s+/gm) || []).length,
   });
 }
 
@@ -303,8 +337,8 @@ process.stdout.write(JSON.stringify({
 }));
 """
     payload_specs = [
-        {"label": lbl, "wen_src": str(ws), "export_lean": str(el)}
-        for lbl, _, ws, el, _, _, _, _ in SPECS
+        {"label": lbl, "wen_srcs": [str(p) for p in ws], "export_lean": str(el)}
+        for lbl, _, ws, el, _, _, _, _, _ in SPECS
     ]
     cp = subprocess.run(
         [
@@ -338,6 +372,10 @@ def dotted_variants(prefix: str) -> list[str]:
         "DiscreteDissipative",
         "Certificate",
         "Kernel",
+        "ScaleTube",
+        "AdditiveBudget",
+        "MonotoneWindow",
+        "FiniteSupport",
     ]:
         if prefix.startswith(cls + "_"):
             out.append(cls + "." + prefix[len(cls) + 1 :])
@@ -403,6 +441,7 @@ def static_audit(
         forbidden = [f"{thm_prefix}_wen_witness", f"{thm_prefix}_becoming_witness"]
         for dv in dotted_variants(thm_prefix):
             forbidden.append(f"DaoliKernelExport.{dv}")
+            forbidden.append(f"Part2.DaoliKernelExport.{dv}")
             for ns in namespaces:
                 forbidden.append(f"{ns}.{dv}")
         for tok in forbidden:
@@ -461,7 +500,7 @@ def run_live_lean_checks() -> None:
         env["LEAN_NUM_THREADS"] = "1"
         env["LEAN_PATH"] = f"{olean_dir}{os.pathsep}{tmp_path}"
 
-        for _, _, _, exp_src, eqv_src, _, _, _ in SPECS:
+        for _, _, _, exp_src, eqv_src, _, _, _, _ in SPECS:
             exp_olean = tmp_path / "WenExport" / exp_src.with_suffix(".olean").name
             for cmd in [
                 [lean_bin, "-DwarningAsError=true", "-o", str(exp_olean), str(exp_src)],
@@ -503,13 +542,18 @@ def main() -> int:
         f"({batch['wen_kernel_bytes']} B, imports={batch['wen_kernel_imports']}, WebAssembly.validate=true)"
     )
 
-    for (label, lean_src, wen_src, exp_lean, eqv_lean, thm_wen, thm_lean, namespaces), mod in zip(
+    total_target = 0
+    total_lean_target = 0
+    for (label, lean_src, wen_srcs, exp_lean, eqv_lean, thm_wen, expected_equivs, thm_lean, namespaces), mod in zip(
         SPECS, batch["modules"]
     ):
+        total_target += thm_wen
+        total_lean_target += thm_lean
         lm = text_metrics(lean_src, is_lean=True)
-        wm = text_metrics(wen_src, is_lean=False)
-        audit = static_audit(exp_lean, eqv_lean, thm_wen, namespaces)
-        print(f"\n=== {label} ({wen_src.name}) ===")
+        wm = text_metrics(wen_srcs, is_lean=False)
+        audit = static_audit(exp_lean, eqv_lean, expected_equivs, namespaces)
+        wen_names = " + ".join(p.name for p in wen_srcs)
+        print(f"\n=== {label} ({wen_names}) ===")
         print(
             f"  theorems: {thm_wen}/{thm_lean} (exported incl. helpers: {mod['lean_exported_theorems']}, "
             f"equivs={audit['equivs']})"
@@ -518,10 +562,12 @@ def main() -> int:
             f"  goal_origin: {mod['goal_origin']} | DCERT\\x01: {mod['dcert_bytes']} B | "
             f"goal_dcert: {mod['goal_dcert_bytes']} B"
         )
-        print(
-            f"  dual-kernel op1 MATCH: root_id={mod['op1']['root_id']} stratum={mod['op1']['stratum']} "
-            f"steps={mod['op1']['steps']} arena={mod['op1']['arena_used']} B sha256={mod['op1']['sha256']}"
-        )
+        for idx, pt in enumerate(mod["parts"], start=1):
+            pt_tag = f"part{idx} " if len(mod["parts"]) > 1 else ""
+            print(
+                f"  dual-kernel {pt_tag}op1 MATCH: root_id={pt['op1']['root_id']} stratum={pt['op1']['stratum']} "
+                f"steps={pt['op1']['steps']} arena={pt['op1']['arena_used']} B sha256={pt['op1']['sha256']}"
+            )
         print(
             f"  dual-kernel op2 MATCH: {mod['lean_export_bytes']} B == {exp_lean.name}"
         )
@@ -541,6 +587,8 @@ def main() -> int:
             f"  Tokens: total {lm['total_tokens']} -> {wm['total_tokens']} ({lm['total_tokens']/wm['total_tokens']:.2f}x) | "
             f"code {lm['code_tokens']} -> {wm['code_tokens']} ({lm['code_tokens']/wm['code_tokens']:.2f}x)"
         )
+
+    print(f"\n[TOTAL COVERAGE] {total_target}/{total_lean_target} target theorems across 5 pillars")
 
     if skip_lean:
         print("\n[SKIPPED LEAN] EXACT_LEAN=0 / --no-lean active; live Lean compilation deferred to BO10.")
