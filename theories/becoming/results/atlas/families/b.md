@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-36 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+38 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -50,6 +50,8 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Open-stage contravariant handoffs, diagonal escape beyond fixed carriers, and endogenous scale condensation across L1–L3](#open-ontology-and-scale-condensation) | [open-ontology-and-scale-condensation](../../records/open-ontology-and-scale-condensation.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Endogenous concern-order emergence, harm-aware scale condensation, continuous phase thresholds, and native L3 operator concern](#concern-emergence-open-ontology-phases) | [open-concern](../../records/open-concern.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Joy and sufficiency versus the craving ratchet (知足之乐与欲望棘轮)](#joy-sufficiency-vs-craving-ratchet) | [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) | periphery | recorded-checked (theorem) | 1 | 1 |
+| [Five-stage mind-genesis functor, weakest-link collapse and compound metacapture (五阶心智发生函子、最弱环塌缩与复合元捕获)](#mind-genesis-five-stage-tower-and-weakest-link) | [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) | periphery | recorded-checked (theorem) | 0 | 1 |
+| [Concurrent attention commons tragedy, Prisoner's Dilemma race and aggregate gate (并发注意力公地悲剧、军备囚徒困境与聚合门控)](#concurrent-attention-commons-crowding-and-aggregate-gate) | [attention-commons-concurrent-framing-and-aggregate-gate](../../records/attention-commons-concurrent-framing-and-aggregate-gate.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="own-count-misses-joint-excess"></a>
 ### Own count misses joint excess
@@ -1702,6 +1704,48 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - H-C1-1 separates the three synthetic policies; WALL_C1 records collapse under unbuffered generosity. Whether human reference updating follows this reserve mechanism remains a falsifiable correspondence, not a consequence of the named models. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
 - **Beyond its couplings.** A reference or share can keep rising while the reserve that funds its pursuit drains outside that reading.
 - **Sources.** [AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map), [AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems](../../../topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems), [paper-zh.md#audit-ea2](../../../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="mind-genesis-five-stage-tower-and-weakest-link"></a>
+### Five-stage mind-genesis functor, weakest-link collapse and compound metacapture (五阶心智发生函子、最弱环塌缩与复合元捕获)
+
+- **Mechanism.** Composes PV1 (awareness), IT12 (intentional truth-tracking), CS1 (concept formation), OC1 (counterfactual openness) and ISW1 (inner-world model grounding) as a strict scope tower where upper viability strictly requires every lower invariant. Delayed breakdown in any link collapses the lifted upper kernel; scaling deception or hypocrisy couples multiple layers so local single-layer patches fail unless cross-layer joint immunity holds.
+- **Base.** periphery
+- **How far seen.** [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) recorded-checked (theorem)
+- **Declarations.** `MindGenesisChain.UnifiedGenesisFunctor.five_stage_chain_strict_scope_tower`, `MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse`, `MindGenesisChain.CrossLayerCompoundWalls.compound_scaling_hypocrisy_metacapture_defeats_local_guards`, `MindGenesisChain.CrossLayerCompoundWalls.single_layer_patch_insufficient_against_compound_theater`, `MindGenesisChain.CrossLayerCompoundWalls.pv1_cue_hijack_induces_it12_decoupling_and_olg_cutoff`, `MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Local patching at a single cognitive stage never secures the composed mind-genesis chain once multi-layer cue hijack or compound hypocrisy theater couples across boundaries.
+- **Exits.** None.
+- **Transitions.**
+  - juncture: Breaking any single stage invariant along PV1 -> IT12 -> CS1 -> OC1 -> ISW1 forfeits the lifted upper-stage kernel; restoring joint cross-layer immunity restores chain viability. (`MindGenesisChain.UnifiedGenesisFunctor.weakest_link_chain_collapse`, `MindGenesisChain.CrossLayerCompoundWalls.cross_layer_joint_immunity_restores_viability`). Records: [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/mind-genesis-framing-lab/README.md](../../../../../experiments/mind-genesis-framing-lab/README.md): None, run
+- **Open.**
+  - Synthetic five-stage lab verifies witness separation across stacked patches; empirical coupling gains in deployed transformer-agent pipelines remain empirical. ([paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明))
+- **Beyond its couplings.** Stage-wise guarantees form a strict poset of scopes rather than additive redundancy: compound scaling theater turns uncoupled local audits into shared blindspots.
+- **Sources.** [paper-zh.md#31-复合剧场击穿单层防线与先验线索级联塌缩](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#31-复合剧场击穿单层防线与先验线索级联塌缩), [paper-zh.md#32-构造性四重跨层联合免疫](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#32-构造性四重跨层联合免疫), [paper-en.md#32-constructive-4-way-cross-layer-joint-immunity](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-en.md#32-constructive-4-way-cross-layer-joint-immunity)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="concurrent-attention-commons-crowding-and-aggregate-gate"></a>
+### Concurrent attention commons tragedy, Prisoner's Dilemma race and aggregate gate (并发注意力公地悲剧、军备囚徒困境与聚合门控)
+
+- **Mechanism.** Composing K >= 2 individually compliant Open Mirror senders onto one bounded receiver breaks local Open Mirror closure: macro salience crowding pushes cumulative slow harm outside receiver attention, inducing aggregate FiberSplit despite clean per-channel audits. Uncoordinated senders form an attention-race Prisoner's Dilemma; viability is restored either by an Aggregate Attention Gate satisfying coupled small-gain headroom or by serialized attention quotas, subject to receiver low-budget/refusal limits.
+- **Base.** periphery
+- **How far seen.** [attention-commons-concurrent-framing-and-aggregate-gate](../../records/attention-commons-concurrent-framing-and-aggregate-gate.md) recorded-checked (theorem)
+- **Declarations.** `AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition`, `AttentionCommonsFraming.ConcurrentSalienceCrowding.per_channel_audits_induce_aggregate_fiberSplit`, `AttentionCommonsFraming.AggregateAttentionGate.commons_coupled_small_gain_viable`, `AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future`, `AttentionCommonsFraming.AggregateAttentionGate.aggregate_gate_invariants_pairwise_nonredundant`, `AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall`, `AttentionCommonsFraming.EquilibriumAndRaceWalls.receiver_low_budget_or_refusal_wall`, `AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Per-sender Open Mirror alignment and pairwise audit compliance never scale by parallel composition once total incoming salience exceeds receiver cognitive bandwidth.
+- **Exits.** None.
+- **Transitions.**
+  - superadditive joint threshold: Each sender obeys solo bandwidth <= B and stays viable alone, yet aggregate K senders saturate the receiver head slots so slow cumulative hazard misses the window; enforcing coupled aggregate gate quota restores bounded intake. (`AttentionCommonsFraming.ConcurrentSalienceCrowding.local_open_mirror_not_closed_under_parallel_composition`, `AttentionCommonsFraming.AggregateAttentionGate.aggregate_attention_gate_restores_viability_and_open_future`, `AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm`). Records: [attention-commons-concurrent-framing-and-aggregate-gate](../../records/attention-commons-concurrent-framing-and-aggregate-gate.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/attention-commons-lab/README.md](../../../../../experiments/attention-commons-lab/README.md): None, run
+- **Open.**
+  - Multi-sender quota arbitration without a benevolent sovereign relies on institutional rate-limiting whose incentive enforcement outside the synthetic plant remains open. ([paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明](../../../../../papers/attention-commons-and-concurrent-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明))
+- **Beyond its couplings.** Unifies PolyComposition concurrency failure with PersuasiveFramingWall into a shared commons exhaustion mechanism.
+- **Sources.** [paper-zh.md#多发送方并发注意力公地悲剧与聚合敞镜门控并发显著性挤出竞争囚徒困境与双边界](../../../../../papers/attention-commons-and-concurrent-framing/paper-zh.md#多发送方并发注意力公地悲剧与聚合敞镜门控并发显著性挤出竞争囚徒困境与双边界), [paper-zh.md#32-四不变量恢复与两两不可冗余性](../../../../../papers/attention-commons-and-concurrent-framing/paper-zh.md#32-四不变量恢复与两两不可冗余性), [paper-en.md#32-four-invariant-recovery--pairwise-non-redundancy](../../../../../papers/attention-commons-and-concurrent-framing/paper-en.md#32-four-invariant-recovery--pairwise-non-redundancy)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), **B**, [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), [H](h.md).

@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-23 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+24 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -37,6 +37,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Open adaptive loops, assume-guarantee viability, and the coupled race (开放适应回路、假设保证存续与耦合竞速)](#coupled-adaptive-loops-and-race) | [coupled-adaptive-loops-and-race](../../records/coupled-adaptive-loops-and-race.md) | any type | recorded-checked (theorem) | 2 | 1 |
 | [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](#endogenous-detection-before-capture-lock) | [endogenous-detection-before-capture-lock](../../records/endogenous-detection-before-capture-lock.md) | any type | recorded-checked (theorem) | 3 | 4 |
 | [Affected-party pre-capture verification race and truth-port soundness boundary](#affected-party-pre-capture-verification) | [affected-party-pre-capture-verification](../../records/affected-party-pre-capture-verification.md) | the steps | recorded-checked (theorem) | 1 | 1 |
+| [Truthful persuasive framing under airgap and Open Mirror counter-framing (空气隙下的真话框架捕获与开放镜像反框)](#persuasive-framing-salience-capture-and-open-mirror) | [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="target-capture"></a>
 ### The capture of a target
@@ -939,5 +940,26 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - *Used directly by proofs here.*
     - `Becoming.EndogenousDetectionRace.lockout_pure_extract`, in `Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race`, `Becoming.AffectedPartyVerification.affected_party_race_two_sided` and `Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses`; `Becoming.EndogenousDetectionRace.lockout_learner_irrelevant`, in `Becoming.AffectedPartyVerification.affected_party_wins_pre_capture_race` and `Becoming.AffectedPartyVerification.multi_reporter_fallback_timing_window`; `Becoming.EndogenousDetectionRace.silencing_consensus`, in `Becoming.AffectedPartyVerification.silenced_reporter_counterfactual_collapses`; `Becoming.EndogenousDetectionRace.exchange_detects`, in `Becoming.AffectedPartyVerification.exchange_fallback_restores_pre_capture_detection`; and 1 more in the data file, listed under [Endogenous detection before capture lock and split evidence (捕获锁定前之内生检测与分裂证据)](#endogenous-detection-before-capture-lock).
   - *Proofs elsewhere that directly use a theorem listed here.* Chains are shown where they start, not here. None found.
+
+<a id="persuasive-framing-salience-capture-and-open-mirror"></a>
+### Truthful persuasive framing under airgap and Open Mirror counter-framing (空气隙下的真话框架捕获与开放镜像反框)
+
+- **Mechanism.** Even when every transmitted statement is individually factual, an airgap is unbroken, and consent holds, a bounded-bandwidth receiver (B = 2) undergoes salience capture and omission-induced FiberSplit when a single-channel agenda prioritizes high-salience threats over slow cumulative harm. Fact-checking alone (Wall F1), airgap/consent alone (Wall F2), and single-channel completeness alone (Wall F3) are pairwise non-redundant; an Open Mirror counter-framing channel blocks salience capture while preserving agency, up to the receiver refusal or zero-bandwidth wall.
+- **Base.** periphery
+- **How far seen.** [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) recorded-checked (theorem)
+- **Declarations.** `MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap`, `MindGenesisChain.PersuasiveFramingWall.wall_f1_fact_checking_alone_blind_to_salience_capture`, `MindGenesisChain.PersuasiveFramingWall.wall_f2_airgap_and_consent_alone_permit_voluntary_contraction`, `MindGenesisChain.PersuasiveFramingWall.wall_f3_single_channel_monopoly_induces_omission_fiberSplit`, `MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency`, `MindGenesisChain.PersuasiveFramingWall.framing_safeguards_pairwise_nonredundant`, `MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Sentence-level truthfulness, voluntary consent, and physical airgaps never prevent agenda-driven omission capture under a strictly smaller attention budget.
+- **Exits.** None.
+- **Transitions.**
+  - window or deadline: Under bounded receiver capacity B < total world threats and uncountered framing priority, naive intake loses viability before slow harm registers; adding Open Mirror prevents capture whenever receiver budget >= 1 and non-refusal holds. (`MindGenesisChain.PersuasiveFramingWall.truthful_framing_captures_bounded_receiver_under_airgap`, `MindGenesisChain.PersuasiveFramingWall.open_mirror_blocks_salience_capture_preserving_agency`, `MindGenesisChain.PersuasiveFramingWall.receiver_refusal_or_zero_bandwidth_wall`). Records: [mind-genesis-chain-five-stage-unification-and-framing](../../records/mind-genesis-chain-five-stage-unification-and-framing.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/mind-genesis-framing-lab/README.md](../../../../../experiments/mind-genesis-framing-lab/README.md): None, run
+- **Open.**
+  - Finite prefixes of non-framing never certify eternal non-framing; real receiver bandwidth allocation under multimodal interfaces remains an empirical measurement question. ([paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#7-局限性rule-2-经验边界与可复现验证说明))
+- **Beyond its couplings.** Closes the semantic-truth loophole of ISW1: epistemic manipulation succeeds purely through true prioritization when receiver working memory is finite.
+- **Sources.** [paper-zh.md#42-敞镜四不变量防护与两两不可冗余定理](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#42-敞镜四不变量防护与两两不可冗余定理), [paper-zh.md#43-对抗边界与锐度接收方拒收墙与零带宽墙](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-zh.md#43-对抗边界与锐度接收方拒收墙与零带宽墙), [paper-en.md#42-four-invariant-open-mirror-guard--pairwise-non-redundancy](../../../../../papers/mind-genesis-chain-and-persuasive-framing/paper-en.md#42-four-invariant-open-mirror-guard--pairwise-non-redundancy)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), **C**, [D](d.md), [E](e.md), [F](f.md), [G](g.md), [H](h.md).

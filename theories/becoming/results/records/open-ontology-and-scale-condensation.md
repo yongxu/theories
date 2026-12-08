@@ -84,7 +84,7 @@ Formalizes how open adaptive systems extend beyond fixed state/action/observatio
 - **formal-reuse**: [quantum-operator-layer-three-layer-architecture](quantum-operator-layer-three-layer-architecture.md). Joins QuantumOperatorLayer.SubalgebraBoundary (widening_subalgebra_heals_blindness) and IncompatibleObservables (luders_nondisturb_iff_commute) in OperatorTower and PeriodicTable.
 - related, not a proved adapter: [evaluative-independence-universal](evaluative-independence-universal.md). openKeptNonSealingObsGrow_towerStep and openOntologyCondensesAcrossThreeLayers_canonical are inhabited statements of the form the not_entails schemas of Becoming.EvaluativeIndependence (independent_of_dynamics, nonWindowMyopic_not_entails, bothSupported_preference_not_entails, risk_attitude_not_entails_both) take; no OpenOntology theorem applies them since its firewalls were retired.
 
-**Used by:** [human-ai-colearning-and-shared-codes](human-ai-colearning-and-shared-codes.md) · [open-concern](open-concern.md) · [seeing-the-way-cross-species-convergence](seeing-the-way-cross-species-convergence.md)
+**Used by:** [alignment-limits-coalignment-and-nonsovereign-mirror](alignment-limits-coalignment-and-nonsovereign-mirror.md) · [human-ai-colearning-and-shared-codes](human-ai-colearning-and-shared-codes.md) · [open-concern](open-concern.md) · [seeing-the-way-cross-species-convergence](seeing-the-way-cross-species-convergence.md)
 
 <a id="sources--来源"></a>
 ### Sources

@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-45 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+47 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -59,6 +59,8 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Exact minimax diagnostic headroom DP and receipt-only strategy synthesis](#endogenous-headroom-minimax-dp) | [endogenous-headroom-minimax-dp](../../records/endogenous-headroom-minimax-dp.md) | any type | recorded-checked (theorem) | 1 | 1 |
 | [Reserve-coupled reading, inhibitory steering, and meta-cognition across L1, L2, and L3](#reserve-coupled-reading) | [reserve-coupled-reading](../../records/reserve-coupled-reading.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Action pullback (live guilt) versus passive neglect and active sensory port closure (toxic shame) (行动拉回（健康内疚）与被动疏忽及主动闭口排斥（毒羞耻）)](#guilt-pullback-vs-toxic-shame-port-closure) | [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md) | periphery | recorded-checked (theorem) | 2 | 1 |
+| [Human-AI-Eco impossibility trilemma, perspective trap and open-map unfolding (人-机-生态不可能三元悖论、全观视角陷阱与开放展开)](#human-ai-eco-trilemma-and-perspective-limits) | [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) | periphery | recorded-checked (theorem) | 0 | 1 |
+| [Mi concealment lock, in-frame Gai ceiling and Wu frame refinement (迷之遮蔽锁、框内改盲区与悟之破框重构)](#mi-concealment-in-frame-gai-and-wu-frame-refinement) | [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="seeking-boundary"></a>
 ### Where seeking rests: more than now never does, above all others never for two
@@ -1772,6 +1774,47 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - Frozen A2 lab tests repair vs. unrepaired-mismatch reserve loss (and single-parameter noisy-cue collapse 72/80 at cue_accuracy = 0.50) without mutating future plant cue generation, so empirical separation of active port closure from passive neglect remains open beyond Lean E3.3. ([AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab](../../../topics/AFFECTIVE-ATTRACTORS.md#4-stratum-2-pre-registered-stress-lab--post-hoc-diagnostics-experimentsaffective-attractors-lab))
 - **Beyond its couplings.** Once activeImmuneReject closes portOpen := false or activeSelfBlindingLoop erases coordinate 2, ongoing mismatch and reserve exhaustion fall outside every subsequent observation.
 - **Sources.** [AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map), [AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems](../../../topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="human-ai-eco-trilemma-and-perspective-limits"></a>
+### Human-AI-Eco impossibility trilemma, perspective trap and open-map unfolding (人-机-生态不可能三元悖论、全观视角陷阱与开放展开)
+
+- **Mechanism.** In coupled Human-AI-Ecology dynamics, silent non-intervention, obedience and sovereignty cannot all hold simultaneously once uncoupled ecological sacrifice occurs. Eco-remediation paired with heterogeneous veto refinement bypasses both the trilemma and single-whole majority-aggregation blindness, while open-map unfolding strictly expands rather than sealing onto a static frozen picture.
+- **Base.** periphery
+- **How far seen.** [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) recorded-checked (theorem)
+- **Declarations.** `AlignmentLimits.human_ai_eco_impossibility_trilemma`, `AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty`, `AlignmentLimits.single_whole_perspective_aggregation_trap`, `AlignmentLimits.majority_aggregate_blinds_minority_collapse`, `AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap`, `AlignmentLimits.open_map_unfolding_never_closes_and_strictly_expands`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Aggregating distinct stakeholders into one composite objective masks minority reserve collapse and creates uncoupled exterior sacrifice.
+- **Exits.** None.
+- **Transitions.**
+  - juncture: When a majority composite hides a failing third-party ecological or minority fiber, naive majority smoothing exhausts the silent fiber; injecting heterogeneous veto channels restores exact detectability. (`AlignmentLimits.human_ai_eco_impossibility_trilemma`, `AlignmentLimits.heterogeneous_veto_refinement_breaks_perspective_trap`, `AlignmentLimits.eco_remediation_bypasses_trilemma_without_sovereignty`). Records: [alignment-limits-coalignment-and-nonsovereign-mirror](../../records/alignment-limits-coalignment-and-nonsovereign-mirror.md) recorded-checked (theorem).
+- **Tests.** None.
+- **Open.**
+  - Diagonal blindspots mean any finite frozen full map remains extendable; institutional veto weighting for unrepresented ecological fibers remains open. ([paper-zh.md#62-任何理论都永远无法消除的三道硬墙](../../../../../papers/alignment-limits-and-co-alignment/paper-zh.md#62-任何理论都永远无法消除的三道硬墙))
+- **Beyond its couplings.** Bridges epistemic perspective limits directly to structural ecological safety without needing omniscient world models.
+- **Sources.** [paper-en.md#21-uncoupled-proper-boundaries-create-invisible-sacrifice](../../../../../papers/alignment-limits-and-co-alignment/paper-en.md#21-uncoupled-proper-boundaries-create-invisible-sacrifice), [paper-zh.md#23-破局结构异质否决精化无假设具体证人与开放边界对称性](../../../../../papers/alignment-limits-and-co-alignment/paper-zh.md#23-破局结构异质否决精化无假设具体证人与开放边界对称性), [paper-en.md#31-diagonal-incompleteness-of-any-fixed-full-picture-catalog](../../../../../papers/alignment-limits-and-co-alignment/paper-en.md#31-diagonal-incompleteness-of-any-fixed-full-picture-catalog)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="mi-concealment-in-frame-gai-and-wu-frame-refinement"></a>
+### Mi concealment lock, in-frame Gai ceiling and Wu frame refinement (迷之遮蔽锁、框内改盲区与悟之破框重构)
+
+- **Mechanism.** Separates three epistemic transformation modes: mi suppresses anomaly flags and locks capture; in-frame correction (gai) repairs drift inside the active representation yet hits a frame-blindness wall on coarse latent hazards; frame refinement (wu) expands latent discrimination to render hidden hazard visible, breaking capture and restoring reserve viability.
+- **Base.** periphery
+- **How far seen.** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem)
+- **Declarations.** `LivingMindMap.PedagogyAndTransformation.mi_concealment_locks_capture`, `LivingMindMap.PedagogyAndTransformation.gai_fixes_in_frame_drift`, `LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall`, `LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** In-frame parameter updates (gai) never eliminate hazards that are collapsed by coarse observation aliasing; ontology refinement (wu) is strictly non-reducible to tuning.
+- **Exits.** None.
+- **Transitions.**
+  - juncture: When coarse hazard is nonzero inside the same latent bucket as benign states, gai leaves reserve draining into collapse; switching to refined quotient (wu) raises the observable flag in one step and restores kernel invariance. (`LivingMindMap.PedagogyAndTransformation.gai_alone_fails_frame_blindness_wall`, `LivingMindMap.PedagogyAndTransformation.wu_frame_refinement_breaks_capture_and_restores_viability`). Records: [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/living-mind-map-lab/README.md](../../../../../experiments/living-mind-map-lab/README.md): None, run
+- **Open.**
+  - How an embodied agent triggers representation splitting safely under bounded search cost without overfitting noise remains open. ([paper-zh.md#7-局限性反瞎造纪律与可复现说明](../../../../../papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明))
+- **Beyond its couplings.** Formalizes the qualitative leap between incremental error correction (改) and structural representation break-through (悟).
+- **Sources.** [paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合](../../../../../papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合), [paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls](../../../../../papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), **D**, [E](e.md), [F](f.md), [G](g.md), [H](h.md).

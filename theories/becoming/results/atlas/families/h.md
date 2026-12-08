@@ -10,7 +10,7 @@ The atlas's views: [the atlas](../ATLAS.md) · [the premise ledger](../PREMISES.
 
 The account's dynamics (attractors, locks, drains, absorptions, cycles, closures and kept regions), each with the records and declarations that state it. The atlas is a curated layer beside the records ([vocabulary](../vocabulary.json), [entries](../entries)); it creates no result and strengthens no proof. It adds nothing to how far anything has been seen: an entry shows each of its records' status and kind as the record says, never merged into one scale, and an entry with no record says whether it is argued, conjectured, a reading or open, and cites where. Hypotheses are quoted from the records by their place in the record's list, counted from 1. The atlas maps dynamics: how what one opens or closes ranks is [chapter 7's question](../../../chapters/07-SIGNIFICANCE.md), where widening and narrowing are more and less future, not good and evil, so no entry marks a dynamic good or bad, and what one does to what lies beyond its couplings is under *Beyond its couplings*. The lines on uses between proofs, last in an entry's section, are no part of the curated layer: they are computed at each render from what Lean printed of its proof terms and from the declarations the entries list, and typed by no one; they too create no result.
 
-71 of the atlas's 262 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
+72 of the atlas's 272 dynamics. A catalogue to look things up in, not to read through: the table is its index, and an entry's section holds the rest.
 
 | Dynamic | Records | Base | How far seen | Exits | Open |
 |---|---|---|---|---:|---:|
@@ -85,6 +85,7 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
 | [Non-possessive support across L1, L2, and L3](#non-possessive-support) | [non-possessive-support](../../records/non-possessive-support.md) | any type | recorded-checked (theorem) | 0 | 1 |
 | [Multi-modal affective routing and metabolic sweet-spot viability (多模情绪路由与代谢甜点存活性)](#affective-mode-bank-and-valence-routing) | [affective-attractors-and-moral-alignment](../../records/affective-attractors-and-moral-alignment.md) | periphery | recorded-checked (theorem) | 2 | 1 |
 | [Benign emulation versus malicious envy and the Red Queen race (良性效法、恶性嫉妒与红皇后竞赛)](#benign-emulation-vs-malicious-envy-red-queen) | [cognitive-attractors-and-theory-of-mind](../../records/cognitive-attractors-and-theory-of-mind.md) | periphery | recorded-checked (theorem) | 0 | 1 |
+| [You-Si forethought vs rumination and Six Desires Yi-proxy self-excitation (忧思前瞻与反刍二分及六欲意门内生自激脱缰)](#you-si-rumination-and-six-desires-grounded-gates) | [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) | periphery | recorded-checked (theorem) | 0 | 1 |
 
 <a id="generation-and-degeneration-at-two-grains"></a>
 ### Generation, keeping and degeneration at two grains (生成、守、退化)
@@ -2950,6 +2951,27 @@ The account's dynamics (attractors, locks, drains, absorptions, cycles, closures
   - H-C2-1 distinguishes emulation, sabotage and the positional race in the synthetic plant; WALL_C2 shows that unbounded learning effort also collapses. Transfer to human rank incentives and adaptive changes of beta remains open. ([AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map))
 - **Beyond its couplings.** A positional score can prefer damage to both parties because it reads their difference; equal rank can persist throughout joint depletion.
 - **Sources.** [AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map](../../../topics/AFFECTIVE-ATTRACTORS.md#2-six-family-live-vs-locked-affective-dynamics-map), [AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems](../../../topics/AFFECTIVE-ATTRACTORS.md#3-stratum-1-formal-verification-ledger-affectiveattractors--37-machine-checked-theorems), [paper-zh.md#audit-ea2](../../../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md#audit-ea2)
+- **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
+
+<a id="you-si-rumination-and-six-desires-grounded-gates"></a>
+### You-Si forethought vs rumination and Six Desires Yi-proxy self-excitation (忧思前瞻与反刍二分及六欲意门内生自激脱缰)
+
+- **Mechanism.** Separates productive forethought (忧/思), which converts small attention investment into early rescue of delayed cliffs, from zero-information closed rumination, which spins unreadably while draining reserves to zero. On the Six Desires (眼耳鼻舌身意), external sensory ports remain physically clamped and bounded, whereas ungrounded internal ideation (意) lacks hardware saturation and spirals via self-excitation unless grounded to the kernel.
+- **Base.** periphery
+- **How far seen.** [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem)
+- **Declarations.** `LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy`, `LivingMindMap.SevenEmotionsAndSixDesires.productive_forethought_rescues_delayed_hazard`, `LivingMindMap.SevenEmotionsAndSixDesires.zero_info_rumination_drains_to_zero_wall`, `LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack`, `LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel`
+- **Hypotheses, quoted from the records.** None.
+- **Premises, by law.** None.
+- **Forbids.** Repetitive worry without hazard coupling never rescues future cliffs, and physical sensory clamping alone never tames unbounded internal craving (意) amplification.
+- **Exits.** None.
+- **Transitions.**
+  - loop onset: Zero-info rumination enters an unproductive cycle draining below floor, while ungrounded yi-proxy feedback drives unbounded self-excitation; anchoring attention/intent onto physical kernel bounds preserves viability across all six gates. (`LivingMindMap.SevenEmotionsAndSixDesires.you_si_forethought_vs_rumination_dichotomy`, `LivingMindMap.SevenEmotionsAndSixDesires.six_desires_sensory_saturation_vs_yi_proxy_hijack`, `LivingMindMap.SevenEmotionsAndSixDesires.six_gates_grounded_regulation_preserves_kernel`). Records: [living-mind-pedagogy-attention-and-seven-emotions-six-desires](../../records/living-mind-pedagogy-attention-and-seven-emotions-six-desires.md) recorded-checked (theorem).
+- **Tests.**
+  - [experiments/living-mind-map-lab/README.md](../../../../../experiments/living-mind-map-lab/README.md): None, run
+- **Open.**
+  - Distinguishing early productive worry signals from compulsive internal feedback in clinical or LLM chain-of-thought settings remains an open measurement interface. ([paper-zh.md#7-局限性反瞎造纪律与可复现说明](../../../../../papers/living-mind-full-map/paper-zh.md#7-局限性反瞎造纪律与可复现说明))
+- **Beyond its couplings.** Explains structurally why the sixth faculty (意) is uniquely prone to infinite proxy runaway relative to the five bounded sensory organs.
+- **Sources.** [paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合](../../../../../papers/living-mind-full-map/paper-zh.md#活心全图坐标系成长蜕变内生注意与七情六欲的双边界整合), [paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls](../../../../../papers/living-mind-full-map/paper-en.md#living-mind-full-map-coordinates-growth-endogenous-attention-seven-emotions-and-six-desires-under-dual-firewalls)
 - **Uses between proofs.** Not read: this entry lists no theorem of the print, so no line can be computed for it ([what a line of this kind says, and what it does not](../TERRAIN.md#uses-between-proofs)).
 
 [The atlas](../ATLAS.md), with every family's index. Families: [A](a.md), [B](b.md), [C](c.md), [D](d.md), [E](e.md), [F](f.md), [G](g.md), **H**.
