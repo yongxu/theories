@@ -2,15 +2,15 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 138,
+  "manifest_total_modules": 139,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 122,
+    "living-lens": 123,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
   },
-  "zero_fan_in_total": 47,
+  "zero_fan_in_total": 48,
   "duplicate_primitives": {
     "baseline": {
       "FiberSplit": 0,
@@ -328,20 +328,21 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 20,
-      "zero_axiom_count": 11,
+      "module_count": 21,
+      "zero_axiom_count": 12,
       "mathlib_count": 9,
       "verified_pillar_coverage": {
-        "P1": 20,
-        "P2": 19,
+        "P1": 21,
+        "P2": 20,
         "P3": 17,
-        "P4": 16
+        "P4": 17
       },
       "modules": [
         "BipolarOpenTower",
         "BipolarOpenTowerContinuous",
         "EndogenousOrderEscape",
         "EvolutionaryWay",
+        "ExchangeLawRepresentation",
         "Item12ScopePhaseBoundary",
         "LivingMindMap",
         "MindGenesisChain",
@@ -2267,7 +2268,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 1,
-      "file_count": 28,
+      "file_count": 29,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4193,6 +4194,28 @@
         "OperationalSpace",
         "ProbabilityCore"
       ]
+    },
+    {
+      "module": "ExchangeLawRepresentation",
+      "source": "exchange-law-representation/ExchangeLawRepresentation.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": []
     }
   ]
 }

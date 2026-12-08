@@ -330,7 +330,7 @@
         "DaoliGrammar.quasiMetric_is_kernel_quasiDist",
         "DaoliGrammar.unified_substrate_synthesis"
       ],
-      "sha256": "8a93cf7d676424f50049a85a6ad3b4d5ac33d146a8307779c1a57e3c14ec56e1"
+      "sha256": "abe5306b495eea38781656d371b64128b54d38e07ed2e9d4ee475fe8c8e2acf8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Alignment/AlignmentPathologies.lean",
@@ -611,12 +611,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b5a3fc3d73db2984cb7ddaa7379c5b589826aecaf828a7cda7948c1b8c9af93c"
+      "sha256": "aa0442ac969325b258060ac8c6b1419b991a140bc479724e85393e2c8b594492"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
       "role": "integration",
-      "sha256": "89ff4c5f39bf198a624eec96cd25ea63ea491bb0e198c035e06201cf5a7c34c9"
+      "sha256": "0b9b226a3fd30419c1d34e000d4a372e30d1850880a0a915234be795bbd49dbb"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",

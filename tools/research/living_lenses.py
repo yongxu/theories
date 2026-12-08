@@ -318,6 +318,7 @@ LENS_CLUSTERS: list[dict[str, Any]] = [
             "EndogenousOrderEscape",
             "ScaleIrreducibility",
             "RemainingFormalClosures",
+            "ExchangeLawRepresentation",
             "LivingMindMap",
         ],
         "razor": {
