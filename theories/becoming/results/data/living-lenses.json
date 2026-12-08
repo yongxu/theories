@@ -2654,7 +2654,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3709,7 +3709,9 @@
         "P3",
         "P4"
       ],
-      "periphery_deps": []
+      "periphery_deps": [
+        "OpenCarrierEmergence"
+      ]
     },
     {
       "module": "MindGenesisChain",

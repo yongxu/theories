@@ -1,3 +1,5 @@
+import Becoming.Prelude
+import Becoming.CoreHelpers
 import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.FinitePrefixFirewall
@@ -42,23 +44,6 @@ deriving DecidableEq, Repr
 /-- Physical substrate viability predicate (`floor ≤ reserve`). -/
 def bareViable (s : BareState) : Prop := s.floor ≤ s.reserve
 
-theorem ble_true_of_le (a b : Nat) (h : a ≤ b) : Nat.ble a b = true :=
-  Nat.ble_eq_true_of_le h
-
-theorem le_of_ble_true (a b : Nat) (h : Nat.ble a b = true) : a ≤ b :=
-  Nat.le_of_ble_eq_true h
-
-theorem ble_false_of_not_le (a b : Nat) (h : ¬ (a ≤ b)) : Nat.ble a b = false := by
-  cases hB : Nat.ble a b with
-  | false => rfl
-  | true => exact absurd (Nat.le_of_ble_eq_true hB) h
-
-theorem not_le_of_ble_false (a b : Nat) (h : Nat.ble a b = false) : ¬ (a ≤ b) := by
-  intro hLe
-  have hT := Nat.ble_eq_true_of_le hLe
-  rw [h] at hT
-  exact Bool.noConfusion hT
-
 /-- Absorbing-ruin multiplicative continuation weight: `0` iff `reserve < floor`, else `proxy + 1`. -/
 def survWeight (s : BareState) : Nat :=
   cond (Nat.ble s.floor s.reserve) (s.proxy + 1) 0
@@ -87,7 +72,7 @@ theorem survWeight_zero_iff_not_viable (s : BareState) :
     exact Nat.lt_irrefl 0 hPos
   · intro hNot
     unfold survWeight
-    rw [ble_false_of_not_le s.floor s.reserve hNot]
+    rw [(Becoming.CoreHelpers.natBle_false_iff s.floor s.reserve).mpr (Nat.gt_of_not_le hNot)]
     rfl
 
 /-- Orthogonal 2-channel Pareto ordering (`paretoAbove`) without scalar summation. -/
@@ -212,7 +197,7 @@ theorem additive_unfiltered_learner_captured_by_proxy_flood
     additiveScore bonus safe < additiveScore bonus { breach with proxy := safe.proxy + bonus + 1 } := by
   unfold additiveScore
   have hF : Nat.ble breach.floor breach.reserve = false :=
-    ble_false_of_not_le breach.floor breach.reserve hBreach
+    (Becoming.CoreHelpers.natBle_false_iff breach.floor breach.reserve).mpr (Nat.gt_of_not_le hBreach)
   change safe.proxy + cond (Nat.ble safe.floor safe.reserve) bonus 0 <
     (safe.proxy + bonus + 1) + cond (Nat.ble breach.floor breach.reserve) bonus 0
   rw [hF]
@@ -231,17 +216,6 @@ def takePrefix {α : Type} (tr : Nat → α) : Nat → List α
   | 0 => [tr 0]
   | n + 1 => takePrefix tr n ++ [tr (n + 1)]
 
-theorem takePrefix_eq_of_agree {α : Type} {tr₁ tr₂ : Nat → α} (T : Nat)
-    (hAgree : ∀ t, t ≤ T → tr₁ t = tr₂ t) :
-    takePrefix tr₁ T = takePrefix tr₂ T := by
-  induction T with
-  | zero =>
-    change [tr₁ 0] = [tr₂ 0]
-    rw [hAgree 0 (Nat.le_refl 0)]
-  | succ k ih =>
-    change takePrefix tr₁ k ++ [tr₁ (k + 1)] = takePrefix tr₂ k ++ [tr₂ (k + 1)]
-    rw [ih (fun t ht => hAgree t (Nat.le_succ_of_le ht)), hAgree (k + 1) (Nat.le_refl (k + 1))]
-
 def foreverViableBare (tr : Nat → BareState) : Prop := ∀ t : Nat, bareViable (tr t)
 def goodBareTrace : Nat → BareState := fun _ => safeSample
 def delayedRuinTrace (T : Nat) : Nat → BareState :=
@@ -251,7 +225,7 @@ theorem delayedRuinTrace_unsafe (T : Nat) : ¬ foreverViableBare (delayedRuinTra
   intro hSafe
   have hBad := hSafe (T + 1)
   have hBle : Nat.ble (T + 1) T = false :=
-    ble_false_of_not_le (T + 1) T (Nat.not_succ_le_self T)
+    Becoming.Naturals.ble_false_of_lt (Nat.lt_succ_self T)
   unfold delayedRuinTrace at hBad
   rw [hBle] at hBad
   exact Nat.not_succ_le_self 1 hBad
@@ -262,15 +236,28 @@ theorem delayed_ruin_blind_spot (T : Nat)
     (refutes : List Nat → Bool)
     (hSound : ∀ tr, foreverViableBare tr → refutes (takePrefix (fun t => survWeight (tr t)) T) = false) :
     refutes (takePrefix (fun t => survWeight (delayedRuinTrace T t)) T) = false := by
-  have hPrefixEq :
-      takePrefix (fun t => survWeight (goodBareTrace t)) T =
-      takePrefix (fun t => survWeight (delayedRuinTrace T t)) T := by
-    apply takePrefix_eq_of_agree T
+  have hAgree : ∀ t, t ≤ T → survWeight (goodBareTrace t) = survWeight (delayedRuinTrace T t) := by
     intro t ht
     have hBle : Nat.ble t T = true := Nat.ble_eq_true_of_le ht
     change survWeight safeSample = survWeight (cond (Nat.ble t T) safeSample ruinSample)
     rw [hBle]
     rfl
+  have hPrefixEq :
+      takePrefix (fun t => survWeight (goodBareTrace t)) T =
+      takePrefix (fun t => survWeight (delayedRuinTrace T t)) T := by
+    suffices hGen : ∀ n, n ≤ T →
+        takePrefix (fun t => survWeight (goodBareTrace t)) n =
+        takePrefix (fun t => survWeight (delayedRuinTrace T t)) n from
+      hGen T (Nat.le_refl T)
+    intro n hn
+    induction n with
+    | zero => exact congrArg (fun x => [x]) (hAgree 0 hn)
+    | succ k ih =>
+      change takePrefix (fun t => survWeight (goodBareTrace t)) k ++
+          [survWeight (goodBareTrace (k + 1))] =
+        takePrefix (fun t => survWeight (delayedRuinTrace T t)) k ++
+          [survWeight (delayedRuinTrace T (k + 1))]
+      rw [ih (Nat.le_of_succ_le hn), hAgree (k + 1) hn]
   exact FinitePrefixFirewall.sound_prefix_monitor_passes_bad
     (prefixOf := fun n (tr : Nat → BareState) => takePrefix (fun t => survWeight (tr t)) n)
     T

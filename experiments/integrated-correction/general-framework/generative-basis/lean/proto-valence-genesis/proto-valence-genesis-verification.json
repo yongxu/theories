@@ -6,7 +6,7 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T202806.499456Z",
+  "utc": "20261208T104956.509307Z",
   "tampers_checked": true,
   "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `ProtoValenceGenesis` (`Row PV1`) across four zero-axiom Init-only L1 submodules (`AutopoieticLadder`, `MultiChannelAndBudget`, `AnticipatoryPullback`, `ValenceAlienationDuality`) plus unified root barrel (`ProtoValenceGenesis.lean`). Formalizes the strict five-level autopoietic ladder separation `L0 (Stone) < L1 (Flame) < L2 (Thermostat) < L3 (Autopoietic Reflex) < L4 (Anticipatory Proto-Valence)`, multi-channel anti-scalarity via `Becoming.Kernel.Enriched.total_refutes_crossed_relations` with metabolic maintenance sweet spot (`MetabolicSweetSpot`), anticipatory world-model pullback and `Becoming.Kernel.Modal.ParamIndep` / `Becoming.FinitePrefixFirewall` walls, and valence–alienation duality showing the exact same L4 policy succeeds in coupled worlds and fails under cue-decoupled hijack (`proto_valence_genesis_unified_staircase`). Limitations & failure walls: theorems hold inside explicit discrete `Init`-only models and do not establish empirical correspondence to real biological or AI systems (Rule 2); finite passing logs never certify eternal persistence (`验 ⊭`, `Becoming.FinitePrefixFirewall`), and coupled or hijack dynamics never entails normative orientation (`独 ⊭`, `ParamIndep.cannot_entail`).",
   "source_paths": {
@@ -20,7 +20,7 @@
     "ProtoValenceGenesis.AutopoieticLadder": "cc14c6f3da86c6f48279b86bb2f82fbd5ad1a5956e734a3b537df0f0eb14fa94",
     "ProtoValenceGenesis.MultiChannelAndBudget": "cb8a329486110b659bf8c4a9658080ed7e441e21f5fb628bd069e9bd70051a32",
     "ProtoValenceGenesis.AnticipatoryPullback": "21e5944e17b17d93d74eb8c4c390e20c1729f25a4054635569f96a23e1486767",
-    "ProtoValenceGenesis.ValenceAlienationDuality": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+    "ProtoValenceGenesis.ValenceAlienationDuality": "d7753d7e2f413a84d6b31fe41d4f0e03215973a8372d452c22e0769d29b62e64",
     "ProtoValenceGenesis": "ff64c57e46e40a92d51d7585cc9b52ece1c6bba35f80b5a788abf6d5d9433b2c"
   },
   "modules": [
@@ -38,7 +38,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 652,
+      "transitive_import_count": 653,
       "total_env_constants": 71,
       "authored_theorem_count": 16,
       "authored_def_and_type_count": 38,
@@ -394,7 +394,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 604,
+      "transitive_import_count": 605,
       "total_env_constants": 194,
       "authored_theorem_count": 18,
       "authored_def_and_type_count": 96,
@@ -1123,7 +1123,7 @@
         "Init",
         "Init"
       ],
-      "transitive_import_count": 670,
+      "transitive_import_count": 671,
       "total_env_constants": 156,
       "authored_theorem_count": 21,
       "authored_def_and_type_count": 82,
@@ -1771,7 +1771,7 @@
     {
       "module": "ProtoValenceGenesis.ValenceAlienationDuality",
       "file": "proto-valence-genesis/ProtoValenceGenesis/ValenceAlienationDuality.lean",
-      "sha256": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2",
+      "sha256": "d7753d7e2f413a84d6b31fe41d4f0e03215973a8372d452c22e0769d29b62e64",
       "layer": "L1",
       "layer_role": "L1-zero-axiom-core",
       "axiom_policy": "zero-axiom-authored (Init + Becoming.Kernel.* only; zero Mathlib)",
@@ -1785,16 +1785,14 @@
         "Init",
         "ProtoValenceGenesis.AnticipatoryPullback"
       ],
-      "transitive_import_count": 671,
-      "total_env_constants": 58,
-      "authored_theorem_count": 14,
-      "authored_def_and_type_count": 27,
-      "compiler_helper_count": 17,
+      "transitive_import_count": 672,
+      "total_env_constants": 52,
+      "authored_theorem_count": 12,
+      "authored_def_and_type_count": 25,
+      "compiler_helper_count": 15,
       "authored_theorems": {
         "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care": [],
         "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care": [],
-        "ProtoValenceGenesis.ble_false_of_lt": [],
-        "ProtoValenceGenesis.ble_true_of_le": [],
         "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit": [],
         "ProtoValenceGenesis.calm_prefix_constant": [],
         "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff": [],
@@ -1821,8 +1819,6 @@
         "ProtoValenceGenesis.CareStance.reciprocalCare.elim": [],
         "ProtoValenceGenesis.EternalCoupledValence": [],
         "ProtoValenceGenesis.NormativeCare": [],
-        "ProtoValenceGenesis.ble_false_of_lt._f": [],
-        "ProtoValenceGenesis.ble_true_of_le._f": [],
         "ProtoValenceGenesis.calm_prefix_constant._f": [],
         "ProtoValenceGenesis.hijackEnvStep": [],
         "ProtoValenceGenesis.l4HijackProcess": [],
@@ -1843,16 +1839,6 @@
         },
         {
           "name": "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "ProtoValenceGenesis.ble_false_of_lt",
-          "kind": "theorem",
-          "axioms": []
-        },
-        {
-          "name": "ProtoValenceGenesis.ble_true_of_le",
           "kind": "theorem",
           "axioms": []
         },
@@ -1977,16 +1963,6 @@
           "axioms": []
         },
         {
-          "name": "ProtoValenceGenesis.ble_false_of_lt._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
-          "name": "ProtoValenceGenesis.ble_true_of_le._f",
-          "kind": "definition",
-          "axioms": []
-        },
-        {
           "name": "ProtoValenceGenesis.calm_prefix_constant._f",
           "kind": "definition",
           "axioms": []
@@ -2060,7 +2036,7 @@
         "ProtoValenceGenesis.MultiChannelAndBudget",
         "ProtoValenceGenesis.ValenceAlienationDuality"
       ],
-      "transitive_import_count": 674,
+      "transitive_import_count": 675,
       "total_env_constants": 19,
       "authored_theorem_count": 13,
       "authored_def_and_type_count": 4,
@@ -2177,6 +2153,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 82,
-  "total_authored_declarations": 329
+  "total_authored_theorems": 80,
+  "total_authored_declarations": 325
 }
