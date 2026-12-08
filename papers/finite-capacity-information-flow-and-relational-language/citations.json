@@ -25,7 +25,7 @@
     },
     "DaoliGrammar": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
-      "receipt_sha256": "980778aa4271cbc52e6227ff4358de026daf9a0ff72ac6f11c3bc5d5722db081"
+      "receipt_sha256": "21f0a6ddf0fda72d74081a9b3ba50cd14e78acd44e296bede03c9347e9515b57"
     },
     "AlignmentFrontiers": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
@@ -284,7 +284,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.valueBase_is_kernel_orderedScale",
-      "line": 51,
+      "line": 53,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar P2: Executable value base instantiates OrderedScale (0 axioms)"
@@ -295,7 +295,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.quasiMetric_is_kernel_quasiDist",
-      "line": 58,
+      "line": 60,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar P2: Executable relational metric instantiates QuasiDist (0 axioms)"
@@ -306,7 +306,7 @@
       "module": "DaoliGrammar",
       "file": "daoli-grammar/DaoliGrammar.lean",
       "full_name": "DaoliGrammar.unified_substrate_synthesis",
-      "line": 66,
+      "line": 68,
       "kind": "theorem",
       "axioms": [],
       "claim": "Language/Grammar: Unified 0-axiom relational substrate synthesis"

@@ -31,6 +31,7 @@ import DaoliGrammar.FormalChinese.XRayDichotomy
 import DaoliGrammar.FormalChinese.ExportedShowcases
 import DaoliGrammar.FormalChinese.Master
 import DaoliGrammar.ClassicalClosure
+import DaoliGrammar.FiniteBasisRefinement
 
 /-!
 # DaoliGrammar — Unified `0`-Axiom `Init`-Only Grammar, Substrate & Contract Package
