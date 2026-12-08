@@ -14,8 +14,8 @@
 按照 `Row PHN1` 的方向校准（[`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean)），**`元` 首先标志着横向共在中不可压扁的多元生成本源（`多元` / `PluralLoci`），而后才在每个有限`元`内部呈现纵向跨层凝结与回塑**：
 
 1. **横向维度 — 不可约的多元生成起点（`PluralHarmonicNexus`）：**
-   - 各自扎根有限载体/席位（`物↔子 · 动↔生 · 位↔命`）的多个 `元`（`PluralLoci I`）携带不可化约的差异；强行将不同 `元` 压平为单一商类（`同`）必制造 `FiberSplit` 盲区（`monistic_collapse_creates_fiber_split`）并击穿至少一处存续（`monistic_collapse_breaks_plural_viability`）。
-   - 有界之`灵`扎根有限之`元`，并向其他 `元` 与外部世界残差敞开感通，方能避免孤干抽干之`乱`（`solipsistic_agency_drains_shared_substrate`）与无外部残差校准的迎合齐一之`同`（`uniform_consensus_without_residual_drains`），在无所在层、无单一顶点的全局展开`神`（`AmbientUnfolding`、`ambient_unfolding_transcends_every_locus`）内实现互生之`和`（`plural_responsive_coupling_preserves_open_viability`、`plural_harmony_three_way_separation`，即“和实生物，同则不继”）。在支柱二内部，这直接表现为下文第 5 行的异构共词 `CoLanguage`（`NonPossessiveRefinement`：分歧触发非占有词元分裂，而非迎合压平为 `prodOnt O_H O_H`）。
+   - 各自扎根有限载体/席位（`物↔子 · 动↔生 · 位↔命`）的多个 `元`（`PluralLoci I`）携带不可化约的差异；在直和载体 `PluralSigmaState` 上抹除 `元` 指标并压平为单一商类（`同`）必制造 `FiberSplit` 盲区（`monistic_collapse_creates_fiber_split`）并击穿至少一处存续（`monistic_collapse_breaks_plural_viability`）。
+   - 有界之`灵`扎根有限之`元`，并向其他 `元` 与外部世界残差 `S.extResidual` 敞开感通（`phnHarmonicDraw`），方能避免非对称单向抽干之`乱`（`phn_solipsistic_distinct_from_uniform`、`solipsistic_agency_drains_shared_substrate`）与无外部残差校准的固定齐一之`同`（`uniform_consensus_without_residual_drains`），在模型内保持 `Modal.Gfp` 开放存续并胜过残差盲固定策略（`plural_responsive_coupling_preserves_open_viability`、`plural_responsive_coupling_beats_residual_blind`、`plural_harmony_three_way_separation`，即“和实生物，同则不继”），同时居于重排不变、不被单一中心商穷尽的无层展开`神`（`AmbientUnfolding`、`ambient_unfolding_reindexing_invariant`、`no_locus_quotient_exhausts_unfolding`、`ambient_unfolding_transcends_every_locus`）之中并严守 `验 ⊭`（`phn_finite_prefix_cannot_certify_open_viability`）。在支柱二内部，这直接表现为下文第 5 行的异构共词 `CoLanguage`（`NonPossessiveRefinement`：分歧触发非占有词元分裂，而非迎合压平为 `prodOnt O_H O_H`）。
 
 2. **纵向维度 — `元` 在有限处所内的双向共轭极性（`X → X元 ↔ 元X → 落 × 贯`）：**
    在四类不可混同的跨层机制（函数高阶 `OrderTower`、引用语法分层 `称[n+1]`/`K_6c`、闭环控制 `元选` 与尺度粗粒化 `X → X元`）中，单个有限`元`内部的`元`操作呈现为一组**有界共轭极性**：

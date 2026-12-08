@@ -8,7 +8,7 @@
 
 ## 1. Phase B 抬升：将 `BOT1`（`0` 公理离散塔）接通 `OperationalSpace`（`L2/L3`, `Std 3`）（`公 ⇄`）
 
-Phase A（`Row BOT1`，纯 `Init` 零公理离散包 `BipolarOpenTower`，主题页 [`BIPOLAR-OPEN-TOWER.zh.md`](BIPOLAR-OPEN-TOWER.zh.md)）完成了**单塔具身三层**（`物↔子 · 动↔生 · 位↔命` 与有界局内能动界面）、`V4` 无损群切片、`Nat` 近似席位管以及 `Nat` 四墙统一锥的构造；随后 `Row PHN1` 在同包内加入 [`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean)（使 `BOT1` 扩展至 `88` 条定理 / `175` 项声明，`0`-ax），明确区分单个具身处所与**无所在层、无单一顶点的全局展开`神`（`AmbientUnfolding`）内由多元`元`（`PluralLoci`）经开放之`灵`共在的谐和网**。
+Phase A（`Row BOT1`，纯 `Init` 零公理离散包 `BipolarOpenTower`，主题页 [`BIPOLAR-OPEN-TOWER.zh.md`](BIPOLAR-OPEN-TOWER.zh.md)）完成了**单塔具身三层**（`物↔子 · 动↔生 · 位↔命` 与有界局内能动界面）、`V4` 无损群切片、`Nat` 近似席位管以及 `Nat` 四墙统一锥的构造；随后 `Row PHN1` 在同包内加入 [`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean)（使 `BOT1` 扩展至 `98` 条定理 / `196` 项声明，`0`-ax），明确区分单个具身处所与**无所在层、无单一顶点的全局展开`神`（`AmbientUnfolding`）内由多元`元`（`PluralLoci`）经开放之`灵`共在的谐和网**。
 
 Phase B（`Row BOT2`，`BipolarOpenTowerContinuous`，共 `3` 个子模块 + `0` 声明根入口、`59` 条声明 = `36` 条定理 / `21` 个定义 / `2` 个类型、`Std 3` 标准公理 `[Classical.choice, Quot.sound, propext]`、回执 SHA-256 `0b6983e7ac0c846a53c792f219d6b66c5b3483d9e24faf1859353fce063672c0`）把单塔具身三层及多体耦合的离散骨架抬升到 `OperationalSpace` 的实数、常微分流与基范数/量子通道几何上（其连续二次小增益 `willems_small_gain_dichotomy_witness` 亦对应多中心耦合稳定与失控边界，而无强迫多元之`愿`仍置身 `独 ⊭` 之外）：
 
