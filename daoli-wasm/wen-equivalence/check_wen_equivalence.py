@@ -11,6 +11,7 @@ import argparse
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -119,7 +120,18 @@ def static_audit(export_rel: str, equiv_rel: str, expected_theorems: int) -> dic
     }
 
 
+def find_lean() -> str:
+    pinned = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.30.0-rc2" / "bin" / "lean"
+    if pinned.is_file():
+        return str(pinned)
+    found = shutil.which("lean")
+    if not found:
+        raise FileNotFoundError("lean executable not found")
+    return found
+
+
 def run_lean_checks() -> None:
+    lean_bin = find_lean()
     olean_dir = resolve_becoming_olean_dir()
     if not olean_dir.is_dir():
         raise FileNotFoundError(f"Prebuilt Becoming .olean directory missing: {olean_dir}")
@@ -138,8 +150,8 @@ def run_lean_checks() -> None:
             exp_olean = tmp_path / export_rel.replace(".lean", ".olean")
             eqv_src = HERE / equiv_rel
             for cmd in [
-                ["lean", "-DwarningAsError=true", "-o", str(exp_olean), str(exp_src)],
-                ["lean", "-DwarningAsError=true", str(eqv_src)],
+                [lean_bin, "-DwarningAsError=true", "-o", str(exp_olean), str(exp_src)],
+                [lean_bin, "-DwarningAsError=true", str(eqv_src)],
             ]:
                 res = subprocess.run(cmd, cwd=HERE, env=env, capture_output=True, text=True)
                 if res.returncode != 0:

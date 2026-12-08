@@ -36,15 +36,7 @@ FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a33459
 HERE = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
 WEN_KERNEL_BUNDLE = REPO_ROOT / "daoli-wasm" / "wen-kernel" / "bundle.mjs"
-LEAN_EQ_DIR = (
-    REPO_ROOT
-    / "experiments"
-    / "integrated-correction"
-    / "general-framework"
-    / "generative-basis"
-    / "lean"
-    / "wen-equivalence"
-)
+LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
 EXPORT_DIR = LEAN_EQ_DIR / "WenMetaExport"
 
 MODULES: list[tuple[str, str]] = [
@@ -403,7 +395,8 @@ process.stdout.write(JSON.stringify({
 
 def run_live_lean_replay(exported_files: list[tuple[pathlib.Path, str]]) -> None:
     """Replay all exported WenMetaExport/*.lean files via live `lean -DwarningAsError=true` (BO10 slot)."""
-    lean_bin = shutil.which("lean")
+    pinned = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.30.0-rc2" / "bin" / "lean"
+    lean_bin = str(pinned) if pinned.is_file() else shutil.which("lean")
     if not lean_bin:
         raise FileNotFoundError("Live Lean mode requested, but `lean` binary not found in PATH")
     for path, _root_name in exported_files:

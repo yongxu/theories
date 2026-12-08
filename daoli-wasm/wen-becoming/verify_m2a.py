@@ -21,7 +21,7 @@ import sys
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
-LEAN_EQ_DIR = REPO_ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean" / "wen-equivalence"
+LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
 BECOMING_DIR = REPO_ROOT / "experiments" / "integrated-correction" / "general-framework" / "generative-basis" / "lean" / "becoming" / "Becoming"
 
 

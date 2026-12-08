@@ -40,15 +40,7 @@ import tempfile
 FROZEN_KERNEL_SHA256 = "18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9"
 HERE = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
-LEAN_EQ_DIR = (
-    REPO_ROOT
-    / "experiments"
-    / "integrated-correction"
-    / "general-framework"
-    / "generative-basis"
-    / "lean"
-    / "wen-equivalence"
-)
+LEAN_EQ_DIR = REPO_ROOT / "daoli-wasm" / "wen-equivalence"
 BECOMING_DIR = (
     REPO_ROOT
     / "experiments"
@@ -445,7 +437,18 @@ def resolve_becoming_olean_dir() -> pathlib.Path:
     )
 
 
+def find_lean() -> str:
+    pinned = pathlib.Path.home() / ".elan" / "toolchains" / "leanprover--lean4---v4.30.0-rc2" / "bin" / "lean"
+    if pinned.is_file():
+        return str(pinned)
+    found = shutil.which("lean")
+    if not found:
+        raise FileNotFoundError("lean executable not found")
+    return found
+
+
 def run_live_lean_checks() -> None:
+    lean_bin = find_lean()
     olean_dir = resolve_becoming_olean_dir()
     if not olean_dir.is_dir():
         raise FileNotFoundError(f"Prebuilt Becoming .olean directory missing: {olean_dir}")
@@ -461,8 +464,8 @@ def run_live_lean_checks() -> None:
         for _, _, _, exp_src, eqv_src, _, _, _ in SPECS:
             exp_olean = tmp_path / "WenExport" / exp_src.with_suffix(".olean").name
             for cmd in [
-                ["lean", "-DwarningAsError=true", "-o", str(exp_olean), str(exp_src)],
-                ["lean", "-DwarningAsError=true", str(eqv_src)],
+                [lean_bin, "-DwarningAsError=true", "-o", str(exp_olean), str(exp_src)],
+                [lean_bin, "-DwarningAsError=true", str(eqv_src)],
             ]:
                 res = subprocess.run(cmd, cwd=LEAN_EQ_DIR, env=env, capture_output=True, text=True)
                 if res.returncode != 0:

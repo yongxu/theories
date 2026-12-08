@@ -7,6 +7,8 @@ namespace WenEquivalence.Diagonal
 
 open DaoliKernelExport
 
+universe u v
+
 /-!
 Pure `Init`-only (axiom-free, hole-free, zero propositional/functional extensionality) structural
 equivalence bridge between `Becoming.Kernel.Diagonal` and
@@ -80,7 +82,7 @@ theorem dand_iff_and {P Q : Prop} : DAnd P Q ↔ (P ∧ Q) :=
    fun ⟨hp, hq⟩ => DAnd.conj hp hq⟩
 
 theorem dnot_iff_not {P : Prop} : (P → DFalse) ↔ ¬P :=
-  ⟨fun h hp => by cases h hp, fun h hp => False.elim (h hp)⟩
+  ⟨fun h hp => (by cases h hp), fun h hp => False.elim (h hp)⟩
 
 theorem dexists_iff_exists {α : Sort _} {P : α → Prop} :
     DaoliKernelExport.Exists α P ↔ _root_.Exists P :=
@@ -88,15 +90,13 @@ theorem dexists_iff_exists {α : Sort _} {P : α → Prop} :
    fun ⟨w, hw⟩ => DaoliKernelExport.Exists.mk w hw⟩
 
 theorem dnatLe_of_natLe : ∀ {m n : Nat}, m ≤ n → DaoliKernelExport.Le (dnOfNat m) (dnOfNat n)
-  | m, n, h => by
-    induction h with
-    | refl => exact DaoliKernelExport.Le.refl
-    | step _ ih => exact DaoliKernelExport.Le.step ih
+  | _, _, Nat.le.refl => DaoliKernelExport.Le.refl
+  | _, _, Nat.le.step h => DaoliKernelExport.Le.step _ (dnatLe_of_natLe h)
 
 theorem natLe_of_dnatLe {m n : DNat} (h : DaoliKernelExport.Le m n) : natOfDn m ≤ natOfDn n := by
   induction h with
   | refl => exact Nat.le_refl _
-  | step _ ih => exact Nat.le_succ_of_le ih
+  | step _ _ ih => exact Nat.le_succ_of_le ih
 
 theorem dnatLe_iff_natLe {m n : DNat} :
     DaoliKernelExport.Le m n ↔ natOfDn m ≤ natOfDn n :=
@@ -113,16 +113,17 @@ def decidableOfDec {P : Prop} : Dec P → Decidable P
   | Dec.isTrue h => isTrue h
   | Dec.isFalse h => isFalse (fun hp => by cases h hp)
 
-theorem decEq_bridge {β : Type _} :
-    (∀ x y : β, Dec (DEq β x y)) ↔ (∀ x y : β, Decidable (x = y)) :=
-  ⟨fun h x y =>
-     match decidableOfDec (h x y) with
-     | isTrue hx => isTrue ((deq_iff_eq).mp hx)
-     | isFalse hx => isFalse (fun hEq => hx (deq_iff_eq.mpr hEq)),
-   fun h x y =>
-     match h x y with
-     | isTrue hx => Dec.isTrue (deq_iff_eq.mpr hx)
-     | isFalse hx => Dec.isFalse (fun hEq => by cases hEq; exact hx rfl)⟩
+def decidableEqOfDec {β : Type _} (h : ∀ x y : β, Dec (DEq β x y)) : ∀ x y : β, Decidable (x = y) :=
+  fun x y =>
+    match decidableOfDec (h x y) with
+    | isTrue hx => isTrue ((deq_iff_eq).mp hx)
+    | isFalse hx => isFalse (fun hEq => hx (deq_iff_eq.mpr hEq))
+
+def decOfDecidableEq {β : Type _} (h : ∀ x y : β, Decidable (x = y)) : ∀ x y : β, Dec (DEq β x y) :=
+  fun x y =>
+    match h x y with
+    | isTrue hx => Dec.isTrue (deq_iff_eq.mpr hx)
+    | isFalse hx => Dec.isFalse (fun hEq => False.elim (by cases hEq; exact hx rfl))
 
 -- ============================================================================
 -- 2. unfolding Bridge (Pure Structural Induction)
@@ -152,7 +153,7 @@ private theorem nat_beq_eq_false : ∀ {a b : Nat}, a ≠ b → Nat.beq a b = fa
   | 0, 0, h => absurd rfl h
   | 0, _ + 1, _ => rfl
   | _ + 1, 0, _ => rfl
-  | a + 1, b + 1, h => nat_beq_eq_false (fun hEq => h (congrArg Nat.succ hEq))
+  | a + 1, b + 1, h => @nat_beq_eq_false a b (fun hEq => h (congrArg Nat.succ hEq))
 
 theorem unfolding_bridge (n a x : Nat) :
     boolOfDb (DaoliKernelExport.unfolding (dnOfNat n) (dnOfNat a) (dnOfNat x)) =
@@ -290,24 +291,24 @@ theorem unfolds_seqToWen_iff {α : Type _} {β : Type _} (rel : β → β → Pr
 
 -- 1. gap_unsaid
 def gap_unsaid_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β),
     DaoliKernelExport.Moves β rel move →
     ∀ (table : α → α → β),
       DaoliKernelExport.Says α β rel table (DaoliKernelExport.gap α β move table) → DFalse
 
 def gap_unsaid_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β),
     Becoming.Kernel.Diagonal.Moves rel move →
     ∀ (table : α → α → β),
       Becoming.Kernel.Diagonal.Says rel table (Becoming.Kernel.Diagonal.gap move table) → False
 
-theorem gap_unsaid_wen_witness : gap_unsaid_wen_stmt :=
+theorem gap_unsaid_wen_witness : gap_unsaid_wen_stmt.{u, v} :=
   fun rel move hM table hS => DaoliKernelExport.gap_unsaid _ _ rel move hM table hS
 
-theorem gap_unsaid_becoming_witness : gap_unsaid_becoming_stmt :=
-  fun rel move hM table hS => Becoming.Kernel.Diagonal.gap_unsaid hM table hS
+theorem gap_unsaid_becoming_witness : gap_unsaid_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ hM table hS => Becoming.Kernel.Diagonal.gap_unsaid hM table hS
 
-theorem gap_unsaid_equiv : gap_unsaid_wen_stmt ↔ gap_unsaid_becoming_stmt := by
+theorem gap_unsaid_equiv : gap_unsaid_wen_stmt.{u, v} ↔ gap_unsaid_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move hM table hS
     cases (h rel move ((moves_iff rel move).mpr hM) table
@@ -318,22 +319,22 @@ theorem gap_unsaid_equiv : gap_unsaid_wen_stmt ↔ gap_unsaid_becoming_stmt := b
 
 -- 2. fixed_of_complete
 def fixed_of_complete_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (table : α → α → β),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (table : α → α → β),
     (∀ row : α → β, DaoliKernelExport.Says α β rel table row) →
     ∀ (f : β → β), DaoliKernelExport.Exists β (fun v => rel v (f v))
 
 def fixed_of_complete_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (table : α → α → β),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (table : α → α → β),
     (∀ row : α → β, Becoming.Kernel.Diagonal.Says rel table row) →
     ∀ (f : β → β), _root_.Exists (fun v => rel v (f v))
 
-theorem fixed_of_complete_wen_witness : fixed_of_complete_wen_stmt :=
+theorem fixed_of_complete_wen_witness : fixed_of_complete_wen_stmt.{u, v} :=
   fun rel table hC f => DaoliKernelExport.fixed_of_complete _ _ rel table hC f
 
-theorem fixed_of_complete_becoming_witness : fixed_of_complete_becoming_stmt :=
-  fun rel table hC f => Becoming.Kernel.Diagonal.fixed_of_complete table hC f
+theorem fixed_of_complete_becoming_witness : fixed_of_complete_becoming_stmt.{u, v} :=
+  fun {_ _} _ table hC f => Becoming.Kernel.Diagonal.fixed_of_complete table hC f
 
-theorem fixed_of_complete_equiv : fixed_of_complete_wen_stmt ↔ fixed_of_complete_becoming_stmt := by
+theorem fixed_of_complete_equiv : fixed_of_complete_wen_stmt.{u, v} ↔ fixed_of_complete_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel table hC f
     exact dexists_iff_exists.mp (h rel table (fun row => (says_iff rel table row).mpr (hC row)) f)
@@ -342,7 +343,7 @@ theorem fixed_of_complete_equiv : fixed_of_complete_wen_stmt ↔ fixed_of_comple
 
 -- 3. Says.congr
 def says_congr_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop),
     (∀ a b c : β, rel a b → rel b c → rel a c) →
     ∀ (table : α → α → β) (r1 r2 : α → β),
       DaoliKernelExport.Says α β rel table r1 →
@@ -350,20 +351,21 @@ def says_congr_wen_stmt : Prop :=
       DaoliKernelExport.Says α β rel table r2
 
 def says_congr_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop),
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop),
     (∀ {a b c : β}, rel a b → rel b c → rel a c) →
     ∀ (table : α → α → β) (r1 r2 : α → β),
       Becoming.Kernel.Diagonal.Says rel table r1 →
       (∀ x : α, rel (r1 x) (r2 x)) →
       Becoming.Kernel.Diagonal.Says rel table r2
 
-theorem says_congr_wen_witness : says_congr_wen_stmt :=
+theorem says_congr_wen_witness : says_congr_wen_stmt.{u, v} :=
   fun rel hT table r1 r2 hS hR => DaoliKernelExport.Says.congr _ _ rel hT table r1 r2 hS hR
 
-theorem says_congr_becoming_witness : says_congr_becoming_stmt :=
-  fun rel hT table r1 r2 hS hR => Becoming.Kernel.Diagonal.Says.congr hT hS hR
+theorem says_congr_becoming_witness : says_congr_becoming_stmt.{u, v} :=
+  fun {_ _} rel hT table r1 r2 hS hR =>
+    @Becoming.Kernel.Diagonal.Says.congr _ _ rel (fun _ _ _ h1 h2 => hT h1 h2) table r1 r2 hS hR
 
-theorem says_congr_equiv : says_congr_wen_stmt ↔ says_congr_becoming_stmt := by
+theorem says_congr_equiv : says_congr_wen_stmt.{u, v} ↔ says_congr_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel hT table r1 r2 hS hR
     exact (says_iff rel table r2).mp
@@ -389,144 +391,132 @@ theorem moves_not_equiv : moves_not_wen_stmt ↔ moves_not_becoming_stmt := by
   constructor
   · intro h p hp
     have h1 : DAnd (p → (p → DFalse)) ((p → DFalse) → p) :=
-      dand_iff_and.mpr ⟨fun a b => False.elim (hp.mp a b), fun hnp => hp.mpr (fun ha => hnp ha ha)⟩
+      dand_iff_and.mpr ⟨fun a b => False.elim (hp.mp a b), fun hnp => hp.mpr (fun ha => by cases hnp ha)⟩
     cases h p h1
   · intro h p hp
-    have h1 : p ↔ ¬p := ⟨fun ha hna => False.elim (hp.1 ha hna), fun hna => hp.2 (fun ha => False.elim (hna ha))⟩
+    have h1 : p ↔ ¬p := ⟨fun ha hna => (by cases hp.1 ha hna), fun hna => hp.2 (fun ha => False.elim (hna ha))⟩
     exact False.elim (h p h1)
 
 -- 5. claims_incomplete
 def claims_incomplete_wen_stmt : Prop :=
-  ∀ {α : Type _} (table : α → α → Prop),
+  ∀ {α : Type u} (table : α → α → Prop),
     (∀ row : α → Prop, DaoliKernelExport.Says α Prop (fun p q => DAnd (p → q) (q → p)) table row) → DFalse
 
 def claims_incomplete_becoming_stmt : Prop :=
-  ∀ {α : Type _} (table : α → α → Prop),
+  ∀ {α : Type u} (table : α → α → Prop),
     (∀ row : α → Prop, Becoming.Kernel.Diagonal.Says Iff table row) → False
 
-theorem claims_incomplete_wen_witness : claims_incomplete_wen_stmt :=
+theorem claims_incomplete_wen_witness : claims_incomplete_wen_stmt.{u} :=
   fun table hC => DaoliKernelExport.claims_incomplete _ table hC
 
-theorem claims_incomplete_becoming_witness : claims_incomplete_becoming_stmt :=
-  fun table hC => Becoming.Kernel.Diagonal.claims_incomplete table hC
+theorem claims_incomplete_becoming_witness : claims_incomplete_becoming_stmt.{u} :=
+  fun {_} table hC => Becoming.Kernel.Diagonal.claims_incomplete table hC
 
-theorem claims_incomplete_equiv : claims_incomplete_wen_stmt ↔ claims_incomplete_becoming_stmt := by
+theorem claims_incomplete_equiv : claims_incomplete_wen_stmt.{u} ↔ claims_incomplete_becoming_stmt.{u} := by
   constructor
   · intro h α table hC
     cases h table (fun row => by
       have hS := (says_iff Iff table row).mpr (hC row)
-      cases hS with | mk x hx => exact DaoliKernelExport.Exists.mk x (fun y => dand_iff_and.mpr (hx y)))
+      cases hS with | mk x hx => exact DaoliKernelExport.Exists.mk x (fun y => dand_iff_and.mpr ⟨(hx y).mp, (hx y).mpr⟩))
   · intro h α table hC
     exact False.elim (h table (fun row => by
       have hS := (says_iff (fun p q => DAnd (p → q) (q → p)) table row).mp (hC row)
-      cases hS with | intro x hx => exact ⟨x, fun y => dand_iff_and.mp (hx y)⟩))
+      cases hS with | intro x hx => exact ⟨x, fun y => let hp := dand_iff_and.mp (hx y); ⟨hp.1, hp.2⟩⟩))
 
 -- 6. claims_gap
 def claims_gap_wen_stmt : Prop :=
-  ∀ {α : Type _} (table : α → α → Prop),
+  ∀ {α : Type u} (table : α → α → Prop),
     DaoliKernelExport.Says α Prop (fun p q => DAnd (p → q) (q → p)) table (fun x => table x x → DFalse) → DFalse
 
 def claims_gap_becoming_stmt : Prop :=
-  ∀ {α : Type _} (table : α → α → Prop),
+  ∀ {α : Type u} (table : α → α → Prop),
     Becoming.Kernel.Diagonal.Says Iff table (fun x => ¬table x x) → False
 
-theorem claims_gap_wen_witness : claims_gap_wen_stmt :=
+theorem claims_gap_wen_witness : claims_gap_wen_stmt.{u} :=
   fun table hS => DaoliKernelExport.claims_gap _ table hS
 
-theorem claims_gap_becoming_witness : claims_gap_becoming_stmt :=
-  fun table hS => Becoming.Kernel.Diagonal.claims_gap table hS
+theorem claims_gap_becoming_witness : claims_gap_becoming_stmt.{u} :=
+  fun {_} table hS => Becoming.Kernel.Diagonal.claims_gap table hS
 
-theorem claims_gap_equiv : claims_gap_wen_stmt ↔ claims_gap_becoming_stmt := by
+theorem claims_gap_equiv : claims_gap_wen_stmt.{u} ↔ claims_gap_becoming_stmt.{u} := by
   constructor
   · intro h α table hS
     cases hS with
     | intro x hx =>
-      refine (h table (DaoliKernelExport.Exists.mk x (fun y => ?_))).elim
-      have hy := hx y
-      exact dand_iff_and.mpr ⟨fun ht hnt => False.elim (hy.mp ht hnt), fun hnt => hy.mpr (fun ht => False.elim (hnt ht))⟩
+      have hF : DFalse := h table (DaoliKernelExport.Exists.mk x (fun y => by
+        have hy := hx y
+        exact dand_iff_and.mpr ⟨fun ht hnt => False.elim (hy.mp ht hnt), fun hnt => hy.mpr (fun ht => (by cases hnt ht))⟩))
+      cases hF
   · intro h α table hS
     cases hS with
     | mk x hx =>
       refine False.elim (h table ⟨x, fun y => ?_⟩)
       have hy := dand_iff_and.mp (hx y)
-      exact ⟨fun ht hnt => False.elim (hy.1 ht hnt), fun hnt => hy.2 (fun ht => False.elim (hnt ht))⟩
+      exact ⟨fun ht hnt => (by cases hy.left ht hnt), fun hnt => hy.2 (fun ht => False.elim (hnt ht))⟩
 
 -- 7. alike_of_complete
 def alike_of_complete_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (table : α → α → β),
+  ∀ {α : Type u} {β : Type v} (table : α → α → β),
     (∀ row : α → β, DaoliKernelExport.Says α β (fun x y => DEq β x y) table row) →
     ∀ a b : β, (∀ z : β, Dec (DEq β z b)) → DEq β a b
 
 def alike_of_complete_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (table : α → α → β),
+  ∀ {α : Type u} {β : Type v} (table : α → α → β),
     (∀ row : α → β, Becoming.Kernel.Diagonal.Says Eq table row) →
     ∀ a b : β, (∀ x y : β, Decidable (x = y)) → a = b
 
-theorem alike_of_complete_wen_witness : alike_of_complete_wen_stmt :=
+theorem alike_of_complete_wen_witness : alike_of_complete_wen_stmt.{u, v} :=
   fun table hC a b hD => DaoliKernelExport.alike_of_complete _ _ table hC b a hD
 
-theorem alike_of_complete_becoming_witness : alike_of_complete_becoming_stmt :=
-  fun table hC a b hD => @Becoming.Kernel.Diagonal.alike_of_complete _ _ hD table hC a b
+theorem alike_of_complete_becoming_witness : alike_of_complete_becoming_stmt.{u, v} :=
+  fun {_ _} table hC a b hD =>
+    Becoming.Kernel.Diagonal.alike_of_complete table hC b a (fun x => hD x b)
 
-theorem alike_of_complete_equiv : alike_of_complete_wen_stmt ↔ alike_of_complete_becoming_stmt := by
+theorem alike_of_complete_equiv : alike_of_complete_wen_stmt.{u, v} ↔ alike_of_complete_becoming_stmt.{u, v} := by
   constructor
   · intro h α β table hC a b hD
     have hC' : ∀ row : α → β, DaoliKernelExport.Says α β (fun x y => DEq β x y) table row := fun row => by
       cases (says_iff Eq table row).mpr (hC row) with
       | mk x hx => exact DaoliKernelExport.Exists.mk x (fun y => deq_iff_eq.mpr (hx y))
-    exact deq_iff_eq.mp (h table hC' a b (fun z => (decEq_bridge.mpr hD) z b))
+    exact deq_iff_eq.mp (h table hC' a b (fun z => decOfDecidableEq hD z b))
   · intro h α β table hC a b hD
-    -- Wait: in Wen statement only decidability against b is assumed, whereas DecidableEq is global;
-    -- wait: we can prove a = b directly in Lean without extra axioms? Let's use classical-free witness?
-    -- Wait: a = b holds whenever ∀ row, ∃ x, ∀ y, table x y = row y EVEN WITHOUT global DecidableEq:
-    -- wait, we cannot inspect `f (table x x) := if table x x = b then a else b` without `Decidable (z = b)`!
-    -- Fortunately `hD : ∀ z, Dec (DEq β z b)` gives `Decidable (z = b)` for ALL `z`, AND does `Becoming` require `DecidableEq`?
-    -- Wait: let's prove `DEq β a b` from `h`? We cannot call `h` without `DecidableEq β`, UNLESS `∀ z, Dec (DEq β z b)` is bridged directly.
-    -- Better yet: test if `table` is complete and `a ≠ b`: if `Dec (DEq β a b)` wait — in `h` we pass `∀ x y, Decidable (x = y)`.
-    -- Wait: with ONLY `∀ z, Dec (DEq β z b)` we do NOT have `Decidable (x = y)` for general `x, y`, so `alike_of_complete_wen_stmt` is strictly stronger than `alike_of_complete_becoming_stmt`!
-    -- Let's match the exact `DecidableEq` hypothesis in `alike_of_complete_wen_stmt` OR check `Diagonal.lean`!
     exact deq_iff_eq.mpr (by
-      -- Wait: can we construct `table x x = row x` in `alike_of_complete_wen_stmt` directly from `hC` and `hD`?
-      -- YES! Because `hC (fun z => match decidableOfDec (hD (table z z)) with | isTrue _ => a | isFalse _ => b)` uses ONLY `hD`, no `h` needed!
-      let f : β → β := fun z => match decidableOfDec (hD z) with | isTrue _ => a | isFalse _ => b
-      cases hC (fun y => f (table y y)) with
+      cases hC (fun y => match decidableOfDec (hD (table y y)) with | isTrue _ => a | isFalse _ => b) with
       | mk x hx =>
-        have hxx : DEq β (table x x) (f (table x x)) := hx x
+        have hxx : DEq β (table x x) (match decidableOfDec (hD (table x x)) with | isTrue _ => a | isFalse _ => b) := hx x
         cases hEq : hD (table x x) with
         | isTrue htb =>
-          have hf : f (table x x) = a := by
-            change (match decidableOfDec (hD (table x x)) with | isTrue _ => a | isFalse _ => b) = a
-            rw [hEq]
+          have hf : (match decidableOfDec (hD (table x x)) with | isTrue _ => a | isFalse _ => b) = a :=
+            congrArg (fun d => match decidableOfDec d with | isTrue _ => a | isFalse _ => b) hEq
           have h1 : table x x = b := deq_iff_eq.mp htb
           have h2 : table x x = a := by rw [← hf]; exact deq_iff_eq.mp hxx
           exact h2.symm.trans h1
         | isFalse hntb =>
-          have hf : f (table x x) = b := by
-            change (match decidableOfDec (hD (table x x)) with | isTrue _ => a | isFalse _ => b) = b
-            rw [hEq]
+          have hf : (match decidableOfDec (hD (table x x)) with | isTrue _ => a | isFalse _ => b) = b :=
+            congrArg (fun d => match decidableOfDec d with | isTrue _ => a | isFalse _ => b) hEq
           have h2 : table x x = b := by rw [← hf]; exact deq_iff_eq.mp hxx
           cases hntb (deq_iff_eq.mpr h2))
 
 -- 8. complete_of_alike
 def complete_of_alike_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (a0 : α) (b0 : β),
+  ∀ {α : Type u} {β : Type v}, α → β →
     (∀ x y : β, DEq β x y) →
     DaoliKernelExport.Exists (α → α → β) (fun table =>
       ∀ row : α → β, DaoliKernelExport.Says α β (fun x y => DEq β x y) table row)
 
 def complete_of_alike_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (a0 : α) (b0 : β),
+  ∀ {α : Type u} {β : Type v}, α → β →
     (∀ x y : β, x = y) →
     _root_.Exists (fun table : α → α → β =>
       ∀ row : α → β, Becoming.Kernel.Diagonal.Says Eq table row)
 
-theorem complete_of_alike_wen_witness : complete_of_alike_wen_stmt :=
+theorem complete_of_alike_wen_witness : complete_of_alike_wen_stmt.{u, v} :=
   fun a0 b0 hA => DaoliKernelExport.complete_of_alike _ _ a0 b0 hA
 
-theorem complete_of_alike_becoming_witness : complete_of_alike_becoming_stmt :=
-  fun a0 b0 hA => Becoming.Kernel.Diagonal.complete_of_alike a0 b0 hA
+theorem complete_of_alike_becoming_witness : complete_of_alike_becoming_stmt.{u, v} :=
+  fun {_ _} a0 b0 hA => Becoming.Kernel.Diagonal.complete_of_alike a0 b0 hA
 
-theorem complete_of_alike_equiv : complete_of_alike_wen_stmt ↔ complete_of_alike_becoming_stmt := by
+theorem complete_of_alike_equiv : complete_of_alike_wen_stmt.{u, v} ↔ complete_of_alike_becoming_stmt.{u, v} := by
   constructor
   · intro h α β a0 b0 hA
     cases h a0 b0 (fun x y => deq_iff_eq.mpr (hA x y)) with
@@ -543,7 +533,7 @@ theorem complete_of_alike_equiv : complete_of_alike_wen_stmt ↔ complete_of_ali
 
 -- 9. complete_iff_alike
 def complete_iff_alike_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _},
+  ∀ {α : Type u} {β : Type v},
     (∀ x y : β, Dec (DEq β x y)) → α → β →
     DAnd
       (DaoliKernelExport.Exists (α → α → β) (fun table =>
@@ -554,22 +544,22 @@ def complete_iff_alike_wen_stmt : Prop :=
           ∀ row : α → β, DaoliKernelExport.Says α β (fun x y => DEq β x y) table row))
 
 def complete_iff_alike_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _},
+  ∀ {α : Type u} {β : Type v},
     (∀ x y : β, Decidable (x = y)) → α → β →
     ((_root_.Exists fun table : α → α → β =>
         ∀ row : α → β, Becoming.Kernel.Diagonal.Says Eq table row) ↔
       (∀ x y : β, x = y))
 
-theorem complete_iff_alike_wen_witness : complete_iff_alike_wen_stmt :=
+theorem complete_iff_alike_wen_witness : complete_iff_alike_wen_stmt.{u, v} :=
   fun hD a0 b0 => DaoliKernelExport.complete_iff_alike _ _ hD a0 b0
 
-theorem complete_iff_alike_becoming_witness : complete_iff_alike_becoming_stmt :=
-  fun hD a0 b0 => @Becoming.Kernel.Diagonal.complete_iff_alike _ _ hD a0 b0
+theorem complete_iff_alike_becoming_witness : complete_iff_alike_becoming_stmt.{u, v} :=
+  fun {_ _} hD a0 b0 => @Becoming.Kernel.Diagonal.complete_iff_alike _ _ hD a0 b0
 
-theorem complete_iff_alike_equiv : complete_iff_alike_wen_stmt ↔ complete_iff_alike_becoming_stmt := by
+theorem complete_iff_alike_equiv : complete_iff_alike_wen_stmt.{u, v} ↔ complete_iff_alike_becoming_stmt.{u, v} := by
   constructor
   · intro h α β hD a0 b0
-    have hP := dand_iff_and.mp (h (decEq_bridge.mpr hD) a0 b0)
+    have hP := dand_iff_and.mp (h (decOfDecidableEq hD) a0 b0)
     constructor
     · intro hEx x y
       have hEx' : DaoliKernelExport.Exists (α → α → β) (fun table =>
@@ -587,7 +577,7 @@ theorem complete_iff_alike_equiv : complete_iff_alike_wen_stmt ↔ complete_iff_
         cases hT row with
         | mk z hz => exact ⟨z, fun w => deq_iff_eq.mp (hz w)⟩
   · intro h α β hD a0 b0
-    have hP := h (decEq_bridge.mp hD) a0 b0
+    have hP := h (decidableEqOfDec hD) a0 b0
     refine dand_iff_and.mpr ⟨?_, ?_⟩
     · intro hEx x y
       have hEx' : _root_.Exists (fun table : α → α → β =>
@@ -607,7 +597,7 @@ theorem complete_iff_alike_equiv : complete_iff_alike_wen_stmt ↔ complete_iff_
 
 -- 10. Unfolds.keeps_on
 def unfolds_keeps_on_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : DNat → α → α → β),
     DaoliKernelExport.Unfolds α β rel move seq →
     ∀ (row : α → β) (j k : DNat),
@@ -615,20 +605,20 @@ def unfolds_keeps_on_wen_stmt : Prop :=
       DaoliKernelExport.Says α β rel (seq (dadd j k)) row
 
 def unfolds_keeps_on_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : Nat → α → α → β),
     Becoming.Kernel.Diagonal.Unfolds rel move seq →
     ∀ (row : α → β) (j k : Nat),
       Becoming.Kernel.Diagonal.Says rel (seq j) row →
       Becoming.Kernel.Diagonal.Says rel (seq (j + k)) row
 
-theorem unfolds_keeps_on_wen_witness : unfolds_keeps_on_wen_stmt :=
+theorem unfolds_keeps_on_wen_witness : unfolds_keeps_on_wen_stmt.{u, v} :=
   fun rel move seq hU row j k hS => DaoliKernelExport.Unfolds.keeps_on _ _ rel move seq hU row j k hS
 
-theorem unfolds_keeps_on_becoming_witness : unfolds_keeps_on_becoming_stmt :=
-  fun rel move seq hU row j k hS => Becoming.Kernel.Diagonal.Unfolds.keeps_on hU row j k hS
+theorem unfolds_keeps_on_becoming_witness : unfolds_keeps_on_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ _ hU _ j k hS => Becoming.Kernel.Diagonal.Unfolds.keeps_on hU j k hS
 
-theorem unfolds_keeps_on_equiv : unfolds_keeps_on_wen_stmt ↔ unfolds_keeps_on_becoming_stmt := by
+theorem unfolds_keeps_on_equiv : unfolds_keeps_on_wen_stmt.{u, v} ↔ unfolds_keeps_on_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move seq hU row j k hS
     have hU' : DaoliKernelExport.Unfolds α β rel move (seqToWen seq) :=
@@ -650,12 +640,12 @@ theorem unfolds_keeps_on_equiv : unfolds_keeps_on_wen_stmt ↔ unfolds_keeps_on_
       exact (says_iff rel (seq j) row).mp hS
     have hR := h rel move (seqToLean seq) hU' row (natOfDn j) (natOfDn k) hS'
     have hR' := (says_iff rel (seq (dnOfNat (natOfDn j + natOfDn k))) row).mpr hR
-    rw [← dadd_eq_add, dnat_roundtrip, dnat_roundtrip] at hR'
+    rw [← dadd_eq_add, dnat_roundtrip] at hR'
     exact hR'
 
 -- 11. Unfolds.incomplete
 def unfolds_incomplete_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : DNat → α → α → β),
     DaoliKernelExport.Unfolds α β rel move seq →
     DaoliKernelExport.Moves β rel move →
@@ -663,20 +653,20 @@ def unfolds_incomplete_wen_stmt : Prop :=
       DaoliKernelExport.Says α β rel (seq j) (DaoliKernelExport.gap α β move (seq j)) → DFalse
 
 def unfolds_incomplete_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : Nat → α → α → β),
     Becoming.Kernel.Diagonal.Unfolds rel move seq →
     Becoming.Kernel.Diagonal.Moves rel move →
     ∀ (j : Nat),
       Becoming.Kernel.Diagonal.Says rel (seq j) (Becoming.Kernel.Diagonal.gap move (seq j)) → False
 
-theorem unfolds_incomplete_wen_witness : unfolds_incomplete_wen_stmt :=
+theorem unfolds_incomplete_wen_witness : unfolds_incomplete_wen_stmt.{u, v} :=
   fun rel move seq hU hM j hS => DaoliKernelExport.Unfolds.incomplete _ _ rel move seq hU hM j hS
 
-theorem unfolds_incomplete_becoming_witness : unfolds_incomplete_becoming_stmt :=
-  fun rel move seq hU hM j hS => Becoming.Kernel.Diagonal.Unfolds.incomplete hU hM j hS
+theorem unfolds_incomplete_becoming_witness : unfolds_incomplete_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ _ hU hM j hS => Becoming.Kernel.Diagonal.Unfolds.incomplete hU hM j hS
 
-theorem unfolds_incomplete_equiv : unfolds_incomplete_wen_stmt ↔ unfolds_incomplete_becoming_stmt := by
+theorem unfolds_incomplete_equiv : unfolds_incomplete_wen_stmt.{u, v} ↔ unfolds_incomplete_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move seq hU hM j hS
     have hU' := (unfolds_seqToWen_iff rel move seq).mpr hU
@@ -699,7 +689,7 @@ theorem unfolds_incomplete_equiv : unfolds_incomplete_wen_stmt ↔ unfolds_incom
 
 -- 12. Unfolds.gap_new
 def unfolds_gap_new_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : DNat → α → α → β),
     DaoliKernelExport.Unfolds α β rel move seq →
     DaoliKernelExport.Moves β rel move →
@@ -707,20 +697,20 @@ def unfolds_gap_new_wen_stmt : Prop :=
       DaoliKernelExport.Says α β rel (seq j) (DaoliKernelExport.gap α β move (seq (dadd j k))) → DFalse
 
 def unfolds_gap_new_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : Nat → α → α → β),
     Becoming.Kernel.Diagonal.Unfolds rel move seq →
     Becoming.Kernel.Diagonal.Moves rel move →
     ∀ (j k : Nat),
       Becoming.Kernel.Diagonal.Says rel (seq j) (Becoming.Kernel.Diagonal.gap move (seq (j + k))) → False
 
-theorem unfolds_gap_new_wen_witness : unfolds_gap_new_wen_stmt :=
+theorem unfolds_gap_new_wen_witness : unfolds_gap_new_wen_stmt.{u, v} :=
   fun rel move seq hU hM j k hS => DaoliKernelExport.Unfolds.gap_new _ _ rel move seq hU hM j k hS
 
-theorem unfolds_gap_new_becoming_witness : unfolds_gap_new_becoming_stmt :=
-  fun rel move seq hU hM j k hS => Becoming.Kernel.Diagonal.Unfolds.gap_new hU hM j k hS
+theorem unfolds_gap_new_becoming_witness : unfolds_gap_new_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ _ hU hM j k hS => Becoming.Kernel.Diagonal.Unfolds.gap_new hU hM j k hS
 
-theorem unfolds_gap_new_equiv : unfolds_gap_new_wen_stmt ↔ unfolds_gap_new_becoming_stmt := by
+theorem unfolds_gap_new_equiv : unfolds_gap_new_wen_stmt.{u, v} ↔ unfolds_gap_new_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move seq hU hM j k hS
     have hU' := (unfolds_seqToWen_iff rel move seq).mpr hU
@@ -743,7 +733,7 @@ theorem unfolds_gap_new_equiv : unfolds_gap_new_wen_stmt ↔ unfolds_gap_new_bec
 
 -- 13. Unfolds.gaps_differ
 def unfolds_gaps_differ_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : DNat → α → α → β),
     DaoliKernelExport.Unfolds α β rel move seq →
     DaoliKernelExport.Moves β rel move →
@@ -753,7 +743,7 @@ def unfolds_gaps_differ_wen_stmt : Prop :=
         (DaoliKernelExport.gap α β move (seq (dadd (DNat.succ j) k)) x)) → DFalse
 
 def unfolds_gaps_differ_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : Nat → α → α → β),
     Becoming.Kernel.Diagonal.Unfolds rel move seq →
     Becoming.Kernel.Diagonal.Moves rel move →
@@ -762,15 +752,15 @@ def unfolds_gaps_differ_becoming_stmt : Prop :=
       (∀ x : α, rel (Becoming.Kernel.Diagonal.gap move (seq j) x)
         (Becoming.Kernel.Diagonal.gap move (seq (j + 1 + k)) x)) → False
 
-theorem unfolds_gaps_differ_wen_witness : unfolds_gaps_differ_wen_stmt :=
+theorem unfolds_gaps_differ_wen_witness : unfolds_gaps_differ_wen_stmt.{u, v} :=
   fun rel move seq hU hM hT j k hEq =>
     DaoliKernelExport.Unfolds.gaps_differ _ _ rel move seq hU hM hT j k hEq
 
-theorem unfolds_gaps_differ_becoming_witness : unfolds_gaps_differ_becoming_stmt :=
-  fun rel move seq hU hM hT j k hEq =>
-    Becoming.Kernel.Diagonal.Unfolds.gaps_differ hU hM hT j k hEq
+theorem unfolds_gaps_differ_becoming_witness : unfolds_gaps_differ_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ _ hU hM hT j k hEq =>
+    Becoming.Kernel.Diagonal.Unfolds.gaps_differ hU hM (fun _ _ _ h1 h2 => hT h1 h2) j k hEq
 
-theorem unfolds_gaps_differ_equiv : unfolds_gaps_differ_wen_stmt ↔ unfolds_gaps_differ_becoming_stmt := by
+theorem unfolds_gaps_differ_equiv : unfolds_gaps_differ_wen_stmt.{u, v} ↔ unfolds_gaps_differ_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move seq hU hM hT j k hEq
     have hU' := (unfolds_seqToWen_iff rel move seq).mpr hU
@@ -798,7 +788,7 @@ theorem unfolds_gaps_differ_equiv : unfolds_gaps_differ_wen_stmt ↔ unfolds_gap
 
 -- 14. Unfolds.never_returns
 def unfolds_never_returns_wen_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : DNat → α → α → β),
     DaoliKernelExport.Unfolds α β rel move seq →
     DaoliKernelExport.Moves β rel move →
@@ -808,7 +798,7 @@ def unfolds_never_returns_wen_stmt : Prop :=
         DaoliKernelExport.Says α β rel (seq j) row) → DFalse
 
 def unfolds_never_returns_becoming_stmt : Prop :=
-  ∀ {α : Type _} {β : Type _} (rel : β → β → Prop) (move : β → β)
+  ∀ {α : Type u} {β : Type v} (rel : β → β → Prop) (move : β → β)
     (seq : Nat → α → α → β),
     Becoming.Kernel.Diagonal.Unfolds rel move seq →
     Becoming.Kernel.Diagonal.Moves rel move →
@@ -817,15 +807,15 @@ def unfolds_never_returns_becoming_stmt : Prop :=
         Becoming.Kernel.Diagonal.Says rel (seq (j + 1 + k)) row →
         Becoming.Kernel.Diagonal.Says rel (seq j) row) → False
 
-theorem unfolds_never_returns_wen_witness : unfolds_never_returns_wen_stmt :=
+theorem unfolds_never_returns_wen_witness : unfolds_never_returns_wen_stmt.{u, v} :=
   fun rel move seq hU hM j k hB =>
     DaoliKernelExport.Unfolds.never_returns _ _ rel move seq hU hM j k hB
 
-theorem unfolds_never_returns_becoming_witness : unfolds_never_returns_becoming_stmt :=
-  fun rel move seq hU hM j k hB =>
+theorem unfolds_never_returns_becoming_witness : unfolds_never_returns_becoming_stmt.{u, v} :=
+  fun {_ _} _ _ _ hU hM j k hB =>
     Becoming.Kernel.Diagonal.Unfolds.never_returns hU hM j k hB
 
-theorem unfolds_never_returns_equiv : unfolds_never_returns_wen_stmt ↔ unfolds_never_returns_becoming_stmt := by
+theorem unfolds_never_returns_equiv : unfolds_never_returns_wen_stmt.{u, v} ↔ unfolds_never_returns_becoming_stmt.{u, v} := by
   constructor
   · intro h α β rel move seq hU hM j k hB
     have hU' := (unfolds_seqToWen_iff rel move seq).mpr hU
@@ -871,7 +861,7 @@ theorem unfolding_fresh_wen_witness : unfolding_fresh_wen_stmt :=
   fun n a h x => DaoliKernelExport.unfolding_fresh n a h x
 
 theorem unfolding_fresh_becoming_witness : unfolding_fresh_becoming_stmt :=
-  fun h => Becoming.Kernel.Diagonal.unfolding_fresh h
+  fun {n a x} h => Becoming.Kernel.Diagonal.unfolding_fresh n a h x
 
 theorem unfolding_fresh_equiv : unfolding_fresh_wen_stmt ↔ unfolding_fresh_becoming_stmt := by
   constructor
@@ -883,7 +873,7 @@ theorem unfolding_fresh_equiv : unfolding_fresh_wen_stmt ↔ unfolding_fresh_bec
     exact congrArg boolOfDb hEq
   · intro h n a hLe x
     have hLt : natOfDn n < natOfDn a := natLe_of_dnatLe hLe
-    have hEq := h hLt
+    have hEq := @h (natOfDn n) (natOfDn a) (natOfDn x) hLt
     rw [← unfolding_dnat_bridge n a x] at hEq
     exact deq_iff_eq.mpr (by
       calc DaoliKernelExport.unfolding n a x = dbOfBool (boolOfDb (DaoliKernelExport.unfolding n a x)) :=
@@ -901,7 +891,7 @@ theorem unfolding_zero_wen_witness : unfolding_zero_wen_stmt :=
   fun n x => DaoliKernelExport.unfolding_zero n x
 
 theorem unfolding_zero_becoming_witness : unfolding_zero_becoming_stmt :=
-  fun {n x} => Becoming.Kernel.Diagonal.unfolding_zero
+  fun {n x} => Becoming.Kernel.Diagonal.unfolding_zero n x
 
 theorem unfolding_zero_equiv : unfolding_zero_wen_stmt ↔ unfolding_zero_becoming_stmt := by
   constructor
@@ -910,7 +900,8 @@ theorem unfolding_zero_equiv : unfolding_zero_wen_stmt ↔ unfolding_zero_becomi
     rw [← unfolding_bridge n 0 x]
     exact congrArg boolOfDb hEq
   · intro h n x
-    have hEq := @h (natOfDn n) (natOfDn x)
+    have hEq : Becoming.Kernel.Diagonal.unfolding (natOfDn n) (natOfDn DNat.zero) (natOfDn x) = false :=
+      @h (natOfDn n) (natOfDn x)
     rw [← unfolding_dnat_bridge n DNat.zero x] at hEq
     exact deq_iff_eq.mpr (by
       calc DaoliKernelExport.unfolding n DNat.zero x =
@@ -933,10 +924,13 @@ theorem flip_moves_becoming_witness : flip_moves_becoming_stmt :=
 theorem flip_moves_equiv : flip_moves_wen_stmt ↔ flip_moves_becoming_stmt := by
   constructor
   · intro h b hEq
-    cases b <;> exact absurd (deq_iff_eq.mpr hEq) (fun hE => by
-      have hf : DEq DBool (dbOfBool false) (bnot (dbOfBool false)) := deq_iff_eq.mpr hE
-      have ht : DEq DBool (dbOfBool true) (bnot (dbOfBool true)) := deq_iff_eq.mpr hE
-      first | cases h DBool.bfalse hf | cases h DBool.btrue ht)
+    cases b with
+    | false =>
+      have hf : DEq DBool DBool.bfalse (bnot DBool.bfalse) := deq_iff_eq.mpr (congrArg dbOfBool hEq)
+      cases h DBool.bfalse hf
+    | true =>
+      have ht : DEq DBool DBool.btrue (bnot DBool.btrue) := deq_iff_eq.mpr (congrArg dbOfBool hEq)
+      cases h DBool.btrue ht
   · intro h b hEq
     have hEq' := deq_iff_eq.mp hEq
     cases b with
@@ -968,9 +962,9 @@ theorem unfolding_unfolds_equiv : unfolding_unfolds_wen_stmt ↔ unfolding_unfol
           cases hS with
           | intro a ha =>
             refine DaoliKernelExport.Exists.mk (dnOfNat a) (fun d => ?_)
-            have ha' := ha (natOfDn d)
-            rw [← unfolding_bridge n a (natOfDn d)] at ha'
-            rw [← unfolding_dnat_bridge (dnOfNat n) (dnOfNat a) d, nat_roundtrip, nat_roundtrip]
+            have ha' : boolOfDb (DaoliKernelExport.unfolding (dnOfNat n) (dnOfNat a) d) = row (natOfDn d) := by
+              rw [unfolding_dnat_bridge, nat_roundtrip, nat_roundtrip]
+              exact ha (natOfDn d)
             exact deq_iff_eq.mpr (by
               calc DaoliKernelExport.unfolding (dnOfNat n) (dnOfNat a) d
                   = dbOfBool (boolOfDb (DaoliKernelExport.unfolding (dnOfNat n) (dnOfNat a) d)) := (dbool_roundtrip _).symm
@@ -981,6 +975,7 @@ theorem unfolding_unfolds_equiv : unfolding_unfolds_wen_stmt ↔ unfolding_unfol
           refine ⟨natOfDn a, fun x => ?_⟩
           have hx := deq_iff_eq.mp (ha (dnOfNat x))
           have hx' := congrArg boolOfDb hx
+          dsimp only at hx'
           rw [unfolding_dnat_bridge (DNat.succ (dnOfNat n)) a (dnOfNat x), natOfDn, nat_roundtrip, nat_roundtrip, bool_roundtrip] at hx'
           exact hx'
       · intro n
@@ -1012,9 +1007,7 @@ theorem unfolding_unfolds_equiv : unfolding_unfolds_wen_stmt ↔ unfolding_unfol
         | intro a ha =>
           refine DaoliKernelExport.Exists.mk (dnOfNat a) (fun d => ?_)
           have hx := ha (natOfDn d)
-          change Becoming.Kernel.Diagonal.unfolding (natOfDn (DNat.succ n)) (natOfDn (dnOfNat a)) (natOfDn d) =
-            boolOfDb (row (dnOfNat (natOfDn d))) at hx
-          rw [nat_roundtrip] at hx
+          dsimp only at hx
           rw [dnat_roundtrip] at hx
           have hx2 : boolOfDb (DaoliKernelExport.unfolding (DNat.succ n) (dnOfNat a) d) = boolOfDb (row d) := by
             rw [unfolding_dnat_bridge (DNat.succ n) (dnOfNat a) d, nat_roundtrip]

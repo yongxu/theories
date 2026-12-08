@@ -46,7 +46,7 @@ theorem dnat_roundtrip (n : DNat) : dnOfNat (natOfDn n) = n := by
 theorem natLe_of_dnatLe {a b : DNat} (h : DaoliKernelExport.Le a b) : natOfDn a ≤ natOfDn b := by
   induction h with
   | refl => exact Nat.le_refl _
-  | step _ _ ih => exact Nat.le_step ih
+  | step _ _ ih => exact Nat.le_succ_of_le ih
 
 theorem dnatLe_of_natLe {a b : Nat} (h : a ≤ b) :
     DaoliKernelExport.Le (dnOfNat a) (dnOfNat b) := by
@@ -55,7 +55,7 @@ theorem dnatLe_of_natLe {a b : Nat} (h : a ≤ b) :
   | step _ ih => exact DaoliKernelExport.Le.step _ ih
 
 theorem deq_iff_eq {α : Sort _} {a b : α} : DEq α a b ↔ a = b :=
-  ⟨fun h => by cases h; rfl, fun h => by cases h; exact DEq.refl a⟩
+  ⟨fun h => by cases h; rfl, fun h => by cases h; exact DEq.refl⟩
 
 theorem dand_iff_and {P Q : Prop} : DAnd P Q ↔ P ∧ Q :=
   ⟨fun h => by cases h with | conj hp hq => exact ⟨hp, hq⟩,
@@ -138,6 +138,12 @@ theorem append_ofKernel {α : Type v} (w1 w2 : DaoliKernelExport.List.{v} α) :
   | nil => rfl
   | cons hd _ ih => exact congrArg (hd :: ·) ih
 
+theorem list_length_append {α : Type v} :
+    ∀ (w1 w2 : _root_.List α), (w1 ++ w2).length = w1.length + w2.length
+  | [], w2 => (Nat.zero_add w2.length).symm
+  | _ :: tl, w2 =>
+    (congrArg Nat.succ (list_length_append tl w2)).trans (Nat.succ_add tl.length w2.length).symm
+
 theorem take_append_drop {α : Type v} :
     ∀ (m : Nat) (w : _root_.List α), _root_.List.take m w ++ _root_.List.drop m w = w
   | 0, _ => rfl
@@ -148,23 +154,24 @@ theorem length_take_of_le {α : Type v} :
     ∀ {m : Nat} {w : _root_.List α}, m ≤ w.length → (_root_.List.take m w).length = m
   | 0, _, _ => rfl
   | _ + 1, [], h => absurd h (Nat.not_succ_le_zero _)
-  | m + 1, _ :: _, h => congrArg Nat.succ (length_take_of_le (Nat.le_of_succ_le_succ h))
+  | _ + 1, _ :: _, h => congrArg Nat.succ (length_take_of_le (Nat.le_of_succ_le_succ h))
 
 theorem list_append_inj_left {α : Type v} :
     ∀ {a1 a2 b1 b2 : _root_.List α},
       a1 ++ b1 = a2 ++ b2 → a1.length = a2.length → a1 = a2 ∧ b1 = b2
   | [], [], _, _, heq, _ => ⟨rfl, heq⟩
-  | [], _ :: _, _, _, _, hlen => absurd hlen (Nat.zero_ne_add_one _)
-  | _ :: _, [], _, _, _, hlen => absurd hlen.symm (Nat.zero_ne_add_one _)
+  | [], _ :: _, _, _, _, hlen => Nat.noConfusion hlen
+  | _ :: _, [], _, _, _, hlen => Nat.noConfusion hlen
   | x :: a1, y :: a2, b1, b2, heq, hlen => by
-    injection heq with hxy hrest
-    injection hlen with hlen'
+    have hxy : x = y := congrArg (fun l => match l with | [] => x | h :: _ => h) heq
+    have hrest : a1 ++ b1 = a2 ++ b2 := congrArg (fun l => match l with | [] => [] | _ :: t => t) heq
+    have hlen' : a1.length = a2.length := Nat.succ.inj hlen
     have ⟨ha, hb⟩ := list_append_inj_left hrest hlen'
-    exact ⟨congrArg₂ (· :: ·) hxy ha, hb⟩
+    exact ⟨hxy ▸ ha ▸ rfl, hb⟩
 
 theorem dmem_iff_mem_toKernel {α : Type v} (a : α) :
     ∀ (xs : _root_.List α), DaoliKernelExport.Mem.{v} α a (listToKernel xs) ↔ a ∈ xs
-  | [] => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | [] => ⟨(fun h => by cases h), (fun h => by cases h)⟩
   | x :: xs =>
     ⟨fun h => by
       cases h with
@@ -177,7 +184,7 @@ theorem dmem_iff_mem_toKernel {α : Type v} (a : α) :
 
 theorem dmem_iff_mem_ofKernel {α : Type v} (a : α) :
     ∀ (xs : DaoliKernelExport.List.{v} α), DaoliKernelExport.Mem.{v} α a xs ↔ a ∈ listOfKernel xs
-  | DaoliKernelExport.List.nil => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | DaoliKernelExport.List.nil => ⟨(fun h => by cases h), (fun h => by cases h)⟩
   | DaoliKernelExport.List.cons x xs =>
     ⟨fun h => by
       cases h with
@@ -294,12 +301,14 @@ theorem traceMapOfKernel {S : Type u} {A : Type} {B : Type} (f : A → B)
     Generative.Trace.cons (hStep _ _ _ hSt) (traceMapOfKernel f hStep hRest)
 
 theorem reach_toKernel {S : Type u} {A : Type v} (P : Generative.Process S A) {s t : S} :
-    Generative.Reach P s t → DaoliKernelExport.Reach.{u, v} S A (procToKernel P) s t
+    Becoming.Reach P s t → DaoliKernelExport.Reach.{u, v} S A (procToKernel P) s t
   | ⟨as, hTr⟩ => DaoliKernelExport.Exists.mk (listToKernel as) (traceToKernel (fun _ _ _ h => h) hTr)
 
 theorem reach_ofKernel {S : Type u} {A : Type v} (P : DaoliKernelExport.Process.{u, v} S A) {s t : S} :
-    DaoliKernelExport.Reach.{u, v} S A P s t → Generative.Reach (procOfKernel P) s t
-  | DaoliKernelExport.Exists.mk as hTr => ⟨listOfKernel as, traceOfKernel (fun _ _ _ h => h) hTr⟩
+    DaoliKernelExport.Reach.{u, v} S A P s t → Becoming.Reach (procOfKernel P) s t :=
+  fun h => by
+    cases h with
+    | mk as hTr => exact ⟨listOfKernel as, traceOfKernel (fun _ _ _ h => h) hTr⟩
 
 theorem trace_append_helper {S : Type u} {A : Type v} {P : Generative.Process S A} :
     ∀ {s m t : S} {as bs : _root_.List A},
@@ -312,11 +321,11 @@ theorem withinClosure_of_trace_helper {S : Type u} {A : Type v} {P : Generative.
       Generative.Trace P s as t → Becoming.«所闭» (Becoming.Steps P) s t
   | _, _, _, .nil _ => fun _ _ hs => hs
   | _, _, _, .cons hSt hRest => fun Q hClosed hs =>
-    withinClosure_of_trace_helper hRest Q hClosed (hClosed _ _ ⟨_, hSt⟩ hs)
+    withinClosure_of_trace_helper hRest Q hClosed (hClosed _ _ hs ⟨_, hSt⟩)
 
 theorem withinClosure_iff_reach {S : Type u} {A : Type v} (P : Generative.Process S A) (s t : S) :
-    Becoming.«所闭» (Becoming.Steps P) s t ↔ Generative.Reach P s t :=
-  ⟨fun hW => hW (Generative.Reach P s)
+    Becoming.«所闭» (Becoming.Steps P) s t ↔ Becoming.Reach P s t :=
+  ⟨fun hW => hW (Becoming.Reach P s)
       (fun _ _ ⟨as, hTr⟩ ⟨a, hSt⟩ => ⟨as ++ [a], trace_append_helper hTr (.cons hSt (.nil _))⟩)
       ⟨[], .nil s⟩,
    fun ⟨_, hTr⟩ => withinClosure_of_trace_helper hTr⟩
@@ -363,15 +372,19 @@ theorem held_toKernel_iff_kernel {S : Type u} {A : Type v}
     DaoliKernelExport.Held.{u, v} S A (procToKernel P) guard s ↔
       Becoming.Viability.Kernel P guard s :=
   ⟨fun h t hReach => h t (reach_toKernel P hReach),
-   fun h t hReach => h t (reach_ofKernel P hReach)⟩
+   fun h t hReach => by
+    cases hReach with
+    | mk as hTr =>
+      exact h t ⟨listOfKernel as, traceOfKernel (P := P) (PK := procToKernel P) (fun _ _ _ h => h) hTr⟩⟩
 
 theorem held_ofKernel_iff_kernel {S : Type u} {A : Type v}
     (P : DaoliKernelExport.Process.{u, v} S A) (guard : S → Prop) (s : S) :
     DaoliKernelExport.Held.{u, v} S A P guard s ↔
       Becoming.Viability.Kernel (procOfKernel P) guard s :=
-  ⟨fun h t hReach => h t (reach_ofKernel P hReach |> fun ⟨as, hTr⟩ =>
-      DaoliKernelExport.Exists.mk (listToKernel as)
-        (by rw [list_toKernel_ofKernel]; exact hTr)),
+  ⟨fun h t hReach => by
+    rcases hReach with ⟨as, hTr⟩
+    exact h t (DaoliKernelExport.Exists.mk (listToKernel as)
+      (traceToKernel (P := procOfKernel P) (PK := P) (fun _ _ _ h => h) hTr)),
    fun h t hReach => h t (reach_ofKernel P hReach)⟩
 
 theorem cert_toKernel_iff {S : Type u} {A : Type v}
@@ -415,7 +428,7 @@ theorem guardBoxOp_mono_equiv :
     guardBoxOp_mono_wen_stmt.{u} ↔ guardBoxOp_mono_becoming_stmt.{u} :=
   ⟨fun hWen {_} R guard A B hSub x ⟨hg, hBox⟩ =>
     dand_iff_and.mp (hWen _ R guard A B hSub x (dand_iff_and.mpr ⟨hg, hBox⟩)),
-   fun hBec S R guard A B hSub x hx =>
+   fun hBec _ R guard A B hSub x hx =>
     dand_iff_and.mpr (hBec R guard A B hSub x (dand_iff_and.mp hx))⟩
 
 -- (2) postFixed_guardBoxOp_iff
@@ -444,7 +457,7 @@ theorem postFixed_guardBoxOp_iff_equiv :
     have hK := dand_iff_and.mp (hWen _ R guard K)
     ⟨fun hPost => dand_iff_and.mp (hK.1 (fun x hx => dand_iff_and.mpr (hPost x hx))),
      fun ⟨hW, hC⟩ x hx => dand_iff_and.mp (hK.2 (DAnd.conj hW hC) x hx)⟩,
-   fun hBec S R guard K =>
+   fun hBec _ R guard K =>
     DAnd.conj
       (fun hPost => dand_iff_and.mpr ((hBec R guard K).mp (fun x hx => dand_iff_and.mp (hPost x hx))))
       (fun hPair x hx => dand_iff_and.mpr ((hBec R guard K).mpr (dand_iff_and.mp hPair) x hx))⟩
@@ -466,7 +479,7 @@ theorem postFixed_trace_preserved_wen_witness : postFixed_trace_preserved_wen_st
   DaoliKernelExport.postFixed_trace_preserved.{u, v}
 
 theorem postFixed_trace_preserved_becoming_witness : postFixed_trace_preserved_becoming_stmt.{u, v} :=
-  fun hPost {_ _ _} hTr hs => Becoming.Kernel.Modal.postFixed_trace_preserved hPost hTr hs
+  fun {_ _ _ _ _} hPost {_ _ _} hTr hs => Becoming.Kernel.Modal.postFixed_trace_preserved hPost hTr hs
 
 theorem postFixed_trace_preserved_equiv :
     postFixed_trace_preserved_wen_stmt.{u, v} ↔ postFixed_trace_preserved_becoming_stmt.{u, v} :=
@@ -474,7 +487,7 @@ theorem postFixed_trace_preserved_equiv :
     hWen _ _ (procToKernel P) guard K
       (fun x hx => DAnd.conj (hPost x hx).1 (fun y ⟨a, hSt⟩ => (hPost x hx).2 y ⟨a, hSt⟩))
       s t (listToKernel as) (traceToKernel (fun _ _ _ h => h) hTr) hs,
-   fun hBec S A P guard K hPost s t as hTr hs =>
+   fun hBec _ _ P _ _ hPost _ _ _ hTr hs =>
     hBec (P := procOfKernel P)
       (fun x hx =>
         have hP := dand_iff_and.mp (hPost x hx)
@@ -508,7 +521,7 @@ theorem kernel_iff_held_equiv :
   ⟨fun _ {_ _ P _ s} =>
     ⟨fun hK t hWithin => hK t ((withinClosure_iff_reach P s t).mp hWithin),
      fun hHeld t hReach => hHeld t ((withinClosure_iff_reach P s t).mpr hReach)⟩,
-   fun _ S A P guard s =>
+   fun _ _ _ P guard s =>
     DAnd.conj (gfp_iff_held_struct P guard s).mp (gfp_iff_held_struct P guard s).mpr⟩
 
 -- (5) Certificate.kernel
@@ -527,7 +540,7 @@ theorem Certificate_kernel_wen_witness : Certificate_kernel_wen_stmt.{u, v} :=
   DaoliKernelExport.Certificate.kernel.{u, v}
 
 theorem Certificate_kernel_becoming_witness : Certificate_kernel_becoming_stmt.{u, v} :=
-  fun cert {_} h => Becoming.Viability.Certificate.kernel cert h
+  fun {_ _ _ _ _} cert {_} h => Becoming.Viability.Certificate.kernel cert h
 
 theorem Certificate_kernel_equiv :
     Certificate_kernel_wen_stmt.{u, v} ↔ Certificate_kernel_becoming_stmt.{u, v} :=
@@ -535,7 +548,7 @@ theorem Certificate_kernel_equiv :
     (held_toKernel_iff_kernel P guard s).mp
       ((gfp_iff_held_struct (procToKernel P) guard s).mp
         (hWen _ _ (procToKernel P) guard K ((cert_toKernel_iff P guard K).mpr cert) s hs)),
-   fun hBec S A P guard K cert s hs =>
+   fun hBec _ _ P guard K cert s hs =>
     (gfp_iff_held_struct P guard s).mpr
       ((held_ofKernel_iff_kernel P guard s).mpr
         (hBec ((cert_ofKernel_iff P guard K).mp cert) hs))⟩
@@ -616,7 +629,7 @@ theorem kernel_iff_certificate_equiv :
       (held_toKernel_iff_kernel P guard s).mp
         ((gfp_iff_held_struct (procToKernel P) guard s).mp
           (hK.2 (DaoliKernelExport.Exists.mk K (DAnd.conj ((cert_toKernel_iff P guard K).mpr cert) hs))))⟩,
-   fun hBec S A P guard s =>
+   fun hBec _ _ P guard s =>
     have hB := hBec (P := procOfKernel P) (guard := guard) (s := s)
     DAnd.conj
       (fun hs =>
@@ -631,11 +644,9 @@ theorem kernel_iff_certificate_equiv :
 
 -- (8) kernel_largest
 def kernel_largest_wen_stmt : Prop :=
-  ∀ (S : Type u) (A : Type v) (P : DaoliKernelExport.Process.{u, v} S A) (guard : S → Prop),
-    DAnd
-      (DaoliKernelExport.Certificate.{u, v} S A P guard (DaoliKernelExport.Kernel.{u, v} S A P guard))
-      (∀ K : S → Prop, DaoliKernelExport.Certificate.{u, v} S A P guard K →
-        ∀ s : S, K s → DaoliKernelExport.Kernel.{u, v} S A P guard s)
+  ∀ (S : Type u) (A : Type v) (P : DaoliKernelExport.Process.{u, v} S A) (guard K : S → Prop),
+    DaoliKernelExport.Certificate.{u, v} S A P guard K →
+    ∀ s : S, K s → DaoliKernelExport.Kernel.{u, v} S A P guard s
 
 def kernel_largest_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {P : Generative.Process S A} {guard : S → Prop},
@@ -652,36 +663,16 @@ theorem kernel_largest_becoming_witness : kernel_largest_becoming_stmt.{u, v} :=
 theorem kernel_largest_equiv :
     kernel_largest_wen_stmt.{u, v} ↔ kernel_largest_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _ P guard} =>
-    have hK := dand_iff_and.mp (hWen _ _ (procToKernel P) guard)
-    have hCert := dand_iff_and.mp hK.1
-    ⟨⟨fun s hs => hCert.1 s ((gfp_iff_held_struct (procToKernel P) guard s).mpr
-          ((held_toKernel_iff_kernel P guard s).mpr hs)),
-      fun s a t hSt hs =>
-        (held_toKernel_iff_kernel P guard t).mp
-          ((gfp_iff_held_struct (procToKernel P) guard t).mp
-            (hCert.2 s ((gfp_iff_held_struct (procToKernel P) guard s).mpr
-              ((held_toKernel_iff_kernel P guard s).mpr hs)) t (DaoliKernelExport.Exists.mk a hSt)))⟩,
+    ⟨⟨fun s hs => hs s ⟨[], .nil s⟩,
+      fun _ _ _ hSt hs t' ⟨as, hTr⟩ => hs t' ⟨_ :: as, .cons hSt hTr⟩⟩,
      fun K cert s hs =>
       (held_toKernel_iff_kernel P guard s).mp
         ((gfp_iff_held_struct (procToKernel P) guard s).mp
-          (hK.2 K ((cert_toKernel_iff P guard K).mpr cert) s hs))⟩,
-   fun hBec S A P guard =>
-    have hB := hBec (P := procOfKernel P) (guard := guard)
-    DAnd.conj
-      (DAnd.conj
-        (fun s hs => hB.1.within s ((held_ofKernel_iff_kernel P guard s).mp
-          ((gfp_iff_held_struct P guard s).mp hs)))
-        (fun s hs t hStep => by
-          cases hStep with
-          | mk a hSt =>
-            exact (gfp_iff_held_struct P guard t).mpr
-              ((held_ofKernel_iff_kernel P guard t).mpr
-                (hB.1.closed s a t hSt ((held_ofKernel_iff_kernel P guard s).mp
-                  ((gfp_iff_held_struct P guard s).mp hs))))))
-      (fun K cert s hs =>
-        (gfp_iff_held_struct P guard s).mpr
-          ((held_ofKernel_iff_kernel P guard s).mpr
-            (hB.2 K ((cert_ofKernel_iff P guard K).mp cert) s hs)))⟩
+          (hWen _ _ (procToKernel P) guard K ((cert_toKernel_iff P guard K).mpr cert) s hs))⟩,
+   fun hBec _ _ P guard K cert s hs =>
+    (gfp_iff_held_struct P guard s).mpr
+      ((held_ofKernel_iff_kernel P guard s).mpr
+        ((hBec (P := procOfKernel P) (guard := guard)).2 K ((cert_ofKernel_iff P guard K).mp cert) s hs))⟩
 
 -- (9) kernel_step_iff
 def kernel_step_iff_wen_stmt : Prop :=
@@ -724,7 +715,7 @@ theorem kernel_step_iff_equiv :
           (hK.2 (DAnd.conj hg (fun a t hSt =>
             (gfp_iff_held_struct (procToKernel P) guard t).mpr
               ((held_toKernel_iff_kernel P guard t).mpr (hNext a t hSt))))))⟩,
-   fun hBec S A P guard s =>
+   fun hBec _ _ P guard s =>
     have hB := hBec (P := procOfKernel P) (guard := guard) (s := s)
     DAnd.conj
       (fun hs =>
@@ -756,7 +747,7 @@ theorem Kernel_mono_wen_witness : Kernel_mono_wen_stmt.{u, v} :=
   DaoliKernelExport.Kernel.mono.{u, v}
 
 theorem Kernel_mono_becoming_witness : Kernel_mono_becoming_stmt.{u, v} :=
-  fun hW {_} hK => Becoming.Viability.Kernel.mono hW hK
+  fun {_ _ _ _ _} hW {_} hK => Becoming.Viability.Kernel.mono hW hK
 
 theorem Kernel_mono_equiv :
     Kernel_mono_wen_stmt.{u, v} ↔ Kernel_mono_becoming_stmt.{u, v} :=
@@ -766,7 +757,7 @@ theorem Kernel_mono_equiv :
         (hWen _ _ (procToKernel P) guard guard' hW s
           ((gfp_iff_held_struct (procToKernel P) guard s).mpr
             ((held_toKernel_iff_kernel P guard s).mpr hs)))),
-   fun hBec S A P guard guard' hW s hs =>
+   fun hBec _ _ P guard guard' hW s hs =>
     (gfp_iff_held_struct P guard' s).mpr
       ((held_ofKernel_iff_kernel P guard' s).mpr
         (hBec (P := procOfKernel P) hW
@@ -833,12 +824,15 @@ theorem trace_disturbed_iff_equiv :
     have hK := dand_iff_and.mp (hWen _ _ f adm s t (listToKernel plan))
     ⟨fun hTr =>
       have hP := dand_iff_and.mp (hK.1 (traceToKernel
+        (P := Becoming.Viability.disturbed f adm)
         (PK := disturbedProcess.{u, v} _ _ f adm)
         (fun _ _ _ ⟨hAdm, hEq⟩ => DAnd.conj hAdm (deq_iff_eq.mpr hEq)) hTr))
       ⟨fun a hMem => hP.1 a ((dmem_iff_mem_toKernel a plan).mpr hMem),
        (foldl_toKernel f s plan).symm.trans (deq_iff_eq.mp hP.2)⟩,
      fun ⟨hAdm, hFold⟩ =>
-      traceOfKernel (PK := disturbedProcess.{u, v} _ _ f adm)
+      traceOfKernel
+        (P := Becoming.Viability.disturbed f adm)
+        (PK := disturbedProcess.{u, v} _ _ f adm)
         (fun _ _ _ hSt =>
           have hp := dand_iff_and.mp hSt
           ⟨hp.1, deq_iff_eq.mp hp.2⟩)
@@ -846,11 +840,13 @@ theorem trace_disturbed_iff_equiv :
           (fun a hMem => hAdm a ((dmem_iff_mem_toKernel a plan).mp hMem))
           (deq_iff_eq.mpr ((foldl_toKernel f s plan).trans hFold))))
       |> fun h => by rw [list_ofKernel_toKernel] at h; exact h⟩,
-   fun hBec S A f adm s t plan =>
+   fun hBec _ _ f adm s t plan =>
     have hB := hBec (f := f) (adm := adm) (s := s) (t := t) (plan := listOfKernel plan)
     DAnd.conj
       (fun hTr =>
-        have hP := hB.mp (traceOfKernel (PK := disturbedProcess.{u, v} S A f adm)
+        have hP := hB.mp (traceOfKernel
+          (P := Becoming.Viability.disturbed f adm)
+          (PK := disturbedProcess.{u, v} _ _ f adm)
           (fun _ _ _ hSt =>
             have hp := dand_iff_and.mp hSt
             ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr)
@@ -859,7 +855,9 @@ theorem trace_disturbed_iff_equiv :
           (deq_iff_eq.mpr ((foldl_ofKernel f s plan).trans hP.2)))
       (fun hPair =>
         have hp := dand_iff_and.mp hPair
-        traceToKernel (PK := disturbedProcess.{u, v} S A f adm)
+        traceToKernel
+          (P := Becoming.Viability.disturbed f adm)
+          (PK := disturbedProcess.{u, v} _ _ f adm)
           (fun _ _ _ ⟨hAdm, hEq⟩ => DAnd.conj hAdm (deq_iff_eq.mpr hEq))
           (hB.mpr ⟨fun a hMem => hp.1 a ((dmem_iff_mem_ofKernel a plan).mpr hMem),
             (foldl_ofKernel f s plan).symm.trans (deq_iff_eq.mp hp.2)⟩)
@@ -890,12 +888,12 @@ theorem certificate_disturbed_iff_equiv :
   ⟨fun hWen {_ _ f adm guard K} =>
     have hK := dand_iff_and.mp (hWen _ _ f adm guard K)
     ⟨fun cert => dand_iff_and.mp (hK.1 (DAnd.conj cert.within (fun s hs t ⟨a, hAdm, hEq⟩ =>
-        cert.closed s a t ⟨hAdm, hEq⟩ hs |> fun h => h))),
+        cert.closed s a t ⟨hAdm, deq_iff_eq.mp hEq⟩ hs))),
      fun ⟨hW, hC⟩ =>
       have hCert := dand_iff_and.mp (hK.2 (DAnd.conj hW hC))
       ⟨hCert.1, fun s a t ⟨hAdm, hEq⟩ hs =>
         hCert.2 s hs t (DaoliKernelExport.Exists.mk a (DAnd.conj hAdm (deq_iff_eq.mpr hEq)))⟩⟩,
-   fun hBec S A f adm guard K =>
+   fun hBec _ _ f adm guard K =>
     have hB := hBec (f := f) (adm := adm) (guard := guard) (K := K)
     DAnd.conj
       (fun hCert =>
@@ -920,13 +918,13 @@ def history_reach_wen_stmt : Prop :=
 def history_reach_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {f : S → A → S} {adm : A → Prop} {s : S} {d : Nat → A},
     (∀ n, adm (d n)) →
-    ∀ n, Generative.Reach (Becoming.Viability.disturbed f adm) s (Becoming.Viability.history f s d n)
+    ∀ n, Becoming.Reach (Becoming.Viability.disturbed f adm) s (Becoming.Viability.history f s d n)
 
 theorem history_reach_wen_witness : history_reach_wen_stmt.{u, v} :=
   DaoliKernelExport.history_reach.{u, v}
 
 theorem history_reach_becoming_witness : history_reach_becoming_stmt.{u, v} :=
-  fun hAdm n => Becoming.Viability.history_reach hAdm n
+  fun {_ _ _ _ _ _} hAdm n => Becoming.Viability.history_reach hAdm n
 
 theorem history_reach_equiv :
     history_reach_wen_stmt.{u, v} ↔ history_reach_becoming_stmt.{u, v} :=
@@ -935,18 +933,22 @@ theorem history_reach_equiv :
     rw [history_toKernel f s d n] at hK
     cases hK with
     | mk as hTr =>
-      exact ⟨listOfKernel as, traceOfKernel (PK := disturbedProcess.{u, v} _ _ f adm)
+      exact ⟨listOfKernel as, traceOfKernel
+        (P := Becoming.Viability.disturbed f adm)
+        (PK := disturbedProcess.{u, v} _ _ f adm)
         (fun _ _ _ hSt =>
           have hp := dand_iff_and.mp hSt
           ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr⟩,
-   fun hBec S A f adm s d hAdm n => by
+   fun hBec _ _ f adm s d hAdm n => by
     have hB := hBec (f := f) (adm := adm) (s := s) (d := fun k => d (dnOfNat k))
       (fun k => hAdm (dnOfNat k)) (natOfDn n)
     rw [← history_ofKernel f s d n] at hB
     cases hB with
     | intro as hTr =>
       exact DaoliKernelExport.Exists.mk (listToKernel as)
-        (traceToKernel (PK := disturbedProcess.{u, v} S A f adm)
+        (traceToKernel
+          (P := Becoming.Viability.disturbed f adm)
+          (PK := disturbedProcess.{u, v} _ _ f adm)
           (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) hTr)⟩
 
 -- (15) extend_admissible
@@ -968,7 +970,7 @@ theorem extend_admissible_wen_witness : extend_admissible_wen_stmt.{v} :=
   DaoliKernelExport.extend_admissible.{v}
 
 theorem extend_admissible_becoming_witness : extend_admissible_becoming_stmt.{v} :=
-  fun h0 hAll n => Becoming.Viability.extend_admissible h0 hAll n
+  fun {_ _ _} h0 {_} hAll n => Becoming.Viability.extend_admissible h0 hAll n
 
 theorem extend_admissible_equiv :
     extend_admissible_wen_stmt.{v} ↔ extend_admissible_becoming_stmt.{v} :=
@@ -977,7 +979,7 @@ theorem extend_admissible_equiv :
       (fun a hMem => hAll a ((dmem_iff_mem_toKernel a plan).mp hMem)) (dnOfNat n)
     rw [extend_toKernel a0 plan n] at hK
     exact hK,
-   fun hBec A adm a0 h0 plan hAll n => by
+   fun hBec _ adm a0 h0 plan hAll n => by
     have hB := hBec h0 (fun a hMem => hAll a ((dmem_iff_mem_ofKernel a plan).mpr hMem)) (natOfDn n)
     rw [← extend_ofKernel a0 plan n] at hB
     exact hB⟩
@@ -998,23 +1000,22 @@ theorem history_shift_wen_witness : history_shift_wen_stmt.{u, v} :=
   DaoliKernelExport.history_shift.{u, v}
 
 theorem history_shift_becoming_witness : history_shift_becoming_stmt.{u, v} :=
-  fun f s d n => Becoming.Viability.history_shift f s d n
+  fun {_ _} f s d n => Becoming.Viability.history_shift f s d n
 
 theorem history_shift_equiv :
     history_shift_wen_stmt.{u, v} ↔ history_shift_becoming_stmt.{u, v} :=
   ⟨fun hWen {_ _} f s d n => by
     have hK := deq_iff_eq.mp (hWen _ _ f s (fun k => d (natOfDn k)) (dnOfNat n))
-    have h1 := history_toKernel f s d (n + 1)
-    have h2 := history_toKernel f (f s (d 0)) (fun k => d (k + 1)) n
     change DaoliKernelExport.history.{u, v} _ _ f s (fun k => d (natOfDn k)) (dnOfNat (n + 1)) =
-      Becoming.Viability.history f s d (n + 1) at h1
-    rw [← h1, hK, ← h2]
-    rfl,
-   fun hBec S A f s d k => by
+      DaoliKernelExport.history.{u, v} _ _ f (f s (d 0)) (fun m => d (natOfDn m + 1)) (dnOfNat n) at hK
+    rw [history_toKernel f s d (n + 1), history_toKernel f (f s (d 0)) (fun k => d (k + 1)) n] at hK
+    exact hK,
+   fun hBec _ _ f s d k => by
     have hB := hBec f s (fun n => d (dnOfNat n)) (natOfDn k)
-    have h1 := history_ofKernel f s d (DNat.succ k)
-    have h2 := history_ofKernel f (f s (d DNat.zero)) (fun m => d (DNat.succ m)) k
-    rw [h1, h2]
+    have hSub : (fun m => d (dnOfNat (m + 1))) = (fun m => d (DNat.succ (dnOfNat m))) := rfl
+    change Becoming.Viability.history f s (fun n => d (dnOfNat n)) (natOfDn (DNat.succ k)) =
+      Becoming.Viability.history f (f s (d DNat.zero)) (fun m => d (dnOfNat (m + 1))) (natOfDn k) at hB
+    rw [hSub, ← history_ofKernel f s d (DNat.succ k), ← history_ofKernel f (f s (d DNat.zero)) (fun m => d (DNat.succ m)) k] at hB
     exact deq_iff_eq.mpr hB⟩
 
 -- (17) history_extend
@@ -1036,11 +1037,11 @@ theorem history_extend_wen_witness : history_extend_wen_stmt.{u, v} :=
   DaoliKernelExport.history_extend.{u, v}
 
 theorem history_extend_becoming_witness : history_extend_becoming_stmt.{u, v} :=
-  fun f a0 plan s => Becoming.Viability.history_extend f a0 plan s
+  fun {_ _} f a0 plan s => Becoming.Viability.history_extend f a0 plan s
 
 theorem history_extend_equiv :
     history_extend_wen_stmt.{u, v} ↔ history_extend_becoming_stmt.{u, v} :=
-  ⟨fun hWen {_ _} f a0 plan s => by
+  ⟨fun hWen {_ A} f a0 plan s => by
     have hK := deq_iff_eq.mp (hWen _ _ f a0 (listToKernel plan) s)
     rw [length_toKernel, foldl_toKernel] at hK
     have hHist : ∀ n (d1 d2 : DNat → A), (∀ j, d1 j = d2 j) →
@@ -1062,7 +1063,7 @@ theorem history_extend_equiv :
       exact h
     rw [hHist (dnOfNat plan.length) _ _ hExt, history_toKernel] at hK
     exact hK,
-   fun hBec S A f a0 plan s => by
+   fun hBec _ A f a0 plan s => by
     have hB := hBec f a0 (listOfKernel plan) s
     rw [← length_ofKernel plan, ← foldl_ofKernel f s plan] at hB
     have hHist : ∀ n (d1 d2 : Nat → A), (∀ j, d1 j = d2 j) →
@@ -1105,7 +1106,7 @@ theorem never_leaves_iff_kernel_wen_witness : never_leaves_iff_kernel_wen_stmt.{
   DaoliKernelExport.never_leaves_iff_kernel.{u, v}
 
 theorem never_leaves_iff_kernel_becoming_witness : never_leaves_iff_kernel_becoming_stmt.{u, v} :=
-  fun h0 => Becoming.Viability.never_leaves_iff_kernel h0
+  fun {_ _ _ _ _ _ _} h0 => Becoming.Viability.never_leaves_iff_kernel h0
 
 theorem never_leaves_iff_kernel_equiv :
     never_leaves_iff_kernel_wen_stmt.{u, v} ↔ never_leaves_iff_kernel_becoming_stmt.{u, v} :=
@@ -1118,20 +1119,26 @@ theorem never_leaves_iff_kernel_equiv :
       have hHeld := (gfp_iff_held_struct (disturbedProcess.{u, v} _ _ f adm) guard s).mp hKernel
       intro t ⟨as, hTr⟩
       exact hHeld t (DaoliKernelExport.Exists.mk (listToKernel as)
-        (traceToKernel (PK := disturbedProcess.{u, v} _ _ f adm)
+        (traceToKernel
+          (P := Becoming.Viability.disturbed f adm)
+          (PK := disturbedProcess.{u, v} _ _ f adm)
           (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) hTr)),
      fun hKernel d hd n => by
       have hHeld : DaoliKernelExport.Held.{u, v} _ _ (disturbedProcess.{u, v} _ _ f adm) guard s := by
-        intro t ⟨as, hTr⟩
-        exact hKernel t ⟨listOfKernel as, traceOfKernel (PK := disturbedProcess.{u, v} _ _ f adm)
-          (fun _ _ _ hSt =>
-            have hp := dand_iff_and.mp hSt
-            ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr⟩
+        intro t hReach
+        cases hReach with
+        | mk as hTr =>
+          exact hKernel t ⟨listOfKernel as, traceOfKernel
+            (P := Becoming.Viability.disturbed f adm)
+            (PK := disturbedProcess.{u, v} _ _ f adm)
+            (fun _ _ _ hSt =>
+              have hp := dand_iff_and.mp hSt
+              ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr⟩
       have hD := hK.2 ((gfp_iff_held_struct (disturbedProcess.{u, v} _ _ f adm) guard s).mpr hHeld)
         (fun k => d (natOfDn k)) (fun k => hd (natOfDn k)) (dnOfNat n)
       rw [history_toKernel] at hD
       exact hD⟩,
-   fun hBec S A f adm a0 h0 guard s =>
+   fun hBec _ _ f adm a0 h0 guard s =>
     have hB := hBec (f := f) (adm := adm) (guard := guard) (s := s) h0
     DAnd.conj
       (fun hNever =>
@@ -1139,17 +1146,23 @@ theorem never_leaves_iff_kernel_equiv :
           have hD := hNever (fun k => d (natOfDn k)) (fun k => hd (natOfDn k)) (dnOfNat n)
           rw [history_toKernel] at hD
           exact hD
-        (gfp_iff_held_struct (disturbedProcess.{u, v} S A f adm) guard s).mpr fun t ⟨as, hTr⟩ =>
-          hKernel t ⟨listOfKernel as, traceOfKernel (PK := disturbedProcess.{u, v} S A f adm)
-            (fun _ _ _ hSt =>
-              have hp := dand_iff_and.mp hSt
-              ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr⟩)
+        (gfp_iff_held_struct (disturbedProcess.{u, v} _ _ f adm) guard s).mpr fun t hReach => by
+          cases hReach with
+          | mk as hTr =>
+            exact hKernel t ⟨listOfKernel as, traceOfKernel
+              (P := Becoming.Viability.disturbed f adm)
+              (PK := disturbedProcess.{u, v} _ _ f adm)
+              (fun _ _ _ hSt =>
+                have hp := dand_iff_and.mp hSt
+                ⟨hp.1, deq_iff_eq.mp hp.2⟩) hTr⟩)
       (fun hKernel d hd k => by
-        have hHeld := (gfp_iff_held_struct (disturbedProcess.{u, v} S A f adm) guard s).mp hKernel
+        have hHeld := (gfp_iff_held_struct (disturbedProcess.{u, v} _ _ f adm) guard s).mp hKernel
         have hKB : Becoming.Viability.Kernel (Becoming.Viability.disturbed f adm) guard s := by
           intro t ⟨as, hTr⟩
           exact hHeld t (DaoliKernelExport.Exists.mk (listToKernel as)
-            (traceToKernel (PK := disturbedProcess.{u, v} S A f adm)
+            (traceToKernel
+              (P := Becoming.Viability.disturbed f adm)
+              (PK := disturbedProcess.{u, v} _ _ f adm)
               (fun _ _ _ ⟨ha, he⟩ => DAnd.conj ha (deq_iff_eq.mpr he)) hTr))
         have hRes := hB.mpr hKB (fun m => d (dnOfNat m)) (fun m => hd (dnOfNat m)) (natOfDn k)
         rw [← history_ofKernel] at hRes
@@ -1177,7 +1190,7 @@ theorem never_leaves_iff_certificate_wen_witness : never_leaves_iff_certificate_
   DaoliKernelExport.never_leaves_iff_certificate.{u, v}
 
 theorem never_leaves_iff_certificate_becoming_witness : never_leaves_iff_certificate_becoming_stmt.{u, v} :=
-  fun h0 => Becoming.Viability.never_leaves_iff_certificate h0
+  fun {_ _ _ _ _ _ _} h0 => Becoming.Viability.never_leaves_iff_certificate h0
 
 theorem never_leaves_iff_certificate_equiv :
     never_leaves_iff_certificate_wen_stmt.{u, v} ↔ never_leaves_iff_certificate_becoming_stmt.{u, v} :=
@@ -1191,7 +1204,7 @@ theorem never_leaves_iff_certificate_equiv :
         let p := dand_iff_and.mp hPair
         let hc := dand_iff_and.mp p.1
         ⟨K, p.2, hc.1, fun x a ha hKx =>
-          hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha (DEq.refl _)))⟩,
+          hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha DEq.refl))⟩,
      fun ⟨K, hKs, hW, hC⟩ d hd n => by
       have hCert : DaoliKernelExport.Certificate.{u, v} _ _ (disturbedProcess.{u, v} _ _ f adm) guard K :=
         DAnd.conj hW fun x hKx y ⟨a, hSt⟩ =>
@@ -1201,7 +1214,7 @@ theorem never_leaves_iff_certificate_equiv :
         (fun k => d (natOfDn k)) (fun k => hd (natOfDn k)) (dnOfNat n)
       rw [history_toKernel] at hD
       exact hD⟩,
-   fun hBec S A f adm a0 h0 guard s =>
+   fun hBec _ _ f adm a0 h0 guard s =>
     have hB := hBec (f := f) (adm := adm) (guard := guard) (s := s) h0
     DAnd.conj
       (fun hNever =>
@@ -1220,7 +1233,7 @@ theorem never_leaves_iff_certificate_equiv :
           let p := dand_iff_and.mp hPair
           let hc := dand_iff_and.mp p.1
           have hRes := hB.mpr ⟨K, p.2, hc.1, fun x a ha hKx =>
-            hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha (DEq.refl _)))⟩
+            hc.2 x hKx (f x a) (DaoliKernelExport.Exists.mk a (DAnd.conj ha DEq.refl))⟩
             (fun m => d (dnOfNat m)) (fun m => hd (dnOfNat m)) (natOfDn k)
           by rw [← history_ofKernel] at hRes; exact hRes)⟩
 
@@ -1244,7 +1257,7 @@ theorem certificate_never_leaves_wen_witness : certificate_never_leaves_wen_stmt
   DaoliKernelExport.certificate_never_leaves.{u, v}
 
 theorem certificate_never_leaves_becoming_witness : certificate_never_leaves_becoming_stmt.{u, v} :=
-  fun hW hC {_} hKs d hAdm n => Becoming.Viability.certificate_never_leaves hW hC hKs d hAdm n
+  fun {_ _ _ _ _ _} hW hC {_} hKs d hAdm n => Becoming.Viability.certificate_never_leaves hW hC hKs d hAdm n
 
 theorem certificate_never_leaves_equiv :
     certificate_never_leaves_wen_stmt.{u, v} ↔ certificate_never_leaves_becoming_stmt.{u, v} :=
@@ -1253,7 +1266,7 @@ theorem certificate_never_leaves_equiv :
       s hKs (fun k => d (natOfDn k)) (fun k => hAdm (natOfDn k)) (dnOfNat n)
     rw [history_toKernel] at hK
     exact hK,
-   fun hBec S A f adm guard K hW hC s hKs d hAdm k => by
+   fun hBec _ _ f adm guard K hW hC s hKs d hAdm k => by
     have hB := hBec (f := f) (adm := adm) hW (fun x a ha hKx => hC x a hKx ha)
       hKs (fun m => d (dnOfNat m)) (fun m => hAdm (dnOfNat m)) (natOfDn k)
     rw [← history_ofKernel] at hB
@@ -1273,16 +1286,20 @@ theorem iterMap_succ_apply_wen_witness : iterMap_succ_apply_wen_stmt.{u} :=
   DaoliKernelExport.iterMap_succ_apply.{u}
 
 theorem iterMap_succ_apply_becoming_witness : iterMap_succ_apply_becoming_stmt.{u} :=
-  fun g n x => Becoming.Viability.iterMap_succ_apply g n x
+  fun {_} g n x => Becoming.Viability.iterMap_succ_apply g n x
 
 theorem iterMap_succ_apply_equiv :
     iterMap_succ_apply_wen_stmt.{u} ↔ iterMap_succ_apply_becoming_stmt.{u} :=
   ⟨fun hWen {_} g n x => by
     have hK := deq_iff_eq.mp (hWen _ g (dnOfNat n) x)
+    change DaoliKernelExport.iterMap.{u} _ g (dnOfNat (n + 1)) x =
+      g (DaoliKernelExport.iterMap.{u} _ g (dnOfNat n) x) at hK
     rw [iterMap_toKernel g (n + 1) x, iterMap_toKernel g n x] at hK
     exact hK,
-   fun hBec S g n x => by
+   fun hBec _ g n x => by
     have hB := hBec g (natOfDn n) x
+    change Becoming.Viability.iterMap g (natOfDn (DNat.succ n)) x =
+      g (Becoming.Viability.iterMap g (natOfDn n) x) at hB
     rw [← iterMap_ofKernel g (DNat.succ n) x, ← iterMap_ofKernel g n x] at hB
     exact deq_iff_eq.mpr hB⟩
 
@@ -1300,18 +1317,20 @@ theorem trace_detProcess_eq_iterMap_wen_witness : trace_detProcess_eq_iterMap_we
   DaoliKernelExport.trace_detProcess_eq_iterMap.{u}
 
 theorem trace_detProcess_eq_iterMap_becoming_witness : trace_detProcess_eq_iterMap_becoming_stmt.{u} :=
-  fun g {_ _ _} hTr => Becoming.Viability.trace_detProcess_eq_iterMap g hTr
+  fun {_} g {_ _ _} hTr => Becoming.Viability.trace_detProcess_eq_iterMap g hTr
 
 theorem trace_detProcess_eq_iterMap_equiv :
     trace_detProcess_eq_iterMap_wen_stmt.{u} ↔ trace_detProcess_eq_iterMap_becoming_stmt.{u} :=
   ⟨fun hWen {_} g {x y w} hTr => by
     have hK := deq_iff_eq.mp (hWen _ g x (listMapToKernel unitToKernel w) y
-      (traceMapToKernel unitToKernel (PK := DaoliKernelExport.detProcess.{u} _ g)
+      (traceMapToKernel unitToKernel (P := Becoming.detProcess g)
+        (PK := DaoliKernelExport.detProcess.{u} _ g)
         (fun _ _ _ hEq => deq_iff_eq.mpr hEq) hTr))
     rw [listMap_length_toKernel, iterMap_toKernel] at hK
     exact hK,
-   fun hBec S g x y w hTr => by
-    have hB := hBec g (traceMapOfKernel unitOfKernel (PK := DaoliKernelExport.detProcess.{u} S g)
+   fun hBec _ g x w y hTr => by
+    have hB := hBec g (traceMapOfKernel unitOfKernel (P := Becoming.detProcess g)
+      (PK := DaoliKernelExport.detProcess.{u} _ g)
       (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr)
     rw [← listMap_length_ofKernel unitOfKernel w, ← iterMap_ofKernel] at hB
     exact deq_iff_eq.mpr hB⟩
@@ -1324,13 +1343,13 @@ def reach_detProcess_iterMap_wen_stmt : Prop :=
 
 def reach_detProcess_iterMap_becoming_stmt : Prop :=
   ∀ {S : Type u} (g : S → S) (n : Nat) (x : S),
-    Generative.Reach (Becoming.detProcess g) x (Becoming.Viability.iterMap g n x)
+    Becoming.Reach (Becoming.detProcess g) x (Becoming.Viability.iterMap g n x)
 
 theorem reach_detProcess_iterMap_wen_witness : reach_detProcess_iterMap_wen_stmt.{u} :=
   DaoliKernelExport.reach_detProcess_iterMap.{u}
 
 theorem reach_detProcess_iterMap_becoming_witness : reach_detProcess_iterMap_becoming_stmt.{u} :=
-  fun g n x => Becoming.Viability.reach_detProcess_iterMap g n x
+  fun {_} g n x => Becoming.Viability.reach_detProcess_iterMap g n x
 
 theorem reach_detProcess_iterMap_equiv :
     reach_detProcess_iterMap_wen_stmt.{u} ↔ reach_detProcess_iterMap_becoming_stmt.{u} :=
@@ -1340,15 +1359,17 @@ theorem reach_detProcess_iterMap_equiv :
     cases hK with
     | mk w hTr =>
       exact ⟨listMapOfKernel unitOfKernel w,
-        traceMapOfKernel unitOfKernel (PK := DaoliKernelExport.detProcess.{u} _ g)
+        traceMapOfKernel unitOfKernel (P := Becoming.detProcess g)
+          (PK := DaoliKernelExport.detProcess.{u} _ g)
           (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr⟩,
-   fun hBec S g n x => by
+   fun hBec _ g n x => by
     have hB := hBec g (natOfDn n) x
     rw [← iterMap_ofKernel] at hB
     cases hB with
     | intro w hTr =>
       exact DaoliKernelExport.Exists.mk (listMapToKernel unitToKernel w)
-        (traceMapToKernel unitToKernel (PK := DaoliKernelExport.detProcess.{u} S g)
+        (traceMapToKernel unitToKernel (P := Becoming.detProcess g)
+          (PK := DaoliKernelExport.detProcess.{u} _ g)
           (fun _ _ _ hEq => deq_iff_eq.mpr hEq) hTr)⟩
 
 -- (24) kernel_detProcess_iff_iterMap
@@ -1368,7 +1389,7 @@ theorem kernel_detProcess_iff_iterMap_wen_witness : kernel_detProcess_iff_iterMa
   DaoliKernelExport.kernel_detProcess_iff_iterMap.{u}
 
 theorem kernel_detProcess_iff_iterMap_becoming_witness : kernel_detProcess_iff_iterMap_becoming_stmt.{u} :=
-  fun g G x => Becoming.Viability.kernel_detProcess_iff_iterMap g G x
+  fun {_} g G x => Becoming.Viability.kernel_detProcess_iff_iterMap g G x
 
 theorem kernel_detProcess_iff_iterMap_equiv :
     kernel_detProcess_iff_iterMap_wen_stmt.{u} ↔ kernel_detProcess_iff_iterMap_becoming_stmt.{u} :=
@@ -1376,10 +1397,13 @@ theorem kernel_detProcess_iff_iterMap_equiv :
     have hK := dand_iff_and.mp (hWen _ g G x)
     ⟨fun hKernel n => by
       have hHeld : DaoliKernelExport.Held.{u, 0} _ DaoliKernelExport.Unit
-          (DaoliKernelExport.detProcess.{u} _ g) G x := fun t ⟨w, hTr⟩ =>
-        hKernel t ⟨listMapOfKernel unitOfKernel w,
-          traceMapOfKernel unitOfKernel (PK := DaoliKernelExport.detProcess.{u} _ g)
-            (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr⟩
+          (DaoliKernelExport.detProcess.{u} _ g) G x := fun t hReach => by
+        cases hReach with
+        | mk w hTr =>
+          exact hKernel t ⟨listMapOfKernel unitOfKernel w,
+            traceMapOfKernel unitOfKernel (P := Becoming.detProcess g)
+              (PK := DaoliKernelExport.detProcess.{u} _ g)
+              (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr⟩
       have hRes := hK.1 ((gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} _ g) G x).mpr hHeld) (dnOfNat n)
       rw [iterMap_toKernel] at hRes
       exact hRes,
@@ -1389,16 +1413,18 @@ theorem kernel_detProcess_iff_iterMap_equiv :
         exact hAll (natOfDn n)
       (gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} _ g) G x).mp hKernel t
         (DaoliKernelExport.Exists.mk (listMapToKernel unitToKernel w)
-          (traceMapToKernel unitToKernel (PK := DaoliKernelExport.detProcess.{u} _ g)
+          (traceMapToKernel unitToKernel (P := Becoming.detProcess g)
+            (PK := DaoliKernelExport.detProcess.{u} _ g)
             (fun _ _ _ hEq => deq_iff_eq.mpr hEq) hTr))⟩,
-   fun hBec S g G x =>
+   fun hBec _ g G x =>
     have hB := hBec g G x
     DAnd.conj
       (fun hKernel n => by
-        have hHeld := (gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} S g) G x).mp hKernel
+        have hHeld := (gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} _ g) G x).mp hKernel
         have hKB : Becoming.Viability.Kernel (Becoming.detProcess g) G x := fun t ⟨w, hTr⟩ =>
           hHeld t (DaoliKernelExport.Exists.mk (listMapToKernel unitToKernel w)
-            (traceMapToKernel unitToKernel (PK := DaoliKernelExport.detProcess.{u} S g)
+            (traceMapToKernel unitToKernel (P := Becoming.detProcess g)
+              (PK := DaoliKernelExport.detProcess.{u} _ g)
               (fun _ _ _ hEq => deq_iff_eq.mpr hEq) hTr))
         have hRes := hB.mp hKB (natOfDn n)
         rw [← iterMap_ofKernel] at hRes
@@ -1408,10 +1434,13 @@ theorem kernel_detProcess_iff_iterMap_equiv :
           have hRes := hAll (dnOfNat n)
           rw [iterMap_toKernel] at hRes
           exact hRes
-        (gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} S g) G x).mpr fun t ⟨w, hTr⟩ =>
-          hKB t ⟨listMapOfKernel unitOfKernel w,
-            traceMapOfKernel unitOfKernel (PK := DaoliKernelExport.detProcess.{u} S g)
-              (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr⟩)⟩
+        (gfp_iff_held_struct (DaoliKernelExport.detProcess.{u} _ g) G x).mpr fun t hReach => by
+          cases hReach with
+          | mk w hTr =>
+            exact hKB t ⟨listMapOfKernel unitOfKernel w,
+              traceMapOfKernel unitOfKernel (P := Becoming.detProcess g)
+                (PK := DaoliKernelExport.detProcess.{u} _ g)
+                (fun _ _ _ hEq => deq_iff_eq.mp hEq) hTr⟩)⟩
 
 -- (25) strict_mono_le
 def strict_mono_le_wen_stmt : Prop :=
@@ -1428,17 +1457,18 @@ theorem strict_mono_le_wen_witness : strict_mono_le_wen_stmt :=
   DaoliKernelExport.strict_mono_le
 
 theorem strict_mono_le_becoming_witness : strict_mono_le_becoming_stmt :=
-  fun hS {_ _} h => Becoming.Viability.strict_mono_le hS h
+  fun {_} hS {_ _} h => Becoming.Viability.strict_mono_le hS h
 
 theorem strict_mono_le_equiv :
     strict_mono_le_wen_stmt ↔ strict_mono_le_becoming_stmt :=
-  ⟨fun hWen {_} hS {i j} hLe => by
+  ⟨fun hWen {σ} hS {i j} hLe => by
     have hK := natLe_of_dnatLe (hWen (fun k => dnOfNat (σ (natOfDn k)))
       (fun k => by
         change DaoliKernelExport.Le (dnOfNat (σ (natOfDn k) + 1)) (dnOfNat (σ (natOfDn k + 1)))
         exact dnatLe_of_natLe (hS (natOfDn k)))
       (dnOfNat i) (dnOfNat j) (dnatLe_of_natLe hLe))
-    rw [nat_roundtrip, nat_roundtrip] at hK
+    change natOfDn (dnOfNat (σ (natOfDn (dnOfNat i)))) ≤ natOfDn (dnOfNat (σ (natOfDn (dnOfNat j)))) at hK
+    rw [nat_roundtrip, nat_roundtrip, nat_roundtrip, nat_roundtrip] at hK
     exact hK,
    fun hBec σ hS i j hLe => by
     have hB := dnatLe_of_natLe (hBec (σ := fun n => natOfDn (σ (dnOfNat n)))
@@ -1446,7 +1476,9 @@ theorem strict_mono_le_equiv :
         change natOfDn (DNat.succ (σ (dnOfNat n))) ≤ natOfDn (σ (DNat.succ (dnOfNat n)))
         exact natLe_of_dnatLe (hS (dnOfNat n)))
       (natLe_of_dnatLe hLe))
-    rw [dnat_roundtrip, dnat_roundtrip] at hB
+    change DaoliKernelExport.Le (dnOfNat (natOfDn (σ (dnOfNat (natOfDn i)))))
+      (dnOfNat (natOfDn (σ (dnOfNat (natOfDn j))))) at hB
+    rw [dnat_roundtrip, dnat_roundtrip, dnat_roundtrip, dnat_roundtrip] at hB
     exact hB⟩
 
 -- (26) trace_split
@@ -1470,7 +1502,7 @@ theorem trace_split_wen_witness : trace_split_wen_stmt.{u, v} :=
   DaoliKernelExport.trace_split.{u, v}
 
 theorem trace_split_becoming_witness : trace_split_becoming_stmt.{u, v} :=
-  fun m {_ _ _} hle tr => Becoming.Viability.trace_split m hle tr
+  fun {_ _ _} m {_ _ _} hle tr => Becoming.Viability.trace_split m hle tr
 
 theorem trace_split_equiv :
     trace_split_wen_stmt.{u, v} ↔ trace_split_becoming_stmt.{u, v} :=
@@ -1492,12 +1524,15 @@ theorem trace_split_equiv :
         have h2' := traceOfKernel (fun _ _ _ h => h) h2
         rw [list_ofKernel_toKernel] at h1' h2'
         exact ⟨u0, _root_.List.take m w, _root_.List.drop m w, hEq, length_take_of_le hle, h1', h2'⟩,
-   fun hBec S A P s w1 w2 t hTr => by
+   fun hBec _ _ P s w1 w2 t hTr => by
     have hTrB : Generative.Trace (procOfKernel P) s (listOfKernel w1 ++ listOfKernel w2) t := by
       rw [← append_ofKernel]
       exact traceOfKernel (fun _ _ _ h => h) hTr
+    have hLenLe : (listOfKernel w1).length ≤ (listOfKernel w1 ++ listOfKernel w2).length := by
+      rw [list_length_append]
+      exact Nat.le_add_right _ _
     have ⟨u0, u1, u2, heq, hlen, tr1, tr2⟩ :=
-      hBec (listOfKernel w1).length (Nat.le_add_right _ _) hTrB
+      hBec (listOfKernel w1).length hLenLe hTrB
     have ⟨hU1, hU2⟩ := list_append_inj_left heq.symm hlen
     subst hU1; subst hU2
     have h1 := traceToKernel (PK := P) (fun _ _ _ h => h) tr1
@@ -1521,11 +1556,11 @@ theorem strict_lt_of_lt_wen_witness : strict_lt_of_lt_wen_stmt :=
   DaoliKernelExport.strict_lt_of_lt
 
 theorem strict_lt_of_lt_becoming_witness : strict_lt_of_lt_becoming_stmt :=
-  fun hS {_ _} h => Becoming.Viability.strict_lt_of_lt hS h
+  fun {_} hS {_ _} h => Becoming.Viability.strict_lt_of_lt hS h
 
 theorem strict_lt_of_lt_equiv :
     strict_lt_of_lt_wen_stmt ↔ strict_lt_of_lt_becoming_stmt :=
-  ⟨fun _ {_} hS {a b} hLt => by
+  ⟨fun _ {σ} hS {a b} hLt => by
     have hMono : ∀ {i j : Nat}, i ≤ j → σ i ≤ σ j := fun {i j} hLe => by
       induction hLe with
       | refl => exact Nat.le_refl _

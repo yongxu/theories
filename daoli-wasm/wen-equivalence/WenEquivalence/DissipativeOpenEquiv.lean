@@ -58,7 +58,7 @@ theorem dn_add_eq (a b : Nat) : dnOfNat (a + b) = dadd (dnOfNat a) (dnOfNat b) :
   exact h'
 
 theorem deq_iff_eq {α : Sort _} {a b : α} : DEq α a b ↔ a = b :=
-  ⟨fun h => by cases h; rfl, fun h => by cases h; exact DEq.refl a⟩
+  ⟨fun h => by cases h; rfl, fun h => by cases h; exact DEq.refl⟩
 
 theorem dand_iff_and {P Q : Prop} : DAnd P Q ↔ P ∧ Q :=
   ⟨fun h => by cases h with | conj hp hq => exact ⟨hp, hq⟩,
@@ -132,7 +132,7 @@ noncomputable def ddToKernel {V : Type u}
     D.step D.out D.storage D.inRate D.outRate D.dissipative
 
 theorem steps_toKernel : ∀ (n S : Nat),
-    listToKernel (Becoming.steps S n) = DaoliKernelExport.steps (dnOfNat S) (dnOfNat n)
+    listToKernel ((Becoming.steps S n).map dnOfNat) = DaoliKernelExport.steps (dnOfNat S) (dnOfNat n)
   | 0, _ => rfl
   | n + 1, S =>
     congrArg (DaoliKernelExport.List.cons (dnOfNat S)) (steps_toKernel n (S + 1))
@@ -157,7 +157,7 @@ theorem osSum_steps_toKernel {V : Type u}
   | nil => rfl
   | cons a tl ih =>
     change M.add (f (natOfDn (dnOfNat a)))
-        (OS_sum.{u, 0} V (osToKernel M) DNat (listToKernel tl) (fun d => f (natOfDn d))) =
+        (OS_sum.{u, 0} V (osToKernel M) DNat (listToKernel (tl.map dnOfNat)) (fun d => f (natOfDn d))) =
       M.add (f a) (M.sum tl f)
     rw [nat_roundtrip, ih]
 
@@ -181,7 +181,7 @@ theorem osSum_list_ofKernel {V : Type u}
     rw [ih]
 
 theorem steps_ofKernel : ∀ (n S : DNat),
-    listOfKernel (DaoliKernelExport.steps S n) = Becoming.steps (natOfDn S) (natOfDn n)
+    (listOfKernel (DaoliKernelExport.steps S n)).map natOfDn = Becoming.steps (natOfDn S) (natOfDn n)
   | DNat.zero, _ => rfl
   | DNat.succ n, S =>
     congrArg (natOfDn S :: ·) (steps_ofKernel n (DNat.succ S))
@@ -206,7 +206,7 @@ theorem osSum_steps_ofKernel {V : Type u}
       ad (f (dnOfNat (natOfDn a)))
         (Becoming.Kernel.DissipativeOpen.OrderedScale.sum
           (osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha))
-          (listOfKernel tl) (fun k => f (dnOfNat k)))
+          ((listOfKernel tl).map natOfDn) (fun k => f (dnOfNat k)))
     rw [dnat_roundtrip, ih]
 
 -- ============================================================================
@@ -348,7 +348,8 @@ theorem storage_step_le_wen_witness : storage_step_le_wen_stmt.{u, v, w, z} :=
   DaoliKernelExport.DiscreteDissipative.storage_step_le.{u, v, w, z}
 
 theorem storage_step_le_becoming_witness : storage_step_le_becoming_stmt.{u, v, w, z} :=
-  fun D {_} hC hN {_ _ _} hSt => Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le D hC hN hSt
+  fun {_ _ _ _ _} D {_} hC hN {_ _ _} hSt =>
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_step_le D hC hN hSt
 
 theorem storage_step_le_equiv :
     storage_step_le_wen_stmt.{u, v, w, z} ↔ storage_step_le_becoming_stmt.{u, v, w, z} :=
@@ -393,13 +394,15 @@ theorem storage_trace_le_wen_witness : storage_trace_le_wen_stmt.{u, v, w, z} :=
   DaoliKernelExport.DiscreteDissipative.storage_trace_le.{u, v, w, z}
 
 theorem storage_trace_le_becoming_witness : storage_trace_le_becoming_stmt.{u, v, w, z} :=
-  fun D {_} hC hN {_ _ _} hTr => Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_trace_le D hC hN hTr
+  fun {_ _ _ _ _} D {_} hC hN {_ _ _} hTr =>
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative.storage_trace_le D hC hN hTr
 
 theorem storage_trace_le_equiv :
     storage_trace_le_wen_stmt.{u, v, w, z} ↔ storage_trace_le_becoming_stmt.{u, v, w, z} :=
   ⟨fun hWen {_} M {_ _ _} D {Allowed} hCancel hNeutral {x x' us} hTr =>
     hWen _ (osToKernel M) _ _ _ (ddToKernel D) Allowed (fun _ _ _ => hCancel) hNeutral x x' (listToKernel us)
-      (traceToKernel (fun _ _ _ hSt => dand_iff_and.mpr hSt) hTr),
+      (traceToKernel (PK := DD_toProcess _ (osToKernel M) _ _ _ (ddToKernel D) Allowed)
+        (fun _ _ _ hSt => dand_iff_and.mpr hSt) hTr),
    fun hBec V M X U Y D Allowed hCancel hNeutral x x' us hTr => by
     cases M with
     | mk z0 ad le0 hr ht hza haz ha =>
@@ -408,7 +411,11 @@ theorem storage_trace_le_equiv :
         let MB := osOfKernel (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha)
         let DB : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V MB X U Y :=
           ⟨st, ot, sg, ir, orr, ds⟩
-        exact hBec DB (fun {_ _ _} h => hCancel _ _ _ h) hNeutral (traceOfKernel (fun _ _ _ hSt => dand_iff_and.mp hSt) hTr)⟩
+        exact hBec DB (fun {_ _ _} h => hCancel _ _ _ h) hNeutral
+          (traceOfKernel (P := DB.toProcess Allowed)
+            (PK := DD_toProcess V (DaoliKernelExport.OrderedScale.mk z0 ad le0 hr ht hza haz ha) X U Y
+              (DaoliKernelExport.DiscreteDissipative.mk st ot sg ir orr ds) Allowed)
+            (fun _ _ _ hSt => dand_iff_and.mp hSt) hTr)⟩
 
 -- (7) DiscreteDissipative.trace_paired_le
 def trace_paired_le_wen_stmt : Prop :=
@@ -445,7 +452,7 @@ theorem trace_paired_le_wen_witness : trace_paired_le_wen_stmt.{u, v, w, z} :=
   DaoliKernelExport.DiscreteDissipative.trace_paired_le.{u, v, w, z}
 
 theorem trace_paired_le_becoming_witness : trace_paired_le_becoming_stmt.{u, v, w, z} :=
-  fun D hI {_} s d hStep hs hd {_ _ _} hTr =>
+  fun {_ _ _ _ _} D hI {_} s d hStep hs hd {_ _ _} hTr =>
     Becoming.Kernel.DissipativeOpen.DiscreteDissipative.trace_paired_le D hI s d hStep hs hd hTr
 
 theorem trace_paired_le_equiv :
@@ -498,7 +505,7 @@ theorem neutral_pair_invariant_wen_witness : neutral_pair_invariant_wen_stmt.{u,
   DaoliKernelExport.neutral_pair_invariant.{u, v, w, z}
 
 theorem neutral_pair_invariant_becoming_witness : neutral_pair_invariant_becoming_stmt.{u, v, w, z} :=
-  fun D {_} R hC hN => Becoming.Kernel.DissipativeOpen.neutral_pair_invariant D R hC hN
+  fun {_ _ _ _ _} D {_} R hC hN => Becoming.Kernel.DissipativeOpen.neutral_pair_invariant D R hC hN
 
 theorem neutral_pair_invariant_equiv :
     neutral_pair_invariant_wen_stmt.{u, v, w, z} ↔ neutral_pair_invariant_becoming_stmt.{u, v, w, z} :=
@@ -554,7 +561,7 @@ theorem coupledScalePair_le_wen_witness : coupledScalePair_le_wen_stmt.{u, v₁,
   DaoliKernelExport.coupledScalePair_le.{u, v₁, w₁, z₁, v₂, w₂, z₂}
 
 theorem coupledScalePair_le_becoming_witness : coupledScalePair_le_becoming_stmt.{u, v₁, w₁, z₁, v₂, w₂, z₂} :=
-  fun hI {_ _ _ _ _ _} D₁ D₂ {_ _ _} h => Becoming.Kernel.DissipativeOpen.coupledScalePair_le hI D₁ D₂ h
+  fun {_ _} hI {_ _ _ _ _ _} D₁ D₂ {_ _ _} h => Becoming.Kernel.DissipativeOpen.coupledScalePair_le hI D₁ D₂ h
 
 theorem coupledScalePair_le_equiv :
     coupledScalePair_le_wen_stmt.{u, v₁, w₁, z₁, v₂, w₂, z₂} ↔
@@ -629,7 +636,7 @@ theorem cyclic_scale_pair_invariant_wen_witness :
 
 theorem cyclic_scale_pair_invariant_becoming_witness :
     cyclic_scale_pair_invariant_becoming_stmt.{u, v₁, w₁, z₁, v₂, w₂, z₂} :=
-  fun hI hCancel {_ _ _ _ _ _} D₁ D₂ Allowed R hNeu =>
+  fun {_ _} hI hCancel {_ _ _ _ _ _} D₁ D₂ Allowed R hNeu =>
     (Becoming.Kernel.DissipativeOpen.cyclic_scale_pair_dissipative_invariant
       hI hCancel D₁ D₂ Allowed R hNeu).1
 
@@ -723,12 +730,12 @@ theorem stretch_paired_le_wen_witness : stretch_paired_le_wen_stmt.{u, v, w, z} 
   DaoliKernelExport.DiscreteDissipative.stretch_paired_le.{u, v, w, z}
 
 theorem stretch_paired_le_becoming_witness : stretch_paired_le_becoming_stmt.{u, v, w, z} :=
-  fun hI {_ _ _} D x u hRun n S =>
-    Becoming.Kernel.DissipativeOpen.DiscreteDissipative.stretch_paired_le D hI x u hRun n S
+  fun {_ _} hI {_ _ _} D x u hRun n S =>
+    Becoming.Kernel.DissipativeOpen.DiscreteDissipative.stretch_paired_le hI D x u hRun n S
 
 theorem stretch_paired_le_equiv :
     stretch_paired_le_wen_stmt.{u, v, w, z} ↔ stretch_paired_le_becoming_stmt.{u, v, w, z} :=
-  ⟨fun hWen {_} M hI {_ _ _} D x u hRun n S => by
+  ⟨fun hWen {V} M hI {_ _ _} D x u hRun n S => by
     have hK := hWen _ (osToKernel M) (fun a b c d => deq_iff_eq.mpr (hI a b c d))
       _ _ _ (ddToKernel D) (fun d => x (natOfDn d)) (fun d => u (natOfDn d))
       (fun t => hRun (natOfDn t)) (dnOfNat n) (dnOfNat S)
