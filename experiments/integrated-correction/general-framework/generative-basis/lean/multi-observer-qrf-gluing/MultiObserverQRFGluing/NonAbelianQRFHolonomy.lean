@@ -124,7 +124,7 @@ theorem NonAbelianQRFGroup.mul_one {G : Type u} (N : NonAbelianQRFGroup G) (a : 
     _ = N.mul N.one a := congrArg (fun z => N.mul z a) (N.mul_inv_cancel a)
     _ = a := N.one_mul a
 
-theorem NonAbelianQRFGroup.inv_inv {G : Type u} (N : NonAbelianQRFGroup G) (a : G) :
+theorem NonAbelianQRFGroup.qrf_inv_inv {G : Type u} (N : NonAbelianQRFGroup G) (a : G) :
     N.inv (N.inv a) = a :=
   calc N.inv (N.inv a)
       = N.mul (N.inv (N.inv a)) N.one := (N.mul_one _).symm
@@ -174,7 +174,7 @@ theorem NonAbelianQRFGroup.eq_div_of_mul_eq {G : Type u} (N : NonAbelianQRFGroup
     _ = N.mul (N.mul x a) (N.inv a) := (N.mul_assoc x a (N.inv a)).symm
     _ = N.mul b (N.inv a) := congrArg (fun z => N.mul z (N.inv a)) h
 
-theorem NonAbelianQRFGroup.eq_inv_of_mul_eq_one {G : Type u} (N : NonAbelianQRFGroup G) {a b : G}
+theorem NonAbelianQRFGroup.qrf_eq_inv_of_mul_eq_one {G : Type u} (N : NonAbelianQRFGroup G) {a b : G}
     (h : N.mul a b = N.one) : a = N.inv b :=
   calc a = N.mul a N.one := (N.mul_one a).symm
     _ = N.mul a (N.mul b (N.inv b)) := congrArg (N.mul a) (N.mul_inv_cancel b).symm
@@ -250,7 +250,7 @@ theorem NonAbelianQRFHom.map_one {G H : Type u} {N : NonAbelianQRFGroup G}
 theorem NonAbelianQRFHom.map_inv {G H : Type u} {N : NonAbelianQRFGroup G}
     {M : NonAbelianQRFGroup H} (hom : NonAbelianQRFHom N M) (a : G) :
     hom.map (N.inv a) = M.inv (hom.map a) :=
-  M.eq_inv_of_mul_eq_one
+  M.qrf_eq_inv_of_mul_eq_one
     (calc M.mul (hom.map (N.inv a)) (hom.map a)
         = hom.map (N.mul (N.inv a) a) := (hom.map_mul (N.inv a) a).symm
       _ = hom.map N.one := congrArg hom.map (N.inv_mul_cancel a)
@@ -432,7 +432,7 @@ theorem nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy {Obs G : Type} {N : N
              (N.mul (cover.transition j k) (cover.transition i j)) :=
            congrArg (fun z => N.mul (N.mul (cover.transition i k) z)
              (N.mul (cover.transition j k) (cover.transition i j)))
-             (N.eq_inv_of_mul_eq_one h2).symm
+             (N.qrf_eq_inv_of_mul_eq_one h2).symm
        _ = N.mul (cover.transition i k)
              (N.mul (cover.transition k i) (N.mul (cover.transition j k) (cover.transition i j))) :=
            N.mul_assoc _ _ _
