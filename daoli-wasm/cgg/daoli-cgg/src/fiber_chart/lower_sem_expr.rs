@@ -1041,19 +1041,36 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             node
         }
         rule_ids::CONJ_CLAUSE | rule_ids::COORD_OBJ_LOW => {
+            let conn = if right.operator_kind == "AND" && !right.label.is_empty() {
+                right.label.clone()
+            } else {
+                String::from("与")
+            };
             let rhs = if right.operator_kind == "AND" && right.args.len() == 1 {
                 right.args.remove(0)
             } else {
                 right
             };
-            make_binary_node("AND", "Meet", "与", CombinatorSymbol::K3Meet, left, rhs)
+            let (cgg_kind, sym) = if conn == "而" {
+                ("Seq", CombinatorSymbol::K4OpSeq)
+            } else {
+                ("Meet", CombinatorSymbol::K3Meet)
+            };
+            let mut node = make_binary_node("AND", cgg_kind, &conn, sym, left, rhs);
+            node.extra_meta.push((String::from("connective"), Value::from(conn.as_str())));
+            node
         }
         rule_ids::PRED_CONJ_RHS => {
+            let (cgg_kind, sym) = if left.label == "而" {
+                ("Seq", CombinatorSymbol::K4OpSeq)
+            } else {
+                ("Meet", CombinatorSymbol::K3Meet)
+            };
             let mut node = make_binary_node(
                 "AND",
-                "Meet",
+                cgg_kind,
                 &left.label,
-                CombinatorSymbol::K3Meet,
+                sym,
                 right.clone(),
                 right,
             );
@@ -1099,18 +1116,54 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 right.extra_meta.push((String::from("temporal_aspect"), Value::from(left.label.as_str())));
             } else if left.is_fw1_monitor || left.stratum == Stratum::S2 {
                 right.extra_meta.push((String::from("aspect"), Value::from(left.label.as_str())));
+            } else if left.stratum == Stratum::S3 {
+                right.extra_meta.push((String::from("deontic"), Value::from(left.label.as_str())));
             } else if left.label == "可" {
                 right.extra_meta.push((String::from("modal"), Value::from("可")));
             } else if left.label == "仅" {
                 right.extra_meta.push((String::from("restrict_only"), Value::Bool(true)));
+            } else if left.label == "乃" {
+                right.extra_meta.push((String::from("connective"), Value::from("乃")));
+                right.extra_meta.push((String::from("assess_particle"), Value::from("乃")));
             }
-            if right.operator_kind != "NOT"
+            let is_pp_rel = left.operator_kind == "REL"
+                && left.args.len() == 2
+                && matches!(
+                    left.args[0].label.as_str(),
+                    "于" | "在" | "在@境" | "以" | "从" | "由" | "自" | "缘" | "至"
+                );
+            if is_pp_rel
+                && right.operator_kind == "IMPLIES"
+                && right.label == "推"
+                && right.args.len() == 2
+                && right.args[0].label == "premise"
+            {
+                right.args[0] = left;
+            } else if is_pp_rel
+                && !matches!(right.operator_kind.as_str(), "NOT" | "COMPARE" | "IMPLIES")
+            {
+                let prep_lbl = left.args[0].label.as_str();
+                let role_name = match prep_lbl {
+                    "于" | "在" | "在@境" => "domain",
+                    "以" => "means",
+                    "从" | "由" | "自" | "缘" => "src",
+                    "至" => "dst",
+                    _ => "domain",
+                };
+                let arg = left.args[1].clone();
+                if !right.roles.iter().any(|(k, _)| k == role_name) {
+                    right.roles.push((String::from(role_name), arg.clone()));
+                }
+                right.args.insert(0, arg);
+            } else if right.operator_kind != "NOT"
                 && right.operator_kind != "COMPARE"
+                && right.operator_kind != "IMPLIES"
                 && !left.is_fw1_monitor
                 && !left.is_eternal_claim
                 && left.stratum != Stratum::S3
                 && left.label != "可"
                 && left.label != "仅"
+                && left.label != "乃"
             {
                 right.args.insert(0, left);
             }
@@ -1162,22 +1215,106 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             right
         }
         rule_ids::CARRIER_COPULA => {
+            let cop_lbl = right
+                .extra_meta
+                .iter()
+                .rev()
+                .find(|(k, _)| k == "copula")
+                .and_then(|(_, v)| v.as_str())
+                .map(String::from)
+                .unwrap_or_else(|| String::from("为"));
             let mut node = make_binary_node(
                 "DEF_EQ",
                 "WitnessTag",
-                "为",
+                &cop_lbl,
                 CombinatorSymbol::K4ContextEq,
                 left,
                 right,
             );
-            node.extra_meta.push((String::from("copula"), Value::from("为")));
+            node.extra_meta.push((String::from("copula"), Value::from(cop_lbl.as_str())));
             node
         }
         rule_ids::COPULA_RHS => {
             right.extra_meta.push((String::from("copula"), Value::from(left.label.as_str())));
             right
         }
-        rule_ids::CLAUSE_END_PART => left,
+        rule_ids::CLAUSE_END_PART => {
+            if !right.label.is_empty() && !left.extra_meta.iter().any(|(k, _)| k == "particle_end") {
+                left.extra_meta.push((String::from("particle_end"), Value::from(right.label.as_str())));
+            }
+            left
+        }
+        rule_ids::PARTICLE_ASSESS_ATTACH => {
+            if right.operator_kind == "AND" && right.args.len() == 1 {
+                let conn = if !right.label.is_empty() {
+                    right.label.clone()
+                } else {
+                    String::from("而")
+                };
+                let rhs = right.args.remove(0);
+                let (cgg_kind, sym) = if conn == "而" {
+                    ("Seq", CombinatorSymbol::K4OpSeq)
+                } else {
+                    ("Meet", CombinatorSymbol::K3Meet)
+                };
+                let mut node = make_binary_node("AND", cgg_kind, &conn, sym, left, rhs);
+                node.extra_meta.push((String::from("connective"), Value::from(conn.as_str())));
+                return node;
+            }
+            if let Some(s) = right.stratum.join_isolated(left.stratum) {
+                right.stratum = s;
+            }
+            for o in &left.offers {
+                right.offers.insert(*o);
+            }
+            for tag in &left.offer_tags {
+                right.offer_tags.insert(tag.clone());
+            }
+            if left.label == "既" {
+                right.is_fw1_monitor = true;
+                right.extra_meta.push((String::from("aspect"), Value::from("既")));
+            } else if matches!(left.label.as_str(), "故" | "因" | "乃") {
+                right.extra_meta.push((String::from("connective"), Value::from(left.label.as_str())));
+                right.extra_meta.push((String::from("assess_particle"), Value::from(left.label.as_str())));
+            } else {
+                right.extra_meta.push((String::from("assess_particle"), Value::from(left.label.as_str())));
+            }
+            if right.operator_kind == "CARRIER" && right.args.is_empty() {
+                right.extra_meta.push((String::from("copula"), Value::from(left.label.as_str())));
+            }
+            right.join_stratum_from_children();
+            right
+        }
+        rule_ids::PRED_POST_MOD => {
+            if right.operator_kind == "REL" && right.args.len() == 2 {
+                let prep_lbl = right.args[0].label.as_str();
+                let role_name = match prep_lbl {
+                    "于" | "在" | "在@境" => "domain",
+                    "以" => "means",
+                    "从" | "由" | "自" | "缘" => "src",
+                    "至" => "dst",
+                    _ => "domain",
+                };
+                let arg = right.args[1].clone();
+                if !left.roles.iter().any(|(k, _)| k == role_name) {
+                    left.roles.push((String::from(role_name), arg.clone()));
+                }
+                left.args.push(arg);
+                left.extra_meta.push((String::from("post_relator"), Value::from(prep_lbl)));
+                left.fate = if left.unmapped_yet || right.fate == CompositionFate::OpenLocus {
+                    CompositionFate::OpenLocus
+                } else {
+                    left.fate.join_closed(right.fate)
+                };
+                left.join_stratum_from_children();
+                left
+            } else {
+                left.roles.push((String::from("domain"), right.clone()));
+                left.args.push(right);
+                left.join_stratum_from_children();
+                left
+            }
+        }
         rule_ids::SERIAL_PRED => {
             make_binary_node("AND", "Meet", "与", CombinatorSymbol::K3Meet, left, right)
         }

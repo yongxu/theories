@@ -124,6 +124,8 @@ pub mod rule_ids {
     pub const REIFY_ZHE: u16 = 66;
     pub const SHI_PRED: u16 = 67;
     pub const REIFY_DEF: u16 = 68;
+    pub const PARTICLE_ASSESS_ATTACH: u16 = 69;
+    pub const PRED_POST_MOD: u16 = 70;
 }
 
 /// Packed SPPF derivation backpointer.
@@ -707,7 +709,7 @@ fn try_unary_lift(chart: &mut Chart, cid: u32, total_len: u16) -> Result<(), Bud
     let rule_opt = match cat {
         CatTag::Pred | CatTag::Perspective if c.span == (0, total_len) => Some(rule_ids::LIFT_PRED_TO_CLAUSE),
         CatTag::Carrier if c.span == (0, total_len) => Some(rule_ids::LIFT_CARRIER_TO_CLAUSE),
-        CatTag::Mod if c.span == (0, total_len) => Some(rule_ids::LIFT_PRED_TO_CLAUSE),
+        CatTag::Mod | CatTag::Particle if c.span == (0, total_len) => Some(rule_ids::LIFT_PRED_TO_CLAUSE),
         CatTag::OpenChunk if c.span == (0, total_len) => Some(rule_ids::LIFT_OPEN_TO_CLAUSE),
         _ => None,
     };
@@ -884,6 +886,7 @@ fn apply_binary_rules(
     const LF_STOP: u16 = 1 << 7;
     const LF_MOD_PROP: u16 = 1 << 8;
     const LF_QI: u16 = 1 << 9;
+    const LF_NAI: u16 = 1 << 10;
     const RF_ZHI: u16 = 1 << 0;
     const RF_GAIBI: u16 = 1 << 1;
     const RF_GUOBAN: u16 = 1 << 2;
@@ -912,6 +915,7 @@ fn apply_binary_rules(
         if lg.is_some_and(|g| matches!(g, "止" | "禁" | "制")) { lf |= LF_STOP; }
         if lg.is_some_and(|g| matches!(g, "小" | "大" | "原" | "新" | "旧")) { lf |= LF_MOD_PROP; }
         if lg == Some("其") { lf |= LF_QI; }
+        if lg == Some("乃") { lf |= LF_NAI; }
         if lg.is_some_and(|g| matches!(
             g,
             "老" | "贤" | "亲" | "重" | "轻" | "尊" | "贵" | "贱" | "美" | "丑"
@@ -988,7 +992,7 @@ fn apply_binary_rules(
             r_role_mask | 16, !r_neg_parity, zero, false, None,
         )?;
     }
-    if lc == CatTag::Neg && rc == CatTag::Clause {
+    if lc == CatTag::Neg && rc == CatTag::Clause && (r_role_mask & 128) == 0 {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::NEG_CLAUSE, CatTag::Clause,
             r_role_mask | 16, !r_neg_parity, zero, false, None,
@@ -997,7 +1001,7 @@ fn apply_binary_rules(
 
     // 2. Modifiers (`Mod` / `QuantAll` / `RestrictAdv` / `ParticleMeans` / `Pronoun` / `Fw1` / `Modal`)
     if (lc == CatTag::Mod || l_is_eternal_prop)
-        && (matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Mod | CatTag::Perspective)
+        && ((matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Mod | CatTag::Perspective) && (r_role_mask & 128) == 0)
             || (rc == CatTag::Copula && r_span.1 - r_span.0 > 1))
     {
         combine_cells(
@@ -1006,7 +1010,18 @@ fn apply_binary_rules(
             r_role_mask | 4, r_neg_parity, zero, false, None,
         )?;
     }
-    if matches!(l_cat_opt, Some(LexCategory::ParticleDst | LexCategory::ParticleLoc | LexCategory::AdvDegree))
+    let is_pp_relator = |cat_opt: Option<LexCategory>| {
+        matches!(
+            cat_opt,
+            Some(
+                LexCategory::ParticleLoc
+                    | LexCategory::ParticleMeans
+                    | LexCategory::ParticleSrc
+                    | LexCategory::ParticleDst
+            )
+        )
+    };
+    if matches!(l_cat_opt, Some(LexCategory::AdvDegree))
         && matches!(rc, CatTag::Carrier | CatTag::OpenChunk)
     {
         combine_cells(
@@ -1014,10 +1029,27 @@ fn apply_binary_rules(
             r_role_mask | 4, false, qtr, false, None,
         )?;
     }
+    if is_pp_relator(l_cat_opt) && matches!(rc, CatTag::Carrier | CatTag::OpenChunk) {
+        let pp_mask = if l_cat_opt == Some(LexCategory::ParticleMeans) {
+            8
+        } else {
+            8 | 32
+        };
+        combine_cells(
+            chart, lid, rid, split_k, span, rule_ids::MOD_CARRIER, CatTag::Mod,
+            pp_mask, false, qtr, false, None,
+        )?;
+    }
     if (l_flags & LF_SHI) != 0 && matches!(rc, CatTag::Pred | CatTag::Clause) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::SHI_PRED, CatTag::Clause,
             r_role_mask | 4, r_neg_parity, zero, false, None,
+        )?;
+    }
+    if (l_flags & LF_NAI) != 0 && rc == CatTag::Carrier && r_role_mask == 0 {
+        combine_cells(
+            chart, lid, rid, split_k, span, rule_ids::COPULA_RHS, CatTag::Copula,
+            2, false, qtr, false, None,
         )?;
     }
     let l_is_modal = matches!(
@@ -1036,7 +1068,10 @@ fn apply_binary_rules(
         )?;
     }
     let l_is_pronoun = l_cat_opt == Some(LexCategory::Pronoun);
-    if (lc == CatTag::Mod || l_is_pronoun) && rc == CatTag::Carrier {
+    if ((lc == CatTag::Mod && !is_pp_relator(l_cat_opt) && !l_is_modal && (l_flags & LF_NAI) == 0)
+        || l_is_pronoun)
+        && rc == CatTag::Carrier
+    {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::MOD_CARRIER, CatTag::Carrier,
             r_role_mask | 4, false, zero, false, None,
@@ -1054,15 +1089,9 @@ fn apply_binary_rules(
             4, false, zero, false, None,
         )?;
     }
-    // `以 X 概全` (Guard 1 relational projection): `Mod("以") + Carrier` -> `Mod`, then `+ Quot("概全")` -> `Pred(PROJECTED)`
-    let l_is_yi = (l_flags & LF_YI) != 0;
+    // `以 X 概全` (Guard 1 relational projection): `Mod("以" + Carrier)` -> `Pred(PROJECTED)` when followed by `Quot("概全")`
+    let _ = l_flags & LF_YI;
     let r_is_gaiguan = (r_flags & RF_GAIBI) != 0;
-    if l_is_yi && matches!(rc, CatTag::Carrier | CatTag::OpenChunk) {
-        combine_cells(
-            chart, lid, rid, split_k, span, rule_ids::MOD_CARRIER, CatTag::Mod,
-            8, false, qtr, false, None,
-        )?;
-    }
     if lc == CatTag::Mod && r_is_gaiguan {
         let tgt = cell_text_hint(chart, lid, 0);
         combine_cells(
@@ -1227,7 +1256,7 @@ fn apply_binary_rules(
     }
 
     // 7. Coordination (`而`, `且`, `与`, `及`, `和`, `或`, `抑或`)
-    if lc == CatTag::And && l_is_leaf && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) {
+    if lc == CatTag::And && l_is_leaf && (r_role_mask & 128) == 0 && matches!(rc, CatTag::Pred | CatTag::Clause | CatTag::Carrier | CatTag::Mod | CatTag::OpenChunk) {
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::PRED_CONJ_RHS, CatTag::And,
             r_role_mask, r_neg_parity, qtr, false, None,
@@ -1287,19 +1316,83 @@ fn apply_binary_rules(
         )?;
     }
 
-    // 10. Trailing assessment/end particle (`也`, `矣`, `者`)
+    // 10. Trailing assessment/end particle (`也`, `矣`, `焉`, `者`)
     let r_is_end = matches!(r_cat_opt, Some(LexCategory::ParticleEnd | LexCategory::ParticleTopic));
-    if matches!(lc, CatTag::Clause | CatTag::Pred | CatTag::Carrier | CatTag::OpenChunk) && r_is_end {
+    if matches!(lc, CatTag::Clause | CatTag::Pred | CatTag::Carrier | CatTag::Quot | CatTag::OpenChunk)
+        && r_is_end
+        && (l_role_mask & 128) == 0
+    {
+        let (out_cat, out_mask) = if r_cat_opt == Some(LexCategory::ParticleEnd) {
+            (CatTag::Clause, l_role_mask | 128)
+        } else if lc == CatTag::Carrier {
+            (CatTag::Carrier, l_role_mask)
+        } else {
+            (CatTag::Clause, l_role_mask)
+        };
         combine_cells(
             chart, lid, rid, split_k, span, rule_ids::CLAUSE_END_PART,
-            if lc == CatTag::Carrier { CatTag::Carrier } else { CatTag::Clause },
-            l_role_mask, l_neg_parity, qtr, false, None,
+            out_cat,
+            out_mask, l_neg_parity, qtr, false, None,
+        )?;
+    }
+
+    // 10b. Assessment/discourse structural relators (`乃/故/虽/然/既/因/诚`)
+    if lc == CatTag::Particle && l_cat_opt == Some(LexCategory::ParticleAssess) && (r_role_mask & 128) == 0 {
+        if rc == CatTag::Pred && !r_is_conj && (r_flags & RF_CONJ_CELL) == 0 {
+            combine_cells(
+                chart, lid, rid, split_k, span, rule_ids::PARTICLE_ASSESS_ATTACH, CatTag::Pred,
+                r_role_mask | 32, r_neg_parity, qtr, false, None,
+            )?;
+        } else if rc == CatTag::Clause && !r_is_conj && (r_role_mask & 1) != 0 {
+            combine_cells(
+                chart, lid, rid, split_k, span, rule_ids::PARTICLE_ASSESS_ATTACH, CatTag::Clause,
+                r_role_mask | 32, r_neg_parity, qtr, false, None,
+            )?;
+        } else if rc == CatTag::Carrier && r_role_mask == 0 {
+            combine_cells(
+                chart, lid, rid, split_k, span, rule_ids::PARTICLE_ASSESS_ATTACH, CatTag::Copula,
+                2, false, qtr, false, None,
+            )?;
+        } else if rc == CatTag::And && r_span.1 - r_span.0 > 1 {
+            combine_cells(
+                chart, lid, rid, split_k, span, rule_ids::PARTICLE_ASSESS_ATTACH, CatTag::Clause,
+                r_role_mask | 33, false, half, false, None,
+            )?;
+        } else if rc == CatTag::Particle && r_cat_opt == Some(LexCategory::ParticleAssess) {
+            combine_cells(
+                chart, lid, rid, split_k, span, rule_ids::PARTICLE_ASSESS_ATTACH, CatTag::Pred,
+                32, false, qtr, false, None,
+            )?;
+        }
+    }
+
+    // 10c. Post-verbal prepositional attachment: `Pred/Carrier/OpenChunk + Mod("于/以/从/由/至 + Carrier")`
+    let handled_by_post_mod = rc == CatTag::Mod
+        && (r_role_mask & 8) != 0
+        && ((lc == CatTag::Pred && (l_role_mask & (1 | 4 | 16)) == 0)
+            || (lc == CatTag::Carrier && l_role_mask == 0 && (r_role_mask & 32) != 0)
+            || (lc == CatTag::OpenChunk && l_role_mask == 0));
+    if handled_by_post_mod {
+        let out_cat = if lc == CatTag::Pred {
+            CatTag::Pred
+        } else {
+            CatTag::Clause
+        };
+        let out_mask = if lc == CatTag::Pred {
+            l_role_mask | 4
+        } else {
+            5
+        };
+        combine_cells(
+            chart, lid, rid, split_k, span, rule_ids::PRED_POST_MOD, out_cat,
+            out_mask, l_neg_parity, qtr, false, None,
         )?;
     }
 
     // 11. Open-locus / ambiguous chunk association (Guards 2 & 4)
     let _ = l_span;
     if (l_has_open_locus || r_has_open_locus)
+        && !handled_by_post_mod
         && !matches!(lc, CatTag::Neg)
         && !matches!(rc, CatTag::Neg | CatTag::And | CatTag::Or | CatTag::GenRhs | CatTag::CompareRhs)
     {
