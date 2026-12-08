@@ -11,7 +11,7 @@ from collections import Counter
 import argparse
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import sys
 from typing import Any
@@ -58,6 +58,72 @@ def _link(target: str, page: str, label: str) -> str:
     return f"[{label}]({rel}{sep}{frag})"
 
 
+def _norm_rel_path(raw: str) -> str:
+    norm = raw.strip().replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    return norm
+
+
+def _modules_from_proof_binding(
+    pb: dict[str, Any],
+    mod_files: dict[str, Path],
+    rel_to_mod: dict[str, str],
+) -> set[str]:
+    """Extract live `Becoming.*` module names referenced by a record `proof_bindings` entry."""
+    matched: set[str] = set()
+    has_explicit_path = False
+
+    for key in ("source", "file", "path"):
+        raw = pb.get(key)
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        has_explicit_path = True
+        norm = _norm_rel_path(raw)
+        parts = PurePosixPath(norm).parts
+        if "history" in parts:
+            return set()
+        if norm in rel_to_mod:
+            matched.add(rel_to_mod[norm])
+        elif norm.startswith("Becoming/") and norm.endswith(".lean"):
+            cand = ".".join(PurePosixPath(norm[:-5]).parts)
+            if cand in mod_files:
+                matched.add(cand)
+
+    raw_mod = pb.get("module")
+    if isinstance(raw_mod, str):
+        mod_hint = raw_mod.strip()
+        if mod_hint in mod_files:
+            matched.add(mod_hint)
+
+    if not has_explicit_path:
+        raw_ptr = pb.get("sha256_pointer")
+        if isinstance(raw_ptr, str):
+            ptr = raw_ptr.strip()
+            if ptr.startswith("/source_sha256/"):
+                cand = ptr[len("/source_sha256/"):]
+                if cand in mod_files:
+                    matched.add(cand)
+
+    if not has_explicit_path or matched:
+        raw_decls = pb.get("declarations")
+        if isinstance(raw_decls, list):
+            for decl in raw_decls:
+                if not isinstance(decl, str):
+                    continue
+                d = decl.strip()
+                if not d.startswith("Becoming."):
+                    continue
+                dparts = d.split(".")
+                for k in range(len(dparts), 1, -1):
+                    cand = ".".join(dparts[:k])
+                    if cand in mod_files:
+                        matched.add(cand)
+                        break
+
+    return matched
+
+
 def _scan_modules(root: Path) -> dict[str, Any]:
     bdir = root / BECOMING_DIR
     lean_root = root / "experiments/integrated-correction/general-framework/generative-basis/lean"
@@ -74,10 +140,13 @@ def _scan_modules(root: Path) -> dict[str, Any]:
             }
 
     mod_files: dict[str, Path] = {}
+    rel_to_mod: dict[str, str] = {}
     if bdir.is_dir():
         for path in sorted(bdir.rglob("*.lean")):
             rel = path.relative_to(bdir.parent).with_suffix("")
-            mod_files[".".join(rel.parts)] = path
+            mod = ".".join(rel.parts)
+            mod_files[mod] = path
+            rel_to_mod[str(path.relative_to(root)).replace("\\", "/")] = mod
 
     core_in: Counter[str] = Counter()
     loc_by_mod: dict[str, int] = {}
@@ -119,9 +188,7 @@ def _scan_modules(root: Path) -> dict[str, Any]:
             for pb in rec.get("proof_bindings") or []:
                 if not isinstance(pb, dict):
                     continue
-                mod_hint = str(pb.get("module") or "")
-                if mod_hint in mod_files:
-                    seen_in_rec.add(mod_hint)
+                seen_in_rec.update(_modules_from_proof_binding(pb, mod_files, rel_to_mod))
             for m in seen_in_rec:
                 binding_counts[m] += 1
 
