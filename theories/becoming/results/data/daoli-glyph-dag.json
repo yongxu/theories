@@ -4127,10 +4127,10 @@
         "Amounts",
         "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity"
       ],
-      "premise_note": "区分同质多重计数（multiplicity ≥ 2，同敏同溃）与不可化约之异质多元（PluralLoci Bool）：任意 n ≥ 2 同质复制体在同一冲击下全溃，唯有异质多元能跨全冲击族存续（phn2_plurality_exceeds_homogeneous_multiplicity）",
+      "premise_note": "在 phnOriginDissipative Bool 冲击模型族内区分常数灵敏度同质拷贝阵（n ≥ 2 在某冲击下全溃，其实 n ≥ 1 即足以取首元）与异质二元（PluralLoci Bool，互补敏度在全冲击族各保一席存续）；不主张普遍物理“唯有”或未形式化之“不可约性”（phn2_plurality_exceeds_homogeneous_multiplicity）",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "Verified against Becoming/Amounts.lean:87 Amounts and bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity: distinguishes irreducible heterogeneous plurality (多元 / PluralLoci Bool surviving all shocks) from homogeneous multiplicity ≥ 2 (collapsing together under a single shock)."
+      "semantic_audit_note": "Verified against Becoming/Amounts.lean:87 Amounts and bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity: within the phnOriginDissipative Bool shock family, contrasts constant-sensitivity homogeneous n ≥ 2 arrays (collapsing together under a shock) with heterogeneous 2-origin PluralLoci Bool (maintaining a surviving locus across all Bool shocks)."
     },
     {
       "char": "少",
@@ -9451,7 +9451,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "压抑心理耐受极限一旦超催化借还窗必崩溃。"
+      "residue": "超裕度必溃已在 WisdomCandidates 定理锚定；真实心理耐受极限与经验标定仍属开放识别，不化约为单一数学窗。"
     },
     {
       "char": "勇",
@@ -9502,7 +9502,7 @@
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "过刚缺缓冲与弹性之脆折风险需单列阈值定理。"
+      "residue": "刚性零退让超限脆折已在 WisdomCandidates 定理锚定；真实物理与社会系统阈值标定仍属开放经验识别。"
     },
     {
       "char": "柔",

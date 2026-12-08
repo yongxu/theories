@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-08T14:54:15+00:00",
+  "reviewed_at_utc": "2026-12-08T15:19:04+00:00",
   "statement": {
-    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 7 modules (111 theorems, 113 defs, 19 types, 243 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying model-internal Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; V_sim absorbing approximate seat invariance vs. supercritical tube escape; PluralHarmonicNexus fixing four directional inversions via AmbientUnfolding (not indexed by any locus by construction, with definitional reindexing invariance) proved unexhausted by any locus finite stage or quotient merging separated indices, plural Σ-of-loci origins vs. origin-erasing monistic collapse, three-way separation of asymmetric one-sided capture vs. collusive uniformity vs. substrate-coupled plural coupling (reading S.replenish - S.extResidual) maintaining model-internal Modal.Gfp and beating every fixed substrate-blind policy (activeNeed + extResidual; necessity under time-varying residual alone remains unmapped_yet), and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain and FinitePrefixFirewall non-certification (验 ⊭); and PluralFoundations (PHN2) proving difference prior to quotient equivalence (异 prior to 同), irreducible plurality exceeding homogeneous multiplicity ≥ 2, plural sight without a common coarsest summary (和见 vs. 同见), recurring blindness (蔽) and finer shift (迁) at every diagonal unfolding stage, heterogeneous public counterpart (公) preceding solitary self-sight (见理) via widening_refines_separates, and dual finite-prefix / parameter-independence boundaries (验 ⊭, 独 ⊭)."
+    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 7 modules (110 theorems, 113 defs, 19 types, 242 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying model-internal Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; V_sim absorbing approximate seat invariance vs. supercritical tube escape; PluralHarmonicNexus fixing four directional inversions via AmbientUnfolding (not indexed by any locus by construction, with definitional reindexing invariance) proved unexhausted by any locus finite stage or quotient merging separated indices, plural Σ-of-loci origins vs. origin-erasing monistic collapse, three-way separation of asymmetric one-sided capture vs. collusive uniformity vs. substrate-coupled plural coupling (reading S.replenish - S.extResidual) maintaining model-internal Modal.Gfp and beating every fixed substrate-blind policy (activeNeed + extResidual; necessity under time-varying residual alone remains unmapped_yet), and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain and FinitePrefixFirewall non-certification (验 ⊭); and PluralFoundations (PHN2) proving difference precedes local quotient equivalence (re-witnessing phn2DiffFineInvariance on 3 states), within the phnOriginDissipative Bool shock family contrasting constant-sensitivity n ≥ 2 arrays collapsing under a shock against 2-origin PluralLoci Bool surviving every Bool shock, porting WisdomResponseStructure.no_coarsest_adequate_description to Init-only (not independent evidence) and extending it with phn2_uniform_bool_quotient_splits and shared finer phn2CrossRead adequacy, bundling Diagonal.Unfolds recurrence conditional on fixed-point-free shift, exhibiting a 2-bit Phn2PublicWorld widening_refines_separates witness, and verifying dual FinitePrefixFirewall / ParamIndep.cannot_entail boundaries (验 ⊭, 独 ⊭)."
   },
   "laws": [
     {
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "en": "Five plural-foundations direction fixes and dual boundaries (BipolarOpenTower.PluralFoundations, Init 0-ax): proves difference precedes local quotient equivalence (exact readout over Phn2DiffState broken by coarsening via InvarianceLayer.exactReadout_iff_rel_respects and restored by refining), irreducible 2-origin plurality (PluralLoci Bool) strictly separates from any homogeneous multiplicity ≥ 2 failing together under a single shock, two finite incomparable observers obsA and obsB on a 3-state world admit no common coarsest adequate summary (and every uniform Bool summary has a FiberSplit) while complementary cross-reading preserves joint viability, diagonal blindness (蔽) and strictly finer shift (迁) recur at every stage along Becoming.Kernel.Diagonal.Unfolds, solitary self-sight fails via FiberSplit while pairing with heterogeneous public counterpart strictly refines equivalence via widening_refines_separates and admits exact readout, and both FinitePrefixFirewall (验 ⊭) and ParamIndep.cannot_entail (独 ⊭) hold on the plural-foundations constructions (phn2_difference_prior_to_quotient_equivalence, phn2_plurality_exceeds_homogeneous_multiplicity, phn2_plural_sight_without_common_coarsest_summary, phn2_blindness_and_shift_recur_at_every_stage, phn2_public_counterpart_precedes_self_sight, phn2_plural_foundations_dual_boundaries).",
+      "en": "Five plural-foundations calibration points and dual boundaries (BipolarOpenTower.PluralFoundations, Init 0-ax): proves difference precedes local quotient equivalence on Phn2DiffState (exact readout broken by coarsening via InvarianceLayer.exactReadout_iff_rel_respects and recovered by re-witnessing phn2DiffFineInvariance); within the phnOriginDissipative Bool shock family contrasts constant-sensitivity n ≥ 2 copy arrays collapsing under a shock against complementary 2-origin PluralLoci Bool surviving every Bool shock; provides an Init-only port of deeper/WisdomResponseStructure.lean's no_coarsest_adequate_description (not independent evidence) extended with phn2_uniform_bool_quotient_splits and shared finer phn2CrossRead joint adequacy; bundles Becoming.Kernel.Diagonal.Unfolds recurrence conditional on fixed-point-free shift; exhibits a toy 2-bit Phn2PublicWorld witness instantiating widening_refines_separates (temporal precedence and multi-agent heterogeneity are interpretive, not formalized); and verifies FinitePrefixFirewall (验 ⊭) and ParamIndep.cannot_entail (独 ⊭) on the PHN2 constructions (phn2_difference_prior_to_quotient_equivalence, phn2_plurality_exceeds_homogeneous_multiplicity, phn2_plural_sight_without_common_coarsest_summary, phn2_blindness_and_shift_recur_at_every_stage, phn2_public_counterpart_precedes_self_sight, phn2_plural_foundations_dual_boundaries).",
       "declarations": [
         "BipolarOpenTower.PluralFoundations.phn2_difference_prior_to_quotient_equivalence",
         "BipolarOpenTower.PluralFoundations.phn2_plurality_exceeds_homogeneous_multiplicity",
@@ -92,7 +92,7 @@
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 7 modules (111 theorems, 113 defs, 19 types, 243 total declarations)."
+      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 7 modules (110 theorems, 113 defs, 19 types, 242 total declarations)."
     },
     {
       "en": "Discrete bipolar cone and tube theorems assume explicit four-wall envelope headroom, neutral/zero-dissipation conditions for group slices, and absorbing gain bounds for approximate seat invariance."
@@ -154,7 +154,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261208T145415.208644Z): 7 modules, 111 theorems, 113 defs, 19 types (243 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261208T151904.491464Z): 7 modules, 110 theorems, 113 defs, 19 types (242 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
   },
   "correspondence": {
     "en": "Formalizes the discrete Init-only bipolar open-system tower (Carrier / Dissipative / Invariance / Mutual Renewal), unified four-wall cone, V4 group-slice limit, and absorbing V_sim tube documented in BIPOLAR-OPEN-TOWER.md and BIPOLAR-OPEN-TOWER.zh.md."
@@ -278,13 +278,13 @@
         "BipolarOpenTower.PluralFoundations.phn2_public_counterpart_precedes_self_sight",
         "BipolarOpenTower.PluralFoundations.phn2_plural_foundations_dual_boundaries"
       ],
-      "sha256": "27f7076fae63090e1e77860467d4771451ed095077ad9d929df39abff0b086b9"
+      "sha256": "a486d041d7b6b17c947e447c7ceae0d57483ee393a9d9bcbe765f5767d52c177"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "8b37be1a5fb4267a3a8cff6ab083f74528a270c591dfaa17defbb39362a5986f"
+      "sha256": "2a4215ef551f2e395ea240f644399d9283fecf5679b6881f65df2889347d813d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/check_bipolar_open_tower.py",
@@ -366,7 +366,7 @@
       "en": "2026-12-08: Added PluralHarmonicNexus module (30 theorems, 31 defs, 5 types) correcting four directional inversions (by-construction unindexed AmbientUnfolding proved unexhausted by finite stages or separating quotients, Σ-of-loci PluralLoci vs. origin-erasing collapse, Three-Way Separation with substrate-coupled phnHarmonicDraw beating fixed substrate-blind policies, PluralStances + conditional non-drain + FinitePrefixFirewall 验 ⊭; time-varying residual necessity and 神->和 remain unmapped_yet). AI-written."
     },
     {
-      "en": "2026-12-08 (Row PHN2): Added PluralFoundations module (13 theorems, 30 defs, 4 types) formalizing difference prior to quotient equivalence, irreducible plurality exceeding homogeneous multiplicity ≥ 2, plural sight without a common coarsest summary, recurring blindness and shift at every diagonal stage, public counterpart preceding solitary self-sight, and dual boundaries (验 ⊭, 独 ⊭). AI-written."
+      "en": "2026-12-08 (Row PHN2): Added PluralFoundations module (12 theorems, 30 defs, 4 types; after dropping duplicate alias phn2_unfolding_gaps_strictly_distinct) formalizing difference prior to quotient equivalence (re-witnessing phn2DiffFineInvariance), 2-origin Bool shock separation vs. homogeneous multiplicity ≥ 2 in phnOriginDissipative, Init-only port of WisdomResponseStructure.no_coarsest_adequate_description extended with phn2_uniform_bool_quotient_splits and shared finer phn2CrossRead adequacy, repackaging of Diagonal.Unfolds recurrence, 2-bit Phn2PublicWorld widening_refines_separates witness, and dual boundaries (验 ⊭, 独 ⊭). AI-written."
     }
   ]
 }

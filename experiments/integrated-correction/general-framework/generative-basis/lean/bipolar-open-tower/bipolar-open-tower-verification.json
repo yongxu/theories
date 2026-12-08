@@ -6,8 +6,8 @@
   },
   "counts": {
     "def": 113,
-    "theorem": 111,
-    "total": 243,
+    "theorem": 110,
+    "total": 242,
     "type": 19
   },
   "modules": {
@@ -805,17 +805,13 @@
           "axioms": [],
           "kind": "theorem"
         },
-        "BipolarOpenTower.PluralFoundations.phn2_unfolding_gaps_strictly_distinct": {
-          "axioms": [],
-          "kind": "theorem"
-        },
         "BipolarOpenTower.PluralFoundations.phn2_uniform_bool_quotient_splits": {
           "axioms": [],
           "kind": "theorem"
         }
       },
       "authored_def_count": 30,
-      "authored_theorem_count": 13,
+      "authored_theorem_count": 12,
       "authored_type_count": 4,
       "file": "bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean",
       "header_imports": [
@@ -830,7 +826,7 @@
         "BipolarOpenTower.Core",
         "BipolarOpenTower.PluralHarmonicNexus"
       ],
-      "sha256": "27f7076fae63090e1e77860467d4771451ed095077ad9d929df39abff0b086b9",
+      "sha256": "a486d041d7b6b17c947e447c7ceae0d57483ee393a9d9bcbe765f5767d52c177",
       "union_axioms": []
     },
     "BipolarOpenTower.PluralHarmonicNexus": {
@@ -1138,7 +1134,7 @@
     "BipolarOpenTower.Core": "4232a5e057e0c4b01525e4bea253ed37ecb421814a79e25d8ab0a5472fd34cef",
     "BipolarOpenTower.FourWallUnifiedCone": "b86ba67c0c1d0e0302df636925df062523947c89d9a93329184ab3b25634be14",
     "BipolarOpenTower.GroupSliceDegeneration": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c",
-    "BipolarOpenTower.PluralFoundations": "27f7076fae63090e1e77860467d4771451ed095077ad9d929df39abff0b086b9",
+    "BipolarOpenTower.PluralFoundations": "a486d041d7b6b17c947e447c7ceae0d57483ee393a9d9bcbe765f5767d52c177",
     "BipolarOpenTower.PluralHarmonicNexus": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef"
   },
   "status": "passed",
@@ -1158,7 +1154,7 @@
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T145415.208644Z",
+  "utc": "20261208T151904.491464Z",
   "zero_axiom_modules": [
     "BipolarOpenTower.Core",
     "BipolarOpenTower.GroupSliceDegeneration",

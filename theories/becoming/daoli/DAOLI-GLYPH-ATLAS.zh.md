@@ -123,7 +123,7 @@ flowchart TD
 | 字 | 角色 | 域 | 递归定义式（`X := 公式`） | 直接依赖 | 下游被依 | Lean 4 锚点与前提边界 |
 | :---: | :---: | :--- | :--- | :--- | :---: | :--- |
 | **低** | `invariant` | 储耗与余量 | **低** := `于序与量在下而不上者` | `序(0)` `量(0)` | 2 | `becoming/Becoming/Kernel/Enriched.lean`: `TotalPreorder`；沿序阶位于下端或低秩位阶（lower rank / lower pole） |
-| **多** | `invariant` | 储耗与余量 | **多** := `合二以上而非一之量` | `合(0)` `量(0)` | 32 | `becoming/Becoming/Amounts.lean`: `Amounts, bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity`；区分同质多重计数（multiplicity ≥ 2，同敏同溃）与不可化约之异质多元（PluralLoci Bool）：任意 n ≥ 2 同质复制体在同一冲击下全溃，唯有异质多元能跨全冲击族存续（phn2_plurality_exceeds_homogeneous_multiplicity） |
+| **多** | `invariant` | 储耗与余量 | **多** := `合二以上而非一之量` | `合(0)` `量(0)` | 32 | `becoming/Becoming/Amounts.lean`: `Amounts, bipolar-open-tower/BipolarOpenTower/PluralFoundations.lean:phn2_plurality_exceeds_homogeneous_multiplicity`；在 phnOriginDissipative Bool 冲击模型族内区分常数灵敏度同质拷贝阵（n ≥ 2 在某冲击下全溃，其实 n ≥ 1 即足以取首元）与异质二元（PluralLoci Bool，互补敏度在全冲击族各保一席存续）；不主张普遍物理“唯有”或未形式化之“不可约性”（phn2_plurality_exceeds_homogeneous_multiplicity） |
 | **少** | `invariant` | 储耗与余量 | **少** := `于量序小而不大者` | `序(0)` `量(0)` | 4 | `becoming/Becoming/Amounts.lean`: `losses_within`；沿量序较小或受限之微小额（small magnitude / few） |
 | **损** | `invariant` | 储耗与余量 | **损** := `随步而失其既有之储` | `储(0)` `失(0)` `步(0)` | 0 | `becoming/Becoming/Amounts.lean`: `losses_within`；Tier C1 域耗损：随步损失既有储量 |
 | **足** | `invariant` | 储耗与余量 | **足** := `储量于序不小于其限` | `储(0)` `序(0)` `量(0)` `限(0)` | 1 | `becoming/Becoming/Reserve.lean`: `Carries`；储量或余量足以覆盖承托门槛（threshold ≤ reserve） |

@@ -28,21 +28,23 @@ Formalizes the foundations for the 5 plural-foundations direction fixes (`PHN2`)
    `PluralLoci Bool` system (`phnPluralOriginsLoci`), and proves any homogeneous multiplicity
    `n ≥ 2` collapses under some shock while `phnPluralOriginsLoci` survives every shock.
 3. **Plural Sight Without a Common Coarsest Summary (`phn2_plural_sight_without_common_coarsest_summary`):**
-   Constructs two finite observers `phn2ObsA` and `phn2ObsB` on a shared 3-state world
-   `Phn2TriWorld` whose individual safe summaries are incomparable and admit no common coarsest
-   adequate summary (and no single uniform `Bool` quotient separates both targets without a
-   `FiberSplit`), while complementary cross-reading `phn2CrossRead` preserves joint viability
-   (`和见` vs. `同见`).
+   `Init`-only port of `deeper/WisdomResponseStructure.lean`'s `no_coarsest_adequate_description`
+   (the 3-state world `Phn2TriWorld`, `phn2ObsA`/`phn2ObsB`, `phn2SafeRoute`, and
+   `phn2_common_coarsening_is_constant` directly mirror `leftObservation`/`rightObservation`,
+   `assured_route_iff`, `common_coarsening_constant`, and `no_coarsest_adequate_description`, and are
+   NOT independent evidence), extended with `phn2_uniform_bool_quotient_splits` and joint
+   adequacy of the finer shared cross-reading `phn2CrossRead` (`Bool × Bool` with `phn2CrossResp`).
 4. **Recurring Blindness and Shift at Every Stage (`phn2_blindness_and_shift_recur_at_every_stage`):**
-   Along any open diagonal unfolding (`Becoming.Kernel.Diagonal.Unfolds`), new blind gaps (`蔽`)
-   and strictly finer stages (`迁`) recur at every stage `n : Nat`, never terminating after a single
-   or finite rung.
-5. **Public Counterpart Precedes Solitary Self-Sight (`phn2_public_counterpart_precedes_self_sight`):**
-   Constructs `Phn2PublicWorld` where solitary self-readout `phn2ObsSelf` admits a `FiberSplit`
+   Conditional on any open diagonal unfolding (`Becoming.Kernel.Diagonal.Unfolds`) with
+   fixed-point-free `shift`, packages `Unfolds.{gap_new, chases, incomplete, keeps, never_returns}`
+   to record that blind gaps and strictly finer stages recur at every stage `n : Nat`.
+5. **Public Counterpart Witness (`phn2_public_counterpart_precedes_self_sight`):**
+   Constructs toy 2-bit witness `Phn2PublicWorld` where solitary `phn2ObsSelf` admits a `FiberSplit`
    (no closed certificate over `phn2ObsSelf` is both sound and complete), whereas pairing
-   `phn2ObsSelf` with heterogeneous public counterpart `phn2ObsPublic` (`公`) strictly refines
-   equivalence (`Becoming.Kernel.Modal.widening_refines_separates`) and admits an exact
-   sound-and-complete readout.
+   `phn2ObsSelf` with the second coordinate `phn2ObsPublic` instantiates
+   `Becoming.Kernel.Modal.widening_refines_separates` and admits an exact sound-and-complete readout
+   (representing a counterpart resolving a solitary quotient blindspot; neither temporal precedence
+   nor multi-agent heterogeneity is formalized inside `Phn2PublicWorld`).
 6. **Dual Boundaries (`phn2_plural_foundations_dual_boundaries`):**
    Establishes both finite-prefix non-certification (`验 ⊭` via `Becoming.FinitePrefixFirewall`)
    and stance parameter-independence (`独 ⊭` via `Becoming.Kernel.Modal.ParamIndep.cannot_entail`)
@@ -148,8 +150,9 @@ Over `Phn2DiffState` (with distinct states `liveA`, `liveB`, `collapsed` prior t
 `HasExactTargetReadout`,
 (2) coarsening into `phn2DiffCoarseInvariance` (`同`) merges `liveA` and `collapsed` and destroys
 `HasExactTargetReadout` via `InvarianceLayer.exactReadout_iff_rel_respects`, and
-(3) refining back over `phn2DiffDissipative` to a relation respecting target difference (witnessed
-constructively by `phn2DiffFineInvariance`, strictly refining `phn2DiffCoarseInvariance`) restores
+(3) refining back over `phn2DiffDissipative` to a relation respecting target difference (honestly
+re-witnessed by `phn2DiffFineInvariance`, the unique relation on 3 states refining
+`phn2DiffCoarseInvariance` while separating `liveA` from `collapsed`) recovers
 `HasExactTargetReadout`. -/
 theorem phn2_difference_prior_to_quotient_equivalence :
     (Phn2DiffState.liveA ≠ Phn2DiffState.liveB ∧
@@ -213,7 +216,7 @@ theorem phn2_difference_prior_to_quotient_equivalence :
       hFineExact⟩
   exact ⟨hDistinct, ⟨hFineExact, hCoarsen, hCoarseBlind⟩, hRefined⟩
 
-/-! ## 2. Irreducible Plurality (`多元`) Exceeds Homogeneous Multiplicity (`≥ 2`) -/
+/-! ## 2. Complementary 2-Origin Plurality vs. Homogeneous Multiplicity (`≥ 2`) in the Bool Shock Family -/
 
 /-- Whether locus `i` in `L : PluralLoci I` (with `Bool` carrier states) survives external shock
 `shock : Bool` inside its dissipative threshold band. -/
@@ -255,13 +258,14 @@ theorem phn2_homogeneous_multiplicity_collapses_under_shock (n : Nat) (hn : 2 �
   have hLe : (1 : Nat) ≤ 0 := Nat.le_trans (Nat.le_of_eq hVal.symm) hSurv
   exact Nat.not_succ_le_zero 0 hLe
 
-/-- **Irreducible Plurality Exceeds Homogeneous Multiplicity (`phn2_plurality_exceeds_homogeneous_multiplicity`):**
+/-- **Plurality Exceeds Homogeneous Multiplicity in the `phnOriginDissipative` Bool Shock Family:**
 Compares a homogeneous count-2 copy pair (`phn2HomogeneousPair false`) against the heterogeneous
 2-origin `PluralLoci Bool` system (`phnPluralOriginsLoci`):
 (1) both systems have 2 distinct indices (`(false : Bool) ≠ true`), yet `phn2HomogeneousPair false`
 collapses completely at shock `true`,
-(2) any homogeneous `n`-member system (`2 ≤ n`) collapses completely at some shock `s : Bool`,
-(3) whereas `phnPluralOriginsLoci` carries strictly complementary origin sensitivities and maintains
+(2) within the `phnOriginDissipative` Bool shock family, any constant-sensitivity `n`-member array
+(`2 ≤ n`, where `n ≥ 1` already suffices to pick index `0`) collapses completely at some shock `s : Bool`,
+(3) whereas `phnPluralOriginsLoci` carries complementary origin sensitivities and maintains
 a surviving locus under every shock `s : Bool` in the exact same shock family. -/
 theorem phn2_plurality_exceeds_homogeneous_multiplicity :
     ((false : Bool) ≠ true ∧
@@ -337,7 +341,8 @@ def phn2CrossResp : Bool × Bool → Phn2TriWorld
   | (false, false) => .w0
   | (_, true) => .w0
 
-/-- Every common coarsening of `phn2ObsA` and `phn2ObsB` is constant across `Phn2TriWorld`. -/
+/-- Every common coarsening of `phn2ObsA` and `phn2ObsB` is constant across `Phn2TriWorld`
+(`Init`-only port of `WisdomResponseStructure.common_coarsening_constant`). -/
 theorem phn2_common_coarsening_is_constant {Q : Type} (q : Phn2TriWorld → Q)
     (fA fB : Bool → Q) (hA : ∀ w, q w = fA (phn2ObsA w)) (hB : ∀ w, q w = fB (phn2ObsB w)) :
     ∀ w, q w = q .w0 := by
@@ -364,15 +369,18 @@ theorem phn2_uniform_bool_quotient_splits (q : Phn2TriWorld → Bool) :
   · exact Or.inl ⟨.w0, .w1, h0.trans h1.symm, trivial, id⟩
 
 /-- **Plural Sight Without a Common Coarsest Summary (`phn2_plural_sight_without_common_coarsest_summary`):**
-On `Phn2TriWorld`:
+On `Phn2TriWorld` (`Init`-only port of `deeper/WisdomResponseStructure.lean`'s
+`no_coarsest_adequate_description`, extended with `phn2_uniform_bool_quotient_splits` and
+`phn2CrossRead` joint adequacy):
 (1) `phn2ObsA` and `phn2ObsB` are individually exact and safe (`∀ w, phn2SafeRoute w (phn2RespA (phn2ObsA w))`
 and `∀ w, phn2SafeRoute w (phn2RespB (phn2ObsB w))`), yet mutually incomparable
 (`FiberSplit phn2ObsB phn2TargetA ∧ FiberSplit phn2ObsA phn2TargetB`);
-(2) they admit NO common coarsest adequate summary: every common coarsening `q` of `phn2ObsA` and
-`phn2ObsB` splits BOTH `phn2TargetA` and `phn2TargetB` and fails every response `resp : Q → Phn2TriWorld`,
-and every single uniform `Bool` quotient (`同见`) splits at least one target;
-(3) complementary cross-reading `phn2CrossRead` (`和见`) separates all states, eliminates fiber
-splits on both targets, decodes both targets exactly, and preserves `phn2SafeRoute` everywhere. -/
+(2) they admit NO common coarsening adequate for both targets: every common coarsening `q` of
+`phn2ObsA` and `phn2ObsB` splits BOTH `phn2TargetA` and `phn2TargetB` and fails every response
+`resp : Q → Phn2TriWorld`, and every single uniform `Bool` quotient splits at least one target;
+(3) the shared finer complementary cross-reading `phn2CrossRead` (`Bool × Bool`) separates all
+states, eliminates fiber splits on both targets, decodes both targets exactly, and preserves
+`phn2SafeRoute` everywhere. -/
 theorem phn2_plural_sight_without_common_coarsest_summary :
     ((∀ w, phn2SafeRoute w (phn2RespA (phn2ObsA w))) ∧
       (∀ w, phn2SafeRoute w (phn2RespB (phn2ObsB w))) ∧
@@ -434,20 +442,13 @@ theorem phn2_plural_sight_without_common_coarsest_summary :
         | w2 => exact ⟨fun _ => rfl, fun _ => trivial⟩
     · intro w; cases w <;> intro h <;> exact Phn2TriWorld.noConfusion h
 
-/-! ## 4. Blindness (`蔽`) and Finer Shift (`迁`) Recur at Every Stage -/
-
-/-- Under transitive `same`, diagonal gaps at any two distinct stages `m` and `m + 1 + k` are
-strictly non-alike. -/
-theorem phn2_unfolding_gaps_strictly_distinct {A : Type u} {B : Type v}
-    {same : B → B → Prop} {shift : B → B} {φ : Nat → A → A → B}
-    (hMoves : Moves same shift) (hUnf : Unfolds same shift φ)
-    (hTrans : ∀ b₁ b₂ b₃, same b₁ b₂ → same b₂ b₃ → same b₁ b₃) (m k : Nat) :
-    ¬ ∀ x, same (gap shift (φ m) x) (gap shift (φ (m + 1 + k)) x) :=
-  hUnf.gaps_differ hMoves hTrans m k
+/-! ## 4. Blindness (`蔽`) and Finer Shift (`迁`) Recur at Every Stage (Packaging `Diagonal.Unfolds`) -/
 
 /-- **Blindness and Shift Recur at Every Stage (`phn2_blindness_and_shift_recur_at_every_stage`):**
-Along any open diagonal unfolding `Unfolds same shift φ` with fixed-point-free `shift`:
-(1) at EVERY stage `n` and offset `k`, stage `n` remains blind (`蔽`) to future gaps `n + k` while
+Repackages `Becoming.Kernel.Diagonal.Unfolds.{gap_new, chases, incomplete, keeps, never_returns}`
+(no new diagonal content beyond `Becoming.Kernel.Diagonal`): along any open diagonal unfolding
+`Unfolds same shift φ` with fixed-point-free `shift`:
+(1) at every stage `n` and offset `k`, stage `n` remains blind (`蔽`) to future gaps `n + k` while
 stage `n + 1` captures stage `n`'s gap yet opens a new unsaid blind gap at `n + 1`;
 (2) every stage `n + 1` strictly extends (`迁`) stage `n` (`keeps`) without collapsing back to any
 earlier stage (`never_returns`); and
@@ -542,11 +543,13 @@ abbrev phn2PublicPairInvariance : InvarianceLayer where
   rel_kernel := fun _ _ => Iff.rfl
   target := phn2JointViable
 
-/-- **Public Counterpart Precedes Self-Sight (`phn2_public_counterpart_precedes_self_sight`):**
-On `Phn2PublicWorld`:
+/-- **Public Counterpart Witness (`phn2_public_counterpart_precedes_self_sight`):**
+Toy 2-bit witness on `Phn2PublicWorld` instantiating `Becoming.Kernel.Modal.widening_refines_separates`
+(showing how adding an unmerged second coordinate resolves a solitary quotient blindspot; neither
+temporal precedence nor multi-agent heterogeneity is formalized inside `Phn2PublicWorld`):
 (1) solitary self-readout `phn2ObsSelf` admits a `FiberSplit` for `phn2JointViable`, so NO
 `phn2SelfAgree`-closed certificate is both complete and sound and `¬ phn2SelfInvariance.HasExactTargetReadout`;
-(2) pairing `phn2ObsSelf` with heterogeneous counterpart `phn2ObsPublic` (`phn2PublicPairAgree`)
+(2) pairing `phn2ObsSelf` with the second coordinate `phn2ObsPublic` (`phn2PublicPairAgree`)
 strictly refines `phn2SelfAgree` via `Becoming.Kernel.Modal.widening_refines_separates` (preserving all
 self-closed certificates, refuting exact self-closed certificates, separating `{ selfOK := true, publicSound := true }`
 from `{ selfOK := true, publicSound := false }`, and witnessing strict refinement); and

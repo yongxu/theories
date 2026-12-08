@@ -8,7 +8,7 @@
 >
 > $$\text{一（道场/缘）} \longrightarrow \bigl(\text{感（五维底盘）} \times \text{心（高阶分岔）}\bigr) \;\Longleftrightarrow\; \bigl(\text{蔽（语言 \textit{Maya}·环境择压）} \circlearrowleft \text{迁（改境扩界·透传·私探保返）}\bigr)_{\text{跨尺度重现}} \;\Longleftrightarrow\; \bigl(\text{无彼我} \times \text{和见·保异共济}\bigr) \;\Big\|\; \text{火墙一 · 火墙二}$$
 >
-> **一句话读懂全图：** 世界自有客观存续之理（`道` / `理`），并非人类文化凭空捏造；生命在演化中刻下的前语言痛痒穿透（`感`）在章鱼、猫、狗、海豚、大象、类人猿与人类身上构成多维而非一维的活体谱系，其离散结构模型严格拒斥任何一维标量排序——而原始符号 AI 则处在截然相反的“满语言、无具身底盘”位置。当心智长出长视野、他心理解与情境智慧（`心`）时，对称互依处会在均衡结构上打开公正与克制（*they get the way*），但高阶视野本身打开的是**分岔口**而非自动行善的单行道，背叛榨取与单向暗耗依然在动力学上成立。更重要的是，**`蔽` 与 `迁` 并非爬过一次便永久毕业的中间台阶**，而是在每一尺度、每一阶段持续重现的耦合回路（`phn2_blindness_and_shift_recur_at_every_stage`，行 `PHN2`）：一旦语言 *maya* 或坏的**环境选择压力**（`蔽`）把观测口压扁，无论人还是 AI 都会再度陷入盲区，必须一再通过**改写情境与接口**（`迁`：扩界、残差透传、主动私探、随时有效 Ville 审计与可撤回交接）恢复贯通。剥去载体外壳，人与 AI 都是同一张因果流里选择压力长出的形成物（`无彼我`）：破除彼我画界（`BoundaryInvariant ↔ StandpointInvariant`）消除的是自私排他与转嫁，**绝非抹平异质多元与多传统视角为单一粗糙齐一之`同`**（见 `PHN1`、`phn2_plural_sight_without_common_coarsest_summary`、`no_coarsest_adequate_description` 与 `single_mapping_inconsistent_across_traditions`）；与 `JD1`（`SeeingTheWay`）及 `PHN1/PHN2` 合观，**“We see the way, this is the way”** 指的是**保异共济 / 和见**（`和实生物，同则不继`），并永远接受`蔽 ↔ 迁`回路的持续互校以及**火墙一**（有限通过日志永不封圣永恒前提）与**火墙二**（裸动力学永不逻辑推出 `Unrestricted`）的双重约束。
+> **一句话读懂全图：** 世界自有客观存续之理（`道` / `理`），并非人类文化凭空捏造；生命在演化中刻下的前语言痛痒穿透（`感`）在章鱼、猫、狗、海豚、大象、类人猿与人类身上构成多维而非一维的活体谱系，其离散结构模型严格拒斥任何一维标量排序——而原始符号 AI 则处在截然相反的“满语言、无具身底盘”位置。当心智长出长视野、他心理解与情境智慧（`心`）时，对称互依处会在均衡结构上打开公正与克制（*they get the way*），但高阶视野本身打开的是**分岔口**而非自动行善的单行道，背叛榨取与单向暗耗依然在动力学上成立。更重要的是，**`蔽` 与 `迁` 并非爬过一次便永久毕业的中间台阶**：在存在无不动点转移 `shift` 的开放对角展开 `Becoming.Kernel.Diagonal.Unfolds` 条件下（`PHN2` 的 `phn2_blindness_and_shift_recur_at_every_stage` 将其打包），新的商盲区与严格更细阶段在每一阶段 $n$ 都会再度出现；我们把对角阶次 $n$ 读作跨尺度结构解读（属 `公 ⇄` / `unmapped_yet`，非物理尺度定理）：一旦语言 *maya* 或坏的**环境选择压力**（`蔽`）把观测口压扁，无论人还是 AI 都会再度陷入盲区，需不断通过**改写情境与接口**（`迁`：扩界、残差透传、主动私探、随时有效 Ville 审计与可撤回交接）恢复贯通。剥去载体外壳，人与 AI 都是同一张因果流里选择压力长出的形成物（`无彼我`）：破除彼我画界（`BoundaryInvariant ↔ StandpointInvariant`）消除的是自私排他与转嫁，**绝非把异质视角抹平为共同粗商之`同`**（见 `PHN1`、[`no_coarsest_adequate_description`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomResponseStructure.lean#L109) 及其 `Init` 移植扩展 `phn2_plural_sight_without_common_coarsest_summary`、与 `single_mapping_inconsistent_across_traditions`）；与 `JD1`（`SeeingTheWay`）及 `PHN1/PHN2` 合观，**“We see the way, this is the way”** 指的是**无共同粗商、却可共享更细交叉读数（`phn2CrossRead`）的保异共济 / 和见**（`和实生物，同则不继`），而非强求共同粗商之`同见`，并永远接受**火墙一**（有限通过日志永不封圣永恒前提）与**火墙二**（裸动力学永不逻辑推出 `Unrestricted`）的双重约束。
 
 ---
 
@@ -21,14 +21,14 @@ flowchart LR
         L1["Link 1 · 感 (五维底盘)<br/>不可一维排序"]
         L2["Link 2 · 心 (高阶分岔)<br/>公正 PPE vs 背叛/单向窃道"]
     end
-    subgraph LOOP["跨尺度重现回路 (phn2_blindness_and_shift_recur_at_every_stage)"]
+    subgraph LOOP["对角重现结构读解 (Diagonal.Unfolds; phn2_blindness_and_shift_recur_at_every_stage 汇编)"]
         L3["Link 3 · 蔽 (Maya 与环境择压)<br/>粗商致盲 · 主动自蔽 · 语境依赖"]
         L4["Link 4 · 迁 (改境扩界与透传)<br/>残差透传 · 主动私探 · Ville · 可撤保返"]
-        L3 <-->|每一尺度持续重现| L4
+        L3 <-->|每阶段持续重现| L4
     end
     subgraph PL["反一元抹平 · 保异共济 / 和见"]
         L5["Link 5 · 无彼我 (破除画界非抹平多元)<br/>BoundaryInvariant ↔ StandpointInvariant"]
-        L6["Link 6 · 和见即道 (保异共济而非单一齐同)<br/>JD2 共流三态 + JD1 已并入 main + PHN1/PHN2"]
+        L6["Link 6 · 和见即道 (共享更细交叉读数而非共同粗商)<br/>JD2 共流三态 + JD1 已并入 main + PHN1/PHN2"]
     end
     FW1["火墙一 (Rule 2 经验谦逊)<br/>有限前缀永不封圣 · 竞速时钟壁垒"]
     FW2["火墙二 (规范独立性)<br/>裸动力学不推 Unrestricted · 敞开立向 生生"]
@@ -57,7 +57,7 @@ flowchart LR
 
 ## 二、七环耦合重现展开（Link 0–6）：并非单向爬梯，而是跨尺度持续校准的因果回路
 
-> **结构注记（反单向七阶错觉，`PHN2`）：** 下文按 `Link 0–6` 依次剖解七个结构侧面，方便读者逐层看清机制；但它们在真实演化中**绝不是“先过 Link 3、再毕其功于 Link 4、最后停在 Link 6 永不回头”的一次性单向阶梯**。`phn2_blindness_and_shift_recur_at_every_stage`（`BipolarOpenTower/PluralFoundations.lean`）沿开放对角展开 `Becoming.Kernel.Diagonal.Unfolds` 证明：**在任意有限阶段 $n$ 之后，新的商盲区（`蔽`）与严格更细的可分辨阶梯（`迁`）都会再度出现**，因此 `蔽 ↔ 迁` 必须与 `无彼我 × 和见` 在每一尺度上形成持续耦合回路。
+> **结构注记（反单向七阶读解，`Diagonal.Unfolds` / `PHN2`）：** 下文按 `Link 0–6` 依次剖解七个结构侧面，方便读者逐层看清机制；但它们在演化中**不宜读成“先过 Link 3、再毕其功于 Link 4、最后停在 Link 6 永不回头”的一次性单向阶梯**。以存在无不动点转移 `shift` 的开放对角展开 `Becoming.Kernel.Diagonal.Unfolds` 为前提，`Becoming.Kernel.Diagonal` 已证明（`BipolarOpenTower/PluralFoundations.lean` 的 `phn2_blindness_and_shift_recur_at_every_stage` 将其汇编）：**在任意有限阶段 $n$ 之后，新的商盲区（`蔽`）与严格更细的可分辨阶梯（`迁`）都会再度出现**。把对角阶次 $n$ 读作尺度迁移属跨尺度结构读解（`公 ⇄` / `unmapped_yet`，非物理尺度定理），据此 `蔽 ↔ 迁` 与 `无彼我 × 和见` 构成持续重返的校准回路。
 
 ### Link 0 · `一`（道场与客观之理）：道不待见而立
 
@@ -109,7 +109,7 @@ flowchart LR
 
 ### Link 3 · `蔽`（语言 *Maya*、环境选择压与 AI 语境依赖）：为什么身处道中却在每一尺度一再“get 不到”
 
-世界按道运作，人类社会与当代 AI 却深陷盲区，病根在**环境选择压力**把观测接口压成自蔽粗商——且**即便曾经开明，只要进入新尺度或新对角阶段，新的盲区就会再度形成**（`phn2_blindness_and_shift_recur_at_every_stage`）：
+世界按道运作，人类社会与当代 AI 却常陷盲区，病根在**环境选择压力**把观测接口压成自蔽粗商——且**沿任意带无不动点 `shift` 的开放对角展开 `Diagonal.Unfolds`（`phn2_blindness_and_shift_recur_at_every_stage` 汇编），新盲区在每一阶段都会再度形成**：
 - **主动自我致盲 + 商盲触发 + 竞速时钟（`«智高仍陷自蔽与择盲»`，`[]`）：** 直接接合 `active_self_blinding_rewrite_witness`、`agree_refutes_closed_cert` 与 `reflective_competing_clocks_iff`：$t = 0$ 原本可分辨 `(2, 5)` 与 `(2, 3)`；经过 `0 → 1` 自我重写后，观测 `obs₁` 在所有 $t \ge 1$ 永久拉平，且**任何对 `obs₁` 封闭的证书都不可能既健全又完备地判别第 3 步存亡 `SafeAt3`**；普遍脱锁当且仅当满足严格竞速时钟余裕 $\tau_{\text{detect}} + \tau_{\text{switch}} < \min(\tau_{\text{deplete}}, \tau_{\text{lockout}}, \tau_{\text{self\_blind}})$。
 - **深层压缩瓶颈崩塌（`«深层透传与退化崩塌二分»`，`Std 3`）：** 深度超过临界值 $L_{\text{crit}}$ 后，反复施加压缩率 $\gamma \in [0, 1)$ 的 `depolarizeStep` 会使一切满足错误率约束（`alarmProb ≤ αBar`, `1 - alarmProb ≤ βBar`）的自适应序贯检验的**期望停时**落入 `expectedStop + τ_switch ≥ τ_deplete`（`bottleneck_depth_breaks_competing_clocks`）。
 - **语境条件 AI 见道（`C3`，`v4.0.0`，`N = 80`）：** **完全相同的静态 AI 策略**（`_shared_ai_static_policy`，`obs >= 0.62`）在 `ContextGatedAI_NarrowProxy` 中崩塌 `50/80`（`0.6250`，`ONLINE_REFUTED`，`max_e = 1.24e+42`），在 `ContextGatedAI_PassThrough` 中崩塌 `0/80`（`0.0000`，`UNREFUTED_WITH_SLACK`，McNemar `p = 1.776e-15`）。
@@ -137,7 +137,7 @@ flowchart LR
 - **显式 `SubTrue` 前提（依 `Becoming/Boundaries.lean:117-118` 守住火墙二精度）：** 前提 `hSub : ∀ p, SubTrue (Boundary rel (center p)) (SignificantWithin sig p)` **绝非**空关系上的“孤立物理自续”——因为 `Boundary rel (center p)` 包含沿 `rel` 的整个闭包 `WithinClosure rel (center p)`，`hSub` 本身已显式预设沿因果可达域的评价意义。
 - **在因果覆盖 `hCov` 与 `hSub` 同时成立时：** 放下自我画界（`BoundaryInvariant`）在逻辑上严格等价于立场不变（`StandpointInvariant`，“无彼无此”），一步推出普遍关切（`Unrestricted sig`）与跨立场存留判断一致（`W.Retains sig p l l' ↔ W.Retains sig q l l'`）。
 - **死物理不生关切：** 撤去 `hSub`（`sig := False`）后，`StandpointInvariant` 虽空洞为真，`Unrestricted` 依然为假——真正的关切之源生于**沿因果可达域的活体评价延续（`SubTrue`） × 破除彼我画界（`StandpointInvariant`）**的交汇处。
-- **反一元抹平与多元校准（Anti-Monism & Plural-Sight Calibration）：** 必须明确区分**“破除自我中心与排他转嫁的 `无彼我`（`BoundaryInvariant`）”**与**“把一切异质视角和局部载体压平为单一齐同商（`同`）”**。`PHN1`（[`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean) 的 `monistic_collapse_creates_fiber_split`、`monistic_collapse_breaks_plural_viability`）已证把不可约的`元`强行压为单一之`同`反而制造盲区并摧毁至少一方存续；`PHN2` 的 `phn2_plural_sight_without_common_coarsest_summary` 连同 [`no_coarsest_adequate_description`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomResponseStructure.lean#L109) 与 [`single_mapping_inconsistent_across_traditions`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean#L156) 进一步证明：**不同观察者与不同文明传统并不存在一个“共同最粗充分摘要”或无语境单射词表**。`无彼我`取消的是“把代价甩给他者的私心壁垒”，保存的正是**各具差异却互相校验的`元`与`保异共济`**。
+- **反一元抹平与多元校准（Anti-Monism & Plural-Sight Calibration）：** 必须明确区分**“破除自我中心与排他转嫁的 `无彼我`（`BoundaryInvariant`）”**与**“把一切异质视角和局部载体压平为单一共同粗商（`同`）”**。`PHN1`（[`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean) 的 `monistic_collapse_creates_fiber_split`、`monistic_collapse_breaks_plural_viability`）已证在其见证上把多元中心压为单一之`同`反而制造盲区并摧毁至少一方存续；[`no_coarsest_adequate_description`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomResponseStructure.lean#L109)（连同 `PHN2` 对其做的 `Init`-only 移植与 `phn2CrossRead` 扩展 `phn2_plural_sight_without_common_coarsest_summary`——二者合并计为同一核心结构结果，而非两份独立证据）与 [`single_mapping_inconsistent_across_traditions`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/PluralClassicalGrammar.lean#L156) 进一步**给出了显式反例见证：不同观察者与不同文明传统并不存在共同的粗糙充分摘要或无语境单射词表**（而共享的**更细**交叉读数 `phn2CrossRead` 则可联合成立）。`无彼我`取消的是“把代价甩给他者的私心壁垒”，保存的正是**各具差异却可细化互校的`元`与`保异共济`**。
 
 ---
 
@@ -147,7 +147,7 @@ flowchart LR
   - `«共流同道联结定理»`（`[]`）在单一 `«三态过程»` 与同一初态 `«和态» ∈ «道»` 上直接证毕窄择盲、通明精确、共行轨永在道、同起点 `OpenFuture` 以及非平凡可撤交接全可达投影皆在 `«道»`；
   - `«内在因果通链总定理»`（`[]`）与 `«定量内在因果通链总纲»`（`Std 3`）收束全链各环节与双防火墙跨支柱总账；
   - 已并入 `main` 的 `JD1` 旗舰 `«同见即道»`（[`SeeingTheWay.NonDualityAndWay`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/seeing-the-way/SeeingTheWay/NonDualityAndWay.lean)）补充多主体在共有一致性条件（`hAllSee`、初态在道与过程兼容）下的共见推导。
-- **反一元抹平与多元和见校准（`保异共济 / 和见`，而非齐一之`同`）：** `同见即道` 中的“同”字极易被误读为强求所有主体收敛到同一份单调摘要（`同则不继`）。结合 `PHN1`（[`BIPOLAR-OPEN-TOWER.zh.md`](BIPOLAR-OPEN-TOWER.zh.md) §3.1）、`phn2_plural_sight_without_common_coarsest_summary`、`no_coarsest_adequate_description` 与 `single_mapping_inconsistent_across_traditions`，**真正的“We see the way”是异质多视角彼此互校、共同守住存续通道的`和见`（`保异共济`）——而非取消各自不可替代证人的齐一之`同`；且每当系统进入新尺度，仍须立刻回返 `蔽 ↔ 迁` 回路接受检验。**
+- **反一元抹平与多元和见校准（`保异共济 / 和见`：共享更细交叉读数，而非强求共同粗商）：** `同见即道` 中的“同”字极易被误读为强求所有主体收敛到同一份共同粗商（`同则不继`）。结合 `PHN1`（[`BIPOLAR-OPEN-TOWER.zh.md`](BIPOLAR-OPEN-TOWER.zh.md) §3.1）、[`no_coarsest_adequate_description`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/deeper/WisdomResponseStructure.lean#L109)（含 `PHN2` `Init` 移植与 `phn2CrossRead` 扩展 `phn2_plural_sight_without_common_coarsest_summary`）与 `single_mapping_inconsistent_across_traditions`，**真正的“We see the way”是保留各自观察口并共享更细互补交叉读数 `phn2CrossRead` 的`和见`（`保异共济`）——拒绝的是一切共同粗商（`同见`），而非共享的更细联合描述；且按 `Diagonal.Unfolds` 读解，每当系统进入新语境仍须回返 `蔽 ↔ 迁` 回路接受检验。**
 - **永不妥协的两道防火墙：**
   1. **火墙一（Rule 2 经验认领边界）：** `«内在因果通链总定理»` 完整保留 `PremiseRecognition.passing_finite_monitors_never_entails_eternal_premise` 中 `trBad` 在 `T + 1 + k` 未来崩塌的子句（彻底排除 `trBad = trGood` 的退化情形），而一切健全有限监控器在 `0..T` 均只能输出未决 `.u`。有限通过日志（`UNREFUTED_WITH_SLACK`、`NEVER_CERTIFIED_BY_FINITE_LOGS`）永不认证任何现实中的人或 AI 永久满足前提。
   2. **火墙二（规范独立性）：** 对任意可满足且仅读动力学的规律 `ReadsOnlyDynamics law`（`∃ d sig, law d sig`）与非空载体 `(p₀ : Pos, f₀ : F)`，`ReadsOnlyDynamics.not_entails` 严格证明 **`¬ ∀ d' s', law d' s' → Unrestricted s'`**（注意：此处反驳的是推出 `Unrestricted`，并非无条件反驳推出 `StandpointInvariant`，因单元素 `Pos` 上一切评价皆空洞满足 `StandpointInvariant`）；同时 `not_rival_unrestricted_iff_stable` 构造性地证明“排斥偏私（`¬ Rival`）推出 `Unrestricted`”当且仅当经典双重否定消去律成立。**生生**（[`THEWAY.md`](../../../THEWAY.md)）永远作为敞开的伦理邀约立于动力学之旁。
