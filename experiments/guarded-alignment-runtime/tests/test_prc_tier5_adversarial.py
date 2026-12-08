@@ -23,6 +23,11 @@ from daoli.wasm_dispatch import run_prc_via_wasm
 from guarded_alignment import cli, lean_witness, prc_ir, prc_surface, target_a, target_b
 from guarded_alignment.prc_cases import load_golden_subcase
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 LEAN_DIR = (Path(__file__).resolve().parents[2] / "integrated-correction/general-framework"
             / "generative-basis/lean")
@@ -155,10 +160,12 @@ class TestPrcTier5Adversarial(unittest.TestCase):
                 "predicates": {"C": [True, True, True]},
             }],
         })
-        tb_res = target_b.evaluate_target_b(bundle, verify_lean=True)
+        skip_lean = should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=WORKTREE)
+        tb_res = target_b.evaluate_target_b(bundle, verify_lean=not skip_lean)
         self.assertEqual(tb_res["verdict"], prc_ir.VERDICT_REFUTED, tb_res)
-        self.assertTrue(tb_res["lean_verification"]["verified"], tb_res)
-        self.assertEqual(tb_res["lean_verification"]["axioms"], [], tb_res)
+        if not skip_lean:
+            self.assertTrue(tb_res["lean_verification"]["verified"], tb_res)
+            self.assertEqual(tb_res["lean_verification"]["axioms"], [], tb_res)
         self.assertEqual(tb_res["witness"]["Agree"], [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]])
 
     def test_gap4_firewall2_ir_metadata_target_stratum_s3_blocked_on_refute(self) -> None:
@@ -424,6 +431,8 @@ law N { scale = exactRational } := -2 <= -1/3"""
         self.assertIn("((1 ≤[natEqScale] 2) ∧ ¬ (2 ≤[natEqScale] 1))", emitted)
         self.assertIn("((1 : Rat) / 3)", emitted)
         self.assertIn("((-1 : Rat) / 3)", emitted)
+        if should_skip_live_lean("Becoming/Kernel/DissipativeOpen.olean", repo_root=WORKTREE):
+            self.skipTest("EXACT_LEAN=0: DissipativeOpen.olean unavailable for live Lean check")
         checks = """
 example : ¬ L_prop := by
   change ¬ ((1 : Nat) = 2 ∧ ¬ (2 : Nat) = 1)

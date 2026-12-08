@@ -11,6 +11,11 @@ from guarded_alignment import lean_witness, target_b
 from guarded_alignment.prc_cases import load_golden_bundle, load_golden_subcase
 from guarded_alignment.prc_ir import COMPILE_ERR_SCALE_AMBIGUITY, PrcCompileError, parse_prc_bundle
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 MODAL = "Becoming.Kernel.Modal"
 CUTOFF = ("(∀ x, ¬ R x x) ∧ (∀ x, ∃ y, R x y) ∧ (∀ x y, R x y → ¬ R y x) ∧ "
@@ -504,6 +509,11 @@ class TestIteration4TargetBOffline(OfflineTargetBCase):
 
 class TestTargetB(unittest.TestCase):
     def verify_refutation(self, bundle, template, signature):
+        if should_skip_live_lean("Becoming/Kernel/Modal.olean"):
+            result = target_b.evaluate_target_b(bundle, verify_lean=False, smt_mode="off")
+            self.assertEqual(result["verdict"], "REFUTED", result)
+            self.assertEqual(result["template_kind"], template)
+            return
         with (
             patch.dict(os.environ, {"DAOLI_LEAN_WITNESS_NO_CACHE": "1"}),
             patch.object(subprocess, "run", wraps=subprocess.run) as calls,
@@ -520,6 +530,10 @@ class TestTargetB(unittest.TestCase):
         version = subprocess.check_output([compiler[0], "--version"], text=True)
         self.assertIn("version 4.30.0-rc2", version)
 
+    @unittest.skipIf(
+        should_skip_live_lean("Becoming/Kernel/Modal.olean"),
+        "EXACT_LEAN=0: Lean .olean unavailable for live witness signatures",
+    )
     def test_live_witness_signatures(self):
         rows = (
             (modal("refute", R=[[0, 1]], P=[True, False], conclusion={"op": "closed"}),
@@ -537,6 +551,10 @@ class TestTargetB(unittest.TestCase):
             with self.subTest(case=bundle.sub_id):
                 self.verify_refutation(bundle, template, signature)
 
+    @unittest.skipIf(
+        should_skip_live_lean("Becoming/Kernel/Modal.olean"),
+        "EXACT_LEAN=0: Lean .olean unavailable for live weighted leak",
+    )
     def test_live_weighted_leak(self):
         raw = load_golden_subcase("G17.a_leak_refute")
         pair = next(d for d in raw["declarations"] if d["kind"] == "pair")
@@ -635,6 +653,10 @@ class TestTargetB(unittest.TestCase):
                 self.assertIn(token, report["error"])
                 self.assertFalse(compiler.called)
 
+    @unittest.skipIf(
+        should_skip_live_lean(),
+        "EXACT_LEAN=0: Lean .olean unavailable for transitive axiom check",
+    )
     def test_transitive_axiom_and_type_mismatch(self):
         source = "theorem witness_thm (p : Prop) : (p ∧ True) = p := and_true p"
         report = lean_witness.verify_lean_witness_source(source)

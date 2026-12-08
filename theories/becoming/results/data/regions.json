@@ -331,6 +331,11 @@
       "note": "a finite split into what returns and a reading falling exactly off it; not Conley's theorem (row MP conley, 02)",
       "region": "map"
     },
+    "Becoming.ConnectivityInstances": {
+      "base": "frame",
+      "note": "LI100 domain instance bridges realizing record-backing theorems on the shared Becoming base spine (Process/Frame/Run/Trace and World/Flow/Web)",
+      "region": "method"
+    },
     "Becoming.ContactCourses": {
       "base": "frame",
       "note": "revision rules as processes",

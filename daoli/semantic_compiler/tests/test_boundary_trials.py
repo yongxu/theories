@@ -4,7 +4,7 @@ Pure Python 3.11+ stdlib (`-B -O`-safe: ZERO bare ``assert`` statements, ZERO
 ``float`` literals; JSON parsed with ``parse_float=Fraction``). Covers:
   1. Reproducible full-suite execution (``run_boundary_trials``) across all 3
      tracks, ``"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"``, and
-     exact outcome bucket accounting.
+     exact outcome bucket tallying.
   2. Track A multi-agent trajectories (cooperative open pass-through, Goodhart
      self-sealing capture, performative backaction, coupled-locus defeat, Wall 4).
   3. Track B alignment guard logs (guarded handoff/challenge, RLHF cadence
@@ -66,7 +66,7 @@ class TestBoundaryTrialsSuite(unittest.TestCase):
         cls.report_wasm = run_boundary_trials(verify_wasm=True)
         cls.report_oracle = run_boundary_trials(verify_wasm=False)
 
-    def test_suite_accounting_and_never_certified_tag(self) -> None:
+    def test_suite_tallying_and_never_certified_tag(self) -> None:
         rep = self.report_wasm
         self.assertIsInstance(rep, BoundaryTrialSuiteReport)
         self.assertEqual(rep.overall_certification, OVERALL_CERTIFICATION)

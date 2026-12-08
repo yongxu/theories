@@ -1346,7 +1346,7 @@
     {
       "char": "孤",
       "tag": "空间与量子古典",
-      "def_expr": "非共之二态不可为同渠并传而各保自态",
+      "def_expr": "非共衡之二态不可为同渠并传而各保自态",
       "module": "quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean",
       "anchors": [
         "l3_no_faithful_qubit_pair_broadcasting",
@@ -1358,8 +1358,8 @@
         "同",
         "传"
       ],
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "PureMarginalFactorization.lean:372,628 l3_no_faithful_qubit_pair_broadcasting & pure_broadcasting_eq_cloning (noncommuting mixtures cannot be jointly broadcast on both marginals); remediated bare 共 -> 共衡."
     },
     {
       "char": "满",
@@ -1446,7 +1446,7 @@
     {
       "char": "鞅",
       "tag": "空间与量子古典",
-      "def_expr": "全正且由随而不增之率流",
+      "def_expr": "全正且由随流而不增之率流",
       "module": "constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean",
       "anchors": [
         "IsNonnegSupermartingale",
@@ -1454,8 +1454,8 @@
       ],
       "premise_note": "非负超鞅 / KT-Jeffreys e-过程（Ville 不等式之直接支点）",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "VilleSupermartingale.lean:364,493 IsNonnegSupermartingale (∀ h, 0 ≤ M h ∧ ∑ (K h).w o * M (o::h) ≤ M h) & anytime_ville_inequality; remediated bare 随 -> 随流."
     },
     {
       "char": "障",
@@ -1487,7 +1487,7 @@
     {
       "char": "跃",
       "tag": "空间与量子古典",
-      "def_expr": "虽有随耗而仍逾储下限之外出率",
+      "def_expr": "虽有随流之耗而仍逾储下限之外出率",
       "module": "constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean",
       "anchors": [
         "stochastic_sublevel_exit_bound",
@@ -1495,8 +1495,8 @@
       ],
       "premise_note": "随机耗散下界越出概率控制定理",
       "role": "invariant",
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "StochasticDissipativity.lean:66,78 ExpectedDissipative & stochastic_sublevel_exit_bound (draw ≤ supply -> exit prob ≤ V [] / c); remediated bare 随 -> 随流."
     },
     {
       "char": "纵",
@@ -3277,7 +3277,7 @@
     {
       "char": "锐",
       "tag": "L3·量子算子与古典桥",
-      "def_expr": "唯无与一之至极效而必相易乃共",
+      "def_expr": "唯无与一之至极效而必对易乃共衡",
       "module": "quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean",
       "anchors": [
         "unsharp_xz_joint_iff",
@@ -3289,8 +3289,8 @@
         "效",
         "极"
       ],
-      "semantic_status": "name_checked_only",
-      "semantic_audit_note": "Pending semantic audit against live Lean declaration; verified for declaration-name existence and DAG/vocabulary constraints only."
+      "semantic_status": "verified_against_lean",
+      "semantic_audit_note": "PauliCompatibility.lean:45,115 unsharpEffect (0 ≤ η ≤ 1) & unsharp_xz_joint_iff (2η² ≤ 1; sharp η=1 X,Z incompatible); remediated bare 共 -> 共衡 & 相易 -> 对易."
     },
     {
       "char": "锥",

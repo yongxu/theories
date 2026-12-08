@@ -2,9 +2,10 @@
 
 # 道理罗塞塔石碑（`DAOLI-ROSETTA` · 公共桥面 `公 ⇄`）
 
-[首页](../../../README.zh.md) · [English](DAOLI-ROSETTA.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [精要 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
+[首页](../../../README.zh.md) · [English](DAOLI-ROSETTA.md) · [纯数学核 `KERNEL`](../KERNEL.zh.md) · [道理地图（总入口）](THE-MAP-OF-WISDOM.zh.md) · [精要 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md) · [破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md) · [文之全图 `Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
 
 > 从一句熟悉的话出发，沿着对照表回到它所对应的定理。以核验过的 Lean 声明为准，受控的中英文陈述解释定理，文言简铭供记忆。各条目列出适用条件，以及哪些观察会使这一对读失效。
+> **桥面层级（第二层跨范式罗塞塔参考）：** 第一层人类叙事总入口见 [`THE-MAP-OF-WISDOM.zh.md`](THE-MAP-OF-WISDOM.zh.md)；第二层编译参考包括本表、[`WISDOM-KERNEL.zh.md`](WISDOM-KERNEL.zh.md) 与 [`BREAKAGE-ATLAS.zh.md`](BREAKAGE-ATLAS.zh.md)；第三层 `Daoli-Wen 2.0` 形式文字系统与编译器规范见 [`DAOLI-WEN-FULL-MAP.zh.md`](DAOLI-WEN-FULL-MAP.zh.md)、[`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md) 与 [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md)。
 
 ## 形式数学核的不变量与防火墙（附非规范文言简铭）
 
