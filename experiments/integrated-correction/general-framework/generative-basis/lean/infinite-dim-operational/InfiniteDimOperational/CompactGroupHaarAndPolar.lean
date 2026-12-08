@@ -6,6 +6,7 @@ import Mathlib.Analysis.Complex.Circle
 import Mathlib.Topology.Algebra.Star.Unitary
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.InnerProductSpace.LinearPMap
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.l2Space
@@ -63,7 +64,7 @@ standard axioms via Mathlib.
 
 namespace InfiniteDimOperational
 
-open scoped BigOperators ENNReal NNReal ComplexConjugate
+open scoped BigOperators ENNReal NNReal ComplexConjugate Matrix.Norms.Frobenius
 open MeasureTheory MeasureTheory.Measure TopologicalSpace Becoming.Kernel.Modal
   Becoming.FinitePrefixFirewall
 
@@ -108,22 +109,24 @@ theorem compactHaarProb_isMulRightInvariant (G : Type u) [Group G] [TopologicalS
   let μ' : Measure G := Measure.map (· * g) (compactHaarProb G)
   have hLeft : IsMulLeftInvariant μ' := by
     refine ⟨fun h => ?_⟩
-    rw [Measure.map_map (continuous_mul_left h).measurable (continuous_mul_right g).measurable]
+    rw [Measure.map_map (continuous_const_mul h).measurable (continuous_mul_const g).measurable]
     have hComp : (fun x : G => h * x) ∘ (fun x : G => x * g) =
         (fun x : G => x * g) ∘ (fun x : G => h * x) := by
       funext x; simp [mul_assoc]
-    rw [hComp, ← Measure.map_map (continuous_mul_right g).measurable (continuous_mul_left h).measurable,
+    rw [hComp, ← Measure.map_map (continuous_mul_const g).measurable (continuous_const_mul h).measurable,
       map_mul_left_eq_self]
   have hProb : IsProbabilityMeasure μ' :=
-    Measure.isProbabilityMeasure_map (continuous_mul_right g).measurable.aemeasurable
+    Measure.isProbabilityMeasure_map (continuous_mul_const g).measurable.aemeasurable
   letI : IsMulLeftInvariant μ' := hLeft
-  letI : IsFiniteMeasureOnCompacts μ' := IsFiniteMeasure.toIsFiniteMeasureOnCompacts
+  letI : IsFiniteMeasureOnCompacts μ' := ⟨fun _ _ => measure_lt_top μ' _⟩
   have hSmul := isMulInvariant_eq_smul_of_compactSpace μ' (compactHaarProb G)
-  have hUniv : μ' Set.univ = haarScalarFactor μ' (compactHaarProb G) • (compactHaarProb G) Set.univ := by
-    rw [hSmul, Measure.smul_apply]
+  have hUniv : μ' Set.univ = (haarScalarFactor μ' (compactHaarProb G) : ℝ≥0∞) * (compactHaarProb G) Set.univ := by
+    conv_lhs => rw [hSmul]
+    rw [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
   have hFac : haarScalarFactor μ' (compactHaarProb G) = 1 := by
-    rw [measure_univ, measure_univ, ENNReal.smul_def, smul_eq_mul, mul_one] at hUniv
+    rw [measure_univ, measure_univ, mul_one] at hUniv
     exact_mod_cast hUniv.symm
+  change μ' = compactHaarProb G
   rw [hSmul, hFac, one_smul]
 
 /-- Every normalized Haar probability measure on a compact group (even non-abelian) is
@@ -135,20 +138,23 @@ theorem compactHaarProb_isInvInvariant (G : Type u) [Group G] [TopologicalSpace 
   letI : IsProbabilityMeasure (compactHaarProb G) := compactHaarProb_isProbability G
   letI : IsMulRightInvariant (compactHaarProb G) := compactHaarProb_isMulRightInvariant G
   refine ⟨?_⟩
-  let μ' : Measure G := (compactHaarProb G).inv
-  have hLeft : IsMulLeftInvariant μ' := by infer_instance
-  have hProb : IsProbabilityMeasure μ' := by
+  have hLeft : IsMulLeftInvariant (compactHaarProb G).inv := by infer_instance
+  have hProb : IsProbabilityMeasure (compactHaarProb G).inv := by
     rw [Measure.inv_def]
     exact Measure.isProbabilityMeasure_map continuous_inv.measurable.aemeasurable
-  letI : IsFiniteMeasureOnCompacts μ' := IsFiniteMeasure.toIsFiniteMeasureOnCompacts
-  have hSmul := isMulInvariant_eq_smul_of_compactSpace μ' (compactHaarProb G)
-  have hUniv : μ' Set.univ = haarScalarFactor μ' (compactHaarProb G) • (compactHaarProb G) Set.univ := by
-    rw [hSmul, Measure.smul_apply]
-  have hFac : haarScalarFactor μ' (compactHaarProb G) = 1 := by
-    rw [measure_univ, measure_univ, ENNReal.smul_def, smul_eq_mul, mul_one] at hUniv
+  letI : IsFiniteMeasureOnCompacts (compactHaarProb G).inv :=
+    ⟨fun _ _ => measure_lt_top (compactHaarProb G).inv _⟩
+  have hSmul := isMulInvariant_eq_smul_of_compactSpace (compactHaarProb G).inv (compactHaarProb G)
+  have hUniv : (compactHaarProb G).inv Set.univ =
+      (haarScalarFactor (compactHaarProb G).inv (compactHaarProb G) : ℝ≥0∞) *
+        (compactHaarProb G) Set.univ := by
+    conv_lhs => rw [hSmul]
+    rw [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
+  have hFac : haarScalarFactor (compactHaarProb G).inv (compactHaarProb G) = 1 := by
+    rw [measure_univ, measure_univ, mul_one] at hUniv
     exact_mod_cast hUniv.symm
-  rw [Measure.inv_def] at hSmul
-  rw [Measure.inv_def, hSmul, hFac, one_smul]
+  change (compactHaarProb G).inv = compactHaarProb G
+  rw [hSmul, hFac, one_smul]
 
 theorem compactHaarProb_integral_mul_left {G : Type u} [Group G] [TopologicalSpace G]
     [CompactSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
@@ -172,45 +178,44 @@ theorem compactHaarProb_integral_inv {G : Type u} [Group G] [TopologicalSpace G]
   exact integral_inv_eq_self f (compactHaarProb G)
 
 /-- Normalized Haar probability measure on `U(1) = Circle`. -/
-noncomputable def u1HaarProb : Measure Circle :=
+noncomputable def u1HaarProb [MeasurableSpace Circle] [BorelSpace Circle] : Measure Circle :=
   compactHaarProb Circle
 
 /-- **Exact `U(1)` Peter–Weyl Character Orthogonality (`u1_character_orthogonality`):**
 For any integer Fourier modes `m n : ℤ`, `∫ z : Circle, star (z^m) * z^n dμ = if m = n then 1 else 0`. -/
-theorem u1_character_orthogonality (m n : ℤ) :
+theorem u1_character_orthogonality [MeasurableSpace Circle] [BorelSpace Circle] (m n : ℤ) :
     ∫ z : Circle, star ((z : ℂ) ^ m) * (z : ℂ) ^ n ∂u1HaarProb = if m = n then 1 else 0 := by
   letI : IsProbabilityMeasure u1HaarProb := compactHaarProb_isProbability Circle
   by_cases hmn : m = n
   · subst hmn
     simp only [↓reduceIte]
     have hOne : ∀ z : Circle, star ((z : ℂ) ^ m) * (z : ℂ) ^ m = 1 := fun z => by
-      rw [← Circle.coe_zpow z m, ← Circle.coe_inv_eq_conj (z ^ m), ← Circle.coe_mul, inv_mul_cancel,
-        Circle.coe_one]
+      rw [Complex.star_def, ← Circle.coe_zpow z m, ← Circle.coe_inv_eq_conj (z ^ m),
+        ← Circle.coe_mul, inv_mul_cancel, Circle.coe_one]
     simp_rw [hOne, integral_const, probReal_univ, one_smul]
   · simp only [hmn, ↓reduceIte]
     have hDiffNe : ((n - m : ℤ) : ℝ) ≠ 0 := by
       exact_mod_cast sub_ne_zero.mpr (Ne.symm hmn)
     let w : Circle := Circle.exp (Real.pi / ((n - m : ℤ) : ℝ))
     have hwPow : (w : ℂ) ^ (n - m) = -1 := by
-      rw [← Circle.coe_zpow, Circle.exp_zpow, Circle.coe_exp]
-      have hArg : (((n - m : ℤ) : ℝ) * (Real.pi / ((n - m : ℤ) : ℝ)) : ℝ) = Real.pi := by
-        field_simp [hDiffNe]
-      push_cast
-      rw [← Complex.ofReal_mul, ← Complex.ofReal_intCast, ← Complex.ofReal_mul]
-      have hArgC : ((n - m : ℤ) : ℝ) * (Real.pi / ((n - m : ℤ) : ℝ)) = Real.pi := hArg
+      dsimp only [w]
+      rw [Circle.coe_exp, ← Complex.exp_int_mul]
+      have hArgC : ((n - m : ℤ) : ℂ) * (((Real.pi / ((n - m : ℤ) : ℝ) : ℝ) : ℂ) * Complex.I) =
+          (Real.pi : ℂ) * Complex.I := by
+        have hDiffC : ((n : ℂ) - (m : ℂ)) ≠ 0 := by exact_mod_cast sub_ne_zero.mpr (Ne.symm hmn)
+        push_cast
+        field_simp [hDiffC]
       rw [hArgC, Complex.exp_pi_mul_I]
     have hShift : ∀ z : Circle,
         star (((w * z : Circle) : ℂ) ^ m) * ((w * z : Circle) : ℂ) ^ n =
           (w : ℂ) ^ (n - m) * (star ((z : ℂ) ^ m) * (z : ℂ) ^ n) := fun z => by
-      rw [← Circle.coe_zpow (w * z) m, ← Circle.coe_inv_eq_conj ((w * z) ^ m),
-        ← Circle.coe_zpow (w * z) n, ← Circle.coe_mul,
-        ← Circle.coe_zpow z m, ← Circle.coe_inv_eq_conj (z ^ m),
-        ← Circle.coe_zpow z n, ← Circle.coe_mul, ← Circle.coe_zpow w (n - m), ← Circle.coe_mul]
+      simp only [Complex.star_def, ← Circle.coe_zpow, ← Circle.coe_inv_eq_conj, ← Circle.coe_mul]
       congr 1
-      rw [inv_zpow, mul_zpow, mul_zpow, zpow_sub]
-      group
+      rw [← zpow_neg (w * z) m, ← zpow_neg z m, ← zpow_add, ← zpow_add, mul_zpow]
+      rw [sub_eq_add_neg, add_comm n (-m)]
     have hIntEq : ∫ z : Circle, star ((z : ℂ) ^ m) * (z : ℂ) ^ n ∂u1HaarProb =
         (w : ℂ) ^ (n - m) * ∫ z : Circle, star ((z : ℂ) ^ m) * (z : ℂ) ^ n ∂u1HaarProb := by
+      dsimp only [u1HaarProb]
       conv_lhs =>
         rw [← compactHaarProb_integral_mul_left (G := Circle)
           (fun z => star ((z : ℂ) ^ m) * (z : ℂ) ^ n) w]
@@ -239,8 +244,12 @@ theorem unitaryMatrix_isCompact (n : Type*) [Fintype n] [DecidableEq n] :
         simp [Matrix.mul_apply, Matrix.star_apply]
       rw [hExpand] at hRe
       have hTerm : ∀ k : n, (star (U k j) * U k j).re = ‖U k j‖ ^ 2 := fun k => by
-        rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
-      simpa [Complex.re_sum, hTerm] using hRe
+        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
+      have hExpand2 : (∑ k : n, star (U k j) * U k j).re = ∑ k : n, ‖U k j‖ ^ 2 := by
+        rw [Complex.re_sum]
+        exact Finset.sum_congr rfl fun k _ => hTerm k
+      rw [← hExpand2, ← hExpand]
+      exact hRe
     have hSingle : ‖U i j‖ ^ 2 ≤ 1 := by
       rw [← hSum]
       exact Finset.single_le_sum (fun k _ => sq_nonneg (‖U k j‖)) (Finset.mem_univ i)
@@ -265,20 +274,21 @@ def specialUnitarySubgroup (n : Type*) [Fintype n] [DecidableEq n] :
     exact Matrix.det_one
   inv_mem' {U} hU := by
     change (star U.1).det = 1
-    rw [Matrix.det_conjTranspose, hU, star_one]
+    rw [Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, hU, star_one]
 
 /-- `SU(n)` is closed in `U(n)` and hence compact. -/
 theorem specialUnitarySubgroup_compactSpace (n : Type*) [Fintype n] [DecidableEq n] :
     CompactSpace (specialUnitarySubgroup n) := by
   letI : CompactSpace (Matrix.unitaryGroup n ℂ) := unitaryMatrix_compactSpace n
   have hDetCont : Continuous (fun U : Matrix.unitaryGroup n ℂ => U.1.det) :=
-    Continuous.matrix_det (fun i j => (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val))
+    Continuous.matrix_det continuous_subtype_val
   have hClosed : IsClosed (specialUnitarySubgroup n : Set (Matrix.unitaryGroup n ℂ)) :=
     isClosed_singleton.preimage hDetCont
   exact isCompact_iff_compactSpace.mp hClosed.isCompact
 
 /-- Normalized Haar probability measure on `SU(2)`. -/
-noncomputable def su2HaarProb : Measure (specialUnitarySubgroup (Fin 2)) :=
+noncomputable def su2HaarProb [MeasurableSpace (specialUnitarySubgroup (Fin 2))]
+    [BorelSpace (specialUnitarySubgroup (Fin 2))] : Measure (specialUnitarySubgroup (Fin 2)) :=
   letI : CompactSpace (specialUnitarySubgroup (Fin 2)) := specialUnitarySubgroup_compactSpace (Fin 2)
   compactHaarProb (specialUnitarySubgroup (Fin 2))
 
@@ -289,7 +299,7 @@ structure MatrixUnitaryRep (G : Type u) [Group G] [TopologicalSpace G]
   continuous_toFun : Continuous toHom
 
 /-- Character `χ_ρ(g) = Tr(ρ(g))` of a matrix unitary representation. -/
-def repChar {G : Type u} [Group G] [TopologicalSpace G]
+noncomputable def repChar {G : Type u} [Group G] [TopologicalSpace G]
     {d : Type v} [Fintype d] [DecidableEq d] (ρ : MatrixUnitaryRep G d) (g : G) : ℂ :=
   Matrix.trace (ρ.toHom g).1
 
@@ -313,7 +323,7 @@ theorem haarIntertwiner_integrable (G : Type u) [Group G] [TopologicalSpace G] [
   have hCont2 : Continuous (fun g : G => star (ρ₂.toHom g).1) :=
     continuous_star.comp (continuous_subtype_val.comp ρ₂.continuous_toFun)
   have hCont : Continuous (fun g : G => (ρ₁.toHom g).1 * A * star (ρ₂.toHom g).1) :=
-    (hCont1.mul continuous_const).mul hCont2
+    (Continuous.matrix_mul hCont1 continuous_const).matrix_mul hCont2
   exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 /-- **Haar Intertwiner Equivariance (`haarIntertwiner_intertwines`):**
@@ -328,17 +338,17 @@ theorem haarIntertwiner_intertwines (G : Type u) [Group G] [TopologicalSpace G] 
       ∫ g : G, (ρ₁.toHom h).1 * ((ρ₁.toHom g).1 * A * star (ρ₂.toHom g).1) ∂(compactHaarProb G) := by
     let LM : Matrix d₁ d₂ ℂ →L[ℝ] Matrix d₁ d₂ ℂ :=
       { toFun := fun M => (ρ₁.toHom h).1 * M
-        map_add' := fun M N => mul_add _ _ _
-        map_smul' := fun r M => by simp [Algebra.mul_smul_comm]
-        cont := continuous_const.mul continuous_id }
+        map_add' := fun M N => Matrix.mul_add _ _ _
+        map_smul' := fun r M => by simp
+        cont := Continuous.matrix_mul continuous_const continuous_id }
     exact (LM.integral_comp_comm hInt).symm
   have hRightInt : haarIntertwiner G ρ₁ ρ₂ A * (ρ₂.toHom h).1 =
       ∫ g : G, ((ρ₁.toHom g).1 * A * star (ρ₂.toHom g).1) * (ρ₂.toHom h).1 ∂(compactHaarProb G) := by
     let RM : Matrix d₁ d₂ ℂ →L[ℝ] Matrix d₁ d₂ ℂ :=
       { toFun := fun M => M * (ρ₂.toHom h).1
-        map_add' := fun M N => add_mul _ _ _
-        map_smul' := fun r M => by simp [Algebra.smul_mul_assoc]
-        cont := continuous_id.mul continuous_const }
+        map_add' := fun M N => Matrix.add_mul _ _ _
+        map_smul' := fun r M => by simp
+        cont := Continuous.matrix_mul continuous_id continuous_const }
     exact (RM.integral_comp_comm hInt).symm
   rw [hLeftInt, hRightInt]
   have hShift :
@@ -346,6 +356,7 @@ theorem haarIntertwiner_intertwines (G : Type u) [Group G] [TopologicalSpace G] 
       ∫ g : G, (ρ₁.toHom (h * g)).1 * A * star (ρ₂.toHom (h * g)).1 * (ρ₂.toHom h).1
         ∂(compactHaarProb G) := by
     refine integral_congr_ae (ae_of_all _ fun g => ?_)
+    dsimp only
     have hUnit : star (ρ₂.toHom h).1 * (ρ₂.toHom h).1 = 1 :=
       Matrix.mem_unitaryGroup_iff'.mp (ρ₂.toHom h).2
     have h1 : (ρ₁.toHom (h * g)).1 = (ρ₁.toHom h).1 * (ρ₁.toHom g).1 := by
@@ -355,12 +366,12 @@ theorem haarIntertwiner_intertwines (G : Type u) [Group G] [TopologicalSpace G] 
     rw [h1, h2]
     calc (ρ₁.toHom h).1 * ((ρ₁.toHom g).1 * A * star (ρ₂.toHom g).1)
         = (ρ₁.toHom h).1 * (ρ₁.toHom g).1 * A * (star (ρ₂.toHom g).1 * 1) := by
-            simp only [mul_assoc, mul_one]
+            simp only [Matrix.mul_assoc, Matrix.mul_one]
       _ = (ρ₁.toHom h).1 * (ρ₁.toHom g).1 * A *
             (star (ρ₂.toHom g).1 * (star (ρ₂.toHom h).1 * (ρ₂.toHom h).1)) := by rw [hUnit]
       _ = (ρ₁.toHom h).1 * (ρ₁.toHom g).1 * A *
             (star (ρ₂.toHom g).1 * star (ρ₂.toHom h).1) * (ρ₂.toHom h).1 := by
-            simp only [mul_assoc]
+            simp only [Matrix.mul_assoc]
   rw [hShift]
   exact compactHaarProb_integral_mul_left (G := G)
     (fun g => (ρ₁.toHom g).1 * A * star (ρ₂.toHom g).1 * (ρ₂.toHom h).1) h
@@ -377,7 +388,7 @@ theorem haarIntertwiner_trace_eq (G : Type u) [Group G] [TopologicalSpace G] [Co
     { toFun := Matrix.trace
       map_add' := fun M N => Matrix.trace_add M N
       map_smul' := fun r M => by simp [Matrix.trace_smul]
-      cont := continuous_finset_sum _ fun i _ =>
+      cont := continuous_finsetSum _ fun i _ =>
         (continuous_apply i).comp ((continuous_apply i).comp continuous_id) }
   have hComm : Matrix.trace (haarIntertwiner G ρ ρ A) =
       ∫ g : G, Matrix.trace ((ρ.toHom g).1 * A * star (ρ.toHom g).1) ∂(compactHaarProb G) :=
@@ -419,28 +430,44 @@ theorem peterWeyl_inequiv_irrep_matrixCoeff_ortho (G : Type u) [Group G] [Topolo
     have hEntryEq : ∀ g : G,
         ((ρ₁.toHom g).1 * E * star (ρ₂.toHom g).1) i k =
           (ρ₁.toHom g).1 i j * star ((ρ₂.toHom g).1 k l) := fun g => by
-      simp [E, Matrix.mul_apply, Matrix.single, Matrix.star_apply, Finset.sum_ite_eq,
-        Finset.mem_univ]
+      rw [Matrix.mul_apply, Finset.sum_eq_single l
+        (fun x _ hx => by
+          rw [Matrix.mul_apply]
+          have hZeroSum : ∑ x_1 : d₁, (ρ₁.toHom g).1 i x_1 * E x_1 x = 0 :=
+            Finset.sum_eq_zero fun x_1 _ => by
+              have hE0 : E x_1 x = 0 := by
+                change (if j = x_1 ∧ l = x then (1 : ℂ) else 0) = 0
+                rw [if_neg (fun h => hx h.2.symm)]
+              rw [hE0, mul_zero]
+          rw [hZeroSum, zero_mul])
+        (fun h => (h (Finset.mem_univ l)).elim)]
+      rw [Matrix.mul_apply, Finset.sum_eq_single j
+        (fun x_1 _ hx1 => by
+          have hE0 : E x_1 l = 0 := by
+            change (if j = x_1 ∧ l = l then (1 : ℂ) else 0) = 0
+            rw [if_neg (fun h => hx1 h.1.symm)]
+          rw [hE0, mul_zero])
+        (fun h => (h (Finset.mem_univ j)).elim)]
+      simp [E, Matrix.star_apply]
     simpa [hEntryEq] using hEval
   refine ⟨hEntry, ?_⟩
-  have hIntChar : ∀ i k : d₁ × d₂,
-      Integrable (fun g : G => (ρ₁.toHom g).1 i.1 i.1 * star ((ρ₂.toHom g).1 i.2 i.2))
+  have hIntChar : ∀ p : d₁ × d₂,
+      Integrable (fun g : G => (ρ₁.toHom g).1 p.1 p.1 * star ((ρ₂.toHom g).1 p.2 p.2))
         (compactHaarProb G) := by
-    intro i _
+    intro p
     letI : IsProbabilityMeasure (compactHaarProb G) := compactHaarProb_isProbability G
-    have hC : Continuous (fun g : G => (ρ₁.toHom g).1 i.1 i.1 * star ((ρ₂.toHom g).1 i.2 i.2)) :=
-      ((continuous_apply i.1).comp ((continuous_apply i.1).comp
+    have hC : Continuous (fun g : G => (ρ₁.toHom g).1 p.1 p.1 * star ((ρ₂.toHom g).1 p.2 p.2)) :=
+      ((continuous_apply p.1).comp ((continuous_apply p.1).comp
         (continuous_subtype_val.comp ρ₁.continuous_toFun))).mul
-        (continuous_star.comp ((continuous_apply i.2).comp ((continuous_apply i.2).comp
+        (continuous_star.comp ((continuous_apply p.2).comp ((continuous_apply p.2).comp
           (continuous_subtype_val.comp ρ₂.continuous_toFun))))
     exact hC.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hCharExpand : ∀ g : G, repChar ρ₁ g * star (repChar ρ₂ g) =
       ∑ p : d₁ × d₂, (ρ₁.toHom g).1 p.1 p.1 * star ((ρ₂.toHom g).1 p.2 p.2) := fun g => by
     simp only [repChar, Matrix.trace, Matrix.diag, star_sum, Finset.sum_mul, Finset.mul_sum]
-    rw [← Finset.univ_product_univ, Finset.sum_product]
-    rfl
+    rw [← Finset.univ_product_univ, Finset.sum_product_right]
   simp_rw [hCharExpand]
-  rw [integral_finset_sum _ fun p _ => hIntChar p p]
+  rw [integral_finsetSum _ fun p _ => hIntChar p]
   exact Finset.sum_eq_zero fun p _ => hEntry p.1 p.1 p.2 p.2
 
 /-- **Peter–Weyl Self-Irreducible Matrix-Coefficient & Character Normalization
@@ -466,9 +493,13 @@ theorem peterWeyl_schur_irrep_matrixCoeff_ortho (G : Type u) [Group G] [Topologi
     have hTr := haarIntertwiner_trace_eq G ρ E
     rw [hc, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul] at hTr
     have hcVal : c = Matrix.trace E / (Fintype.card d : ℂ) := by
-      field_simp [hdNe]; exact hTr.symm
+      field_simp [hdNe]; exact hTr
     have hTrE : Matrix.trace E = if j = l then 1 else 0 := by
-      simp [E, Matrix.trace, Matrix.diag, Matrix.single]
+      by_cases hjl : j = l
+      · subst hjl; simp [E, Matrix.trace, Matrix.diag, Matrix.single_apply]
+      · simp only [hjl, ↓reduceIte]
+        change (∑ x : d, if j = x ∧ l = x then (1 : ℂ) else 0) = 0
+        exact Finset.sum_eq_zero fun x _ => if_neg fun ⟨h1, h2⟩ => hjl (h1.trans h2.symm)
     let EvalCLM : Matrix d d ℂ →L[ℝ] ℂ :=
       { toFun := fun M => M i k
         map_add' := fun _ _ => rfl
@@ -480,11 +511,29 @@ theorem peterWeyl_schur_irrep_matrixCoeff_ortho (G : Type u) [Group G] [Topologi
     have hEntryEq : ∀ g : G,
         ((ρ.toHom g).1 * E * star (ρ.toHom g).1) i k =
           (ρ.toHom g).1 i j * star ((ρ.toHom g).1 k l) := fun g => by
-      simp [E, Matrix.mul_apply, Matrix.single, Matrix.star_apply, Finset.sum_ite_eq,
-        Finset.mem_univ]
+      rw [Matrix.mul_apply, Finset.sum_eq_single l
+        (fun x _ hx => by
+          rw [Matrix.mul_apply]
+          have hZeroSum : ∑ x_1 : d, (ρ.toHom g).1 i x_1 * E x_1 x = 0 :=
+            Finset.sum_eq_zero fun x_1 _ => by
+              have hE0 : E x_1 x = 0 := by
+                change (if j = x_1 ∧ l = x then (1 : ℂ) else 0) = 0
+                rw [if_neg (fun h => hx h.2.symm)]
+              rw [hE0, mul_zero]
+          rw [hZeroSum, zero_mul])
+        (fun h => (h (Finset.mem_univ l)).elim)]
+      rw [Matrix.mul_apply, Finset.sum_eq_single j
+        (fun x_1 _ hx1 => by
+          have hE0 : E x_1 l = 0 := by
+            change (if j = x_1 ∧ l = l then (1 : ℂ) else 0) = 0
+            rw [if_neg (fun h => hx1 h.1.symm)]
+          rw [hE0, mul_zero])
+        (fun h => (h (Finset.mem_univ j)).elim)]
+      simp [E, Matrix.star_apply]
+    simp_rw [← hEntryEq]
     rw [← hComm, hc, hcVal, hTrE]
     by_cases hik : i = k <;> by_cases hjl : j = l <;>
-      simp [hik, hjl, Matrix.one_apply, div_eq_mul_inv]
+      simp [hik, hjl, div_eq_mul_inv]
   refine ⟨hEntry, ?_⟩
   have hIntChar : ∀ p : d × d,
       Integrable (fun g : G => (ρ.toHom g).1 p.1 p.1 * star ((ρ.toHom g).1 p.2 p.2))
@@ -500,16 +549,15 @@ theorem peterWeyl_schur_irrep_matrixCoeff_ortho (G : Type u) [Group G] [Topologi
   have hCharExpand : ∀ g : G, repChar ρ g * star (repChar ρ g) =
       ∑ p : d × d, (ρ.toHom g).1 p.1 p.1 * star ((ρ.toHom g).1 p.2 p.2) := fun g => by
     simp only [repChar, Matrix.trace, Matrix.diag, star_sum, Finset.sum_mul, Finset.mul_sum]
-    rw [← Finset.univ_product_univ, Finset.sum_product]
-    rfl
+    rw [← Finset.univ_product_univ, Finset.sum_product_right]
   simp_rw [hCharExpand]
-  rw [integral_finset_sum _ fun p _ => hIntChar p]
+  rw [integral_finsetSum _ fun p _ => hIntChar p]
   simp_rw [fun p : d × d => hEntry p.1 p.1 p.2 p.2]
   have hDiagSum : (∑ p : d × d, if p.1 = p.2 ∧ p.1 = p.2 then ((Fintype.card d : ℂ))⁻¹ else 0) =
       ∑ a : d, ((Fintype.card d : ℂ))⁻¹ := by
     rw [← Finset.univ_product_univ, Finset.sum_product]
     refine Finset.sum_congr rfl fun a _ => ?_
-    simp [Finset.sum_ite_eq']
+    simp
   rw [hDiagSum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_inv_cancel₀ hdNe]
 
 /-- **Peter–Weyl Bessel / Character Truncation Bound (`peterWeyl_bessel_character_bound`):**
@@ -518,7 +566,7 @@ and any continuous observable `f : G → ℂ`, the squared Fourier-character coe
 most the `L²(G)` norm squared `∫ ‖f(g)‖^2 dμ(g)`. -/
 theorem peterWeyl_bessel_character_bound (G : Type u) [Group G] [TopologicalSpace G]
     [CompactSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
-    {ι : Type*} [Fintype ι] (χ : ι → G → ℂ)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (χ : ι → G → ℂ)
     (hContChi : ∀ α, Continuous (χ α))
     (hOrtho : ∀ α β, ∫ g : G, χ α g * star (χ β g) ∂(compactHaarProb G) = if α = β then 1 else 0)
     (f : G → ℂ) (hfCont : Continuous f) :
@@ -531,13 +579,16 @@ theorem peterWeyl_bessel_character_bound (G : Type u) [Group G] [TopologicalSpac
   have hIntCross : ∀ α : ι, Integrable (fun g : G => f g * star (χ α g)) (compactHaarProb G) := fun α =>
     (hfCont.mul (continuous_star.comp (hContChi α))).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
+  have hIntCrossStar : ∀ α : ι, Integrable (fun g : G => star (f g * star (χ α g))) (compactHaarProb G) :=
+    fun α => (continuous_star.comp (hfCont.mul (continuous_star.comp (hContChi α)))).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
   have hIntChi2 : ∀ α β : ι, Integrable (fun g : G => χ α g * star (χ β g)) (compactHaarProb G) :=
     fun α β =>
       ((hContChi α).mul (continuous_star.comp (hContChi β))).integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
   let res : G → ℂ := fun g => f g - ∑ α : ι, c α * χ α g
   have hResCont : Continuous res :=
-    hfCont.sub (continuous_finset_sum _ fun α _ => continuous_const.mul (hContChi α))
+    hfCont.sub (continuous_finsetSum _ fun α _ => continuous_const.mul (hContChi α))
   have hResSqNonneg : 0 ≤ ∫ g : G, ‖res g‖ ^ 2 ∂(compactHaarProb G) :=
     integral_nonneg fun _ => sq_nonneg _
   have hExpand : ∀ g : G, (‖res g‖ ^ 2 : ℂ) =
@@ -547,71 +598,99 @@ theorem peterWeyl_bessel_character_bound (G : Type u) [Group G] [TopologicalSpac
         ∑ α : ι, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g)) := by
     intro g
     have hNormSq : (‖res g‖ ^ 2 : ℂ) = res g * star (res g) := by
-      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
       norm_cast
     have hFNormSq : (‖f g‖ ^ 2 : ℂ) = f g * star (f g) := by
-      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
       norm_cast
     rw [hNormSq, hFNormSq]
-    simp only [res, star_sub, star_sum, star_mul, sub_mul, mul_sub, Finset.sum_mul, Finset.mul_sum]
-    have hS1 : ∑ α : ι, f g * (star (c α) * star (χ α g)) =
+    simp only [res, star_sub, star_sum, star_mul, star_star, sub_mul, mul_sub,
+      Finset.sum_mul, Finset.mul_sum]
+    rw [Finset.sum_sub_distrib]
+    have hS1 : ∑ α : ι, f g * (star (χ α g) * star (c α)) =
         ∑ α : ι, star (c α) * (f g * star (χ α g)) :=
       Finset.sum_congr rfl fun α _ => by ring
     have hS2 : ∑ α : ι, c α * χ α g * star (f g) =
-        ∑ α : ι, c α * star (f g * star (χ α g)) :=
-      Finset.sum_congr rfl fun α _ => by simp only [star_mul, star_star]; ring
-    have hS3 : ∑ α : ι, ∑ β : ι, c α * χ α g * (star (c β) * star (χ β g)) =
-        ∑ α : ι, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g)) :=
-      Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => by ring
+        ∑ α : ι, c α * (χ α g * star (f g)) :=
+      Finset.sum_congr rfl fun α _ => by ring
+    have hS3 : ∑ x : ι, ∑ i : ι, c i * χ i g * (star (χ x g) * star (c x)) =
+        ∑ α : ι, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g)) := by
+      rw [Finset.sum_comm]
+      exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun β _ => by ring
     rw [hS1, hS2, hS3]
     ring
-  have hIntResSq : Integrable (fun g : G => (‖res g‖ ^ 2 : ℂ)) (compactHaarProb G) :=
-    (Complex.continuous_ofReal.comp (hResCont.norm.pow 2)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-  have hIntF2C : Integrable (fun g : G => (‖f g‖ ^ 2 : ℂ)) (compactHaarProb G) :=
-    (Complex.continuous_ofReal.comp (hfCont.norm.pow 2)).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
+  have hIntRes : Integrable (fun g : G => ‖res g‖ ^ 2) (compactHaarProb G) :=
+    (hResCont.norm.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hIntResSq : Integrable (fun g : G => (‖res g‖ ^ 2 : ℂ)) (compactHaarProb G) := by
+    have hEq : (fun g : G => (‖res g‖ ^ 2 : ℂ)) = fun g : G => ((‖res g‖ ^ 2 : ℝ) : ℂ) := by
+      funext g; push_cast; rfl
+    rw [hEq]
+    exact hIntRes.ofReal
+  have hIntF2C : Integrable (fun g : G => (‖f g‖ ^ 2 : ℂ)) (compactHaarProb G) := by
+    have hEq : (fun g : G => (‖f g‖ ^ 2 : ℂ)) = fun g : G => ((‖f g‖ ^ 2 : ℝ) : ℂ) := by
+      funext g; push_cast; rfl
+    rw [hEq]
+    exact hIntF2.ofReal
   have hIntT1 : Integrable (fun g : G => ∑ α : ι, star (c α) * (f g * star (χ α g)))
       (compactHaarProb G) :=
-    integrable_finset_sum _ fun α _ => (hIntCross α).const_mul _
+    integrable_finsetSum _ fun α _ => (hIntCross α).const_mul _
   have hIntT2 : Integrable (fun g : G => ∑ α : ι, c α * star (f g * star (χ α g)))
       (compactHaarProb G) :=
-    integrable_finset_sum _ fun α _ => (hIntCross α).star.const_mul _
+    integrable_finsetSum _ fun α _ => (hIntCrossStar α).const_mul _
   have hIntT3 : Integrable (fun g : G => ∑ α : ι, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g)))
       (compactHaarProb G) :=
-    integrable_finset_sum _ fun α _ =>
-      integrable_finset_sum _ fun β _ => (hIntChi2 α β).const_mul _
+    integrable_finsetSum _ fun α _ =>
+      integrable_finsetSum _ fun β _ => (hIntChi2 α β).const_mul _
   have hIntEqC : (∫ g : G, (‖res g‖ ^ 2 : ℂ) ∂(compactHaarProb G)) =
       (∫ g : G, (‖f g‖ ^ 2 : ℂ) ∂(compactHaarProb G)) -
         ∑ α : ι, (‖c α‖ ^ 2 : ℂ) := by
     simp_rw [hExpand]
-    rw [integral_add ((hIntF2C.sub hIntT1).sub hIntT2) hIntT3,
-      integral_sub (hIntF2C.sub hIntT1) hIntT2, integral_sub hIntF2C hIntT1,
-      integral_finset_sum _ fun α _ => (hIntCross α).const_mul _,
-      integral_finset_sum _ fun α _ => (hIntCross α).star.const_mul _,
-      integral_finset_sum _ fun α _ =>
-        integrable_finset_sum _ fun β _ => (hIntChi2 α β).const_mul _]
+    have hSub12 : Integrable (fun g : G =>
+        (‖f g‖ ^ 2 : ℂ) - ∑ α : ι, star (c α) * (f g * star (χ α g)) -
+          ∑ α : ι, c α * star (f g * star (χ α g))) (compactHaarProb G) :=
+      (hIntF2C.sub hIntT1).sub hIntT2
+    change ∫ g : G, ((fun g => (‖f g‖ ^ 2 : ℂ) - ∑ α : ι, star (c α) * (f g * star (χ α g)) -
+        ∑ α : ι, c α * star (f g * star (χ α g))) g +
+        (fun g => ∑ α : ι, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g))) g)
+        ∂(compactHaarProb G) =
+      (∫ g : G, (‖f g‖ ^ 2 : ℂ) ∂(compactHaarProb G)) - ∑ α : ι, (‖c α‖ ^ 2 : ℂ)
+    rw [integral_add hSub12 hIntT3]
+    have hSub1Eq : ∫ g : G, ((‖f g‖ ^ 2 : ℂ) - ∑ α : ι, star (c α) * (f g * star (χ α g)) -
+        ∑ α : ι, c α * star (f g * star (χ α g))) ∂(compactHaarProb G) =
+        (∫ g : G, (‖f g‖ ^ 2 : ℂ) ∂(compactHaarProb G)) -
+          (∫ g : G, ∑ α : ι, star (c α) * (f g * star (χ α g)) ∂(compactHaarProb G)) -
+          (∫ g : G, ∑ α : ι, c α * star (f g * star (χ α g)) ∂(compactHaarProb G)) := by
+      have hS1 := integral_sub (f := fun g => (‖f g‖ ^ 2 : ℂ) - ∑ α : ι, star (c α) * (f g * star (χ α g)))
+        (g := fun g => ∑ α : ι, c α * star (f g * star (χ α g))) (hIntF2C.sub hIntT1) hIntT2
+      have hS0 := integral_sub (f := fun g => (‖f g‖ ^ 2 : ℂ))
+        (g := fun g => ∑ α : ι, star (c α) * (f g * star (χ α g))) hIntF2C hIntT1
+      rw [hS1, hS0]
+    rw [hSub1Eq, integral_finsetSum _ fun α _ => (hIntCross α).const_mul _,
+      integral_finsetSum _ fun α _ => (hIntCrossStar α).const_mul _,
+      integral_finsetSum _ fun α _ =>
+        integrable_finsetSum _ fun β _ => (hIntChi2 α β).const_mul _]
     have hT1 : ∑ α : ι, ∫ g : G, star (c α) * (f g * star (χ α g)) ∂(compactHaarProb G) =
         ∑ α : ι, (‖c α‖ ^ 2 : ℂ) := by
       refine Finset.sum_congr rfl fun α _ => ?_
       rw [integral_const_mul]
       change star (c α) * c α = (‖c α‖ ^ 2 : ℂ)
-      rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      rw [mul_comm, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
       norm_cast
     have hT2 : ∑ α : ι, ∫ g : G, c α * star (f g * star (χ α g)) ∂(compactHaarProb G) =
         ∑ α : ι, (‖c α‖ ^ 2 : ℂ) := by
       refine Finset.sum_congr rfl fun α _ => ?_
+      simp_rw [Complex.star_def]
       rw [integral_const_mul, integral_conj]
-      change c α * star (c α) = (‖c α‖ ^ 2 : ℂ)
+      change c α * (starRingEnd ℂ) (c α) = (‖c α‖ ^ 2 : ℂ)
       rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
       norm_cast
     have hT3 : ∑ α : ι, ∫ g : G, ∑ β : ι, c α * star (c β) * (χ α g * star (χ β g))
           ∂(compactHaarProb G) = ∑ α : ι, (‖c α‖ ^ 2 : ℂ) := by
       refine Finset.sum_congr rfl fun α _ => ?_
-      rw [integral_finset_sum _ fun β _ => (hIntChi2 α β).const_mul _]
+      rw [integral_finsetSum _ fun β _ => (hIntChi2 α β).const_mul _]
       simp_rw [integral_const_mul, hOrtho α]
       simp only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
-      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
       norm_cast
     rw [hT1, hT2, hT3]
     ring
@@ -619,16 +698,17 @@ theorem peterWeyl_bessel_character_bound (G : Type u) [Group G] [TopologicalSpac
       (∫ g : G, ‖f g‖ ^ 2 ∂(compactHaarProb G)) - ∑ α : ι, ‖c α‖ ^ 2 := by
     have hCast1 : (∫ g : G, (‖res g‖ ^ 2 : ℂ) ∂(compactHaarProb G)).re =
         ∫ g : G, ‖res g‖ ^ 2 ∂(compactHaarProb G) := by
-      rw [← integral_re (hResCont.norm.pow 2 |>.integrable_of_hasCompactSupport
-        (HasCompactSupport.of_compactSpace _) |>.ofReal)]
-      simp
+      change (Complex.reCLM (∫ g : G, (‖res g‖ ^ 2 : ℂ) ∂(compactHaarProb G))) = _
+      rw [← Complex.reCLM.integral_comp_comm hIntResSq]
+      simp [Complex.reCLM_apply, ← Complex.ofReal_pow, Complex.ofReal_re]
     have hCast2 : (∫ g : G, (‖f g‖ ^ 2 : ℂ) ∂(compactHaarProb G)).re =
         ∫ g : G, ‖f g‖ ^ 2 ∂(compactHaarProb G) := by
-      rw [← integral_re (hIntF2.ofReal)]
-      simp
+      change (Complex.reCLM (∫ g : G, (‖f g‖ ^ 2 : ℂ) ∂(compactHaarProb G))) = _
+      rw [← Complex.reCLM.integral_comp_comm hIntF2C]
+      simp [Complex.reCLM_apply, ← Complex.ofReal_pow, Complex.ofReal_re]
     have hRe := congrArg Complex.re hIntEqC
     rw [hCast1, Complex.sub_re, hCast2, Complex.re_sum] at hRe
-    simpa using hRe
+    simpa [← Complex.ofReal_pow, Complex.ofReal_re] using hRe
   linarith [hResSqNonneg, hReEq]
 
 /-- Canonical 2D fundamental representation of `SU(2)` inside `U(2)`. -/
@@ -640,7 +720,10 @@ def su2FundamentalRep : MatrixUnitaryRep (specialUnitarySubgroup (Fin 2)) (Fin 2
 (`su2_wilson_plaquette_center_vanishes`):**
 For ANY fixed holonomy product `W : SU(2)`, the Haar integral of the fundamental Wilson-loop
 character `Tr(U * W)` vanishes (`∫ χ(U * W) dμ_Haar(U) = 0`), while `‖χ(U)‖ ≤ 2` pointwise. -/
-theorem su2_wilson_plaquette_center_vanishes (W : specialUnitarySubgroup (Fin 2)) :
+theorem su2_wilson_plaquette_center_vanishes
+    [MeasurableSpace (specialUnitarySubgroup (Fin 2))]
+    [BorelSpace (specialUnitarySubgroup (Fin 2))]
+    (W : specialUnitarySubgroup (Fin 2)) :
     (∀ U : specialUnitarySubgroup (Fin 2), ‖repChar su2FundamentalRep U‖ ≤ 2) ∧
     (∫ U : specialUnitarySubgroup (Fin 2), repChar su2FundamentalRep (U * W) ∂su2HaarProb = 0) := by
   letI : CompactSpace (specialUnitarySubgroup (Fin 2)) := specialUnitarySubgroup_compactSpace (Fin 2)
@@ -654,10 +737,13 @@ theorem su2_wilson_plaquette_center_vanishes (W : specialUnitarySubgroup (Fin 2)
       have hSum : ∑ k : Fin 2, ‖U.1.1 k i‖ ^ 2 = 1 := by
         have hExp : (star U.1.1 * U.1.1) i i = ∑ k : Fin 2, star (U.1.1 k i) * U.1.1 k i := by
           simp [Matrix.mul_apply, Matrix.star_apply]
-        rw [hExp] at hRe
         have hT : ∀ k : Fin 2, (star (U.1.1 k i) * U.1.1 k i).re = ‖U.1.1 k i‖ ^ 2 := fun k => by
-          rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
-        simpa [Complex.re_sum, hT] using hRe
+          rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
+        have hSum2 : (∑ k : Fin 2, star (U.1.1 k i) * U.1.1 k i).re = ∑ k : Fin 2, ‖U.1.1 k i‖ ^ 2 := by
+          rw [Complex.re_sum]
+          exact Finset.sum_congr rfl fun k _ => hT k
+        rw [← hSum2, ← hExp]
+        exact hRe
       have hSq : ‖U.1.1 i i‖ ^ 2 ≤ 1 ^ 2 := by
         simpa using (Finset.single_le_sum (fun k _ => sq_nonneg (‖U.1.1 k i‖)) (Finset.mem_univ i)).trans_eq hSum
       exact (abs_le_of_sq_le_sq' hSq (by norm_num)).2
@@ -678,14 +764,17 @@ theorem su2_wilson_plaquette_center_vanishes (W : specialUnitarySubgroup (Fin 2)
     have hMat : ((zNeg * U * W).1.1 : Matrix (Fin 2) (Fin 2) ℂ) = -(U.1.1 * W.1.1) := by
       change (negOneU.1 * U.1.1 * W.1.1) = -(U.1.1 * W.1.1)
       simp [negOneU]
-    simp only [repChar, su2FundamentalRep, hMat, Matrix.trace_neg]
-    rfl
+    simp only [repChar, su2FundamentalRep]
+    change Matrix.trace ((zNeg * U * W).1.1 : Matrix (Fin 2) (Fin 2) ℂ) =
+      -Matrix.trace (U.1.1 * W.1.1)
+    rw [hMat, Matrix.trace_neg]
   have hInv : ∫ U : specialUnitarySubgroup (Fin 2), repChar su2FundamentalRep (U * W) ∂su2HaarProb =
       -∫ U : specialUnitarySubgroup (Fin 2), repChar su2FundamentalRep (U * W) ∂su2HaarProb := by
     conv_lhs =>
+      dsimp only [su2HaarProb]
       rw [← compactHaarProb_integral_mul_left (G := specialUnitarySubgroup (Fin 2))
         (fun U => repChar su2FundamentalRep (U * W)) zNeg]
-    simp_rw [← mul_assoc, hNegChar, integral_neg]
+    simp_rw [hNegChar, integral_neg]
     rfl
   have hTwo : (2 : ℂ) * ∫ U, repChar su2FundamentalRep (U * W) ∂su2HaarProb = 0 := by
     linear_combination hInv
@@ -705,7 +794,7 @@ theorem unbounded_symm_le_adjoint_and_closable {H : Type u} [NormedAddCommGroup 
   have hClosureLe : T.closure ≤ T.adjoint := by
     refine LinearPMap.le_of_le_graph ?_
     rw [← hClosable.graph_closure_eq_closure_graph]
-    exact hAdjClosed.submodule_topologicalClosure_le (LinearPMap.le_graph_of_le hLe)
+    exact Submodule.topologicalClosure_minimal _ (LinearPMap.le_graph_of_le hLe) hAdjClosed
   exact ⟨hLe, hClosable, hClosureLe⟩
 
 /-- Equivalence between closedness of an unbounded operator `T : E →ₗ.[ℂ] F` and completeness of
@@ -731,20 +820,22 @@ theorem unbounded_closed_coercive_closed_range {H : Type u} [NormedAddCommGroup 
   have hInj : Function.Injective T.toFun := by
     rw [injective_iff_map_eq_zero]
     intro x hx
-    have hLe : c * ‖(x : H)‖ ≤ 0 := by simpa [hx] using hCoercive x
-    have hNorm0 : ‖(x : H)‖ = 0 :=
-      le_antisymm (nonpos_of_mul_nonneg_right hLe hc) (norm_nonneg _)
+    have hLe : c * ‖(x : H)‖ ≤ 0 := (hCoercive x).trans (by
+      have hTx : T x = 0 := hx
+      rw [hTx, norm_zero])
+    have hNorm0 : ‖(x : H)‖ = 0 := by nlinarith [norm_nonneg (x : H)]
     exact Subtype.ext (norm_eq_zero.mp hNorm0)
-  have hRangeComplete : IsComplete (LinearMap.range T.toFun : Set H) := by
-    rw [Metric.complete_iff]
-    intro u hu
+  have hRangeClosed : IsClosed (LinearMap.range T.toFun : Set H) := by
+    refine IsSeqClosed.isClosed fun u yLim hu hyLim => ?_
     choose x hx using hu
+    have huCauchy : CauchySeq u := hyLim.cauchySeq
     have hCauchyX : CauchySeq (fun n => (x n : H)) := by
       rw [Metric.cauchySeq_iff]
       intro ε hε
-      obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp hu (c * ε) (mul_pos hc hε)
+      obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp huCauchy (c * ε) (mul_pos hc hε)
       refine ⟨N, fun m hm n hn => ?_⟩
       have hSub : T (x m - x n) = u m - u n := by
+        change T.toFun (x m - x n) = u m - u n
         rw [map_sub, hx m, hx n]
       have hCoer := hCoercive (x m - x n)
       rw [hSub] at hCoer
@@ -752,18 +843,17 @@ theorem unbounded_closed_coercive_closed_range {H : Type u} [NormedAddCommGroup 
       have hMul : c * ‖(x m : H) - (x n : H)‖ < c * ε := hCoer.trans_lt hDistU
       simpa [dist_eq_norm] using lt_of_mul_lt_mul_left hMul hc.le
     obtain ⟨xLim, hxLim⟩ := cauchySeq_tendsto_of_complete hCauchyX
-    obtain ⟨yLim, hyLim⟩ := cauchySeq_tendsto_of_complete hu
     have hMemGraph : ∀ n, ((x n : H), u n) ∈ (T.graph : Set (H × H)) := fun n => by
       rw [SetLike.mem_coe, LinearPMap.mem_graph_iff]
-      exact ⟨(x n).2, hx n⟩
+      exact ⟨x n, rfl, hx n⟩
     have hTendstoPair : Filter.Tendsto (fun n => ((x n : H), u n)) Filter.atTop
         (nhds (xLim, yLim)) := hxLim.prodMk_nhds hyLim
     have hLimInGraph : (xLim, yLim) ∈ (T.graph : Set (H × H)) :=
       hClosed.mem_of_tendsto hTendstoPair (Filter.Eventually.of_forall hMemGraph)
     rw [SetLike.mem_coe, LinearPMap.mem_graph_iff] at hLimInGraph
-    obtain ⟨hxDom, hTy⟩ := hLimInGraph
-    exact ⟨yLim, ⟨⟨xLim, hxDom⟩, hTy⟩, hyLim⟩
-  exact ⟨hInj, hRangeComplete.isClosed⟩
+    obtain ⟨xLim', _, hTy⟩ := hLimInGraph
+    exact ⟨xLim', hTy⟩
+  exact ⟨hInj, hRangeClosed⟩
 
 /-- Partially defined conjugate-linear (antilinear) operator on a complex Hilbert space `H`. -/
 structure AntilinearPMap (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
@@ -782,7 +872,8 @@ def AntilinearPMap.graph {H : Type u} [NormedAddCommGroup H] [InnerProductSpace 
   smul_mem' r {p} := fun ⟨hp, hpf⟩ =>
     ⟨S.domain.smul_mem (r : ℂ) hp, by
       change S.toFun ((r : ℂ) • ⟨p.1, hp⟩) = r • p.2
-      rw [map_smulₛₗ, hpf, Complex.star_def, Complex.conj_ofReal, Complex.real_smul]⟩
+      rw [map_smulₛₗ, hpf, Complex.conj_ofReal]
+      exact algebraMap_smul ℂ r p.2⟩
 
 /-- Closedness of an antilinear unbounded operator (`IsClosed (S.graph : Set (H × H))`). -/
 def AntilinearPMap.IsClosed {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
@@ -811,20 +902,20 @@ structure TomitaPolarDecomp (H : Type u) [NormedAddCommGroup H] [InnerProductSpa
   J : H →ₛₗᵢ[starRingEnd ℂ] H
   J_involutive : ∀ x : H, J (J x) = x
   J_antiunitary : ∀ x y : H, inner ℂ (J x) (J y) = star (inner ℂ x y)
-  polar_eq : ∀ x : S.domain, S.toFun x = J (DeltaHalf ⟨x.1, domain_eq ▸ x.2⟩)
+  polar_eq : ∀ x : S.domain, S.toFun x = J (DeltaHalf ⟨x.1, domain_eq.symm ▸ x.2⟩)
 
 /-- Polar norm identity: `‖S x‖ = ‖Δ^{1/2} x‖` for all `x ∈ dom(S)`. -/
 theorem tomitaPolar_norm_eq {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (P : TomitaPolarDecomp H) (x : P.S.domain) :
-    ‖P.S.toFun x‖ = ‖P.DeltaHalf ⟨x.1, P.domain_eq ▸ x.2⟩‖ := by
+    ‖P.S.toFun x‖ = ‖P.DeltaHalf ⟨x.1, P.domain_eq.symm ▸ x.2⟩‖ := by
   rw [P.polar_eq x, P.J.norm_map]
 
 /-- Polar inner-product swap identity: `⟪S x, S y⟫ = ⟪Δ^{1/2} y, Δ^{1/2} x⟫`. -/
 theorem tomitaPolar_inner_swap {H : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
     [CompleteSpace H] (P : TomitaPolarDecomp H) (x y : P.S.domain) :
     inner ℂ (P.S.toFun x) (P.S.toFun y) =
-      inner ℂ (P.DeltaHalf ⟨y.1, P.domain_eq ▸ y.2⟩) (P.DeltaHalf ⟨x.1, P.domain_eq ▸ x.2⟩) := by
-  rw [P.polar_eq x, P.polar_eq y, P.J_antiunitary, starRingEnd_apply, inner_conj_symm]
+      inner ℂ (P.DeltaHalf ⟨y.1, P.domain_eq.symm ▸ y.2⟩) (P.DeltaHalf ⟨x.1, P.domain_eq.symm ▸ x.2⟩) := by
+  rw [P.polar_eq x, P.polar_eq y, P.J_antiunitary, Complex.star_def, inner_conj_symm]
 
 /-- When `S` is involutive on a vector `x ∈ dom(S)` (`S x ∈ dom(S)` and `S (S x) = x`),
 modular conjugation satisfies `Δ^{1/2} (J (Δ^{1/2} x)) = J x` (`J Δ^{1/2} J = Δ^{-1/2}`). -/
@@ -832,10 +923,10 @@ theorem tomitaPolar_involution_conjugates_delta {H : Type u} [NormedAddCommGroup
     [InnerProductSpace ℂ H] [CompleteSpace H] (P : TomitaPolarDecomp H)
     (x : P.S.domain) (hxS : P.S.toFun x ∈ P.S.domain)
     (hInv : P.S.toFun ⟨P.S.toFun x, hxS⟩ = x.1) :
-    P.DeltaHalf ⟨P.J (P.DeltaHalf ⟨x.1, P.domain_eq ▸ x.2⟩), P.domain_eq ▸ (P.polar_eq x ▸ hxS)⟩ =
+    P.DeltaHalf ⟨P.J (P.DeltaHalf ⟨x.1, P.domain_eq.symm ▸ x.2⟩),
+        by rw [← P.polar_eq x, P.domain_eq]; exact hxS⟩ =
       P.J (x : H) := by
-  have hStep : P.J (P.DeltaHalf
-      ⟨P.S.toFun x, P.domain_eq ▸ hxS⟩) = x.1 := by
+  have hStep : P.J (P.DeltaHalf ⟨P.S.toFun x, P.domain_eq.symm ▸ hxS⟩) = x.1 := by
     rw [← P.polar_eq ⟨P.S.toFun x, hxS⟩]
     exact hInv
   have hApplyJ := congrArg P.J hStep
@@ -858,41 +949,47 @@ noncomputable def thermalQubitTomitaPolarWitness {p : ℝ} (hp0 : 0 < p) (hp1 : 
       field_simp [hp0.ne', (sub_pos.mpr hp1).ne']
     rw [hOne, Real.sqrt_one]
   let J_map : EuclideanSpace ℂ (Fin 2) →ₛₗᵢ[starRingEnd ℂ] EuclideanSpace ℂ (Fin 2) :=
-    { toFun := fun v => (WithLp.equiv 2 (Fin 2 → ℂ)).symm ![star (v 1), star (v 0)]
+    { toFun := fun v => WithLp.toLp 2 ![star (v 1), star (v 0)]
       map_add' := fun u v => by
-        ext i; fin_cases i <;> simp [WithLp.equiv]
+        ext i; fin_cases i <;> simp
       map_smul' := fun c v => by
-        ext i; fin_cases i <;> simp [WithLp.equiv]
+        ext i; fin_cases i <;> simp
       norm_map' := fun v => by
         rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
         congr 1
-        simp only [Fin.sum_univ_two, WithLp.equiv_symm_pi_apply, Matrix.cons_val_zero,
-          Matrix.cons_val_one, norm_star]
-        ring }
+        simp only [Fin.sum_univ_two]
+        change ‖star (v 1)‖ ^ 2 + ‖star (v 0)‖ ^ 2 = ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2
+        simp [add_comm] }
   let D_lin : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2) :=
     LinearMap.toContinuousLinearMap
-      { toFun := fun v => (WithLp.equiv 2 (Fin 2 → ℂ)).symm ![(a : ℂ) * v 0, (b : ℂ) * v 1]
+      { toFun := fun v => WithLp.toLp 2 ![(a : ℂ) * v 0, (b : ℂ) * v 1]
         map_add' := fun u v => by
-          ext i; fin_cases i <;> simp [WithLp.equiv, mul_add]
+          ext i; fin_cases i <;> simp [mul_add]
         map_smul' := fun c v => by
-          ext i; fin_cases i <;> simp [WithLp.equiv]; ring }
+          ext i; fin_cases i <;> (simp; try ring) }
   let D_pmap : EuclideanSpace ℂ (Fin 2) →ₗ.[ℂ] EuclideanSpace ℂ (Fin 2) := D_lin.toPMap ⊤
   { S :=
       { domain := ⊤
         toFun :=
           { toFun := fun v => J_map (D_pmap ⟨v.1, trivial⟩)
-            map_add' := fun u v => by simp
-            map_smul' := fun c v => by simp [map_smulₛₗ] } }
+            map_add' := fun u v => by
+              change J_map (D_lin (u.1 + v.1)) = J_map (D_lin u.1) + J_map (D_lin v.1)
+              simp
+            map_smul' := fun c v => by
+              change J_map (D_lin (c • v.1)) = starRingEnd ℂ c • J_map (D_lin v.1)
+              rw [map_smul, J_map.map_smulₛₗ] } }
     dense_domain := by simp [dense_iff_closure_eq]
     closed_S := by
       have hCont : Continuous (fun v : EuclideanSpace ℂ (Fin 2) => J_map (D_lin v)) :=
         J_map.continuous.comp D_lin.continuous
+      change _root_.IsClosed ({p : EuclideanSpace ℂ (Fin 2) × EuclideanSpace ℂ (Fin 2) |
+          ∃ h : p.1 ∈ (⊤ : Submodule ℂ (EuclideanSpace ℂ (Fin 2))),
+            J_map (D_pmap ⟨p.1, h⟩) = p.2} : Set _)
       have hGr : ({p : EuclideanSpace ℂ (Fin 2) × EuclideanSpace ℂ (Fin 2) |
           ∃ h : p.1 ∈ (⊤ : Submodule ℂ (EuclideanSpace ℂ (Fin 2))),
             J_map (D_pmap ⟨p.1, h⟩) = p.2} : Set _) =
           {p | J_map (D_lin p.1) = p.2} := by
         ext ⟨u, w⟩; simp [D_pmap]
-      change _root_.IsClosed (_ : Set _)
       rw [hGr]
       exact isClosed_eq (hCont.comp continuous_fst) continuous_snd
     DeltaHalf := D_pmap
@@ -901,37 +998,41 @@ noncomputable def thermalQubitTomitaPolarWitness {p : ℝ} (hp0 : 0 < p) (hp1 : 
       rw [LinearPMap.isSelfAdjoint_def]
       rw [ContinuousLinearMap.toPMap_adjoint_eq_adjoint_toPMap_of_dense D_lin (by simp [dense_iff_closure_eq])]
       congr 1
-      apply ContinuousLinearMap.ext
+      apply LinearMap.ext
       intro v
       apply ext_inner_left ℂ
       intro u
+      change inner ℂ u ((ContinuousLinearMap.adjoint D_lin) v) = inner ℂ u (D_lin v)
       rw [ContinuousLinearMap.adjoint_inner_right]
       simp only [D_lin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-        EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two, dotProduct,
-        WithLp.equiv_symm_pi_apply, Matrix.cons_val_zero, Matrix.cons_val_one, star_mul,
-        Complex.star_def, Complex.conj_ofReal]
+        EuclideanSpace.inner_eq_star_dotProduct, Fin.sum_univ_two, dotProduct, Pi.star_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one]
+      simp only [star_mul, Complex.star_def, Complex.conj_ofReal]
       ring
     nonneg_DeltaHalf := fun v => by
-      simp only [D_pmap, LinearMap.toPMap_apply, D_lin, LinearMap.coe_toContinuousLinearMap',
-        LinearMap.coe_mk, AddHom.coe_mk, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
-        Fin.sum_univ_two, WithLp.equiv_symm_pi_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-      have hTerm0 : (star ((v : EuclideanSpace ℂ (Fin 2)) 0) * ((a : ℂ) * (v : EuclideanSpace ℂ (Fin 2)) 0)).re =
-          a * ‖(v : EuclideanSpace ℂ (Fin 2)) 0‖ ^ 2 := by
-        rw [mul_left_comm, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-        simp [Complex.mul_re]
-      have hTerm1 : (star ((v : EuclideanSpace ℂ (Fin 2)) 1) * ((b : ℂ) * (v : EuclideanSpace ℂ (Fin 2)) 1)).re =
-          b * ‖(v : EuclideanSpace ℂ (Fin 2)) 1‖ ^ 2 := by
-        rw [mul_left_comm, Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-        simp [Complex.mul_re]
-      rw [Complex.add_re, hTerm0, hTerm1]
+      simp only [D_pmap, LinearMap.toPMap_apply, ContinuousLinearMap.coe_coe, D_lin,
+        LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+        EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two, Pi.star_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one]
+      have hTerm : ∀ (x : ℂ) (r : ℝ), (x * star ((r : ℂ) * x)).re = r * ‖x‖ ^ 2 := by
+        intro x r
+        have hEq : x * star ((r : ℂ) * x) = ((r * ‖x‖ ^ 2 : ℝ) : ℂ) := by
+          rw [star_mul, Complex.star_def, Complex.conj_ofReal]
+          calc x * (starRingEnd ℂ x * (r : ℂ)) = (r : ℂ) * (x * starRingEnd ℂ x) := by ring
+            _ = (r : ℂ) * ((‖x‖ ^ 2 : ℝ) : ℂ) := by
+                rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+            _ = ((r * ‖x‖ ^ 2 : ℝ) : ℂ) := by push_cast; ring
+        rw [hEq, Complex.ofReal_re]
+      rw [Complex.add_re, hTerm ((v : EuclideanSpace ℂ (Fin 2)) 0) a,
+        hTerm ((v : EuclideanSpace ℂ (Fin 2)) 1) b]
       exact add_nonneg (mul_nonneg haPos.le (sq_nonneg _)) (mul_nonneg hbPos.le (sq_nonneg _))
     J := J_map
     J_involutive := fun v => by
-      ext i; fin_cases i <;> simp [J_map, WithLp.equiv]
+      ext i; fin_cases i <;> simp [J_map]
     J_antiunitary := fun u v => by
       simp only [J_map, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two,
-        LinearIsometry.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, WithLp.equiv_symm_pi_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, star_star, star_add, star_mul]
+        LinearIsometry.coe_mk, LinearMap.coe_mk, AddHom.coe_mk, Pi.star_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one, star_add, star_mul, star_star]
       ring
     polar_eq := fun _ => rfl }
 
@@ -968,19 +1069,22 @@ noncomputable def AFModularTower.embedLe (T : AFModularTower.{u}) :
       letI := T.normedRing m; letI := T.starRing m; letI := T.normedAlg m
       letI := T.normedRing n; letI := T.starRing n; letI := T.normedAlg n
       T.alg m →⋆ₐ[ℂ] T.alg n
-  | m, n, h => by
-    letI := T.normedRing m; letI := T.starRing m; letI := T.normedAlg m
-    letI := T.normedRing n; letI := T.starRing n; letI := T.normedAlg n
-    if hEq : m = n then
+  | m, 0, h => by
+    have hm : m = 0 := Nat.le_zero.mp h
+    subst hm
+    letI := T.normedRing 0; letI := T.starRing 0; letI := T.normedAlg 0
+    exact StarAlgHom.id ℂ (T.alg 0)
+  | m, n + 1, h => by
+    if hEq : m = n + 1 then
       subst hEq
-      exact StarAlgEquiv.refl.toStarAlgHom
+      letI := T.normedRing (n + 1); letI := T.starRing (n + 1); letI := T.normedAlg (n + 1)
+      exact StarAlgHom.id ℂ (T.alg (n + 1))
     else
-      have hLt : m ≤ n - 1 := Nat.le_pred_of_lt (Nat.lt_of_le_of_ne h hEq)
-      have hSucc : n - 1 + 1 = n := Nat.sub_add_cancel (Nat.one_le_of_lt (Nat.lt_of_le_of_ne h hEq))
-      letI := T.normedRing (n - 1); letI := T.starRing (n - 1); letI := T.normedAlg (n - 1)
-      let prev := T.embedLe hLt
-      let step := T.embed (n - 1)
-      exact hSucc ▸ (step.comp prev)
+      have hLe : m ≤ n := Nat.lt_succ_iff.mp (Nat.lt_of_le_of_ne h hEq)
+      letI := T.normedRing m; letI := T.starRing m; letI := T.normedAlg m
+      letI := T.normedRing n; letI := T.starRing n; letI := T.normedAlg n
+      letI := T.normedRing (n + 1); letI := T.starRing (n + 1); letI := T.normedAlg (n + 1)
+      exact (T.embed n).comp (T.embedLe hLe)
 
 /-- **AF Inductive-Limit Coherent Modular Flow (`afModular_tower_coherent_flow`):**
 The finite-stage modular flows commute with every inductive transition `embedLe hmn`, preserve
@@ -1000,18 +1104,14 @@ theorem afModular_tower_coherent_flow (T : AFModularTower.{u}) :
     | zero =>
       have hm : m = 0 := Nat.le_zero.mp h
       subst hm
-      simp [AFModularTower.embedLe]
+      rfl
     | succ k ih =>
       by_cases hEq : m = k + 1
       · subst hEq
         simp [AFModularTower.embedLe]
       · have hLe : m ≤ k := Nat.lt_succ_iff.mp (Nat.lt_of_le_of_ne h hEq)
-        have hUnfold : T.embedLe h (T.flow m t x) =
-            T.embed k (T.embedLe hLe (T.flow m t x)) := by
-          simp [AFModularTower.embedLe, hEq]
-        have hUnfold2 : T.embedLe h x = T.embed k (T.embedLe hLe x) := by
-          simp [AFModularTower.embedLe, hEq]
-        rw [hUnfold, hUnfold2, ih hLe, T.flow_compat k t (T.embedLe hLe x)]
+        simp only [AFModularTower.embedLe, dif_neg hEq, StarAlgHom.comp_apply]
+        rw [ih hLe, T.flow_compat k t (T.embedLe hLe x)]
   have hStatePres : ∀ {m n : ℕ} (h : m ≤ n) (t : ℝ) (x : T.alg m),
       T.state n (T.flow n t (T.embedLe h x)) = T.state m x := by
     intro m n h t x
@@ -1020,15 +1120,14 @@ theorem afModular_tower_coherent_flow (T : AFModularTower.{u}) :
     | zero =>
       have hm : m = 0 := Nat.le_zero.mp h
       subst hm
-      simp [AFModularTower.embedLe]
+      rfl
     | succ k ih =>
       by_cases hEq : m = k + 1
       · subst hEq
         simp [AFModularTower.embedLe]
       · have hLe : m ≤ k := Nat.lt_succ_iff.mp (Nat.lt_of_le_of_ne h hEq)
-        have hUnfold : T.embedLe h x = T.embed k (T.embedLe hLe x) := by
-          simp [AFModularTower.embedLe, hEq]
-        rw [hUnfold, T.state_compat k, ih hLe]
+        simp only [AFModularTower.embedLe, dif_neg hEq, StarAlgHom.comp_apply]
+        rw [T.state_compat k, ih hLe]
   have hIso : ∀ {m n : ℕ} (h : m ≤ n) (x : T.alg m),
       letI := T.normedRing m; letI := T.normedRing n
       ‖T.embedLe h x‖ = ‖x‖ := by
@@ -1037,16 +1136,14 @@ theorem afModular_tower_coherent_flow (T : AFModularTower.{u}) :
     | zero =>
       have hm : m = 0 := Nat.le_zero.mp h
       subst hm
-      simp [AFModularTower.embedLe]
+      rfl
     | succ k ih =>
       by_cases hEq : m = k + 1
       · subst hEq
         simp [AFModularTower.embedLe]
       · have hLe : m ≤ k := Nat.lt_succ_iff.mp (Nat.lt_of_le_of_ne h hEq)
-        have hUnfold : T.embedLe h x = T.embed k (T.embedLe hLe x) := by
-          simp [AFModularTower.embedLe, hEq]
+        simp only [AFModularTower.embedLe, dif_neg hEq, StarAlgHom.comp_apply]
         letI := T.normedRing m; letI := T.normedRing k; letI := T.normedRing (k + 1)
-        rw [hUnfold]
         have hStepIso : ‖T.embed k (T.embedLe hLe x)‖ = ‖T.embedLe hLe x‖ := by
           simpa using (T.embed_isometry k).norm_map_of_map_zero (map_zero (T.embed k)) (T.embedLe hLe x)
         exact hStepIso.trans (ih hLe)
@@ -1155,12 +1252,16 @@ theorem thermalQubitUnitary_group_and_unitary {p : ℝ} (hp0 : 0 < p) (hp1 : p <
     by_cases hij : i = j
     · subst hij
       fin_cases i
-      · simp only [Matrix.diagonal_apply_eq, Matrix.cons_val_zero, Complex.star_def,
-          Complex.conj_cpow _ _ (by rw [Complex.arg_ofReal_of_nonneg hp0.le]; exact Real.pi_ne_zero.symm),
-          Complex.conj_ofReal, starRingEnd_apply, star_mul, Complex.conj_I, mul_neg, neg_mul]
-      · simp only [Matrix.diagonal_apply_eq, Matrix.cons_val_one, Complex.star_def,
-          Complex.conj_cpow _ _ (by rw [Complex.arg_ofReal_of_nonneg hqPos.le]; exact Real.pi_ne_zero.symm),
-          Complex.conj_ofReal, starRingEnd_apply, star_mul, Complex.conj_I, mul_neg, neg_mul]
+      · simp only [Matrix.diagonal_apply_eq]
+        have h := (Complex.cpow_conj (p : ℂ) ((t : ℂ) * Complex.I)
+          (by rw [Complex.arg_ofReal_of_nonneg hp0.le]; exact Real.pi_ne_zero.symm)).symm
+        simp only [Complex.conj_ofReal, map_mul, Complex.conj_I, mul_neg] at h
+        simpa [Complex.ofReal_neg, neg_mul] using h
+      · simp only [Matrix.diagonal_apply_eq]
+        have h := (Complex.cpow_conj ((1 - p : ℝ) : ℂ) ((t : ℂ) * Complex.I)
+          (by rw [Complex.arg_ofReal_of_nonneg hqPos.le]; exact Real.pi_ne_zero.symm)).symm
+        simp only [Complex.conj_ofReal, map_mul, Complex.conj_I, mul_neg] at h
+        simpa [Complex.ofReal_neg, neg_mul] using h
     · simp [Matrix.diagonal_apply_ne _ hij, Matrix.diagonal_apply_ne _ (Ne.symm hij)]
   have hAdd : ∀ a b : ℝ, thermalQubitUnitary p (a + b) = thermalQubitUnitary p a * thermalQubitUnitary p b := by
     intro a b
@@ -1168,10 +1269,10 @@ theorem thermalQubitUnitary_group_and_unitary {p : ℝ} (hp0 : 0 < p) (hp1 : p <
     congr 1
     ext i
     fin_cases i
-    · simp only [Matrix.cons_val_zero, Pi.mul_apply, Complex.ofReal_add, add_mul,
-        Complex.cpow_add _ _ hpC]
-    · simp only [Matrix.cons_val_one, Pi.mul_apply, Complex.ofReal_add, add_mul,
-        Complex.cpow_add _ _ hqC]
+    · dsimp
+      rw [Complex.ofReal_add, add_mul, Complex.cpow_add _ _ hpC]
+    · dsimp
+      rw [Complex.ofReal_add, add_mul, Complex.cpow_add _ _ hqC]
   have hZero : thermalQubitUnitary p 0 = 1 := by
     rw [thermalQubitUnitary]
     ext i j
@@ -1191,8 +1292,8 @@ noncomputable def uhf_qubit_modular_connes_witness {p₁ p₂ : ℝ}
     (hp₁0 : 0 < p₁) (hp₁1 : p₁ < 1) (hp₂0 : 0 < p₂) (hp₂1 : p₂ < 1) :
     Σ (σ₁ σ₂ : ℝ → (Matrix (Fin 2) (Fin 2) ℂ ≃⋆ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ)),
       ConnesCocycleData (Matrix (Fin 2) (Fin 2) ℂ) σ₁ σ₂ :=
-  let mkFlow : ∀ {p : ℝ}, 0 < p → p < 1 → ℝ →
-      (Matrix (Fin 2) (Fin 2) ℂ ≃⋆ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ) := fun hp0 hp1 t =>
+  let mkFlow : ∀ (p : ℝ), 0 < p → p < 1 → ℝ →
+      (Matrix (Fin 2) (Fin 2) ℂ ≃⋆ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ) := fun p hp0 hp1 t =>
     let U := thermalQubitUnitary p t
     have hU := (thermalQubitUnitary_group_and_unitary hp0 hp1 0 t).1
     { toFun := fun A => U * A * star U
@@ -1213,11 +1314,15 @@ noncomputable def uhf_qubit_modular_connes_witness {p₁ p₂ : ℝ}
           _ = U * A * ((star U * U) * B) * star U := by rw [h1]
           _ = (U * A * star U) * (U * B * star U) := by simp only [mul_assoc]
       map_add' := fun A B => by rw [mul_add, add_mul]
-      map_smul' := fun c A => by simp [Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
+      map_smul' := fun c A => by rw [Algebra.mul_smul_comm, Algebra.smul_mul_assoc]
       map_star' := fun A => by
         simp only [star_mul, star_star, mul_assoc] }
-  let σ₁ := mkFlow hp₁0 hp₁1
-  let σ₂ := mkFlow hp₂0 hp₂1
+  let σ₁ := mkFlow p₁ hp₁0 hp₁1
+  let σ₂ := mkFlow p₂ hp₂0 hp₂1
+  have hFlow1 : ∀ t A, σ₁ t A = thermalQubitUnitary p₁ t * A * star (thermalQubitUnitary p₁ t) :=
+    fun _ _ => rfl
+  have hFlow2 : ∀ t A, σ₂ t A = thermalQubitUnitary p₂ t * A * star (thermalQubitUnitary p₂ t) :=
+    fun _ _ => rfl
   ⟨σ₁, σ₂,
     { cocycle := fun t =>
         ⟨thermalQubitUnitary p₂ t * star (thermalQubitUnitary p₁ t),
@@ -1230,11 +1335,8 @@ noncomputable def uhf_qubit_modular_connes_witness {p₁ p₂ : ℝ}
         have hUnit₁ := (thermalQubitUnitary_group_and_unitary hp₁0 hp₁1 0 s).1
         have hInv₁ : star (thermalQubitUnitary p₁ s) * thermalQubitUnitary p₁ s = 1 :=
           Matrix.mem_unitaryGroup_iff'.mp hUnit₁
-        change thermalQubitUnitary p₂ (s + t) * star (thermalQubitUnitary p₁ (s + t)) =
-          (thermalQubitUnitary p₂ s * star (thermalQubitUnitary p₁ s)) *
-            (thermalQubitUnitary p₁ s *
-              (thermalQubitUnitary p₂ t * star (thermalQubitUnitary p₁ t)) *
-              star (thermalQubitUnitary p₁ s))
+        dsimp only
+        rw [hFlow1 s]
         rw [hAdd₂, hAdd₁, star_mul]
         calc (thermalQubitUnitary p₂ s * thermalQubitUnitary p₂ t) *
               (star (thermalQubitUnitary p₁ t) * star (thermalQubitUnitary p₁ s))
@@ -1252,13 +1354,8 @@ noncomputable def uhf_qubit_modular_connes_witness {p₁ p₂ : ℝ}
         have hUnit₁ := (thermalQubitUnitary_group_and_unitary hp₁0 hp₁1 0 t).1
         have hInv₁ : star (thermalQubitUnitary p₁ t) * thermalQubitUnitary p₁ t = 1 :=
           Matrix.mem_unitaryGroup_iff'.mp hUnit₁
-        have hInv₁' : thermalQubitUnitary p₁ t * star (thermalQubitUnitary p₁ t) = 1 :=
-          Matrix.mem_unitaryGroup_iff.mp hUnit₁
-        change thermalQubitUnitary p₂ t * A * star (thermalQubitUnitary p₂ t) =
-          (thermalQubitUnitary p₂ t * star (thermalQubitUnitary p₁ t)) *
-            (thermalQubitUnitary p₁ t * A * star (thermalQubitUnitary p₁ t)) *
-            star (thermalQubitUnitary p₂ t * star (thermalQubitUnitary p₁ t))
-        rw [star_mul, star_star]
+        dsimp only
+        rw [hFlow2 t, hFlow1 t, star_mul, star_star]
         calc thermalQubitUnitary p₂ t * A * star (thermalQubitUnitary p₂ t)
             = thermalQubitUnitary p₂ t * (1 * A * 1) * star (thermalQubitUnitary p₂ t) := by
               simp only [one_mul, mul_one]
@@ -1272,14 +1369,10 @@ noncomputable def uhf_qubit_modular_connes_witness {p₁ p₂ : ℝ}
               simp only [mul_assoc]
       flow₁_zero := fun A => by
         have h0 := (thermalQubitUnitary_group_and_unitary hp₁0 hp₁1 0 0).2.2
-        change thermalQubitUnitary p₁ 0 * A * star (thermalQubitUnitary p₁ 0) = A
-        rw [h0, star_one, one_mul, mul_one]
+        rw [hFlow1 0 A, h0, star_one, one_mul, mul_one]
       flow₁_add := fun s t A => by
         have hAdd := (thermalQubitUnitary_group_and_unitary hp₁0 hp₁1 s t).2.1
-        change thermalQubitUnitary p₁ (s + t) * A * star (thermalQubitUnitary p₁ (s + t)) =
-          thermalQubitUnitary p₁ s * (thermalQubitUnitary p₁ t * A * star (thermalQubitUnitary p₁ t)) *
-            star (thermalQubitUnitary p₁ s)
-        rw [hAdd, star_mul]
+        rw [hFlow1 (s + t) A, hFlow1 s, hFlow1 t A, hAdd, star_mul]
         simp only [mul_assoc] }⟩
 
 /-! ## Section 4: Explicit `验 ⊭` (`FinitePrefixFirewall`) & `独 ⊭` (`ParamIndep`) Walls -/
@@ -1325,6 +1418,6 @@ theorem modular_polar_paramIndep_wall {D V : Type u} (opPred : D → Prop)
     ParamIndep (ModularHaarLaw D V opPred) ∧
     ¬ (∀ x y, ModularHaarLaw D V opPred x y → Target x y) := by
   have hInd : ParamIndep (ModularHaarLaw D V opPred) := fun _ _ _ h => h
-  exact ⟨hInd, hInd.cannot_entail hLaw hSplit⟩
+  exact ⟨hInd, hInd.cannot_entail_dep (v := v) hLaw hSplit⟩
 
 end InfiniteDimOperational
