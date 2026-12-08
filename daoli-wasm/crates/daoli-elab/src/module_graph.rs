@@ -351,13 +351,12 @@ pub fn compile_module_graph(
         let (dcert, root_name) = match elab.root_id {
             Some(root_id) => {
                 let rn = decl_name(&elab.decls, root_id).unwrap_or_else(|| String::from("root"));
-                let emitted_decls = if name == entry {
-                    let total = elab.decls.len();
+                let emitted_decls = {
                     let pruned = prune_bundle_to_root(root_id, &elab.decls);
-                    entry_stats = Some((total, pruned.len()));
+                    if name == entry {
+                        entry_stats = Some((elab.decls.len(), pruned.len()));
+                    }
                     pruned
-                } else {
-                    elab.decls.clone()
                 };
                 let bytes = encode_dcert(
                     &CertBundle {

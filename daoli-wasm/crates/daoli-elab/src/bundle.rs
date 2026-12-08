@@ -129,6 +129,7 @@ pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError
             }
         }
     }
+    bundle.decls = crate::module_graph::prune_bundle_to_root(root_id, &bundle.decls);
     Ok(encode_dcert(&bundle, &mut budget)?)
 }
 
