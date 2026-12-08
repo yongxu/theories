@@ -8,7 +8,7 @@
   "kind": "target",
   "status": "open",
   "family": "F08",
-  "reviewed_at_utc": "2026-11-09T04:32:28+00:00",
+  "reviewed_at_utc": "2026-12-08T12:03:00+00:00",
   "statement": {
     "en": "Target: establish that the core’s common relations are indispensable across all wisdom under discussion, and thereby the foundational status of the whole core.",
     "zh": "目标：证明 core 的共同关系对所讨论的全部智慧不可省略，从而确立整个 core 的根基地位。"
@@ -486,6 +486,13 @@
         "zh": "完成本目标的形式部分：耦合、理（Ren 的读法）、检验、学习与推广、经耦合的选择与训练、够、失控、判断与元层次的规律对每个外推与每个表示成立，不用公理。",
         "en": "Completes this target's formal part: the laws of coupling, 理 (Ren's reading), testing, learning and generalization, selection and training, enough, runaway, judgment and the meta level hold of every extrapolation and every representation, with no axiom."
       }
+    },
+    {
+      "id": "wisdom-root-necessity-and-rival-assessment",
+      "detail": {
+        "en": "Scoped assessment adjudicating Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions, confronting five rival traditions, and executing the pre-registered 12-dilemma blind comparison lab under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+        "zh": "限定范围评估记录：将目标裁定并收窄为 Tier 1 跨表示不变量、Tier 2 编码选择与明示排除域，完成五路竞争框架正面交锋，并在 NEVER_CERTIFIED_BY_FINITE_LOGS 边界下执行预注册 12 困境盲测对照实验。"
+      }
     }
   ],
   "counterexamples": [
@@ -670,6 +677,21 @@
       "en": "Fallible acceptance takes up warranted support, not a sufficient ground of truth, resting on the contestable epistemic candidate rather than living significance or an error bound alone; false content is neither knowledge nor automatically excused.",
       "zh": "可错接受：所承接的是有根据的支持，不必是使结论为真的充分根据，沿既有可争论的认识候选，不由生生之意义或错误率定理独自推出；错误内容既不成为知识，也不自动免责。",
       "source": "_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md#fallible-acceptance-and-operative-grounds"
+    },
+    {
+      "en": "Layered necessity adjudication and five-rival confrontation: integrates UnificationFrontiers.RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, and EvaluativeIndependence, rejecting full-core uniqueness while substantiating Tier 1 invariants across six wisdom capacities and comparing Aristotle, Dewey, Dancy, Buddhist Dependent Origination/Madhyamaka, and Modern Decision Theory/Bayesian Rationality.",
+      "zh": "分层必要性裁定与五路竞争框架交锋：整合 UnificationFrontiers.RelationalNecessity、EvaluativeLegitimacy、NonPossessiveSupport、Item12ScopePhaseBoundary、DaoliGrammar/PluralClassicalGrammar 与 EvaluativeIndependence，否决全核心唯一性并围绕六项智慧能力证实 Tier 1 不变量，正面交锋 Aristotle、Dewey、Dancy、佛教缘起/中观与现代决策论/贝叶斯理性。",
+      "source": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md"
+    },
+    {
+      "en": "Cross-civilizational 611-link divergence ledger sync: separates 373 normative (Firewall 2), 183 unproved-dynamics, 54 mixed, and 1 unclassified link, leaving 237 open dynamical mechanisms across 35 languages outside core coverage.",
+      "zh": "跨文明 611 条分歧实证账本同步：拆分为 373 条 normative（防火墙二）、183 条 unproved-dynamics、54 条 mixed 与 1 条 unclassified，确认横跨 35 种语言的 237 条开放动力学机制仍在核心覆盖之外。",
+      "source": "theories/becoming/results/wisdom/pages/frontier.md"
+    },
+    {
+      "en": "Pre-registered cold-start blind comparison lab across 12 aphorism-free dilemmas scored by pro and flash raters on A01..A24: 3/5 hypotheses passed (H3 kappa = 1.0, H4 limits 6/6 and W08 underdetermination 2/2, H5 self-application 4/4) while H1 and H2 were DEFEATED verbatim (0.0 vs 0.0 ad-hoc patches, 1.0 vs 1.0 trap recall on W01..W07) under NEVER_CERTIFIED_BY_FINITE_LOGS.",
+      "zh": "完成 12 个无古典格言实践困境的预注册冷启动盲测实验（pro 与 flash 盲评 A01..A24）：3/5 假说通过（H3 kappa = 1.0、H4 边界 6/6 与 W08 不决 2/2、H5 自我应用 4/4），H1 与 H2 在 W01..W07 上逐字记为 DEFEATED（特设补丁 0.0 vs 0.0、陷阱召回 1.0 vs 1.0），保持 NEVER_CERTIFIED_BY_FINITE_LOGS。",
+      "source": "experiments/wisdom-root-comparison-lab/RESULTS.md"
     }
   ],
   "validation_scope": {
@@ -1255,6 +1277,42 @@
       "role": "receipt",
       "sha256": "bae0ba96edb44ba75ee958d8a296a4b87897fa3da54765daebde6c1d95baa04e",
       "declarations": []
+    },
+    {
+      "path": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.md",
+      "role": "integration",
+      "sha256": "59afdae57885ea4ca9bea8ebcdd3939b9bc94c64168318f872eccca838fb45de",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/topics/WISDOM-ROOT-FOUNDATION.zh.md",
+      "role": "integration",
+      "sha256": "20404a401d0e4434f53aa3196b84ad843329e78f51de377203268e0361ba6ae5",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/RESULTS.md",
+      "role": "integration",
+      "sha256": "4146b724967a98daa0c006c47333a60de5dc1a7cefd83cce0bc36c99ba45d91d",
+      "declarations": []
+    },
+    {
+      "path": "experiments/wisdom-root-comparison-lab/PROTOCOL-AMENDMENT-v1.1.md",
+      "role": "integration",
+      "sha256": "39007c90915cd365b7d7e82e37b84391d06b8d979842717fa4a786ab5207b3bd",
+      "declarations": []
+    },
+    {
+      "path": "theories/becoming/results/wisdom/pages/frontier.md",
+      "role": "integration",
+      "sha256": "050c062957f5dfa2a4e157753b1d3df3b4489c6e7ca4799b78c477113bb546c1",
+      "declarations": []
+    },
+    {
+      "path": "sources/15-codex-theory-conversations/2026-12-08-wr1-wisdom-root-closure.md",
+      "role": "provenance",
+      "sha256": "fdf411c27fcafd772f3c70afbef688eca58873648dcdaa91559a610088f72f30",
+      "declarations": []
     }
   ],
   "proof_bindings": [
@@ -1491,8 +1549,8 @@
     }
   ],
   "next_delta": {
-    "en": "Complete the substantive necessity of the whole core for independently specified wisdom: align content, grounds, uptake and claimed activity, explain why the selected claims and relations preserve the same achievement, and compare faithful alternatives.",
-    "zh": "完成独立智慧内容对整个 core 的实质必要性：对齐内容、根据、实际把握和所称活动，说明所用主张与关系为何保留同一成就，并比较忠实替代解释。"
+    "en": "Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus formal investigation of the 237 open dynamical links across 35 languages.",
+    "zh": "全核心普遍不可替代性已在 NEVER_CERTIFIED_BY_FINITE_LOGS 边界下于 wisdom-root-necessity-and-rival-assessment 裁定并收窄为 Tier 1 跨表示不变量、Tier 2 编码选择与明示排除域；余下工作为在独立跨厂商 CLI 与人类哲学专家下对 A01..A24 开展盲评，以及推进跨文明账本中横跨 35 种语言的 237 条开放动力学连接。"
   },
   "history": [
     {
@@ -1654,6 +1712,10 @@
     {
       "en": "10 November 2026, AG eighth pass: an interface condition says \"without deriving the original reading's actual adequacy or an argument for adopting it\" in place of \"normative warrant\": the ethics seeks no warrant above becoming (Ren, 9 November 2026). No law changed. (on the seventh pass's two cold readings and Ren's messages 9 to 12, sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md).",
       "zh": "2026年11月10日，AG 第八轮：一处接口条件以「不给出原读法的实际充分性，也不给出采用它的论证」代「规范根据」：伦理不在生灭变化之上寻求根据（Ren，2026 年 11 月 9 日）。诸律不变。（据第七轮两份冷读与 Ren 之第 9 至 12 条，sources/15-codex-theory-conversations/2026-11-09-agents-the-map.md）。"
+    },
+    {
+      "en": "2026-12-08 (WR1): Audited October foundational studies alongside November–December Lean modules (RelationalNecessity, EvaluativeLegitimacy, NonPossessiveSupport, Item12ScopePhaseBoundary, DaoliGrammar/PluralClassicalGrammar, EvaluativeIndependence) and the 611-link frontier.md ledger under EXACT_LEAN=0; rejected full-core universal indispensability in favor of a scoped Tier 1/Tier 2/Exclusion verdict, confronted all 5 mandated rival frameworks, and executed the pre-registered 12-dilemma cold-start blind lab recorded in wisdom-root-necessity-and-rival-assessment (3/5 passed, H1/H2 DEFEATED verbatim, NEVER_CERTIFIED_BY_FINITE_LOGS); target stays open awaiting independent cross-vendor/human panel evaluation and the 237 open dynamical links.",
+      "zh": "2026-12-08（WR1）：在 EXACT_LEAN=0 下审计 10 月基础研究文稿、11–12 月 Lean 模块（RelationalNecessity、EvaluativeLegitimacy、NonPossessiveSupport、Item12ScopePhaseBoundary、DaoliGrammar/PluralClassicalGrammar、EvaluativeIndependence）及 611 条 frontier.md 账本；否决全核心普遍不可替代性并给出分层 Tier 1/Tier 2/排除域裁定，正面交锋全部 5 路竞争框架，执行预注册 12 困境冷启动盲测实验并记入 wisdom-root-necessity-and-rival-assessment（3/5 通过，H1/H2 逐字记为 DEFEATED，NEVER_CERTIFIED_BY_FINITE_LOGS）；总目标保持 open 以待独立跨厂商/人类专家评审及 237 条开放动力学连接。"
     }
   ],
   "text_versions": [

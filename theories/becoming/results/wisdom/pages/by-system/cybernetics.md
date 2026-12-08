@@ -8,7 +8,7 @@
 
 | System | Independent lines | Sayings | Links |
 | --- | --- | --- | --- |
-| cybernetics/community-protocols | 12 | 12 | 13 |
+| cybernetics/community-protocols | 12 | 12 | 15 |
 | cybernetics/community-swarms | 10 | 10 | 10 |
 
 ## cybernetics/community-protocols
@@ -23,6 +23,8 @@
 
 - `s-cybernetics-sty-fork-without-amnesia` · independent line `s-cybernetics-sty-fork-without-amnesia` · [eng](../by-language/eng.md)
 - Source: theories/spirit-space-token-and-yi-substrate/README.md, What the whole thing is for; Claims 21, 89, 128, 295-296 · crosswalk cx-sty-fork-without-amnesia, quote, Repository crosswalk, cx-sty-fork-without-amnesia, verbatim excerpt attributed to theories/spirit-space-token-and-yi-substrate/README.md
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — Forking preserves lineage without granting the source continuing control
+- [institutional-dynamics-exit-voice-and-generational-rate-race](../institutional-dynamics-exit-voice-and-generational-rate-race.md) · **divergence** · **checked** by a second reader — Forking preserves lineage without granting the source continuing control
 - [w-passing-on](../w-passing-on.md) · **divergence** · **checked** by a second reader — Leaving with one's history: portable worlds and forks that keep lineage
 
 <span lang="eng-Latn">they can generate spirits, or holdings</span>

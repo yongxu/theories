@@ -2752,7 +2752,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 11,
+      "file_count": 14,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2779,7 +2779,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 5,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3194,7 +3194,7 @@
       "role": "living-lens",
       "lens": "L-harmony-society",
       "fan_in": 0,
-      "file_count": 3,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3776,7 +3776,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 9,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P4"

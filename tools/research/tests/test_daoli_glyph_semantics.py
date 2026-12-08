@@ -79,14 +79,16 @@ BASELINE_CWM_SUBSTRATE_USES: dict[str, frozenset[str]] = {
     "后": frozenset({"省", "谋", "吝", "怠", "塞", "果"}),
 }
 
-# Known bare narrow-sense residuals (should drop to empty once rewritten to 随流/共衡)
+# Remediated narrow-sense residuals (must remain empty: 随->随流, 共->共衡)
 BASELINE_UNALIASED_HIJACK_RESIDUALS: dict[str, tuple[str, str]] = {
     "鞅": ("随", "随流"),
     "孤": ("共", "共衡"),
+    "锐": ("共", "共衡"),
+    "跃": ("随", "随流"),
 }
 
-BASELINE_NAME_CHECKED_ONLY_MAX = 206
-BASELINE_UNUSED_IN_DERIVED_MAX = 114
+BASELINE_NAME_CHECKED_ONLY_MAX = 202
+BASELINE_UNUSED_IN_DERIVED_MAX = 113
 BASELINE_FORMAL_CWM_OVERLAP = frozenset({
     "正", "义",
     "宽", "容", "私", "信", "权", "和", "常", "化", "成", "定", "进", "虚", "取", "舍", "观", "变", "断",
@@ -114,6 +116,12 @@ LEAN_ANCHOR_PROOFS: list[tuple[str, str, str]] = [
     ("quantum-operator-layer/QuantumOperatorLayer/QuantumCone.lean", "theorem quantum_classical_equiv_iff_subsingleton", "Subsingleton n"),
     ("structural-basis/StructuralBasis/ThreeTierBoundary.lean", "def tierB_li", "∃ x, P x"),
     ("becoming/Becoming/Optimum.lean", "def Room", "Exceeds ds o'' o"),
+    ("constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean", "def IsNonnegSupermartingale", "∑ o : Obs, (K h).w o * M (o :: h) ≤ M h"),
+    ("constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean", "theorem anytime_ville_inequality", "treeProb K (crossed M (1 / α)) [] T ≤ α"),
+    ("quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean", "theorem l3_no_faithful_qubit_pair_broadcasting", "thirdMixture zeroQubit plusState"),
+    ("quantum-operator-layer/QuantumOperatorLayer/PureMarginalFactorization.lean", "theorem pure_broadcasting_eq_cloning", "prodDensity (DensityState.pure ψ hψ)"),
+    ("quantum-operator-layer/QuantumOperatorLayer/PauliCompatibility.lean", "theorem unsharp_xz_joint_iff", "2 * η ^ 2 ≤ 1"),
+    ("constructive-synthesis/ConstructiveSynthesis/StochasticDissipativity.lean", "theorem stochastic_sublevel_exit_bound", "treeProb K (crossed V c) [] T ≤ V [] / c"),
 ]
 
 # Semantic-drift invariants for the 10 Bonfire §1.2/§1.3 glyphs + 3 companions (动, 立, 及).
@@ -178,6 +186,26 @@ SEMANTIC_REMEDIATION_RULES: dict[str, dict[str, object]] = {
         "required_anchors": ("«及»",),
         "must_contain_all": ("一或二以上步",),
         "forbidden_substrings": ("由二以上步",),
+    },
+    "鞅": {
+        "required_anchors": ("IsNonnegSupermartingale", "anytime_ville_inequality"),
+        "must_contain_all": ("全正", "随流", "不增"),
+        "forbidden_substrings": ("由随而不增",),
+    },
+    "孤": {
+        "required_anchors": ("l3_no_faithful_qubit_pair_broadcasting", "pure_broadcasting_eq_cloning"),
+        "must_contain_all": ("非共衡", "并传"),
+        "forbidden_substrings": ("非共之二态",),
+    },
+    "锐": {
+        "required_anchors": ("unsharp_xz_joint_iff", "unsharpEffect"),
+        "must_contain_all": ("对易", "共衡"),
+        "forbidden_substrings": ("必相易乃共",),
+    },
+    "跃": {
+        "required_anchors": ("stochastic_sublevel_exit_bound", "ExpectedDissipative"),
+        "must_contain_all": ("随流", "储下限"),
+        "forbidden_substrings": ("虽有随耗",),
     },
 }
 
@@ -280,12 +308,14 @@ def audit_glyph_semantics(data: dict, lean_base: Path = LEAN_BASE) -> dict[str, 
         if new_w:
             errors.append(f"New uncatalogued common-word use of {ch!r} in CWM: {new_w}")
 
-    # Track known un-aliased narrow-sense residuals (鞅/随 -> 随流, 孤/共 -> 共衡)
+    # Enforce zero un-aliased narrow-sense residuals (鞅/跃:随->随流, 孤/锐:共->共衡)
     unaliased_residuals_present: list[str] = []
     for g, (bare, alias) in BASELINE_UNALIASED_HIJACK_RESIDUALS.items():
         de = derived.get(g, {}).get("def_expr", "")
         if bare in de and alias not in de:
-            unaliased_residuals_present.append(f"{g}:{bare}->{alias}")
+            tag = f"{g}:{bare}->{alias}"
+            unaliased_residuals_present.append(tag)
+            errors.append(f"Un-aliased hijack residual regressed: {tag} in {de!r}")
 
     # 5. Ratchet remaining open Bonfire gaps (so regressions fail, improvements stay green).
     name_checked_only = [
@@ -346,7 +376,7 @@ class DaoliGlyphSemanticsRatchetTests(unittest.TestCase):
         self.assertEqual(report["errors"], [], f"Unexpected semantic regression: {report['errors']}")
 
         inv = report["inventory"]
-        self.assertGreaterEqual(inv["verified_against_lean_count"], 60)
+        self.assertGreaterEqual(inv["verified_against_lean_count"], 64)
         self.assertLessEqual(inv["name_checked_only_count"], BASELINE_NAME_CHECKED_ONLY_MAX)
         self.assertEqual(inv["normative_zero_anchor_count"], 3)
         self.assertEqual(inv["b0_irreducible_in_roots"], [])
@@ -354,7 +384,7 @@ class DaoliGlyphSemanticsRatchetTests(unittest.TestCase):
         self.assertLessEqual(inv["formal_cwm_overlap_count"], len(BASELINE_FORMAL_CWM_OVERLAP))
         # Documented open gaps remain honestly inventoried rather than hidden
         self.assertEqual(inv["grammar_symbols_missing_from_formal"], ["类", "一"])
-        self.assertEqual(inv["unaliased_hijack_residuals"], ["鞅:随->随流", "孤:共->共衡"])
+        self.assertEqual(inv["unaliased_hijack_residuals"], [])
 
     def test_linter_catches_reintroduced_semantic_drift_and_hijacking(self) -> None:
         base = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -404,7 +434,7 @@ class DaoliGlyphSemanticsRatchetTests(unittest.TestCase):
         errs_use = audit_glyph_semantics(bad_new_use, LEAN_BASE)["errors"]
         self.assertTrue(any("New uncatalogued common-word use of '随'" in e for e in errs_use), errs_use)
 
-        # 7. Increasing name_checked_only count above baseline 206
+        # 7. Increasing name_checked_only count above baseline 202
         bad_nco = copy.deepcopy(base)
         bad_nco["derived"].append({
             "char": "测测测"[0] if False else "讬",
@@ -426,6 +456,19 @@ class DaoliGlyphSemanticsRatchetTests(unittest.TestCase):
         })
         errs_cwm = audit_glyph_semantics(bad_cwm, LEAN_BASE)["errors"]
         self.assertTrue(any("New uncatalogued formal/CWM homograph overlap" in e and "续" in e for e in errs_cwm), errs_cwm)
+
+        # 9. Regression on remediated Bonfire residuals (鞅:随->随流, 孤:共->共衡, 锐, 跃)
+        for ch, old_def in (
+            ("鞅", "全正且由随而不增之率流"),
+            ("孤", "非共之二态不可为同渠并传而各保自态"),
+            ("锐", "唯无与一之至极效而必相易乃共"),
+            ("跃", "虽有随耗而仍逾储下限之外出率"),
+        ):
+            bad_res = copy.deepcopy(base)
+            next(x for x in bad_res["derived"] if x["char"] == ch)["def_expr"] = old_def
+            errs_res = audit_glyph_semantics(bad_res, LEAN_BASE)["errors"]
+            self.assertTrue(any(f"Glyph {ch!r}" in e for e in errs_res), (ch, errs_res))
+            self.assertTrue(any("Un-aliased hijack residual regressed" in e for e in errs_res), (ch, errs_res))
 
 
 if __name__ == "__main__":

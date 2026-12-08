@@ -4,7 +4,7 @@
 
 取尽所给所排除的
 
-**The law** ([record](../../records/what-taking-all-excludes.md), recorded-checked). Where renewal depends on what it renews, a formation taking all that is given and continuing leaves no other taking through all of any window one step longer than the level: one living by taking ends. Taking jointly within what is given keeps all; the levels still admit the excluded where it ends.
+**The law** ([record](../../records/what-taking-all-excludes.md), recorded-checked). Where renewal depends on what it renews, a formation taking all that is given and continuing leaves every other taking lapsing within every window one step longer than the level: one living by taking ends. Taking jointly within what is given keeps all; the levels still admit the excluded where it ends.
 
 更新依存于所更新者之处，取尽所给且持续的形成，使任何比水平长一步的窗口中，没有其他形成每步都在取用：以取用为生者终结。联合地在所给之内取用则全都保持；被排除者终结之处，水平仍容纳它。
 

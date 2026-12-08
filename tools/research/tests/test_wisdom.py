@@ -931,6 +931,47 @@ class TestDivergenceSplit(unittest.TestCase):
             self.assertTrue(any('only allowed on divergence links' in e for e in rep.errors), rep.errors)
             self.assertTrue(any('does not match any relation=="divergence"' in e for e in rep.errors), rep.errors)
 
+    def test_frontier_triage_sidecar_and_frontier_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            p1 = self._setup_store(d)
+            jsonl(p1 / 'sayings.jsonl', [
+                saying('s-chinese-n1', '知足不辱'),
+                saying('s-chinese-n2', '生生之谓易'),
+                saying('s-chinese-n3', '道可道'),
+                saying('s-chinese-n4', '未见其止'),
+            ])
+            jsonl(p1 / 'links.jsonl', [
+                {'saying': 's-chinese-n1', 'wisdom': 'law-x', 'relation': 'divergence',
+                 'divergence_kind': 'normative', 'part': 'p1', 'note': 'norm note', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n2', 'wisdom': 'law-x', 'relation': 'divergence',
+                 'divergence_kind': 'unproved-dynamics', 'part': 'p2', 'note': 'dyn note', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n3', 'wisdom': 'law-x', 'relation': 'scope',
+                 'part': 'p3', 'note': 'scope note', 'read_by': 'r', 'checked': True},
+                {'saying': 's-chinese-n4', 'wisdom': None, 'relation': 'no-counterpart',
+                 'part': 'p4', 'note': 'nc note', 'read_by': 'r', 'checked': True},
+            ])
+            ft = Path(d, 'theories', 'becoming', 'results', 'wisdom', 'frontier_triage')
+            jsonl(ft / 'triage.jsonl', [
+                {'saying': 's-chinese-n2', 'wisdom': 'law-x', 'triage_type': 'dynamics',
+                 'kind': 'open-mechanism', 'owner': 'FM3', 'reason': 'formalizable mechanism'},
+                {'saying': 's-chinese-n4', 'triage_type': 'no-counterpart',
+                 'kind': 'normative-or-theological', 'owner': 'FM3', 'reason': 'normative claim'},
+            ])
+            rep = wisdom.Report()
+            rows_by = wisdom.check_folders([str(p1)], [], REG, d, rep)
+            self.assertEqual(rep.errors, [])
+            conn = sqlite3.connect(':memory:')
+            self.addCleanup(conn.close)
+            store_dir = Path(d, 'theories', 'becoming', 'results', 'wisdom')
+            wisdom.index_tables(conn, rows_by, REG, {'law-x'}, checks={},
+                                div_kinds=wisdom.load_divergence_kinds(str(store_dir), REG),
+                                frontier_triage=wisdom.load_frontier_triage(str(store_dir), REG))
+            front = wisdom.frontier_page(conn)
+            self.assertIn('### Open Dynamical Frontier triage', front)
+            self.assertIn('| `open-mechanism` |', front)
+            self.assertIn('### No-counterpart triage', front)
+            self.assertIn('| `normative-or-theological` |', front)
+
 
 if __name__ == '__main__':
     unittest.main()

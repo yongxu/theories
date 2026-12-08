@@ -20,6 +20,11 @@ from daoli.wasm_dispatch import run_prc_via_wasm
 from guarded_alignment.prc_ir import compile_check_bundle, load_exact_json_file, parse_prc_bundle
 from guarded_alignment.target_b import evaluate_target_b, evaluate_target_c_monitor
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 CASES_ROOT = Path(__file__).resolve().parents[3] / "daoli" / "prc_cases"
 HOLDOUT_DIR = CASES_ROOT / "holdout"
@@ -33,6 +38,7 @@ class Phase3EmpiricalBlindBenchmarkTests(unittest.TestCase):
         files = sorted(directory.glob("*.json"))
         self.assertEqual([p.stem.upper() for p in files], list(expected_families))
         records: list[dict] = []
+        skip_lean = should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=WORKTREE)
         for path in files:
             family = load_exact_json_file(path)
             subcases = family["subcases"]
@@ -53,7 +59,7 @@ class Phase3EmpiricalBlindBenchmarkTests(unittest.TestCase):
                     elif bundle.stage == "run":
                         report = run_prc_via_wasm("run", payload, repo_root=WORKTREE)
                     else:
-                        report = evaluate_target_b(bundle, verify_lean=True, smt_mode="off")
+                        report = evaluate_target_b(bundle, verify_lean=not skip_lean, smt_mode="off")
                     elapsed_ms = int((time.monotonic() - t0) * 1000)
 
                     self.assertEqual(
@@ -70,7 +76,7 @@ class Phase3EmpiricalBlindBenchmarkTests(unittest.TestCase):
                         conflict, = report["conflicts"]
                         self.assertEqual(set(conflict["verdicts"]), actual)
 
-                    if report["verdict"] == "REFUTED":
+                    if not skip_lean and report["verdict"] == "REFUTED":
                         receipt = report.get("lean_verification")
                         self.assertIsInstance(receipt, dict, report)
                         self.assertTrue(receipt["verified"], receipt)

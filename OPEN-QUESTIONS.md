@@ -46,7 +46,7 @@ Question: whether practical reasons have a warrant binding every possible mind, 
 
 Target: establish that the core’s common relations are indispensable across all wisdom under discussion, and thereby the foundational status of the whole core.
 
-**Next:** Complete the substantive necessity of the whole core for independently specified wisdom: align content, grounds, uptake and claimed activity, explain why the selected claims and relations preserve the same achievement, and compare faithful alternatives.
+**Next:** Full-core universal indispensability has been adjudicated and narrowed to Tier 1 cross-representation invariants versus Tier 2 coding choices and explicit exclusions in wisdom-root-necessity-and-rival-assessment under NEVER_CERTIFIED_BY_FINITE_LOGS; remaining work addresses independent cross-vendor CLI and human-philosopher blind evaluation on A01..A24 plus formal investigation of the 237 open dynamical links across 35 languages.
 
 `open` · [record](theories/becoming/results/records/wisdom-root.md) · [canonical source](_process/research/2026-10-05-generative-foundation-review/root-foundation/CORE-CONSTRAINT-AND-WISDOM.md)
 

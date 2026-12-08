@@ -1,4 +1,5 @@
 """Tests for tools/research/merge_train.py dropbox queue, conflict isolation, and auto-retry."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -34,6 +35,16 @@ class MergeTrainTests(unittest.TestCase):
 
     def tearDown(self) -> None:
         # Clean up any linked worktrees inside self.root before rmtree
+        wt_root = self.root / '.claude/worktrees'
+        if wt_root.is_dir():
+            for child in wt_root.iterdir():
+                subprocess.run(
+                    ['git', 'worktree', 'remove', '--force', str(child)],
+                    cwd=str(self.root),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
         shutil.rmtree(self.root, ignore_errors=True)
 
     def _make_branch(self, name: str, files: dict[str, str], msg: str) -> str:
@@ -482,6 +493,148 @@ class MergeTrainTests(unittest.TestCase):
         self.assertEqual(res['retries_used'], 1)
         self.assertIn('sources/README.md', res['hotspot_conflicts_resolved'])
         self.assertTrue((self.root / 'payload.txt').is_file())
+
+    def test_enqueue_preflight_advisory_and_strict_clean(self) -> None:
+        manifest = self.root / '_process/architecture/generated-manifest.json'
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        manifest.write_text(
+            json.dumps({'schema_version': 1, 'files': {'RESULTS.md': 'abc'}}),
+            encoding='utf-8',
+        )
+        catalog = self.root / 'papers/CATALOG.json'
+        catalog.parent.mkdir(parents=True, exist_ok=True)
+        catalog.write_text(
+            json.dumps({
+                'papers': [
+                    {'id': 'paper22', 'series_number': 22, 'directory': 'papers/old-paper'},
+                ]
+            }),
+            encoding='utf-8',
+        )
+        _git(self.root, 'add', '_process/architecture/generated-manifest.json', 'papers/CATALOG.json')
+        _git(self.root, 'commit', '-q', '-m', 'seed manifest and catalog')
+
+        self._make_branch(
+            'feat-dirty-paper',
+            {
+                'RESULTS.md': '# regenerated\n',
+                'papers/new-paper/paper.json': '{"title": "New"}\n',
+                'theories/topic.md': (
+                    'See [Paper 31](../../papers/new-paper/paper-en.md) and '
+                    '[Paper 22](../../papers/old-paper/paper-en.md).\n'
+                ),
+            },
+            'dirty rendered and hardcoded paper label',
+        )
+
+        strict_res = merge_train.enqueue('feat-dirty-paper', here=self.root, row='NP1', strict_clean=True)
+        self.assertFalse(strict_res['enqueued'])
+        self.assertEqual(strict_res['status'], 'preflight_failed')
+        self.assertEqual(merge_train.status(here=self.root)['pending_count'], 0)
+
+        res = merge_train.enqueue('feat-dirty-paper', here=self.root, row='NP1')
+        self.assertTrue(res['enqueued'])
+        pf = res['preflight']
+        self.assertFalse(pf['clean'])
+        self.assertEqual(pf['rendered_files_touched'], ['RESULTS.md'])
+        self.assertEqual(len(pf['new_paper_label_warnings']), 1)
+        self.assertEqual(pf['new_paper_label_warnings'][0]['slug'], 'new-paper')
+        self.assertEqual(pf['new_paper_label_warnings'][0]['file'], 'theories/topic.md')
+
+    def test_status_batch_analysis_detects_overlaps_and_order_collisions(self) -> None:
+        self._make_branch(
+            'feat-o1',
+            {
+                'shared_mod.py': 'x = 1\n',
+                '_process/board/rows/O1.md': '---\nitem: O1\norder: 350\n---\n| O1 |\n',
+            },
+            'o1',
+        )
+        self._make_branch(
+            'feat-o2',
+            {
+                'shared_mod.py': 'y = 2\n',
+                '_process/board/rows/O2.md': '---\nitem: O2\norder: 350\n---\n| O2 |\n',
+            },
+            'o2',
+        )
+        self._make_branch('feat-clean-3', {'isolated.py': 'z = 3\n'}, 'clean3')
+
+        main_before = _git(self.root, 'rev-parse', 'main')
+        merge_train.enqueue('feat-o1', here=self.root, row='O1')
+        merge_train.enqueue('feat-o2', here=self.root, row='O2')
+        merge_train.enqueue('feat-clean-3', here=self.root, row='C3')
+
+        st = merge_train.status(here=self.root)
+        self.assertEqual(_git(self.root, 'rev-parse', 'main'), main_before)
+        ba = st['batch_analysis']
+        self.assertEqual(ba['file_overlaps_count'], 1)
+        self.assertEqual(ba['file_overlaps'][0]['path'], 'shared_mod.py')
+        self.assertEqual(len(ba['file_overlaps'][0]['tickets']), 2)
+        self.assertEqual(len(ba['order_collisions']), 1)
+        self.assertEqual(ba['order_collisions'][0]['order'], 350)
+        self.assertEqual(len(ba['order_collisions'][0]['tickets']), 2)
+
+    def test_peers_lists_only_unmerged_active_branches(self) -> None:
+        _git(self.root, 'checkout', '-q', '-b', 'merged-done', 'main')
+        _git(self.root, 'checkout', '-q', 'main')
+
+        self._make_branch('feat-peer-a', {'tools/research/mod_a.py': 'a = 1\n'}, 'peer a')
+        self._make_branch('antigravity/hc-train-1', {'train_only.txt': 't\n'}, 'train branch')
+        merge_train.enqueue('feat-peer-a', here=self.root, row='PA')
+
+        res_default = merge_train.peers(here=self.root)
+        self.assertEqual(res_default['total_unmerged'], 1)
+        self.assertEqual(len(res_default['peers']), 1)
+        peer = res_default['peers'][0]
+        self.assertEqual(peer['branch'], 'feat-peer-a')
+        self.assertEqual(peer['ahead_of_base'], 1)
+        self.assertTrue(peer['in_pending_queue'])
+        self.assertIn('tools/research', peer['top_paths'])
+
+        res_with_trains = merge_train.peers(here=self.root, include_trains=True)
+        self.assertEqual(res_with_trains['total_unmerged'], 2)
+        self.assertEqual(
+            {p['branch'] for p in res_with_trains['peers']},
+            {'feat-peer-a', 'antigravity/hc-train-1'},
+        )
+
+    def test_hc1_active_guard_blocks_concurrent_run_and_allows_override(self) -> None:
+        hc1_wt = self.root / '.claude/worktrees/hc-train-1'
+        hc1_wt.parent.mkdir(parents=True, exist_ok=True)
+        _git(self.root, 'worktree', 'add', '-q', '-b', 'antigravity/hc-train-999-20261208', str(hc1_wt), 'main')
+        (hc1_wt / 'hc1_progress.txt').write_text('in progress\n', encoding='utf-8')
+        _git(hc1_wt, 'add', 'hc1_progress.txt')
+        _git(hc1_wt, 'commit', '-q', '-m', 'hc1 active commit')
+
+        self._make_branch('feat-normal', {'normal.txt': 'ok\n'}, 'normal payload')
+        main_before = _git(self.root, 'rev-parse', 'main')
+
+        st = merge_train.status(here=self.root)
+        self.assertEqual(len(st['hc1_active_trains']), 1)
+        self.assertEqual(st['hc1_active_trains'][0]['branch'], 'antigravity/hc-train-999-20261208')
+        self.assertEqual(st['hc1_active_trains'][0]['ahead_of_main'], 1)
+
+        blocked_code, blocked_res = merge_train.run_train(
+            ['feat-normal'],
+            here=self.root,
+            train_id='T-HC1-GUARD',
+            allow_headroom_override=True,
+        )
+        self.assertEqual(blocked_code, 2)
+        self.assertEqual(blocked_res['status'], 'hc1_active')
+        self.assertEqual(_git(self.root, 'rev-parse', 'main'), main_before)
+
+        ok_code, ok_res = merge_train.run_train(
+            ['feat-normal'],
+            here=self.root,
+            train_id='T-HC1-OVERRIDE',
+            allow_headroom_override=True,
+            ignore_hc1_active=True,
+        )
+        self.assertEqual(ok_code, 0, ok_res)
+        self.assertEqual(ok_res['status'], 'landed')
+        self.assertTrue((self.root / 'normal.txt').is_file())
 
 
 if __name__ == '__main__':

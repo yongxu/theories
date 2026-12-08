@@ -97,6 +97,7 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
                         target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
                         scope="Unreceipted non-private deriving Repr fixture", caller_file=Path(__file__),
                         mathlib=False, allowed_axioms=mc.STANDARD_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                        argv=[],
                     )
 
             clean_dep_src = "theorem depPub : True := trivial\n"
@@ -111,6 +112,7 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
                     target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
                     scope="Unreceipted non-private dependency fixture", caller_file=Path(__file__),
                     mathlib=False, allowed_axioms=mc.ZERO_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                    argv=[],
                 )
             receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
             self.assertEqual(receipt["status"], "passed")
@@ -143,6 +145,7 @@ class Wave4CheckersRegressionTest(unittest.TestCase):
                     target="TargetMod", here=root, receipt_path=receipt_path, retained_dir=root / "runs",
                     scope="Unreceipted private declaration fixture", caller_file=Path(__file__),
                     mathlib=False, allowed_axioms=mc.ZERO_AXIOMS, allow_unreceipted_deps=True, strict_env_audit=False,
+                    argv=[],
                 )
 
             receipt = json.loads(receipt_path.read_text(encoding="utf-8"))

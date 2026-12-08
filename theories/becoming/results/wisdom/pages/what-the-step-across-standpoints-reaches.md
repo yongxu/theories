@@ -29,8 +29,9 @@ An independent line counts sayings that come from one another (translation, comm
 
 #### roman/epicurean
 
-- *the original text is owed*  
-  Lucretius, De rerum natura, III.830–831, 1st century BCE; text owed; saying `s-roman-lucretius-death`, independent line s-greek-epicurus-death
+- <span lang="lat">Nil igitur mors est ad nos neque pertinet hilum,
+quandoquidem natura animi mortalis habetur.</span>  
+  Lucretius, De rerum natura, III.830–831, 1st century BCE; stored, verbatim through `html` at `ws-even`; saying `s-roman-lucretius-death`, independent line s-greek-epicurus-death
   - rendering (eng, William Ellery Leonard): <span lang="eng">nor concerns us in the least</span>
   - **divergence**: De rerum natura III.830–831, Lucretius denies that death concerns us and gives the mortality of mind as his reason. — The saying denies that one's own ending concerns oneself, grounded in the mind's mortality. In the record a standpoint's presupposition about its own continuation is a hypothesis; denying it is denying a premise, which is divergence. The record adds what follows where it is held: exactly the centers' continuation has significance from every standpoint. Lucretius' ground, that nothing remains to feel after death, is about experience, which no law defines. Version 7 re-read r-ur3-07: The record takes each living standpoint’s concern for its own continuation as a hypothesis, which neither establishes a concern experienced after death nor refutes Lucretius’ conclusion from the mind’s mortality. (read by UR-L07 (Claude Opus))
   - not read by a second reader

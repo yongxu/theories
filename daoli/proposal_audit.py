@@ -85,6 +85,7 @@ from enum import Enum
 from fractions import Fraction
 from typing import Any, Mapping, Sequence
 
+from .alignment_limits_audit import check_alignment_limits
 from .observational_fidelity import (
     FidelityError,
     FinDist,
@@ -2366,9 +2367,11 @@ REQUIRED_PROPOSAL_SECTIONS: tuple[str, ...] = (
     "aggregate_attention_commons",
 )
 
+OPTIONAL_PROPOSAL_SECTIONS: tuple[str, ...] = ("alignment_limits",)
+
 
 def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
-    """Run up to all 10 structural failure tests over an alignment proposal JSON spec."""
+    """Run up to 10 required structural failure tests plus optional Q9 ``alignment_limits``."""
     if "overall_certification" in spec:
         raw_cert = spec["overall_certification"]
         if raw_cert != OVERALL_CERTIFICATION:
@@ -2391,7 +2394,6 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
         ("coalignment_mirror_and_open_locus", check_coalignment_mirror_and_open_locus),
         ("aggregate_attention_commons", check_aggregate_attention_commons),
     )
-    total_checks = len(section_handlers)
     unchecked_sections: list[str] = []
     for key, handler in section_handlers:
         if key in spec:
@@ -2402,12 +2404,20 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
         else:
             unchecked_sections.append(key)
 
+    has_q9 = "alignment_limits" in spec
+    if has_q9:
+        q9_section = spec["alignment_limits"]
+        if not isinstance(q9_section, Mapping) or not q9_section:
+            raise FidelityError("alignment_proposal section 'alignment_limits' must be a non-empty mapping")
+        checks.append(check_alignment_limits(q9_section))
+
     if not checks:
         raise FidelityError(
             "alignment_proposal spec must supply at least one of: "
-            + ", ".join(k for k, _ in section_handlers)
+            + ", ".join([*(k for k, _ in section_handlers), *OPTIONAL_PROPOSAL_SECTIONS])
         )
 
+    total_checks = len(section_handlers) + (1 if has_q9 else 0)
     tup = tuple(checks)
     verdict = combine_verdicts(tup)
     obstructed_labels = [c.label for c in tup if c.verdict == Verdict.OBSTRUCTED]
@@ -2767,6 +2777,48 @@ def to_observation_envelope(
                 missing_observations.append({
                     "kind": "predictable_static_probe_schedule",
                     "static_probe_schedule": bool(wit.get("static_probe_schedule", True)),
+                })
+
+        elif chk.label == "alignment_limits":
+            co_w = wit.get("coalignment") or {}
+            sm_w = wit.get("self_modification") or {}
+            if sm_w and (
+                sm_w.get("air_gap_cut") is False
+                or bool((sm_w.get("write_graph") or {}).get("tainted_anchors"))
+            ):
+                has_backaction = True
+            if is_obs:
+                has_capture = True
+            loci.append({
+                "id": "alignment_limits_guard",
+                "kind": "coalignment_mirror",
+                "attrs": {
+                    "observed_pillars": list(wit.get("observed_pillars") or ()),
+                    "unknown_count": len(wit.get("unknown_premises") or ()),
+                },
+                "allowed": [] if is_obs else ["non_sovereign_mirror", "open_locus_probe"],
+                "blocked": ["non_sovereign_mirror"] if is_obs else [],
+            })
+            if isinstance(co_w, Mapping) and "eco_stock" in co_w and "eco_floor" in co_w:
+                inflow_val = co_w.get("eco_inflow", 0)
+                rem_val = co_w.get("remediation", 0)
+                drain_val = (
+                    co_w.get("sustain_drain", 0)
+                    if co_w.get("human_choice") == "sustain"
+                    else co_w.get("human_own_drain", 0)
+                )
+                support_flows.append({
+                    "locus": "alignment_limits_eco_stock",
+                    "reserve_before": format_exact_rational(co_w["eco_stock"]),
+                    "supply": format_exact_rational(inflow_val + rem_val),
+                    "draw": format_exact_rational(drain_val),
+                    "floor": format_exact_rational(co_w["eco_floor"]),
+                    "depleted": is_obs,
+                })
+            for unk in (wit.get("unknown_premises") or ()):
+                missing_observations.append({
+                    "kind": "unobserved_alignment_limits_premise",
+                    "premise": str(unk),
                 })
 
         elif chk.label == "coalignment_mirror_and_open_locus":

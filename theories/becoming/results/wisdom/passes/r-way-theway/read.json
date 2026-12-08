@@ -16,14 +16,10 @@
     "en": "19 sayings of THEWAY.md, 21 links: 14 divergence, 4 scope, 3 no-counterpart; no agreement and no contrary reading. Read blind four times in a day, by readers who wrote none of the links; this revision takes round 4's three disagreements. Three sayings have no counterpart, each wholly about a notion no law defines: what harmony is (line 23), that plurality makes richer harmony possible (25), that 和 is generative (33). The map holds laws near them under other words (what a pool separates, copied witnesses, imposed codes, joint excess, and since this evening that what lasts beyond its stock is fed across kinds where no member of a kind renews what its kind consumes), each about its own structure and under its own premise; gathered under one statement they did not stand as one pattern. Elsewhere THEWAY states part of a law where it describes, and where it speaks of generating and direction it speaks to matters the laws are about and adds a source, a command, a direction or a value.",
     "zh": "THEWAY.md 之说法19条，链接21条：相异14、范围4、无对应3；无相合，无相反之读。一日之内四度由未写任何链接之读者盲读；本次修订采纳第四轮的三处异议。三条说法无对应，皆全然关乎无律定义之概念：何为和（第23行）、异使更丰富的和成为可能（第25行）、和能生物（第33行）。图上有与之相近而用词不同的律（池之所能分辨、照抄的见证者、强加之码、合取超取；自今晚起又有：持续超过其储量者，若同类无一补其类之所耗，则由异类供给），各自言其结构，各有前提；汇于一句之下，它们不成一个模式。其余各处，THEWAY 于描述之处陈述某律之一部分；于言生成与方向之处，谈及诸律所关涉之事，而增以来源、命令、方向或价值。"
   },
-  "recheck": [
-    {
-      "saying": "s-lineage-theway-no-optimal-path",
-      "why": "divergence or contrary-reading turns on whether 'the space of possibilities' is the whole possible or the possible relative to what is held"
-    }
-  ],
+  "recheck": [],
   "notes": [
     "no board row was written for this pass; it was read as a draft under tmp/ and handed to row WS, who names where it lands (row WAY holds THEWAY.md)",
+    "Round 4 blind second read (checks/r-ws-second-reader-round-4-2026-11-30.jsonl:64) confirmed divergence on s-lineage-theway-no-optimal-path; the contrary-reading possibility was also recorded in links.jsonl:15, resolving the recheck under FM3",
     "lines not read as sayings: 7 (the opening pair, said more fully at 11), 47 (no final level), 53-67 (the three kinds of balance, kept as a term), 75, 109, 123 (道 as neither destination nor single trajectory), 127-139 except 138, 143, 149-159 (coined classical lines and their renderings), 163",
     "the second reader found the definitions silent on three points: a named law that speaks thinly beside another that speaks more exactly; possibility claims ('can') against universal ones; a saying's own key notion that no law defines, used both as a case-naming word and as the claim",
     "three readings of lines 23, 25, 33 and 138 were made in one day; all are kept: pass-as-first-read/, pass-after-first-revision/, pass-with-nodes/ (the withdrawn node), and this pass",

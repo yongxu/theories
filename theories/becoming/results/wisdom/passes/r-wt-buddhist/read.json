@@ -12,7 +12,6 @@
     "an open stored edition of Shinran, 尊号真像銘文 (Notes on the Inscriptions) (licence not stated by www.j-soken.net; to be confirmed, or an open edition found)",
     "an open stored edition of Chan saying attributed to an old Buddha, quoted by Dōgen in Shōbōgenzō (licence not stated by www.sets.ne.jp; to be confirmed, or an open edition found)",
     "an open stored edition of Chinul, 修心訣 (Secrets on Cultivating the Mind) (licence not stated by 21dzk.l.u-tokyo.ac.jp; to be confirmed, or an open edition found)",
-    "an open stored edition of Shinran, 正信偈 (Shōshinge), quoted in his 尊号真像銘文 (licence not stated by www.j-soken.net; to be confirmed, or an open edition found)",
     "an open stored edition of Wŏnhyo, 十門和諍論 (Ten Approaches to the Harmonization of Doctrinal Disput (licence not stated by www.buddhasutra.net; to be confirmed, or an open edition found)",
     "an open stored edition of Dharmakīrti, Nyāyabindu (GRETIL older file: \"terms of usage as for source file\", so unclear; a Wikisource or SARIT )",
     "an open stored edition of Dignāga, Pramāṇasamuccaya (licence not stated by www.jstor.org; to be confirmed, or an open edition found)",
@@ -21,14 +20,16 @@
     "an open stored edition of Vasubandhu, Triṃśikā (GRETIL older file: \"terms of usage as for source file\", so unclear; a Wikisource or SARIT )"
   ],
   "summary": {
-    "en": "73 sayings in 5 languages and 1 system roots (32 stored, 41 cited, 0 recalled; 0 withheld for copyright), 41 links (9 agreement, 12 scope, 12 divergence, 5 contrary, 3 with no counterpart), 35 terms.",
-    "zh": "佛教（已存汉文本之外）：说法73条，5种语言、1个体系根（存档32、引据41、凭记忆0；因版权未录原文0）；链接41条（相合9、定域12、相分12、反读5、无对应3）；术语35条。"
+    "en": "73 sayings in 5 languages and 1 system roots (33 stored, 40 cited, 0 recalled; 0 withheld for copyright), 41 links (9 agreement, 12 scope, 12 divergence, 5 contrary, 3 with no counterpart), 35 terms.",
+    "zh": "佛教（已存汉文本之外）：说法73条，5种语言、1个体系根（存档33、引据40、凭记忆0；因版权未录原文0）；链接41条（相合9、定域12、相分12、反读5、无对应3）；术语35条。"
   },
   "recheck": [
-    "s-buddhist-shinran-gift-of-entrusting",
-    "s-buddhist-shinran-vow-verse"
+    "s-buddhist-shinran-gift-of-entrusting"
   ],
   "register": "translation",
   "non_canonical": true,
-  "target_ref": "theories/becoming/results/records"
+  "target_ref": "theories/becoming/results/records",
+  "notes": [
+    "Wave 3 (2026-12-08): stored ja.wikisource.org 正信偈 (revid 177970) verifying s-buddhist-shinran-vow-verse verbatim; s-buddhist-shinran-gift-of-entrusting remains in recheck because no Tier-A open edition of 尊号真像銘文 was available (absent on ja.wikisource.org and NDL OpenSearch timed out)."
+  ]
 }

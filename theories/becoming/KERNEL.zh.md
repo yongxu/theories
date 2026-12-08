@@ -73,5 +73,5 @@
 - **完整索引与历史归档**：
   - 经纬活镜（一动四柱 × 139 活跃扩展域实扫工具箱）：**[LIVING-LENSES.zh.md](LIVING-LENSES.zh.md)**
   - 全量 `Becoming.*` 逻辑分层、扇入榜与待折叠清单：**[KERNEL-INDEX.md](results/KERNEL-INDEX.md)**
-  - 三层分级 820 条结果登记：**[RESULTS.md](../../RESULTS.md)** · 理论关联图：**[THEORY-GRAPH.zh.md](results/THEORY-GRAPH.zh.md)**
+  - 三层分级 824 条结果登记：**[RESULTS.md](../../RESULTS.md)** · 理论关联图：**[THEORY-GRAPH.zh.md](results/THEORY-GRAPH.zh.md)**
   - 2026 年 12 月 7 日瘦身前全文完整归档：**[history/KERNEL-2026-12-07.zh.md](history/KERNEL-2026-12-07.zh.md)**
