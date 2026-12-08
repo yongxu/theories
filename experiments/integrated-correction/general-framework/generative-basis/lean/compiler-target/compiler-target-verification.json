@@ -4,8 +4,8 @@
   "bridge_module": "CompilerTarget",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T030535.442330Z",
-  "verified_utc": "2026-12-08T03:05:35Z",
+  "utc": "20261208T042321.073869Z",
+  "verified_utc": "2026-12-08T04:23:21Z",
   "status": "passed",
   "tampers_checked": true,
   "tamper_count": 4,
@@ -24,7 +24,7 @@
     "CompilerTarget.Way": "8a7bcdfe695967f6e883d2b6320f9aaaf0042ebbf670f504031e5f6364dbd73b",
     "CompilerTarget.Periphery": "4dc20d65c843d50380a00648a5fe8e2ecfae84511e497be0b0987d10e5d7297a",
     "DaoliDSL.Notation": "c92454e4f7cda3a536dd0c375280e7426c640f91031b1cc5e334c3f265392563",
-    "DaoliDSL.Glyphs": "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8",
+    "DaoliDSL.Glyphs": "e9c9225034c9046d001eb126ddd399e032a944d17fb17125c4179b2039d30097",
     "DaoliDSL.Object": "ca58e278e107bd6f6134f4e5f62df9630a4e223aa31d02e8f85cfde39a9eca00",
     "DaoliDSL": "8686f5d07fbf707c7a0629dddc6e137af0b2e9043f4d1e722d6fd08dcef8c619"
   },
@@ -12170,8 +12170,8 @@
         "Init",
         "Init"
       ],
-      "source_sha256": "1e79abd35d6abe1425691645ee679086aa23a37ff6e64bf56c487cf59c7ce9c8",
-      "olean_sha256": "1699ebe4d0811c44a569b1c8e6773e489d689c18f59f77a5e6eeb4c0a11e9b10"
+      "source_sha256": "e9c9225034c9046d001eb126ddd399e032a944d17fb17125c4179b2039d30097",
+      "olean_sha256": "19910f20ddbdccdeb4b1373fd6fc79b8f219564ae2f7a8db2c712db59529f206"
     },
     "DaoliDSL.Object": {
       "closure": [
