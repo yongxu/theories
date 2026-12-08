@@ -4523,7 +4523,27 @@ def discover_spine_graph(index, lean_root=None):
         "becoming_imports": becoming_imports,
         "tamper_tests": discover_tamper_tests(tamper_dir),
         "static_core_matches_dynamic": set(core) == set(CORE),
+        "arch_mismatches": check_architecture_consistency(kernel, core, full_closure, arch),
     }
+
+
+def check_architecture_consistency(kernel, core, full_closure, arch):
+    """Verify optional count and kernel fields in `lean-architecture.json` against the live spine graph."""
+    mismatches = []
+    layers = arch.get("layers") if isinstance(arch, dict) else None
+    l0 = layers.get("L0-kernel") if isinstance(layers, dict) else None
+    l1 = layers.get("L1-discrete") if isinstance(layers, dict) else None
+    arch_kernel = arch.get("kernel_modules") if isinstance(arch, dict) else None
+    if isinstance(arch_kernel, list) and set(arch_kernel) != set(kernel):
+        mismatches.append(f"kernel_modules mismatch: arch={len(arch_kernel)} vs discovered={len(kernel)}")
+    if isinstance(l0, dict) and l0.get("module_count") is not None and l0.get("module_count") != len(kernel):
+        mismatches.append(f"L0-kernel module_count={l0.get('module_count')} != {len(kernel)}")
+    if isinstance(l1, dict):
+        if l1.get("closure_count") is not None and l1.get("closure_count") != len(full_closure):
+            mismatches.append(f"L1-discrete closure_count={l1.get('closure_count')} != {len(full_closure)}")
+        if l1.get("core_count") is not None and l1.get("core_count") != len(core):
+            mismatches.append(f"L1-discrete core_count={l1.get('core_count')} != {len(core)}")
+    return mismatches
 
 
 def run_tamper_tests(tamper_files):
@@ -5439,6 +5459,8 @@ def main(argv=None):
             "superseded_count": len(SUPERSEDED),
             "tamper_suites": [str(p.relative_to(LEAN_ROOT)) for p in graph["tamper_tests"]],
             "static_core_matches_dynamic": graph["static_core_matches_dynamic"],
+            "arch_consistent": not graph["arch_mismatches"],
+            "arch_mismatches": graph["arch_mismatches"],
         }, indent=2))
         return 0
 
@@ -5482,6 +5504,7 @@ def main(argv=None):
     steps = receipt["lean_steps"] = {"cache": str(CACHE), "fresh": FRESH, "ran": [], "reused": {}, "keys": {},
                                      "seconds": {}}
     try:
+        _require(not graph["arch_mismatches"], ("lean-architecture.json mismatch", graph["arch_mismatches"]))
         kernel_closure = closure(index, kernel)
         _require(sorted(kernel_closure) == sorted(kernel), ("L0 kernel imports outside KERNEL", kernel_closure))
         _require(sorted(core_closure) == sorted(pure), ("core imports outside the core", core_closure))

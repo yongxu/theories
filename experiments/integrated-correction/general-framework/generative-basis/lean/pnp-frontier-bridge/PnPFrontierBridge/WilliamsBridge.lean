@@ -28,6 +28,18 @@ architecture and its explicit open gaps (`GAP_1_GENERAL_CAPP`, `GAP_2_NEXP_TO_NP
 4. **Honesty Non-Entailment (`GAP_2_NEXP_TO_NP`):**
    - `nexp_lower_bound_never_entails_np_lower_bound`: routed via `Becoming.Kernel.Modal.ParamIndep`,
      confirming that `NEXP ⊄ C` (e.g., `NEXP ⊄ ACC^0`) alone never entails `NP ⊄ P/poly`.
+
+**Boundary & Scope Note (Bundled-Assumption / Toy Encodings):**
+`ClockedNondetSystem`, `CircuitClass`, `HasFastCAPP`, `HasEasyWitness`, and `HasSuccinctCookLevin`
+are abstract bundled-assumption interfaces over `Nat → Nat → Bool` rather than full Turing-machine
+or circuit-complexity semantics. In particular:
+- `HasFastCAPP` only asks for `distinguish c x = C.eval c x` plus `T_fast n < 2 ^ n` (a pointwise
+  evaluation wrapper, not general acceptance-probability estimation of an arbitrary circuit), and
+  `affineCircuitClass_hasFastCAPP` is a toy `Nat.beq` witness (`affine_parity_capp_count` separately
+  proves the concrete `GF(2)` parity `#SAT` formula).
+- `williams_algo_to_lb_contradiction` and `williams_dichotomy_of_fast_capp` are modus ponens
+  wiring lemmas over the bundled hypotheses `(hHier, hCAPP, hEW, hCL)`; proving those hypotheses for
+  actual complexity classes remains open.
 -/
 
 namespace PnPFrontierBridge.WilliamsBridge
@@ -90,8 +102,10 @@ structure CircuitClass where
 def NEXPSubset (sys : ClockedNondetSystem) (C : CircuitClass) (T_exp : Nat → Nat) : Prop :=
   ∀ L : Language, InNTIME sys T_exp L → ∃ c : Nat, ∀ x : Nat, L x = true ↔ C.eval c x = true
 
-/-- Deterministic faster-than-brute-force CAPP algorithm solving acceptance estimation for `C`
-inside deterministic clock budget `T_fast` (`T_fast n < 2 ^ n` beyond threshold `n₀`). -/
+/-- Bundled abstract fast-CAPP interface for `C` inside clock budget `T_fast` (`T_fast n < 2 ^ n`
+beyond `n₀`). Note: `soundForClass` only requires `distinguish c x = C.eval c x` on `Nat` codes
+(pointwise evaluation, not general acceptance-probability gap estimation or actual circuit
+simulation), and `HasFastCAPP` does not verify that `distinguish` is computable in time `T_fast`. -/
 structure HasFastCAPP (C : CircuitClass) (T_fast : Nat → Nat) where
   distinguish : Nat → Nat → Bool
   budgetBelowBruteForce : ∃ n₀ : Nat, ∀ n : Nat, n₀ ≤ n → T_fast n < 2 ^ n
@@ -126,8 +140,10 @@ def HasSuccinctCookLevin (sys : ClockedNondetSystem) (C : CircuitClass)
       InNTIME sys T_sim L
 
 /-- **Headline Stage-2 Theorem (`williams_algo_to_lb_contradiction`):**
-Any circuit class `C` supporting `HasFastCAPP`, `HasEasyWitness`, and `HasSuccinctCookLevin`
-relative to an `NTimeHierarchyHyp` separation cannot contain `NTIME(T_exp)` (`NEXP ⊄ C`). -/
+Modus ponens over the bundled hypotheses `(hHier, hCAPP, hEW, hCL)`: assuming all four abstract
+interfaces hold for `(sys, C, T_sim, T_exp, T_fast)`, `NEXPSubset sys C T_exp` is impossible.
+This verifies the logical implication from Williams' three pillars without proving `hHier`,
+`hCAPP`, `hEW`, or `hCL` for real complexity classes. -/
 theorem williams_algo_to_lb_contradiction
     {sys : ClockedNondetSystem} {C : CircuitClass}
     {T_sim T_exp T_fast : Nat → Nat}
@@ -368,7 +384,9 @@ theorem affine_parity_capp_count : ∀ (mask : List Bool) (bias : Bool),
       rw [hSub]
       exact hcancel
 
-/-- Concrete `CircuitClass` + `HasFastCAPP` witness instantiated by parity distinguisher `n + 1 < 2 ^ n`. -/
+/-- Toy `CircuitClass` (`eval := Nat.beq`) used to instantiate `HasFastCAPP` non-vacuously below
+(`affineCircuitClass_hasFastCAPP`); distinct from the concrete `GF(2)` parity `#SAT` theorem
+`affine_parity_capp_count` above. -/
 def affineCircuitClass : CircuitClass :=
   { eval := fun c x => Nat.beq c x, cSize := fun c => bitSize c }
 

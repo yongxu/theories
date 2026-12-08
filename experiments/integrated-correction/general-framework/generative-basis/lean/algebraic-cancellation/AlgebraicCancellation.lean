@@ -3,7 +3,15 @@ import AlgebraicCancellation.SignImpossibilityAndLowerBounds
 import AlgebraicCancellation.BosonSamplingPermanent
 import AlgebraicCancellation.AlgebraicBooleanFirewall
 
-/-! Finite benchmark observations and the unbounded quantifiers in polynomial size. -/
+/-! Finite benchmark observations and the unbounded quantifiers in polynomial size.
+
+**Boundary & Scope Note (Toy / Abstract Benchmark Encoding):**
+`PolynomialSize`, `benchmarkPrefix`, and `AlgebraicBenchmark` encode abstract gate-count
+profiles `ℕ → ℕ` and an abstract set `witnessed : Set Family`; linking them to actual
+Valiant `VP` vs `VNP` circuit-size minima is external to this module. In particular,
+`finite_benchmark_prefix_cannot_certify_vp_ne_vnp` instantiates `Unit` with `witnessed := Set.univ`
+so that `w.vp = w.vnp ↔ PolynomialSize s`, establishing a finite-prefix firewall on that toy
+model rather than proving or refuting Valiant's `VP ≠ VNP`. -/
 namespace AlgebraicCancellation
 
 /-- In the benchmark model a profile records the required number of arithmetic gates by
@@ -47,8 +55,9 @@ theorem finite_prefix_cannot_classify_superpolynomial_size (t : ℕ) (sample : F
   exact fun ⟨complete, sound⟩ => imposs
     ⟨fun x => complete x.val x.property, fun x => sound x.val x.property⟩
 
-/-- The model supplies exact minimum circuit sizes and labels of families admitted by
-nondeterministic witnesses. Deterministic polynomial-size families are admitted directly. -/
+/-- Toy/abstract benchmark wrapper pairing gate-size profiles `minimumSize : Family → ℕ → ℕ`
+with an arbitrary set `witnessed : Set Family`. Calling its subsets `vp` and `vnp` is a
+formal label only; nothing in this structure enforces Valiant's `VP`/`VNP` circuit semantics. -/
 structure AlgebraicBenchmark (Family : Type*) where
   minimumSize : Family → ℕ → ℕ
   witnessed : Set Family
@@ -59,8 +68,11 @@ def AlgebraicBenchmark.vp {Family : Type*} (w : AlgebraicBenchmark Family) : Set
 def AlgebraicBenchmark.vnp {Family : Type*} (w : AlgebraicBenchmark Family) : Set Family :=
   w.vp ∪ w.witnessed
 
-/-- In the one-family benchmark, equality of the two defined sets can differ between
-extensions of any finite size prefix. The profiles range over arbitrary natural sequences. -/
+/-- In the one-family (`Unit`) benchmark, choosing `model s := ⟨fun _ => s, Set.univ⟩` sets
+`witnessed := Set.univ`, forcing `w.vp = w.vnp ↔ PolynomialSize s` and reducing the claim
+to `finite_prefix_cannot_classify_superpolynomial_size`. Thus this is a finite-prefix firewall
+over a toy `Unit` carrier with `witnessed := Set.univ`, not a certificate or separation for
+actual algebraic complexity classes. -/
 theorem finite_benchmark_prefix_cannot_certify_vp_ne_vnp (t : ℕ) (sample : Fin t → ℕ)
     (cert : (Fin t → ℕ) → Prop) :
     ¬ ((∀ w : AlgebraicBenchmark Unit, benchmarkPrefix t (w.minimumSize ()) = sample →

@@ -17,10 +17,10 @@
     "type": 10
   },
   "frozen": {
-    "branch": "antigravity/lr2-math-frontiers-20261205",
+    "branch": "swarm-lean-chapters-slimmer-242731d5",
     "diff_merge_base": [],
-    "head": "6949e2e431d7a25e0adde65f0056cda3a36bfbac",
-    "main": "1e76271063e3e089eddf03992ad1cfedb4fd45ee",
+    "head": "ff2d94b6eb8062033e48e06b5ec0d033734323e6",
+    "main": "ff2d94b6eb8062033e48e06b5ec0d033734323e6",
     "paths": [
       "becoming/GenerativeCore.lean"
     ],
@@ -198,7 +198,7 @@
       },
       "other_constants_count": 22,
       "other_constants_sha256": "8329e8242cec3ec2e970f88dd8b426499e0fc2708f18b96bbbd17410fa5485a1",
-      "sha256": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
+      "sha256": "b0a3706f720246d92b705acffb8e8dca7e644fbbe47bf1d339bc747e20bb300a",
       "union_axioms": [
         "Classical.choice",
         "Quot.sound",
@@ -3150,7 +3150,7 @@
     "AlgebraicCancellation.SignImpossibilityAndLowerBounds": "algebraic-cancellation/AlgebraicCancellation/SignImpossibilityAndLowerBounds.lean"
   },
   "source_sha256": {
-    "AlgebraicCancellation": "36efa8e2445239c85893c091e66a6c5fe7cccb7cbb58f786e1583dde3109e455",
+    "AlgebraicCancellation": "b0a3706f720246d92b705acffb8e8dca7e644fbbe47bf1d339bc747e20bb300a",
     "AlgebraicCancellation.AlgebraicBooleanFirewall": "a41560c93e67c5abd3210e97f566bbad029a9824575c7666efd3f484125ca4d4",
     "AlgebraicCancellation.ArithmeticCircuits": "1cc433c39eec326861c190ab6c55ce07eaa8cd59f620e1348a1916a97d03e1dd",
     "AlgebraicCancellation.BosonSamplingPermanent": "ec776b7fce61e495708fb17292c567bf56651704c6267f98ace1377ba24d032f",
@@ -3183,5 +3183,5 @@
     "unused_variable_warning": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261205T001406Z"
+  "utc": "20261208T074634Z"
 }

@@ -485,7 +485,7 @@ def on_thread(p, thread):
     return p.get('on_thread', p.get('id') in thread)
 
 
-def title_rows(placed, lang, thread, most=12, budget=2000000):
+def title_rows(placed, lang, thread, most=16, budget=2000000):
     """Rows for the major points' titles, so that no leader crosses a title (RW's re-score: leader lines crossed the
     titles). Each title hangs right of its point, left of it or centred; in one row titles do not overlap, and a title
     in a lower row does not stand over a higher title's point, whose leader rises past it. A search, left to right,
