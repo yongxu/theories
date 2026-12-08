@@ -9,83 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 6](../lean-declarations/becoming-periphery-part-6.md) · [part 8](../lean-declarations/becoming-periphery-part-8.md)
 
-## Becoming active periphery, part 7 of 9
-
-<a id="module-c8e9eb461820"></a>
-
-<details>
-<summary>ScaleCondensationTheory.lean — 57 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean`
-
-Imports: `OpenOntology.Core`, `Becoming.Laws`, `Becoming.ProjectedLaws`, `Becoming.Refinement`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [OpenOntology.ScaleCondensation.boolEquiv_is_grammar_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L69) | 69 |
-| [OpenOntology.ScaleCondensation.find_congr](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L73) | 73 |
-| [OpenOntology.ScaleCondensation.canonRep_spec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L87) | 87 |
-| [OpenOntology.ScaleCondensation.canonRep_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L102) | 102 |
-| [OpenOntology.ScaleCondensation.canonRep_idem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L122) | 122 |
-| [OpenOntology.ScaleCondensation.MacroBlock.ext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L134) | 134 |
-| [OpenOntology.ScaleCondensation.condense_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L154) | 154 |
-| [OpenOntology.ScaleCondensation.condense_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L160) | 160 |
-| [OpenOntology.ScaleCondensation.condense_rep_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L165) | 165 |
-| [OpenOntology.ScaleCondensation.sectionAt_condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L176) | 176 |
-| [OpenOntology.ScaleCondensation.sectionAt_equiv_rep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L184) | 184 |
-| [OpenOntology.ScaleCondensation.condense_sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L196) | 196 |
-| [OpenOntology.ScaleCondensation.hasEquiv_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L207) | 207 |
-| [OpenOntology.ScaleCondensation.macroBlockCount_le_dom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L228) | 228 |
-| [OpenOntology.ScaleCondensation.macroBlockCount_lt_of_merged](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L243) | 243 |
-| [OpenOntology.ScaleCondensation.endogenousPartition_obs_eq_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L287) | 287 |
-| [OpenOntology.ScaleCondensation.contextEq_core_is_coarsest_lumpable_class](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L331) | 331 |
-| [OpenOntology.ScaleCondensation.microSignatureEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L348) | 348 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L383) | 383 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_implies_signature](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L405) | 405 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_stabilized_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L428) | 428 |
-| [OpenOntology.ScaleCondensation.condense_commutes_macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L459) | 459 |
-| [OpenOntology.ScaleCondensation.condense_trace_commutes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L475) | 475 |
-| [OpenOntology.ScaleCondensation.macro_det_kernel_iff_micro_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L486) | 486 |
-| [OpenOntology.ScaleCondensation.condensedProcess_trace_of_micro](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L518) | 518 |
-| [OpenOntology.ScaleCondensation.condensedProcess_trace_lift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L528) | 528 |
-| [OpenOntology.ScaleCondensation.condensedProcess_trace_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L548) | 548 |
-| [OpenOntology.ScaleCondensation.condensedProcess_kernel_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L559) | 559 |
-| [OpenOntology.ScaleCondensation.condensation_uniform_fiber_headroom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L678) | 678 |
-| [OpenOntology.ScaleCondensation.condensation_preserves_anchor_and_kernel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L696) | 696 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_refining](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L738) | 738 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_decided](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L747) | 747 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_stabilizes_within](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L760) | 760 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L780) | 780 |
-| [OpenOntology.ScaleCondensation.behavRefineEq_exists_congruent_nonempty](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L800) | 800 |
-
-Definitions and types:
-
-- `structure` [OpenOntology.ScaleCondensation.BoolEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L60) (L60)
-- `def` [OpenOntology.ScaleCondensation.relOfBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L66) (L66)
-- `def` [OpenOntology.ScaleCondensation.canonRep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L82) (L82)
-- `structure` [OpenOntology.ScaleCondensation.MacroBlock](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L129) (L129)
-- `def` [OpenOntology.ScaleCondensation.condenseOn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L145) (L145)
-- `def` [OpenOntology.ScaleCondensation.condense](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L150) (L150)
-- `def` [OpenOntology.ScaleCondensation.sectionAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L172) (L172)
-- `def` [OpenOntology.ScaleCondensation.hasEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L203) (L203)
-- `def` [OpenOntology.ScaleCondensation.dedupByEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L220) (L220)
-- `def` [OpenOntology.ScaleCondensation.macroBlockCount](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L225) (L225)
-- `def` [OpenOntology.ScaleCondensation.firstMatchIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L278) (L278)
-- `def` [OpenOntology.ScaleCondensation.endogenousPartition](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L283) (L283)
-- `def` [OpenOntology.ScaleCondensation.microSignatureEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L343) (L343)
-- `def` [OpenOntology.ScaleCondensation.behavRefineEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L375) (L375)
-- `def` [OpenOntology.ScaleCondensation.MicroCongruent](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L420) (L420)
-- `def` [OpenOntology.ScaleCondensation.macroNext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L452) (L452)
-- `def` [OpenOntology.ScaleCondensation.MicroConstant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L507) (L507)
-- `def` [OpenOntology.ScaleCondensation.condensedProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L511) (L511)
-- `def` [OpenOntology.ScaleCondensation.condensedStage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L578) (L578)
-- `def` [OpenOntology.ScaleCondensation.condensationPullback](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L597) (L597)
-- `def` [OpenOntology.ScaleCondensation.condensationPullbackAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L607) (L607)
-- `def` [OpenOntology.ScaleCondensation.condensationHandoff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/open-ontology/OpenOntology/ScaleCondensationTheory.lean#L623) (L623)
-
-</details>
+## Becoming active periphery, part 7 of 10
 
 <a id="module-9e5e6cf6186d"></a>
 
@@ -5047,6 +4971,104 @@ Definitions and types:
 - `structure` [QuantumOnticFoundations.UnitaryDynamicsContext](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L482) (L482)
 - `def` [QuantumOnticFoundations.PureUnitaryStructureLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L490) (L490)
 - `def` [QuantumOnticFoundations.collapsePointerSplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/ObjectiveCollapseBounds.lean#L564) (L564)
+
+</details>
+
+<a id="module-dc66acd4c688"></a>
+
+<details>
+<summary>PBRTheorem.lean — 64 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean) · [Theory](../../topics/BEYOND-COPENHAGEN-FOUNDATIONS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean`
+
+Imports: `QuantumOperatorLayer`, `QuantumOperatorLayer.QuantumL3`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic`, `Mathlib.Topology.Order.IntermediateValue`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [QuantumOnticFoundations.ketProd_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L48) | 48 |
+| [QuantumOnticFoundations.densityPure_ketProd_eq_kronecker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L66) | 66 |
+| [QuantumOnticFoundations.pureProj_mul_pureState_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L77) | 77 |
+| [QuantumOnticFoundations.pureProj_mul_pureState_trace_re_eq_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L94) | 94 |
+| [QuantumOnticFoundations.isOrthoProjFamily_of_orthonormal_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L100) | 100 |
+| [QuantumOnticFoundations.OnticProductModel.prodWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L161) | 161 |
+| [QuantumOnticFoundations.OnticProductModel.reproduces_of_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L173) | 173 |
+| [QuantumOnticFoundations.onticOverlapWitness_of_fintype_min_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L189) | 189 |
+| [QuantumOnticFoundations.no_epistemic_overlap_of_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L206) | 206 |
+| [QuantumOnticFoundations.pbrTwoCopyBasisKet_eval](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L257) | 257 |
+| [QuantumOnticFoundations.pbr_two_copy_basis_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L274) | 274 |
+| [QuantumOnticFoundations.pbr_two_copy_proj_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L301) | 301 |
+| [QuantumOnticFoundations.pbrTwoCopyInputKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L314) | 314 |
+| [QuantumOnticFoundations.pbrTwoCopyInputState_mat_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L321) | 321 |
+| [QuantumOnticFoundations.pbr_two_copy_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L333) | 333 |
+| [QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L363) | 363 |
+| [QuantumOnticFoundations.pbr_two_copy_no_epistemic_overlap_fintype](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L372) | 372 |
+| [QuantumOnticFoundations.one_add_mul_le_pow_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L385) | 385 |
+| [QuantumOnticFoundations.pbr_exists_n_and_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L402) | 402 |
+| [QuantumOnticFoundations.hadamardEntry_sum_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L465) | 465 |
+| [QuantumOnticFoundations.hadamardN_isHermitian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L474) | 474 |
+| [QuantumOnticFoundations.hadamardN_mul_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L483) | 483 |
+| [QuantumOnticFoundations.hadamardN_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L509) | 509 |
+| [QuantumOnticFoundations.star_mul_self_of_norm_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L526) | 526 |
+| [QuantumOnticFoundations.diagPhase_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L533) | 533 |
+| [QuantumOnticFoundations.pbrGeneralUnitary_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L585) | 585 |
+| [QuantumOnticFoundations.pbrGeneralBasisKet_orthonormal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L611) | 611 |
+| [QuantumOnticFoundations.pbr_general_proj_complete](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L627) | 627 |
+| [QuantumOnticFoundations.pbrAngleKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L637) | 637 |
+| [QuantumOnticFoundations.pbrProdKet_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L661) | 661 |
+| [QuantumOnticFoundations.hadamardEntry_mul_pbrAngleKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L682) | 682 |
+| [QuantumOnticFoundations.pbrGeneralBasisKet_orthogonal_of_phase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L689) | 689 |
+| [QuantumOnticFoundations.pbr_general_angle_antidistinguishable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L764) | 764 |
+| [QuantumOnticFoundations.pbr_general_angle_no_epistemic_overlap](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L785) | 785 |
+| [QuantumOnticFoundations.single_copy_epistemic_overlap_min_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L855) | 855 |
+| [QuantumOnticFoundations.single_copy_epistemic_overlap_possible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L863) | 863 |
+| [QuantumOnticFoundations.deterministicOnticPBRModel_reproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L944) | 944 |
+
+Definitions and types:
+
+- `def` [QuantumOnticFoundations.ketProd](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L44) (L44)
+- `structure` [QuantumOnticFoundations.OnticProductModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L147) (L147)
+- `def` [QuantumOnticFoundations.OnticProductModel.prodWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L156) (L156)
+- `def` [QuantumOnticFoundations.OnticProductModel.ReproducesBorn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L167) (L167)
+- `def` [QuantumOnticFoundations.OnticOverlapWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L183) (L183)
+- `def` [QuantumOnticFoundations.pbrTwoCopyBasisKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L248) (L248)
+- `def` [QuantumOnticFoundations.pbrTwoCopyProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L290) (L290)
+- `def` [QuantumOnticFoundations.fin4EquivFin2Prod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L294) (L294)
+- `def` [QuantumOnticFoundations.pbrTwoCopyInputKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L306) (L306)
+- `def` [QuantumOnticFoundations.pbrTwoCopyInputState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L310) (L310)
+- `def` [QuantumOnticFoundations.pbrTwoCopyIndex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L328) (L328)
+- `def` [QuantumOnticFoundations.hadamardEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L457) (L457)
+- `def` [QuantumOnticFoundations.hadamardN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L461) (L461)
+- `def` [QuantumOnticFoundations.hammingWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L513) (L513)
+- `def` [QuantumOnticFoundations.diagPhaseEntry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L518) (L518)
+- `def` [QuantumOnticFoundations.diagPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L522) (L522)
+- `def` [QuantumOnticFoundations.pbrGeneralUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L580) (L580)
+- `def` [QuantumOnticFoundations.pbrGeneralBasisKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L606) (L606)
+- `def` [QuantumOnticFoundations.pbrGeneralProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L622) (L622)
+- `def` [QuantumOnticFoundations.pbrAngleKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L633) (L633)
+- `def` [QuantumOnticFoundations.pbrProdKet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L657) (L657)
+- `def` [QuantumOnticFoundations.singleCopyMu](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L809) (L809)
+- `def` [QuantumOnticFoundations.singleCopyRespZ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L814) (L814)
+- `def` [QuantumOnticFoundations.singleCopyRespX](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L819) (L819)
+- `def` [QuantumOnticFoundations.singleCopyZModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L824) (L824)
+- `def` [QuantumOnticFoundations.singleCopyXModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L841) (L841)
+- `def` [QuantumOnticFoundations.deterministicOnticPBRModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-ontic-foundations/QuantumOnticFoundations/PBRTheorem.lean#L924) (L924)
+
+</details>
+
+<a id="module-8e4d817dd8b8"></a>
+
+<details>
+<summary>QuantumOperatorLayer.lean — 0 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean) · [Theory](../../ALIGNMENT-FOUNDATION.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/quantum-operator-layer/QuantumOperatorLayer.lean`
+
+Imports: `QuantumOperatorLayer.QuantumOperatorBase`, `QuantumOperatorLayer.PartialTrace`, `QuantumOperatorLayer.IncompatibleObservables`, `QuantumOperatorLayer.SubalgebraBoundary`, `QuantumOperatorLayer.BellBlindness`, `QuantumOperatorLayer.PetzRecovery`, `QuantumOperatorLayer.QuantumCommutativeBridge`, `QuantumOperatorLayer.EvaluativeFirewallBridge`, `QuantumOperatorLayer.PureMarginalFactorization`, `QuantumOperatorLayer.CommutingBroadcast`, `QuantumOperatorLayer.QuantumL3`, `QuantumOperatorLayer.QuantumCone`, `QuantumOperatorLayer.DiagonalImage`, `QuantumOperatorLayer.SharpCompatibility`, `QuantumOperatorLayer.PauliCompatibility`, `QuantumOperatorLayer.ClassicalFamilies`, `QuantumOperatorLayer.Dephasing`, `QuantumOperatorLayer.ContextJoin`, `QuantumOperatorLayer.GlobalTables`
+
+No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
 </details>
 

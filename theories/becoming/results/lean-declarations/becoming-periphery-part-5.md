@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 4](../lean-declarations/becoming-periphery-part-4.md) · [part 6](../lean-declarations/becoming-periphery-part-6.md)
 
-## Becoming active periphery, part 5 of 9
+## Becoming active periphery, part 5 of 10
 
 <a id="module-f4434a9885ae"></a>
 
