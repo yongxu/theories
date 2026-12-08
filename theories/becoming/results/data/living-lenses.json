@@ -2,10 +2,10 @@
   "schema_version": 1,
   "architecture": "warp-and-weft-living-lenses",
   "open_set_weft": true,
-  "manifest_total_modules": 138,
+  "manifest_total_modules": 139,
   "role_counts": {
     "archived-capstone": 4,
-    "living-lens": 122,
+    "living-lens": 123,
     "spine-constructive": 2,
     "spine-operational": 4,
     "transverse-bridge": 6
@@ -170,8 +170,8 @@
       "code": "Diagonal-Unfolding",
       "zh": "展与开",
       "en": "Diagonal & Unfolding",
-      "turning_zh": "生生无尽（灵 → 神）：任何完备图谱必留对角未言之缝，残差敞开方得升维",
-      "turning_en": "Unbounded Unfolding (`生生不息`): every static total map leaves a diagonal unsaid; open residual ports drive emergence",
+      "turning_zh": "多元敞开（元立异 · 灵通外 · 神无方）：任何完备图谱必留对角未言之缝，残差敞开方得升维",
+      "turning_en": "Plural Unfolding (`元 · 灵 · 神`): every static total map leaves a diagonal unsaid; open residual ports drive plural emergence",
       "zero_ax_core": [
         "Becoming.Kernel.Diagonal",
         "Becoming.Kernel.PredicateIteration",
@@ -328,20 +328,21 @@
       "id": "L-life-mind",
       "en": "Individuation, Living Recurrence & Genesis of Concern",
       "zh": "个体化、活系统与立心发生",
-      "module_count": 20,
-      "zero_axiom_count": 11,
+      "module_count": 21,
+      "zero_axiom_count": 12,
       "mathlib_count": 9,
       "verified_pillar_coverage": {
-        "P1": 20,
-        "P2": 19,
+        "P1": 21,
+        "P2": 20,
         "P3": 17,
-        "P4": 16
+        "P4": 17
       },
       "modules": [
         "BipolarOpenTower",
         "BipolarOpenTowerContinuous",
         "EndogenousOrderEscape",
         "EvolutionaryWay",
+        "ExchangeLawRepresentation",
         "Item12ScopePhaseBoundary",
         "LivingMindMap",
         "MindGenesisChain",
@@ -469,7 +470,6 @@
       "modules": [
         "AlgebraicCancellation",
         "ApproxHSMIAndEffectiveQNEC",
-        "ApproxHSMIAndFiniteCapacityQNEC",
         "CFP9AnalyticFrontiers",
         "CFP9DiscreteGaugeGravity",
         "CausalFlowPhysics",
@@ -482,6 +482,7 @@
         "InfiniteDimOperational",
         "LorentzianSpacetimeGravity",
         "MultiObserverNoGo",
+        "MultiObserverQRFGluing",
         "QuantumDeepFoundations",
         "QuantumFrontierFoundations",
         "QuantumMultiBody",
@@ -694,8 +695,8 @@
     },
     {
       "old_system": "`4×2` Eight-Glyph Matrix & `ONE-PAGE` 4 Modes / `T1–T8`",
-      "fate_zh": "四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；八字（物↔子·动↔生·位↔命·灵↔神）作为 `P2/P4` 动力学纵轴的汉语直观展开",
-      "fate_en": "Four modes map onto `P1–P3`; the 4×2 glyph chain (`物↔子·动↔生·位↔命·灵↔神`) serves as the vernacular dynamical unfolding of `P2`→`P4`"
+      "fate_zh": "四模式（延·盲·锁·转）精确对应 `P1–P3` 相变切片；原强配 `4×2`（`灵↔神`）已升格为三层具身双极塔（`物↔子 · 动↔生 · 位↔命`）× 多元和谐三元（`元 · 灵 · 神`：`元`立多元异源、`灵`通他元与外境残差、`神`无方无体为跨尺度互协）× 外悬多元立向（`愿`：`stances : I → ExternalStance`）",
+      "fate_en": "Four modes map onto `P1–P3`; the earlier forced `4×2` (`灵↔神`) chain upgrades into 3 embodied bipolar layers (`物↔子 · 动↔生 · 位↔命`) × plural-harmonic triad (`元 · 灵 · 神`: plural irreducible generators `元`, outward-coupled responsiveness `灵`, ambient non-layer unfolding `神`) × external plural `愿` (`stances : I → ExternalStance`)"
     },
     {
       "old_system": "`ALIGNMENT-FOUNDATION` 9 Questions",
@@ -2267,7 +2268,7 @@
       "role": "transverse-bridge",
       "lens": "T-common-ground",
       "fan_in": 1,
-      "file_count": 28,
+      "file_count": 29,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2625,7 +2626,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 9,
       "direct_pillars": [
         "P1",
@@ -2653,7 +2654,7 @@
       "mathlib": false,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 1,
+      "fan_in": 2,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -2751,7 +2752,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 11,
+      "file_count": 14,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2778,7 +2779,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 3,
-      "file_count": 5,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2802,7 +2803,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 3,
-      "file_count": 6,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2",
@@ -2819,7 +2820,8 @@
         "CompositionalDepth",
         "OperationalSpace",
         "ProjectionAudit",
-        "QuantumOperatorLayer"
+        "QuantumOperatorLayer",
+        "ScaleRenormalization"
       ]
     },
     {
@@ -2913,7 +2915,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 1,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3193,7 +3195,7 @@
       "role": "living-lens",
       "lens": "L-harmony-society",
       "fan_in": 0,
-      "file_count": 3,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -3263,7 +3265,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 6,
+      "fan_in": 7,
       "file_count": 6,
       "direct_pillars": [
         "P1",
@@ -3294,7 +3296,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 2,
-      "file_count": 5,
+      "file_count": 6,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3394,7 +3396,7 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 3,
-      "file_count": 7,
+      "file_count": 10,
       "direct_pillars": [
         "P1",
         "P2",
@@ -3667,10 +3669,11 @@
       "role": "living-lens",
       "lens": "L-life-mind",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P2",
+        "P3",
         "P4"
       ],
       "transitive_pillars": [
@@ -3708,7 +3711,9 @@
         "P3",
         "P4"
       ],
-      "periphery_deps": []
+      "periphery_deps": [
+        "OpenCarrierEmergence"
+      ]
     },
     {
       "module": "MindGenesisChain",
@@ -3773,7 +3778,7 @@
       "role": "living-lens",
       "lens": "L-computation-complexity",
       "fan_in": 0,
-      "file_count": 9,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P4"
@@ -3888,7 +3893,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 4,
+      "fan_in": 3,
       "file_count": 5,
       "direct_pillars": [
         "P1",
@@ -4031,7 +4036,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 0,
-      "file_count": 5,
+      "file_count": 8,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4046,8 +4051,11 @@
         "CFP9AnalyticFrontiers",
         "GravityAttractionBridge",
         "InevitableLaws",
+        "LorentzianSpacetimeGravity",
         "OperationalSpace",
-        "TypeIIIQNEC"
+        "QuantumFrontierFoundations",
+        "TypeIIIQNEC",
+        "Wall2QuantumGravityNoGo"
       ]
     },
     {
@@ -4082,8 +4090,8 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-physics-geometry",
-      "fan_in": 0,
-      "file_count": 6,
+      "fan_in": 1,
+      "file_count": 7,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4105,8 +4113,8 @@
       ]
     },
     {
-      "module": "ApproxHSMIAndFiniteCapacityQNEC",
-      "source": "approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean",
+      "module": "MultiObserverQRFGluing",
+      "source": "multi-observer-qrf-gluing/MultiObserverQRFGluing.lean",
       "package": "BecomingBridges",
       "layer": "bridges-domain",
       "mathlib": true,
@@ -4116,7 +4124,8 @@
       "file_count": 4,
       "direct_pillars": [
         "P1",
-        "P2"
+        "P2",
+        "P3"
       ],
       "transitive_pillars": [
         "P1",
@@ -4126,11 +4135,9 @@
       ],
       "periphery_deps": [
         "CFP9AnalyticFrontiers",
-        "GravityAttractionBridge",
         "OperationalSpace",
         "QuantumFrontierFoundations",
-        "TypeIIIQNEC",
-        "Wall2QuantumGravityNoGo"
+        "TypeIIIQNEC"
       ]
     },
     {
@@ -4193,6 +4200,28 @@
         "OperationalSpace",
         "ProbabilityCore"
       ]
+    },
+    {
+      "module": "ExchangeLawRepresentation",
+      "source": "exchange-law-representation/ExchangeLawRepresentation.lean",
+      "package": "BecomingConstructive",
+      "layer": "L1-L3-constructive",
+      "mathlib": false,
+      "role": "living-lens",
+      "lens": "L-life-mind",
+      "fan_in": 0,
+      "file_count": 5,
+      "direct_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "transitive_pillars": [
+        "P1",
+        "P2",
+        "P4"
+      ],
+      "periphery_deps": []
     }
   ]
 }

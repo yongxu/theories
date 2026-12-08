@@ -672,7 +672,7 @@ class TestBusOp14LiveKernel(unittest.TestCase):
             "streams": [
                 {
                     "premise_id": "P_PASS_SLACK",
-                    "statement": "reserve stays within budget in finite window",
+                    "statement": "reserve stays within headroom in finite window",
                     "p0": "1/2",
                     "observations": [0, 0, 0, 0],
                 }

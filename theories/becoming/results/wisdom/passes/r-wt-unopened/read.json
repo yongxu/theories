@@ -34,5 +34,8 @@
   ],
   "register": "translation",
   "non_canonical": true,
-  "target_ref": "theories/becoming/results/records"
+  "target_ref": "theories/becoming/results/records",
+  "notes": [
+    "Wave 3 (2026-12-08): checked open Tier-A repositories for Baigan (都鄙問答) and Hotoku (二宮翁夜話); absent from ja.wikisource.org, NDL OpenSearch timed out, and ninomiya.or.jp carries an explicit copyright notice and no kanbun source; all 5 items remain in recheck."
+  ]
 }

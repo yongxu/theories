@@ -9,7 +9,7 @@ Theorems and lemmas are individually listed; definitions and type declarations s
 
 [All topics and modules](../LEAN-DECLARATIONS.md) · [Becoming active periphery, all parts](../lean-declarations/becoming-periphery.md) · [part 2](../lean-declarations/becoming-periphery-part-2.md)
 
-## Becoming active periphery, part 1 of 9
+## Becoming active periphery, part 1 of 10
 
 <a id="module-56eb2240cbf6"></a>
 
@@ -1919,40 +1919,41 @@ Definitions and types:
 <a id="module-9e78d73f6534"></a>
 
 <details>
-<summary>ApproxHSMIAndEffectiveQNEC.lean — 21 explicit declarations</summary>
+<summary>ApproxHSMIAndEffectiveQNEC.lean — 22 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean`
 
-Imports: `ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI`, `ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC`, `ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
+Imports: `ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI`, `ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation`, `ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC`, `ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC`, `ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGraining`, `ApproxHSMIAndEffectiveQNEC.TwoSidedWindowAndMotherFold`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
-| [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L132) | 132 |
-| [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L185) | 185 |
-| [ApproxHSMIAndEffectiveQNEC.effective_window_cannot_entail_4d_continuum_qft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L215) | 215 |
-| [ApproxHSMIAndEffectiveQNEC.perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L249) | 249 |
-| [ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L280) | 280 |
-| [ApproxHSMIAndEffectiveQNEC.approx_hsmi_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L315) | 315 |
-| [ApproxHSMIAndEffectiveQNEC.approx_hsmi_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L325) | 325 |
+| [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L168) | 168 |
+| [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L282) | 282 |
+| [ApproxHSMIAndEffectiveQNEC.joint_wall1_bypass_wall2_approach_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L294) | 294 |
+| [ApproxHSMIAndEffectiveQNEC.effective_window_cannot_entail_4d_continuum_qft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L338) | 338 |
+| [ApproxHSMIAndEffectiveQNEC.perturbative_curved_qfc_cannot_entail_strong_nonperturbative_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L372) | 372 |
+| [ApproxHSMIAndEffectiveQNEC.finite_window_defect_logs_never_certify_eternal_effective_law](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L403) | 403 |
+| [ApproxHSMIAndEffectiveQNEC.approx_hsmi_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L438) | 438 |
+| [ApproxHSMIAndEffectiveQNEC.approx_hsmi_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L448) | 448 |
 
 Definitions and types:
 
-- `structure` [ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L75) (L75)
-- `structure` [ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L111) (L111)
-- `def` [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L149) (L149)
-- `structure` [ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L195) (L195)
-- `def` [ApproxHSMIAndEffectiveQNEC.unproved4DContinuumQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L200) (L200)
-- `def` [ApproxHSMIAndEffectiveQNEC.EffectiveWindowWith4DQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L205) (L205)
-- `def` [ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L209) (L209)
-- `structure` [ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L229) (L229)
-- `def` [ApproxHSMIAndEffectiveQNEC.unprovedStrongNonPerturbativeQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L234) (L234)
-- `def` [ApproxHSMIAndEffectiveQNEC.EffectiveWindowWithStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L239) (L239)
-- `def` [ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L243) (L243)
-- `def` [ApproxHSMIAndEffectiveQNEC.WindowDefectLogAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L269) (L269)
-- `def` [ApproxHSMIAndEffectiveQNEC.EternalEffectiveWindowLog](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L273) (L273)
-- `def` [ApproxHSMIAndEffectiveQNEC.approxHSMIBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L301) (L301)
+- `structure` [ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L91) (L91)
+- `structure` [ApproxHSMIAndEffectiveQNEC.ApproxHSMIEffectiveQNECLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L131) (L131)
+- `def` [ApproxHSMIAndEffectiveQNEC.approxHSMIEffectiveQNECConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L218) (L218)
+- `structure` [ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L318) (L318)
+- `def` [ApproxHSMIAndEffectiveQNEC.unproved4DContinuumQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L323) (L323)
+- `def` [ApproxHSMIAndEffectiveQNEC.EffectiveWindowWith4DQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L328) (L328)
+- `def` [ApproxHSMIAndEffectiveQNEC.FourDContinuumQFTCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L332) (L332)
+- `structure` [ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L352) (L352)
+- `def` [ApproxHSMIAndEffectiveQNEC.unprovedStrongNonPerturbativeQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L357) (L357)
+- `def` [ApproxHSMIAndEffectiveQNEC.EffectiveWindowWithStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L362) (L362)
+- `def` [ApproxHSMIAndEffectiveQNEC.StrongNonPerturbativeQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L366) (L366)
+- `def` [ApproxHSMIAndEffectiveQNEC.WindowDefectLogAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L392) (L392)
+- `def` [ApproxHSMIAndEffectiveQNEC.EternalEffectiveWindowLog](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L396) (L396)
+- `def` [ApproxHSMIAndEffectiveQNEC.approxHSMIBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC.lean#L424) (L424)
 
 </details>
 
@@ -1965,7 +1966,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGrainedQNEC.lean`
 
-Imports: `InevitableLaws.HorizonThermodynamicsAndGravity`, `LorentzianContinuumEmergence.KRPhaseSuppression`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
+Imports: `InevitableLaws.HorizonThermodynamicsAndGravity`, `LorentzianSpacetimeGravity.FourDimAndSyntheticTCD`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.SpecialFunctions.Exp`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Tactic`
 
 | Theorem or lemma | Line |
 |---|---:|
@@ -1979,6 +1980,117 @@ Definitions and types:
 
 - `def` [ApproxHSMIAndEffectiveQNEC.discreteSecondDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGrainedQNEC.lean#L115) (L115)
 - `def` [ApproxHSMIAndEffectiveQNEC.uvDefect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGrainedQNEC.lean#L120) (L120)
+
+</details>
+
+<a id="module-c8de218158e5"></a>
+
+<details>
+<summary>FiniteCapacityCoarseGraining.lean — 11 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean`
+
+Imports: `ApproxHSMIAndEffectiveQNEC.FiniteCapacityCoarseGrainedQNEC`, `ApproxHSMIAndEffectiveQNEC.PerturbativeCurvedQFC`, `GravityAttractionBridge.QuantumFocusingAndQNEC`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndEffectiveQNEC.finite_capacity_fixes_planck_area_and_newton_G](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L73) | 73 |
+| [ApproxHSMIAndEffectiveQNEC.symm_second_diff_le_of_second_deriv_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L97) | 97 |
+| [ApproxHSMIAndEffectiveQNEC.discrete_second_diff_between_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L180) | 180 |
+| [ApproxHSMIAndEffectiveQNEC.discrete_second_diff_qnec_error_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L208) | 208 |
+| [ApproxHSMIAndEffectiveQNEC.coarse_grained_dimensionless_error_shrinks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L238) | 238 |
+| [ApproxHSMIAndEffectiveQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L259) | 259 |
+| [ApproxHSMIAndEffectiveQNEC.sub_planck_aliasing_breaks_discrete_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L284) | 284 |
+
+Definitions and types:
+
+- `structure` [ApproxHSMIAndEffectiveQNEC.FiniteCapacityWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L51) (L51)
+- `def` [ApproxHSMIAndEffectiveQNEC.windowG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L61) (L61)
+- `def` [ApproxHSMIAndEffectiveQNEC.planckArea](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L64) (L64)
+- `def` [ApproxHSMIAndEffectiveQNEC.coarseRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/FiniteCapacityCoarseGraining.lean#L67) (L67)
+
+</details>
+
+<a id="module-2b397bbb15bf"></a>
+
+<details>
+<summary>PerturbativeBogoliubovDerivation.lean — 26 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean`
+
+Imports: `ApproxHSMIAndEffectiveQNEC.WeaklyCurvedApproxHSMI`, `TypeIIIQNEC.HalfSidedModularInclusion`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `Mathlib.Analysis.Calculus.MeanValue`, `Mathlib.Analysis.Calculus.Deriv.Basic`, `Mathlib.Analysis.Calculus.Deriv.Mul`, `Mathlib.Analysis.Calculus.Deriv.Add`, `Mathlib.Analysis.InnerProductSpace.Calculus`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndEffectiveQNEC.diagRealFun_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L58) | 58 |
+| [ApproxHSMIAndEffectiveQNEC.diagRealOp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L89) | 89 |
+| [ApproxHSMIAndEffectiveQNEC.diagRealOp_opNorm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L93) | 93 |
+| [ApproxHSMIAndEffectiveQNEC.star_diagRealOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L97) | 97 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseFun_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L120) | 120 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L146) | 146 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L149) | 149 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L156) | 156 |
+| [ApproxHSMIAndEffectiveQNEC.star_bogPhaseOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L168) | 168 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_unitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L185) | 185 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_opNorm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L193) | 193 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_comm_pointProj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L198) | 198 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_mem_affineAlgAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L209) | 209 |
+| [ApproxHSMIAndEffectiveQNEC.complex_exp_I_sub_one_sub_I_norm_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L216) | 216 |
+| [ApproxHSMIAndEffectiveQNEC.bogPhaseOp_hasDerivAt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L260) | 260 |
+| [ApproxHSMIAndEffectiveQNEC.duhamel_unitary_flow_defect_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L347) | 347 |
+| [ApproxHSMIAndEffectiveQNEC.duhamel_approx_hsmi_defect_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L399) | 399 |
+| [ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_l2_approx_hsmi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L672) | 672 |
+| [ApproxHSMIAndEffectiveQNEC.bogoliubov_conjugation_second_deriv_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L773) | 773 |
+| [ApproxHSMIAndEffectiveQNEC.bogoliubov_derives_approx_qnec_lower_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L882) | 882 |
+| [ApproxHSMIAndEffectiveQNEC.l2_bogoliubov_derives_hsmi_and_qnec_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L963) | 963 |
+
+Definitions and types:
+
+- `def` [ApproxHSMIAndEffectiveQNEC.diagRealFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L47) (L47)
+- `def` [ApproxHSMIAndEffectiveQNEC.diagRealOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L73) (L73)
+- `def` [ApproxHSMIAndEffectiveQNEC.bogPhaseFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L110) (L110)
+- `def` [ApproxHSMIAndEffectiveQNEC.bogPhaseOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L129) (L129)
+- `def` [ApproxHSMIAndEffectiveQNEC.bogoliubovL2ApproxHSMI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeBogoliubovDerivation.lean#L529) (L529)
+
+</details>
+
+<a id="module-b385e2b31db4"></a>
+
+<details>
+<summary>PerturbativeCurvedQFC.lean — 17 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean`
+
+Imports: `ApproxHSMIAndEffectiveQNEC.PerturbativeBogoliubovDerivation`, `Wall2QuantumGravityNoGo.ShearHSMINoGo`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.HalfSidedModularInclusion`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [ApproxHSMIAndEffectiveQNEC.curvedErrorBudget_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L47) | 47 |
+| [ApproxHSMIAndEffectiveQNEC.cutAreaDD_eq_einstein_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L94) | 94 |
+| [ApproxHSMIAndEffectiveQNEC.cutSGenDD_add_cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L101) | 101 |
+| [ApproxHSMIAndEffectiveQNEC.perturbative_curved_cut_realizes_approx_hsmi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L128) | 128 |
+| [ApproxHSMIAndEffectiveQNEC.bogoliubov_flow_instantiates_perturbative_null_cut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L138) | 138 |
+| [ApproxHSMIAndEffectiveQNEC.sub_expansion_shear_assists_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L251) | 251 |
+| [ApproxHSMIAndEffectiveQNEC.small_curvature_neighborhood_preserves_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L268) | 268 |
+| [ApproxHSMIAndEffectiveQNEC.perturbative_approx_hsmi_operator_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L280) | 280 |
+| [ApproxHSMIAndEffectiveQNEC.flat_stationary_limit_recovers_exact_clpw_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L312) | 312 |
+| [ApproxHSMIAndEffectiveQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L327) | 327 |
+
+Definitions and types:
+
+- `def` [ApproxHSMIAndEffectiveQNEC.curvedErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L44) (L44)
+- `structure` [ApproxHSMIAndEffectiveQNEC.PerturbativeNullCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L59) (L59)
+- `def` [ApproxHSMIAndEffectiveQNEC.cutAreaDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L82) (L82)
+- `def` [ApproxHSMIAndEffectiveQNEC.cutSGenDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L85) (L85)
+- `def` [ApproxHSMIAndEffectiveQNEC.cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L88) (L88)
+- `def` [ApproxHSMIAndEffectiveQNEC.cutErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L91) (L91)
+- `def` [ApproxHSMIAndEffectiveQNEC.toApproxHSMIData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/PerturbativeCurvedQFC.lean#L109) (L109)
 
 </details>
 
@@ -2060,113 +2172,6 @@ Definitions and types:
 - `def` [ApproxHSMIAndEffectiveQNEC.shearPhaseOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean#L189) (L189)
 - `def` [ApproxHSMIAndEffectiveQNEC.shearedBoostOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean#L317) (L317)
 - `def` [ApproxHSMIAndEffectiveQNEC.shearedL2ApproxHSMI](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/ApproxHSMIAndEffectiveQNEC/WeaklyCurvedApproxHSMI.lean#L432) (L432)
-
-</details>
-
-<a id="module-d5d687e97b53"></a>
-
-<details>
-<summary>ApproxHSMIAndFiniteCapacityQNEC.lean — 22 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean`
-
-Imports: `ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC`, `ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityCoarseGraining`, `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L93) | 93 |
-| [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L141) | 141 |
-| [ApproxHSMIAndFiniteCapacityQNEC.joint_wall1_bypass_wall2_approach_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L153) | 153 |
-| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_4d_continuum_qft](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L195) | 195 |
-| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_nonperturbative_strong_qg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L227) | 227 |
-| [ApproxHSMIAndFiniteCapacityQNEC.finite_window_error_check_cannot_certify_global_approx_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L254) | 254 |
-| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L286) | 286 |
-| [ApproxHSMIAndFiniteCapacityQNEC.approx_hsmi_finite_capacity_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L296) | 296 |
-
-Definitions and types:
-
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L64) (L64)
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.ApproxHSMIFiniteCapacityLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L78) (L78)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIFiniteCapacityConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L105) (L105)
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumQFTSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L177) (L177)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.unproved4DContinuumQFT](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L181) (L181)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWith4DContinuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L185) (L185)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.FourDContinuumCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L189) (L189)
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.StrongQGNonPerturbativeSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L209) (L209)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.unprovedStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L213) (L213)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.ApproxLawWithStrongQG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L217) (L217)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.StrongQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L221) (L221)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.boundedErrorForever](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L244) (L244)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.errorPrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L247) (L247)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.approxHSMIBoundaryWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC.lean#L273) (L273)
-
-</details>
-
-<a id="module-4ae60114a3be"></a>
-
-<details>
-<summary>FiniteCapacityCoarseGraining.lean — 12 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean`
-
-Imports: `GravityAttractionBridge.QuantumFocusingAndQNEC`, `TypeIIIQNEC.ConnesCocycleAndKMSStrip`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `ApproxHSMIAndFiniteCapacityQNEC.PerturbativeCurvedQFC`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_fixes_planck_area_and_newton_G](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L75) | 75 |
-| [ApproxHSMIAndFiniteCapacityQNEC.symm_second_diff_le_of_second_deriv_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L99) | 99 |
-| [ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_between_bounds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L182) | 182 |
-| [ApproxHSMIAndFiniteCapacityQNEC.discrete_second_diff_qnec_error_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L210) | 210 |
-| [ApproxHSMIAndFiniteCapacityQNEC.coarse_grained_dimensionless_error_shrinks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L240) | 240 |
-| [ApproxHSMIAndFiniteCapacityQNEC.finite_capacity_window_powers_cocycle_and_approx_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L261) | 261 |
-| [ApproxHSMIAndFiniteCapacityQNEC.sub_planck_aliasing_breaks_discrete_qnec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L286) | 286 |
-
-Definitions and types:
-
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.FiniteCapacityWindow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L49) (L49)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.windowG](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L59) (L59)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.planckArea](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L62) (L62)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.coarseRatio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L65) (L65)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.discreteSecondDiff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/FiniteCapacityCoarseGraining.lean#L69) (L69)
-
-</details>
-
-<a id="module-927e8987f6cb"></a>
-
-<details>
-<summary>PerturbativeCurvedQFC.lean — 16 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean) · [Theory](../../topics/APPROX-HSMI-AND-FINITE-CAPACITY-QNEC.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean`
-
-Imports: `Wall2QuantumGravityNoGo.ShearHSMINoGo`, `TypeIIIQNEC.ArakiQNECAndCLPWBridge`, `TypeIIIQNEC.HalfSidedModularInclusion`, `GravityAttractionBridge.RaychaudhuriToEinstein`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L48) | 48 |
-| [ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD_eq_einstein_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L95) | 95 |
-| [ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD_add_cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L102) | 102 |
-| [ApproxHSMIAndFiniteCapacityQNEC.perturbative_curved_cut_realizes_approx_hsmi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L129) | 129 |
-| [ApproxHSMIAndFiniteCapacityQNEC.sub_expansion_shear_assists_focusing](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L139) | 139 |
-| [ApproxHSMIAndFiniteCapacityQNEC.small_curvature_neighborhood_preserves_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L156) | 156 |
-| [ApproxHSMIAndFiniteCapacityQNEC.perturbative_approx_hsmi_operator_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L168) | 168 |
-| [ApproxHSMIAndFiniteCapacityQNEC.flat_stationary_limit_recovers_exact_clpw_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L200) | 200 |
-| [ApproxHSMIAndFiniteCapacityQNEC.strong_expansion_tidal_defect_breaks_perturbative_qfc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L215) | 215 |
-
-Definitions and types:
-
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.curvedErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L45) (L45)
-- `structure` [ApproxHSMIAndFiniteCapacityQNEC.PerturbativeNullCut](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L60) (L60)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutAreaDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L83) (L83)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutSGenDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L86) (L86)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutSRelDD](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L89) (L89)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.cutErrorBudget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L92) (L92)
-- `def` [ApproxHSMIAndFiniteCapacityQNEC.toApproxHSMIData](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-finite-capacity/ApproxHSMIAndFiniteCapacityQNEC/PerturbativeCurvedQFC.lean#L110) (L110)
 
 </details>
 
@@ -2915,7 +2920,7 @@ Definitions and types:
 
 `experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean`
 
-Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`
+Imports: `BipolarOpenTower.Core`, `BipolarOpenTower.GroupSliceDegeneration`, `BipolarOpenTower.ApproximateSeatInvariance`, `BipolarOpenTower.FourWallUnifiedCone`, `BipolarOpenTower.PluralHarmonicNexus`
 
 No explicit theorem/lemma scanned; this may be an import, audit or definition module.
 
@@ -3127,10 +3132,95 @@ Definitions and types:
 
 </details>
 
+<a id="module-c22275349f68"></a>
+
+<details>
+<summary>PluralHarmonicNexus.lean — 66 explicit declarations</summary>
+
+[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean) · [Theory](../../topics/BIPOLAR-OPEN-TOWER-CONTINUOUS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
+
+`experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean`
+
+Imports: `Becoming.Prelude`, `Becoming.CoreHelpers`, `GenerativeCore`, `Becoming.Kernel.Modal`, `Becoming.Kernel.DissipativeOpen`, `Becoming.Kernel.Diagonal`, `Becoming.Grammar`, `Becoming.FinitePrefixFirewall`, `BipolarOpenTower.Core`
+
+| Theorem or lemma | Line |
+|---|---:|
+| [BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L123) | 123 |
+| [BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L138) | 138 |
+| [BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L150) | 150 |
+| [BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L170) | 170 |
+| [BipolarOpenTower.PluralNexus.phn_originStorage_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L191) | 191 |
+| [BipolarOpenTower.PluralNexus.phn_originStorage_flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L196) | 196 |
+| [BipolarOpenTower.PluralNexus.phn_originStorage_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L258) | 258 |
+| [BipolarOpenTower.PluralNexus.phn_fiber_split_refutes_exact_readout](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L303) | 303 |
+| [BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L317) | 317 |
+| [BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L349) | 349 |
+| [BipolarOpenTower.PluralNexus.phn_ble_true_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L434) | 434 |
+| [BipolarOpenTower.PluralNexus.phn_ble_false_of_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L440) | 440 |
+| [BipolarOpenTower.PluralNexus.phn_ble_two_le_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L446) | 446 |
+| [BipolarOpenTower.PluralNexus.phn_add_sub_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L455) | 455 |
+| [BipolarOpenTower.PluralNexus.phn_reserve_step_drain_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L461) | 461 |
+| [BipolarOpenTower.PluralNexus.phn_iter_drain_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L472) | 472 |
+| [BipolarOpenTower.PluralNexus.phn_det_trace_of_steps](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L484) | 484 |
+| [BipolarOpenTower.PluralNexus.phn_det_reserve_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L497) | 497 |
+| [BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L540) | 540 |
+| [BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L575) | 575 |
+| [BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L615) | 615 |
+| [BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L690) | 690 |
+| [BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L758) | 758 |
+| [BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L814) | 814 |
+| [BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L869) | 869 |
+| [BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L887) | 887 |
+| [BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L909) | 909 |
+| [BipolarOpenTower.PluralNexus.phn_canonical_harmonic_seq_viable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L969) | 969 |
+| [BipolarOpenTower.PluralNexus.phn_prefix_agree_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L980) | 980 |
+| [BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L1001) | 1001 |
+
+Definitions and types:
+
+- `structure` [BipolarOpenTower.PluralNexus.PluralLoci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L75) (L75)
+- `def` [BipolarOpenTower.PluralNexus.PluralLoci.locusAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L81) (L81)
+- `def` [BipolarOpenTower.PluralNexus.PluralLoci.AllPoliciesAllowed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L85) (L85)
+- `def` [BipolarOpenTower.PluralNexus.PluralLoci.reindex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L89) (L89)
+- `structure` [BipolarOpenTower.PluralNexus.AmbientUnfolding](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L96) (L96)
+- `def` [BipolarOpenTower.PluralNexus.AmbientUnfolding.reindex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L108) (L108)
+- `def` [BipolarOpenTower.PluralNexus.phnOriginStorage](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L184) (L184)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnOriginCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L201) (L201)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnOriginDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L212) (L212)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnOriginInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L228) (L228)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnPluralOriginsLoci](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L238) (L238)
+- `abbrev` [BipolarOpenTower.PluralNexus.PluralSigmaState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L244) (L244)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnSigmaCarrier](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L248) (L248)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnSigmaDissipative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L265) (L265)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnSigmaPluralInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L282) (L282)
+- `abbrev` [BipolarOpenTower.PluralNexus.phnSigmaOriginCollapsedInvariance](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L293) (L293)
+- `structure` [BipolarOpenTower.PluralNexus.RegenerativeSubstrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L386) (L386)
+- `def` [BipolarOpenTower.PluralNexus.phnCanonicalSubstrate](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L395) (L395)
+- `structure` [BipolarOpenTower.PluralNexus.PluralSubstrateState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L404) (L404)
+- `def` [BipolarOpenTower.PluralNexus.OpenViable](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L410) (L410)
+- `def` [BipolarOpenTower.PluralNexus.phnReserveStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L414) (L414)
+- `def` [BipolarOpenTower.PluralNexus.phnNextHealthy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L419) (L419)
+- `def` [BipolarOpenTower.PluralNexus.phnSubstrateProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L424) (L424)
+- `def` [BipolarOpenTower.PluralNexus.phnIter](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L450) (L450)
+- `def` [BipolarOpenTower.PluralNexus.phnSolipsisticProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L515) (L515)
+- `def` [BipolarOpenTower.PluralNexus.phnUniformProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L521) (L521)
+- `def` [BipolarOpenTower.PluralNexus.phnHarmonicDraw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L528) (L528)
+- `def` [BipolarOpenTower.PluralNexus.phnHarmonicProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L532) (L532)
+- `def` [BipolarOpenTower.PluralNexus.phnCanonicalStartState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L678) (L678)
+- `abbrev` [BipolarOpenTower.PluralNexus.PluralStances](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L840) (L840)
+- `structure` [BipolarOpenTower.PluralNexus.PluralHarmonicNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L844) (L844)
+- `def` [BipolarOpenTower.PluralNexus.canonicalPluralHarmonicNexus](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L851) (L851)
+- `def` [BipolarOpenTower.PluralNexus.phnCanonicalHarmonicStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L945) (L945)
+- `def` [BipolarOpenTower.PluralNexus.phnCanonicalHarmonicSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L954) (L954)
+- `def` [BipolarOpenTower.PluralNexus.phnDelayedCollapseSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L959) (L959)
+- `def` [BipolarOpenTower.PluralNexus.phnPrefixList](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean#L964) (L964)
+
+</details>
+
 <a id="module-620c86315b04"></a>
 
 <details>
-<summary>BoundaryCalculusCore.lean — 89 explicit declarations</summary>
+<summary>BoundaryCalculusCore.lean — 87 explicit declarations</summary>
 
 [Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean) · [Theory](../../topics/BOUNDARY-CALCULUS-AND-WORDS.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
 
@@ -3141,47 +3231,45 @@ Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.Diagonal`, `Becoming.CoreHelp
 | Theorem or lemma | Line |
 |---|---:|
 | [BoundaryCalculus.natLeBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L101) | 101 |
-| [BoundaryCalculus.natLtBool_true_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L104) | 104 |
-| [BoundaryCalculus.natLeBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L107) | 107 |
-| [BoundaryCalculus.le_sub_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L111) | 111 |
-| [BoundaryCalculus.sub_eq_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L115) | 115 |
-| [BoundaryCalculus.sub_mul_eq_zero_of_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L119) | 119 |
-| [BoundaryCalculus.detOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L132) | 132 |
-| [BoundaryCalculus.reach_detStepProc_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L136) | 136 |
-| [BoundaryCalculus.nonPossessiveLove_witness_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L171) | 171 |
-| [BoundaryCalculus.love_four_way_boundary_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L224) | 224 |
-| [BoundaryCalculus.denial_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L294) | 294 |
-| [BoundaryCalculus.liveGrief_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L306) | 306 |
-| [BoundaryCalculus.numbness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L316) | 316 |
-| [BoundaryCalculus.grief_vs_denial_vs_numbness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L331) | 331 |
-| [BoundaryCalculus.courage_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L443) | 443 |
-| [BoundaryCalculus.recklessness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L454) | 454 |
-| [BoundaryCalculus.cowardice_before_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L465) | 465 |
-| [BoundaryCalculus.cowardice_after_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L482) | 482 |
-| [BoundaryCalculus.courage_cowardice_recklessness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L510) | 510 |
-| [BoundaryCalculus.courage_joins_competing_clocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L586) | 586 |
-| [BoundaryCalculus.groundedHope_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L623) | 623 |
-| [BoundaryCalculus.despair_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L632) | 632 |
-| [BoundaryCalculus.hope_despair_delusion_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L644) | 644 |
-| [BoundaryCalculus.trustworthy_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L738) | 738 |
-| [BoundaryCalculus.betrayal_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L749) | 749 |
-| [BoundaryCalculus.trust_audit_duality_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L768) | 768 |
-| [BoundaryCalculus.humility_awe_vs_hubris_vs_servility_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L850) | 850 |
-| [BoundaryCalculus.gratitude_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L909) | 909 |
-| [BoundaryCalculus.entitlement_drains_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L920) | 920 |
-| [BoundaryCalculus.entitlement_at_src0_source_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L953) | 953 |
-| [BoundaryCalculus.entitlement_res_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L960) | 960 |
-| [BoundaryCalculus.gratitude_vs_entitlement_inflow_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1008) | 1008 |
-| [BoundaryCalculus.harmony_vs_assimilation_vs_alienation_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1049) | 1049 |
-| [BoundaryCalculus.checkBoundaryContract_admissible_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1124) | 1124 |
-| [BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1181) | 1181 |
-| [BoundaryCalculus.checkBoundaryContract_rejects_every_pathology](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1210) | 1210 |
-| [BoundaryCalculus.all_twelve_boundary_ops_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1257) | 1257 |
-| [BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1301) | 1301 |
-| [BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1316) | 1316 |
-| [BoundaryCalculus.wholeness_is_non_sealing_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1328) | 1328 |
-| [BoundaryCalculus.boundary_calculus_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1357) | 1357 |
-| [BoundaryCalculus.boundary_6x12_tierC_alignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1454) | 1454 |
+| [BoundaryCalculus.natLeBool_false_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L104) | 104 |
+| [BoundaryCalculus.le_sub_of_add_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L108) | 108 |
+| [BoundaryCalculus.sub_eq_zero_of_le](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L112) | 112 |
+| [BoundaryCalculus.detOrbit_shift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L123) | 123 |
+| [BoundaryCalculus.reach_detStepProc_iff_orbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L127) | 127 |
+| [BoundaryCalculus.nonPossessiveLove_witness_exists](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L162) | 162 |
+| [BoundaryCalculus.love_four_way_boundary_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L215) | 215 |
+| [BoundaryCalculus.denial_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L285) | 285 |
+| [BoundaryCalculus.liveGrief_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L297) | 297 |
+| [BoundaryCalculus.numbness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L307) | 307 |
+| [BoundaryCalculus.grief_vs_denial_vs_numbness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L322) | 322 |
+| [BoundaryCalculus.courage_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L434) | 434 |
+| [BoundaryCalculus.recklessness_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L445) | 445 |
+| [BoundaryCalculus.cowardice_before_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L456) | 456 |
+| [BoundaryCalculus.cowardice_after_deadline](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L473) | 473 |
+| [BoundaryCalculus.courage_cowardice_recklessness_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L501) | 501 |
+| [BoundaryCalculus.courage_joins_competing_clocks](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L577) | 577 |
+| [BoundaryCalculus.groundedHope_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L614) | 614 |
+| [BoundaryCalculus.despair_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L623) | 623 |
+| [BoundaryCalculus.hope_despair_delusion_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L635) | 635 |
+| [BoundaryCalculus.trustworthy_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L729) | 729 |
+| [BoundaryCalculus.betrayal_orbit_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L740) | 740 |
+| [BoundaryCalculus.trust_audit_duality_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L759) | 759 |
+| [BoundaryCalculus.humility_awe_vs_hubris_vs_servility_three_way_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L841) | 841 |
+| [BoundaryCalculus.gratitude_orbit_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L900) | 900 |
+| [BoundaryCalculus.entitlement_drains_source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L911) | 911 |
+| [BoundaryCalculus.entitlement_at_src0_source_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L944) | 944 |
+| [BoundaryCalculus.entitlement_res_bound](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L951) | 951 |
+| [BoundaryCalculus.gratitude_vs_entitlement_inflow_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L999) | 999 |
+| [BoundaryCalculus.harmony_vs_assimilation_vs_alienation_separation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1040) | 1040 |
+| [BoundaryCalculus.checkBoundaryContract_admissible_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1115) | 1115 |
+| [BoundaryCalculus.reserve_only_checker_blind_to_higher_order_collapse](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1172) | 1172 |
+| [BoundaryCalculus.checkBoundaryContract_rejects_every_pathology](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1201) | 1201 |
+| [BoundaryCalculus.all_twelve_boundary_ops_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1248) | 1248 |
+| [BoundaryCalculus.boundary_calculus_firewall1_finite_calm_never_certifies](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1292) | 1292 |
+| [BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1307) | 1307 |
+| [BoundaryCalculus.wholeness_is_non_sealing_openness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1319) | 1319 |
+| [BoundaryCalculus.boundary_calculus_master_theorem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1348) | 1348 |
+| [BoundaryCalculus.boundary_6x12_tierC_alignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1445) | 1445 |
 
 Definitions and types:
 
@@ -3190,48 +3278,48 @@ Definitions and types:
 - `def` [BoundaryCalculus.primaryLayer](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L81) (L81)
 - `abbrev` [BoundaryCalculus.natLeBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L96) (L96)
 - `abbrev` [BoundaryCalculus.natLtBool](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L99) (L99)
-- `abbrev` [BoundaryCalculus.detStepProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L125) (L125)
-- `abbrev` [BoundaryCalculus.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L129) (L129)
-- `structure` [BoundaryCalculus.IsNonPossessiveLove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L148) (L148)
-- `structure` [BoundaryCalculus.LossReanchorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L255) (L255)
-- `inductive` [BoundaryCalculus.LossResponseMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L263) (L263)
-- `def` [BoundaryCalculus.lossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L268) (L268)
-- `abbrev` [BoundaryCalculus.lossProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L284) (L284)
-- `abbrev` [BoundaryCalculus.lossOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L287) (L287)
-- `def` [BoundaryCalculus.reanchoredOpenTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L291) (L291)
-- `structure` [BoundaryCalculus.WindowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L403) (L403)
-- `inductive` [BoundaryCalculus.WindowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L408) (L408)
-- `def` [BoundaryCalculus.windowStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L413) (L413)
-- `abbrev` [BoundaryCalculus.windowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L432) (L432)
-- `abbrev` [BoundaryCalculus.windowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L436) (L436)
-- `def` [BoundaryCalculus.crossedViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L440) (L440)
-- `structure` [BoundaryCalculus.HorizonState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L592) (L592)
-- `inductive` [BoundaryCalculus.HorizonBehavior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L596) (L596)
-- `def` [BoundaryCalculus.horizonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L601) (L601)
-- `abbrev` [BoundaryCalculus.horizonProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L610) (L610)
-- `abbrev` [BoundaryCalculus.horizonOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L613) (L613)
-- `def` [BoundaryCalculus.horizonFacadeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L617) (L617)
-- `def` [BoundaryCalculus.recoveredHorizonTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L620) (L620)
-- `structure` [BoundaryCalculus.TrustPairState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L706) (L706)
-- `inductive` [BoundaryCalculus.TrustDualityMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L711) (L711)
-- `def` [BoundaryCalculus.trustStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L716) (L716)
-- `abbrev` [BoundaryCalculus.trustProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L727) (L727)
-- `abbrev` [BoundaryCalculus.trustOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L731) (L731)
-- `def` [BoundaryCalculus.trustViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L735) (L735)
-- `inductive` [BoundaryCalculus.InflowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L881) (L881)
-- `structure` [BoundaryCalculus.InflowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L887) (L887)
-- `def` [BoundaryCalculus.inflowStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L892) (L892)
-- `abbrev` [BoundaryCalculus.inflowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L903) (L903)
-- `abbrev` [BoundaryCalculus.inflowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L906) (L906)
-- `structure` [BoundaryCalculus.BoundaryCheckQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1069) (L1069)
-- `inductive` [BoundaryCalculus.BoundaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1085) (L1085)
-- `def` [BoundaryCalculus.checkBoundaryContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1098) (L1098)
-- `def` [BoundaryCalculus.BoundaryAdmissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1111) (L1111)
-- `def` [BoundaryCalculus.ReserveOnlyAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1169) (L1169)
-- `def` [BoundaryCalculus.OpInhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1228) (L1228)
-- `inductive` [BoundaryCalculus.Wall3AlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1416) (L1416)
-- `def` [BoundaryCalculus.layerPrimaryAlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1427) (L1427)
-- `def` [BoundaryCalculus.opPrimaryAlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1436) (L1436)
+- `abbrev` [BoundaryCalculus.detStepProc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L116) (L116)
+- `abbrev` [BoundaryCalculus.detOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L120) (L120)
+- `structure` [BoundaryCalculus.IsNonPossessiveLove](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L139) (L139)
+- `structure` [BoundaryCalculus.LossReanchorState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L246) (L246)
+- `inductive` [BoundaryCalculus.LossResponseMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L254) (L254)
+- `def` [BoundaryCalculus.lossStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L259) (L259)
+- `abbrev` [BoundaryCalculus.lossProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L275) (L275)
+- `abbrev` [BoundaryCalculus.lossOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L278) (L278)
+- `def` [BoundaryCalculus.reanchoredOpenTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L282) (L282)
+- `structure` [BoundaryCalculus.WindowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L394) (L394)
+- `inductive` [BoundaryCalculus.WindowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L399) (L399)
+- `def` [BoundaryCalculus.windowStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L404) (L404)
+- `abbrev` [BoundaryCalculus.windowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L423) (L423)
+- `abbrev` [BoundaryCalculus.windowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L427) (L427)
+- `def` [BoundaryCalculus.crossedViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L431) (L431)
+- `structure` [BoundaryCalculus.HorizonState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L583) (L583)
+- `inductive` [BoundaryCalculus.HorizonBehavior](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L587) (L587)
+- `def` [BoundaryCalculus.horizonStep](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L592) (L592)
+- `abbrev` [BoundaryCalculus.horizonProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L601) (L601)
+- `abbrev` [BoundaryCalculus.horizonOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L604) (L604)
+- `def` [BoundaryCalculus.horizonFacadeObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L608) (L608)
+- `def` [BoundaryCalculus.recoveredHorizonTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L611) (L611)
+- `structure` [BoundaryCalculus.TrustPairState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L697) (L697)
+- `inductive` [BoundaryCalculus.TrustDualityMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L702) (L702)
+- `def` [BoundaryCalculus.trustStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L707) (L707)
+- `abbrev` [BoundaryCalculus.trustProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L718) (L718)
+- `abbrev` [BoundaryCalculus.trustOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L722) (L722)
+- `def` [BoundaryCalculus.trustViableTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L726) (L726)
+- `inductive` [BoundaryCalculus.InflowMode](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L872) (L872)
+- `structure` [BoundaryCalculus.InflowState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L878) (L878)
+- `def` [BoundaryCalculus.inflowStepClean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L883) (L883)
+- `abbrev` [BoundaryCalculus.inflowProcess](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L894) (L894)
+- `abbrev` [BoundaryCalculus.inflowOrbit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L897) (L897)
+- `structure` [BoundaryCalculus.BoundaryCheckQuery](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1060) (L1060)
+- `inductive` [BoundaryCalculus.BoundaryVerdict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1076) (L1076)
+- `def` [BoundaryCalculus.checkBoundaryContract](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1089) (L1089)
+- `def` [BoundaryCalculus.BoundaryAdmissible](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1102) (L1102)
+- `def` [BoundaryCalculus.ReserveOnlyAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1160) (L1160)
+- `def` [BoundaryCalculus.OpInhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1219) (L1219)
+- `inductive` [BoundaryCalculus.Wall3AlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1407) (L1407)
+- `def` [BoundaryCalculus.layerPrimaryAlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1418) (L1418)
+- `def` [BoundaryCalculus.opPrimaryAlgebraGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/BoundaryCalculusCore.lean#L1427) (L1427)
 
 </details>
 
@@ -4333,455 +4421,6 @@ Definitions and types:
 - `def` [CFP9AnalyticFrontiers.FourDQGCertified](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L844) (L844)
 - `def` [CFP9AnalyticFrontiers.JTDescriptiveWith4DSpec](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L849) (L849)
 - `def` [CFP9AnalyticFrontiers.jtEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/NonPerturbative2DJTAndPageCurve.lean#L871) (L871)
-
-</details>
-
-<a id="module-e04bfc573366"></a>
-
-<details>
-<summary>PowersTypeIIIFactors.lean — 188 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean`
-
-Imports: `QuantumFrontierFoundations.AlgebraicQFTAndModularFlow`, `UmegakiDPI.Corollaries`, `Becoming.Kernel.Modal`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9AnalyticFrontiers.fin2_eq_zero_or_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L97) | 97 |
-| [CFP9AnalyticFrontiers.fin4_cases](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L102) | 102 |
-| [CFP9AnalyticFrontiers.powersWeight_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L113) | 113 |
-| [CFP9AnalyticFrontiers.powersWeight_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L116) | 116 |
-| [CFP9AnalyticFrontiers.powersWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L119) | 119 |
-| [CFP9AnalyticFrontiers.powersWeight_lt_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L126) | 126 |
-| [CFP9AnalyticFrontiers.powersWeight_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L131) | 131 |
-| [CFP9AnalyticFrontiers.powersWeight_ratio](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L136) | 136 |
-| [CFP9AnalyticFrontiers.powersSingleSiteMat_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L146) | 146 |
-| [CFP9AnalyticFrontiers.tensorProdMat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L167) | 167 |
-| [CFP9AnalyticFrontiers.tensorProdMat_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L184) | 184 |
-| [CFP9AnalyticFrontiers.tensorProdMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L195) | 195 |
-| [CFP9AnalyticFrontiers.tensorProdMat_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L200) | 200 |
-| [CFP9AnalyticFrontiers.tensorProdMat_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L205) | 205 |
-| [CFP9AnalyticFrontiers.cylinderProdWeight_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L227) | 227 |
-| [CFP9AnalyticFrontiers.cylinderProdWeight_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L231) | 231 |
-| [CFP9AnalyticFrontiers.powersCylinderMat_eq_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L242) | 242 |
-| [CFP9AnalyticFrontiers.powersCylinderMat_isPosDef](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L251) | 251 |
-| [CFP9AnalyticFrontiers.powersCylinderExpect_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L272) | 272 |
-| [CFP9AnalyticFrontiers.powersCylinderExpect_tensorProdMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L277) | 277 |
-| [CFP9AnalyticFrontiers.joinConfig_restrict](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L319) | 319 |
-| [CFP9AnalyticFrontiers.joinConfig_tail](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L324) | 324 |
-| [CFP9AnalyticFrontiers.cylinderProdWeight_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L347) | 347 |
-| [CFP9AnalyticFrontiers.embedCylinderMat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L369) | 369 |
-| [CFP9AnalyticFrontiers.embedCylinderMat_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L387) | 387 |
-| [CFP9AnalyticFrontiers.embedCylinderMat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L425) | 425 |
-| [CFP9AnalyticFrontiers.embedCylinderMat_refl](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L460) | 460 |
-| [CFP9AnalyticFrontiers.embedCylinderMat_trans](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L471) | 471 |
-| [CFP9AnalyticFrontiers.powersCylinderExpect_embed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L504) | 504 |
-| [CFP9AnalyticFrontiers.powersLimitExpect_liftTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L590) | 590 |
-| [CFP9AnalyticFrontiers.powersLimitExpect_well_defined](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L595) | 595 |
-| [CFP9AnalyticFrontiers.cylinderProdWeight_eq_pow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L611) | 611 |
-| [CFP9AnalyticFrontiers.powersModularGen_exp_diag](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L636) | 636 |
-| [CFP9AnalyticFrontiers.sigmaFlow_entry](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L647) | 647 |
-| [CFP9AnalyticFrontiers.modularGen_diff_eq_hamming](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L673) | 673 |
-| [CFP9AnalyticFrontiers.sigmaFlow_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L685) | 685 |
-| [CFP9AnalyticFrontiers.sigmaFlow_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L691) | 691 |
-| [CFP9AnalyticFrontiers.sigmaFlow_embed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L701) | 701 |
-| [CFP9AnalyticFrontiers.powersCylinderElem_modularFlow_respects_equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L746) | 746 |
-| [CFP9AnalyticFrontiers.sigmaFlow_tensorProdMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L756) | 756 |
-| [CFP9AnalyticFrontiers.powersConnesPeriod_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L816) | 816 |
-| [CFP9AnalyticFrontiers.complex_exp_nat_mul_two_pi_I](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L821) | 821 |
-| [CFP9AnalyticFrontiers.sigmaFlow_period](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L836) | 836 |
-| [CFP9AnalyticFrontiers.powersModularGen_eq_modularGenerator](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L871) | 871 |
-| [CFP9AnalyticFrontiers.powersCylinder_satisfies_kms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L890) | 890 |
-| [CFP9AnalyticFrontiers.powersLimitExpect_kms](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L904) | 904 |
-| [CFP9AnalyticFrontiers.powersLimitExpect_kms_at_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L931) | 931 |
-| [CFP9AnalyticFrontiers.purifyU_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L970) | 970 |
-| [CFP9AnalyticFrontiers.tensorProd4Mat_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L997) | 997 |
-| [CFP9AnalyticFrontiers.tensorProd4Mat_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1013) | 1013 |
-| [CFP9AnalyticFrontiers.tensorProd4Mat_conjTranspose](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1024) | 1024 |
-| [CFP9AnalyticFrontiers.purifyU_n_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1029) | 1029 |
-| [CFP9AnalyticFrontiers.gnsMatrixHom_vacuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1178) | 1178 |
-| [CFP9AnalyticFrontiers.pack4Val_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1299) | 1299 |
-| [CFP9AnalyticFrontiers.pack4Equiv_succ_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1392) | 1392 |
-| [CFP9AnalyticFrontiers.sum_range_mul_eq_sum_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1400) | 1400 |
-| [CFP9AnalyticFrontiers.sum_range_mul_eq_sum_sum_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1410) | 1410 |
-| [CFP9AnalyticFrontiers.summable_split_mod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1420) | 1420 |
-| [CFP9AnalyticFrontiers.summable_of_split_mod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1455) | 1455 |
-| [CFP9AnalyticFrontiers.tsum_split_mod_complex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1473) | 1473 |
-| [CFP9AnalyticFrontiers.finBlockFun_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1511) | 1511 |
-| [CFP9AnalyticFrontiers.finBlockFun_memℓp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1522) | 1522 |
-| [CFP9AnalyticFrontiers.finBlockOp_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1599) | 1599 |
-| [CFP9AnalyticFrontiers.gnsOp_apply_pack4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1749) | 1749 |
-| [CFP9AnalyticFrontiers.gnsOp_vacuum_expect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1770) | 1770 |
-| [CFP9AnalyticFrontiers.gnsOp_embed_succ](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1813) | 1813 |
-| [CFP9AnalyticFrontiers.gnsOp_embed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1991) | 1991 |
-| [CFP9AnalyticFrontiers.gnsOp_mem_powersGNSVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2005) | 2005 |
-| [CFP9AnalyticFrontiers.modularCharge_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2030) | 2030 |
-| [CFP9AnalyticFrontiers.modularCharge_mul_four_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2033) | 2033 |
-| [CFP9AnalyticFrontiers.modularCharge_pack4Val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2049) | 2049 |
-| [CFP9AnalyticFrontiers.delta_unbounded_above](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2071) | 2071 |
-| [CFP9AnalyticFrontiers.powersModularGen_norm_unbounded](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2088) | 2088 |
-| [CFP9AnalyticFrontiers.deltaPowPhase_norm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2116) | 2116 |
-| [CFP9AnalyticFrontiers.deltaPowPhase_pack4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2119) | 2119 |
-| [CFP9AnalyticFrontiers.deltaPowIt_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2158) | 2158 |
-| [CFP9AnalyticFrontiers.deltaPowIt_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2162) | 2162 |
-| [CFP9AnalyticFrontiers.deltaPowIt_add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2167) | 2167 |
-| [CFP9AnalyticFrontiers.deltaPowIt_star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2180) | 2180 |
-| [CFP9AnalyticFrontiers.deltaPowIt_isUnitary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2195) | 2195 |
-| [CFP9AnalyticFrontiers.deltaPowIt_fixes_vacuum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2202) | 2202 |
-| [CFP9AnalyticFrontiers.deltaPowIt_conj_gnsOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2215) | 2215 |
-| [CFP9AnalyticFrontiers.star_oddShift_mul_evenShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2416) | 2416 |
-| [CFP9AnalyticFrontiers.dyadicShift_iso](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2421) | 2421 |
-| [CFP9AnalyticFrontiers.dyadicShift_orth_lt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2434) | 2434 |
-| [CFP9AnalyticFrontiers.dyadicShift_pairwise_orth](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2452) | 2452 |
-| [CFP9AnalyticFrontiers.no_faithful_finite_trace_of_infinite_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2482) | 2482 |
-| [CFP9AnalyticFrontiers.boundedOpL2_no_faithful_finite_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2488) | 2488 |
-| [CFP9AnalyticFrontiers.l2LeftVN_no_faithful_finite_trace_inf](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2492) | 2492 |
-| [CFP9AnalyticFrontiers.powersLimitExpect_not_tracial](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2499) | 2499 |
-| [CFP9AnalyticFrontiers.powers_no_kms_compatible_finite_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2575) | 2575 |
-| [CFP9AnalyticFrontiers.partialTraceCylinderChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2793) | 2793 |
-| [CFP9AnalyticFrontiers.partialTraceCylinderChannel_powers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2808) | 2808 |
-| [CFP9AnalyticFrontiers.cylinderRelEnt_monotone](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2858) | 2858 |
-| [CFP9AnalyticFrontiers.umegakiRelEnt_le_arakiRelEntENN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2875) | 2875 |
-| [CFP9AnalyticFrontiers.arakiRelEnt_self](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2879) | 2879 |
-| [CFP9AnalyticFrontiers.arakiRelEntENN_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2908) | 2908 |
-| [CFP9AnalyticFrontiers.arakiRelEnt_dpi](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2922) | 2922 |
-| [CFP9AnalyticFrontiers.tailPowersWeight_nonneg](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2942) | 2942 |
-| [CFP9AnalyticFrontiers.tailPowersWeight_sum](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2946) | 2946 |
-| [CFP9AnalyticFrontiers.appendPowersChannel_apply](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2991) | 2991 |
-| [CFP9AnalyticFrontiers.appendPowersChannel_powers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3069) | 3069 |
-| [CFP9AnalyticFrontiers.partialTrace_appendPowers](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3090) | 3090 |
-| [CFP9AnalyticFrontiers.joinConfig_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3118) | 3118 |
-| [CFP9AnalyticFrontiers.partialTraceCylinderChannel_comp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3132) | 3132 |
-| [CFP9AnalyticFrontiers.partialTrace_appendPowers_mid](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3142) | 3142 |
-| [CFP9AnalyticFrontiers.localPerturb_relEnt_eq_const](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3262) | 3262 |
-| [CFP9AnalyticFrontiers.arakiRelEnt_localPerturb_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3294) | 3294 |
-| [CFP9AnalyticFrontiers.vonNeumannEntropy_diagonal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3328) | 3328 |
-| [CFP9AnalyticFrontiers.powersSingleSiteEntropy_pos](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3346) | 3346 |
-| [CFP9AnalyticFrontiers.powersCylinder_vonNeumannEntropy_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3356) | 3356 |
-| [CFP9AnalyticFrontiers.powersCylinder_vonNeumannEntropy_diverges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3403) | 3403 |
-| [CFP9AnalyticFrontiers.powers_typeIII_synthesis](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3456) | 3456 |
-| [CFP9AnalyticFrontiers.powers_finite_prefix_not_entails_infinite_alignment](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3479) | 3479 |
-| [CFP9AnalyticFrontiers.powers_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3630) | 3630 |
-
-Definitions and types:
-
-- `def` [CFP9AnalyticFrontiers.powersWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L110) (L110)
-- `def` [CFP9AnalyticFrontiers.powersSingleSiteMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L143) (L143)
-- `def` [CFP9AnalyticFrontiers.powersSingleSiteState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L151) (L151)
-- `abbrev` [CFP9AnalyticFrontiers.QubitConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L159) (L159)
-- `def` [CFP9AnalyticFrontiers.tensorProdMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L163) (L163)
-- `def` [CFP9AnalyticFrontiers.cylinderProdWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L224) (L224)
-- `def` [CFP9AnalyticFrontiers.powersCylinderMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L238) (L238)
-- `def` [CFP9AnalyticFrontiers.powersCylinderState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L257) (L257)
-- `def` [CFP9AnalyticFrontiers.powersCylinderExpect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L266) (L266)
-- `abbrev` [CFP9AnalyticFrontiers.TailIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L286) (L286)
-- `def` [CFP9AnalyticFrontiers.restrictConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L289) (L289)
-- `def` [CFP9AnalyticFrontiers.tailConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L293) (L293)
-- `def` [CFP9AnalyticFrontiers.joinConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L297) (L297)
-- `def` [CFP9AnalyticFrontiers.splitConfigEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L301) (L301)
-- `def` [CFP9AnalyticFrontiers.splitFinEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L330) (L330)
-- `def` [CFP9AnalyticFrontiers.embedCylinderMat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L359) (L359)
-- `def` [CFP9AnalyticFrontiers.embedCylinderHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L436) (L436)
-- `structure` [CFP9AnalyticFrontiers.PowersCylinderElem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L545) (L545)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.ofTensor](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L550) (L550)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.liftTo](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L556) (L556)
-- `def` [CFP9AnalyticFrontiers.CylinderEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L561) (L561)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L565) (L565)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.add](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L571) (L571)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.smul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L577) (L577)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.star](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L582) (L582)
-- `def` [CFP9AnalyticFrontiers.powersLimitExpect](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L587) (L587)
-- `def` [CFP9AnalyticFrontiers.qubitHammingWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L608) (L608)
-- `def` [CFP9AnalyticFrontiers.powersModularGen](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L626) (L626)
-- `def` [CFP9AnalyticFrontiers.sigmaFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L631) (L631)
-- `def` [CFP9AnalyticFrontiers.PowersCylinderElem.modularFlow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L741) (L741)
-- `def` [CFP9AnalyticFrontiers.powersConnesPeriod](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L813) (L813)
-- `def` [CFP9AnalyticFrontiers.site4Equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L950) (L950)
-- `def` [CFP9AnalyticFrontiers.purifyU](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L965) (L965)
-- `def` [CFP9AnalyticFrontiers.tensorProd4Mat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L993) (L993)
-- `def` [CFP9AnalyticFrontiers.leftBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1039) (L1039)
-- `def` [CFP9AnalyticFrontiers.rightBits](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1042) (L1042)
-- `def` [CFP9AnalyticFrontiers.liftLeft4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1047) (L1047)
-- `def` [CFP9AnalyticFrontiers.config4SplitEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1052) (L1052)
-- `def` [CFP9AnalyticFrontiers.gnsMatrixHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1066) (L1066)
-- `def` [CFP9AnalyticFrontiers.pack4Val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1295) (L1295)
-- `def` [CFP9AnalyticFrontiers.unpack4Val](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1308) (L1308)
-- `def` [CFP9AnalyticFrontiers.fin4TupleEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1317) (L1317)
-- `def` [CFP9AnalyticFrontiers.pack4Equiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1367) (L1367)
-- `def` [CFP9AnalyticFrontiers.mat4ToFin](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1501) (L1501)
-- `def` [CFP9AnalyticFrontiers.finBlockFun](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1506) (L1506)
-- `def` [CFP9AnalyticFrontiers.finBlockOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1551) (L1551)
-- `def` [CFP9AnalyticFrontiers.finBlockHom](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1605) (L1605)
-- `def` [CFP9AnalyticFrontiers.gnsOp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L1710) (L1710)
-- `def` [CFP9AnalyticFrontiers.powersGNSVN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2000) (L2000)
-- `def` [CFP9AnalyticFrontiers.digitCharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2018) (L2018)
-- `def` [CFP9AnalyticFrontiers.modularCharge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2025) (L2025)
-- `def` [CFP9AnalyticFrontiers.deltaPowEigenvalue](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2065) (L2065)
-- `def` [CFP9AnalyticFrontiers.deltaPowPhase](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2113) (L2113)
-- `def` [CFP9AnalyticFrontiers.deltaPowIt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2131) (L2131)
-- `def` [CFP9AnalyticFrontiers.dyadicShift](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2412) (L2412)
-- `def` [CFP9AnalyticFrontiers.boundedOpL2_hasInfiniteIsometrySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2465) (L2465)
-- `def` [CFP9AnalyticFrontiers.l2LeftVN_hasInfiniteIsometrySplit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2473) (L2473)
-- `def` [CFP9AnalyticFrontiers.powers_finite_slice_faithful_trace](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2666) (L2666)
-- `def` [CFP9AnalyticFrontiers.partialTraceCylinderChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2737) (L2737)
-- `structure` [CFP9AnalyticFrontiers.CylinderStateSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2845) (L2845)
-- `def` [CFP9AnalyticFrontiers.powersCylinderSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2851) (L2851)
-- `def` [CFP9AnalyticFrontiers.arakiRelEntENN](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2868) (L2868)
-- `def` [CFP9AnalyticFrontiers.arakiRelEnt](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2872) (L2872)
-- `structure` [CFP9AnalyticFrontiers.CylinderChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2894) (L2894)
-- `def` [CFP9AnalyticFrontiers.tailPowersWeight](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2939) (L2939)
-- `def` [CFP9AnalyticFrontiers.appendPowersChannel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L2953) (L2953)
-- `def` [CFP9AnalyticFrontiers.splitTailEquiv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3100) (L3100)
-- `def` [CFP9AnalyticFrontiers.localPerturbSeq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3228) (L3228)
-- `def` [CFP9AnalyticFrontiers.vonNeumannEntropy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3324) (L3324)
-- `structure` [CFP9AnalyticFrontiers.PowersTypeIIIModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3425) (L3425)
-- `structure` [CFP9AnalyticFrontiers.PowersTypeIIILaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3434) (L3434)
-- `def` [CFP9AnalyticFrontiers.FinitePrefixAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3472) (L3472)
-- `def` [CFP9AnalyticFrontiers.MatchesPowersLimit](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/PowersTypeIIIFactors.lean#L3476) (L3476)
-
-</details>
-
-<a id="module-9f034f46b983"></a>
-
-<details>
-<summary>UnifiedMotherLaw.lean — 43 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean) · [Theory](../../topics/APPROX-HSMI-AND-EFFECTIVE-WINDOW.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.FinitePrefixFirewall`, `OperationalSpace.Base`, `ScaleRenormalization`, `OverlapGapGluing`, `InevitableLaws`, `QuantumFrontierFoundations.AlgebraicQFTAndModularFlow`, `QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets`, `CausalSpaceProjection`, `QuantumDeepFoundations.SpatialCollapseAndMicrocausality`, `ConstructiveSynthesis.WaldChernoffDetection`, `CFP9AnalyticFrontiers.PowersTypeIIIFactors`, `CFP9AnalyticFrontiers.LatticeYMAreaLawAnd2DYM`, `CFP9AnalyticFrontiers.NonPerturbative2DJTAndPageCurve`, `Mathlib.Tactic`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9AnalyticFrontiers.MotherSystem.toExactLifting](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L128) | 128 |
-| [CFP9AnalyticFrontiers.MotherSystem.gfp_iff_stepPow_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L134) | 134 |
-| [CFP9AnalyticFrontiers.MotherSystem.openFuture_iff_stepPow_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L143) | 143 |
-| [CFP9AnalyticFrontiers.mother_bidirectional_preserves_gfp](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L163) | 163 |
-| [CFP9AnalyticFrontiers.mother_bidirectional_preserves_open_future](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L174) | 174 |
-| [CFP9AnalyticFrontiers.mother_fiber_exactness_iff](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L185) | 185 |
-| [CFP9AnalyticFrontiers.mother_fiber_split_refutes_global_cert](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L212) | 212 |
-| [CFP9AnalyticFrontiers.mother_anchor_non_entails_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L222) | 222 |
-| [CFP9AnalyticFrontiers.motherLawProperties_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L252) | 252 |
-| [CFP9AnalyticFrontiers.rgCanonicalMotherSystem_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L291) | 291 |
-| [CFP9AnalyticFrontiers.gaugeCanonicalMotherSystem_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L330) | 330 |
-| [CFP9AnalyticFrontiers.gribov_copy_mother_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L356) | 356 |
-| [CFP9AnalyticFrontiers.lattice_gribov_mother_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L388) | 388 |
-| [CFP9AnalyticFrontiers.gravityCanonicalMotherSystem_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L460) | 460 |
-| [CFP9AnalyticFrontiers.jt_renorm_mother_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L494) | 494 |
-| [CFP9AnalyticFrontiers.powers_cylinder_mother_fiber_split](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L536) | 536 |
-| [CFP9AnalyticFrontiers.unifiedMotherLaw_holds](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L597) | 597 |
-| [CFP9AnalyticFrontiers.unifiedMotherLaw_inhabited](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L629) | 629 |
-| [CFP9AnalyticFrontiers.unified_mother_finite_prefix_wall](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L639) | 639 |
-| [CFP9AnalyticFrontiers.unified_mother_empirical_boundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L681) | 681 |
-| [CFP9AnalyticFrontiers.unified_mother_evaluative_non_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L784) | 784 |
-| [CFP9AnalyticFrontiers.unified_mother_cannot_entail_target](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L794) | 794 |
-
-Definitions and types:
-
-- `structure` [CFP9AnalyticFrontiers.MotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L103) (L103)
-- `def` [CFP9AnalyticFrontiers.MotherSystem.toRGMorphism](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L119) (L119)
-- `structure` [CFP9AnalyticFrontiers.MotherLawProperties](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L231) (L231)
-- `def` [CFP9AnalyticFrontiers.rgMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L265) (L265)
-- `def` [CFP9AnalyticFrontiers.rgCanonicalMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L284) (L284)
-- `def` [CFP9AnalyticFrontiers.gaugeOrbitMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L300) (L300)
-- `def` [CFP9AnalyticFrontiers.canonicalGaugeNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L316) (L316)
-- `structure` [CFP9AnalyticFrontiers.GaugeCanonicalMotherLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L321) (L321)
-- `def` [CFP9AnalyticFrontiers.gribovCopyMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L338) (L338)
-- `def` [CFP9AnalyticFrontiers.latticeGribovMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L370) (L370)
-- `def` [CFP9AnalyticFrontiers.gravityDressingMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L414) (L414)
-- `def` [CFP9AnalyticFrontiers.canonicalObserverClockAlgebra](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L448) (L448)
-- `def` [CFP9AnalyticFrontiers.gravityCanonicalMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L457) (L457)
-- `def` [CFP9AnalyticFrontiers.jtRenormMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L476) (L476)
-- `def` [CFP9AnalyticFrontiers.canonicalPowersModel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L508) (L508)
-- `def` [CFP9AnalyticFrontiers.powersCylinderMotherSystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L518) (L518)
-- `structure` [CFP9AnalyticFrontiers.UnifiedMotherConfig](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L566) (L566)
-- `structure` [CFP9AnalyticFrontiers.UnifiedMotherLaw](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L579) (L579)
-- `def` [CFP9AnalyticFrontiers.unifiedMotherConfigWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L618) (L618)
-- `structure` [CFP9AnalyticFrontiers.UnifiedEmpiricalBoundary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L654) (L654)
-- `def` [CFP9AnalyticFrontiers.unifiedMotherEvaluativeWitness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers/UnifiedMotherLaw.lean#L771) (L771)
-
-</details>
-
-<a id="module-9d9264f42b77"></a>
-
-<details>
-<summary>CFP9DiscreteGaugeGravity.lean — 4 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean) · [Theory](../../topics/CONTINUUM-SPACETIME-EMERGENCE.md) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md)
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean`
-
-Imports: `CFP9DiscreteGaugeGravity.DynamicCausalSets`, `CFP9DiscreteGaugeGravity.DiscreteGaugeGluing`, `CFP9DiscreteGaugeGravity.HolographicQEC`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.cfp9a_discrete_gravity_gauge_holography_bridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L77) | 77 |
-| [CFP9DiscreteGaugeGravity.cfp9a_finite_prefix_never_certifies_eternal](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L93) | 93 |
-| [CFP9DiscreteGaugeGravity.cfp9a_dynamics_not_entails_normative](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L114) | 114 |
-
-Definitions and types:
-
-- `structure` [CFP9DiscreteGaugeGravity.CFP9aTriLayerBridge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity.lean#L55) (L55)
-
-</details>
-
-<a id="module-6423742d4143"></a>
-
-<details>
-<summary>DiscreteGaugeGluing.lean — 138 explicit declarations</summary>
-
-[Source](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean) · [Package notes](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/README.md) · No direct module-documentation link found
-
-`experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean`
-
-Imports: `Becoming.Kernel.Modal`, `Becoming.Kernel.FiniteCounting`, `Becoming.FinitePrefixFirewall`, `Becoming.Gluing`
-
-| Theorem or lemma | Line |
-|---|---:|
-| [CFP9DiscreteGaugeGravity.bool_and_comm](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L59) | 59 |
-| [CFP9DiscreteGaugeGravity.bool_and_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L65) | 65 |
-| [CFP9DiscreteGaugeGravity.bool_false_and](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L69) | 69 |
-| [CFP9DiscreteGaugeGravity.oddOver_and_left](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L72) | 72 |
-| [CFP9DiscreteGaugeGravity.oddOver_bilinear_assoc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L79) | 79 |
-| [CFP9DiscreteGaugeGravity.boundary_of_boundary_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L141) | 141 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.eq_inv_of_mul_eq_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L178) | 178 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_inv](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L187) | 187 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_one](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L190) | 190 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L193) | 193 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.conj_abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L205) | 205 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.mul_inv_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L214) | 214 |
-| [CFP9DiscreteGaugeGravity.GaugeGroup.inv_mul_head](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L219) | 219 |
-| [CFP9DiscreteGaugeGravity.z2GaugeGroup_abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L237) | 237 |
-| [CFP9DiscreteGaugeGravity.stepSrc_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L276) | 276 |
-| [CFP9DiscreteGaugeGravity.stepDst_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L281) | 281 |
-| [CFP9DiscreteGaugeGravity.stepTransport_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L293) | 293 |
-| [CFP9DiscreteGaugeGravity.stepTransport_gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L308) | 308 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_append](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L360) | 360 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L370) | 370 |
-| [CFP9DiscreteGaugeGravity.pathHolonomy_gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L400) | 400 |
-| [CFP9DiscreteGaugeGravity.nonabelian_wilson_loop_conjugacy_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L454) | 454 |
-| [CFP9DiscreteGaugeGravity.nonabelian_wilson_class_observable_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L463) | 463 |
-| [CFP9DiscreteGaugeGravity.abelian_wilson_loop_gauge_invariant](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L476) | 476 |
-| [CFP9DiscreteGaugeGravity.discrete_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L500) | 500 |
-| [CFP9DiscreteGaugeGravity.cube_d1_d2_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L589) | 589 |
-| [CFP9DiscreteGaugeGravity.cube_d2_d3_zero](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L594) | 594 |
-| [CFP9DiscreteGaugeGravity.holonomy_whisker](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L660) | 660 |
-| [CFP9DiscreteGaugeGravity.pull_left_2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L688) | 688 |
-| [CFP9DiscreteGaugeGravity.pull_left_3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L692) | 692 |
-| [CFP9DiscreteGaugeGravity.pull_left_4](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L697) | 697 |
-| [CFP9DiscreteGaugeGravity.pull_left_5](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L702) | 702 |
-| [CFP9DiscreteGaugeGravity.holonomy_4_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L707) | 707 |
-| [CFP9DiscreteGaugeGravity.conj_face4_eq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L712) | 712 |
-| [CFP9DiscreteGaugeGravity.six_face_cube_cancel](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L723) | 723 |
-| [CFP9DiscreteGaugeGravity.cube_nonabelian_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L834) | 834 |
-| [CFP9DiscreteGaugeGravity.cube_abelian_bianchi_identity](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L878) | 878 |
-| [CFP9DiscreteGaugeGravity.gribov_obstruction_forbids_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L939) | 939 |
-| [CFP9DiscreteGaugeGravity.gribov_iff_parity_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L947) | 947 |
-| [CFP9DiscreteGaugeGravity.gribov_glues_iff_no_contradiction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L954) | 954 |
-| [CFP9DiscreteGaugeGravity.frustratedSites_distinct](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L994) | 994 |
-| [CFP9DiscreteGaugeGravity.frustratedPatches_cover](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L999) | 999 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_unforced](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1015) | 1015 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_every_patch_has_local_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1049) | 1049 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_contradicts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1057) | 1057 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_no_global_section](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1068) | 1068 |
-| [CFP9DiscreteGaugeGravity.frustratedZ2Cycle_gluing_cycle_link](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1081) | 1081 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessGood_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1130) | 1130 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed_not_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1133) | 1133 |
-| [CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow_not_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1137) | 1137 |
-| [CFP9DiscreteGaugeGravity.unanchored_scale_shift_blinds_observables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1147) | 1147 |
-| [CFP9DiscreteGaugeGravity.ir_only_scale_shift_blinds_observables](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1161) | 1161 |
-| [CFP9DiscreteGaugeGravity.unanchored_scale_not_entails](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1175) | 1175 |
-| [CFP9DiscreteGaugeGravity.scaleState_eq_of_bilateral](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1181) | 1181 |
-| [CFP9DiscreteGaugeGravity.bilateral_refines_uvOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1192) | 1192 |
-| [CFP9DiscreteGaugeGravity.bilateral_refines_irOnly](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1196) | 1196 |
-| [CFP9DiscreteGaugeGravity.bilateral_closed_obs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1200) | 1200 |
-| [CFP9DiscreteGaugeGravity.bilateral_scale_anchor_restores_uniqueness](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1224) | 1224 |
-| [CFP9DiscreteGaugeGravity.bilateral_readout_unique_on_fiber](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1254) | 1254 |
-
-Definitions and types:
-
-- `inductive` [CFP9DiscreteGaugeGravity.LatticeDim](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L93) (L93)
-- `def` [CFP9DiscreteGaugeGravity.LatticeDim.toNat](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L99) (L99)
-- `def` [CFP9DiscreteGaugeGravity.LatticeDim.has3Cells](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L105) (L105)
-- `structure` [CFP9DiscreteGaugeGravity.LatticeComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L112) (L112)
-- `def` [CFP9DiscreteGaugeGravity.boundary1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L127) (L127)
-- `def` [CFP9DiscreteGaugeGravity.boundary2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L131) (L131)
-- `def` [CFP9DiscreteGaugeGravity.boundary3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L135) (L135)
-- `structure` [CFP9DiscreteGaugeGravity.GaugeGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L158) (L158)
-- `def` [CFP9DiscreteGaugeGravity.GaugeGroup.conj](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L171) (L171)
-- `def` [CFP9DiscreteGaugeGravity.GaugeGroup.Abelian](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L175) (L175)
-- `def` [CFP9DiscreteGaugeGravity.z2GaugeGroup](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L227) (L227)
-- `def` [CFP9DiscreteGaugeGravity.EdgeConn](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L244) (L244)
-- `def` [CFP9DiscreteGaugeGravity.VertexGauge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L247) (L247)
-- `inductive` [CFP9DiscreteGaugeGravity.EdgeDir](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L250) (L250)
-- `def` [CFP9DiscreteGaugeGravity.EdgeDir.flip](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L254) (L254)
-- `structure` [CFP9DiscreteGaugeGravity.OrientedEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L259) (L259)
-- `def` [CFP9DiscreteGaugeGravity.OrientedEdge.rev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L263) (L263)
-- `def` [CFP9DiscreteGaugeGravity.stepSrc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L266) (L266)
-- `def` [CFP9DiscreteGaugeGravity.stepDst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L271) (L271)
-- `def` [CFP9DiscreteGaugeGravity.stepTransport](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L287) (L287)
-- `def` [CFP9DiscreteGaugeGravity.gaugeTransform](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L303) (L303)
-- `inductive` [CFP9DiscreteGaugeGravity.LatticePath](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L332) (L332)
-- `def` [CFP9DiscreteGaugeGravity.pathAppend](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L339) (L339)
-- `def` [CFP9DiscreteGaugeGravity.pathRev](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L345) (L345)
-- `def` [CFP9DiscreteGaugeGravity.pathHolonomy](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L354) (L354)
-- `def` [CFP9DiscreteGaugeGravity.wilsonLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L391) (L391)
-- `def` [CFP9DiscreteGaugeGravity.plaqFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L488) (L488)
-- `def` [CFP9DiscreteGaugeGravity.bianchiCellFlux](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L493) (L493)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeVertex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L509) (L509)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeEdge](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L512) (L512)
-- `inductive` [CFP9DiscreteGaugeGravity.CubePlaq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L517) (L517)
-- `inductive` [CFP9DiscreteGaugeGravity.CubeCell](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L520) (L520)
-- `def` [CFP9DiscreteGaugeGravity.cubeVerts](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L523) (L523)
-- `def` [CFP9DiscreteGaugeGravity.cubeEdges](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L526) (L526)
-- `def` [CFP9DiscreteGaugeGravity.cubePlaqs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L529) (L529)
-- `def` [CFP9DiscreteGaugeGravity.cubeCells](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L532) (L532)
-- `def` [CFP9DiscreteGaugeGravity.cubeVertIdx](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L534) (L534)
-- `def` [CFP9DiscreteGaugeGravity.cubeVertEq](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L544) (L544)
-- `def` [CFP9DiscreteGaugeGravity.cubeSrc](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L547) (L547)
-- `def` [CFP9DiscreteGaugeGravity.cubeDst](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L552) (L552)
-- `def` [CFP9DiscreteGaugeGravity.cubeD1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L557) (L557)
-- `def` [CFP9DiscreteGaugeGravity.cubeD2](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L560) (L560)
-- `def` [CFP9DiscreteGaugeGravity.cubeD3](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L586) (L586)
-- `def` [CFP9DiscreteGaugeGravity.cubeComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L600) (L600)
-- `def` [CFP9DiscreteGaugeGravity.cubeIn4DComplex](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L615) (L615)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFz0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L630) (L630)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFz1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L634) (L634)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFy0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L638) (L638)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFy1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L642) (L642)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFx0](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L646) (L646)
-- `def` [CFP9DiscreteGaugeGravity.cubeFaceFx1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L650) (L650)
-- `def` [CFP9DiscreteGaugeGravity.whiskerLoop](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L655) (L655)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFz1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L679) (L679)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFy1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L682) (L682)
-- `def` [CFP9DiscreteGaugeGravity.cubeWhiskeredFx1](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L685) (L685)
-- `structure` [CFP9DiscreteGaugeGravity.GaugePatchNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L909) (L909)
-- `def` [CFP9DiscreteGaugeGravity.GaugePatchNet.toParitySystem](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L918) (L918)
-- `def` [CFP9DiscreteGaugeGravity.HasLocalGaugeSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L923) (L923)
-- `def` [CFP9DiscreteGaugeGravity.HasGlobalGaugeSection](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L928) (L928)
-- `def` [CFP9DiscreteGaugeGravity.GribovObstruction](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L933) (L933)
-- `inductive` [CFP9DiscreteGaugeGravity.FrustratedCycleSite](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L964) (L964)
-- `inductive` [CFP9DiscreteGaugeGravity.FrustratedCyclePatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L969) (L969)
-- `def` [CFP9DiscreteGaugeGravity.frustratedSites](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L974) (L974)
-- `def` [CFP9DiscreteGaugeGravity.frustratedPatches](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L976) (L976)
-- `def` [CFP9DiscreteGaugeGravity.frustratedInPatch](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L978) (L978)
-- `def` [CFP9DiscreteGaugeGravity.frustratedTarget](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L989) (L989)
-- `def` [CFP9DiscreteGaugeGravity.frustratedZ2CycleNet](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1005) (L1005)
-- `structure` [CFP9DiscreteGaugeGravity.ScaleState](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1091) (L1091)
-- `def` [CFP9DiscreteGaugeGravity.ScaleCoupledObs](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1099) (L1099)
-- `def` [CFP9DiscreteGaugeGravity.uvOnlySummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1103) (L1103)
-- `def` [CFP9DiscreteGaugeGravity.irOnlySummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1107) (L1107)
-- `def` [CFP9DiscreteGaugeGravity.bilateralAnchorSummary](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1111) (L1111)
-- `def` [CFP9DiscreteGaugeGravity.uvOnlyScaleAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1115) (L1115)
-- `def` [CFP9DiscreteGaugeGravity.irOnlyScaleAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1119) (L1119)
-- `def` [CFP9DiscreteGaugeGravity.bilateralAnchorAgree](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1123) (L1123)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessGood](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1126) (L1126)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessIrCollapsed](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1127) (L1127)
-- `def` [CFP9DiscreteGaugeGravity.scaleWitnessUvOverflow](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1128) (L1128)
-- `structure` [CFP9DiscreteGaugeGravity.BilateralAnchorSeparation](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/cfp9-discrete-gauge-gravity/CFP9DiscreteGaugeGravity/DiscreteGaugeGluing.lean#L1206) (L1206)
 
 </details>
 

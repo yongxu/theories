@@ -66,8 +66,6 @@
       "declarations": [
         "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
         "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
-        "ProtoValenceGenesis.ble_false_of_lt",
-        "ProtoValenceGenesis.ble_true_of_le",
         "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
         "ProtoValenceGenesis.calm_prefix_constant",
         "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
@@ -241,8 +239,6 @@
       "declarations": [
         "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
         "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
-        "ProtoValenceGenesis.ble_false_of_lt",
-        "ProtoValenceGenesis.ble_true_of_le",
         "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
         "ProtoValenceGenesis.calm_prefix_constant",
         "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
@@ -254,7 +250,7 @@
         "ProtoValenceGenesis.prefix_eq_of_pointwise",
         "ProtoValenceGenesis.proto_valence_same_policy_hijacked_under_cue_decoupling"
       ],
-      "sha256": "27f6abbb349adffac106c0b9e1329e7798ae985d3548c86a6bb8993c0975eff2"
+      "sha256": "d7753d7e2f413a84d6b31fe41d4f0e03215973a8372d452c22e0769d29b62e64"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean",
@@ -268,12 +264,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/proto-valence-genesis-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "b2a196e964a1d1c2ed8a63f93f99b084a3303146271ea13cf24f8cd867c496e1"
+      "sha256": "8ecbe4da270169d476ccbedaa3a2151fa6670ca10a52bc1e2443bd8f2a363e9c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/check_proto_valence_genesis.py",
       "role": "integration",
-      "sha256": "2ad7ac63ebe81cccd5e61723e2275bd210ba8aa4b55693ba1ea7085bf08877b7"
+      "sha256": "a1b150074e7b8cc36b6ce8b222af0c17fcf54f15b71f0a1145dd714566771f1b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/test_proto_valence_genesis_tampers.py",

@@ -1203,5 +1203,53 @@
    "en": "Combines both a normative commitment/ought and an unproved dynamical claim.",
    "zh": "同时包含规范价值定向主张与尚未证明的动力学主张。"
   }
+ },
+ "dynamics_subkinds": [
+  "open-mechanism",
+  "empirical-or-historical",
+  "metaphysical-ontology"
+ ],
+ "dynamics_subkind_meanings": {
+  "open-mechanism": {
+   "en": "Generalizable structural or causal mechanism formalizable in pure dynamics (true queue for Lean 4 formalization).",
+   "zh": "可在纯粹动力学中形式化的普遍结构或因果机制（真正进入 Lean 4 形式化队列）。"
+  },
+  "empirical-or-historical": {
+   "en": "Specific historical cycle, contingent empirical parameter, or real-world institutional claim (Firewall 1: Finite ⊭ Eternal; belongs to empirical correspondence/TESTS, not pure Lean proof).",
+   "zh": "具体历史周期、经验参数或现实制度断言（火墙一：有限 ⊭ 永恒；属于经验对应与实验检验，而非纯 Lean 定理）。"
+  },
+  "metaphysical-ontology": {
+   "en": "Trans-empirical or metaphysical ontology claim (e.g., subtle karmic carrier, divine retribution agent, cosmic teleology) outside finite relational dynamics.",
+   "zh": "超越有限关系动力基底的形而上学或神学本体主张（如跨世微细身载体、神圣报应主体、宇宙目的论等）。"
+  }
+ },
+ "no_counterpart_kinds": [
+  "normative-or-theological",
+  "already-covered-relink",
+  "empirical-historical",
+  "metaphysical-ontology",
+  "open-mechanism"
+ ],
+ "no_counterpart_kind_meanings": {
+  "normative-or-theological": {
+   "en": "Purely normative, liturgical, devotional, or theological claim outside bare dynamics (Firewall 2: Dynamics ⊭ Orientation).",
+   "zh": "纯粹规范、礼仪、信仰或神学主张，不进入纯粹动力学（火墙二：律 ⊭ 义）。"
+  },
+  "already-covered-relink": {
+   "en": "Covered by newly landed Lean 4 theorems (e.g., Dec 2026 packages) and queued for relinking into a reading pass.",
+   "zh": "已被新近落地的 Lean 4 定理覆盖，正待重新链接入读录。"
+  },
+  "empirical-historical": {
+   "en": "Contingent historical report, clinical calendar, or empirical correlation outside pure deductive laws (Firewall 1).",
+   "zh": "偶然历史叙事、经验历法或经验相关断言（火墙一边界）。"
+  },
+  "metaphysical-ontology": {
+   "en": "Trans-empirical metaphysical/soteriological postulate (e.g., subtle body, cosmic witness, ultimate non-dual substance).",
+   "zh": "超验形而上学或解脱本体预设（如微细身、常住见证者、宇宙实体）。"
+  },
+  "open-mechanism": {
+   "en": "Genuine unformalized structural/dynamical mechanism awaiting Lean 4 formalization.",
+   "zh": "真正尚未形式化的结构或动力学机制，待建 Lean 4 定理。"
+  }
  }
 }

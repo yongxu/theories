@@ -67,9 +67,9 @@
   ]
  },
  "counts": {
-  "laws": 5862,
+  "laws": 5875,
   "no_declarations": 10,
-  "outside": 989,
+  "outside": 1002,
   "grammar": 1384,
   "balance, represented": 693,
   "anchor, not reached": 211,
@@ -11362,6 +11362,45 @@
      "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
      "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
      "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+    ],
+    "outside": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
     ]
    }
   ],
@@ -24158,6 +24197,58 @@
     "dependence": "anchor, not reached"
    }
   ],
+  "endogenous-discovery-and-open-feature-emergence": [
+   {
+    "law": 1,
+    "declarations": [
+     "EndogenousDiscovery.MeasurementAndHandoff.relabel_control_preserves_fiber_and_blocks_uniform",
+     "EndogenousDiscovery.MeasurementAndHandoff.openConcern_relabel_trap_neutralized_by_active_probe",
+     "EndogenousDiscovery.MeasurementAndHandoff.endogenous_discovery_handoff_wins",
+     "EndogenousDiscovery.SemanticGrounding.passive_mimic_zero_obs_error_collapses_under_shift",
+     "EndogenousDiscovery.SemanticGrounding.active_probe_refutes_ungrounded",
+     "EndogenousDiscovery.SemanticGrounding.finite_probing_never_certifies_eternal_grounding",
+     "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2",
+     "EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep",
+     "EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback"
+    ],
+    "outside": [
+     "EndogenousDiscovery.MeasurementAndHandoff.relabel_control_preserves_fiber_and_blocks_uniform",
+     "EndogenousDiscovery.MeasurementAndHandoff.openConcern_relabel_trap_neutralized_by_active_probe",
+     "EndogenousDiscovery.MeasurementAndHandoff.endogenous_discovery_handoff_wins",
+     "EndogenousDiscovery.SemanticGrounding.passive_mimic_zero_obs_error_collapses_under_shift",
+     "EndogenousDiscovery.SemanticGrounding.active_probe_refutes_ungrounded",
+     "EndogenousDiscovery.SemanticGrounding.finite_probing_never_certifies_eternal_grounding",
+     "EndogenousDiscovery.SemanticGrounding.grounded_discovery_respects_firewall2",
+     "EndogenousDiscovery.CrossTrackBridges.discovered_coord_iff_context_fiber_indep",
+     "EndogenousDiscovery.CrossTrackBridges.endogenousDiscovery_to_fibrationPullback"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+     "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+     "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+     "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+     "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall",
+     "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable"
+    ],
+    "outside": [
+     "EndogenousDiscovery.HistorySplitting.splitting_suffix_strictly_refines_fibers",
+     "EndogenousDiscovery.HistorySplitting.redundant_suffix_zero_gain",
+     "EndogenousDiscovery.HistorySplitting.endogenous_splitting_synthesizes_feasible_coord",
+     "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_progress_viable_deadline",
+     "EndogenousDiscovery.DynamicStageHandoff.dynamic_handoff_erasure_wall",
+     "EndogenousDiscovery.DistributionalWall.zero_tv_passive_mimic_collapses_to_unit_tv_under_shift",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.qtree_blackbox_discovery_blindness_wall",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_too_slow_impossibility_wall",
+     "EndogenousDiscovery.DiscoveryPhaseBoundary.discovery_within_headroom_viable"
+    ]
+   }
+  ],
   "endogenous-headroom-minimax-dp": [
    {
     "law": 1,
@@ -24190,61 +24281,47 @@
     "declarations": [
      "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
      "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
-     "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
-     "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
      "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
      "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
      "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
      "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
      "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
-     "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
-     "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
-     "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false"
+     "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods"
     ],
     "outside": [
      "EndogenousOrderEscape.EmergentVetoGenesis.additive_unfiltered_learner_captured_by_proxy_flood",
      "EndogenousOrderEscape.EmergentVetoGenesis.bare_veto_law_inhabited",
-     "EndogenousOrderEscape.EmergentVetoGenesis.ble_false_of_not_le",
-     "EndogenousOrderEscape.EmergentVetoGenesis.ble_true_of_le",
      "EndogenousOrderEscape.EmergentVetoGenesis.delayedRuinTrace_unsafe",
      "EndogenousOrderEscape.EmergentVetoGenesis.delayed_ruin_blind_spot",
      "EndogenousOrderEscape.EmergentVetoGenesis.emergent_veto_eval_indep",
      "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_iff_veto_guarded",
      "EndogenousOrderEscape.EmergentVetoGenesis.induced_dyn_order_strict_and_partial",
-     "EndogenousOrderEscape.EmergentVetoGenesis.le_of_ble_true",
-     "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods",
-     "EndogenousOrderEscape.EmergentVetoGenesis.not_le_of_ble_false"
+     "EndogenousOrderEscape.EmergentVetoGenesis.multiplicative_ruin_resists_all_proxy_floods"
     ]
    },
    {
     "law": 2,
     "declarations": [
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure"
+     "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice"
     ],
     "outside": [
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.ble_false_of_not_le",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.cold_start_myopic_still_blocked",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.concrete_escape_horizon_witness",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.correlated_global_shock_defeats_insurance",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.escape_law_inhabited",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.horizon_extension_escapes_wall_trap",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.insufficient_headroom_forces_wall",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.le_of_add_le_add_right_pure",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.local_feeder_shock_eliminates_wall_builder",
      "EndogenousOrderEscape.WallTrapEscapeDynamics.myopic_wall_trap_holds",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice",
-     "EndogenousOrderEscape.WallTrapEscapeDynamics.pred_le_pure"
+     "EndogenousOrderEscape.WallTrapEscapeDynamics.pipelined_reflux_flips_myopic_choice"
     ]
    },
    {
@@ -36562,6 +36639,54 @@
     ]
    }
   ],
+  "institutional-dynamics-exit-voice-and-generational-rate-race": [
+   {
+    "law": 1,
+    "declarations": [
+     "InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.ExitVsVoiceFeedback.internal_voice_blind_to_captured_degradation",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.captured_voice_trace_stays_silent",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.inductive_partition_voice_invariance",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_reaches_drain_threshold",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.credible_exit_triggers_finite_step_correction",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.monopoly_blocked_exit_unchecked_forever",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_finite_prefix_never_certifies",
+     "InstitutionalDynamics.ExitVsVoiceFeedback.exit_voice_mechanics_never_entails_value"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant",
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall",
+     "InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable",
+     "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+     "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
+     "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
+     "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_stability_invariant",
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_exhaustion_bound",
+     "InstitutionalDynamics.GenerationalRateRace.rate_race_overshoot_wall",
+     "InstitutionalDynamics.GenerationalRateRace.khaldun_prefix_matches_stable",
+     "InstitutionalDynamics.GenerationalRateRace.khaldun_erosion_breaches_within_bound",
+     "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
+     "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
+     "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value"
+    ]
+   }
+  ],
   "interconnected-becoming-and-phase-transitions": [
    {
     "law": 1,
@@ -37351,6 +37476,97 @@
      "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4Formation_recip",
      "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWayNet_holds",
      "Item12ScopePhaseBoundary.ContinuousOneWayFirewall.fin4OneWay_zeroReturn"
+    ]
+   },
+   {
+    "law": 7,
+    "declarations": [
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_carries_downstream",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_satisfies_p2_split",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.foreseen_scope_rewards_willful_blindness",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.mem_levelList_iff",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_true_iff",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_widensOn"
+    ],
+    "outside": [
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.actual_effect_scope_blind_to_foreclosed_loss",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.allEffectsPred_closed",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.conflated_bearer_permits_sacrifice_separate_blocks",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.deSe_indexical_refutes_step_of_invariance",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discretePoolVal_strict_mono_in_first",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.discrete_menu_unique_nash_at_cap",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_carries_downstream",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.effectClosed_satisfies_p2_split",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.foreseen_scope_rewards_willful_blindness",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.mem_levelList_iff",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_true_iff",
+     "Item12ScopePhaseBoundary.CruxAndInvarianceDissection.menuLe_widensOn"
+    ]
+   },
+   {
+    "law": 8,
+    "declarations": [
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.replicator_selection_generates_self_concern_dominance",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.steep_discount_horizon_blinds_delayed_return_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.trajPrefix_agree_before",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.universal_gradient_genesis_of_increasingInOwn",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.zero_return_outside_own_invariant_wall"
+    ],
+    "outside": [
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_finite_prefix_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.continuous_genesis_paramIndep_nonentailment",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.exists_finite_crossing_time",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.gradient_weight_linear_lower_bound",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.proxy_overpowering_destroys_self_concern_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.realWeightOrder_increasingInOwn_of_pos_on_own",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.replicator_selection_generates_self_concern_dominance",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.steep_discount_horizon_blinds_delayed_return_wall",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.trajPrefix_agree_before",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.universal_gradient_genesis_of_increasingInOwn",
+     "Item12ScopePhaseBoundary.ContinuousSelfConcernGenesis.zero_return_outside_own_invariant_wall"
+    ]
+   },
+   {
+    "law": 9,
+    "declarations": [
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_widening_nash_obstruction",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_n_player_reserve_collapse",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_stabilizes_opt_iff",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_unique_viable_nash",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq"
+    ],
+    "outside": [
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.contMenuWidens_iff_lt",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_independent_menus_never_drop_nash",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_evaluative_nonentailment",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_finite_prefix_wall",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_at_cap",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_unique_nash_unconstrained",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_menu_widening_nash_obstruction",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_n_player_reserve_collapse",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_stabilizes_opt_iff",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.continuous_reciprocal_gate_unique_viable_nash",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sharedPoolReturn_update_diff",
+     "Item12ScopePhaseBoundary.ContinuousNonBinaryCourseMenus.sum_update_eq"
     ]
    }
   ],
@@ -49708,9 +49924,6 @@
      "OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed",
      "OpenCarrierIdentity.closed_preserved_under_pullback_widening",
      "OpenCarrierIdentity.closed_relPullbackStep",
-     "OpenCarrierIdentity.countPairsWith_eq_filter_length",
-     "OpenCarrierIdentity.countPairsWith_map",
-     "OpenCarrierIdentity.distinct_filter",
      "OpenCarrierIdentity.distinct_mixedTrajA",
      "OpenCarrierIdentity.distinct_mixedTrajA_01",
      "OpenCarrierIdentity.distinct_mixedTrajB"
@@ -49722,9 +49935,6 @@
      "OpenCarrierIdentity.closed_preserved_under_faithfulRelEmbed",
      "OpenCarrierIdentity.closed_preserved_under_pullback_widening",
      "OpenCarrierIdentity.closed_relPullbackStep",
-     "OpenCarrierIdentity.countPairsWith_eq_filter_length",
-     "OpenCarrierIdentity.countPairsWith_map",
-     "OpenCarrierIdentity.distinct_filter",
      "OpenCarrierIdentity.distinct_mixedTrajA",
      "OpenCarrierIdentity.distinct_mixedTrajA_01",
      "OpenCarrierIdentity.distinct_mixedTrajB"
@@ -56272,8 +56482,6 @@
     "declarations": [
      "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
      "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
-     "ProtoValenceGenesis.ble_false_of_lt",
-     "ProtoValenceGenesis.ble_true_of_le",
      "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
      "ProtoValenceGenesis.calm_prefix_constant",
      "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
@@ -56286,8 +56494,6 @@
     "outside": [
      "ProtoValenceGenesis.autopoietic_identical_orbits_opposite_care",
      "ProtoValenceGenesis.autopoietic_persistence_not_entails_normative_care",
-     "ProtoValenceGenesis.ble_false_of_lt",
-     "ProtoValenceGenesis.ble_true_of_le",
      "ProtoValenceGenesis.blind_cue_reroute_hijack_orbit",
      "ProtoValenceGenesis.calm_prefix_constant",
      "ProtoValenceGenesis.delayed_cliff_proxy_duality_tradeoff",
@@ -92187,6 +92393,107 @@
     ]
    }
   ],
+  "wisdom-dynamics-frontier-m1-m5-institutional-mechanisms": [
+   {
+    "law": 1,
+    "declarations": [
+     "InstitutionalDynamics.PowerSplittingConsensus.one_sided_hearing_blind_to_dispute",
+     "InstitutionalDynamics.PowerSplittingConsensus.two_sided_hearing_separates_disputes",
+     "InstitutionalDynamics.PowerSplittingConsensus.central_bottleneck_correlated_collapse",
+     "InstitutionalDynamics.PowerSplittingConsensus.partitioned_local_cells_isolate_shock",
+     "InstitutionalDynamics.PowerSplittingConsensus.stag_hunt_low_trust_defects_vs_coordinated_attractor",
+     "InstitutionalDynamics.PowerSplittingConsensus.m1_prefix_never_certifies",
+     "InstitutionalDynamics.PowerSplittingConsensus.m1_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.PowerSplittingConsensus.one_sided_hearing_blind_to_dispute",
+     "InstitutionalDynamics.PowerSplittingConsensus.two_sided_hearing_separates_disputes",
+     "InstitutionalDynamics.PowerSplittingConsensus.central_bottleneck_correlated_collapse",
+     "InstitutionalDynamics.PowerSplittingConsensus.partitioned_local_cells_isolate_shock",
+     "InstitutionalDynamics.PowerSplittingConsensus.stag_hunt_low_trust_defects_vs_coordinated_attractor",
+     "InstitutionalDynamics.PowerSplittingConsensus.m1_prefix_never_certifies",
+     "InstitutionalDynamics.PowerSplittingConsensus.m1_mechanics_never_entails_value"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "InstitutionalDynamics.BeliefPublicKnowledge.belief_projection_blind_to_cooperative_capacity",
+     "InstitutionalDynamics.BeliefPublicKnowledge.reflexive_suspicion_trap_closed",
+     "InstitutionalDynamics.BeliefPublicKnowledge.verifiable_repair_exits_trap_within_bound",
+     "InstitutionalDynamics.BeliefPublicKnowledge.unverified_trust_drains_under_hidden_defector",
+     "InstitutionalDynamics.BeliefPublicKnowledge.m2_prefix_never_certifies",
+     "InstitutionalDynamics.BeliefPublicKnowledge.m2_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.BeliefPublicKnowledge.belief_projection_blind_to_cooperative_capacity",
+     "InstitutionalDynamics.BeliefPublicKnowledge.reflexive_suspicion_trap_closed",
+     "InstitutionalDynamics.BeliefPublicKnowledge.verifiable_repair_exits_trap_within_bound",
+     "InstitutionalDynamics.BeliefPublicKnowledge.unverified_trust_drains_under_hidden_defector",
+     "InstitutionalDynamics.BeliefPublicKnowledge.m2_prefix_never_certifies",
+     "InstitutionalDynamics.BeliefPublicKnowledge.m2_mechanics_never_entails_value"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "InstitutionalDynamics.HabituationAndHormesis.low_dose_hormetic_window_viability",
+     "InstitutionalDynamics.HabituationAndHormesis.high_dose_overload_exhausts_reserve",
+     "InstitutionalDynamics.HabituationAndHormesis.lute_window_viable_vs_under_and_over_failure",
+     "InstitutionalDynamics.HabituationAndHormesis.desire_escalation_widens_gap_unboundedly",
+     "InstitutionalDynamics.HabituationAndHormesis.m3_prefix_never_certifies",
+     "InstitutionalDynamics.HabituationAndHormesis.m3_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.HabituationAndHormesis.low_dose_hormetic_window_viability",
+     "InstitutionalDynamics.HabituationAndHormesis.high_dose_overload_exhausts_reserve",
+     "InstitutionalDynamics.HabituationAndHormesis.lute_window_viable_vs_under_and_over_failure",
+     "InstitutionalDynamics.HabituationAndHormesis.desire_escalation_widens_gap_unboundedly",
+     "InstitutionalDynamics.HabituationAndHormesis.m3_prefix_never_certifies",
+     "InstitutionalDynamics.HabituationAndHormesis.m3_mechanics_never_entails_value"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.probe_overhead_erodes_reserve_when_exceeding_margin",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.attention_budget_caps_full_depth_ties",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.overlay_unwinding_restores_viable_headroom",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.volatile_reset_erases_vs_durable_handoff_preserves",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_prefix_never_certifies",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.probe_overhead_erodes_reserve_when_exceeding_margin",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.attention_budget_caps_full_depth_ties",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.overlay_unwinding_restores_viable_headroom",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.volatile_reset_erases_vs_durable_handoff_preserves",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_prefix_never_certifies",
+     "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_mechanics_never_entails_value"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.unreset_debt_exceeds_any_cap",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.periodic_remission_keeps_debt_bounded",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.remission_bypass_restores_debt_runaway",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.delayed_reciprocity_buffers_alternating_shocks",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.complacency_drift_triggers_regime_transition",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_prefix_never_certifies",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_mechanics_never_entails_value"
+    ],
+    "outside": [
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.unreset_debt_exceeds_any_cap",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.periodic_remission_keeps_debt_bounded",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.remission_bypass_restores_debt_runaway",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.delayed_reciprocity_buffers_alternating_shocks",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.complacency_drift_triggers_regime_transition",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_prefix_never_certifies",
+     "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_mechanics_never_entails_value"
+    ]
+   }
+  ],
   "wisdom-root-without-axiom": [
    {
     "law": 1,
@@ -92661,9 +92968,7 @@
      "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left",
      "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc",
      "WorldModelLanguage.IncentiveGroundedSignaling.int_eq_of_add_le_and_le_add",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_antisymm",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_refl"
+     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left"
     ],
     "outside": [
      "WorldModelLanguage.IncentiveGroundedSignaling.bilateral_exchange_ir_eff_ic_deficit_wall",
@@ -92675,9 +92980,7 @@
      "WorldModelLanguage.IncentiveGroundedSignaling.int_add_le_add_left",
      "WorldModelLanguage.IncentiveGroundedSignaling.int_add_sub_assoc",
      "WorldModelLanguage.IncentiveGroundedSignaling.int_eq_of_add_le_and_le_add",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_antisymm",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left",
-     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_refl"
+     "WorldModelLanguage.IncentiveGroundedSignaling.int_le_of_add_le_add_left"
     ]
    },
    {

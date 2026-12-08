@@ -27,7 +27,7 @@
 <span lang="fra-Latn">en théorie volontaires, en réalité obligatoirement faits et rendus</span>
 
 - `s-science-mauss-gift-obligations` · independent line `s-science-mauss-gift-obligations` · [science/anthropology/gift](../by-system/science.md)
-- Source: Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., French text, 1925, introduction, Wikisource edition
+- Source: Marcel Mauss, Essai sur le don, Introduction, voluntary giving and obligatory making and return of gifts., French Wikisource, Essai sur le don (action=parse, revid 10990635)
 - [giving-that-waits-on-giving](../giving-that-waits-on-giving.md) · **divergence** · not read by a second reader — Mauss describes gifts as voluntary in theory but obligatory in their actual making and return.
 
 

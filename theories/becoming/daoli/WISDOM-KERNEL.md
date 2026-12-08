@@ -2,15 +2,16 @@
 
 # Wisdom Minimal Formal Kernel (`WISDOM-KERNEL` · Compiled Brief)
 
-[Home](../../../README.md) · [中文](WISDOM-KERNEL.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md)
+[Home](../../../README.md) · [中文](WISDOM-KERNEL.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Map of Wisdom (Entrypoint)](THE-MAP-OF-WISDOM.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [`Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.md)
 
 > Which changes can affect a decision, and when is there still time to act? Each row points to a theorem. The Lean declaration gives its exact premises, the English and Chinese statements explain them, and the Classical Chinese line serves as a mnemonic.
+> **Bridge Hierarchy (Layer 2 Brief):** Layer 1 canonical human entrypoint is [`THE-MAP-OF-WISDOM.md`](THE-MAP-OF-WISDOM.md); Layer 2 compiled references are this brief, [`DAOLI-ROSETTA.md`](DAOLI-ROSETTA.md), and [`BREAKAGE-ATLAS.md`](BREAKAGE-ATLAS.md); Layer 3 `Daoli-Wen 2.0` compiler & glyph-DAG specs live in [`DAOLI-WEN-FULL-MAP.md`](DAOLI-WEN-FULL-MAP.md) and [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md).
 
 ## Three Registers · Two Proved Non-Entailments (⊭) · Common Ground (⇄)
 
 - **Formal Theory (`理 ⊢` — Relational Core & Operational Core).** Five files anchor the relational laws in the 9-module, zero-axiom `Init` base (`L0-kernel`). Within the same kernel, `OperationalSpace` supplies laws for operational models and is imported by `UniversalKernel`. `ConstructiveSynthesis` has seven pillars.
 - **Non-Entailment 1 (`验`, Rule 2 / Model–World Boundary):** Theorems hold only of systems meeting premises; finite passing prefixes never certify eternal satisfaction (`TESTS.md`).
-- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`493` `-O` tests), neural failure-boundary walls, and frozen empirical tests.
+- **Empirical Contact (`用 ▷` — Boundary Trials & Alignment Guard):** Unified `tools/daoli.py` runtime (`500` `-O` tests), neural failure-boundary walls, and frozen empirical tests.
 - **Non-Entailment 2 (`独`, `not_entails` / Is–Ought Boundary):** Any parameter-independent law satisfiable at `d` with a same-`d` counter-parameter `v₀` never entails the evaluative target.
 - **Normative Orientation (`向〔生〕 ∅_dyn` — Open Offer of `生生`):** Counting one-way losses, keeping futures open; schema-locked against `lean_anchors`.
 - **Common Ground (`公 ⇄` — Mapping 道理 / Wisdom):** Cross-discipline, cross-tradition, and Classical Chinese translation layer (`K1-K12` are translation slots; axiom badges come from receipts).

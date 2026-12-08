@@ -4,7 +4,7 @@
 
 对视野末所留的计值
 
-**The law** ([record](../../records/valuing-what-is-left-at-the-horizon.md), recorded-checked). With what is left after the horizon valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon and the drain at the end is no longer forced; a dependence above every such level is still broken at the first step.
+**The law** ([record](../../records/valuing-what-is-left-at-the-horizon.md), recorded-checked). With what is left after the horizon valued as much as what is drawn, every optimum holds a level of greatest renewal to the horizon, and the drain at the end becomes optional; a dependence above every such level is still broken at the first step.
 
 视野之后所留与所抽取同等计值时，每个最优都在视野内保持在最大更新的水平，终了的抽干不再被迫；高于每个这样水平的依存仍在第一步被打破。
 

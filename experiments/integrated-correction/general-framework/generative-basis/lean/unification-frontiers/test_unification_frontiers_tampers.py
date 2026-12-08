@@ -174,6 +174,110 @@ def run_all_controls(
             "passed" if _has_error(res, "Gate 3c") else f"failed: {res['errors']}"
         )
 
+    # 11. Tamper J (UF2): custom axiom in DynamicCutCore.lean.
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_core_axiom_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "DynamicCutCore.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers.DynamicCutCore\naxiom dc_tamper_ax : False\ntheorem dc_tamper_uses : False := dc_tamper_ax\nend UnificationFrontiers.DynamicCutCore\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_core_axiom_rejected"] = (
+            "passed" if _has_error(res, "forbidden axiom") else f"failed: {res['errors']}"
+        )
+
+    # 12. Tamper K (UF2): `sorry` in CoupledCutReconfiguration.lean (Domain 1).
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_d1_sorry_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "CoupledCutReconfiguration.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers.CoupledCutReconfiguration\ntheorem dc1_tamper_sorry : False := by sorry\nend UnificationFrontiers.CoupledCutReconfiguration\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_d1_sorry_rejected"] = (
+            "passed" if _has_error(res, "sorry") else f"failed: {res['errors']}"
+        )
+
+    # 13. Tamper L (UF2): `private` declaration in MetabolicHistoricityAndRenewal.lean (Domain 2).
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_d2_private_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "MetabolicHistoricityAndRenewal.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers.MetabolicHistoricityAndRenewal\nprivate theorem dc2_tamper_priv : True := trivial\nend UnificationFrontiers.MetabolicHistoricityAndRenewal\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_d2_private_rejected"] = (
+            "passed" if _has_error(res, "forbidden private declaration") else f"failed: {res['errors']}"
+        )
+
+    # 14. Tamper M (UF2): broken proof term in SpatialDampingAndLocality.lean (Domain 3).
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_d3_proof_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "SpatialDampingAndLocality.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers.SpatialDampingAndLocality\ntheorem dc3_tamper_broken : True := Nat.zero\nend UnificationFrontiers.SpatialDampingAndLocality\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_d3_broken_proof_rejected"] = (
+            "passed" if _has_error(res, "Lean compile failed") else f"failed: {res['errors']}"
+        )
+
+    # 15. Tamper N (UF2): disallowed non-Init/Mathlib import in PowerAsymmetryAndTransitionBarriers.lean (Domain 4).
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_d4_import_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "PowerAsymmetryAndTransitionBarriers.lean"
+        target.write_text(
+            "import Mathlib.Data.Nat.Basic\n" + target.read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_d4_disallowed_import_rejected"] = (
+            "passed" if _has_error(res, "disallowed non-Init/Becoming import") else f"failed: {res['errors']}"
+        )
+
+    # 16. Tamper O (UF2): MARKET_WORDS in EmpiricalSeamDiscovery.lean (Domain 5).
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_d5_market_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers" / "EmpiricalSeamDiscovery.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers.EmpiricalSeamDiscovery\ntheorem dc5_tamper_budget_check : True := trivial\nend UnificationFrontiers.EmpiricalSeamDiscovery\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_d5_market_word_rejected"] = (
+            "passed" if _has_error(res, "forbidden market words") else f"failed: {res['errors']}"
+        )
+
+    # 17. Tamper P (UF2): Gate 3b pure n>=4 tuple-conjunction theorem in UnificationFrontiers.lean.
+    with tempfile.TemporaryDirectory(prefix="uf2_tamper_gate3b_") as tmp:
+        tdir = Path(tmp)
+        _copy_pkg(tdir)
+        target = tdir / "UnificationFrontiers.lean"
+        target.write_text(
+            target.read_text(encoding="utf-8")
+            + "\nnamespace UnificationFrontiers\ntheorem uf2_tamper_pure_tuple : True ∧ True ∧ True ∧ True := ⟨trivial, trivial, trivial, trivial⟩\nend UnificationFrontiers\n",
+            encoding="utf-8",
+        )
+        res = cuf.compile_and_audit(tdir, lean_bin, becoming_oleans)
+        results["tamper_uf2_gate3b_tuple_rejected"] = (
+            "passed" if _has_error(res, "Gate 3b") else f"failed: {res['errors']}"
+        )
+
     return results
 
 

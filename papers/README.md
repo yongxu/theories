@@ -16,7 +16,7 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
 
-## 一、论文总目录（Papers 1–31）
+## 一、论文总目录（Papers 1–32）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -51,8 +51,9 @@
 | **Paper 29** | *活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合* | ZH+EN | 成长蜕变（`学/习/教/育/改/悟/误`）、内生注意双路与动态疲劳/周期元注意（`注/意/专/散/疲/休/观/止`）、七情失落解绑与远虑/反刍二分（`哀/舍/放/忧/思`）、六欲五外感饱和门与第六 `意` 门无界代理棘轮（`眼色…身触/意法/贪/澄/静`）、57 字三层诚实拟合坐标图谱（`exact_operator / structural_locus / partial_open_edge`），以及 `验 ⊭` / `独 ⊭` / `Rule 2` 双边界（`LMM1`） | `LMM1` · **`on_main`** | [living-mind-full-map/paper-zh.md](living-mind-full-map/paper-zh.md) | `papers/living-mind-full-map/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 30** | *Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls* | EN+ZH | 作为介观信息窗口的涌现时空：0公理因果前几何、DPI/Type-III HSMI 吸引聚焦、非线性广义相对论与量子引力 Wall 2 三重不可行定理（`PP8` · Paper A） | `PP8` · **`on_main`** | [emergent-spacetime-and-gravity-window/paper-en.md](emergent-spacetime-and-gravity-window/paper-en.md) | `papers/emergent-spacetime-and-gravity-window/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 31** | *Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language* | EN+ZH | 穿透有限容量：贯通涌现引力、非标量表征与可执行关系信息流语言的四条结构不变量（`PP8` · Paper B） | `PP8` · **`on_main`** | [finite-capacity-information-flow-and-relational-language/paper-en.md](finite-capacity-information-flow-and-relational-language/paper-en.md) | `papers/finite-capacity-information-flow-and-relational-language/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 32** | *Dynamic Cut Reconfiguration and Five Full-Picture Frontiers: Moving Cuts, Coupled Co-Reconfiguration, Metabolic Historicity, Spatial Damping, Adversarial Coercion, and Empirical Seam Discovery (UF2)* | EN+ZH | 动态切口双向重构（`域 <-> 我`，`DynamicCutCore`）与完整版图五大前沿形式化（耦合重配置、非马尔可夫代谢历史与凋亡遗忘、空间传播阻尼与零距离崩塌、对抗权力与轮换 `t`-of-`n` 保管人、高维残差接缝发现）及连续/二维空间/对抗/真实数据接触试界场（含预注册 `DEFEATED` 诚实记录，`NEVER_CERTIFIED_BY_FINITE_LOGS`，`验 ⊭` / `独 ⊭`）（`UF2`） | `UF2` · **`on_main`** | [dynamic-cut-and-full-picture-frontiers/paper-en.md](dynamic-cut-and-full-picture-frontiers/paper-en.md) | `papers/dynamic-cut-and-full-picture-frontiers/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–31 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 31 篇论文与绑定收据。)*
+*(注：Papers 1–32 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 32 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
 
 ---

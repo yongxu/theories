@@ -9,13 +9,19 @@
 
 ---
 
-## 一、`元` 的双向极性（`X → X元 ↔ 元X → 落 × 贯`）
+## 一、`元` 的二维展开：横向不可约多元本源（`多元`） × 纵向跨层极性（`X → X元 ↔ 元X → 落 × 贯`）
 
-在四类不可混同的跨层机制（函数高阶 `OrderTower`、引用语法分层 `称[n+1]`/`K_6c`、闭环控制 `元选` 与尺度粗粒化 `X → X元`）中，`元` 呈现为一组**共轭极性**：
+按照 `Row PHN1` 的方向校准（[`PluralHarmonicNexus.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean)），**`元` 首先标志着横向共在中不可压扁的多元生成本源（`多元` / `PluralLoci`），而后才在每个有限`元`内部呈现纵向跨层凝结与回塑**：
 
-1. **自下而上的凝结（`X → X元`，过程 → 打包原语）：** 连贯的微观动态或连续叠加表征凝结为离散、可组合、可跨主体共享的符号单元（`X元`：单元、生成元、词元）。无损打包成立**当且仅当**存续性与转移律在商纤维上保持一致（`exactSummary_iff_fibers` / `«像定后当且仅当同行»`）。
-2. **自上而下的升层与回塑（`元X → 落 × 贯`，高阶规则 → 施用 × 残差贯通）：** 被升层为对象的高阶表征、外置符号纸带（CoT / 活文 `OPEN_LOCUS`）与元选择规则（`元选`、RLHF/DPO），经 `落/施` 回到基层行动与训练。若缺少保持基层残差在线的**因果贯通（`贯`，$x + f(x)$）**，上行回环要么抹除底层信号、把代理指标反转为目标（Goodhart），要么锁死在**自盲吸锁**（旧称*元吸引子*）。
-3. **分层天花板（`元_n : Layer n → Layer (n+1)`）：** 塌缩引用层级必触发 Lawvere/Tarski 对角线（`Becoming.Kernel.Diagonal.gap_unsaid`）与 Löb 障碍（`Becoming.LobFrame`、`LobDerivability`）；而以正读取代价无休止追逐对角完备，必击穿任何有限存续储备锥（`RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone`）。
+1. **横向维度 — 不可约的多元生成起点（`PluralHarmonicNexus`）：**
+   - 各自扎根有限载体/席位（`物↔子 · 动↔生 · 位↔命`）的多个 `元`（`PluralLoci I`）携带不可化约的差异；在直和载体 `PluralSigmaState` 上抹除 `元` 指标并压平为单一商类（`同`）必制造 `FiberSplit` 盲区（`monistic_collapse_creates_fiber_split`）并击穿至少一处存续（`monistic_collapse_breaks_plural_viability`）。
+   - 有界之`灵`扎根有限之`元`，并读取基质供需与外部残差 `S.replenish - S.extResidual`（`phnHarmonicDraw`），方能避免非对称单向抽干之`乱`（`phn_solipsistic_distinct_from_uniform`、`solipsistic_agency_drains_shared_substrate`）与无外部残差校准的固定齐一之`同`（`uniform_consensus_without_residual_drains`），在 `activeNeed + extResidual ≤ replenish` 下维持模型内 `Modal.Gfp` 开放存续并胜过固定**基质盲策略**（`plural_responsive_coupling_preserves_open_viability`、`plural_responsive_coupling_beats_residual_blind`、`plural_harmony_three_way_separation`，即“和实生物，同则不继”；随时间变化外部残差下残差响应的单独必要性尚属 `unmapped_yet`），处于构造上不带局处索引、重排不变属定义且不被任何有限局阶或合并所分索引之商穷尽的 `AmbientUnfolding`（`神`，`ambient_unfolding_reindexing_invariant`、`no_locus_quotient_exhausts_unfolding`、`ambient_unfolding_transcends_every_locus`）之中并严守 `验 ⊭`（`phn_finite_prefix_cannot_certify_open_viability`）。在支柱二内部，这直接表现为下文第 5 行的异构共词 `CoLanguage`（`NonPossessiveRefinement`：分歧触发非占有词元分裂，而非迎合压平为 `prodOnt O_H O_H`）。
+
+2. **纵向维度 — `元` 在有限处所内的双向共轭极性（`X → X元 ↔ 元X → 落 × 贯`）：**
+   在四类不可混同的跨层机制（函数高阶 `OrderTower`、引用语法分层 `称[n+1]`/`K_6c`、闭环控制 `元选` 与尺度粗粒化 `X → X元`）中，单个有限`元`内部的`元`操作呈现为一组**有界共轭极性**：
+   - **自下而上的凝结（`X → X元`，过程 → 打包原语）：** 连贯的微观动态或连续叠加表征凝结为离散、可组合、可跨主体共享的符号单元（`X元`：单元、生成元、词元）。无损打包成立**当且仅当**存续性与转移律在商纤维上保持一致（`exactSummary_iff_fibers` / `«像定后当且仅当同行»`）。
+   - **自上而下的升层与回塑（`元X → 落 × 贯`，高阶规则 → 施用 × 残差贯通）：** 被升层为对象的高阶表征、外置符号纸带（CoT / 活文 `OPEN_LOCUS`）与元选择规则（`元选`、RLHF/DPO），经 `落/施` 回到基层行动与训练。若缺少保持基层残差在线的**因果贯通（`贯`，$x + f(x)$）**，上行回环要么抹除底层信号、把代理指标反转为目标（Goodhart），要么锁死在**自盲吸锁**（旧称*元吸引子*）。
+   - **分层天花板（`元_n : Layer n → Layer (n+1)`）：** 塌缩引用层级必触发 Lawvere/Tarski 对角线（`Becoming.Kernel.Diagonal.gap_unsaid`）与 Löb 障碍（`Becoming.LobFrame`、`LobDerivability`）；而以正读取代价无休止追逐对角完备，必击穿任何有限存续储备锥（`RefinedReadingPartitions.metacognitive_diagonal_tower_breaches_cone`）。
 
 ---
 

@@ -1,6 +1,6 @@
 # 统一前沿形式化总汇（`UnificationFrontiers`，看板行 `UF1`）
 
-[首页](../../../README.zh.md) · [English](UNIFICATION-FRONTIERS.md) · [立向原文 THEWAY](../../../THEWAY.md) · [形式内核](../KERNEL.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [术语总表](../../../TERMINOLOGY.md) · [双极开放塔](BIPOLAR-OPEN-TOWER.zh.md) · [试界场实验](../../../experiments/unification-frontiers-lab/README.md)
+[首页](../../../README.zh.md) · [English](UNIFICATION-FRONTIERS.md) · [立向原文 THEWAY](../../../THEWAY.md) · [形式内核](../KERNEL.zh.md) · [对齐底座](../ALIGNMENT-FOUNDATION.zh.md) · [术语总表](../../../TERMINOLOGY.md) · [双极开放塔](BIPOLAR-OPEN-TOWER.zh.md) · [试界场实验](../../../experiments/unification-frontiers-lab/README.md) · [UF2：动态切口与五大前沿](DYNAMIC-CUT-AND-FIVE-FRONTIERS.zh.md)
 
 *2026 年 12 月 7 日（`Row UF1`）。纯 `0`-公理、纯 `Init` 的 Lean 4 统一前沿包（`BecomingConstructive` / `L1-L3-constructive`，`5` 模块共 `133` 条定理 / `91` 条定义 / `30` 个类型 = `254` 项声明，`#print axioms` 全为 `[]`，`-DwarningAsError=true`，`10/10` 篡改控制全过，验凭 SHA-256 `7a519e09a30ee84fdd7bb104d2733de5e9f90dfd405bf5268e57480437e5d1ad`）及预注册 `5` 大情境族确定性试界场。下文每条判断严格标明其认识论位置（`理 ⊢` `0`-公理 Lean 机器已证、`验 ⊭` 模型–世界边界、`用 ▷` 确定性试界场实测、`独 ⊭` 律义边界、`向〔生〕` 无强迫立向、`公 ⇄` 公共桥面）。[`THEWAY.md`](../../../THEWAY.md) 原文保持一字未改。*
 
@@ -64,3 +64,13 @@
 - 任何真实物理、生物、制度或神经网络系统在经验上是否满足特征支撑、屏蔽、觉醒阈值或四墙前提。
 - 从任何有限历史日志对安全、存续、觉醒或无欺骗签发永恒证书（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
 - 从任何动力学定理推导出规范性义务或外部立向（`DYNAMICS_GUARDED_ORIENTATION_OPEN`）。
+
+---
+
+## 7. `UF2` 延伸：动态切口内核与五大完整版图前沿（`公 ⇄`）
+
+看板行 `UF2` 在保持 `+0` 净新增包、纯 `0`-公理 `Init` 约束下，将 `UnificationFrontiers` 从固定切口推广为双向动态重构（`域 <-> 我`：`DynamicCutCore`），并补齐此前在完整版图中尚未形式化的五大前沿：
+1. **动态切口内核（`DynamicCutCore.lean`）：** 由单一 `MovingCut` 对象同时投射四大支柱（`P1–P4`），构造跨切口正创新（“生其所未生”），并在 `独 ⊭` 与 `验 ⊭` 下区分立向土壤。
+2. **五大完整版图域：** 耦合重配置（`CoupledCutReconfiguration.lean`）、非马尔可夫代谢历史性与凋亡/遗忘（`MetabolicHistoricityAndRenewal.lean`）、有限传播速度空间阻尼与零距离崩塌（`SpatialDampingAndLocality.lean`）、对抗权力与轮换 `t`-of-`n` 保管人（`PowerAsymmetryAndTransitionBarriers.lean`），以及残差驱动的接缝发现（`EmpiricalSeamDiscovery.lean`）。
+
+详见 [动态切口与五大前沿（`UF2`）](DYNAMIC-CUT-AND-FIVE-FRONTIERS.zh.md) 与 [`papers/dynamic-cut-and-full-picture-frontiers/`](../../../papers/dynamic-cut-and-full-picture-frontiers/README.md)。

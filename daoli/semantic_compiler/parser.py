@@ -520,10 +520,10 @@ def compile_chinese_sentence(
                     diags.append(ParseDiagnostic(code=code, message=msg))
 
     if resp.get("status") == "UNDECIDED_BUDGET_OVERFLOW":
-        msg = "UNDECIDED_BUDGET_OVERFLOW: SPPF parse chart exceeded budget"
+        msg = "UNDECIDED_BUDGET_OVERFLOW: SPPF parse chart exceeded span state limit"
         if msg not in seen_msgs:
             seen_msgs.add(msg)
-            diags.append(ParseDiagnostic(code="E-SPPF-BUDGET", message=msg))
+            diags.append(ParseDiagnostic(code="E-SPPF-SPAN-LIMIT", message=msg))
 
     alternatives = list(resp.get("alternatives") or ())
     raw_status = str(resp.get("status") or ("UNDECIDED_BUDGET_OVERFLOW" if resp.get("budget_overflow") else ""))

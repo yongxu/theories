@@ -4,7 +4,7 @@
 - **英文原文：** [`ITEM12-AND-CRUX-SYNTHESIS.md`](ITEM12-AND-CRUX-SYNTHESIS.md)
 - **核心形式包全景：**
   - `PV1`（`#121`）：[`ProtoValenceGenesis.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/proto-valence-genesis/ProtoValenceGenesis.lean)
-  - `IT12`（`#120`）：[`Item12ScopePhaseBoundary.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean)
+  - `IT12`（`#120 + IT12C + IT12E`）：[`Item12ScopePhaseBoundary.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/item12-scope-phase-boundary/Item12ScopePhaseBoundary.lean)（`3` 个零公理 L1 + `6` 个 Mathlib L2 + root，共 `227` 定理 / `703` 声明，校验回执 sha256 `55828f7c75cd13d7601302ac4822fc2351aaa267bfdfbe832b41f757958a7739`）与实验报告 [`experiments/item12-crux-genesis-menu-lab/RESULTS.md`](../../../experiments/item12-crux-genesis-menu-lab/RESULTS.md)（`7/7` 准则 `SUPPORTED`）
   - `OC1`（`#123`）：[`OrderCondensation.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean)
   - `ISW1`（`#124 + WM5`）：[`IntersubjectiveScopeWidening.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/intersubjective-scope-widening/IntersubjectiveScopeWidening.lean)
   - `UF1`（`#131`）：[`UNIFICATION-FRONTIERS.zh.md`](UNIFICATION-FRONTIERS.zh.md) / [`ScopeOrderFourWallFold.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean)
@@ -23,6 +23,7 @@
    - **`EVCG1`（A 方面突破）**：
      1. **无预设长出 `VetoGuardedOrder`：** 只需“跨过存续底线则吸收性清零（`survWeight = 0`），存活时呈正乘积延续权（`proxy + 1`）”加上多通道偏序，就能严格等价推导出 `OrderCondensation.SeeingVsCounting.VetoGuardedOrder`（`induced_dyn_order_iff_veto_guarded`），不需要人为硬写否决优先级！对比纯加法学习器会被任意高 `proxy` 洪水俘获。
      2. **越出 `WALL_IT12_1` 筑墙陷阱的三条纯动力学通道：** 回流视野跨过步长 2（`horizon_extension_escapes_wall_trap`）、交错流水线微回流翻转近视 `H=1` 选择（`pipelined_reflux_flips_myopic_choice`）、局部 feeder 冲击下外界互助淘汰筑墙背叛者（`local_feeder_shock_eliminates_wall_builder`）。同时各自给出严格失败墙：裕度不足必破线、冷启动仍被困、**全域相关共灾冲击（`G2` `H4` `DEFEATED` `50/50`）打破互助保险**、**超出预测视野的延迟毁灭（`G1` `H2` `DEFEATED` `50/50`）绕过吸收清零**。
+   - **`IT12E`（Crux 解剖、连续内生演化与非二元/连续选项菜单）：** `CruxAndInvarianceDissection`（L1 零公理 `38` 定理）剖清 `P2`/`P4` 三分界（`p2_p4_three_way_separation_witness`）、四条 `07 §4.7` Crux 结构性阻障（含消隐反事实盲区、承担者合流、故意盲视与询后越界）及 `StepOfInvariance` 向非特权 `de dicto` 立场之归约；`ContinuousSelfConcernGenesis`（L2 `11` 条顶层定理 / `14` 内核常数）给出连续梯度与复制子动力学下 `IncreasingInOwn` 的普适有限时域涌现及其三条失败墙 `WALL_G1..G3`；`ContinuousNonBinaryCourseMenus`（L2 `13` 定理）形式化 `[0, M]^N` 连续与离散非二元菜单扩宽下的 Nash 塌缩、双阈值互惠门控修复（`(N-1)R/(2N) ≤ κ` 局部稳定 vs `(2N-1)R/(2N) < κ` 全局唯一）与无耦合不干涉逆定理，并在 `60` 种子盲测实验 [`item12-crux-genesis-menu-lab`](../../../experiments/item12-crux-genesis-menu-lab/RESULTS.md)（冻结 sha `52f05f8ecc6ac89c7a67db7b733e77f2525286a4c0e871c9bc379ea6c3809109`）获得 `60/60` 验证，严守 `独 ⊭` 与 `NEVER_CERTIFIED_BY_FINITE_LOGS`（`验 ⊭`）。
    - **`OC1 / ISW1 / UF1`**：锁定二阶“立心”（`reflectiveCondensation` + `OPEN_LOCUS` 反元捕获）、主体间五道障碍与对称开放镜、以及母定理大折叠（`unified_scope_order_fourWall_cone_iff`）。
 
 2. **被正式定性的部分（`07 §4.7` The Crux —— 双向动力学独立，`独 ⊭`）：**

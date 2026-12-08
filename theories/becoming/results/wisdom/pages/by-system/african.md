@@ -15,7 +15,7 @@
 | african/egyptian | 1 | 3 | 3 |
 | african/ethiopian/hatata | 2 | 2 | 3 |
 | african/igbo | 1 | 1 | 1 |
-| african/ju-hoansi | 1 | 1 | 1 |
+| african/ju-hoansi | 1 | 1 | 2 |
 | african/mbiti | 4 | 4 | 2 |
 | african/personhood/menkiti | 1 | 1 | 1 |
 | african/ubuntu | 4 | 5 | 5 |
@@ -128,6 +128,7 @@ Original withheld (copyright)
 
 - `s-african-wiessner-hxaro` · independent line `s-african-wiessner-hxaro` · [eng](../by-language/eng.md)
 - Source: Polly Wiessner, Connecting the Connected, Opening discussion, pp. 1–2, Ju/’hoansi gift partnerships and access to places to stay under local shortages., SFI-hosted English manuscript, fieldwork discussed in opening pages
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — Ju/’hoansi gift partnerships and access to places to stay under local shortages
 - [w-ruin-and-time](../w-ruin-and-time.md) · **divergence** · second reader reads it as **scope** (disagree): Read from the locator's summary and the known account (the text is withheld), hxaro partnerships give access to partners' places under local shortage, a case of a gift bringing support beyond its cost through need asymmetry across places or renewal from outside, without the law's bounds on the slack and inflow. — That Ju/'hoansi gift partnerships give a partner access to another's place to stay under local shortage, kept by delayed gifts: in a balanced pair into which nothing flows, a giver at level two moving one unit to a receiver at level one leaves both supported where the needs are one and two, the rise being exactly the giver's slack above its need (PairSelection.Needs.asymmetry_gains, PairSelection.Needs.asymmetric_within_slack, consequences), and under needs two and two the same gift only moves support (PairSelection.Needs.symmetry_moves); the record models no partnership, tie or commitment kept by giving.
 
 

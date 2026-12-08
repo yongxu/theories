@@ -24,5 +24,8 @@
   ],
   "register": "translation",
   "non_canonical": true,
-  "target_ref": "theories/becoming/results/records"
+  "target_ref": "theories/becoming/results/records",
+  "notes": [
+    "Wave 3 (2026-12-08): stored zh.wikisource.org 黃帝內經/素問第二十一卷 (revid 2093943), which reads 正氣存內，邪氣可幹; s-chinese-suwen-yipian-preserved-qi retains the Ming Daozang reading 正氣存內，邪不可干 as cited and remains in recheck pending Daozang PDF verification."
+  ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Row UF1 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
+"""Row UF1+UF2 verifier: static hygiene, single-threaded (-j1) Lean 4.30.0-rc2 build, 0-axiom audit, and tamper suite."""
 from __future__ import annotations
 
 import argparse
@@ -25,7 +25,7 @@ TOOLCHAIN = "leanprover/lean4:v4.30.0-rc2"
 PATH_LEAK = "/" + "Users" + "/"
 
 SCOPE = (
-    "UnificationFrontiers (Row UF1, 0-axiom Init-only L1-L3-constructive package): unites "
+    "UnificationFrontiers (Rows UF1+UF2, 0-axiom Init-only L1-L3-constructive package, 11 modules): unites "
     "(1) Cut 1 — Nonlinear Strategic Eval-Aware Deception and Four-Wall Interception "
     "(UnificationFrontiers.NonlinearEvalDeception: arbitrary nonlinear feature maps and "
     "discriminators evading static probes with 0 probe drain yet arbitrary deployment drain, "
@@ -50,9 +50,29 @@ SCOPE = (
     "AbstractDynamics necessitating Modal fiber split, DiscreteDissipative deficit, constructive "
     "minimal Becoming.CutAt deadline, FinitePrefixFirewall non-certification, and ParamIndep "
     "stance non-entailment, five pillar-minimality witnesses, plus exact scope-expansion iff and "
-    "overstretched-scope phase boundary witness); and (5) Cross-Module Grand Synthesis "
-    "(UnificationFrontiers: unified individuation + dimension-lift + scope-order condensation + "
-    "backedge Modal.Gfp recovery and complete orientation non-entailment via ParamIndep.cannot_entail). "
+    "overstretched-scope phase boundary witness); "
+    "(5) UF2 Dynamic Cut Core (UnificationFrontiers.DynamicCutCore: first-class MovingCut "
+    "projecting all four pillars P1-P4, cross-cut tension positive novelty synthesizing finer "
+    "feature classes, and orientation-soil erosion vs grounded Modal.Gfp + non-entailment); "
+    "(6) UF2 Domain 1 — Coupled Cut Reconfiguration (UnificationFrontiers.CoupledCutReconfiguration: "
+    "two-sided rate-mismatch corridor, even-holonomy annealing vs odd frustrated 3-cycle chase "
+    "oscillation, and frictionless mutual narrowing atrophy under post-shift demand); "
+    "(7) UF2 Domain 2 — Metabolic Historicity and Renewal (UnificationFrontiers.MetabolicHistoricityAndRenewal: "
+    "irreversible non-Markovian scar fiber split, immortal self-locked shell vs graceful retirement "
+    "+ handoff macro renewal, and selective scar-preserving forgetting vs dead-pointer saturation); "
+    "(8) UF2 Domain 3 — Spatial Damping and Locality (UnificationFrontiers.SpatialDampingAndLocality: "
+    "finite-speed propagation cone vs zero-distance global collapse and two-sided semi-permeable "
+    "spatial corridor); "
+    "(9) UF2 Domain 4 — Power Asymmetry and Transition Barriers (UnificationFrontiers.PowerAsymmetryAndTransitionBarriers: "
+    "hostile counter-coalition blocking vs deterrence window, rotated disjoint custodians vs static "
+    "t-of-n capture, and non-sovereign enforcement knife-edge corridor); "
+    "(10) UF2 Domain 5 — Empirical Seam Discovery (UnificationFrontiers.EmpiricalSeamDiscovery: "
+    "structured residual FiberSplit + strict blind-spot diameter shrinkage vs stealth zero-residual, "
+    "noise oversplitting upkeep cap, and fast regime drift walls); and "
+    "(11) Cross-Module Grand Synthesis (UnificationFrontiers: UF1 synthesis theorems plus UF2 "
+    "uf2_moving_cut_full_picture_grand_synthesis uniting DynamicCutCore and Domains 1-5, "
+    "uf2_full_picture_not_entails_orientation via ParamIndep.cannot_entail, and "
+    "uf2_finite_logs_not_certify_full_picture via FinitePrefixFirewall). "
     "Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on "
     "physical, biological, or neural-network substrates; eternal viability or non-deception "
     "certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative "
@@ -64,6 +84,12 @@ MODULES = [
     ("UnificationFrontiers.ScopeOrderFourWallFold", "unification-frontiers/UnificationFrontiers/ScopeOrderFourWallFold.lean"),
     ("UnificationFrontiers.IndividuationAndEmergence", "unification-frontiers/UnificationFrontiers/IndividuationAndEmergence.lean"),
     ("UnificationFrontiers.RelationalNecessity", "unification-frontiers/UnificationFrontiers/RelationalNecessity.lean"),
+    ("UnificationFrontiers.DynamicCutCore", "unification-frontiers/UnificationFrontiers/DynamicCutCore.lean"),
+    ("UnificationFrontiers.CoupledCutReconfiguration", "unification-frontiers/UnificationFrontiers/CoupledCutReconfiguration.lean"),
+    ("UnificationFrontiers.MetabolicHistoricityAndRenewal", "unification-frontiers/UnificationFrontiers/MetabolicHistoricityAndRenewal.lean"),
+    ("UnificationFrontiers.SpatialDampingAndLocality", "unification-frontiers/UnificationFrontiers/SpatialDampingAndLocality.lean"),
+    ("UnificationFrontiers.PowerAsymmetryAndTransitionBarriers", "unification-frontiers/UnificationFrontiers/PowerAsymmetryAndTransitionBarriers.lean"),
+    ("UnificationFrontiers.EmpiricalSeamDiscovery", "unification-frontiers/UnificationFrontiers/EmpiricalSeamDiscovery.lean"),
     ("UnificationFrontiers", "unification-frontiers/UnificationFrontiers.lean"),
 ]
 
@@ -633,7 +659,7 @@ def main() -> int:
     receipt = {
         "schema_version": 3,
         "package": PACKAGE,
-        "row": "UF1",
+        "row": "UF1+UF2",
         "status": "passed",
         "toolchain": TOOLCHAIN,
         "allowed_axioms": [],

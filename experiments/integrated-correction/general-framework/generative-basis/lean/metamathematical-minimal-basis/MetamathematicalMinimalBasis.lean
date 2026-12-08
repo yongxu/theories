@@ -10,6 +10,8 @@ import MetamathematicalMinimalBasis.ConstructiveSeparationModels
 import MetamathematicalMinimalBasis.UnboundedSettlingAndFilters
 import MetamathematicalMinimalBasis.InfiniteSentenceRevision
 import MetamathematicalMinimalBasis.ExpressiveMinimalityAndFragment
+import MetamathematicalMinimalBasis.GoldAngluinIdentification
+import MetamathematicalMinimalBasis.FreeChoicePetriLiveness
 
 /-!
 # Metamathematical Minimal Basis (`MetamathematicalMinimalBasis`, Rows `MMB1`, `MMB2`, `I67` & `MMB3`)
@@ -260,6 +262,8 @@ structure MetamathematicalFormalClosureWitness (H : Nat) : Prop where
   logical_calibration : LogicalCalibrationClosureWitness H
   infinite_revision : InfiniteSentenceRevisionWitness
   expressive_minimality : ExpressiveMinimalityAndFragmentWitness
+  gold_angluin : GoldAngluinIdentification.GoldAngluinWitness
+  commoner_liveness : FreeChoicePetriLiveness.CommonerLivenessWitness
 
 /-- **Final Formalization Closeout Synthesis (`metamathematical_formal_closure_synthesis`, `0` axioms):**
 Unites every pure-`Init` `0`-axiom module of `#138 MetamathematicalMinimalBasis` into one
@@ -270,5 +274,7 @@ theorem metamathematical_formal_closure_synthesis (H : Nat) :
   logical_calibration := logical_calibration_closure_synthesis H
   infinite_revision := infinite_sentence_revision_synthesis
   expressive_minimality := expressive_minimality_and_fragment_synthesis
+  gold_angluin := GoldAngluinIdentification.gold_angluin_synthesis
+  commoner_liveness := FreeChoicePetriLiveness.commoner_liveness_synthesis
 
 end MetamathematicalMinimalBasis

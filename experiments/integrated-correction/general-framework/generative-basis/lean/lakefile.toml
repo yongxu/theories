@@ -771,9 +771,9 @@ srcDir = "lorentzian-spacetime-gravity"
 roots = ["LorentzianSpacetimeGravity"]
 
 [[lean_lib]]
-name = "ApproxHSMIAndFiniteCapacityQNEC"
-srcDir = "approx-hsmi-finite-capacity"
-roots = ["ApproxHSMIAndFiniteCapacityQNEC"]
+name = "MultiObserverQRFGluing"
+srcDir = "multi-observer-qrf-gluing"
+roots = ["MultiObserverQRFGluing"]
 
 [[lean_lib]]
 name = "CoAlignmentGrandUnification"
@@ -784,3 +784,8 @@ roots = ["CoAlignmentGrandUnification"]
 name = "AlignmentDeepFrontiers"
 srcDir = "alignment-deep-frontiers"
 roots = ["AlignmentDeepFrontiers"]
+
+[[lean_lib]]
+name = "ExchangeLawRepresentation"
+srcDir = "exchange-law-representation"
+roots = ["ExchangeLawRepresentation"]

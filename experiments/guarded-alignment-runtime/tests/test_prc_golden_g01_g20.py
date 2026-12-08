@@ -15,6 +15,11 @@ from guarded_alignment.prc_cases import GOLDEN_CASE_IDS, list_golden_subcases, l
 from guarded_alignment.prc_ir import parse_prc_bundle
 from guarded_alignment.target_b import evaluate_target_b, evaluate_target_c_monitor
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 # Structural recursion keeps table lookup in these finite checks axiom-free.
 TABLE_LOOKUP = """
@@ -79,6 +84,7 @@ def unrestricted := sig.all (fun row => row.all id)
         self.assertEqual({key.partition(".")[0] for key in ids}, families)
         outcomes = {}
         locks = set()
+        skip_lean = should_skip_live_lean("Becoming/Kernel/Modal.olean", repo_root=WORKTREE)
         # Solve siblings first so a lock has actual verdicts, independent of file order.
         cases = [load_golden_subcase(key) for key in ids]
         for raw in sorted(cases, key=lambda case: case["stage"] == "reading_lock"):
@@ -90,7 +96,7 @@ def unrestricted := sig.all (fun row => row.all id)
                 elif bundle.stage == "run":
                     report = run_prc_via_wasm("run", raw, repo_root=WORKTREE)
                 else:
-                    report = evaluate_target_b(bundle, verify_lean=True, smt_mode="off")
+                    report = evaluate_target_b(bundle, verify_lean=not skip_lean, smt_mode="off")
                 outcomes[key] = report["verdict"]
                 self.assertEqual((report["verdict"], report["exit_code"]),
                                  (raw["expected_verdict"], raw["expected_exit_code"]), report)
@@ -101,7 +107,7 @@ def unrestricted := sig.all (fun row => row.all id)
                     self.assertEqual(actual, {"WITNESS_FOUND", "REFUTED"})
                     conflict, = report["conflicts"]
                     self.assertEqual(set(conflict["verdicts"]), actual)
-                if report["verdict"] == "REFUTED":
+                if not skip_lean and report["verdict"] == "REFUTED":
                     # These finite trace/table results have no production Lean template.
                     # Check the returned data and the actual obligation in Lean as well.
                     if key == "G13.c_twin_refute":

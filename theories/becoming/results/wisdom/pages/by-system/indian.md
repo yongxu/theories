@@ -11,9 +11,9 @@
 | indian/artha/statecraft | 7 | 9 | 9 |
 | indian/ayurveda/caraka | 3 | 3 | 3 |
 | indian/ayurveda/susruta | 2 | 2 | 2 |
-| indian/brahmanical/bhagavad-gita | 16 | 24 | 25 |
+| indian/brahmanical/bhagavad-gita | 16 | 24 | 26 |
 | indian/dharmasastra | 3 | 3 | 3 |
-| indian/epic/mahabharata | 2 | 2 | 2 |
+| indian/epic/mahabharata | 2 | 2 | 3 |
 | indian/gandhian | 1 | 1 | 1 |
 | indian/grammar/paninian | 2 | 3 | 3 |
 | indian/jain | 7 | 13 | 13 |
@@ -165,6 +165,7 @@ prasannātmendriyamanāḥ svastha ity abhidhīyate ||41||</span>
 
 - `s-indian-gita-desire-fire` · independent line `s-indian-gita-desire-fire` · [san](../by-language/san.md)
 - Source: Bhagavad Gītā, 3.37–39, close of 3.39, GRETIL Sanskrit edition of the epic excerpt
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence (assumes 0 < inc rather than proving kāma insatiable); blind reader tagged mixed noting surrounding soteriological framing.) — duṣpūreṇānalena ca
 - [seeking-boundary](../seeking-boundary.md) · **divergence** · not read by a second reader — Bhagavadgītā 3.39, Kṛṣṇa describes desire as the insatiable fire by which knowledge is covered.
 
 <span lang="san-Latn">ahaṃkāravimūḍhātmā kartāham iti manyate</span>
@@ -311,6 +312,7 @@ vidyate</span>
 
 - `s-indian-yayati-fire-parallel` · independent line `s-indian-yayati-fire-parallel` · [san](../by-language/san.md)
 - Source: Mahābhārata, Ādiparvan, 1.70.44b, starred addition *693.6–7, second half, BORI critical-edition apparatus, Tokunaga and Smith electronic text, GRETIL
+- [wisdom-dynamics-frontier-m1-m5-institutional-mechanisms](../wisdom-dynamics-frontier-m1-m5-institutional-mechanisms.md) · **divergence** · **checked** by a second reader — haviṣā kṛṣṇavartmeva bhūya evābhivardhate
 - [seeking-boundary](../seeking-boundary.md) · **divergence** · not read by a second reader — Mahābhārata 1.70.44b, starred addition *693.7, Yayāti’s comparison of the growth of desire through enjoyment to a fed fire.
 
 
@@ -346,10 +348,13 @@ Original withheld (copyright)
 
 ## indian/jain
 
-Original text owed
+<span lang="san-Deva">बन्धहेत्व भावनिर्जराभ्यां कृत्स्न कर्मविप्रमोक्षो मोक्षः।।
+औपशमिकादिभव्यत्वानां च।
+अन्यत्र केवल सम्यक्त्वज्ञान दर्शन सिद्धत्वेभ्यः।।
+तदनन्तरमूर्ध्वं गच्छत्यालोगन्तात्।।</span>
 
 - `s-indian-jain-tattvartha-10-2-5` · independent line `s-indian-jain-tattvartha-10-2-5` · [san](../by-language/san.md)
-- Source: Tattvārthasūtra, 10.2–5, Nathmal Tatia edition, TITUS Sanskrit transcription
+- Source: Tattvārthasūtra, 10.2–5, Sanskrit Wikisource, तत्त्वार्थसूत्रम्/दशमोऽध्यायः (pre-modern text public domain; Wikisource markup CC BY-SA 4.0)
 - [a-certified-drain-lets-nothing-outlast-its-stock](../a-certified-drain-lets-nothing-outlast-its-stock.md) · **divergence** · second reader could not judge (There is no local passage, rendering or edition in the item. A comparison of ending karmic bondage with depletion would depend on exactly what the verses attribute to stopping influx, shedding prior karma and liberation. Modeling karma as a natural-number stock with a gate would itself need justification.) — From the absence of the causes of bondage and from wearing away, the destruction of all karma is release; with it go the dispositional states other than perfect faith, knowledge, vision and accomplishment; then the soul goes upward to the end of the world (Tattvārthasūtra 10.2–5, TITUS text). The stock part meets the record: with nothing given to the stock and positive uptake at each step, the level falls by at least one a step.
 
 <span lang="san-Latn">pramattayogāt prāṇavyaparopaṇaṃ hiṃsā</span>

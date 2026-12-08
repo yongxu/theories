@@ -126,18 +126,18 @@
         "BoundaryCalculus.boundary_calculus_firewall2_dynamics_never_entail_care",
         "BoundaryCalculus.boundary_calculus_master_theorem"
       ],
-      "sha256": "ba82419b4ad6a29b289b4793e71599a59ff4e5f572839a00879ae2b06a12add0"
+      "sha256": "8a94fe89baa3aff6ecd7daeb554e4115190e075b7fc99f4cecc27f155a5f0f5c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/boundary-calculus-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "521b726c21c96d81b55a64d5a0091b54aa6ed4024e95271b6fc229f14b01ce15"
+      "sha256": "a2d3fafce26da6016c7ddf2cdb61d686468141f78179d558d3e78ee5431a3878"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/check_boundary_calculus.py",
       "role": "integration",
-      "sha256": "c80844e15aeab0917f0dd36b5f21e5de3c908e2ef4222759805855f9522d6d10"
+      "sha256": "6c0e1d4cf4952899633a0f3b1bbf0372f55170ef4ccb893e9d9de3327bc92151"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/boundary-calculus/test_boundary_calculus_tampers.py",

@@ -1,14 +1,14 @@
 {
   "status": "passed",
-  "utc": "20261208T015425.058325Z",
+  "utc": "20261208T130815.619521Z",
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
   "mathlib_revision": "ea11ccc0c5c7c4c562742e918fe2e0b2814a58aa",
   "architecture_layer": "bridges-domain",
   "package": "InfiniteDimOperational",
   "python_optimize": true,
   "tampers_checked": true,
-  "tamper_count": 14,
-  "retained_run": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T015425.058325Z",
+  "tamper_count": 18,
+  "retained_run": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T130815.619521Z",
   "bridge_module": "InfiniteDimOperational",
   "compile_order": [
     "Becoming.Prelude",
@@ -70,6 +70,11 @@
     "Becoming.Entropy",
     "EntropyProduction",
     "InfiniteDimOperational.ExergyWillemsBridge",
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer",
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail",
+    "Becoming.FinitePrefixFirewall",
+    "InfiniteDimOperational.HighDimProbAndSmoothing",
+    "InfiniteDimOperational.CompactGroupHaarAndPolar",
     "InfiniteDimOperational"
   ],
   "source_paths": {
@@ -77,6 +82,10 @@
     "InfiniteDimOperational.MeasureDonskerVaradhan": "infinite-dim-operational/InfiniteDimOperational/MeasureDonskerVaradhan.lean",
     "InfiniteDimOperational.InfiniteDimNoBroadcasting": "infinite-dim-operational/InfiniteDimOperational/InfiniteDimNoBroadcasting.lean",
     "InfiniteDimOperational.ExergyWillemsBridge": "infinite-dim-operational/InfiniteDimOperational/ExergyWillemsBridge.lean",
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer": "infinite-dim-operational/InfiniteDimOperational/FiniteTimeDissipationAndLandauer.lean",
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail": "infinite-dim-operational/InfiniteDimOperational/PoincareKacAndUltrafilterTail.lean",
+    "InfiniteDimOperational.HighDimProbAndSmoothing": "infinite-dim-operational/InfiniteDimOperational/HighDimProbAndSmoothing.lean",
+    "InfiniteDimOperational.CompactGroupHaarAndPolar": "infinite-dim-operational/InfiniteDimOperational/CompactGroupHaarAndPolar.lean",
     "InfiniteDimOperational": "infinite-dim-operational/InfiniteDimOperational.lean"
   },
   "source_sha256": {
@@ -84,7 +93,11 @@
     "InfiniteDimOperational.MeasureDonskerVaradhan": "693884f4f24235d881ca91a028ea7973988459744f6adeaee45473aed1659339",
     "InfiniteDimOperational.InfiniteDimNoBroadcasting": "c8cad2b3480f0346f5d8601480eb28f209c28f91f7b194cac865493d043d6281",
     "InfiniteDimOperational.ExergyWillemsBridge": "f00f877836c164c45027f0df0a6d9280e33855490e7065e9dfcb70db88a348cb",
-    "InfiniteDimOperational": "27fff38ed633794876c46cbf2f32a4a0e7f2391c12c1402219ed33401896d274"
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer": "779963df2bd60ec4ee76b02e827398bcebac4a82533a7c01fe671c880cca035b",
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail": "59fcb5f8bbbb41b3705d1b532cf016f5d77b0f9c837a86018937cf23611679f7",
+    "InfiniteDimOperational.HighDimProbAndSmoothing": "e88f9f674abc9c41093c354113cddf83d528337892441cf4cb471cae9223ae0f",
+    "InfiniteDimOperational.CompactGroupHaarAndPolar": "9b91cdd5c28ebbbdaf869977dd286dc8a2a3aaa052f91c88c76c8ebc2df7c9d9",
+    "InfiniteDimOperational": "3a937119cf2f0f1d9aabfb8d409e88cb9c5e3c53927afa720a738825e09b2b5d"
   },
   "transitive_import_artifact_paths": {
     "Becoming.Prelude": "becoming/Becoming/Prelude.lean",
@@ -141,7 +154,8 @@
     "Becoming.Resolution": "becoming/Becoming/Resolution.lean",
     "Becoming.Recurrence": "becoming/Becoming/Recurrence.lean",
     "Becoming.Entropy": "becoming/Becoming/Entropy.lean",
-    "EntropyProduction": "physics/EntropyProduction.lean"
+    "EntropyProduction": "physics/EntropyProduction.lean",
+    "Becoming.FinitePrefixFirewall": "becoming/Becoming/FinitePrefixFirewall.lean"
   },
   "transitive_import_artifact_sha256": {
     "Becoming.Prelude": "d14ddb5fd69a7494a0c1473c17a2128499e8211d44926a8defe2648aa322e522",
@@ -198,268 +212,362 @@
     "Becoming.Resolution": "6d4207fdcbe5f08682e21e7703ec39b7ce637648d2fbd59f4347adc29fbb9a38",
     "Becoming.Recurrence": "9cbe2ac442a85f43a4f5208540bb543d427ae5bf311d3ac9d316100cbff85501",
     "Becoming.Entropy": "567e9dd865230db915d6eb45f4c41cfcf5d65d65d97d516726584c8c05d5723e",
-    "EntropyProduction": "0088cf4ea491d8896abf8b2be827495c0a03f6e60883e43390f4a6189a847a40"
+    "EntropyProduction": "0088cf4ea491d8896abf8b2be827495c0a03f6e60883e43390f4a6189a847a40",
+    "Becoming.FinitePrefixFirewall": "ceab58a28038aafce1fa47b619716c1c7fb27f7f5fbd04649983893fa9fb1783"
   },
   "checker_sha256": {
-    "check_infinite_dim_operational.py": "f96392b71972b691137f70ca10c5c0c68f033456f0ca9cf37712c639703d37e8",
-    "module_checker.py": "63db61db638aadbc84863a4cf67fef1117149ff284554216b2a75d586d745f76",
-    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
+    "check_infinite_dim_operational.py": "8627b8fb7f55db648aadaec522e4d0fb04bbe0efa696d5438dd7f723e97a5b0b",
+    "module_checker.py": "805ba5443b9bf0dac5c63cab60671d04a5f4a2defeab3c28c86328d6c1c780ea",
+    "check_becoming.py": "fbe680db6376a3eea8166a2167b5f31eb776b38f8c7be32df6eadafcf2d4cff2",
     "audit_support.py": "4e8775f072580fca12d33c19ab66a71e62f3d39699df33789aa6acee5976e79f"
   },
-  "runner_sha256": "24397831862f23d491ea583570dfe2e63e999f61a17da31699e1a7599bff3f56",
+  "runner_sha256": "2d1795061abc4582d8a87e7056be2dcbb159b4d2c1ba5fef946d74fb82b2e835",
   "source_commit": {
-    "main": "c39b7444dfdff4ccbb6de1e6f000f6f938fecd55",
+    "main": "e0c993ee773492e26f62769d2c1115a7389d4c93",
     "copied": [
-      "Becoming.Change.lean",
-      "Becoming.Entropy.lean",
-      "Becoming.Kernel.Modal.lean",
-      "Becoming.Population.lean",
-      "Becoming.Resolution.lean",
-      "check_becoming.py"
+      "InfiniteDimOperational.CompactGroupHaarAndPolar.lean",
+      "InfiniteDimOperational.HighDimProbAndSmoothing.lean",
+      "InfiniteDimOperational.lean",
+      "check_infinite_dim_operational.py"
     ]
   },
-  "scope": "InfiniteDimOperational (Frontier H1 / Row WF0, 4-module Mathlib package + import-only root): MeasureAndCStarBase (NormedBaseSpace, signedMeasureBaseNormSpace total-variation identity, Markov-kernel Jordan pushforward TV-DPI, finite discrete simplex recovery, CStarHermSpan spectral order, positive functional norm identity, B(l2(N, C)) unital positive DPI, and halved effect bound), MeasureDonskerVaradhan (measure-theoretic DV gap identity, Gibbs attainment, theta monotonicity, zero-StandardBorel ENNReal variational formula & Markov-kernel KL-DPI, finite recovery), InfiniteDimNoBroadcasting (coordinate-free pure-state baseDist = sqrt(1 - r^2), 6-line pure-marginal factorization, infinite-dim no-broadcasting via 4-term star-projection, orthogonal broadcasting endpoint, and concrete l2(N, C) spatial composite witnesses), and ExergyWillemsBridge (Becoming.EntropyProduction stores to OperationalSpace.Willems.CyclicNetwork & finite-time taking bound, KL-exergy Willems dissipativity on the invariant finite-KL subtype, IFT tilted KL identity & exponential tail, plus 4 sharp boundary walls). Outside the proof: empirical physical correspondence (Rule 2) and normative orientation (Firewall 2 not_entails).",
+  "scope": "InfiniteDimOperational (Frontier H1 / DFC1 / FP1, 8-module Mathlib package + import-only root): MeasureAndCStarBase (NormedBaseSpace, signedMeasureBaseNormSpace total-variation identity, Markov-kernel Jordan pushforward TV-DPI, finite discrete simplex recovery, CStarHermSpan spectral order, positive functional norm identity, B(l2(N, C)) unital positive DPI, and halved effect bound), MeasureDonskerVaradhan (measure-theoretic DV gap identity, Gibbs attainment, theta monotonicity, zero-StandardBorel ENNReal variational formula & Markov-kernel KL-DPI, finite recovery), InfiniteDimNoBroadcasting (coordinate-free pure-state baseDist = sqrt(1 - r^2), 6-line pure-marginal factorization, infinite-dim no-broadcasting via 4-term star-projection, orthogonal broadcasting endpoint, and concrete l2(N, C) spatial composite witnesses), ExergyWillemsBridge (Becoming.EntropyProduction stores to OperationalSpace.Willems.CyclicNetwork & finite-time taking bound, KL-exergy Willems dissipativity on the invariant finite-KL subtype, IFT tilted KL identity & exponential tail, plus 4 sharp boundary walls), FiniteTimeDissipationAndLandauer (Item 6: log-mean flux inequality, discrete one-step & multi-step finite-time TSL under bounded dynamical activity, spine bridge to DestroysAtLeast & ExergyWillemsBridge stock bound, finite-bath quadratic Pinsker KL bound & strict Landauer deficit, and quasi-static vanishing wall), PoincareKacAndUltrafilterTail (Poincare recurrence via Conservative, Kac return-time sum & ergodic equality, infinite-measure Z-shift counterexample wall, and freeTailRule ultrafilter equivalence via Ultrafilter.exists_le Filter.cofinite), HighDimProbAndSmoothing (quantitative Hoeffding sums & empirical-mean tails, heterogeneous product McDiarmid bounded-difference concentration, Gaussian heat-kernel Lipschitz & C^2 smoothing errors, quantitative Berry-Esseen CDF smoothing, Lindeberg third-moment bound, inductive FTC charFun Taylor & Gaussian UV-cutoff envelopes, and FinitePrefixFirewall / ParamIndep walls), and CompactGroupHaarAndPolar (compact group bi-invariant Haar probability, U(1) & SU(n) compactness, Peter-Weyl Schur matrix-coefficient & character orthogonality + Bessel bound, SU(2) Wilson plaquette vanishing, LinearPMap graph & closed coercive range, AntilinearPMap Tomita polar decomposition S = J Delta^{1/2} + thermal qubit witness, AFModularTower inductive-limit modular flow + Connes cocycle transitivity & thermal qubit witness, plus FinitePrefixFirewall / ParamIndep walls). Outside the proof: full 4D Yang-Mills continuum mass gap, general unbounded non-AF Type III Tomita-Takesaki construction without the polar interface, empirical correspondence (Rule 2), and normative orientation (Firewall 2 ParamIndep).",
   "lean_steps": {
     "cache": "/Users/ren/.cache/becoming-lean",
     "fresh": false,
     "ran": [
       "version.log",
-      "OperationalSpace.InfiniteDim.log",
-      "InfiniteDimOperational.MeasureAndCStarBase.log",
-      "InfiniteDimOperational.MeasureDonskerVaradhan.log",
-      "InfiniteDimOperational.InfiniteDimNoBroadcasting.log",
-      "InfiniteDimOperational.ExergyWillemsBridge.log",
+      "InfiniteDimOperational.HighDimProbAndSmoothing.log",
+      "InfiniteDimOperational.CompactGroupHaarAndPolar.log",
       "InfiniteDimOperational.log",
-      "InfiniteDimOperational_MeasureAndCStarBaseAxiomAudit.log",
-      "InfiniteDimOperational_MeasureAndCStarBaseSignatures.log",
-      "InfiniteDimOperational_MeasureDonskerVaradhanAxiomAudit.log",
-      "InfiniteDimOperational_MeasureDonskerVaradhanSignatures.log",
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingAxiomAudit.log",
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingSignatures.log",
-      "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.log",
-      "InfiniteDimOperational_ExergyWillemsBridgeSignatures.log",
-      "InfiniteDimOperational_MeasureAndCStarBaseEnvAudit.log",
-      "InfiniteDimOperational_MeasureDonskerVaradhanEnvAudit.log",
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingEnvAudit.log",
-      "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.log",
+      "InfiniteDimOperational_HighDimProbAndSmoothingAxiomAudit.log",
+      "InfiniteDimOperational_HighDimProbAndSmoothingSignatures.log",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarAxiomAudit.log",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarSignatures.log",
+      "InfiniteDimOperational_HighDimProbAndSmoothingEnvAudit.log",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarEnvAudit.log",
       "InfiniteDimOperationalEnvAudit.log"
     ],
     "reused": {
       "Becoming.Prelude.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.CoreHelpers.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.FiniteCounting.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Grammar.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.GrammarMap.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "GenerativeCore.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.Modal.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.DissipativeOpen.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.Enriched.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.Diagonal.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.GrammarLaws.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Frame.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Kernel.PredicateIteration.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.CommonResponse.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Viability.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "RelationalRenewal.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Amounts.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Renewal.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.World.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Witnesses.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Dependence.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Restoration.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Arising.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Flow.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Change.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Evolution.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Population.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Dissipation.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Locality.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Roles.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Reserve.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.InAmounts.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Space.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Admission.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Regions.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Retaining.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Continuation.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Clearing.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Metaethics.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.EvaluativeIndependence.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Significance.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113423.234485Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
       },
       "OperationalSpace.RealScale.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "OperationalSpace.Base.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113423.234485Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
       },
       "OperationalSpace.Classicality.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113612.124205Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
       },
       "OperationalSpace.SimplexBase.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113612.124205Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113612.124205Z"
+      },
+      "OperationalSpace.InfiniteDim.log": {
+        "utc": "20261208T113943.729937Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113943.729937Z"
+      },
+      "InfiniteDimOperational.MeasureAndCStarBase.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
       },
       "ProbabilityCore.FiniteProbKrylov.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "ProbabilityCore.DonskerVaradhan.log": {
-        "utc": "20261208T013659.373322Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/probability-core-checks/20261208T013659.373322Z"
+        "utc": "20261208T113423.234485Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
+      },
+      "InfiniteDimOperational.MeasureDonskerVaradhan.log": {
+        "utc": "20261208T113943.729937Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113943.729937Z"
+      },
+      "InfiniteDimOperational.InfiniteDimNoBroadcasting.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
       },
       "OperationalSpace.WillemsDissipative.log": {
-        "utc": "20261208T014615.797913Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/robust-internal-model-stability-checks/20261208T014615.797913Z"
+        "utc": "20261208T113423.234485Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
       },
       "Becoming.Premises.log": {
-        "utc": "20261208T013952.427583Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Openness.log": {
-        "utc": "20261208T013952.427583Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Resolution.log": {
-        "utc": "20261208T013952.427583Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Recurrence.log": {
-        "utc": "20261208T013952.427583Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "Becoming.Entropy.log": {
-        "utc": "20261208T013952.427583Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/observational-channels-checks/20261208T013952.427583Z"
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
       },
       "EntropyProduction.log": {
-        "utc": "20261208T002222.435412Z",
-        "retained": "/Users/ren/.cache/becoming-lean/runs/entropy-production-checks/20261208T002222.435412Z"
+        "utc": "20261208T113423.234485Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T113423.234485Z"
+      },
+      "InfiniteDimOperational.ExergyWillemsBridge.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational.FiniteTimeDissipationAndLandauer.log": {
+        "utc": "20261208T115502.328468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115502.328468Z"
+      },
+      "InfiniteDimOperational.PoincareKacAndUltrafilterTail.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "Becoming.FinitePrefixFirewall.log": {
+        "utc": "20261208T113138.978588Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/statistical-learning-bounds-checks/20261208T113138.978588Z"
+      },
+      "InfiniteDimOperational_MeasureAndCStarBaseAxiomAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_MeasureAndCStarBaseSignatures.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_MeasureDonskerVaradhanAxiomAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_MeasureDonskerVaradhanSignatures.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_InfiniteDimNoBroadcastingAxiomAudit.log": {
+        "utc": "20261208T115104.962019Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115104.962019Z"
+      },
+      "InfiniteDimOperational_InfiniteDimNoBroadcastingSignatures.log": {
+        "utc": "20261208T115104.962019Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115104.962019Z"
+      },
+      "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_ExergyWillemsBridgeSignatures.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerAxiomAudit.log": {
+        "utc": "20261208T115502.328468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115502.328468Z"
+      },
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerSignatures.log": {
+        "utc": "20261208T115502.328468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115502.328468Z"
+      },
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailAxiomAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailSignatures.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_MeasureAndCStarBaseEnvAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_MeasureDonskerVaradhanEnvAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_InfiniteDimNoBroadcastingEnvAudit.log": {
+        "utc": "20261208T115104.962019Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115104.962019Z"
+      },
+      "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
+      },
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerEnvAudit.log": {
+        "utc": "20261208T115502.328468Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T115502.328468Z"
+      },
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailEnvAudit.log": {
+        "utc": "20261208T114549.360286Z",
+        "retained": "/Users/ren/.cache/becoming-lean/runs/infinite-dim-operational-checks/20261208T114549.360286Z"
       }
     },
     "keys": {
@@ -522,7 +630,12 @@
       "Becoming.Entropy.log": "5324f2db13e77eb6b1b75818e1c03105f1ebfff8dde803f40d9f57b7d30dc8c1",
       "EntropyProduction.log": "3c222a937b0fd9e48f41b0c303f14462fa36340f37d495b464af1ed90736ca1b",
       "InfiniteDimOperational.ExergyWillemsBridge.log": "72759ed96b0e0933c4e0a1f1a0aa32fa4607de38c20c783dae6b72b5bb7ca80f",
-      "InfiniteDimOperational.log": "a63715c49734df3bd8683a1e863421c41858df721ea4d528dfcfc0a28aa86916",
+      "InfiniteDimOperational.FiniteTimeDissipationAndLandauer.log": "ab57eb39acc5f1b80d1d5a022cff79f6e21895033a9dc44004838ef6865c90e1",
+      "InfiniteDimOperational.PoincareKacAndUltrafilterTail.log": "9fc61e8a19a1ecf7a3880f78e44af384857196889adccf975661d5b2e2f8dc73",
+      "Becoming.FinitePrefixFirewall.log": "613560b6ed4755ba41bc3c768f0b833138cffda41bfdd39f520a523e073a9ced",
+      "InfiniteDimOperational.HighDimProbAndSmoothing.log": "4a94e48092cb2eff910c3c1e67d57d6c8f587701744d6682cba3963a1099382f",
+      "InfiniteDimOperational.CompactGroupHaarAndPolar.log": "9afbc2b0e9880433cc196fc23a778d63cc01a8aea15fa91807943d86044d25da",
+      "InfiniteDimOperational.log": "ba95b33d14b8b115a8b787dd485919c582b63a40da33afeabf50934d3e3df461",
       "InfiniteDimOperational_MeasureAndCStarBaseAxiomAudit.log": "da72e9ec051b6189fcdfb0c4f945a3c3d728caf7de600e5abe681a8b71006bcb",
       "InfiniteDimOperational_MeasureAndCStarBaseSignatures.log": "cb10a02350004992d9c1731730f0d0b9fac5f595c423594347294ff47924354a",
       "InfiniteDimOperational_MeasureDonskerVaradhanAxiomAudit.log": "bd1bc4895dde9d15ac90228e44fdcb7ca27c72cbb98c7f303426d8dc4a597caa",
@@ -531,35 +644,38 @@
       "InfiniteDimOperational_InfiniteDimNoBroadcastingSignatures.log": "a446de5f926f9862cf21f33b9021e2b78adcb620a385a9a25b5147ea4b524b68",
       "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.log": "612bda1cc2d29c25200143b268dc2344a7c4485ca2dcd1bac87e732e376f2898",
       "InfiniteDimOperational_ExergyWillemsBridgeSignatures.log": "e09177eec19b2be1252a97b207da8d9967a3f3fc33dcb1ce05cc83890ffe71bd",
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerAxiomAudit.log": "99700b9b40e0bcced0dccc16c35887dae9c66a75f4c071fd10edb002ab843e90",
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerSignatures.log": "7dab6e1fdde5d5c0ea5f66299a6b3a8d33c957013197be9a06d3138e697e0632",
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailAxiomAudit.log": "e8e31b221dca929e32b46449df04cb6d085aabea101e16103ac511d701dcc43d",
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailSignatures.log": "16322543a381c48b09cbb068015968179d0332e8df68417a69f323eac67118a3",
+      "InfiniteDimOperational_HighDimProbAndSmoothingAxiomAudit.log": "2463c7999cc1438ca1c5e30a48a5199f2b4876111d0dfefe5e104f0cf6cd23cc",
+      "InfiniteDimOperational_HighDimProbAndSmoothingSignatures.log": "9ea5da5a7d1fbf599b273bb3ebd13d8b787c145cb69304c38a487c2ab6549a8a",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarAxiomAudit.log": "e18b2c3bc519439e116c135a2a6a22f412e83e634de5200a8f6d3c509b6d2c74",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarSignatures.log": "3202e6c534e66f5d9245574d2f763884f4a6a0d436ecc378a71d1ed68e6b86d2",
       "InfiniteDimOperational_MeasureAndCStarBaseEnvAudit.log": "6529cfd05afae4dd6f39b9ce8b0cd8f100034238bf4399e910c1298052a4e879",
       "InfiniteDimOperational_MeasureDonskerVaradhanEnvAudit.log": "145739207be78939e9ee83528e5f1288d2a185628b32102f1c3db18c530ca3e7",
       "InfiniteDimOperational_InfiniteDimNoBroadcastingEnvAudit.log": "1ebe04ad7d5462d755895dfa035acc8428fdb84669eb2141e167f83d3c88af7a",
       "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.log": "e50724a6ed069e942cdc3e4dec384027328081638ccea1daf70fa22ef94f59bf",
-      "InfiniteDimOperationalEnvAudit.log": "31757bd9f787432dcec4f2ab91ed2e3ebf5508262818e9103a7b75b8adcca320"
+      "InfiniteDimOperational_FiniteTimeDissipationAndLandauerEnvAudit.log": "ad37c0e75f28a0f7f2732dd3c9c8841dd31d58eff895a0385fb15e1ce5704ee5",
+      "InfiniteDimOperational_PoincareKacAndUltrafilterTailEnvAudit.log": "804b143fecbbfcc2877d2409c9a905e525698a5b644f9088ddd0f6126cc41ce6",
+      "InfiniteDimOperational_HighDimProbAndSmoothingEnvAudit.log": "84050caa1a23d7d6577bd5239ad57fdeb9bc59d613a3d11bcaf788c36908488e",
+      "InfiniteDimOperational_CompactGroupHaarAndPolarEnvAudit.log": "bad24a3f968fca5bba86c05e482ff59057cd58ce35707e3b64ae28532e0ace98",
+      "InfiniteDimOperationalEnvAudit.log": "c2ead4d65c2e845940381bf6b7a870ccfda1fa7c272ae23213eb43df35a1f234"
     },
     "seconds": {
-      "version.log": 0.281,
-      "OperationalSpace.InfiniteDim.log": 14.853,
-      "InfiniteDimOperational.MeasureAndCStarBase.log": 6.132,
-      "InfiniteDimOperational.MeasureDonskerVaradhan.log": 3.534,
-      "InfiniteDimOperational.InfiniteDimNoBroadcasting.log": 15.194,
-      "InfiniteDimOperational.ExergyWillemsBridge.log": 3.843,
-      "InfiniteDimOperational.log": 2.665,
-      "InfiniteDimOperational_MeasureAndCStarBaseAxiomAudit.log": 2.682,
-      "InfiniteDimOperational_MeasureAndCStarBaseSignatures.log": 2.689,
-      "InfiniteDimOperational_MeasureDonskerVaradhanAxiomAudit.log": 2.581,
-      "InfiniteDimOperational_MeasureDonskerVaradhanSignatures.log": 2.524,
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingAxiomAudit.log": 2.605,
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingSignatures.log": 2.621,
-      "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.log": 2.592,
-      "InfiniteDimOperational_ExergyWillemsBridgeSignatures.log": 2.62,
-      "InfiniteDimOperational_MeasureAndCStarBaseEnvAudit.log": 3.031,
-      "InfiniteDimOperational_MeasureDonskerVaradhanEnvAudit.log": 2.933,
-      "InfiniteDimOperational_InfiniteDimNoBroadcastingEnvAudit.log": 2.908,
-      "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.log": 2.973,
-      "InfiniteDimOperationalEnvAudit.log": 2.98
+      "version.log": 0.273,
+      "InfiniteDimOperational.HighDimProbAndSmoothing.log": 21.025,
+      "InfiniteDimOperational.CompactGroupHaarAndPolar.log": 21.066,
+      "InfiniteDimOperational.log": 5.09,
+      "InfiniteDimOperational_HighDimProbAndSmoothingAxiomAudit.log": 5.005,
+      "InfiniteDimOperational_HighDimProbAndSmoothingSignatures.log": 4.995,
+      "InfiniteDimOperational_CompactGroupHaarAndPolarAxiomAudit.log": 4.833,
+      "InfiniteDimOperational_CompactGroupHaarAndPolarSignatures.log": 3.835,
+      "InfiniteDimOperational_HighDimProbAndSmoothingEnvAudit.log": 5.522,
+      "InfiniteDimOperational_CompactGroupHaarAndPolarEnvAudit.log": 4.246,
+      "InfiniteDimOperationalEnvAudit.log": 4.167
     },
-    "wall_seconds": 82.417
+    "wall_seconds": 30.732
   },
   "inherited_receipts": {
     "Becoming.Prelude": [
@@ -571,9 +687,6 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "consequence-duality/dual-gluing-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -587,23 +700,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.CoreHelpers": [
       "alignment-reals/alignment-reals-verification.json",
@@ -613,9 +715,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -628,23 +727,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.FiniteCounting": [
       "alignment-reals/alignment-reals-verification.json",
@@ -654,9 +742,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -669,23 +754,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Grammar": [
       "alignment-reals/alignment-reals-verification.json",
@@ -694,9 +768,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -709,23 +780,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.GrammarMap": [
       "alignment-reals/alignment-reals-verification.json",
@@ -734,9 +794,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -749,23 +806,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "GenerativeCore": [
       "alignment-reals/alignment-reals-verification.json",
@@ -775,9 +821,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -792,23 +835,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.Modal": [
       "alignment-reals/alignment-reals-verification.json",
@@ -818,9 +850,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -834,23 +863,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.DissipativeOpen": [
       "alignment-reals/alignment-reals-verification.json",
@@ -860,9 +878,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -875,23 +890,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.Enriched": [
       "alignment-reals/alignment-reals-verification.json",
@@ -901,9 +905,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -916,23 +917,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.Diagonal": [
       "alignment-reals/alignment-reals-verification.json",
@@ -942,9 +932,6 @@
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
       "daoli-grammar/daoli-grammar-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -957,23 +944,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.GrammarLaws": [
       "alignment-reals/alignment-reals-verification.json",
@@ -982,9 +958,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -997,23 +970,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Frame": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1022,9 +984,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1037,23 +996,12 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Kernel.PredicateIteration": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1061,9 +1009,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1073,21 +1018,12 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.CommonResponse": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1095,9 +1031,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
@@ -1106,21 +1039,12 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Viability": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1128,9 +1052,6 @@
       "becoming/becoming-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
@@ -1139,21 +1060,12 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "RelationalRenewal": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1166,9 +1078,6 @@
       "deeper/relational-renewal-verification.json",
       "deeper/renewal-recovery-verification.json",
       "deeper/substitution-correspondence-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1215,18 +1124,9 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
@@ -1235,9 +1135,7 @@
       "universal-ethics/generative-capacity/machine-instances-verification.json",
       "universal-ethics/generative-capacity/organization-correspondence-verification.json",
       "universal-ethics/generative-capacity/renewing-correspondence-verification.json",
-      "universal-ethics/preparation-correspondence-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "universal-ethics/preparation-correspondence-verification.json"
     ],
     "Becoming.Amounts": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1246,9 +1144,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1261,22 +1156,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Renewal": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1285,9 +1169,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1304,22 +1185,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.World": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1328,9 +1198,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1347,22 +1214,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Witnesses": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1371,9 +1227,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1386,22 +1239,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Dependence": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1410,9 +1252,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1429,22 +1268,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Restoration": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1453,9 +1281,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1472,22 +1297,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Arising": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1496,9 +1310,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1515,22 +1326,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Flow": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1539,9 +1339,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/expected-free-energy-reals-verification.json",
@@ -1554,22 +1351,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Change": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1578,9 +1364,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1591,22 +1374,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Evolution": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1615,9 +1387,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1628,22 +1397,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Population": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1652,9 +1410,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1665,22 +1420,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Dissipation": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1689,9 +1433,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1706,22 +1447,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Locality": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1730,9 +1460,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1747,22 +1474,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Roles": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1771,9 +1487,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1788,22 +1501,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Reserve": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1812,9 +1514,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1829,22 +1528,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.InAmounts": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1853,9 +1541,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1866,22 +1551,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Space": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1890,9 +1564,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1907,22 +1578,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Admission": [
       "alignment-reals/alignment-reals-verification.json",
@@ -1933,9 +1593,6 @@
       "conditional/renewal/renewal-bridge-verification.json",
       "deeper/judging-correspondence-verification.json",
       "deeper/substitution-correspondence-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1951,17 +1608,8 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json",
       "universal-ethics/evolution-connectionism/learning-correspondence-verification.json",
@@ -1976,9 +1624,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -1992,17 +1637,8 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2013,9 +1649,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -2025,17 +1658,8 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2046,9 +1670,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -2058,17 +1679,8 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2079,9 +1691,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -2095,17 +1704,8 @@
       "internal-model/learned-internal-model-verification.json",
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2119,7 +1719,6 @@
       "history/preserved-evidence/becoming/becoming/20261123T170322.365233Z/verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -2130,7 +1729,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -2141,7 +1739,6 @@
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "projection-audit/projection-audit-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
@@ -2149,27 +1746,19 @@
     "OperationalSpace.RealScale": [
       "frontier-b/frontier-b-verification.json",
       "operational-space/operational-space-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "OperationalSpace.Base": [
       "frontier-b/frontier-b-verification.json",
-      "operational-space/operational-space-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json"
+      "operational-space/operational-space-verification.json"
     ],
     "OperationalSpace.Classicality": [
       "frontier-b/frontier-b-verification.json",
-      "operational-space/operational-space-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json"
+      "operational-space/operational-space-verification.json"
     ],
     "OperationalSpace.SimplexBase": [
       "frontier-b/frontier-b-verification.json",
-      "operational-space/operational-space-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json"
+      "operational-space/operational-space-verification.json"
     ],
     "OperationalSpace.InfiniteDim": [
       "frontier-b/frontier-b-verification.json",
@@ -2181,14 +1770,8 @@
       "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
-      "probabilistic-learning/updates-keep-free-verification.json",
       "probability-core/probability-core-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "survival-distinguishability/survival-distinguishability-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2198,17 +1781,11 @@
       "free-energy/free-energy-reals-verification.json",
       "frontier-b/frontier-b-verification.json",
       "info-theory-closure/info-theory-closure-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "probability-core/probability-core-verification.json"
     ],
     "OperationalSpace.WillemsDissipative": [
       "frontier-b/frontier-b-verification.json",
       "operational-space/operational-space-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Premises": [
@@ -2217,9 +1794,6 @@
       "becoming/becoming-verification.json",
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "frontier-b/frontier-b-verification.json",
       "human-ai-colearning/human-ai-colearning-verification.json",
@@ -2228,12 +1802,7 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
@@ -2255,12 +1824,7 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Resolution": [
@@ -2277,12 +1841,7 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Recurrence": [
@@ -2292,9 +1851,6 @@
       "becoming/fallible-inquiry-verification.json",
       "cat-closure/cat-closure-verification.json",
       "conditional/renewal/renewal-bridge-verification.json",
-      "description-complexity/kolmogorov-codes-verification.json",
-      "description-complexity/kolmogorov-halting-verification.json",
-      "description-complexity/kolmogorov-pairing-verification.json",
       "fixed-point/plane-fixed-point-verification.json",
       "free-energy/cells-under-noise-verification.json",
       "free-energy/linear-blankets-verification.json",
@@ -2305,21 +1861,11 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/agnostic-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "projection-audit/projection-audit-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
       "regime/regime-reals-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
-      "representation/perron-verification.json",
-      "representation/representation-verification.json",
       "seeing-the-way/seeing-the-way-verification.json",
-      "symbolic-flow/symbolic-flow-verification.json",
-      "warning/fold-bifurcation-verification.json",
-      "warning/slowing-down-verification.json"
+      "symbolic-flow/symbolic-flow-verification.json"
     ],
     "Becoming.Entropy": [
       "alignment-reals/alignment-reals-verification.json",
@@ -2334,17 +1880,32 @@
       "internal-model/robust-internal-model-verification.json",
       "moving-feature-cone/moving-feature-cone-verification.json",
       "physics/entropy-production-verification.json",
-      "probabilistic-learning/hedge-verification.json",
-      "probabilistic-learning/posterior-concentration-verification.json",
       "quantitative-transfer/quantitative-transfer-verification.json",
-      "representation/perron-gap-verification.json",
-      "representation/perron-irreducible-verification.json",
-      "representation/perron-primitive-verification.json",
       "symbolic-flow/symbolic-flow-verification.json"
     ],
     "EntropyProduction": [
       "becoming-reals/becoming-reals-verification.json",
       "physics/entropy-production-verification.json"
+    ],
+    "Becoming.FinitePrefixFirewall": [
+      "alignment-reals/alignment-reals-verification.json",
+      "becoming-reals/becoming-reals-verification.json",
+      "becoming/becoming-verification.json",
+      "cat-closure/cat-closure-verification.json",
+      "conditional/renewal/renewal-bridge-verification.json",
+      "fixed-point/plane-fixed-point-verification.json",
+      "free-energy/cells-under-noise-verification.json",
+      "free-energy/linear-blankets-verification.json",
+      "frontier-b/frontier-b-verification.json",
+      "human-ai-colearning/human-ai-colearning-verification.json",
+      "info-theory-closure/info-theory-closure-verification.json",
+      "internal-model/learned-internal-model-verification.json",
+      "internal-model/robust-internal-model-verification.json",
+      "moving-feature-cone/moving-feature-cone-verification.json",
+      "projection-audit/projection-audit-verification.json",
+      "quantitative-transfer/quantitative-transfer-verification.json",
+      "seeing-the-way/seeing-the-way-verification.json",
+      "symbolic-flow/symbolic-flow-verification.json"
     ]
   },
   "mathlib_imports": {
@@ -2381,20 +1942,64 @@
       "Mathlib.MeasureTheory.Measure.ProbabilityMeasure",
       "Mathlib.Tactic"
     ],
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.Calculus.MeanValue",
+      "Mathlib.Tactic"
+    ],
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail": [
+      "Mathlib.Dynamics.Ergodic.Conservative",
+      "Mathlib.Dynamics.Ergodic.Ergodic",
+      "Mathlib.MeasureTheory.Measure.Count",
+      "Mathlib.Order.Filter.Cofinite",
+      "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "Mathlib.Tactic"
+    ],
+    "InfiniteDimOperational.HighDimProbAndSmoothing": [
+      "Mathlib.Probability.Moments.SubGaussian",
+      "Mathlib.Probability.Distributions.Gaussian.Real",
+      "Mathlib.Probability.Distributions.Gaussian.CharFun",
+      "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+      "Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion",
+      "Mathlib.MeasureTheory.Integral.Prod",
+      "Mathlib.MeasureTheory.Integral.Pi",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+      "Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral",
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Tactic"
+    ],
+    "InfiniteDimOperational.CompactGroupHaarAndPolar": [
+      "Mathlib.MeasureTheory.Measure.Haar.Basic",
+      "Mathlib.MeasureTheory.Measure.Haar.Unique",
+      "Mathlib.MeasureTheory.Group.Integral",
+      "Mathlib.Analysis.Complex.Circle",
+      "Mathlib.Topology.Algebra.Star.Unitary",
+      "Mathlib.Topology.Instances.Matrix",
+      "Mathlib.LinearAlgebra.UnitaryGroup",
+      "Mathlib.Analysis.Matrix.Normed",
+      "Mathlib.Analysis.InnerProductSpace.LinearPMap",
+      "Mathlib.Analysis.InnerProductSpace.Adjoint",
+      "Mathlib.Analysis.InnerProductSpace.l2Space",
+      "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+      "Mathlib.Tactic"
+    ],
     "InfiniteDimOperational": []
   },
   "lean_resolution": "elan which lean",
   "lean_binary_sha256": "b48bc5ab229bd8b320a224b87e20fc428dba6fa8a1c054bd4fa6def846e19997",
   "lean_version": "Lean (version 4.30.0-rc2, arm64-apple-darwin24.6.0, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)",
   "tamper_suite": {
-    "tamper_count": 14,
-    "passed": 14,
+    "tamper_count": 18,
+    "passed": 18,
     "cases": [
       {
         "name": "olean_freshness",
         "kind": "olean_freshness",
         "passed": true,
-        "modules_checked": 5
+        "modules_checked": 9
       },
       {
         "name": "scan_rejects_sorry_in_measure_cstar_base",
@@ -2445,6 +2050,18 @@
         "error": "('Disallowed axiom in environment constant', 'InfiniteDimOperational.ExergyWillemsBridge', 'InfiniteDimOperational.dense_halving_no_fixed_quantum_wall', ['sorryAx'])"
       },
       {
+        "name": "scan_rejects_sorry_in_high_dim_prob",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('InfiniteDimOperational.HighDimProbAndSmoothing', 'Disallowed token or declaration keyword in source', 'sorry')"
+      },
+      {
+        "name": "scan_rejects_private_decl_in_compact_haar_polar",
+        "kind": "source_mutation",
+        "passed": true,
+        "error": "('InfiniteDimOperational.CompactGroupHaarAndPolar', 'Private declarations disallowed', [{'kind': 'theorem', 'name': 'hiddenHaarLeak'}])"
+      },
+      {
         "name": "positive_all_four_pillars_and_walls",
         "kind": "lean_positive",
         "passed": true,
@@ -2470,6 +2087,18 @@
       },
       {
         "name": "neg_dense_halving_no_positive_floor",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_prob_finitePrefix_cert_not_sound_and_complete",
+        "kind": "lean_negative",
+        "passed": true,
+        "returncode": 1
+      },
+      {
+        "name": "neg_modular_paramIndep_cannot_entail_split_target",
         "kind": "lean_negative",
         "passed": true,
         "returncode": 1
@@ -4159,6 +3788,1133 @@
       "kernel_checked": true
     },
     {
+      "module": "InfiniteDimOperational.FiniteTimeDissipationAndLandauer",
+      "layer": "bridges-domain",
+      "theorems": 12,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_log_aux_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_log_mean_flux_ineq"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.MarkovFlux"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.stepEntropyProd"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.stepActivity"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.stepDeltaP"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.stepTV"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.discreteTV"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.stepEntropyProd_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.stepActivity_nonneg"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_one_step_tv_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_multi_step_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_yields_positive_floor_and_stock_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.finiteBath_kl_quad_hasDerivAt"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.finiteBath_kl_quad_aux"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.finiteBath_pinsker_kl_lower"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.finiteBath_landauer_strict_deficit"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tsl_quasistatic_limit_vanishes_wall"
+        }
+      ],
+      "axiom_dependencies": {
+        "InfiniteDimOperational.tsl_log_aux_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tsl_log_mean_flux_ineq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.MarkovFlux": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepEntropyProd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepActivity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepDeltaP": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepTV": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.discreteTV": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepEntropyProd_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.stepActivity_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tsl_one_step_tv_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tsl_multi_step_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tsl_yields_positive_floor_and_stock_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.finiteBath_kl_quad_hasDerivAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.finiteBath_kl_quad_aux": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.finiteBath_pinsker_kl_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.finiteBath_landauer_strict_deficit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tsl_quasistatic_limit_vanishes_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 63,
+      "kernel_checked": true
+    },
+    {
+      "module": "InfiniteDimOperational.PoincareKacAndUltrafilterTail",
+      "layer": "bridges-domain",
+      "theorems": 19,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.poincare_recurrence_ae"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.kac_hittingSet"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.kac_returnLevel"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.kac_sweptSet"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_hittingSet_measurable"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_returnLevel_measurable"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_sweptSet_measurable"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_hittingSet_mem_iff"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_hittingSet_pairwise_disjoint"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_iUnion_hittingSet_eq_swept"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_preimage_hittingSet_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_hittingSet_disjoint_returnLevel"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_measure_hittingSet_succ"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_measure_hittingSet_tendsto_zero"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_measure_hittingSet_eq_tsum"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_return_time_sum_eq_swept"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_return_time_le_univ"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.kac_ergodic_return_time_eq_univ"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.poincare_count_int_infinite"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.poincare_infinite_measure_shift_wall"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.ChangedByNoSingle"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.ultrafilterTail_finite_forces_constant"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.ultrafilterTail_nonconstant_iff_infinite"
+        }
+      ],
+      "axiom_dependencies": {
+        "InfiniteDimOperational.poincare_recurrence_ae": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_hittingSet": [],
+        "InfiniteDimOperational.kac_returnLevel": [],
+        "InfiniteDimOperational.kac_sweptSet": [],
+        "InfiniteDimOperational.kac_hittingSet_measurable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_returnLevel_measurable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_sweptSet_measurable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_hittingSet_mem_iff": [
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_hittingSet_pairwise_disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_iUnion_hittingSet_eq_swept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_preimage_hittingSet_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_hittingSet_disjoint_returnLevel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_measure_hittingSet_succ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_measure_hittingSet_tendsto_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_measure_hittingSet_eq_tsum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_return_time_sum_eq_swept": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_return_time_le_univ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.kac_ergodic_return_time_eq_univ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.poincare_count_int_infinite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.poincare_infinite_measure_shift_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.ChangedByNoSingle": [],
+        "InfiniteDimOperational.ultrafilterTail_finite_forces_constant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.ultrafilterTail_nonconstant_iff_infinite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "environment_constants": 62,
+      "kernel_checked": true
+    },
+    {
+      "module": "InfiniteDimOperational.HighDimProbAndSmoothing",
+      "layer": "bridges-domain",
+      "theorems": 24,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.centered_mem_Icc_hasSubgaussianMGF"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.hoeffding_indep_sum_upper_tail"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.hoeffding_indep_sum_two_sided_tail"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.hoeffding_sample_mean_two_sided_tail"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.HasCoordBoundedDiff"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.mcdiarmid_heterogeneous_mgf_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.mcdiarmid_heterogeneous_tail_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.mcdiarmid_heterogeneous_two_sided_tail"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianReal_hasSubgaussianMGF"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianReal_upper_tail_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianReal_lower_tail_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianReal_abs_moment_le_sqrt"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.gaussianSmooth"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianSmooth_lipschitz_error_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussianSmooth_c2_error_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussian_cdf_lipschitz"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.berryEsseen_gaussian_smoothing_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.lindeberg_gaussian_smooth_error_le"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.expIMulRemainder"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.exp_I_mul_taylor_remainder_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.exp_I_mul_taylor_min_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.charFun_taylor_truncation_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.charFun_lipschitz_of_first_moment"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.gaussian_tail_integral_cutoff_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.fourier_bandlimit_truncation_le"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.EmpiricalConcentrationTrace"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.prob_finitePrefix_nonCertification_wall"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.ConcentrationBoundLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.prob_concentration_paramIndep_wall"
+        }
+      ],
+      "axiom_dependencies": {
+        "InfiniteDimOperational.centered_mem_Icc_hasSubgaussianMGF": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.hoeffding_indep_sum_upper_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.hoeffding_indep_sum_two_sided_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.hoeffding_sample_mean_two_sided_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.HasCoordBoundedDiff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.mcdiarmid_heterogeneous_mgf_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.mcdiarmid_heterogeneous_tail_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.mcdiarmid_heterogeneous_two_sided_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianReal_hasSubgaussianMGF": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianReal_upper_tail_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianReal_lower_tail_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianReal_abs_moment_le_sqrt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianSmooth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianSmooth_lipschitz_error_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussianSmooth_c2_error_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussian_cdf_lipschitz": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.berryEsseen_gaussian_smoothing_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.lindeberg_gaussian_smooth_error_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.expIMulRemainder": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.exp_I_mul_taylor_remainder_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.exp_I_mul_taylor_min_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.charFun_taylor_truncation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.charFun_lipschitz_of_first_moment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.gaussian_tail_integral_cutoff_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.fourier_bandlimit_truncation_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.EmpiricalConcentrationTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.prob_finitePrefix_nonCertification_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.ConcentrationBoundLaw": [],
+        "InfiniteDimOperational.prob_concentration_paramIndep_wall": []
+      },
+      "environment_constants": 117,
+      "kernel_checked": true
+    },
+    {
+      "module": "InfiniteDimOperational.CompactGroupHaarAndPolar",
+      "layer": "bridges-domain",
+      "theorems": 31,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.compactFullPositiveCompact"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.compactHaarProb"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_isHaar"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_isProbability"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_isMulRightInvariant"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_isInvInvariant"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_integral_mul_left"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_integral_mul_right"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.compactHaarProb_integral_inv"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.u1HaarProb"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.u1_character_orthogonality"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.unitaryMatrix_isCompact"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.unitaryMatrix_compactSpace"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.specialUnitarySubgroup"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.specialUnitarySubgroup_compactSpace"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.su2HaarProb"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.MatrixUnitaryRep"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.repChar"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.haarIntertwiner"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.haarIntertwiner_integrable"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.haarIntertwiner_intertwines"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.haarIntertwiner_trace_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.peterWeyl_inequiv_irrep_matrixCoeff_ortho"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.peterWeyl_schur_irrep_matrixCoeff_ortho"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.peterWeyl_bessel_character_bound"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.su2FundamentalRep"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.su2_wilson_plaquette_center_vanishes"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.unbounded_symm_le_adjoint_and_closable"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.unbounded_graph_closed_iff_complete"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.unbounded_closed_coercive_closed_range"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.AntilinearPMap"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.AntilinearPMap.graph"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.AntilinearPMap.IsClosed"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.AntilinearPMap.IsFormalAdjoint"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.TomitaPolarDecomp"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tomitaPolar_norm_eq"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tomitaPolar_inner_swap"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.tomitaPolar_involution_conjugates_delta"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.thermalQubitTomitaPolarWitness"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.AFModularTower"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.AFModularTower.embedLe"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.afModular_tower_coherent_flow"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.afModular_perturbed_flow_error_le"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.ConnesCocycleData"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.connesCocycle_zero_eq_one"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.connesCocycle_neg_eq"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.connesCocycle_trans"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.thermalQubitUnitary"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.thermalQubitUnitary_group_and_unitary"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.uhf_qubit_modular_connes_witness"
+        },
+        {
+          "kind": "structure",
+          "name": "InfiniteDimOperational.GaugeTowerTruncationTrace"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.haar_finitePrefix_nonCertification_wall"
+        },
+        {
+          "kind": "def",
+          "name": "InfiniteDimOperational.ModularHaarLaw"
+        },
+        {
+          "kind": "theorem",
+          "name": "InfiniteDimOperational.modular_polar_paramIndep_wall"
+        }
+      ],
+      "axiom_dependencies": {
+        "InfiniteDimOperational.compactFullPositiveCompact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_isHaar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_isProbability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_isMulRightInvariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_isInvInvariant": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_integral_mul_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_integral_mul_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.compactHaarProb_integral_inv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.u1HaarProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.u1_character_orthogonality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.unitaryMatrix_isCompact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.unitaryMatrix_compactSpace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.specialUnitarySubgroup": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.specialUnitarySubgroup_compactSpace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.su2HaarProb": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.MatrixUnitaryRep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.repChar": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.haarIntertwiner": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.haarIntertwiner_integrable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.haarIntertwiner_intertwines": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.haarIntertwiner_trace_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.peterWeyl_inequiv_irrep_matrixCoeff_ortho": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.peterWeyl_schur_irrep_matrixCoeff_ortho": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.peterWeyl_bessel_character_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.su2FundamentalRep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.su2_wilson_plaquette_center_vanishes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.unbounded_symm_le_adjoint_and_closable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.unbounded_graph_closed_iff_complete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.unbounded_closed_coercive_closed_range": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AntilinearPMap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AntilinearPMap.graph": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AntilinearPMap.IsClosed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AntilinearPMap.IsFormalAdjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.TomitaPolarDecomp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tomitaPolar_norm_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tomitaPolar_inner_swap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.tomitaPolar_involution_conjugates_delta": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.thermalQubitTomitaPolarWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AFModularTower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.AFModularTower.embedLe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.afModular_tower_coherent_flow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.afModular_perturbed_flow_error_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.ConnesCocycleData": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.connesCocycle_zero_eq_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.connesCocycle_neg_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.connesCocycle_trans": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.thermalQubitUnitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.thermalQubitUnitary_group_and_unitary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.uhf_qubit_modular_connes_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.GaugeTowerTruncationTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.haar_finitePrefix_nonCertification_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "InfiniteDimOperational.ModularHaarLaw": [],
+        "InfiniteDimOperational.modular_polar_paramIndep_wall": []
+      },
+      "environment_constants": 295,
+      "kernel_checked": true
+    },
+    {
       "module": "InfiniteDimOperational",
       "layer": "bridges-domain",
       "theorems": 0,
@@ -4172,7 +4928,6 @@
     "Becoming.Admission.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Amounts.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Arising.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Change.lean": "74066f66a1fc960cdcf22c8360a9668cafba632c440f20dae94cdda564cbfd09",
     "Becoming.Change.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Clearing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.CommonResponse.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4180,10 +4935,10 @@
     "Becoming.CoreHelpers.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Dissipation.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Entropy.lean": "567e9dd865230db915d6eb45f4c41cfcf5d65d65d97d516726584c8c05d5723e",
     "Becoming.Entropy.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.EvaluativeIndependence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Evolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Becoming.FinitePrefixFirewall.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Flow.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Frame.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Grammar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4194,13 +4949,11 @@
     "Becoming.Kernel.DissipativeOpen.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.Enriched.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.FiniteCounting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Kernel.Modal.lean": "a08ac46366cb052d44bc398b5a491f3240c67367a327d1bc5c52cb71d29cc259",
     "Becoming.Kernel.Modal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Kernel.PredicateIteration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Locality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Metaethics.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Openness.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Population.lean": "b036d090739124f3be6c3841eeb3c66f8042d0912fd27893dd1f3b671fd35ab8",
     "Becoming.Population.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Prelude.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Premises.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4208,7 +4961,6 @@
     "Becoming.Regions.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Renewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Reserve.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "Becoming.Resolution.lean": "6d4207fdcbe5f08682e21e7703ec39b7ce637648d2fbd59f4347adc29fbb9a38",
     "Becoming.Resolution.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Restoration.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Becoming.Retaining.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4220,19 +4972,44 @@
     "Becoming.World.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "EntropyProduction.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "GenerativeCore.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "InfiniteDimOperational.CompactGroupHaarAndPolar.lean": "9b91cdd5c28ebbbdaf869977dd286dc8a2a3aaa052f91c88c76c8ebc2df7c9d9",
+    "InfiniteDimOperational.CompactGroupHaarAndPolar.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.ExergyWillemsBridge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "InfiniteDimOperational.FiniteTimeDissipationAndLandauer.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "InfiniteDimOperational.HighDimProbAndSmoothing.lean": "e88f9f674abc9c41093c354113cddf83d528337892441cf4cb471cae9223ae0f",
+    "InfiniteDimOperational.HighDimProbAndSmoothing.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.InfiniteDimNoBroadcasting.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.MeasureAndCStarBase.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperational.MeasureDonskerVaradhan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "InfiniteDimOperational.PoincareKacAndUltrafilterTail.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "InfiniteDimOperational.lean": "3a937119cf2f0f1d9aabfb8d409e88cb9c5e3c53927afa720a738825e09b2b5d",
     "InfiniteDimOperational.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "InfiniteDimOperationalEnvAudit.lean": "e538f4c6abc9f8a4df24dbbb751e0c33fbb9aea85a0dd6706f93fece779e18f6",
-    "InfiniteDimOperationalEnvAudit.log": "a49aa0feb5cab7159d0b66ccc5bb6f420b630b2764758a0c80460d1236d83c0b",
+    "InfiniteDimOperationalEnvAudit.log": "e4257fb8a14017e20027cd15f57808842428da24ad36e68edf302ad578ebc480",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarAxiomAudit.lean": "1fc68d1477c262567ff8d203378a9c55fa2eb65b23bbda33d78cc02f0b2e3623",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarAxiomAudit.log": "efdc025131d49e1611753e9b33d26fd0c7c221fc7419d14ede9acec943964ccb",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarEnvAudit.lean": "278747b0132b2739d531fc8d6186e0fdc1e7490aa344e1a06eb0cd4d47d3d9e5",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarEnvAudit.log": "5ed9856c9c8ab46c592ea328099d48071d1363883ebb6a519c65eb22d8dd9dbd",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarSignatures.lean": "e183c54afb97576a991bcf4578d7fd026b8e87641717f6335d15013a438c1460",
+    "InfiniteDimOperational_CompactGroupHaarAndPolarSignatures.log": "f6c44659a138ce7a6a9c44af61a0f2b13c8e4703499da1894554952259361b16",
     "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.lean": "a5d9fb591533f5e0369433731a1bd3e231899cecf8a3be13208ed736812927e1",
     "InfiniteDimOperational_ExergyWillemsBridgeAxiomAudit.log": "e523fb628228ba5b3e8f0d51d8f4633d57e8b23b7afff302280b7bf569e55314",
     "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.lean": "c867d62c7b01730abee586b0fbd69757f75dc06014b87b7330c033f1c3b06c1b",
     "InfiniteDimOperational_ExergyWillemsBridgeEnvAudit.log": "1e6c0ff70b2f8a45dbf84ab2ac310886a9ba6a9291849fb48064e196addbcc0a",
     "InfiniteDimOperational_ExergyWillemsBridgeSignatures.lean": "f7585e169c71fde04f71ea57c796bb831fdb82271d7637067b57442a6ed4df2c",
     "InfiniteDimOperational_ExergyWillemsBridgeSignatures.log": "d25e349bfe5a900af0f12951909a5dde1dc7df1b8625e3a937409153f0fd6d3a",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerAxiomAudit.lean": "78f9469734b2d1d3242e2a899a7325f0e9253df52117f3bb7cdcd45c308e8883",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerAxiomAudit.log": "6054289e3d53268163346587ee4b1ff7d4c5c4cf7994bcbeb14df581f5cb45d2",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerEnvAudit.lean": "2b768e88fcdda20b7e0484d5857c16f723fbddf0735cb5523ac5ad9ae0f7b151",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerEnvAudit.log": "8f04bfca864abecd7e2e66dc78ef61681b7af9187f77b206eed28dea7ebfd274",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerSignatures.lean": "58ad263612d599443eae074bd165bb7d63027b3ac944fed1105214a2ead99c55",
+    "InfiniteDimOperational_FiniteTimeDissipationAndLandauerSignatures.log": "17fd106eda3d7a32f4b644b082de075fadb7b6a53408a3db36239e67ce7e4115",
+    "InfiniteDimOperational_HighDimProbAndSmoothingAxiomAudit.lean": "8c786cf0f4154ac6a8a4ebbc2718ef8cbf4c836184161b16a0da5cedea8e246a",
+    "InfiniteDimOperational_HighDimProbAndSmoothingAxiomAudit.log": "3fdace2e479913626cb556b8ac1996a3d420657ac2806cfc755a50cfabba54c7",
+    "InfiniteDimOperational_HighDimProbAndSmoothingEnvAudit.lean": "053b60356ccc2645b5bc80e0339aa23782e25705eb674bc21c6652c508daa7df",
+    "InfiniteDimOperational_HighDimProbAndSmoothingEnvAudit.log": "7223ecd6027033c5a9c5a9acf25553e420a97ca41241c0cee4e715ec68243d0d",
+    "InfiniteDimOperational_HighDimProbAndSmoothingSignatures.lean": "4f5a3e0f2e102c6a2839a82a0e626c2f7a08cd85ca857d48bbae5185ff803c5b",
+    "InfiniteDimOperational_HighDimProbAndSmoothingSignatures.log": "ffaab9a3a8b92c46339c81a6a603eea522456c49fbd911d56ff73fc70a581edb",
     "InfiniteDimOperational_InfiniteDimNoBroadcastingAxiomAudit.lean": "693606a533c96ea2463e6aa272556e1ced44167da406ae42f36f19eaae0cdb67",
     "InfiniteDimOperational_InfiniteDimNoBroadcastingAxiomAudit.log": "25580ca9dc7969b3fedce1bcd35b4b65bc2d690fb4effa4f75cdf9f8ff557e10",
     "InfiniteDimOperational_InfiniteDimNoBroadcastingEnvAudit.lean": "5f6706dbbb3a3237573cb88648f54d9ad785f12b7ae1eede84314659845e68d2",
@@ -4251,6 +5028,12 @@
     "InfiniteDimOperational_MeasureDonskerVaradhanEnvAudit.log": "16caf01cb34e5304a8bb764350264d4fa309bcfcacb0e95b5adb30b7469f65c1",
     "InfiniteDimOperational_MeasureDonskerVaradhanSignatures.lean": "d69be863f2269670d866fd4bb9b7a1aeea59190ea8412ea3166a1c5e7b285e69",
     "InfiniteDimOperational_MeasureDonskerVaradhanSignatures.log": "30296600e1a596634ff64bec63c0dfc7511e8ef5a74cdc4cde36556f7be754ac",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailAxiomAudit.lean": "9c4ae43f2520d70a1f6741e30e8540a7aa27f0e3f6f7194f1346422b88fe780c",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailAxiomAudit.log": "e399d85bc862d21286d9af5d6f906d528339fd0ff6835399ca3b06e05f3e9238",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailEnvAudit.lean": "f091b7ceb1f9acc67efb2a49230d764dfe590b7a4c5dff1824b35c7cd3f13bdf",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailEnvAudit.log": "5dcfd61ea0efeebafe242587a2133eb793325166a4f0c179ac834262e8ecf5f7",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailSignatures.lean": "7d467bf50f62260bde0b042063a78e60cef495709f9c3fa3c4fdde162027104f",
+    "InfiniteDimOperational_PoincareKacAndUltrafilterTailSignatures.log": "8e84b0c1dfe2464b0337bba2f4ff30d880d0e9c7ba16e0159a9682d8995fcf29",
     "OperationalSpace.Base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.Classicality.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "OperationalSpace.InfiniteDim.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -4260,7 +5043,7 @@
     "ProbabilityCore.DonskerVaradhan.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ProbabilityCore.FiniteProbKrylov.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "RelationalRenewal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "check_becoming.py": "8b3d37570a8043a52c336d201a2d7bd7587dd76290958bbab67068b0996c9a6c",
+    "check_infinite_dim_operational.py": "8627b8fb7f55db648aadaec522e4d0fb04bbe0efa696d5438dd7f723e97a5b0b",
     "version.log": "6b38d6160c0223bc189f88caad3d56588b06ca7af2b81d19cb4dbcef5024f387"
   }
 }

@@ -74,23 +74,20 @@ L1_FORBIDDEN_TOKENS = (
 CORE_FORBIDDEN_IMPORTS = ("Mathlib", "QuantumOperatorLayer", "UniversalKernel")
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `InstitutionalDynamics` (`Row FM2`) across two "
-    "zero-axiom Init-only L1 modules (`ExitVsVoiceFeedback` and `GenerationalRateRace`) plus root "
-    "barrel (`InstitutionalDynamics.lean`). Formalizes Hirschman exit-vs-voice feedback "
-    "(`s-cybernetics-sty-fork-without-amnesia`: internal voice blindness via "
-    "`Becoming.Kernel.Modal.merged_reads_alike`, inductive partition invariance, finite-step reserve "
-    "drain below correction threshold under credible exit, eternal unchecked capture under blocked exit "
-    "`exitCap = 0`) and Ibn Khaldun generational solidarity erosion + Hong Liangji demographic-vs-"
-    "carrying-capacity rate race (`s-abrahamic-khaldun-dynasty`, `s-chinese-hong-mouths-and-fields`: "
-    "headroom stability invariant via `Modal.Closed`/`Modal.Gfp`/`DiscreteDissipative`, exact "
-    "constructive ceiling exhaustion bound `ceilSteps (r0 - floor) (drain - inflow)`, sharp overshoot "
-    "wall, Khaldun onset-shift exhaustion, and Hong Liangji crossover & depletion), together with "
-    "standalone `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`EvaluativeIndependence`) non-entailments. "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `InstitutionalDynamics` (`Rows FM2 & FM3`) across seven "
+    "zero-axiom Init-only L1 modules (`ExitVsVoiceFeedback`, `GenerationalRateRace`, "
+    "`PowerSplittingConsensus`, `BeliefPublicKnowledge`, `HabituationAndHormesis`, "
+    "`ObserverPerturbationAndPresence`, `InstitutionalCyclesAndPlurality`) plus root barrel "
+    "(`InstitutionalDynamics.lean`). Formalizes Hirschman exit-vs-voice feedback, Khaldun/Hong rate race, "
+    "M1 power-splitting & two-sided hearing & stag-hunt threshold, M2 reflexive suspicion trap & verifiable "
+    "repair vs. blind trust drain, M3 biphasic hormesis & two-sided measure window & additive desire "
+    "escalation, M4 probe overhead & attention capacity & Laozi-48 unwinding & volatile reset vs. durable "
+    "handoff, and M5 compounding debt & periodic remission vs. bypass & hxaro reciprocity & complacency transition, "
+    "together with standalone `验 ⊭` (`FinitePrefixFirewall`) and `独 ⊭` (`EvaluativeIndependence`) non-entailments. "
     "Limitations & failure walls: theorems hold inside explicit discrete `Nat` models and do not "
     "prove empirical correspondence (Rule 2); finite passing prefixes never certify eternal viability "
-    "(`NEVER_CERTIFIED_BY_FINITE_LOGS`), exit friction/lag breaching headroom (`WALL_ID1_excess_friction`) "
-    "or aliased probes (`WALL_ID2_aliased_voice_and_exit`) still fail, and mechanics never entail "
-    "normative values (`独 ⊭`)."
+    "(`NEVER_CERTIFIED_BY_FINITE_LOGS`), exit friction/lag (`WALL_ID1–ID3`) and empirical breakdown walls "
+    "(`WALL_M1–M5`) still fail outside hypotheses, and mechanics never entail normative values (`独 ⊭`)."
 )
 
 COMPILER_SUFFIXES = (
@@ -148,6 +145,73 @@ MODULE_SPECS = [
             "InstitutionalDynamics.GenerationalRateRace.hong_rate_race_crossover_and_depletion",
             "InstitutionalDynamics.GenerationalRateRace.generational_finite_prefix_never_certifies",
             "InstitutionalDynamics.GenerationalRateRace.generational_mechanics_never_entails_value",
+        }),
+    },
+    {
+        "mod": "InstitutionalDynamics.PowerSplittingConsensus",
+        "rel": "institutional-dynamics/InstitutionalDynamics/PowerSplittingConsensus.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "InstitutionalDynamics.PowerSplittingConsensus.one_sided_hearing_blind_to_dispute",
+            "InstitutionalDynamics.PowerSplittingConsensus.two_sided_hearing_separates_disputes",
+            "InstitutionalDynamics.PowerSplittingConsensus.central_bottleneck_correlated_collapse",
+            "InstitutionalDynamics.PowerSplittingConsensus.partitioned_local_cells_isolate_shock",
+            "InstitutionalDynamics.PowerSplittingConsensus.stag_hunt_low_trust_defects_vs_coordinated_attractor",
+            "InstitutionalDynamics.PowerSplittingConsensus.m1_prefix_never_certifies",
+            "InstitutionalDynamics.PowerSplittingConsensus.m1_mechanics_never_entails_value",
+        }),
+    },
+    {
+        "mod": "InstitutionalDynamics.BeliefPublicKnowledge",
+        "rel": "institutional-dynamics/InstitutionalDynamics/BeliefPublicKnowledge.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "InstitutionalDynamics.BeliefPublicKnowledge.belief_projection_blind_to_cooperative_capacity",
+            "InstitutionalDynamics.BeliefPublicKnowledge.reflexive_suspicion_trap_closed",
+            "InstitutionalDynamics.BeliefPublicKnowledge.verifiable_repair_exits_trap_within_bound",
+            "InstitutionalDynamics.BeliefPublicKnowledge.unverified_trust_drains_under_hidden_defector",
+            "InstitutionalDynamics.BeliefPublicKnowledge.m2_prefix_never_certifies",
+            "InstitutionalDynamics.BeliefPublicKnowledge.m2_mechanics_never_entails_value",
+        }),
+    },
+    {
+        "mod": "InstitutionalDynamics.HabituationAndHormesis",
+        "rel": "institutional-dynamics/InstitutionalDynamics/HabituationAndHormesis.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "InstitutionalDynamics.HabituationAndHormesis.low_dose_hormetic_window_viability",
+            "InstitutionalDynamics.HabituationAndHormesis.high_dose_overload_exhausts_reserve",
+            "InstitutionalDynamics.HabituationAndHormesis.lute_window_viable_vs_under_and_over_failure",
+            "InstitutionalDynamics.HabituationAndHormesis.desire_escalation_widens_gap_unboundedly",
+            "InstitutionalDynamics.HabituationAndHormesis.m3_prefix_never_certifies",
+            "InstitutionalDynamics.HabituationAndHormesis.m3_mechanics_never_entails_value",
+        }),
+    },
+    {
+        "mod": "InstitutionalDynamics.ObserverPerturbationAndPresence",
+        "rel": "institutional-dynamics/InstitutionalDynamics/ObserverPerturbationAndPresence.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.probe_overhead_erodes_reserve_when_exceeding_margin",
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.attention_budget_caps_full_depth_ties",
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.overlay_unwinding_restores_viable_headroom",
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.volatile_reset_erases_vs_durable_handoff_preserves",
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_prefix_never_certifies",
+            "InstitutionalDynamics.ObserverPerturbationAndPresence.m4_mechanics_never_entails_value",
+        }),
+    },
+    {
+        "mod": "InstitutionalDynamics.InstitutionalCyclesAndPlurality",
+        "rel": "institutional-dynamics/InstitutionalDynamics/InstitutionalCyclesAndPlurality.lean",
+        "layer": "L1",
+        "expected": frozenset({
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.unreset_debt_exceeds_any_cap",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.periodic_remission_keeps_debt_bounded",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.remission_bypass_restores_debt_runaway",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.delayed_reciprocity_buffers_alternating_shocks",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.complacency_drift_triggers_regime_transition",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_prefix_never_certifies",
+            "InstitutionalDynamics.InstitutionalCyclesAndPlurality.m5_mechanics_never_entails_value",
         }),
     },
     {

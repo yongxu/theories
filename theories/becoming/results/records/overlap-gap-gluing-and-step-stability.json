@@ -231,28 +231,28 @@
         "OverlapGapGluing.ogp_cannot_entail_target",
         "OverlapGapGluing.ogp_obstruction_cannot_entail_p_ne_np"
       ],
-      "sha256": "4439cd776f3d8c3a766401d0257b603ef2afd9019687b563312de5f1f81c4a69"
+      "sha256": "06aab314e652d9482180c48a32cd8aaa09ae1de03d120c9661180da5f509c78d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/HeadlineContracts.lean",
       "role": "integration",
-      "sha256": "090bd3538e64591feabf742be7cf4323d70239ec78315166e3462c758e4d67ac"
+      "sha256": "f0bdf1463073826a724a1e2f9bac08c8826a9ee2f4c1f57a6f8774df4c89db5d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/overlap-gap-gluing-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "e27d4f4782758487db0e054020e6172e9f5ebb4a94985aed1a0e88ba83456fb3"
+      "sha256": "6b8173d313697f15f59bb4952db4fe2e8fcbfd23f624937fd0288af72cc77186"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/check_overlap_gap_gluing.py",
       "role": "integration",
-      "sha256": "9575749b93b9da74b900f493d5ebb47187ff6d146d9286f4de2dcc293a008e8e"
+      "sha256": "674cc853e1c3ab277c13d8de4023cd27acacd927bd3da11d903910d6b263f9f4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/overlap-gap-gluing/test_overlap_gap_gluing_tampers.py",
       "role": "provenance",
-      "sha256": "94ee3e4606d90f87b321aac13e26a74b002f9e3d0a94643629eace118fbe04db"
+      "sha256": "650319077242b9cc8257b862af2dcf92a9ad680a1441df4887645aa22b2acbd5"
     }
   ],
   "proof_bindings": [
@@ -292,7 +292,6 @@
       "success_value": "passed"
     }
   ],
-  "related": [],
   "history": [
     {
       "en": "2026-12-06: Recorded verified OverlapGapGluing package (#116, 150 authored theorems, 109 authored definitions, 36 headline contracts across 2 [] L1 modules and 3 Mathlib L2/root modules). AI-written."

@@ -15,6 +15,11 @@ from guarded_alignment import target_a, prc_surface
 from guarded_alignment.prc_cases import load_golden_bundle
 from guarded_alignment.prc_ir import parse_prc_bundle
 
+try:
+    from . import should_skip_live_lean
+except ImportError:
+    from tests import should_skip_live_lean
+
 
 PACKAGE_DIR = Path(__file__).resolve().parents[1] / "guarded_alignment"
 
@@ -690,6 +695,15 @@ class TestIteration4TargetAOffline(unittest.TestCase):
                 target_a._validate_repo_module(bad_mod)
 
 
+@unittest.skipIf(
+    should_skip_live_lean(
+        "CompilerTarget.olean",
+        "CompilerTarget/Way.olean",
+        "CompilerTarget/Periphery.olean",
+        "DaoliDSL.olean",
+    ),
+    "EXACT_LEAN=0: CompilerTarget/Way/Periphery/DaoliDSL .olean unavailable",
+)
 class TestTargetALiveLean(unittest.TestCase):
     def test_all_eleven_core_and_way_manifest_shorthands(self):
         manifest = prc_surface.load_import_manifest()

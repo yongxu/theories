@@ -3,6 +3,8 @@ import Becoming.CoreHelpers
 import Becoming.Kernel.Modal
 import Becoming.Viability
 import Becoming.Growth
+import OpenCarrierEmergence.CarrierDynamics
+import OpenCarrierEmergence.RenewalRichness
 
 /-!
 # Carrier-Independent Relational Widening & Mixed-Turnover Separation (`OpenCarrierIdentity.OpenCarrierWidening`)
@@ -59,218 +61,17 @@ namespace OpenCarrierIdentity
 
 open Becoming
 open Becoming.Kernel.Modal
+open OpenCarrierEmergence (distinct_filter filter_append total_cond_one_eq_filter_length
+  pairsWith orderedPairs countPairsWith orderedPairCount
+  countPairsWith_map orderedPairCount_map
+  countPairsWith_eq_filter_length orderedPairCount_eq_filter_length
+  mem_pairsWith_iff mem_orderedPairs_mem mem_orderedPairs_ne
+  not_mem_orderedPairs_swap distinct_pairsWith distinct_orderedPairs
+  mem_orderedPairs_or_swap)
 
 universe u v w
 
-/-! ## 1. Pure `0`-Axiom `List`, `orderedPairs`, and Relational-Matching Helpers -/
-
-/-- Filtering an appended list splits into filtering each half. -/
-theorem filter_append {α : Type} (p : α → Bool) :
-    ∀ xs ys : List α, (xs ++ ys).filter p = xs.filter p ++ ys.filter p
-  | [], _ => rfl
-  | x :: xs, ys => by
-    show (match p x with | true => x :: (xs ++ ys).filter p | false => (xs ++ ys).filter p) =
-      (match p x with | true => x :: xs.filter p | false => xs.filter p) ++ ys.filter p
-    cases p x with
-    | true => exact congrArg (x :: ·) (filter_append p xs ys)
-    | false => exact filter_append p xs ys
-
-/-- Filtering a `Distinct` list preserves `Distinct`. -/
-theorem distinct_filter {α : Type} (p : α → Bool) :
-    ∀ {xs : List α}, Distinct xs → Distinct (xs.filter p)
-  | [], _ => trivial
-  | a :: xs, ⟨hFresh, hDist⟩ => by
-    show Distinct (match p a with | true => a :: xs.filter p | false => xs.filter p)
-    cases p a with
-    | true =>
-      exact ⟨fun hm => hFresh (ListTests.mem_filter_iff.mp hm).1, distinct_filter p hDist⟩
-    | false =>
-      exact distinct_filter p hDist
-
-/-- Mapping a list shifts `total` to the composed quantity. -/
-theorem total_map {α β : Type} (φ : α → β) (q : β → Nat) :
-    ∀ xs : List α, total (xs.map φ) q = total xs (fun a => q (φ a))
-  | [] => rfl
-  | a :: xs => congrArg (q (φ a) + ·) (total_map φ q xs)
-
-/-- Counting `cond (p x) 1 0` over a list equals the length of `xs.filter p`. -/
-theorem total_cond_one_eq_filter_length {α : Type} (p : α → Bool) :
-    ∀ xs : List α, total xs (fun x => cond (p x) 1 0) = (xs.filter p).length
-  | [] => rfl
-  | x :: xs => by
-    show cond (p x) 1 0 + total xs (fun a => cond (p a) 1 0) =
-      (match p x with | true => x :: xs.filter p | false => xs.filter p).length
-    cases p x with
-    | true =>
-      show 1 + total xs (fun a => cond (p a) 1 0) = (xs.filter p).length + 1
-      rw [total_cond_one_eq_filter_length p xs, Nat.add_comm]
-    | false =>
-      show 0 + total xs (fun a => cond (p a) 1 0) = (xs.filter p).length
-      rw [Nat.zero_add, total_cond_one_eq_filter_length p xs]
-
-/-- Ordered pairs `(x, y)` pairing a head element `x` with each tail element `y ∈ ys`. -/
-def pairsWith {α : Type} (x : α) : List α → List (α × α)
-  | [] => []
-  | y :: ys => (x, y) :: pairsWith x ys
-
-/-- All strictly ordered index pairs `(xs[i], xs[j])` with `i < j`. -/
-def orderedPairs {α : Type} : List α → List (α × α)
-  | [] => []
-  | x :: xs => pairsWith x xs ++ orderedPairs xs
-
-/-- Count of tail elements `y ∈ ys` satisfying `p x y = true`. -/
-def countPairsWith {α : Type} (p : α → α → Bool) (x : α) : List α → Nat
-  | [] => 0
-  | y :: ys => cond (p x y) 1 0 + countPairsWith p x ys
-
-/-- Count of strictly ordered index pairs `(xs[i], xs[j])` (`i < j`) satisfying `p`. -/
-def orderedPairCount {α : Type} (p : α → α → Bool) : List α → Nat
-  | [] => 0
-  | x :: xs => countPairsWith p x xs + orderedPairCount p xs
-
-theorem countPairsWith_map {α β : Type} (φ : α → β) (p : α → α → Bool) (q : β → β → Bool)
-    (hPres : ∀ a b, p a b = q (φ a) (φ b)) (x : α) :
-    ∀ ys : List α, countPairsWith q (φ x) (ys.map φ) = countPairsWith p x ys
-  | [] => rfl
-  | y :: ys =>
-    Naturals.add_congr (congrArg (fun b => cond b 1 0) (hPres x y).symm)
-      (countPairsWith_map φ p q hPres x ys)
-
-/-- Pointwise relabeling invariance of `orderedPairCount` under `List.map` (zero `funext`). -/
-theorem orderedPairCount_map {α β : Type} (φ : α → β) (p : α → α → Bool) (q : β → β → Bool)
-    (hPres : ∀ a b, p a b = q (φ a) (φ b)) :
-    ∀ xs : List α, orderedPairCount q (xs.map φ) = orderedPairCount p xs
-  | [] => rfl
-  | x :: xs =>
-    Naturals.add_congr (countPairsWith_map φ p q hPres x xs)
-      (orderedPairCount_map φ p q hPres xs)
-
-theorem countPairsWith_eq_filter_length {α : Type} (p : α → α → Bool) (x : α) :
-    ∀ ys : List α,
-      countPairsWith p x ys = ((pairsWith x ys).filter (fun pr => p pr.1 pr.2)).length
-  | [] => rfl
-  | y :: ys => by
-    show cond (p x y) 1 0 + countPairsWith p x ys =
-      (match p x y with
-        | true => (x, y) :: (pairsWith x ys).filter (fun pr => p pr.1 pr.2)
-        | false => (pairsWith x ys).filter (fun pr => p pr.1 pr.2)).length
-    cases p x y with
-    | true =>
-      show 1 + countPairsWith p x ys =
-        ((pairsWith x ys).filter (fun pr => p pr.1 pr.2)).length + 1
-      rw [countPairsWith_eq_filter_length p x ys, Nat.add_comm]
-    | false =>
-      show 0 + countPairsWith p x ys = ((pairsWith x ys).filter (fun pr => p pr.1 pr.2)).length
-      rw [Nat.zero_add, countPairsWith_eq_filter_length p x ys]
-
-theorem orderedPairCount_eq_filter_length {α : Type} (p : α → α → Bool) :
-    ∀ xs : List α,
-      orderedPairCount p xs = ((orderedPairs xs).filter (fun pr => p pr.1 pr.2)).length
-  | [] => rfl
-  | x :: xs => by
-    show countPairsWith p x xs + orderedPairCount p xs =
-      ((pairsWith x xs ++ orderedPairs xs).filter (fun pr => p pr.1 pr.2)).length
-    rw [filter_append, ListTests.length_append,
-        countPairsWith_eq_filter_length p x xs, orderedPairCount_eq_filter_length p xs]
-
-theorem mem_pairsWith_iff {α : Type} {x a b : α} :
-    ∀ {ys : List α}, (a, b) ∈ pairsWith x ys ↔ a = x ∧ b ∈ ys
-  | [] => ⟨(fun hm => nomatch hm), (fun ⟨_, hb⟩ => nomatch hb)⟩
-  | y :: ys => by
-    constructor
-    · intro hm
-      cases mem_cons_cases hm with
-      | inl hEq =>
-        have ha : a = x := congrArg Prod.fst hEq
-        have hb : b = y := congrArg Prod.snd hEq
-        exact ⟨ha, Eq.subst (motive := fun z => z ∈ y :: ys) hb.symm (List.Mem.head ys)⟩
-      | inr hm' =>
-        have ih := (mem_pairsWith_iff (x := x) (a := a) (b := b) (ys := ys)).mp hm'
-        exact ⟨ih.1, List.Mem.tail y ih.2⟩
-    · intro ⟨ha, hb⟩
-      cases mem_cons_cases hb with
-      | inl hby =>
-        have hPair : (a, b) = (x, y) := congr (congrArg Prod.mk ha) hby
-        exact Eq.subst (motive := fun pr => pr ∈ (x, y) :: pairsWith x ys) hPair.symm
-          (List.Mem.head _)
-      | inr hb' =>
-        exact List.Mem.tail _
-          ((mem_pairsWith_iff (x := x) (a := a) (b := b) (ys := ys)).mpr ⟨ha, hb'⟩)
-
-theorem mem_orderedPairs_mem {α : Type} {a b : α} :
-    ∀ {xs : List α}, (a, b) ∈ orderedPairs xs → a ∈ xs ∧ b ∈ xs
-  | [], hm => nomatch hm
-  | x :: xs, hm =>
-    match ListTests.mem_append_iff.mp hm with
-    | .inl hL =>
-      have hP := mem_pairsWith_iff.mp hL
-      ⟨Eq.subst (motive := fun z => z ∈ x :: xs) hP.1.symm (List.Mem.head xs),
-       List.Mem.tail x hP.2⟩
-    | .inr hR =>
-      have ih := mem_orderedPairs_mem hR
-      ⟨List.Mem.tail x ih.1, List.Mem.tail x ih.2⟩
-
-theorem mem_orderedPairs_ne {α : Type} {a b : α} :
-    ∀ {xs : List α}, Distinct xs → (a, b) ∈ orderedPairs xs → a ≠ b
-  | [], _, hm => nomatch hm
-  | _ :: xs, ⟨hFresh, hDist⟩, hm =>
-    match ListTests.mem_append_iff.mp hm with
-    | .inl hL =>
-      have hP := mem_pairsWith_iff.mp hL
-      fun hab => hFresh (Eq.subst (motive := fun z => z ∈ xs) (hab.symm.trans hP.1) hP.2)
-    | .inr hR => mem_orderedPairs_ne hDist hR
-
-theorem not_mem_orderedPairs_swap {α : Type} {a b : α} :
-    ∀ {xs : List α}, Distinct xs → (a, b) ∈ orderedPairs xs → ¬ (b, a) ∈ orderedPairs xs
-  | [], _, hm, _ => nomatch hm
-  | _ :: xs, ⟨hFresh, hDist⟩, hm1, hm2 =>
-    match ListTests.mem_append_iff.mp hm1, ListTests.mem_append_iff.mp hm2 with
-    | .inl hL1, .inl hL2 =>
-      have h1 := mem_pairsWith_iff.mp hL1
-      have h2 := mem_pairsWith_iff.mp hL2
-      hFresh (Eq.subst (motive := fun z => z ∈ xs) h2.1 h1.2)
-    | .inl hL1, .inr hR2 =>
-      have h1 := mem_pairsWith_iff.mp hL1
-      have h2 := mem_orderedPairs_mem hR2
-      hFresh (Eq.subst (motive := fun z => z ∈ xs) h1.1 h2.2)
-    | .inr hR1, .inl hL2 =>
-      have h1 := mem_orderedPairs_mem hR1
-      have h2 := mem_pairsWith_iff.mp hL2
-      hFresh (Eq.subst (motive := fun z => z ∈ xs) h2.1 h1.2)
-    | .inr hR1, .inr hR2 =>
-      not_mem_orderedPairs_swap hDist hR1 hR2
-
-theorem distinct_pairsWith {α : Type} (x : α) :
-    ∀ {ys : List α}, Distinct ys → Distinct (pairsWith x ys)
-  | [], _ => trivial
-  | _ :: _, ⟨hFresh, hDist⟩ =>
-    ⟨fun hm => hFresh (mem_pairsWith_iff.mp hm).2, distinct_pairsWith x hDist⟩
-
-theorem distinct_orderedPairs {α : Type} :
-    ∀ {xs : List α}, Distinct xs → Distinct (orderedPairs xs)
-  | [], _ => trivial
-  | x :: xs, ⟨hFresh, hDist⟩ =>
-    distinct_append (distinct_pairsWith x hDist) (distinct_orderedPairs hDist)
-      (fun
-        | (_, _), hL, hR =>
-          hFresh (Eq.subst (motive := fun z => z ∈ xs) (mem_pairsWith_iff.mp hL).1
-            (mem_orderedPairs_mem hR).1))
-
-theorem mem_orderedPairs_or_swap {α : Type} {a b : α} (hne : a ≠ b) :
-    ∀ {xs : List α}, a ∈ xs → b ∈ xs →
-      (a, b) ∈ orderedPairs xs ∨ (b, a) ∈ orderedPairs xs
-  | [], ha, _ => nomatch ha
-  | _ :: _, ha, hb =>
-    match mem_cons_cases ha, mem_cons_cases hb with
-    | .inl hax, .inl hbx => absurd (hax.trans hbx.symm) hne
-    | .inl hax, .inr hb' =>
-      .inl (mem_append_of_left _ (mem_pairsWith_iff.mpr ⟨hax, hb'⟩))
-    | .inr ha', .inl hbx =>
-      .inr (mem_append_of_left _ (mem_pairsWith_iff.mpr ⟨hbx, ha'⟩))
-    | .inr ha', .inr hb' =>
-      match mem_orderedPairs_or_swap hne ha' hb' with
-      | .inl h1 => .inl (mem_append_of_right _ h1)
-      | .inr h2 => .inr (mem_append_of_right _ h2)
+/-! ## 1. Relational-Matching Helpers (reusing `Becoming.total_map` & `OpenCarrierEmergence` list/pair helpers) -/
 
 /-- Order-independent list length bound under any faithful binary relation `rel`. -/
 theorem list_length_le_of_rel {α β : Type} {xs : List α} {ys : List β}

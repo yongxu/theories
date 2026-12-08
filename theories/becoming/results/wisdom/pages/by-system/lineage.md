@@ -22,7 +22,7 @@
 | lineage/selfishness-spiral-and-narrative-value-frames | 52 | 52 | 0 |
 | lineage/spirit-space-token-and-yi-substrate | 47 | 47 | 0 |
 | lineage/the-fork-and-cooperative-infrastructure | 37 | 37 | 0 |
-| lineage/theway | 19 | 19 | 21 |
+| lineage/theway | 19 | 19 | 24 |
 | lineage/wamotopia-and-the-wamo-protocol | 58 | 58 | 0 |
 | lineage/zhishan-intelligence-must-be-good | 75 | 75 | 0 |
 
@@ -3636,6 +3636,7 @@
 
 - `s-lineage-theway-he-is-generative` · independent line `s-chinese-guoyu-zhengyu-harmony` · [eng](../by-language/eng.md)
 - Source: THEWAY.md, line 33
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · relation adopted from the second reader by the link's owner (Both agree Step 3 divergence: '和 is generative' goes beyond specific slack/co-creation witnesses, and 'desirable state of affairs' presupposes an evaluative axis separated by cut3_mechanics_not_entails_hao_mei_shan (FM3 tagged unproved-dynamics, blind reader tagged mixed).) — Here, 和 is generative. It is not simply a desirable state of affairs.
 - No counterpart · **no-counterpart** · **checked** by a second reader — 和 is generative
 
 <span lang="eng-Latn">Harmony gives rise to new possibilities of differentiation. Differentiation gives rise to new possibilities of harmony. Neither is a final state.</span>
@@ -3666,12 +3667,14 @@
 
 - `s-lineage-theway-plurality-enables` · independent line `s-lineage-theway-plurality-enables` · [eng](../by-language/eng.md)
 - Source: THEWAY.md, line 25
+- [non-possessive-support](../non-possessive-support.md) · **divergence** · **checked** by a second reader — plurality is... what makes richer forms of harmony possible
 - No counterpart · **no-counterpart** · not read by a second reader — It is what makes richer forms of harmony possible
 
 <span lang="eng-Latn">Harmony, in this sense, is not the reduction of difference. It is a quality of the relationship between differences.</span>
 
 - `s-lineage-theway-quality-of-relation` · independent line `s-lineage-theway-quality-of-relation` · [eng](../by-language/eng.md)
 - Source: THEWAY.md, line 23
+- [harmony-aesthetics-and-six-word-boundaries](../harmony-aesthetics-and-six-word-boundaries.md) · **divergence** · second reader reads it as **scope** (disagree): Blind reader viewed the characterization of harmony as a quality of relationship between differences as scoped directly to luan_he_tong_three_way_separation and xie_vs_he_separation; FM3 keeps divergence (unproved-dynamics) conservatively for the broader conceptual definition. — Harmony, in this sense, is not the reduction of difference. It is a quality of the relationship between differences.
 - No counterpart · **no-counterpart** · **checked** by a second reader — It is a quality of the relationship between differences
 
 <span lang="eng-Latn">We can recognize when a process is consuming the conditions of its own continuation. We can recognize when a relationship is becoming so rigid that it can no longer accommodate change. We can recognize when a form of growth is impoverishing the larger world from which it emerges.</span>
