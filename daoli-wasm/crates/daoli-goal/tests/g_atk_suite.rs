@@ -647,10 +647,258 @@ fn wen6_w2_domain_poly_and_anon_ctor_in_goal() {
     let (nested_bundle, _) = decode_dcert(&nested_bytes, &mut KernelBudget::default()).unwrap();
     assert!(nested_bundle.root_id >= 40);
 
-    // Domain universe parameter `u` must not leak out of scoped `域.{u} ... 曰 { ... }`
-    let leak_u = encode_goal_bundle(
-        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 (函 x=>自同)。",
+    // Domain universe/binder isolation & WEN8 auto-universe rule:
+    // - No-`.{...}` `律 outer (A:Type u)` auto-generalizes `u` cleanly in WEN8.
+    // - Explicit universe list `律 outer.{v} (A:Type u)` or leaked scoped binder `(x:S)` must STILL reject!
+    let auto_u_ok = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer (A:Type u):A=A 证 确 自同。",
+    )
+    .expect("no-.{...} declaration should auto-generalize u in WEN8");
+    let (auto_u_bundle, _) = decode_dcert(&auto_u_ok, &mut KernelBudget::default()).unwrap();
+    assert!(auto_u_bundle.root_id >= 40);
+
+    let leak_u_explicit = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer.{v} (A:Type u):A=A 证 确 (函 x=>自同)。",
     )
     .unwrap_err();
-    assert_eq!(leak_u.code, "E-ELAB-UNKNOWN-IDENT");
+    assert_eq!(leak_u_explicit.code, "E-ELAB-UNKNOWN-IDENT");
+
+    let leak_binder = encode_goal_bundle(
+        "序。\n域.{u} (S:Type u) 曰 { 律 inner (x:S):x=x 证 确 自同。 }\n律 outer2 (x:S):x=x 证 确 自同。",
+    )
+    .unwrap_err();
+    assert_eq!(leak_binder.code, "E-ELAB-UNKNOWN-IDENT");
+}
+
+#[test]
+fn wen7_encode_goal_graph_diamond_pruning_cycles_taint_and_g_atk() {
+    use std::collections::BTreeMap;
+    use daoli_goal::{encode_goal_graph, prune_bundle_to_root, USER_ID_FLOOR};
+
+    fn mods(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+        pairs
+            .iter()
+            .map(|(k, v)| (String::from(*k), String::from(*v)))
+            .collect()
+    }
+
+    // 1. 4-module diamond (`base -> mid_a / mid_b -> entry`) with unused defs/theorems/inductives in `base`,
+    //    plus `算`/`化`/`得`/`链` tactics inside `证` proof bodies.
+    let diamond = mods(&[
+        (
+            "base",
+            r#"
+序。
+型 UnusedInd 曰 u0、u1。
+定 unused_nat : 数 曰 99。
+律 unused_thm : 同 数 1 1 证 算。
+定 used_nat : 数 曰 1。
+"#,
+        ),
+        (
+            "mid_a",
+            r#"
+引 base。
+定 a_val : 数 曰 继 used_nat。
+"#,
+        ),
+        (
+            "mid_b",
+            r#"
+import base;
+定 b_val : 数 曰 加 used_nat used_nat。
+律 mid_proof_tactics (x : 数) : 同 数 x x 证 {
+  得 h : 同 数 x x := 自同 x;
+  链 [ x 同于 x := h; _ 同于 x := 自同 x ];
+};
+"#,
+        ),
+        (
+            "entry",
+            r#"
+引 mid_a;
+引 mid_b;
+律 entry_thm : 同 数 a_val b_val 证 { 化 };
+"#,
+        ),
+    ]);
+    let goal_bytes = encode_goal_graph("entry", &diamond).expect("diamond encode_goal_graph");
+    let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut KernelBudget::default()).unwrap();
+    assert!(goal_bundle.root_id >= USER_ID_FLOOR);
+
+    // Unused declarations in `base` (`UnusedInd`, `unused_nat`, `unused_thm`) and unused prelude decls
+    // (`DBool`, `DFalse`, `DTrue`, `DAnd`, `DOr`, `dnot`) must be pruned out!
+    let kept_names: Vec<&str> = goal_bundle
+        .decls
+        .iter()
+        .map(|d| match d {
+            DeclInput::Def { name, .. } | DeclInput::Thm { name, .. } => name.as_str(),
+            DeclInput::Inductive(ind) => ind.name.as_str(),
+            _ => "",
+        })
+        .collect();
+    assert!(kept_names.contains(&"DNat"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"DEq"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"used_nat"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"a_val"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"b_val"), "{:?}", kept_names);
+    assert!(kept_names.contains(&"entry_thm"), "{:?}", kept_names);
+    assert!(!kept_names.contains(&"UnusedInd"), "unused inductive must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"unused_nat"), "unused def must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"unused_thm"), "unused thm must be pruned: {:?}", kept_names);
+    assert!(!kept_names.contains(&"DBool"), "unused prelude DBool must be pruned: {:?}", kept_names);
+
+    // Standalone `prune_bundle_to_root` preserves topological order and inductive/ctor/rec closure.
+    let unpruned_src = r#"
+序。
+型 Pair (A B : Type) : Type 曰 mk (a : A) (b : B)。
+定 unused_fn : DBool := btrue。
+定 mk_pair : Pair DNat DNat := Pair.mk DNat DNat 1 2。
+律 target : DEq DNat (Pair.rec.{1} DNat DNat (fun (_ : Pair DNat DNat) => DNat) (fun (a : DNat) (_ : DNat) => a) mk_pair) 1 证 { 自反 };
+"#;
+    let full_goal = encode_goal_bundle(unpruned_src).unwrap();
+    let (full_bundle, _) = decode_dcert(&full_goal, &mut KernelBudget::default()).unwrap();
+    let pruned = prune_bundle_to_root(full_bundle.root_id, &full_bundle.decls);
+    assert!(pruned.len() < full_bundle.decls.len());
+    let pruned_names: Vec<&str> = pruned
+        .iter()
+        .map(|d| match d {
+            DeclInput::Def { name, .. } | DeclInput::Thm { name, .. } => name.as_str(),
+            DeclInput::Inductive(ind) => ind.name.as_str(),
+            _ => "",
+        })
+        .collect();
+    assert!(pruned_names.contains(&"Pair"));
+    assert!(pruned_names.contains(&"mk_pair"));
+    assert!(pruned_names.contains(&"target"));
+    assert!(!pruned_names.contains(&"unused_fn"));
+
+    // 2. Cycle detection (`E-MODULE-CYCLE`).
+    let cyc = mods(&[
+        ("A", "引 B; prelude; def a : DNat := 0;"),
+        ("B", "引 C; def b : DNat := 0;"),
+        ("C", "引 A; def c : DNat := 0;"),
+    ]);
+    let cyc_err = encode_goal_graph("A", &cyc).unwrap_err();
+    assert_eq!(cyc_err.code, "E-MODULE-CYCLE");
+    assert!(cyc_err.detail.contains("A -> B -> C -> A"), "{}", cyc_err.detail);
+
+    // 3. FW2 `[U]` reading import & taint-drop negative controls (`E-READ-IMPORT`, `E-FW2-TAINT-DROP`).
+    let read_m = mods(&[
+        ("Obs", "prelude; reading obs (id := 9) : \"trace\"; def o : DBool := btrue;"),
+        ("Main", "引 Obs; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &read_m).unwrap_err().code, "E-READ-IMPORT");
+
+    let u_ack_m = mods(&[
+        ("Base", "prelude; def x : DBool := btrue;"),
+        ("Main", "引 Base [U]; theorem t : DEq DBool x x := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &u_ack_m).unwrap_err().code, "E-READ-IMPORT");
+
+    let drop_m = mods(&[
+        ("Tainted", "prelude; offer o (id := 7) : \"x\"; def s3v [S3@7] : DBool := btrue;"),
+        ("Main", "引 Tainted [S1]; theorem t : DEq DBool btrue btrue := by { rfl };"),
+    ]);
+    assert_eq!(encode_goal_graph("Main", &drop_m).unwrap_err().code, "E-FW2-TAINT-DROP");
+
+    // 4. G-ATK: tampered multi-module goal rejected by `verify_dcert_against_goal_bundle` (`E-CERT-ROOT-MISMATCH`).
+    let mut tampered_bundle = goal_bundle.clone();
+    replace_root_decl(&mut tampered_bundle, |d| {
+        if let DeclInput::Thm { ty, proof, .. } = d {
+            *ty = Term::pi_clean(
+                RoleSlot::Domain,
+                Term::prop(),
+                Term::pi_clean(RoleSlot::Premise, Term::var(0), Term::var(1)),
+            );
+            *proof = Term::lam_clean(
+                RoleSlot::Domain,
+                Term::prop(),
+                Term::lam_clean(RoleSlot::Premise, Term::var(0), Term::var(0)),
+            );
+        }
+    });
+    let tampered_bytes = encode_dcert(&tampered_bundle, &mut KernelBudget::default()).unwrap();
+    let err = verify_dcert_against_goal_bundle(
+        &tampered_bytes,
+        &goal_bytes,
+        &mut KernelBudget::default(),
+    )
+    .unwrap_err();
+    assert_eq!(err, KernelError::CertRootGoalMismatch);
+    assert_eq!(err.code(), "E-CERT-ROOT-MISMATCH");
+}
+
+#[test]
+fn wen8_goal_b0_implicit_universes_and_graph() {
+    use daoli_goal::{encode_goal_graph, USER_ID_FLOOR};
+    use std::collections::BTreeMap;
+
+    // 1. Implicit universes + `境`/`凡`/`或`/`则`/`而`(Prop ∧ & Type Prod)/`不` + unsplit `不透明`/`不通`/`而且`
+    let src = r#"
+序。
+构 Prod {X : Type u} {Y : Type v} : Type (max u v) 曰 fst : X、snd : Y。
+境 (A : Type u) (B : Type v) (不通 : A 则 命) (而且 : A 则 B 则 命) 曰 {
+  不透明 定 虚态 (a : A) : 命 曰 不 (不通 a)。
+  定 护态 (a : A) (b : B) : 命 曰 不 (不通 a) 而 (而且 a b 或 不 (不通 a))。
+  定 配对 (a : A) (b : B) : A 而 B 曰 ⟨a, b⟩。
+  律 护律 (a : A) (b : B) (h : 护态 a b) : 护态 a b 证 { 确 h };
+}
+"#;
+    let bytes = encode_goal_bundle(src).expect("WEN8 B0 single-module goal bundle");
+    let (bundle, _) = decode_dcert(&bytes, &mut KernelBudget::default()).unwrap();
+    assert!(bundle.root_id >= USER_ID_FLOOR);
+
+    // 2. Multi-module goal graph using `境` + implicit universes + `则`/`而`/`不`
+    let mut mods = BTreeMap::new();
+    mods.insert(
+        "Core".to_string(),
+        "序。\n境 (S : Type u) (P : S 则 命) 曰 { 定 守 (x : S) : 命 曰 P x 而 不 (P x)。 }".to_string(),
+    );
+    mods.insert(
+        "Main".to_string(),
+        "引 Core;\n律 终守 (S : Type u) (P : S 则 命) (x : S) (h : 守 S P x) : 守 S P x 证 { 确 h };"
+            .to_string(),
+    );
+    let gbytes = encode_goal_graph("Main", &mods).expect("WEN8 B0 multi-module goal graph");
+    let (gbundle, _) = decode_dcert(&gbytes, &mut KernelBudget::default()).unwrap();
+    assert!(gbundle.root_id >= USER_ID_FLOOR);
+
+    // 3. Negative: bare `当` rejected & explicit `.{v}` with unbound `u` rejected
+    let dang_err = encode_goal_bundle("序。\n律 禁当 (P : 命) : 当 证 { 自反 };").unwrap_err();
+    assert_eq!(dang_err.code, "E-ELAB-SYNTAX");
+    assert!(dang_err.detail.contains("unsplit"));
+
+    let explicit_u_err =
+        encode_goal_bundle("序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };").unwrap_err();
+    assert_eq!(explicit_u_err.code, "E-ELAB-UNKNOWN-IDENT");
+}
+
+#[test]
+fn wen8_goal_showcase_essays_compile() {
+    use daoli_goal::{encode_goal_graph, USER_ID_FLOOR};
+    use std::collections::BTreeMap;
+
+    let suxu = include_str!("../../../wen-core/素序.wen");
+    let essays = [
+        ("验界简篇", include_str!("../../../wen-ideal/篇章/验界简篇.wen")),
+        ("观盲简篇", include_str!("../../../wen-ideal/篇章/观盲简篇.wen")),
+        ("存耗简篇", include_str!("../../../wen-ideal/篇章/存耗简篇.wen")),
+        ("合阻简篇", include_str!("../../../wen-ideal/篇章/合阻简篇.wen")),
+        ("展开简篇", include_str!("../../../wen-ideal/篇章/展开简篇.wen")),
+    ];
+    let mut errs = Vec::new();
+    for (name, src) in essays {
+        let mut mods = BTreeMap::new();
+        mods.insert(String::from("素序"), String::from(suxu));
+        mods.insert(String::from(name), String::from(src));
+        match encode_goal_graph(name, &mods) {
+            Ok(gbytes) => {
+                let (gbundle, _) = decode_dcert(&gbytes, &mut KernelBudget::default()).unwrap();
+                assert!(gbundle.root_id >= USER_ID_FLOOR, "{} root_id", name);
+            }
+            Err(e) => errs.push(format!("{}: {} ({})", name, e.code, e.detail)),
+        }
+    }
+    assert!(errs.is_empty(), "daoli-goal failures: {:?}", errs);
 }

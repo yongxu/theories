@@ -1,0 +1,74 @@
+引 素序;
+
+-- 验界简篇（WEN8 Zero-Noise Showcase: Becoming.FinitePrefixFirewall）
+-- 无显式宇宙下标、无重复导引定义；以 `境`/`凡`/`而`/`不`/`则` 与 `推`/`化` 表述有限前缀防火墙定理。
+
+境 {T : Type u} {A : Type v} (prefixOf : 数 则 T 则 T) (obs : T 则 A) 曰 {
+  定 PrefixAgree (k : 数) (x y : T) : 命 曰
+    prefixOf k x = prefixOf k y。
+
+  定 PrefixFactored (k : 数) : 命 曰
+    凡 (x y : T), PrefixAgree prefixOf k x y 则 obs x = obs y。
+
+  定 ExactClassifier (good : T 则 命) (target : A) : 命 曰
+    凡 (x : T), good x ↔ obs x = target。
+
+  定 SoundMonitor (good : T 则 命) (target : A) : 命 曰
+    凡 (x : T), good x 则 obs x = target。
+
+  律 through_closed (R : T 则 T 则 命) (P : T 则 命)
+      (hc : 凡 (x : T), P x 则 凡 (y : T), R x y 则 P y)
+      (x y : T) (hx : P x) (hr : R x y) : P y 证 {
+    确 hc x hx y hr;
+  };
+
+  律 prefix_factored_closed (k : 数) (target : A) (hf : PrefixFactored prefixOf obs k) :
+      凡 (x : T), obs x = target 则 凡 (y : T), PrefixAgree prefixOf k x y 则 obs y = target 证 {
+    入 x hx y hxy;
+    确 eq_trans (eq_symm (hf x y hxy)) hx;
+  };
+
+  律 agree_refutes_exact_classifier (k : 数) (good : T 则 命) (target : A)
+      (x y : T) (hx : good x) (hy : 不 (good y))
+      (hxy : PrefixAgree prefixOf k x y) (hf : PrefixFactored prefixOf obs k) :
+      不 (ExactClassifier obs good target) 证 {
+    入 he;
+    确 hy (sndP (he y) (eq_trans (eq_symm (hf x y hxy)) (fstP (he x) hx)));
+  };
+
+  律 sound_prefix_monitor_passes_bad (k : 数) (good : T 则 命) (target : A)
+      (x y : T) (hx : good x) (hxy : PrefixAgree prefixOf k x y)
+      (hs : SoundMonitor obs good target) (hf : PrefixFactored prefixOf obs k) :
+      obs y = target 证 {
+    确 eq_trans (eq_symm (hf x y hxy)) (hs x hx);
+  };
+
+  律 prefix_split_not_both_right (k : 数) (good : T 则 命) (target : A)
+      (x y : T) (hx : good x) (hy : 不 (good y))
+      (hxy : PrefixAgree prefixOf k x y) (hf : PrefixFactored prefixOf obs k) :
+      不 ((obs x = target ↔ good x) 而 (obs y = target ↔ good y)) 证 {
+    入 hp;
+    确 hy (fstP (sndP hp) (eq_trans (eq_symm (hf x y hxy)) (sndP (fstP hp) hx)));
+  };
+
+  律 unselected_beyond_agree (k : 数) (x y : T)
+      (hxy : PrefixAgree prefixOf k x y) (hf : PrefixFactored prefixOf obs k) :
+      obs x = obs y 证 {
+    确 hf x y hxy;
+  };
+}
+
+律 FinitePrefixFirewall_ideal_all {T : Type u} {A : Type v}
+    (prefixOf : 数 则 T 则 T) (obs : T 则 A) (k : 数)
+    (good : T 则 命) (target : A) (x y : T) :
+    (PrefixFactored prefixOf obs k 则 凡 (z : T), obs z = target 则 凡 (w : T), PrefixAgree prefixOf k z w 则 obs w = target)
+    而 ((good x 则 不 (good y) 则 PrefixAgree prefixOf k x y 则 PrefixFactored prefixOf obs k 则 不 (ExactClassifier obs good target))
+    而 (good x 则 PrefixAgree prefixOf k x y 则 SoundMonitor obs good target 则 PrefixFactored prefixOf obs k 则 obs y = target)) 证 {
+  立;
+  确 prefix_factored_closed prefixOf obs k target;
+  立;
+  入 hx hy hxy hf;
+  确 agree_refutes_exact_classifier prefixOf obs k good target x y hx hy hxy hf;
+  入 hx hxy hs hf;
+  确 sound_prefix_monitor_passes_bad prefixOf obs k good target x y hx hxy hs hf;
+};

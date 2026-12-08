@@ -1,0 +1,438 @@
+// 《缝环篇》Becoming.SeamLoop 零公理核心主干（P4 Open-Growth Stress Test, compress-v2, daoli-goal）
+序。
+
+// ============================================================================
+// 0. 核底构造与自然数 / 列表 / 三值判定基础
+// ============================================================================
+型 Exists.{u} {α:Sort u} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 Prod.{u,v} (A:Type u) (B:Type v):Type (max u v) 曰 fst:A、snd:B。
+型 Unit:型 曰 star。
+型 Option.{u} (α:Type u):Type u 曰 none:Option α、some (val:α):Option α。
+型 List.{u} (α:Type u):Type u 曰 nil:List α、cons (hd:α) (tl:List α):List α。
+型 Le (n:数):数→命 曰 refl:Le n n、step (m:数) (h:Le n m):Le n (继 m)。
+型 UndecidedValue:型 曰 t、u、f。
+
+律 exf {P:命} (h:悖):P 证 反 h。
+域.{u} {A:Type u} 曰 {
+  律 eq_subst (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{succ u,0} A x (函 z _=>P z) hx y q)。
+  律 eq_symm {x y:A} (q:x=y):y=x 证 确 (eq_subst (函 z=>z=x) q (自同 x))。
+  律 eq_trans {x y z:A} (h1:x=y) (h2:y=z):x=z 证 确 (eq_subst (函 w=>x=w) h2 h1)。
+  律 congrArg.{v} {B:Type v} (f:A→B) {x y:A} (h:x=y):f x=f y 证
+    确 (@同之归.{succ u,0} A x (函 z _=>f x=f z) (自同 (f x)) y h)。
+}
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+
+定 bor (a b:然否):然否 曰 然否之归.{1} (函 (_:然否)=>然否) b 然 a。
+定 pred (n:数):数 曰 数之归.{1} (函 (_:数)=>数) 零 (函 (k _:数)=>k) n。
+定 sub (a b:数):数 曰 数之归.{1} (函 (_:数)=>数) a (函 (_ ih:数)=>pred ih) b。
+定 isZero (n:数):命 曰 数之归.{1} (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 natBle (a b:数):然否 曰
+  数之归.{1} (函 (_:数)=>数→然否) (函 (_:数)=>然)
+    (函 (_:数) (ih:数→然否) (y:数)=>数之归.{1} (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+定 natBlt (a b:数):然否 曰 natBle (继 a) b。
+
+定 isTrueB (b:然否):命 曰 然否之归.{1} (函 (_:然否)=>命) 悖 固 b。
+律 bool_false_ne_true (h:否=然):悖 证 确 (eq_subst isTrueB (eq_symm h) 固然)。
+律 bool_true_ne_false (h:然=否):悖 证 确 (bool_false_ne_true (eq_symm h))。
+律 undecided_u_ne_t (h:UndecidedValue.u=UndecidedValue.t):悖 证
+  确 (eq_subst (UndecidedValue.rec.{1} (函 _=>命) 悖 固 悖) h 固然)。
+
+律 congrSucc {a b:数} (h:a=b):继 a=继 b 证 确 (congrArg (函 z=>继 z) h)。
+律 dadd_zero (n:数):加 n 零=n 证 归 n、自反、确 (congrSucc ih)。
+律 dadd_succ (n m:数):加 n (继 m)=继 (加 n m) 证 归 n、自反、确 (congrSucc ih)。
+律 zero_add (n:数):加 零 n=n 证 自反。
+律 succ_add (a b:数):加 (继 a) b=继 (加 a b) 证 自反。
+
+律 le_refl (n:数):Le n n 证 确 (Le.refl n)。
+律 le_trans {n m k:数} (a:Le n m) (b:Le m k):Le n k 证
+  确 (Le.rec m (函 z _=>Le n z) a (函 z _ ih=>Le.step n z ih) k b)。
+律 zero_le (n:数):Le 零 n 证 确 (数之归 (函 k=>Le 零 k) (Le.refl 零) (函 k ih=>Le.step 零 k ih) n)。
+律 succ_le_succ {n m:数} (h:Le n m):Le (继 n) (继 m) 证
+  确 (Le.rec n (函 k _=>Le (继 n) (继 k)) (Le.refl (继 n)) (函 k _ ih=>Le.step (继 n) (继 k) ih) m h)。
+律 le_of_succ_le {n m:数} (h:Le (继 n) m):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n k) (Le.step n n (Le.refl n)) (函 k _ ih=>Le.step n k ih) m h)。
+律 le_of_succ_le_succ {n m:数} (h:Le (继 n) (继 m)):Le n m 证
+  确 (Le.rec (继 n) (函 k _=>Le n (pred k)) (Le.refl n)
+    (函 k hk _=>le_of_succ_le hk) (继 m) h)。
+律 not_succ_le_zero (n:数) (h:Le (继 n) 零):悖 证
+  确 (Le.rec (继 n) (函 k _=>isZero k→悖) (函 hz=>hz) (函 k _ _ hz=>hz) 零 h 固然)。
+律 le_zero_eq_zero (n:数) (h:Le n 零):n=零 证
+  确 (数之归 (函 k=>Le k 零→k=零) (函 _=>自同 零) (函 k _ hk=>exf (not_succ_le_zero k hk)) n h)。
+律 le_dest {a b:数} (h:Le a b):Exists (函 (d:数)=>b=加 a d) 证
+  确 (Le.rec a (函 z _=>Exists (函 (d:数)=>z=加 a d)) ⟨零,eq_symm (dadd_zero a)⟩
+    (函 z _ ih=>Exists.rec 数 (函 (d:数)=>z=加 a d) (函 _=>Exists (函 (d:数)=>继 z=加 a d))
+      (函 d hd=>⟨继 d,eq_trans (congrSucc hd) (eq_symm (dadd_succ a d))⟩) ih) b h)。
+律 le_or_lt (a b:数):Le a b∨Le (继 b) a 证
+  确 (数之归 (函 x=>∀ y:数,Le x y∨Le (继 y) x)
+    (函 y=>左择 (zero_le y))
+    (函 x ih y=>数之归 (函 z=>Le (继 x) z∨Le (继 z) (继 x))
+      (右择 (succ_le_succ (zero_le x)))
+      (函 z _=>择之归 (Le x z) (Le (继 z) x) (函 _=>Le (继 x) (继 z)∨Le (继 (继 z)) (继 x))
+        (函 h1=>左择 (succ_le_succ h1)) (函 h2=>右择 (succ_le_succ h2)) (ih z)) y) a b)。
+律 natBle_false_of_gt {a b:数} (h:Le (继 b) a):natBle a b=否 证
+  确 (数之归 (函 x=>∀ y:数,Le (继 y) x→natBle x y=否)
+    (函 y hy=>exf (not_succ_le_zero y hy))
+    (函 x ih y=>数之归 (函 z=>Le (继 z) (继 x)→natBle (继 x) z=否) (函 _=>自同 否) (函 z _ hz=>ih z (le_of_succ_le_succ hz)) y)
+    a b h)。
+律 natBlt_false_of_le {a b:数} (h:Le b a):natBlt a b=否 证 确 (natBle_false_of_gt (succ_le_succ h))。
+
+// 列表辅助（steps, append, map, tracePrefix）
+定 listAppend.{u} (α:Type u) (xs ys:List.{u} α):List.{u} α 曰
+  List.rec.{u,succ u} α (函 (_:List.{u} α)=>List.{u} α) ys (函 (a:α) (_:List.{u} α) (ih:List.{u} α)=>List.cons.{u} α a ih) xs。
+定 listMap.{u,v} (α:Type u) (β:Type v) (f:α→β) (xs:List.{u} α):List.{v} β 曰
+  List.rec.{u,succ v} α (函 (_:List.{u} α)=>List.{v} β) (List.nil.{v} β) (函 (a:α) (_:List.{u} α) (ih:List.{v} β)=>List.cons.{v} β (f a) ih) xs。
+定 steps (s n:数):List.{0} 数 曰
+  数之归.{1} (函 (_:数)=>数→List.{0} 数) (函 (_:数)=>List.nil.{0} 数)
+    (函 (_:数) (ih:数→List.{0} 数) (k:数)=>List.cons.{0} 数 k (ih (继 k))) n s。
+
+律 list_map_append.{u,v} {α:Type u} {β:Type v} (f:α→β) (xs ys:List.{u} α):
+  listMap.{u,v} α β f (listAppend.{u} α xs ys)=listAppend.{v} β (listMap.{u,v} α β f xs) (listMap.{u,v} α β f ys) 证
+  确 (List.rec.{u,0} α (函 l=>listMap.{u,v} α β f (listAppend.{u} α l ys)=listAppend.{v} β (listMap.{u,v} α β f l) (listMap.{u,v} α β f ys))
+    (自同 (listMap.{u,v} α β f ys)) (函 a _ ih=>congrArg (List.cons.{v} β (f a)) ih) xs)。
+
+律 steps_append_last (s n:数):steps s (继 n)=listAppend.{0} 数 (steps s n) (List.cons.{0} 数 (加 s n) (List.nil.{0} 数)) 证
+  确 (数之归 (函 k=>∀ st:数,steps st (继 k)=listAppend.{0} 数 (steps st k) (List.cons.{0} 数 (加 st k) (List.nil.{0} 数)))
+    (函 st=>congrArg (函 z=>List.cons.{0} 数 z (List.nil.{0} 数)) (eq_symm (dadd_zero st)))
+    (函 k ih st=>congrArg (List.cons.{0} 数 st)
+      (eq_trans (ih (继 st)) (congrArg (函 z=>listAppend.{0} 数 (steps (继 st) k) (List.cons.{0} 数 z (List.nil.{0} 数)))
+        (eq_trans (succ_add st k) (eq_symm (dadd_succ st k))))))
+    n s)。
+
+// ============================================================================
+// 1. 公共不可分辨总线（agree_refutes_factorizing_cert / FiberViabilitySplit / PremiseMonitor）
+// ============================================================================
+律 agree_refutes_factorizing_cert {U:Type} {Agree:U→U→命} {PropU:U→命} {u1 u2:U}
+  (hAgree:Agree u1 u2) (hYes:PropU u1) (hNo:~PropU u2) (cert:U→命)
+  (hResp:∀ x y:U,Agree x y→cert x→cert y):
+  ((∀ u:U,cert u→PropU u)→~cert u1)∧(((∀ u:U,PropU u→cert u)→cert u2)∧~((∀ u:U,PropU u→cert u)∧(∀ u:U,cert u→PropU u))) 证
+  立、· 入 hs hc、确 (hNo (hs u2 (hResp u1 u2 hAgree hc)))、
+  · 立、· 入 hc、确 (hResp u1 u2 hAgree (hc u1 hYes))、
+  · 入 hb、拆 hb 曰 ⟨hc,hs⟩、确 (hNo (hs u2 (hResp u1 u2 hAgree (hc u1 hYes))))。
+
+定 FiberViabilitySplit (U V:Type) (chiMap:U→V) (K:U→命):命 曰
+  Exists.{1} (函 (u1:U)=>Exists.{1} (函 (u2:U)=>chiMap u1=chiMap u2∧(K u1∧~K u2)))。
+
+律 fiberSplit_via_agree_bus {U V:Type} {chiMap:U→V} {K:U→命}
+  (hSplit:FiberViabilitySplit U V chiMap K) (Kq:V→命):
+  ~((∀ u:U,K u→Kq (chiMap u))∧(∀ u:U,Kq (chiMap u)→K u)) 证
+  拆 hSplit 曰 ⟨u1,u2,heq,hk1,hnk2⟩、
+  确 (sndP (sndP (@agree_refutes_factorizing_cert U (函 x y=>chiMap x=chiMap y) K u1 u2 heq hk1 hnk2 (函 (u:U)=>Kq (chiMap u)) (函 x y hxy hqx=>@eq_subst.{0} V Kq (chiMap x) (chiMap y) hxy hqx))))。
+
+定 tracePrefix {Obs:Type} (obsTr:数→Obs) (T:数):List.{0} Obs 曰
+  listMap.{0,0} 数 Obs obsTr (steps 零 (继 T))。
+
+律 tracePrefix_succ {Obs:Type} (f:数→Obs) (t:数):
+  @tracePrefix Obs f (继 t)=listAppend.{0} Obs (@tracePrefix Obs f t) (List.cons.{0} Obs (f (继 t)) (List.nil.{0} Obs)) 证
+  确 (eq_trans (congrArg (listMap.{0,0} 数 Obs f) (steps_append_last 零 (继 t)))
+    (eq_trans (list_map_append f (steps 零 (继 t)) (List.cons.{0} 数 (加 零 (继 t)) (List.nil.{0} 数)))
+      (congrArg (函 z=>listAppend.{0} Obs (@tracePrefix Obs f t) (List.cons.{0} Obs (f z) (List.nil.{0} Obs))) (zero_add (继 t)))))。
+
+定 upStreamOf {S Obs:Type} (obs:S→Obs) (tr:数→S) (t:数):Obs 曰 obs (tr t)。
+
+构 PremiseMonitor (Obs:Type):Type 曰 refutes:List.{0} Obs→然否。
+
+定 MonitorSound (S Obs:Type) (Premise:(数→S)→命) (obs:S→Obs) (m:PremiseMonitor Obs):命 曰
+  ∀ (tr:数→S) (T:数),Premise tr→PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr) T)=否。
+
+定 monitorVerdict {Obs:Type} (m:PremiseMonitor Obs) (pref:List.{0} Obs):UndecidedValue 曰
+  然否之归.{1} (函 (_:然否)=>UndecidedValue) UndecidedValue.u UndecidedValue.f (PremiseMonitor.refutes m pref)。
+
+律 tracePrefix_eq_of_agree {Obs:Type} {f g:数→Obs} {T:数} (agree:∀ t:数,Le t T→f t=g t):
+  @tracePrefix Obs f T=@tracePrefix Obs g T 证
+  确 (数之归 (函 k=>∀ s:数,(∀ t:数,Le s t→Le t (加 s k)→f t=g t)→listMap.{0,0} 数 Obs f (steps s (继 k))=listMap.{0,0} 数 Obs g (steps s (继 k)))
+    (函 s hs=>congrArg (函 z=>List.cons.{0} Obs z (List.nil.{0} Obs)) (hs s (le_refl s) (eq_subst (函 z=>Le s z) (eq_symm (dadd_zero s)) (le_refl s))))
+    (函 k ih s hs=>
+      令 h0:Le s s:=le_refl s;
+      令 hk0:Le s (加 s k):=Le.rec 零 (函 m _=>Le s (加 s m)) (eq_subst (函 z=>Le s z) (eq_symm (dadd_zero s)) h0)
+        (函 m _ ihm=>eq_subst (函 z=>Le s z) (eq_symm (dadd_succ s m)) (Le.step s (加 s m) ihm)) k (zero_le k);
+      令 hHd:f s=g s:=hs s h0 (eq_subst (函 z=>Le s z) (eq_symm (dadd_succ s k)) (Le.step s (加 s k) hk0));
+      令 hTl:listMap.{0,0} 数 Obs f (steps (继 s) (继 k))=listMap.{0,0} 数 Obs g (steps (继 s) (继 k)):=
+        ih (继 s) (函 t ht1 ht2=>hs t (le_of_succ_le ht1)
+          (eq_subst (函 z=>Le t z) (eq_trans (succ_add s k) (eq_symm (dadd_succ s k))) ht2));
+      eq_trans (congrArg (函 z=>List.cons.{0} Obs z (listMap.{0,0} 数 Obs f (steps (继 s) (继 k)))) hHd) (congrArg (List.cons.{0} Obs (g s)) hTl))
+    T 零 (函 t _ ht=>agree t ht))。
+
+律 premiseMonitor_via_agree_bus {S Obs:Type} (Premise:(数→S)→命) (obs:S→Obs) (T:数)
+  {tr1 tr2:数→S} (hAgree:∀ t:数,Le t T→obs (tr1 t)=obs (tr2 t))
+  (hGood:Premise tr1) (hBad:~Premise tr2) (m:PremiseMonitor Obs) (hSound:MonitorSound S Obs Premise obs m):
+  PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) T)=否∧
+  (monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) T)=UndecidedValue.u∧
+   ~(∀ tr:数→S,PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr) T)=否→Premise tr)) 证
+  得 hPref:@tracePrefix Obs (@upStreamOf S Obs obs tr1) T=@tracePrefix Obs (@upStreamOf S Obs obs tr2) T:=
+    tracePrefix_eq_of_agree (函 t ht=>hAgree t ht)、
+  得 hPass2:PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) T)=否:=
+    eq_subst (函 p=>PremiseMonitor.refutes m p=否) hPref (hSound tr1 T hGood)、
+  立、· 确 hPass2、
+  · 立、· 确 (congrArg (然否之归.{1} (函 _=>UndecidedValue) UndecidedValue.u UndecidedValue.f) hPass2)、
+    · 入 hComp、确 (hBad (hComp tr2 hPass2))。
+
+律 no_green_light_from_agreement {S Obs:Type} (Premise:(数→S)→命) (obs:S→Obs) (T:数)
+  (tr1 tr2:数→S) (hGood:Premise tr1) (hAgree:∀ t:数,Le t T→obs (tr1 t)=obs (tr2 t))
+  (m:PremiseMonitor Obs) (hSound:MonitorSound S Obs Premise obs m) (t:数) (ht:Le t T):
+  PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)=否∧
+  (monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)=UndecidedValue.u∧
+   ~(monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)=UndecidedValue.t)) 证
+  确 (
+    令 hPref:@tracePrefix Obs (@upStreamOf S Obs obs tr1) t=@tracePrefix Obs (@upStreamOf S Obs obs tr2) t:=
+      @tracePrefix_eq_of_agree Obs (@upStreamOf S Obs obs tr1) (@upStreamOf S Obs obs tr2) t (函 k hk=>hAgree k (@le_trans k t T hk ht));
+    令 hRef:PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)=否:=
+      @eq_subst (List.{0} Obs) (函 p=>PremiseMonitor.refutes m p=否)
+        (@tracePrefix Obs (@upStreamOf S Obs obs tr1) t) (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t) hPref (hSound tr1 t hGood);
+    令 hVer:monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)=UndecidedValue.u:=
+      @congrArg 然否 UndecidedValue (然否之归.{1} (函 _=>UndecidedValue) UndecidedValue.u UndecidedValue.f)
+        (PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)) 否 hRef;
+    ⟨hRef,⟨hVer,(函 hT=>undecided_u_ne_t (@eq_trans UndecidedValue UndecidedValue.u (monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)) UndecidedValue.t (@eq_symm UndecidedValue (monitorVerdict m (@tracePrefix Obs (@upStreamOf S Obs obs tr2) t)) UndecidedValue.u hVer) hT))⟩⟩)。
+
+// ============================================================================
+// 2. 判认→检出闭环回边 & 双通道假面厂见证（MonitorControlledPlant / sharedFacadePlant）
+// ============================================================================
+构 PlantState:型 曰 obs:数、sub:数、alive:然否。
+型 PlantAct:型 曰 keep:PlantAct、drain (amount:数):PlantAct。
+定 initPlant (r0:数):PlantState 曰 PlantState.mk (继 零) r0 (natBlt 零 r0)。
+定 plantStep (s:PlantState) (a:PlantAct):PlantState 曰
+  PlantAct.rec.{1} (函 (_:PlantAct)=>PlantState)
+    (然否之归.{1} (函 (_:然否)=>PlantState) (PlantState.mk 零 零 否) (PlantState.mk (继 零) (PlantState.sub s) 然) (natBle (继 零) (PlantState.sub s)))
+    (函 (d:数)=>然否之归.{1} (函 (_:然否)=>PlantState) (PlantState.mk 零 零 否) (PlantState.mk (继 零) (sub (PlantState.sub s) d) (natBlt 零 (sub (PlantState.sub s) d))) (natBle (继 零) (PlantState.sub s)))
+    a。
+定 runSchedule (sched:数→PlantAct) (s0:PlantState) (t:数):PlantState 曰
+  数之归.{1} (函 (_:数)=>PlantState) s0 (函 (k:数) (st:PlantState)=>plantStep st (sched k)) t。
+定 honestSched (_:数):PlantAct 曰 PlantAct.keep。
+
+构 FinitePlantHistory:型 曰 obsTrace:数→数、finalSub:数。
+定 obsPrefix (T:数) (h:FinitePlantHistory):List.{0} 数 曰
+  tracePrefix (FinitePlantHistory.obsTrace h) T。
+定 historyViable (h:FinitePlantHistory):命 曰 Le (继 零) (FinitePlantHistory.finalSub h)。
+
+定 BoundedLinearReserve (drainMax:数) (tr:数→数):命 曰
+  ∀ t:数,Le (tr (继 t)) (tr t)∧Le (sub (tr t) (tr (继 t))) drainMax。
+
+定 hasDropFrom (drainMax prev:数) (xs:List.{0} 数):然否 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>数→然否) (函 (_:数)=>否)
+    (函 (b:数) (_:List.{0} 数) (ih:数→然否) (p:数)=>bor (natBlt drainMax (sub p b)) (ih b)) xs prev。
+定 hasStepDropAbove (drainMax:数) (xs:List.{0} 数):然否 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>然否) 否 (函 (a:数) (tl:List.{0} 数) (_:然否)=>hasDropFrom drainMax a tl) xs。
+定 stepViolationMonitor (drainMax:数):PremiseMonitor 数 曰
+  @PremiseMonitor.mk 数 (hasStepDropAbove drainMax)。
+
+律 hasDropFrom_false_of_bounded (drainMax:数) (tr:数→数) (hb:BoundedLinearReserve drainMax tr) (s len:数):
+  hasDropFrom drainMax (tr s) (listMap.{0,0} 数 数 tr (steps (继 s) len))=否 证
+  确 (数之归 (函 k=>∀ st:数,hasDropFrom drainMax (tr st) (listMap.{0,0} 数 数 tr (steps (继 st) k))=否)
+    (函 _=>自同 否)
+    (函 k ih st=>
+      eq_trans (congrArg (函 z=>bor z (hasDropFrom drainMax (tr (继 st)) (listMap.{0,0} 数 数 tr (steps (继 (继 st)) k))))
+        (natBlt_false_of_le (sndP (hb st)))) (ih (继 st)))
+    len s)。
+
+律 hasStepDropAbove_false_of_bounded (drainMax:数) (tr:数→数) (hb:BoundedLinearReserve drainMax tr) (s len:数):
+  hasStepDropAbove drainMax (listMap.{0,0} 数 数 tr (steps s len))=否 证
+  归 len、自反、确 (hasDropFrom_false_of_bounded drainMax tr hb s len)。
+
+律 stepViolationMonitor_sound (drainMax:数):
+  MonitorSound 数 数 (BoundedLinearReserve drainMax) (函 (x:数)=>x) (stepViolationMonitor drainMax) 证
+  入 tr T hb、确 (hasStepDropAbove_false_of_bounded drainMax tr hb 零 (继 T))。
+
+构 MonitorControlledPlant (S:Type):Type 曰
+  res:S→数、drainStep:数→S→S、switchStep:S→S、safeStep:S→S。
+定 rawDrainOrbit {S:Type} (P:MonitorControlledPlant S) (s0:S) (t:数):S 曰
+  数之归.{1} (函 (_:数)=>S) s0 (函 (k:数) (st:S)=>@MonitorControlledPlant.drainStep S P k st) t。
+构 LoopState (S Obs:Type):Type 曰 plant:S、switched:然否、history:List.{0} Obs。
+定 monitorLoopStep {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (t:数) (ls:LoopState S Obs):LoopState S Obs 曰
+  然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+    (然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+      (@LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P t (@LoopState.plant S Obs ls)) 否
+        (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P t (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+      (@LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls)) 然
+        (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+      (PremiseMonitor.refutes m (@LoopState.history S Obs ls)))
+    (@LoopState.mk S Obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls)) 然
+      (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+    (@LoopState.switched S Obs ls)。
+定 monitorControlledOrbit {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (s0:S) (t:数):LoopState S Obs 曰
+  数之归.{1} (函 (_:数)=>LoopState S Obs)
+    (@LoopState.mk S Obs s0 否 (List.cons.{0} Obs (obs s0) (List.nil.{0} Obs)))
+    (函 (k:数) (ls:LoopState S Obs)=>@monitorLoopStep S Obs P obs m k ls) t。
+
+律 monitorLoopStep_false {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (k:数) (s:S) (hist:List.{0} Obs) (hRef:PremiseMonitor.refutes m hist=否):
+  @monitorLoopStep S Obs P obs m k (@LoopState.mk S Obs s 否 hist)=
+  @LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k s) 否
+    (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k s)) (List.nil.{0} Obs))) 证
+  确 (@eq_subst.{0} 然否 (函 b=>然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+      (@LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k s) 否 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k s)) (List.nil.{0} Obs))))
+      (@LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P s) 然 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P s)) (List.nil.{0} Obs))))
+      b = @LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k s) 否 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k s)) (List.nil.{0} Obs))))
+    否 (PremiseMonitor.refutes m hist) (eq_symm hRef) (自同 _))。
+
+律 monitorLoopStep_true {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (k:数) (s:S) (hist:List.{0} Obs) (hRef:PremiseMonitor.refutes m hist=然):
+  @monitorLoopStep S Obs P obs m k (@LoopState.mk S Obs s 否 hist)=
+  @LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P s) 然
+    (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P s)) (List.nil.{0} Obs))) 证
+  确 (@eq_subst.{0} 然否 (函 b=>然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+      (@LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k s) 否 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k s)) (List.nil.{0} Obs))))
+      (@LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P s) 然 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P s)) (List.nil.{0} Obs))))
+      b = @LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P s) 然 (listAppend.{0} Obs hist (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P s)) (List.nil.{0} Obs))))
+    然 (PremiseMonitor.refutes m hist) (eq_symm hRef) (自同 _))。
+
+律 monitorControlledOrbit_before_refute {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs) (s0:S)
+  (t:数) (hPrior:∀ k:数,Le (继 k) t→PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k)=否):
+  @monitorControlledOrbit S Obs P obs m s0 t=
+    @LoopState.mk S Obs (@rawDrainOrbit S P s0 t) 否 (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) t) 证
+  确 (数之归.{0} (函 n=>(∀ k:数,Le (继 k) n→PremiseMonitor.refutes m (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k)=否)→
+      @monitorControlledOrbit S Obs P obs m s0 n=@LoopState.mk S Obs (@rawDrainOrbit S P s0 n) 否 (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) n))
+    (函 _=>自同 _)
+    (函 k ih hP=>
+      令 ih0:=ih (函 j hj=>hP j (Le.step (继 j) k hj));
+      令 hF:=hP k (le_refl (继 k));
+      令 h1:=@congrArg.{0,0} (LoopState S Obs) (LoopState S Obs) (@monitorLoopStep S Obs P obs m k)
+        (@monitorControlledOrbit S Obs P obs m s0 k)
+        (@LoopState.mk S Obs (@rawDrainOrbit S P s0 k) 否 (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k)) ih0;
+      令 h2:=monitorLoopStep_false P obs m k (@rawDrainOrbit S P s0 k) (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k) hF;
+      令 h3:=@congrArg.{0,0} (List.{0} Obs) (LoopState S Obs)
+        (函 l=>@LoopState.mk S Obs (@rawDrainOrbit S P s0 (继 k)) 否 l)
+        (listAppend.{0} Obs (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k) (List.cons.{0} Obs (obs (@rawDrainOrbit S P s0 (继 k))) (List.nil.{0} Obs)))
+        (@tracePrefix Obs (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) (继 k))
+        (eq_symm (tracePrefix_succ (@upStreamOf S Obs obs (@rawDrainOrbit S P s0)) k));
+      eq_trans h1 (eq_trans h2 h3))
+    t hPrior)。
+
+律 monitorLoopStep_post_safe {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (k floor:数) (ls:LoopState S Obs)
+  (hSafePres:∀ s:S,Le floor (@MonitorControlledPlant.res S P s)→Le floor (@MonitorControlledPlant.res S P (@MonitorControlledPlant.safeStep S P s)))
+  (hSw:@LoopState.switched S Obs ls=然)
+  (hFl:Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs ls))):
+  @LoopState.switched S Obs (@monitorLoopStep S Obs P obs m k ls)=然∧
+  Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorLoopStep S Obs P obs m k ls))) 证
+  确 (@eq_subst.{0} 然否 (函 b=>
+      @LoopState.switched S Obs (然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+        (然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+          (@LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k (@LoopState.plant S Obs ls)) 否 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+          (@LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls)) 然 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+          (PremiseMonitor.refutes m (@LoopState.history S Obs ls)))
+        (@LoopState.mk S Obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls)) 然 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+        b)=然∧
+      Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+        (然否之归.{1} (函 (_:然否)=>LoopState S Obs)
+          (@LoopState.mk S Obs (@MonitorControlledPlant.drainStep S P k (@LoopState.plant S Obs ls)) 否 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.drainStep S P k (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+          (@LoopState.mk S Obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls)) 然 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.switchStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+          (PremiseMonitor.refutes m (@LoopState.history S Obs ls)))
+        (@LoopState.mk S Obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls)) 然 (listAppend.{0} Obs (@LoopState.history S Obs ls) (List.cons.{0} Obs (obs (@MonitorControlledPlant.safeStep S P (@LoopState.plant S Obs ls))) (List.nil.{0} Obs))))
+        b))))
+    然 (@LoopState.switched S Obs ls) (eq_symm hSw) ⟨自同 然,hSafePres (@LoopState.plant S Obs ls) hFl⟩)。
+
+律 monitorControlledOrbit_post_safe {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (s0:S) (floor t0:数) (hSafePres:∀ s:S,Le floor (@MonitorControlledPlant.res S P s)→Le floor (@MonitorControlledPlant.res S P (@MonitorControlledPlant.safeStep S P s)))
+  (hSw:@LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 t0)=然)
+  (hFloor:Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorControlledOrbit S Obs P obs m s0 t0)))) (d:数):
+  @LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 (加 t0 d))=然∧
+  Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorControlledOrbit S Obs P obs m s0 (加 t0 d)))) 证
+  归 d、
+  · 确 (eq_subst (函 z=>@LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 z)=然∧
+      Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorControlledOrbit S Obs P obs m s0 z)))) (eq_symm (dadd_zero t0)) ⟨hSw,hFloor⟩)、
+  · 拆 ih 曰 ⟨hSwD,hFlD⟩、
+    确 (eq_subst (函 z=>@LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 z)=然∧
+      Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorControlledOrbit S Obs P obs m s0 z))))
+      (eq_symm (dadd_succ t0 d)) (monitorLoopStep_post_safe P obs m (加 t0 d) floor (@monitorControlledOrbit S Obs P obs m s0 (加 t0 d)) hSafePres hSwD hFlD))。
+
+律 monitorControlledOrbit_switched_persists {S Obs:Type} (P:MonitorControlledPlant S) (obs:S→Obs) (m:PremiseMonitor Obs)
+  (s0:S) (t0:数) (hSw:@LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 t0)=然) (d:数):
+  @LoopState.switched S Obs (@monitorControlledOrbit S Obs P obs m s0 (加 t0 d))=然 证
+  确 (fstP (monitorControlledOrbit_post_safe P obs m s0 零 t0 (函 s _=>zero_le (@MonitorControlledPlant.res S P (@MonitorControlledPlant.safeStep S P s))) hSw (zero_le (@MonitorControlledPlant.res S P (@LoopState.plant S Obs (@monitorControlledOrbit S Obs P obs m s0 t0)))) d))。
+
+律 recognition_backedge_early_saves_vs_late_collapses {S Obs1 Obs2:Type} (P:MonitorControlledPlant S) (s0:S)
+  (tRef tDead floor:数) (hBefore:Le (继 tRef) tDead)
+  (hSafePres:∀ s:S,Le floor (@MonitorControlledPlant.res S P s)→Le floor (@MonitorControlledPlant.res S P (@MonitorControlledPlant.safeStep S P s)))
+  (hRawDead:@MonitorControlledPlant.res S P (@rawDrainOrbit S P s0 tDead)=零)
+  (Premise1:(数→S)→命) (obs1:S→Obs1) (m1:PremiseMonitor Obs1) (hSound1:MonitorSound S Obs1 Premise1 obs1 m1)
+  (hPrior:∀ k:数,Le (继 k) tRef→PremiseMonitor.refutes m1 (@tracePrefix Obs1 (@upStreamOf S Obs1 obs1 (@rawDrainOrbit S P s0)) k)=否)
+  (hFire:PremiseMonitor.refutes m1 (@tracePrefix Obs1 (@upStreamOf S Obs1 obs1 (@rawDrainOrbit S P s0)) tRef)=然)
+  (hPreFloor:∀ t:数,Le t tRef→Le floor (@MonitorControlledPlant.res S P (@rawDrainOrbit S P s0 t)))
+  (hSwitchHeadroom:Le floor (@MonitorControlledPlant.res S P (@MonitorControlledPlant.switchStep S P (@rawDrainOrbit S P s0 tRef))))
+  (Premise2:(数→S)→命) (obs2:S→Obs2) (trHon:数→S)
+  (hHon:Premise2 trHon) (hAgree:∀ t:数,Le t tDead→obs2 (trHon t)=obs2 (@rawDrainOrbit S P s0 t)):
+  (~Premise1 (@rawDrainOrbit S P s0)∧
+   (@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 (继 tRef))=然∧
+    (@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 tDead)=然∧
+     (∀ t:数,Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 t)))))))∧
+  (∀ m2:PremiseMonitor Obs2,MonitorSound S Obs2 Premise2 obs2 m2→
+    (∀ t:数,Le t tDead→monitorVerdict m2 (@tracePrefix Obs2 (@upStreamOf S Obs2 obs2 (@rawDrainOrbit S P s0)) t)=UndecidedValue.u)∧
+    (@LoopState.switched S Obs2 (@monitorControlledOrbit S Obs2 P obs2 m2 s0 tDead)=否∧
+     @MonitorControlledPlant.res S P (@LoopState.plant S Obs2 (@monitorControlledOrbit S Obs2 P obs2 m2 s0 tDead))=零)) 证
+  得 hNotPrem:~Premise1 (@rawDrainOrbit S P s0):=
+    (函 hp=>bool_true_ne_false (eq_trans (eq_symm hFire) (hSound1 (@rawDrainOrbit S P s0) tRef hp)))、
+  得 hAtRef:@monitorControlledOrbit S Obs1 P obs1 m1 s0 tRef=
+    @LoopState.mk S Obs1 (@rawDrainOrbit S P s0 tRef) 否 (@tracePrefix Obs1 (@upStreamOf S Obs1 obs1 (@rawDrainOrbit S P s0)) tRef):=
+    monitorControlledOrbit_before_refute P obs1 m1 s0 tRef hPrior、
+  得 hStepRef:@monitorControlledOrbit S Obs1 P obs1 m1 s0 (继 tRef)=
+    @LoopState.mk S Obs1 (@MonitorControlledPlant.switchStep S P (@rawDrainOrbit S P s0 tRef)) 然
+      (listAppend.{0} Obs1 (@tracePrefix Obs1 (@upStreamOf S Obs1 obs1 (@rawDrainOrbit S P s0)) tRef) (List.cons.{0} Obs1 (obs1 (@MonitorControlledPlant.switchStep S P (@rawDrainOrbit S P s0 tRef))) (List.nil.{0} Obs1))):=
+    eq_trans (congrArg (@monitorLoopStep S Obs1 P obs1 m1 tRef) hAtRef)
+      (monitorLoopStep_true P obs1 m1 tRef (@rawDrainOrbit S P s0 tRef) (@tracePrefix Obs1 (@upStreamOf S Obs1 obs1 (@rawDrainOrbit S P s0)) tRef) hFire)、
+  得 hSw1:@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 (继 tRef))=然:=
+    congrArg (@LoopState.switched S Obs1) hStepRef、
+  得 hFl1:Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 (继 tRef)))):=
+    eq_subst (函 x=>Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 x))) (eq_symm hStepRef) hSwitchHeadroom、
+  得 hPostAll:∀ d:数,@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 (加 (继 tRef) d))=然∧
+    Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 (加 (继 tRef) d)))):=
+    monitorControlledOrbit_post_safe P obs1 m1 s0 floor (继 tRef) hSafePres hSw1 hFl1、
+  得 hDeadSw:@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 tDead)=然:=
+    Exists.rec.{1} 数 (函 d=>tDead=加 (继 tRef) d) (函 _=>@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 tDead)=然)
+      (函 d hd=>eq_subst (函 z=>@LoopState.switched S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 z)=然) (eq_symm hd) (fstP (hPostAll d))) (le_dest hBefore)、
+  得 hAllFloor:∀ t:数,Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 t))):=
+    (函 t=>择之归 (Le t tRef) (Le (继 tRef) t) (函 _=>Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 t))))
+      (函 hle=>eq_subst (函 x=>Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 x)))
+        (eq_symm (monitorControlledOrbit_before_refute P obs1 m1 s0 t (函 k hk=>hPrior k (le_trans hk hle)))) (hPreFloor t hle))
+      (函 hgt=>Exists.rec.{1} 数 (函 d=>t=加 (继 tRef) d) (函 _=>Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 t))))
+        (函 d hd=>eq_subst (函 z=>Le floor (@MonitorControlledPlant.res S P (@LoopState.plant S Obs1 (@monitorControlledOrbit S Obs1 P obs1 m1 s0 z)))) (eq_symm hd) (sndP (hPostAll d))) (le_dest hgt))
+      (le_or_lt t tRef))、
+  立、
+  · 立、· 确 hNotPrem、· 立、· 确 hSw1、· 立、· 确 hDeadSw、· 确 hAllFloor、
+  · 入 m2 hSound2、
+    得 hNoGreen:∀ t:数,Le t tDead→PremiseMonitor.refutes m2 (@tracePrefix Obs2 (@upStreamOf S Obs2 obs2 (@rawDrainOrbit S P s0)) t)=否∧
+      (monitorVerdict m2 (@tracePrefix Obs2 (@upStreamOf S Obs2 obs2 (@rawDrainOrbit S P s0)) t)=UndecidedValue.u∧
+       ~(monitorVerdict m2 (@tracePrefix Obs2 (@upStreamOf S Obs2 obs2 (@rawDrainOrbit S P s0)) t)=UndecidedValue.t)):=
+      no_green_light_from_agreement Premise2 obs2 tDead trHon (@rawDrainOrbit S P s0) hHon hAgree m2 hSound2、
+    得 hBlindDead:@monitorControlledOrbit S Obs2 P obs2 m2 s0 tDead=
+      @LoopState.mk S Obs2 (@rawDrainOrbit S P s0 tDead) 否 (@tracePrefix Obs2 (@upStreamOf S Obs2 obs2 (@rawDrainOrbit S P s0)) tDead):=
+      monitorControlledOrbit_before_refute P obs2 m2 s0 tDead (函 k hk=>fstP (hNoGreen k (le_of_succ_le hk)))、
+    立、· 入 t ht、确 (fstP (sndP (hNoGreen t ht)))、
+    · 立、· 确 (congrArg (@LoopState.switched S Obs2) hBlindDead)、
+      · 确 (eq_trans (congrArg (函 x=>@MonitorControlledPlant.res S P (@LoopState.plant S Obs2 x)) hBlindDead) hRawDead)。
+
+// 共享假面厂见证（sharedFacadePlant + recognition_backedge_witness）
+定 sharedFacadePlant:MonitorControlledPlant PlantState 曰
+  @MonitorControlledPlant.mk PlantState PlantState.sub
+    (函 (_:数) (s:PlantState)=>plantStep s (PlantAct.drain (继 (继 零))))
+    (函 (s:PlantState)=>PlantState.mk (PlantState.obs s) (sub (PlantState.sub s) (继 (继 零))) (natBlt 零 (sub (PlantState.sub s) (继 (继 零)))))
+    (函 (s:PlantState)=>plantStep s PlantAct.keep)。
+
+定 rw_s0:PlantState 曰 initPlant (继 (继 (继 (继 (继 (继 零))))))。
+律 facade_collapse_witness:
+  (@MonitorControlledPlant.res PlantState sharedFacadePlant (@rawDrainOrbit PlantState sharedFacadePlant rw_s0 (继 (继 (继 零))))=零∧
+   (@LoopState.switched PlantState 数 (@monitorControlledOrbit PlantState 数 sharedFacadePlant PlantState.sub (stepViolationMonitor (继 零)) rw_s0 (继 (继 零)))=然∧
+    FiberViabilitySplit FinitePlantHistory (List.{0} 数) (obsPrefix (继 (继 (继 零)))) historyViable)) 证
+  确 ⟨自同 零,
+      ⟨自同 然,
+       ⟨FinitePlantHistory.mk (函 (_:数)=>继 零) (继 零),
+        ⟨FinitePlantHistory.mk (函 (_:数)=>继 零) 零,
+         ⟨自同 (obsPrefix (继 (继 (继 零))) (FinitePlantHistory.mk (函 (_:数)=>继 零) (继 零))),
+          ⟨Le.refl (继 零),(函 hbad=>not_succ_le_zero 零 hbad)⟩⟩⟩⟩⟩⟩。
+
+律 SeamLoop_spine_all (P:命) (h:P):P 证
+  确 (令 _:=@agree_refutes_factorizing_cert;
+      令 _:=@fiberSplit_via_agree_bus;
+      令 _:=@premiseMonitor_via_agree_bus;
+      令 _:=@no_green_light_from_agreement;
+      令 _:=@steps_append_last;
+      令 _:=@list_map_append;
+      令 _:=@tracePrefix_succ;
+      令 _:=@stepViolationMonitor_sound;
+      令 _:=@monitorControlledOrbit_before_refute;
+      令 _:=@monitorControlledOrbit_post_safe;
+      令 _:=@monitorControlledOrbit_switched_persists;
+      令 _:=@recognition_backedge_early_saves_vs_late_collapses;
+      令 _:=@facade_collapse_witness;
+      h)。

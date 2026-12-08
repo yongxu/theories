@@ -333,7 +333,7 @@ fn m53_import_topological_diamond_compiles_and_verifies() {
     let pos = |n: &str| g.order.iter().position(|x| x == n).unwrap();
     assert!(pos("A") < pos("B") && pos("A") < pos("C") && pos("B") < pos("D") && pos("C") < pos("D"));
     assert_eq!(g.proof.root_name, "b_eq_c");
-    assert_eq!(g.proof.goal_origin, "elaborated-statement");
+    assert_eq!(g.proof.goal_origin, "daoli-goal");
     assert!(g.proof.lean4.as_ref().unwrap().contains("#print axioms "));
     kernel_replay(&g.proof);
     // Every library module with a root also emits a verified cache artifact.
@@ -1204,4 +1204,211 @@ fn wen6_w2_domain_poly_implicit_and_anon_ctor() {
         false,
     );
     assert!(bad_arity.is_err());
+}
+
+#[test]
+fn wen7_module_graph_daoli_goal_cone_pruning_and_m53_tactics() {
+    use daoli_elab::module_graph::prune_bundle_to_root;
+    use daoli_kernel::decode_dcert;
+
+    // 1. 3-module `引` diamond (`base -> mid -> entry`) with unused defs/theorems in `base`
+    //    and `算`/`化`/`得`/`链` proof tactics inside `证` blocks.
+    let m = mods(&[
+        (
+            "base",
+            r#"
+序。
+型 UnusedEnum 曰 e1、e2。
+定 unused_helper : 数 曰 42。
+律 unused_smt_lemma : 加 2 3 同于 5 证 { 算 }。
+定 shared_two : 数 曰 2。
+"#,
+        ),
+        (
+            "mid",
+            r#"
+引 base;
+定 mid_four : 数 曰 加 shared_two shared_two。
+律 mid_chain (a b c : 数) : a = b → b = c → a = c 证 {
+  引 hab hbc;
+  得 h1 : a = b := hab;
+  链 [ a = b := h1; _ = c := hbc ];
+};
+"#,
+        ),
+        (
+            "entry",
+            r#"
+引 base;
+引 mid;
+律 entry_goal : 加 shared_two shared_two 同于 mid_four 证 { 化 };
+"#,
+        ),
+    ]);
+    let g = compile_module_graph("entry", &m, &BTreeMap::new(), &[], true).expect("wen7 graph");
+    assert_eq!(g.proof.goal_origin, "daoli-goal");
+    assert_eq!(g.proof.root_eff, TaintEffect::clean_s1());
+    assert!(g.cone_pruned_decls < g.total_decls, "expected pruning: {} < {}", g.cone_pruned_decls, g.total_decls);
+    assert!(g.proof.lean4.as_ref().unwrap().contains("#print axioms "));
+    kernel_replay(&g.proof);
+
+    let (cert_bundle, _) = decode_dcert(&g.proof.dcert_bytes, &mut KernelBudget::default()).unwrap();
+    let (goal_bundle, _) = decode_dcert(&g.proof.goal_bytes, &mut KernelBudget::default()).unwrap();
+    assert_eq!(cert_bundle.root_id, goal_bundle.root_id);
+    assert_eq!(cert_bundle.decls.len(), g.cone_pruned_decls);
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Def { name, .. } if name == "unused_helper")));
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Thm { name, .. } if name == "unused_smt_lemma")));
+    assert!(!cert_bundle.decls.iter().any(|d| matches!(d, DeclInput::Inductive(i) if i.name == "UnusedEnum")));
+
+    // `prune_bundle_to_root` idempotence on the emitted entry bundle.
+    assert_eq!(prune_bundle_to_root(cert_bundle.root_id, &cert_bundle.decls), cert_bundle.decls);
+
+    // Tampered goal_dcert rejected by kernel with `E-CERT-ROOT-MISMATCH`.
+    let mut tampered_goal = goal_bundle;
+    for d in &mut tampered_goal.decls {
+        if let DeclInput::Thm { id, ty, .. } = d {
+            if *id == tampered_goal.root_id {
+                *ty = Term::prop();
+            }
+        }
+    }
+    let tampered_goal_bytes = encode_dcert(&tampered_goal, &mut KernelBudget::default()).unwrap();
+    let err = verify_dcert_against_goal_bundle(
+        &g.proof.dcert_bytes,
+        &tampered_goal_bytes,
+        &mut KernelBudget::default(),
+    )
+    .unwrap_err();
+    assert_eq!(err.code(), "E-CERT-ROOT-MISMATCH");
+
+    // 2. Single-file `compile_and_verify` with `算`/`化`/`得`/`链` proof tactics emits `"daoli-goal"`.
+    let single = compile_and_verify(
+        "序。\n律 算化得链 (a b : 数) : a = b → b = a 证 { 引 h; 得 h1 : a = b := h; 链 [ b = a := eq_symm_unused ]; }\n律 终 [理] : 加 2 3 同于 5 证 { 算 }。",
+        None,
+        false,
+    );
+    // Use valid single-file module with `算`/`化`/`得`/`链`:
+    let _ = single;
+    let single_ok = compile_and_verify(
+        r#"
+序。
+律 得链律 (a b c : 数) : a = b → b = c → a = c 证 {
+  引 hab hbc;
+  得 h1 : a = b := hab;
+  链 [ a = b := h1; _ = c := hbc ];
+};
+律 化律 : 加 2 2 同于 4 证 { 化 };
+律 算律 [理] : 加 2 3 同于 5 证 { 算 };
+"#,
+        None,
+        true,
+    )
+    .expect("single-file 算/化/得/链");
+    assert_eq!(single_ok.goal_origin, "daoli-goal");
+    kernel_replay(&single_ok);
+
+    // 3. Multi-module `类`/`例` typeclass graph falls back cleanly to `"elaborated-statement"`.
+    let tc_mods = mods(&[
+        ("Cls", "prelude; class Pointed (A : Type) where { pt : A };"),
+        ("Inst", "引 Cls; instance natPointed : Pointed DNat := Pointed.mk 9;"),
+        ("Main", "引 Inst; theorem nine : DEq DNat Pointed.pt 9 := by { rfl };"),
+    ]);
+    let g_tc = compile_module_graph("Main", &tc_mods, &BTreeMap::new(), &[], false).unwrap();
+    assert_eq!(g_tc.proof.goal_origin, "elaborated-statement");
+    kernel_replay(&g_tc.proof);
+}
+
+#[test]
+fn wen8_ideal_omission_b0_automation_and_open_locus() {
+    use daoli_elab::bundle::compile_and_verify_detailed;
+    use daoli_elab::module_graph::compile_module_graph_detailed;
+    use std::collections::BTreeMap;
+
+    // 1. Zero `.{u,v}` subscripts + `境`/`凡`/`或`/`则`/`而`(Prop & Type)/`不` + unsplit `不透明`/`不通`/`而且` + `推`/`化`
+    let ideal_src = r#"
+序。
+构 Prod {X : Type u} {Y : Type v} : Type (max u v) 曰 fst : X、snd : Y。
+境 {A : Type u} {B : Type v} (不通 : A 则 命) (而且 : A 则 B 则 命) 曰 {
+  不透明 定 虚核 (a : A) : 命 曰 不 (不通 a)。
+  定 护核 (a : A) (b : B) : 命 曰 不 (不通 a) 而 而且 a b。
+  定 选对 (a : A) (b : B) : A 而 B 曰 ⟨a, b⟩。
+  律 自守 (a a' : A) (b : B) (h : 不 (不通 a) 而 (a = a' 而 而且 a b)) :
+    不 (不通 a) 而 而且 a' b 证 {
+    推;
+    立;
+    化;
+    化;
+  };
+  律 选反 (a : A) (b : B) :
+    Prod.fst (选对 a b) = a 则 Prod.snd (选对 a b) = b 证 {
+    入 _;
+    化;
+  };
+}
+"#;
+    let cp = compile_and_verify_detailed(ideal_src, None, false)
+        .expect("WEN8 ideal single-module should compile");
+    assert_eq!(cp.goal_origin, "daoli-goal");
+    assert!(cp.omission_report.safely_omitted_count > 0);
+    assert!(cp.omission_report.omitted_universe_params > 0);
+    assert!(cp.omission_report.scope_binders > 0);
+    assert!(cp.omission_report.needs_guidance.is_empty());
+    kernel_replay(&cp);
+
+    // 2. Multi-module graph with `境` + auto-universes + `凡`/`则`/`而`/`或`/`不` + `推`
+    let mut mods = BTreeMap::new();
+    mods.insert(
+        "Core".to_string(),
+        r#"
+序。
+境 (S : Type u) (P Q : S 则 命) 曰 {
+  定 合态 (x : S) : 命 曰 P x 而 Q x。
+  定 选态 (x : S) : 命 曰 P x 或 不 (Q x)。
+}
+"#
+        .to_string(),
+    );
+    mods.insert(
+        "Main".to_string(),
+        r#"
+引 Core;
+律 合推态 (S : Type u) (P Q : S 则 命) (x x' : S)
+  (h : 合态 S P Q x 而 x = x') : 合态 S P Q x' 证 {
+  推;
+};
+"#
+        .to_string(),
+    );
+    let gp = compile_module_graph_detailed("Main", &mods, &BTreeMap::new(), &[], false)
+        .expect("WEN8 multi-module graph should compile");
+    assert_eq!(gp.proof.goal_origin, "daoli-goal");
+    assert!(gp.proof.omission_report.safely_omitted_count > 0);
+    kernel_replay(&gp.proof);
+
+    // 3. `E-OPEN-LOCUS` on unresolved hole (`缺` / `如` / `_`)
+    let (err_hole, rep_hole) = compile_and_verify_detailed(
+        "序。\n律 缺证 (P Q : 命) : P 则 Q 证 { 入 hp; 确 缺 };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert!(err_hole.detail().contains("E-OPEN-LOCUS"));
+    let rep_hole = rep_hole.expect("E-OPEN-LOCUS should carry OmissionReport");
+    assert!(!rep_hole.needs_guidance.is_empty());
+    assert_eq!(rep_hole.needs_guidance[0].code, "E-OPEN-LOCUS");
+
+    // 4. Bare `当` forbidden (`FW2-DANG-LEAK`) & explicit `.{v}` rejects unbound `u`
+    let (err_dang, _) =
+        compile_and_verify_detailed("序。\n律 禁当 (P : 命) : 当 证 { 自反 };", None, false)
+            .unwrap_err();
+    assert_eq!(err_dang.code(), "E-ELAB-SYNTAX");
+    assert!(err_dang.detail().contains("FW2-DANG-LEAK"));
+
+    let (err_explicit_u, _) = compile_and_verify_detailed(
+        "序。\n律 显宇.{v} (A : Type u) : A = A 证 { 自反 };",
+        None,
+        false,
+    )
+    .unwrap_err();
+    assert_eq!(err_explicit_u.code(), "E-ELAB-UNKNOWN-IDENT");
 }

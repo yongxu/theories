@@ -532,8 +532,12 @@ pub fn tokenize(src: &str) -> Result<Vec<Token>, ElabError> {
                     if !is_han(c) {
                         break;
                     }
-                    // Stop before single-char CJK operators if we already accumulated chars.
-                    if i > start && matches!(c, '即' | '且' | '或' | '非' | '则') {
+                    // Stop before single-char CJK operators if we already accumulated chars
+                    // (except preserving atomic compound identifiers like `而且`).
+                    if i > start
+                        && matches!(c, '即' | '且' | '或' | '非' | '则')
+                        && !(c == '且' && &src[start..i] == "而")
+                    {
                         break;
                     }
                     i += c.len_utf8();
@@ -585,6 +589,7 @@ pub struct Parser {
     pos: usize,
     depth: usize,
     next_auto_id: u32,
+    stop_at_then: u32,
 }
 
 impl Parser {
@@ -594,6 +599,7 @@ impl Parser {
             pos: 0,
             depth: 0,
             next_auto_id: 1,
+            stop_at_then: 0,
         }
     }
 
@@ -720,7 +726,9 @@ impl Parser {
 
     fn is_ident_not_kw_op(kind: &TokKind) -> bool {
         match kind {
-            TokKind::Ident(s) => s != "为" && s != "至",
+            TokKind::Ident(s) => {
+                !matches!(s.as_str(), "为" | "至" | "而" | "不" | "缺" | "如")
+            }
             TokKind::Quoted(_) | TokKind::Sym(Sym::Underscore) => true,
             _ => false,
         }
@@ -739,11 +747,17 @@ impl Parser {
     }
 
     fn looks_like_domain_decl_at(&self, idx: usize) -> bool {
-        if !matches!(self.toks.get(idx).map(|t| &t.kind), Some(TokKind::Ident(s)) if s == "域") {
-            return false;
-        }
+        let kw = match self.toks.get(idx).map(|t| &t.kind) {
+            Some(TokKind::Ident(s)) if s == "域" || s == "境" => s.as_str(),
+            _ => return false,
+        };
+        let at_decl_start = idx == 0
+            || matches!(
+                self.toks.get(idx - 1).map(|t| &t.kind),
+                Some(TokKind::Sym(Sym::Period | Sym::Semi))
+            );
         match self.toks.get(idx + 1).map(|t| &t.kind) {
-            Some(k) if Self::is_ident_not_kw_op(k) => true,
+            Some(k) if Self::is_ident_not_kw_op(k) => kw == "域" || at_decl_start,
             Some(TokKind::Sym(Sym::DotLBrace)) => true,
             Some(TokKind::Sym(Sym::LParen)) => self.looks_like_binder_at(idx + 1, false),
             Some(TokKind::Sym(Sym::LBrace)) => self.looks_like_binder_at(idx + 1, true),
@@ -850,7 +864,7 @@ impl Parser {
         if self.eat_kw(Kw::Instance) {
             return self.parse_instance();
         }
-        if self.eat_id("域") {
+        if self.eat_id("域") || self.eat_id("境") {
             return self.parse_domain();
         }
         if self.eat_kw(Kw::EndDomain) {
@@ -1571,7 +1585,11 @@ impl Parser {
                     return matches!(
                         self.toks.get(self.pos + idx + 1).map(|t| &t.kind),
                         Some(TokKind::Sym(Sym::Arrow))
-                    );
+                    ) || (self.stop_at_then == 0
+                        && matches!(
+                            self.toks.get(self.pos + idx + 1).map(|t| &t.kind),
+                            Some(TokKind::Kw(Kw::Then))
+                        ));
                 }
             }
             idx += 1;
@@ -1695,10 +1713,16 @@ impl Parser {
 
         if self.eat_kw(Kw::If) {
             // `若 P1, P2 则 C` -> `P1 -> P2 -> C`
-            let mut prems = vec![self.parse_expr()?];
-            while self.eat_sym(Sym::Comma) || self.eat_sym(Sym::And) {
-                prems.push(self.parse_expr()?);
-            }
+            self.stop_at_then += 1;
+            let prems_res = (|| -> Result<Vec<SExpr>, ElabError> {
+                let mut prems = vec![self.parse_expr()?];
+                while self.eat_sym(Sym::Comma) || self.eat_sym(Sym::And) || self.eat_id("而") {
+                    prems.push(self.parse_expr()?);
+                }
+                Ok(prems)
+            })();
+            self.stop_at_then -= 1;
+            let prems = prems_res?;
             if !self.eat_kw(Kw::Then) {
                 return self.err("expected '则' after '若 ...'");
             }
@@ -1801,7 +1825,9 @@ impl Parser {
             } else {
                 None
             };
-            self.expect_sym(Sym::Arrow)?;
+            if !self.eat_sym(Sym::Arrow) && !(self.stop_at_then == 0 && self.eat_kw(Kw::Then)) {
+                return self.err("expected '->' or '则'");
+            }
             let mut cod = self.parse_expr()?;
             let last_idx = binders.len().saturating_sub(1);
             for (i, b) in binders.drain(..).enumerate().rev() {
@@ -1831,7 +1857,7 @@ impl Parser {
 
     fn parse_arrow(&mut self) -> Result<SExpr, ElabError> {
         let lhs = self.parse_or()?;
-        if self.eat_sym(Sym::Arrow) {
+        if self.eat_sym(Sym::Arrow) || (self.stop_at_then == 0 && self.eat_kw(Kw::Then)) {
             let rhs = self.parse_expr()?;
             Ok(SExpr::Pi {
                 binder: Box::new(SBinder {
@@ -1863,7 +1889,7 @@ impl Parser {
 
     fn parse_and(&mut self) -> Result<SExpr, ElabError> {
         let mut lhs = self.parse_eq()?;
-        while self.eat_sym(Sym::And) {
+        while self.eat_sym(Sym::And) || self.eat_id("而") {
             let rhs = self.parse_eq()?;
             lhs = SExpr::And(Box::new(lhs), Box::new(rhs));
         }
@@ -1884,7 +1910,7 @@ impl Parser {
     }
 
     fn parse_prefix(&mut self) -> Result<SExpr, ElabError> {
-        if self.eat_sym(Sym::Not) {
+        if self.eat_sym(Sym::Not) || self.eat_id("不") {
             let inner = self.parse_prefix()?;
             Ok(SExpr::Not(Box::new(inner)))
         } else {
@@ -1904,7 +1930,8 @@ impl Parser {
     fn can_start_atom(&self) -> bool {
         match self.peek() {
             TokKind::Ident(s) => {
-                s != "为" && s != "至" && !self.looks_like_domain_decl_at(self.pos)
+                !matches!(s.as_str(), "为" | "至" | "而" | "不")
+                    && !self.looks_like_domain_decl_at(self.pos)
             }
             TokKind::Kw(Kw::Inductive) => !self.looks_like_inductive_decl_at(self.pos),
             TokKind::Quoted(_)
@@ -1921,8 +1948,10 @@ impl Parser {
         }
         if self.eat_kw(Kw::Type) {
             let lvl = if matches!(self.peek(), TokKind::Num(_) | TokKind::Sym(Sym::LParen))
-                || (matches!(self.peek(), TokKind::Ident(s) if s != "为" && s != "至")
-                    && !self.looks_like_domain_decl_at(self.pos))
+                || (matches!(
+                    self.peek(),
+                    TokKind::Ident(s) if !matches!(s.as_str(), "为" | "至" | "而" | "不" | "缺" | "如")
+                ) && !self.looks_like_domain_decl_at(self.pos))
             {
                 self.parse_level_atom()?
             } else {
@@ -1953,6 +1982,12 @@ impl Parser {
         if self.eat_kw(Kw::Hole) {
             return Ok(SExpr::Hole(Some(String::from("待证"))));
         }
+        if self.eat_id("缺") {
+            return Ok(SExpr::Hole(Some(String::from("缺"))));
+        }
+        if self.eat_id("如") {
+            return Ok(SExpr::Hole(Some(String::from("如"))));
+        }
         if self.eat_kw(Kw::Contradict) {
             return Ok(SExpr::Ident {
                 name: String::from("反"),
@@ -1970,14 +2005,20 @@ impl Parser {
             });
         }
         if self.eat_sym(Sym::LParen) {
-            let e = self.parse_expr()?;
-            if self.eat_type_sep() {
-                let ty = self.parse_expr()?;
+            let saved_stop = self.stop_at_then;
+            self.stop_at_then = 0;
+            let res = (|| -> Result<SExpr, ElabError> {
+                let e = self.parse_expr()?;
+                if self.eat_type_sep() {
+                    let ty = self.parse_expr()?;
+                    self.expect_sym(Sym::RParen)?;
+                    return Ok(SExpr::Asc(Box::new(e), Box::new(ty)));
+                }
                 self.expect_sym(Sym::RParen)?;
-                return Ok(SExpr::Asc(Box::new(e), Box::new(ty)));
-            }
-            self.expect_sym(Sym::RParen)?;
-            return Ok(e);
+                Ok(e)
+            })();
+            self.stop_at_then = saved_stop;
+            return res;
         }
         if self.eat_sym(Sym::LAngle) {
             let mut items = Vec::new();
@@ -2339,6 +2380,18 @@ impl Parser {
                 Some(self.parse_expr()?)
             };
             return Ok(STactic::Contradict(arg));
+        }
+        if self.eat_sym(Sym::Underscore) {
+            return Ok(STactic::Exact(SExpr::Hole(None)));
+        }
+        if self.eat_kw(Kw::Hole) {
+            return Ok(STactic::Exact(SExpr::Hole(Some(String::from("待证")))));
+        }
+        if self.eat_id("缺") {
+            return Ok(STactic::Exact(SExpr::Hole(Some(String::from("缺")))));
+        }
+        if self.eat_id("如") {
+            return Ok(STactic::Exact(SExpr::Hole(Some(String::from("如")))));
         }
         self.err(format!("expected tactic, found {:?}", self.peek()))
     }

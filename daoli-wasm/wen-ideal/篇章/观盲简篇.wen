@@ -1,0 +1,78 @@
+引 素序;
+
+-- 观盲简篇（WEN8 Zero-Noise Showcase: Becoming.Kernel.Modal）
+-- 无显式宇宙下标、无重复导引；以 `境`/`凡`/`而`/`不`/`则` 与 `推`/`化` 表述模态封闭与评价独立边界。
+
+境 {S : Type u} (R : S 则 S 则 命) 曰 {
+  定 Box (P : S 则 命) (x : S) : 命 曰
+    凡 (y : S), R x y 则 P y。
+
+  定 Closed (P : S 则 命) : 命 曰
+    凡 (x : S), P x 则 Box R P x。
+
+  律 closed_iff_respects (P : S 则 命) :
+      Closed R P ↔ (凡 (x y : S), R x y 则 P x 则 P y) 证 {
+    立;
+    入 hc x y r px;
+    确 hc x px y r;
+    入 hr x px y r;
+    确 hr x y r px;
+  };
+
+  律 closed_cannot_entail (P Q : S 则 命) (w0 w1 : S)
+      (hr : R w0 w1) (hp0 : P w0) (hp1 : P w1) (hq0 : Q w0) (hnq1 : 不 (Q w1)) :
+      不 ((凡 (x : S), P x 则 Closed R Q) 而 Closed R P) 证 {
+    入 h;
+    确 hnq1 (fstP h w0 hp0 w0 hq0 w1 hr);
+  };
+
+  律 agree_refutes_closed_cert (P Q : S 则 命) (w0 w1 : S)
+      (hr : R w0 w1) (hp0 : P w0) (hnq1 : 不 (Q w1))
+      (hp : Closed R P) (hsound : 凡 (x : S), P x 则 Q x) : False 证 {
+    确 hnq1 (hsound w1 (hp w0 hp0 w1 hr));
+  };
+}
+
+境 {S : Type u} {A : Type v} (q : S 则 A) 曰 {
+  律 exactSummary_iff_closed_fibers (P : S 则 命) :
+      (Closed (函 (x y : S) => q x = q y) P) ↔
+      (凡 (x y : S), q x = q y 则 (P x ↔ P y)) 证 {
+    立;
+    入 hc x y hxy;
+    立;
+    入 px;
+    确 hc x px y hxy;
+    入 py;
+    确 hc y py x (eq_symm hxy);
+    入 he x px y hxy;
+    确 fstP (he x y hxy) px;
+  };
+}
+
+境 {D : Type u} {V : Type v} 曰 {
+  定 ParamIndep (l : D 则 V 则 命) (target : D 则 命) : 命 曰
+    凡 (d : D) (v : V), l d v 则 target d。
+
+  律 paramIndep_witness_split (l : D 则 V 则 命) (g : D 则 V 则 命)
+      (d : D) (v1 v2 : V) (h1 : l d v1) (h2 : l d v2)
+      (hg1 : g d v1) (hg2 : 不 (g d v2)) :
+      不 (凡 (x : D), (Exists (函 (v : V) => l x v)) 则 凡 (v : V), l x v 则 g x v) 证 {
+    入 h;
+    确 hg2 (h d ⟨v1, h1⟩ v2 h2);
+  };
+}
+
+律 Modal_ideal_all {S : Type u} {A : Type v} {D : Type u} {V : Type v}
+    (R : S 则 S 则 命) (q : S 则 A) (P : S 则 命) (l : D 则 V 则 命) (g : D 则 V 则 命)
+    (d : D) (v1 v2 : V) :
+    (Closed R P ↔ (凡 (x y : S), R x y 则 P x 则 P y))
+    而 ((Closed (函 (x y : S) => q x = q y) P ↔ (凡 (x y : S), q x = q y 则 (P x ↔ P y)))
+    而 (l d v1 则 l d v2 则 g d v1 则 不 (g d v2) 则
+        不 (凡 (x : D), (Exists (函 (v : V) => l x v)) 则 凡 (v : V), l x v 则 g x v))) 证 {
+  立;
+  确 closed_iff_respects R P;
+  立;
+  确 exactSummary_iff_closed_fibers q P;
+  入 h1 h2 hg1 hg2;
+  确 paramIndep_witness_split l g d v1 v2 h1 h2 hg1 hg2;
+};

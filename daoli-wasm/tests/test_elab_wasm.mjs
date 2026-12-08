@@ -749,7 +749,7 @@ for (const c of outsideCases) {
   const g = invokeJson(elabInst, 1, { entry: 'D', modules: diamond, export_lean4: true });
   replay('m53_import_diamond', g);
   assert.equal(g.order[g.order.length - 1], 'D');
-  assert.equal(g.goal_origin, 'elaborated-statement');
+  assert.equal(g.goal_origin, 'daoli-goal');
   const rawDcert = invokeRaw(elabInst, 2, Buffer.from(JSON.stringify({ entry: 'D', modules: diamond })));
   assert.deepEqual([...rawDcert.subarray(0, 6)], [...Buffer.from('DCERT\x01', 'latin1')]);
 
