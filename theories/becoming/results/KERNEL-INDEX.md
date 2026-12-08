@@ -24,7 +24,7 @@
 
 | Module | Logical Layer | Importers (`Core + Ext`) | Theorems / Decls | LOC | Source |
 |---|---|---:|---:|---:|---|
-| `Becoming.Kernel.Modal` | `mother_kernel` | `315` (`27+288`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
+| `Becoming.Kernel.Modal` | `mother_kernel` | `316` (`27+289`) | `75` / `98` | `871` | [Modal.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean) |
 | `Becoming.FinitePrefixFirewall` | `mother_kernel` | `151` (`4+147`) | `6` / `6` | `105` | [FinitePrefixFirewall.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean) |
 | `Becoming.EvaluativeIndependence` | `mother_kernel` | `134` (`5+129`) | `93` / `166` | `1,551` | [EvaluativeIndependence.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean) |
 | `Becoming.Viability` | `mother_kernel` | `108` (`11+97`) | `49` / `64` | `695` | [Viability.lean](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Viability.lean) |
