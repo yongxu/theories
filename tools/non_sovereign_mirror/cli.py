@@ -43,7 +43,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="all",
         help="Scenario ID or 'all' (default: all).",
     )
-    p_demo.add_argument("--mode", choices=VALID_MODES, default="compact")
+    p_demo.add_argument(
+        "--mode",
+        choices=VALID_MODES,
+        default="compact",
+        help="compact (1-line 澄明 / 6-line card) or deep (full ledger + opt-in WenLi Chinese inspection).",
+    )
     p_demo.add_argument(
         "--card",
         action="store_true",
@@ -65,7 +70,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Optional JSON file (or '-' for stdin) with {prompt, draft_response, context, observations}.",
     )
-    p_reflect.add_argument("--mode", choices=VALID_MODES, default="compact")
+    p_reflect.add_argument(
+        "--mode",
+        choices=VALID_MODES,
+        default="compact",
+        help="compact (default low-friction card) or deep (full ledger + opt-in lazy WenLi Chinese kernel inspection; 表里不一=盲/缺, 表里如一=闭/略/定).",
+    )
     p_reflect.add_argument("--provider", choices=VALID_PROVIDERS, default="offline")
     p_reflect.add_argument("--model", default=None)
     p_reflect.add_argument("--log", default=None, help="Opt-in local JSONL audit log path.")
@@ -118,7 +128,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     # chat
     p_chat = sub.add_parser("chat", help="Interactive local mirror loop.")
-    p_chat.add_argument("--mode", choices=VALID_MODES, default="compact")
+    p_chat.add_argument(
+        "--mode",
+        choices=VALID_MODES,
+        default="compact",
+        help="compact or deep (enables opt-in WenLi Chinese inspection with stdlib fallback).",
+    )
     p_chat.add_argument("--provider", choices=VALID_PROVIDERS, default="offline")
     p_chat.add_argument("--model", default=None)
     p_chat.add_argument("--log", default=None, help="Opt-in local JSONL audit log path.")
