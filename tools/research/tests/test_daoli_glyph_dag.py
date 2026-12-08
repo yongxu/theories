@@ -819,11 +819,19 @@ class DaoliGlyphDagTests(unittest.TestCase):
         errs_anc, _, _ = dgd.verify_data(bad_anc, dgd.ROOT, decl_map)
         self.assertTrue(any("NonExistentRelator999" in e for e in errs_anc), errs_anc)
 
-        # 7. Legacy Tier A (虚 / pure_grammar in three_tier_boundary_law
+        # 7. Legacy Tier A (虚 / pure_grammar anywhere inside three_tier_boundary_law
         bad_ttbl = copy.deepcopy(data)
         bad_ttbl["three_tier_boundary_law"]["dependency_rule"] = "Tier A (虚 / Zero-Dynamics Pure-Logic) -> Tier B0"
         errs_ttbl, _, _ = dgd.verify_data(bad_ttbl, dgd.ROOT, decl_map)
         self.assertTrue(any("three_tier_boundary_law.dependency_rule" in e for e in errs_ttbl), errs_ttbl)
+
+        bad_ttbl_crit = copy.deepcopy(data)
+        bad_ttbl_crit["three_tier_boundary_law"]["tier_a_structural_operators"]["criterion"] += " (Tier A (虚)"
+        errs_ttbl_crit, _, _ = dgd.verify_data(bad_ttbl_crit, dgd.ROOT, decl_map)
+        self.assertTrue(
+            any("three_tier_boundary_law.tier_a_structural_operators.criterion" in e for e in errs_ttbl_crit),
+            errs_ttbl_crit,
+        )
 
     def test_dump_semantic_smoke(self):
         data = json.loads(dgd.DATA_PATH.read_text(encoding="utf-8"))

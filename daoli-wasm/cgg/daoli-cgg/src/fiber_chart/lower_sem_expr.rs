@@ -1099,6 +1099,9 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
         }
         rule_ids::MOD_PRED => {
             if left.label == "若" {
+                if !right.extra_meta.iter().any(|(k, _)| k == "cond_prefix") {
+                    right.extra_meta.push((String::from("cond_prefix"), Value::from("若")));
+                }
                 return right;
             }
             if let Some(s) = right.stratum.join_isolated(left.stratum) {
@@ -1125,6 +1128,8 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
             } else if left.label == "乃" {
                 right.extra_meta.push((String::from("connective"), Value::from("乃")));
                 right.extra_meta.push((String::from("assess_particle"), Value::from("乃")));
+            } else if left.label == "以" && right.operator_kind == "DEF_EQ" {
+                right.extra_meta.push((String::from("means_marker"), Value::from("以")));
             }
             let is_pp_rel = left.operator_kind == "REL"
                 && left.args.len() == 2
@@ -1132,6 +1137,33 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                     left.args[0].label.as_str(),
                     "于" | "在" | "在@境" | "以" | "从" | "由" | "自" | "缘" | "至"
                 );
+            let right_copula = right
+                .extra_meta
+                .iter()
+                .rev()
+                .find(|(k, _)| k == "copula")
+                .and_then(|(_, v)| v.as_str())
+                .map(String::from);
+            if is_pp_rel && right_copula.is_some() && right.operator_kind != "DEF_EQ" {
+                let cop_lbl = right_copula.unwrap_or_else(|| String::from("为"));
+                let prep_lbl = left.args[0].label.clone();
+                let lhs = left.args[1].clone();
+                let mut node = make_binary_node(
+                    "DEF_EQ",
+                    "WitnessTag",
+                    &cop_lbl,
+                    CombinatorSymbol::K4ContextEq,
+                    lhs,
+                    right,
+                );
+                node.extra_meta.push((String::from("copula"), Value::from(cop_lbl.as_str())));
+                if prep_lbl == "以" {
+                    node.extra_meta.push((String::from("means_marker"), Value::from("以")));
+                } else {
+                    node.extra_meta.push((String::from("pre_relator"), Value::from(prep_lbl.as_str())));
+                }
+                return node;
+            }
             if is_pp_rel
                 && right.operator_kind == "IMPLIES"
                 && right.label == "推"
@@ -1139,8 +1171,25 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                 && right.args[0].label == "premise"
             {
                 right.args[0] = left;
+            } else if is_pp_rel && right.operator_kind == "FW2_OFFER" {
+                let prep_lbl = left.args[0].label.as_str();
+                let role_name = match prep_lbl {
+                    "于" | "在" | "在@境" => "domain",
+                    "以" => "means",
+                    "从" | "由" | "自" | "缘" => "src",
+                    "至" => "dst",
+                    _ => "domain",
+                };
+                let arg = left.args[1].clone();
+                if !right.roles.iter().any(|(k, _)| k == role_name) {
+                    right.roles.push((String::from(role_name), arg));
+                }
+                right.extra_meta.push((String::from("pre_relator"), Value::from(prep_lbl)));
             } else if is_pp_rel
-                && !matches!(right.operator_kind.as_str(), "NOT" | "COMPARE" | "IMPLIES")
+                && !matches!(
+                    right.operator_kind.as_str(),
+                    "NOT" | "COMPARE" | "IMPLIES" | "IFF" | "DEF_EQ" | "AND" | "OR" | "QUOTIENT"
+                )
             {
                 let prep_lbl = left.args[0].label.as_str();
                 let role_name = match prep_lbl {
@@ -1155,9 +1204,10 @@ fn combine_sem_nodes(rule_id: u16, mut left: SemNode, mut right: SemNode) -> Sem
                     right.roles.push((String::from(role_name), arg.clone()));
                 }
                 right.args.insert(0, arg);
-            } else if right.operator_kind != "NOT"
-                && right.operator_kind != "COMPARE"
-                && right.operator_kind != "IMPLIES"
+            } else if !matches!(
+                right.operator_kind.as_str(),
+                "NOT" | "COMPARE" | "IMPLIES" | "IFF" | "DEF_EQ" | "FW2_OFFER" | "AND" | "OR" | "QUOTIENT"
+            )
                 && !left.is_fw1_monitor
                 && !left.is_eternal_claim
                 && left.stratum != Stratum::S3
@@ -1465,11 +1515,10 @@ fn walk_fw(node: &SemNode, is_neg: bool, errs: &mut Vec<Diagnostic>, meta_denial
         }
         "IFF" | "DEF_EQ" => {
             if node.args.len() >= 2 {
-                let lhs = &node.args[0];
-                let rhs = &node.args[1];
-                let dyn_offer = (is_dyn_node(lhs) && is_offer_node(rhs))
-                    || (is_dyn_node(rhs) && is_offer_node(lhs));
-                if dyn_offer && lhs.label != "生" {
+                let has_dyn = node.args.iter().any(is_dyn_node);
+                let has_offer = node.args.iter().any(is_offer_node);
+                let all_sheng = node.args[0].label == "生" && node.args.len() == 2;
+                if has_dyn && has_offer && !all_sheng {
                     if !is_neg {
                         push_diag(
                             errs,
@@ -1483,6 +1532,8 @@ fn walk_fw(node: &SemNode, is_neg: bool, errs: &mut Vec<Diagnostic>, meta_denial
                         *meta_denial = true;
                     }
                 }
+                let lhs = &node.args[0];
+                let rhs = &node.args[1];
                 if !is_neg
                     && ((contains_fw1_monitor(lhs) && contains_eternal_claim(rhs))
                         || (contains_fw1_monitor(rhs) && contains_eternal_claim(lhs)))

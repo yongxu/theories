@@ -6,7 +6,7 @@
 
 > **Scope / 定位声明**：本页由 [`tools/research/daoli_glyph_dag.py`](../../../tools/research/daoli_glyph_dag.py) 根据权威数据源 [`results/data/daoli-glyph-dag.json`](../results/data/daoli-glyph-dag.json)（`schema_version: 3.1.0`）自动生成（请勿手改）。它在 **L1 极简汉字密文层** 与 **L3 Lean 4 形式化内核** 之间建立无环依赖拓扑：`30` 个 Tier-0 核心极核 → `239` 个递归衍生字 = **`269` 形式字**（配 `162` 非领域词汇基底 = v2.5 `53` 基核 + v2.6 `109` 零碰撞正交扩展，含 `5` 隔离 `FW2` 模态与 `1` 依然未知 `如` = **`431` 闭集**），配套 **`16`** 个显式定型的域无关结构算子、**`17`** 跨 FW2 双面字护栏、**三层边界律**（`Tier A 域无关结构算子 / Tier B 动 化反成坏体用立 / Tier C 20 纯域根`）、**`8`** 领域劫持别名表与 **`8`** 常用词回归基底、以及 **`57` A 级 + `2` B 级古典归约方程**，并通过 [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) 提供完整 `12/12` Rosetta 槽位的原生 `字 × 数学` Lean 4 脊梁（`41` 条 `0`-axiom + `10` 条操作算核 + `10` 条构造综合 = `61` 条，配 `1:1` ASCII 镜像与 `52` 个 `@[app_unexpander]`），向 [`DAOLI-WISDOM-LEXICON.zh.md`](DAOLI-WISDOM-LEXICON.zh.md) 延展出 **`203` 个古典智慧正交字坐标**（`Δ|ROOTS|=0`），全面映射 [`CANONICAL-MAP.md`](../topics/CANONICAL-MAP.md) 的 **`12` 大理论支柱**与 **`88` 条跨层标志性定理**，同时严守 **不推一 · 验**（`PremiseRecognition`）与 **不推二 · 独**（`EvaluativeIndependence`，规范立向 `向〔生〕` 刻意零动力学锚点）。**校验边界**：Checks 1–24 与 26 为结构、词表闭集、DAG 无环性、防火墙隔离、结构算子定型与 Lean 声明标识符存在性校验，不单独声称释义语义等价已证；Check 25 另行统计逐字语义核审台账（`verified_against_lean=64` · `name_checked_only=202` · `normative_zero_anchor=3`）。
 
-## 一、25 重结构、词表与声明名校验 Scorecard（Checks 1–24 仅核结构/词表/DAG/声明名；Check 25 为语义核审台账）
+## 一、26 重结构、词表与声明名校验 Scorecard（Checks 1–24 与 26 仅核结构/词表/DAG/结构算子/声明名；Check 25 为语义核审台账）
 
 | 校验项目 | 实测指标 | 约束要求 | 状态 |
 | :--- | :--- | :--- | :---: |

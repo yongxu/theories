@@ -1347,7 +1347,7 @@ class TestStructuralRelatorsPythonRoundtripAndLexicon(unittest.TestCase):
 
     def test_carrier_possessive_clause_end_and_er_roundtrip(self) -> None:
         cases = (
-            ("彼以为其值高于二分之一。", "以为其值>二分之一"),
+            ("彼以为其值高于二分之一。", "彼以为其值>二分之一"),
             ("断其源，失退路。", "断其源，失退路"),
             ("吾心稳。", "吾心稳"),
             ("止戈为武。", "止戈为武"),
@@ -1429,6 +1429,48 @@ class TestStructuralRelatorsPythonRoundtripAndLexicon(unittest.TestCase):
         bare_dw = compile_chinese_sentence("当为。")
         self.assertFalse(bare_dw.ok)
         self.assertIn("E-FW2-DUAL-BARE", {d.code for d in bare_dw.diagnostics})
+
+    def test_gate2_roundtrip_repairs(self) -> None:
+        ok_cases = (
+            ("若以表为底。", "若以表为底"),
+            ("以律为@愿。", "以律为@愿"),
+            ("若以律为@愿。", "若以律为@愿"),
+            ("其表在@境此。", "其表在@境此"),
+            ("故以表概全。", "故以表概全"),
+            ("乃以表概全。", "乃以表概全"),
+            ("虽以表概全。", "虽以表概全"),
+            ("故以表概全，自盲也。", "故以表概全，自盲也"),
+            ("以表概全而自盲焉。", "以表概全而自盲焉"),
+            ("源于此而至于极。", "源于此而至于极"),
+            ("行从道至极。", "行从道至极"),
+            ("其道之动也。", "其道之动也"),
+            ("彼观其道之动矣。", "彼观其道之动矣"),
+            ("甲虽小，然不盲。", "甲虽小，然不盲"),
+            ("其表未明也。", "其表未明也"),
+            ("以理观之，而其表未明也。", "以理观之，而其表未明也"),
+            ("鲲以羽游于溟矣。", "鲲以羽游于溟矣"),
+            ("彼不以为真。", "彼不以为真"),
+            ("彼非不以为不真。", "彼非不以为不真"),
+            ("彼不以为其流小于三。", "彼不以为其流<三"),
+            ("道可道，非常道。", "道可道，非常道"),
+        )
+        for sent, expected_zh in ok_cases:
+            with self.subTest(sentence=sent):
+                res = compile_chinese_sentence(sent)
+                self.assertTrue(res.ok, res.diagnostics)
+                self.assertIsNotNone(res.expr)
+                self.assertEqual(res.natural_zh, expected_zh)
+
+        for smuggle_sent, expected_zh in (
+            ("以律为愿。", "以律为愿"),
+            ("若以律为愿。", "若以律为愿"),
+        ):
+            with self.subTest(smuggle_sentence=smuggle_sent):
+                res = compile_chinese_sentence(smuggle_sent)
+                self.assertFalse(res.ok)
+                self.assertIn("E-FW2-SMUGGLE", {d.code for d in res.diagnostics})
+                if res.expr is not None:
+                    self.assertEqual(res.natural_zh, expected_zh)
 
 
 if __name__ == "__main__":
