@@ -284,7 +284,8 @@
         "RenewalBridge",
         "AttentionCommonsFraming",
         "LivingMindMap",
-        "DiscreteCausalSpacetime"
+        "DiscreteCausalSpacetime",
+        "ExchangeLawRepresentation"
       ],
       "mathlib": true,
       "axiom_policy": "zero-axiom-core-plus-standard-mathlib-bridges",
@@ -371,7 +372,8 @@
         "RenewalBridge",
         "AttentionCommonsFraming",
         "LivingMindMap",
-        "DiscreteCausalSpacetime"
+        "DiscreteCausalSpacetime",
+        "ExchangeLawRepresentation"
       ],
       "compat_alias_modules": []
     }

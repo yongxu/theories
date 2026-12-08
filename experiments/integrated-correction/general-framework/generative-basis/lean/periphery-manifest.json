@@ -1934,6 +1934,20 @@
       "receipt": "approx-hsmi-finite-capacity/approx-hsmi-finite-capacity-verification.json",
       "checker": "approx-hsmi-finite-capacity/check_approx_hsmi_finite_capacity.py",
       "tamper_test": "approx-hsmi-finite-capacity/test_approx_hsmi_finite_capacity_tampers.py"
+    },
+    {
+      "module": "ExchangeLawRepresentation",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-exchange-law-representation-six-obstruction-walls-relational-unfolding-dyadic-scale-and-grammar-lifting-boundary",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "exchange-law-representation/ExchangeLawRepresentation.lean",
+      "receipt": "exchange-law-representation/exchange-law-representation-verification.json",
+      "checker": "exchange-law-representation/check_exchange_law_representation.py",
+      "tamper_test": "exchange-law-representation/test_exchange_law_representation_tampers.py"
     }
   ]
 }

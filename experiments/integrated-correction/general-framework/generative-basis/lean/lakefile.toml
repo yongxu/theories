@@ -774,3 +774,8 @@ roots = ["LorentzianSpacetimeGravity"]
 name = "ApproxHSMIAndFiniteCapacityQNEC"
 srcDir = "approx-hsmi-finite-capacity"
 roots = ["ApproxHSMIAndFiniteCapacityQNEC"]
+
+[[lean_lib]]
+name = "ExchangeLawRepresentation"
+srcDir = "exchange-law-representation"
+roots = ["ExchangeLawRepresentation"]
