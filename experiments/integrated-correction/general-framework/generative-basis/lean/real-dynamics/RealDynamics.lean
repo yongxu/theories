@@ -3,6 +3,7 @@ import RegimeReals
 import MovingFeatureCone
 import RealDynamics.OperationalDichotomy
 import RealDynamics.FrobeniusResidual
+import RealDynamics.ContinuousLyapunovLaSalle
 
 /-!
 # Real-Valued Viability, Operational Residual Dichotomy & Matrix Frobenius Dynamics (`RealDynamics`)
@@ -20,6 +21,10 @@ residual geometry of `ContinualWeightFlow`:
 - `RealDynamics.FrobeniusResidual`: explicit `Fin d → ℝ` Euclidean inner-product geometry
   (`eucDot`, `eucSqNorm`, `eucNorm`), Frobenius norms (`frobNorm`), flattened weight stacks,
   and nonlinear `1`-Lipschitz residual pass-through bounds.
+- `RealDynamics.ContinuousLyapunovLaSalle`: continuous-time semiflows, LaSalle invariance
+  principle (`lasalle_omega_limit_invariant_const_level`), Yoshizawa converse Lyapunov theorem
+  for exponential stability (`converseLyap_exponential_stability`), and noncompact escape wall
+  (`lasalle_noncompact_escape_wall`).
 
 What is not proved here (Rule 2): empirical identification of Lipschitz constants, inertia
 rates, or noise variances on concrete neural networks or physical regimes; non-convex SGD

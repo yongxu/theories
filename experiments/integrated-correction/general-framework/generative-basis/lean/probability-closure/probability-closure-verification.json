@@ -7,12 +7,13 @@
   "python_optimize": true,
   "tampers_checked": true,
   "tamper_count": 9,
-  "utc": "20261208T033051.189597Z",
+  "utc": "20261208T151152.921642Z",
   "source_paths": {
     "ProbabilityClosure.CausalCore": "probability-closure/ProbabilityClosure/CausalCore.lean",
     "ProbabilityClosure.SequentialDetection": "probability-closure/ProbabilityClosure/SequentialDetection.lean",
     "ProbabilityClosure.DriftCoupling": "probability-closure/ProbabilityClosure/DriftCoupling.lean",
     "ProbabilityClosure.CausalSCM": "probability-closure/ProbabilityClosure/CausalSCM.lean",
+    "ProbabilityClosure.CausalDoCalculus": "probability-closure/ProbabilityClosure/CausalDoCalculus.lean",
     "ProbabilityClosure": "probability-closure/ProbabilityClosure.lean"
   },
   "source_sha256": {
@@ -20,15 +21,16 @@
     "ProbabilityClosure.SequentialDetection": "969b3cf7b06c820c17b64871fb6dc11d7e735d1030e11eab777a4b7049e7b3c1",
     "ProbabilityClosure.DriftCoupling": "be29a175e4901c10aa6e17f49fdcdc3f0b02b67f371d05fe0ba0656b57464010",
     "ProbabilityClosure.CausalSCM": "a70dc7635d6c04b070297564421494027cf711e74632f2acc2e50c031a4e1803",
-    "ProbabilityClosure": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55"
+    "ProbabilityClosure.CausalDoCalculus": "713538d917384c0a8bee5480dca5ba862e27fe44d88a4917230a9cfc8d35c875",
+    "ProbabilityClosure": "002b72a841e0b6deb7fe511b44b7b696b09030e60fcdcca77ab2bcd6da40f188"
   },
   "summary": {
-    "module_count": 5,
+    "module_count": 6,
     "l1_zero_axiom_theorems": 15,
-    "l2_mathlib_theorems": 66,
-    "total_authored_theorems": 81,
-    "total_authored_defs_and_types": 97,
-    "total_env_constants": 299
+    "l2_mathlib_theorems": 129,
+    "total_authored_theorems": 144,
+    "total_authored_defs_and_types": 158,
+    "total_env_constants": 581
   },
   "modules": {
     "ProbabilityClosure.CausalCore": {
@@ -474,19 +476,359 @@
         ]
       }
     },
+    "ProbabilityClosure.CausalDoCalculus": {
+      "layer": "L2-mathlib-std3",
+      "source_path": "probability-closure/ProbabilityClosure/CausalDoCalculus.lean",
+      "source_sha256": "713538d917384c0a8bee5480dca5ba862e27fe44d88a4917230a9cfc8d35c875",
+      "direct_imports": [
+        "Becoming.CausalAbstraction",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "ObservationalChannels.ObservationalFidelity",
+        "ProbabilityClosure.CausalCore",
+        "ProbabilityClosure.CausalSCM"
+      ],
+      "transitive_import_count": 5602,
+      "authored_theorem_count": 63,
+      "authored_def_count": 61,
+      "compiler_helper_count": 158,
+      "total_env_constants": 282,
+      "authored_axioms_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "authored_theorems": {
+        "ProbabilityClosure.CausalDoCalculus.FinDAGSCM.local_pa": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.A_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.B_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.U\u2081_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.U\u2082_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.base_sub": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.disj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.MoralPartition.union_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.TopoDAG.topo": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_bwd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_activeState_anc_fwd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_activeState_not_mem_C": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_activeState_subgraph": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_ancStep_fixpoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_ancStep_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_ancStep_subset": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_graph_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_iter_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_marginal_prod_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_min": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_anc_union": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_dSep_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_dSep_implies_moralSep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_dSep_mono_right": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_dSep_subgraph": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_doDist_restrict_X": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_doKernel_local": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_eventProb_mono": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_eventProb_nonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_anc_marginal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_marginal_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_jointOfKer_restrict_dirac": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralComp_adj_closed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralComp_fixpoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralComp_subset": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralPartition_eventProb_sub_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralSep_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralSep_kernel_mod_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_moralStep_subset": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_mutilateIn_empty": [
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_pa_mem_anc": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_subset_anc": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_subset_anc_iter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.dag_subset_moralComp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule1_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule1_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule2_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule2_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule3_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.doCalc_rule3_sound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_bool_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_condProb_eq_of_eq_on": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_direct_do_weight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_direct_effect_breaks_formula_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_direct_obs_weight": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_do_prob": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_direct_witness_obs_prob": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_empty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_eq_of_eq_on": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_eventProb_total_partition": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_identifies_doDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProbabilityClosure.CausalDoCalculus.frontdoor_obs_eq_doEmpty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
     "ProbabilityClosure": {
       "layer": "root-umbrella",
       "source_path": "probability-closure/ProbabilityClosure.lean",
-      "source_sha256": "acda49e12aca91b75ad0f084f1f486264159d981bd7562761ebac8f66b4c2c55",
+      "source_sha256": "002b72a841e0b6deb7fe511b44b7b696b09030e60fcdcca77ab2bcd6da40f188",
       "direct_imports": [
         "Init",
         "Init",
         "ProbabilityClosure.CausalCore",
+        "ProbabilityClosure.CausalDoCalculus",
         "ProbabilityClosure.CausalSCM",
         "ProbabilityClosure.DriftCoupling",
         "ProbabilityClosure.SequentialDetection"
       ],
-      "transitive_import_count": 5623,
+      "transitive_import_count": 5624,
       "authored_theorem_count": 0,
       "authored_def_count": 0,
       "compiler_helper_count": 0,

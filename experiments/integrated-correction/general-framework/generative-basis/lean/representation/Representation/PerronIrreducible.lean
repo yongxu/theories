@@ -1,6 +1,7 @@
 import Representation.PerronPrimitive
 import Mathlib.LinearAlgebra.Matrix.Irreducible.Defs
 import Mathlib.NumberTheory.FrobeniusNumber
+import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 /-!
 # Peripheral eigenvalues from closed walks
@@ -19,9 +20,11 @@ its rate is its only peripheral eigenvalue.
 There is a surjective labelling of the vertices by residues modulo the period, and every
 positive entry advances the label by one.
 
-Outside this module are simplicity as a root of the characteristic polynomial, block
-form after a permutation, the general reducible case, and Gelfand's formula for a
-matrix without a positive eigenvector.
+We also prove that the Perron root of an irreducible nonnegative matrix is a simple root of
+its characteristic polynomial (`perron_charpoly_simple_root`), contrasted with the reducible
+`2 × 2` identity wall (`perron_reducible_double_root_wall`). Outside this module remain block
+form after a permutation, the general reducible case, and Gelfand's formula for a matrix
+without a positive eigenvector.
 -/
 
 namespace Becoming.Representation.PerronIrreducible
@@ -807,4 +810,69 @@ theorem golden_period (i : Fin 2) :
   have hp : G.IsPrimitive := primitive_iff_positive_power.mpr
     ⟨fun a b => (hg a b).le, 1, by decide, by simpa using hg⟩
   exact ⟨hp, period_one_of_diagonal hp.isIrreducible (hg i i) i, Perron.golden_rate⟩
+
+/-! ## Algebraic multiplicity one of the Perron root -/
+
+/-- For a finite nonempty irreducible nonnegative real matrix, the Perron root `rate (step M)`
+is a simple root of the characteristic polynomial (`rootMultiplicity = 1`), proved by identifying
+the maximal generalized eigenspace of `M` over `ℂ` with the 1-dimensional span of its positive
+Perron eigenvector. -/
+theorem perron_charpoly_simple_root (h : M.IsIrreducible) :
+    M.charpoly.rootMultiplicity ρ = 1 := by
+  obtain ⟨_, v, hv, he⟩ := irreducible_perron h
+  let vC : ι → ℂ := fun i => (v i : ℂ)
+  have hvC_ne : vC ≠ 0 := by
+    intro h0
+    let i₀ : ι := Classical.choice ‹Nonempty ι›
+    have h0i : vC i₀ = 0 := congrFun h0 i₀
+    exact (hv i₀).ne' (Complex.ofReal_eq_zero.mp h0i)
+  have hAeig : A *ᵥ vC = (ρ : ℂ) • vC := by
+    ext i
+    have hi := congrFun he i
+    simp only [vC, Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.smul_apply, smul_eq_mul]
+    exact_mod_cast hi
+  have hlin (m : ℕ) :
+      ((Matrix.toLin' A - (ρ : ℂ) • (1 : Module.End ℂ (ι → ℂ))) ^ m) =
+        Matrix.toLin' ((A - (ρ : ℂ) • 1) ^ m) := by
+    rw [Matrix.toLin'_pow, map_sub, map_smul, Matrix.toLin'_one, ← Module.End.one_eq_id]
+  have hmax : Module.End.maxGenEigenspace (Matrix.toLin' A) (ρ : ℂ) = Submodule.span ℂ {vC} := by
+    apply le_antisymm
+    · intro u hu
+      obtain ⟨m, hm⟩ := (Module.End.mem_maxGenEigenspace _ _ _).mp hu
+      rw [hlin m, Matrix.toLin'_apply] at hm
+      obtain ⟨c, rfl⟩ := irreducible_generalized h hv he m u hm
+      exact Submodule.smul_mem _ c (Submodule.subset_span (Set.mem_singleton vC))
+    · rw [Submodule.span_singleton_le_iff_mem]
+      refine (Module.End.mem_maxGenEigenspace _ _ _).mpr ⟨1, ?_⟩
+      rw [hlin 1, Matrix.toLin'_apply, pow_one, Matrix.sub_mulVec, Matrix.smul_mulVec,
+        Matrix.one_mulVec, hAeig, sub_self]
+  have hdim : Module.finrank ℂ (Module.End.maxGenEigenspace (Matrix.toLin' A) (ρ : ℂ)) = 1 := by
+    rw [hmax, finrank_span_singleton hvC_ne]
+  have hmap : A = M.map (algebraMap ℝ ℂ) := by
+    ext i j
+    rfl
+  rw [Polynomial.eq_rootMultiplicity_map (algebraMap ℝ ℂ).injective ρ,
+    ← Matrix.charpoly_map, ← hmap, ← Matrix.charpoly_toLin',
+    ← LinearMap.finrank_maxGenEigenspace_eq, Complex.coe_algebraMap]
+  exact hdim
+
+/-- Variant of `perron_charpoly_simple_root` taking any positive right eigenvector of `M`
+(whose eigenvalue is forced to equal `rate (step M) > 0`). -/
+theorem perron_charpoly_simple_root_of_eigen (h : M.IsIrreducible) {r : ℝ} {v : ι → ℝ}
+    (hv : ∀ i, 0 < v i) (he : M *ᵥ v = r • v) :
+    0 < r ∧ M.charpoly.rootMultiplicity r = 1 := by
+  have hr : r = ρ := (rate_eq_of_eigen h.nonneg hv he).symm
+  rw [hr]
+  exact ⟨(irreducible_perron h).1, perron_charpoly_simple_root h⟩
+
+/-- Reducibility wall for characteristic-polynomial simplicity: the reducible `2 × 2` identity
+matrix has Perron root `1` with algebraic multiplicity `2 ≠ 1`. -/
+theorem perron_reducible_double_root_wall :
+    (1 : Matrix (Fin 2) (Fin 2) ℝ).charpoly.rootMultiplicity 1 = 2 ∧
+      (1 : Matrix (Fin 2) (Fin 2) ℝ).charpoly.rootMultiplicity 1 ≠ 1 := by
+  have hcp : (1 : Matrix (Fin 2) (Fin 2) ℝ).charpoly.rootMultiplicity 1 = 2 := by
+    rw [Matrix.charpoly_one, Fintype.card_fin, ← Polynomial.C_1,
+      Polynomial.rootMultiplicity_X_sub_C_pow]
+  exact ⟨hcp, by omega⟩
+
 end Becoming.Representation.PerronIrreducible

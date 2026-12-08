@@ -17,8 +17,9 @@ SUBMODULES = [
     'ObservationalChannels.ObservationalFidelity',
     'ObservationalChannels.ClassicalL2',
     'ObservationalChannels.SureSafety',
+    'ObservationalChannels.BlackwellEquivalence',
 ]
-SCOPE = 'Consolidated Layer-2 observational channels, TV blindness floors, 3-way multi-query separation, Dobrushin contraction, Krylov survival distinguishability, Gaussian sequential aliasing walls, interface confusability bits, and classical L2 readout/CHSH/broadcasting/option-value models (`ObservationalChannels`). What is not proved here (Rule 2): empirical identification of transition kernels or noise variances from finite runs.'
+SCOPE = 'Consolidated Layer-2 observational channels, TV blindness floors, 3-way multi-query separation, Dobrushin contraction, Krylov survival distinguishability, Gaussian sequential aliasing walls, interface confusability bits, classical L2 readout/CHSH/broadcasting/option-value models, and Blackwell experiment equivalence (`ObservationalChannels`). What is not proved here (Rule 2): empirical identification of transition kernels or noise variances from finite runs.'
 
 
 def main(argv: list[str] | None = None) -> None:
