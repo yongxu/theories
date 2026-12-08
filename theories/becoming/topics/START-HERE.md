@@ -32,7 +32,7 @@ Nothing in the log tells the crews which lake they are on before next month's vo
 ## 4. Two proved boundaries (`⊭`) and 生生
 
 - **Finite logs never certify eternal safety (Rule 2):** An observed violation refutes a premise; passing prefixes leave later steps undecided.
-- **Dynamics never entail an ought (`not_entails`):** If a dynamics-only law holds on the same dynamics under two evaluations that disagree on a target, the law cannot force that target ([07 §1](../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)). Counting one-way losses and keeping diverse futures open (**生生**) stands openly beside dynamics ([`THEWAY.md`](../../../THEWAY.md), the author's opening note and the AI reply he adopted, unedited).
+- **Dynamics never entail an ought (`not_entails`):** If a dynamics-only law holds on the same dynamics under two evaluations that disagree on a target, the law cannot force that target ([07 §1](../chapters/07-SIGNIFICANCE.md#r-what-the-dynamics-leave-open)). Counting one-way losses and keeping diverse futures open (**生生**) stands openly beside dynamics ([`THEWAY.md`](../../../THEWAY.md), 2026-12-06 distillation of the original 2026-11-27 opening exchange archived at [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)).
 
 ## 5. Next
 

@@ -576,7 +576,7 @@ def tiered_spine_lines(records, path):
     in_deg = {rid: 0 for rid in by_id}
     for r in records:
         for dep in r.get('dependencies') or []:
-            did = dep.get('target') if isinstance(dep, dict) else dep
+            did = (dep.get('id') or dep.get('target')) if isinstance(dep, dict) else dep
             if isinstance(did, str) and did in in_deg:
                 in_deg[did] += 1
 
@@ -596,11 +596,22 @@ def tiered_spine_lines(records, path):
     for r in records:
         rid = r['id']
         deg = in_deg[rid]
-        bindings = ' '.join(
-            str(pb.get('path', '')) + ' ' + str(pb.get('module', ''))
-            for pb in (r.get('proof_bindings') or [])
-            if isinstance(pb, dict)
-        )
+        binding_parts = []
+        for pb in (r.get('proof_bindings') or []):
+            if isinstance(pb, dict):
+                binding_parts.extend([
+                    str(pb.get('source', '')),
+                    str(pb.get('receipt', '')),
+                    str(pb.get('sha256_pointer', '')),
+                    str(pb.get('path', '')),
+                    str(pb.get('module', '')),
+                ])
+        for ref in (r.get('references') or []):
+            if isinstance(ref, dict):
+                binding_parts.append(str(ref.get('path', '')))
+                for decl in (ref.get('declarations') or []):
+                    binding_parts.append(str(decl))
+        bindings = ' '.join(binding_parts)
         is_kernel_bound = any(tok in bindings for tok in mother_prefixes)
         if deg >= 15 or is_kernel_bound:
             tier0.append((deg, r))

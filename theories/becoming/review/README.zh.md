@@ -2,15 +2,17 @@
 
 [English](README.md) · [首页](../../../README.zh.md) · [一页](../ONE-PAGE.zh.md) · [用途](../topics/USES.zh.md) · [实例](../topics/USES-EXAMPLES.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [八章（英文）](../chapters/README.md) · [古文（第六章）](../chapters/06-CLASSICAL-TEXTS.md) · [检验](../../../TESTS.zh.md) · [图集（英文）](../results/atlas/ATLAS.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [怎样长成](../../LINEAGE.zh.md) · [术语表](../../../GLOSSARY.zh.md) · **审查包**
 
+> **2026 年 12 月增量与分流说明：** 本审查包各专题卷宗基于 2026 年 11 月快照撰写（含 `11 月 23–25 日`增补）。截至 2026 年 12 月 8 日，形式主干已增至 `619` 闭包（`596` 核心、`28,622` 条定理）+ `136` 个算析拓域模块（`98` Mathlib + `38` 非 Mathlib）；对齐护轨器为 `489` 项核心单元 + `188` 项端到端 = `677` 项 `-O` 测试；`CANONICAL-MAP.md` 已于 12 月 7 日归档（实时拓扑与指标请看 [KERNEL.zh.md](../KERNEL.zh.md)、[KERNEL-INDEX.md](../results/KERNEL-INDEX.md) 与 [经纬活镜](../LIVING-LENSES.zh.md)）；[`THEWAY.md`](../../../THEWAY.md) 为 2026 年 12 月 6 日凝练版，11 月 27 日初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)。**当前状态：** 尚无外部独立人工审查记录（`STATUS: AWAITING_EXTERNAL_HUMAN_REVIEW`）。
+
 从[自己熟悉的领域](#请审什么)选一条来看。定理用到的前提，正文有没有遗漏？回到古文的上下文，这样读还讲得通吗？两种解释都说得通时，怎样的观察能分出高下？每份材料都列出可供核对的原文、证明或观测。只答一条也欢迎。
 
 ### 60 秒四域导览
 
 | 域 / 桥面 | 直接入口 | 所持内容（以二不推 `⊭` 隔断） |
 |---|---|---|
-| **1. 理（形式推演，`⊢`）** | [形式数学核](../KERNEL.zh.md) | 严格限定在明示 Lean 4 模型内证明：`605` 闭包（`583` 核心）`0` 公理 `Init` 模块（`27,874` 条定理），以及 `82/82` `v4.30.0-rc2` 算析拓域模块（`77` Mathlib + `5` 非 Mathlib；含 `OpenOntology` `6` 模块 / `169` 定理 / `331` 声明与 `OpenConcern` `8` 模块 / `165` 定理 / `363` 声明）。 |
-| **2. 用（实证与工程，`▷`）** | [检验（`TESTS.zh.md`）](../../../TESTS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) | 跨过**模世之界**（`验 ⊭`：有限不证成永恒，失败前置公开）的真实系统与试界场；对齐护轨器（`tools/daoli.py`，`8` 项检查 / `138` 项 `-O` 单元测试）与 `B1`–`B5` 试界场。 |
-| **3. 向〔生〕（开放伦理立向，`∅_dyn`）** | [《道》（`THEWAY.md`）](../../../THEWAY.md) | **作者未删改的开放伦理立向随笔，隔着已证「律义之界」（`ParamIndep.not_entails`，零条 Lean 定理锚点）置于动力学之旁——是一项开放的伦理提议（生生），非数学定理或玄学。** |
+| **1. 理（形式推演，`⊢`）** | [形式数学核](../KERNEL.zh.md) | 严格限定在明示 Lean 4 模型内证明：`619` 闭包（`596` 核心）`0` 公理 `Init` 模块（`28,622` 条定理），以及 `136/136` `v4.30.0-rc2` 算析拓域模块（`98` Mathlib + `38` 非 Mathlib；含 `OpenOntology` `6` 模块 / `169` 定理 / `331` 声明与 `OpenConcern` `8` 模块 / `165` 定理 / `363` 声明）。 |
+| **2. 用（实证与工程，`▷`）** | [检验（`TESTS.zh.md`）](../../../TESTS.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) | 跨过**模世之界**（`验 ⊭`：有限不证成永恒，失败前置公开）的真实系统与试界场；对齐护轨器（`tools/daoli.py`，`8` 项检查 / `489` 项核心单元 + `188` 项端到端 = `677` 项 `-O` 测试）与 `B1`–`B5`、`WE1-PNG` 试界场。 |
+| **3. 向〔生〕（开放伦理立向，`∅_dyn`）** | [《道》（`THEWAY.md`）](../../../THEWAY.md) | **2026 年 12 月 6 日凝练版（2026 年 11 月 27 日开篇往来初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)），隔着已证「律义之界」（`ParamIndep.not_entails`，零条 Lean 定理锚点）置于动力学之旁——是一项开放的伦理提议（生生），非数学定理或玄学。** |
 | **4. 公（公共桥面，`⇄`）** | [道理罗塞塔](../daoli/DAOLI-ROSETTA.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md) · [标准术语](../../../TERMINOLOGY.md) | 无执宰者（`无主 / 自协`）的跨传统与双语索引（`1,187` 条对照试读），严格遵循 `Lean 签名 ≻ 受控中英 ≻ 极简字与古典对照`。 |
 
 <a id="first-attempt"></a>
@@ -39,11 +41,11 @@
 
 由此引出的[对齐问题](../../../GOALS.md#generative-alignment)是，人与 AI 赖以延续的条件发生变化时，这种变化能否及时影响他们怎样共同选择，赶在损失无法挽回之前？定理说的是满足所述条件的模型。拿它来看现实，还须查明实际的信号怎样传递、选择怎样作出、规则怎样改变。
 
-这张图也把不同传统的读法、各门科学的观察放在一起对读——即以一个**公**域（[名词标准](../../../TERMINOLOGY.md)）贯通三域（**理** · **用** · **向〔生〕**，其中[《道》](../../../THEWAY.md)为作者未删改的开放伦理立向随笔，隔着 `ParamIndep.not_entails` 与动力学并立、零条 Lean 定理锚点，非数学定理或玄学），并明立**二不推**（**验** `⊭` 与 **独** `⊭`，`not_entails`）。在形式文法中——[逻辑材料 L-01](LOGIC.md#l-01) 已阐明这些运算与塔斯基关系演算的联系——说两件事之间有「续」，既要有「缘」，也要在指定的一方面同「类」，名称取自古文（[古文材料](CLASSICAL-TEXTS.md)）。任何一项对应，都可从两头核对。[一页](../ONE-PAGE.zh.md) · [形式数学核](../KERNEL.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
+这张图也把不同传统的读法、各门科学的观察放在一起对读——即以一个**公**域（[名词标准](../../../TERMINOLOGY.md)）贯通三域（**理** · **用** · **向〔生〕**，其中[《道》](../../../THEWAY.md)为 2026 年 12 月 6 日凝练版，2026 年 11 月 27 日开篇往来初版归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)，隔着 `ParamIndep.not_entails` 与动力学并立、零条 Lean 定理锚点，非数学定理或玄学），并明立**二不推**（**验** `⊭` 与 **独** `⊭`，`not_entails`）。在形式文法中——[逻辑材料 L-01](LOGIC.md#l-01) 已阐明这些运算与塔斯基关系演算的联系——说两件事之间有「续」，既要有「缘」，也要在指定的一方面同「类」，名称取自古文（[古文材料](CLASSICAL-TEXTS.md)）。任何一项对应，都可从两头核对。[一页](../ONE-PAGE.zh.md) · [形式数学核](../KERNEL.zh.md) · [总览](../topics/THE-THEORY-OF-BECOMING.zh.md) · [对照表](../results/atlas/CROSSWALK.zh.md)
 
 较早的审查稿曾按两条道路各自让多少事物得以延续来排序（[哲学](PHILOSOPHY.md#p-04)）。[11 月 10 日的修订](../../../sources/15-codex-theory-conversations/2026-11-10-dynamics-connected-mapped-unified.md)改从偏好如何形成说起：「扩大」说的是两条道路之间的关系，而选择者把其中一条排在另一条之前，还需要一个前提，即这个生命在意什么。
 
-对齐拓展进展涵盖了 `82` 模块的**算析拓域**、`138` 项测试的**对齐护轨器**（`guarded-alignment-runtime`）、`B1`–`B5` **试界场**、训练学习者研究、`16/16` 证据重放与**独（律义之界）** `not_entails`：见[对齐增补（11 月 23–25 日）](ALIGNMENT-ADDENDUM-2026-11.md)、[道理总图](../topics/CANONICAL-MAP.zh.md)（[架构图](../results/architecture.zh.svg)）、[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](../topics/HUMAN-AUDIT-GUIDE.zh.md)。
+对齐拓展进展涵盖了 `136` 模块的**算析拓域**、`489` 项核心单元 + `188` 项端到端（共 `677` 项）测试的**对齐护轨器**（`guarded-alignment-runtime`）、`B1`–`B5` 与 `WE1-PNG` **试界场**、训练学习者研究、`16/16` 证据重放与**独（律义之界）** `not_entails`：见[对齐增补（11 月 23–25 日）](ALIGNMENT-ADDENDUM-2026-11.md)、[经纬活镜](../LIVING-LENSES.zh.md)、[内核总索引](../results/KERNEL-INDEX.md)（[架构图](../results/architecture.zh.svg)）、[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)与[人工审计指南](../topics/HUMAN-AUDIT-GUIDE.zh.md)。
 
 <a id="请审什么"></a>
 ## 请审什么

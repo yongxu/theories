@@ -1,8 +1,10 @@
 # 道理地图（The Map of Wisdom）
 
-[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](../ONE-PAGE.zh.md) · [道理总图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
+[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](../ONE-PAGE.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
 
-*2026 年 11 月 28 日版（2026 年 12 月 3 日更新），约需 23–29 分钟读完。*
+*2026 年 11 月 28 日版（2026 年 12 月 3 日更新，2026 年 12 月 8 日补充公共桥面状态标牌），约需 23–29 分钟读完。*
+
+> **2026 年 12 月公共桥面（`公 ⇄`）状态说明：** 本篇为「测绘道理 / Wisdom」的中文叙事总桥。全仓最新形式结构（`一动四柱`与情境活镜）见[形式数学核](../KERNEL.zh.md)与[经纬活镜](../LIVING-LENSES.zh.md)（原 `CANONICAL-MAP` 已于 12 月 7 日归档），最新精要指标见[内核总索引](../results/KERNEL-INDEX.md)（`619` 闭包 / `596` 核心、`136` 算析拓域、`489` 项核心单元 + `188` 项端到端 = `677` 项 `-O` 运行时测试）；规范立向[`THEWAY.md`](../../../THEWAY.md)为 12 月 6 日凝练版（11 月 27 日初版完整归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)）。本页部分细节仍沿用 12 月初版本，有出入处以英文对应页与实时自动索引为准。
 
 > **在碰任何数学之前，先问三个问题：**
 > **是什么维系它继续下去？哪些变化能到达它的决策？它们何时还来得及改变走向？**
@@ -64,7 +66,7 @@
 
 $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \le \text{当前储备}$$
 
-[THEWAY.md](../../../THEWAY.md)（作者未删改的开放伦理立向随笔，置于 `独 ⊭ / not_entails` 之旁、零 `lean_anchors`，非形式定理或玄学）引了中国古代治国之言里的一句：**和实生物，同则不继**（史伯语，见《国语·郑语》：相异者相和，物乃得生；一味相同，则不能相继）。存活性锥并不证明这句话。锥说的是单个观察者在读得太粗与读得太细之间的取舍；不过它的记录里确有一条定理与此句的后半相近：第二个见证者若分辨不出第一个所不能分辨的东西，余量便一如其旧，而只要协调有所耗费、且余量有限，负担就会加重（[锥的记录](../results/records/generative-viability-core.md)）。图上另有几条定理与此句相近，各有其前提：[一组读者合起来能分辨什么](../results/records/what-pooled-coupling-reaches.md)、[照抄者无所增益](../results/records/copied-witnesses-change-nothing.md)、[联合取用超出所给](../results/records/own-count-misses-joint-excess.md)、[持续者由异类供给](../results/records/what-lasts-is-fed-from-within-through-a-loop.md)。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西；把 THEWAY.md 逐句对照定理来读的结果，见[智慧库中的这一遍阅读](../results/wisdom/passes/r-way-theway/read.json)。
+[THEWAY.md](../../../THEWAY.md)（2026 年 12 月 6 日凝练版，2026 年 11 月 27 日开篇往来初版完整归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)，置于 `独 ⊭ / not_entails` 之旁、零 `lean_anchors`，非形式定理或玄学）引了中国古代治国之言里的一句：**和实生物，同则不继**（史伯语，见《国语·郑语》：相异者相和，物乃得生；一味相同，则不能相继）。存活性锥并不证明这句话。锥说的是单个观察者在读得太粗与读得太细之间的取舍；不过它的记录里确有一条定理与此句的后半相近：第二个见证者若分辨不出第一个所不能分辨的东西，余量便一如其旧，而只要协调有所耗费、且余量有限，负担就会加重（[锥的记录](../results/records/generative-viability-core.md)）。图上另有几条定理与此句相近，各有其前提：[一组读者合起来能分辨什么](../results/records/what-pooled-coupling-reaches.md)、[照抄者无所增益](../results/records/copied-witnesses-change-nothing.md)、[联合取用超出所给](../results/records/own-count-misses-joint-excess.md)、[持续者由异类供给](../results/records/what-lasts-is-fed-from-within-through-a-loop.md)。这里没有任何定理说「和」是什么，也没有定理说它能生出新的东西；把 THEWAY.md 逐句对照定理来读的结果，见[智慧库中的这一遍阅读](../results/wisdom/passes/r-way-theway/read.json)。
 
 在这个锥体之内，我们的形式模型支撑六条可直接落进 AI 架构与共同生活的**建设性设计原则**：
 

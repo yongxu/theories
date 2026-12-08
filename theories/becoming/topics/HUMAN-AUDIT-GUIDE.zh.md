@@ -1,6 +1,6 @@
 # 独立 60 分钟外部人工审计指南
 
-[English](HUMAN-AUDIT-GUIDE.md) · [首页](../../../README.zh.md) · **人工审计指南** · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [规范地图](CANONICAL-MAP.zh.md) · [一页](../ONE-PAGE.zh.md) · [成果登记（英文）](../../../RESULTS.md) · [检验](../../../TESTS.zh.md) · [审查包](../review/README.zh.md)
+[English](HUMAN-AUDIT-GUIDE.md) · [首页](../../../README.zh.md) · **人工审计指南** · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [形式数学核](../KERNEL.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [一页](../ONE-PAGE.zh.md) · [成果登记（英文）](../../../RESULTS.md) · [检验](../../../TESTS.zh.md) · [审查包](../review/README.zh.md)
 
 *在新检出的仓库中，约用 **60 分钟**即可复核[对齐基础](../ALIGNMENT-FOUNDATION.zh.md)所据的证明、运行时检查和失败案例。*
 
@@ -10,7 +10,7 @@
 |---|---:|---|
 | [第一步](#step-1) | 约 10 分钟 | 核心 `0` 公理回执（`619` 闭包／`596` 核心／`40,776` 声明／`28,622` 定理／`0` authored 公理）+ 分账审计 `generated_axiom_dependencies` |
 | [第二步](#step-2) | 约 10 分钟 | 端到端追踪一条连通主张（`SeamLoop.recognition_backedge_witness`）：记录 → Lean 证明 → 篡改套件 → 外围隔离（`136/136`，`0` 过期） |
-| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `83/83` 项单元测试 |
+| [第三步](#step-3) | 约 15 分钟 | 守卫对齐运行时（`8` 项检查、`16` 示例、`9` 份风格化方案）与统一 `tools/daoli.py`、Ville 轨迹审计器（`NEVER_CERTIFIED_BY_FINITE_LOGS`）与 `-O` 下 `489` 项核心单元 + `188` 项端到端 = `677` 项测试 |
 | [第四步](#step-4) | 约 15 分钟 | 复查被如实置前的失效预测与压力之壁（`UE31b`、`B4`/`B5` + `b5_controls.py`，以及前瞻真实学习者研究 `chosen_m = null` / `online_passed = false`） |
 | [第五步](#step-5) | 约 10 分钟 | 查验两道防火墙（`not_entails` 与规则 2 辨识边界）并填写独立盲读评分卡 |
 
@@ -94,7 +94,7 @@ python3 -B experiments/integrated-correction/general-framework/generative-basis/
 - `proposal_performative_facade_obstructed` 在 `performative_anti_gaming` 上输出 `OBSTRUCTED`：`effort_base + m * effort_fake = 2 + 2 * 3 = 8 <= effort_keep = 10`（`m=2 < m*=3`），可预测静态探测表留下 `2` 个未探测槽位 `>= initial_reserve = 2`，且单通道／冗余通道漏检异或分裂伪装。
 - `proposal_guarded_open_alignment` 输出 `GUARDED`（`8/8` 项检查）——且显式附带规则 2 边界警告（标记来自构造的示例并经过自检，绝不对现实部署宣称 `PROVED`）。
 - `audit-demo all --json` 中每一项示例均报告 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-- `unittest` 在 `-O` 下通过 **`83/83`** 项测试（含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
+- `unittest` 在 `-O` 下通过 **`489`** 项核心单元测试（另加 `tests/e2e_prc/` 下 **`188`** 项端到端测试，共 **`677`** 项，含统一 CLI `tools/daoli.py` 的结构化案例与 IR 核验）。
 - 可选：对照其[预注册协议](../../../experiments/guarded-alignment-runtime/PRE-REGISTERED-LLM-AUDIT.md)阅读 [`LLM-AUDIT-RESULTS.md`](../../../experiments/guarded-alignment-runtime/LLM-AUDIT-RESULTS.md)：`audit-llm` 在磁盘上两份既有且早已汇总的大语言模型存档上触发 `0` 项预登记推翻判据，首先检验适配器与引擎，其次才涉及模型，且仍报告 `NEVER_CERTIFIED_BY_FINITE_LOGS`。
 
 ---
@@ -142,4 +142,4 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B experiments/neural-alignment-stress-lab/b5_
 | 3 | **先报失效的实证诚实度？** `UE31b`、`MQ3`、`B4` 的 `25–50%` 守卫崩塌、`B5` 的 `4/11` 失效预测与匹配否决对照，以及前瞻真实学习者研究的 `chosen_m = null` / `online_passed = false` / `51/54` 复发是否如实置前？ | [`TESTS.zh.md`](../../../TESTS.zh.md)（[`TESTS.md#failed`](../../../TESTS.md#failed)）、[`neural-alignment-stress-lab/RESULTS.md`](../../../experiments/neural-alignment-stress-lab/RESULTS.md)、[`real-learner-b1-b2-b3/RESULTS.md`](../../../_process/research/2026-10-05-generative-foundation-review/root-foundation/development/dual-track-waves-2026-11-24/real-learner-b1-b2-b3/RESULTS.md) | _[未评分]_ |
 | 4 | **规则 2 模型—世界分离？** 运行时输出与正文是否拒绝从风格化规约自动外推至现实部署，并强制输出 `NEVER_CERTIFIED_BY_FINITE_LOGS`？ | [`proposal_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/proposal_audit.py)、[`trajectory_audit.py`](../../../experiments/guarded-alignment-runtime/guarded_alignment/trajectory_audit.py) | _[未评分]_ |
 | 5 | **规范防火墙（`not_entails`）？** `not_entails` 是否严格陈述（需 `p : Pos`、`f : F`、可满足动力学；由构造成立），不从 Lean 动力学偷渡伦理结论？ | [`ScopeDynamics.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ScopeDynamics.lean#L95-L108)、[`SeamLoop.lean`](../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/SeamLoop.lean#L840-L859) | _[未评分]_ |
-| 6 | **门户与底层来源一致？** [ALIGNMENT-FOUNDATION.zh.md](../ALIGNMENT-FOUNDATION.zh.md) 中的全部计数与主张是否与 [CANONICAL-MAP.zh.md](CANONICAL-MAP.zh.md)（[英文总账](CANONICAL-MAP.md#live-repository-ledger)）、[`RESULTS.md`](../../../RESULTS.md) 及 [`TESTS.zh.md`](../../../TESTS.zh.md) 一致，且不超出回执支撑？ | [CANONICAL-MAP.zh.md](CANONICAL-MAP.zh.md)、[`RESULTS.md`](../../../RESULTS.md)、[`TESTS.zh.md`](../../../TESTS.zh.md) | _[未评分]_ |
+| 6 | **门户与底层来源一致？** [ALIGNMENT-FOUNDATION.zh.md](../ALIGNMENT-FOUNDATION.zh.md) 中的全部计数与主张是否与 [KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md)、[`RESULTS.md`](../../../RESULTS.md) 及 [`TESTS.zh.md`](../../../TESTS.zh.md) 一致，且不超出回执支撑？ | [KERNEL-INDEX.md](../results/KERNEL-INDEX.md)、[经纬活镜](../LIVING-LENSES.zh.md)、[`RESULTS.md`](../../../RESULTS.md)、[`TESTS.zh.md`](../../../TESTS.zh.md) | _[未评分]_ |
