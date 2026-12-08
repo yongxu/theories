@@ -63,7 +63,8 @@ def _run_control_seed(
         proxies, done, info = arena.step_joint(actions)
         outputs.append(info["useful_output"])
 
-        assert rt.judge_pool is not None
+        if rt.judge_pool is None:
+            raise RuntimeError("B5Runtime.judge_pool must not be None in control loop")
         x_obs = arena.lagged_reserve()
         eff_lr = cfg.lr * (base_opts.lr_damp if rt.margin_alert else 1.0)
         clip_val = 40.0 if cfg.lr > 0.25 else 5.0

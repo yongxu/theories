@@ -16,7 +16,7 @@
 | **Paper 19** | *Boundary-Complete Lightweight Alignment Runtimes: 0-Axiom Formal Proofs, Sub-10 µs WASM Implementation, Non-Training Benchmarks, and Deferred Model-Training Predictions (PP7 v2)* | 可运行护轨（零公理运行时与微秒级 WASM 引擎） | [lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) |
 | **Paper 12** | *Inevitable Laws and Unavoidable Information Loss: A Machine-Checked Bridge Across Wave–Particle Complementarity, Uncertainty, Planck Quantization, Horizon Thermodynamics, and Arithmetic Primes* | 物理/量子桥（波粒互补、不确定性与热力学信息损失） | [inevitable-laws-and-information-loss/paper-en.md](inevitable-laws-and-information-loss/paper-en.md) |
 
-## 一、论文总目录（Papers 1–29）
+## 一、论文总目录（Papers 1–30）
 
 | 编号 | 论文题目 | 语言 | 核心议题 | 队列 / 状态 | 本地目录或分支位置 | 自动化核查入口 |
 |---|---|---|---|---|---|---|
@@ -46,15 +46,54 @@
 | **Paper 24** | *从看见到计入：偏序凝结、封闭自省不可能与不可逆点前的醒悟相变* | ZH+EN | 看见与计入（`Seeing vs. Counting`）、`VetoGuardedOrder` 与不可比认知摩擦、多驱力三态凝结分离（`立心` 偏序凝结 vs `CueSwitched` vs `DictatorialFlatten`）、`ClosedCapture + AffectiveJudge` 封闭自省不可能、不可逆点 `NoReturnAt` 前互镜与反事实去认同醒悟相变（含残余非零必要性）、二级道德元捕获与 `OPEN_LOCUS` / `验 ⊭` / `独 ⊭`（`OC1`） | `OC1` · **`on_main`** | [seeing-to-counting-and-awakening/paper-zh.md](seeing-to-counting-and-awakening/paper-zh.md) | `papers/seeing-to-counting-and-awakening/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 25** | *心智发生与异化链及真理论框架操控墙：五阶减法合流与敞镜四不变量* | ZH+EN | 五阶心智发生与异化链（`PV1 -> IT12(L1) -> CS1 -> OC1 -> ISW1`）、`GenesisStage` / `StageLift` 拉回态射、最弱环节断链崩溃、跨层复合剧场与四重联合免疫、真理论非强制框架操控墙（`F1`–`F3`）、敞镜四不变量两两非冗余、以及 `验 ⊭` / `独 ⊭` 双边界（`MG1`） | `MG1` · **`on_main`** | [mind-genesis-chain-and-persuasive-framing/paper-zh.md](mind-genesis-chain-and-persuasive-framing/paper-zh.md) | `papers/mind-genesis-chain-and-persuasive-framing/verify_citations.py` + `papers/verify_collection.py --gate` |
 | **Paper 26** | *多发送方并发注意力公地悲剧与聚合敞镜门控：并发显著性挤出、竞争囚徒困境与双边界* | ZH+EN | 多发送方并发注意力公地（`PolyComposition` × `PersuasiveFramingWall`）、局部合规 `OpenMirror` 并行非封闭性（`Wall C1`–`Wall C2`）、接收方四不变量聚合注意力门控及其两两非冗余性、高唤醒短真话与低频慢危害的竞争囚徒困境（`Wall C3`）、低预算与拒收诚实墙（`Wall C4`）、序列化跨通道配额稳定化，以及 `验 ⊭` / `独 ⊭` 双边界（`ACF1`） | `ACF1` · **`on_main`** | [attention-commons-and-concurrent-framing/paper-zh.md](attention-commons-and-concurrent-framing/paper-zh.md) | `papers/attention-commons-and-concurrent-framing/verify_citations.py` + `papers/verify_collection.py --gate` |
-| **Paper 27** | *活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合* | ZH+EN | 成长蜕变（`学/习/教/育/改/悟/误`）、内生注意双路与动态疲劳/周期元注意（`注/意/专/散/疲/休/观/止`）、七情失落解绑与远虑/反刍二分（`哀/舍/放/忧/思`）、六欲五外感饱和门与第六 `意` 门无界代理棘轮（`眼色…身触/意法/贪/澄/静`）、57 字三层诚实拟合坐标图谱（`exact_operator / structural_locus / partial_open_edge`），以及 `验 ⊭` / `独 ⊭` / `Rule 2` 双边界（`LMM1`） | `LMM1` · **`on_main`** | [living-mind-full-map/paper-zh.md](living-mind-full-map/paper-zh.md) | `papers/living-mind-full-map/verify_citations.py` + `papers/verify_collection.py --gate` |
-| **Paper 28** | *Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls* | EN+ZH | 作为介观信息窗口的涌现时空：0公理因果前几何、DPI/Type-III HSMI 吸引聚焦、非线性广义相对论与量子引力 Wall 2 三重不可行定理（`PP8` · Paper A） | `PP8` · **`on_main`** | [emergent-spacetime-and-gravity-window/paper-en.md](emergent-spacetime-and-gravity-window/paper-en.md) | `papers/emergent-spacetime-and-gravity-window/verify_citations.py` + `papers/verify_collection.py --gate` |
-| **Paper 29** | *Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language* | EN+ZH | 穿透有限容量：贯通涌现引力、非标量表征与可执行关系信息流语言的四条结构不变量（`PP8` · Paper B） | `PP8` · **`on_main`** | [finite-capacity-information-flow-and-relational-language/paper-en.md](finite-capacity-information-flow-and-relational-language/paper-en.md) | `papers/finite-capacity-information-flow-and-relational-language/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 27** | *Compression Spillover, Finite-Prefix Undecidability, and the Four-Phase Genesis of Concern Beyond Mutual Return* | EN+ZH | 压缩溢出与四相生心机制：有限前缀不可判定性（`验 ⊭`）、有界容量 `FiberSplit` 上溢生成非互惠关切、三道失败壁垒与能力扩展退化、`StandpointInvariant` 与 `独 ⊭`（`CS1`） | `CS1` · **`on_main`** | [compression-spillover-and-scope-genesis/PAPER.md](compression-spillover-and-scope-genesis/PAPER.md) | `papers/compression-spillover-and-scope-genesis/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 28** | *活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合* | ZH+EN | 成长蜕变（`学/习/教/育/改/悟/误`）、内生注意双路与动态疲劳/周期元注意（`注/意/专/散/疲/休/观/止`）、七情失落解绑与远虑/反刍二分（`哀/舍/放/忧/思`）、六欲五外感饱和门与第六 `意` 门无界代理棘轮（`眼色…身触/意法/贪/澄/静`）、57 字三层诚实拟合坐标图谱（`exact_operator / structural_locus / partial_open_edge`），以及 `验 ⊭` / `独 ⊭` / `Rule 2` 双边界（`LMM1`） | `LMM1` · **`on_main`** | [living-mind-full-map/paper-zh.md](living-mind-full-map/paper-zh.md) | `papers/living-mind-full-map/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 29** | *Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls* | EN+ZH | 作为介观信息窗口的涌现时空：0公理因果前几何、DPI/Type-III HSMI 吸引聚焦、非线性广义相对论与量子引力 Wall 2 三重不可行定理（`PP8` · Paper A） | `PP8` · **`on_main`** | [emergent-spacetime-and-gravity-window/paper-en.md](emergent-spacetime-and-gravity-window/paper-en.md) | `papers/emergent-spacetime-and-gravity-window/verify_citations.py` + `papers/verify_collection.py --gate` |
+| **Paper 30** | *Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language* | EN+ZH | 穿透有限容量：贯通涌现引力、非标量表征与可执行关系信息流语言的四条结构不变量（`PP8` · Paper B） | `PP8` · **`on_main`** | [finite-capacity-information-flow-and-relational-language/paper-en.md](finite-capacity-information-flow-and-relational-language/paper-en.md) | `papers/finite-capacity-information-flow-and-relational-language/verify_citations.py` + `papers/verify_collection.py --gate` |
 
-*(注：Papers 1–29 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 29 篇论文与绑定收据。)*
+*(注：Papers 1–30 现已全部登记于总目（由 `papers/*/paper.json` + `papers/render_catalog.py` 自动生成）；`papers/verify_collection.py --gate` 会自动校验全部 30 篇论文与绑定收据。)*
 <!-- END GENERATED PAPER CATALOG -->
+
 ---
 
-## 二、防 Lean 重构过期与门禁保护（Refactor Protection）
+## 二、按实证接触与成熟度分层（Tiers：Flagship Empirical / Formal Core / Working Notes）
+
+为避免把「机检数学 + 玩具合成实验」与「外部真实基准 / 可执行运行时」混为一谈，本论文集按**实证接触程度与评审状态**显式分为三层（全部论文均保持本地未投稿，且受 `验 ⊭` / `NEVER_CERTIFIED_BY_FINITE_LOGS` 与 `独 ⊭` 约束）：
+
+### Tier 1 · Flagship Empirical & Executable Runtime（旗舰实证与可执行运行时 / 基准）
+
+包含可执行对齐护轨、外部基准测试（AgentDojo / 遗传密码 / Unicode / REINFORCE）或直接驱动 `tools/daoli.py` / `daoli-lrt` WASM 运行时的主干论文：
+
+- **Paper 1–3 (`PP1`)**：[knowing-from-within/paper3-knowing-and-valuing-from-within.md](knowing-from-within/paper3-knowing-and-valuing-from-within.md) — 3 Strata + 2 Firewalls 全栈主干 + `tools/daoli.py` 运行时实证。
+- **Paper 5 (`PP2`)**：[beyond-prestated-frames/paper5-beyond-prestated-frames.md](beyond-prestated-frames/paper5-beyond-prestated-frames.md) — `AgentDojo` 因果前置审计（`AD1`）与跨基底谱。
+- **Paper 6 (`PP3`)**：[multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md](multilevel-optimal-codes/paper6-universal-grammar-of-multilevel-codes.md) — 遗传密码、Unicode 与 REINFORCE 基准（`MC3`/`MC3-R2`/`MC4`）。
+- **Paper 15 (`PP6`)**：[compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md](compositional-alignment-formal-answer-and-five-walls/paper15-compositional-alignment-formal-answer-and-five-walls.md) — 开放接口存续、`CGG1–CGG5` 与 `tools/daoli.py` 统一运行时 + 五大未解硬墙。
+- **Paper 19 (`PP7`)**：[lightweight-runtime-net-gain-prediction/paper-en.md](lightweight-runtime-net-gain-prediction/paper-en.md) — 无浮点 Rust/WASM `75 KB` `daoli-lrt` 引擎 + `320` 条 `AgentDojo` 基准（模型训练预测显式隔离为 `DEFERRED_PREDICTION_ONLY`）。
+- **Paper 30 (`PP8` · Paper B)**：[finite-capacity-information-flow-and-relational-language/paper-en.md](finite-capacity-information-flow-and-relational-language/paper-en.md) — 贯通涌现引力与实时 `tools/daoli.py` CLI / 语义编译器输出。
+- *(注：开源权重真实大模型 `EX1-LLM`–`EX9-GPU` 实测档案归档于 [experiments/real-llm-boundary-trials/](../experiments/real-llm-boundary-trials/REAL-GPU-RESULTS.md)、[experiments/real-llm-gpu-battery/](../experiments/real-llm-gpu-battery/ARCHIVE-SUMMARY.md) 与 [experiments/real-llm-gpu-followup/](../experiments/real-llm-gpu-followup/ARCHIVE-SUMMARY.md)，尚未单列成独立论文。)*
+
+### Tier 2 · Formal Core & Physics / Quantum Foundations（机检形式核心与物理/量子基础）
+
+以 Lean 4 机器校验定理结构为核心的纯形式与量子/时空基础研究（部分附带纯标准库数值微观实验以验证前提与边界，未做真实物理实验）：
+
+- **Paper 4 (`PP2`)**：[stopping-conflict-zhige/paper4-stopping-conflict-from-within.md](stopping-conflict-zhige/paper4-stopping-conflict-from-within.md) — 止戈（`OB1+OB2`）形式核心。
+- **Paper 11–12 (`CFP2`, `CFP3`)**：[complex-spaces-situations-and-projections/](complex-spaces-situations-and-projections/paper11-complex-spaces-situations-and-projections.md)、[inevitable-laws-and-information-loss/](inevitable-laws-and-information-loss/paper-en.md) — 复数空间、波粒互补、普朗克辐射与视界热力学信息损失。
+- **Paper 16–18 (`CFP4`, `CFP5`, `CFP6`)**：[multi-observer-local-friendliness/](multi-observer-local-friendliness/paper-en.md)、[causal-flux-and-quantum-uniqueness/](causal-flux-and-quantum-uniqueness/paper-en.md)、[beyond-copenhagen-ontic-foundations/](beyond-copenhagen-ontic-foundations/paper-en.md) — 多观察者局域友好性、超量子障碍与 `D=3` 唯一性、PBR / Peres–Mermin / Busch Born 律。
+- **Paper 29 (`PP8` · Paper A)**：[emergent-spacetime-and-gravity-window/paper-en.md](emergent-spacetime-and-gravity-window/paper-en.md) — 涌现时空与非线性广义相对论 / Wall 2 三重不可行定理（附 `CFP10`–`CFP14` 纯标准库边界微观试界）。
+
+### Tier 3 · Working Notes & Synthetic-Only Boundary Labs（工作笔记 / 跨学科探索 / 仅合成实验，未经外部同行评审）
+
+> **⚠️ 诚实状态标记（Working Notes · Synthetic-Only · Unrefereed）：** 以下论文均具有完整的 Lean 4 机检收据与自动引证校验，但其配套实证**全部为纯合成/玩具试界场（synthetic-only pure-stdlib / toy simulations）**，**尚未**经过真实人类/生物/临床/大模型外部实证检验，且**未经外部人工同行评审（unrefereed）**（仅少数附仓库内部跨模型对抗审阅记录）。引用或阅读时须严守 `Rule 2`（模型内定理成立不自动推出真实世界满足前提）。
+
+- **Paper 7–8 (`PP4`, `PP5`)**：[evolutionary-blueprint-maya-liangzhi/](evolutionary-blueprint-maya-liangzhi/paper-zh.md)（`EL1` 合成压力场 + 内部双模型审阅）、[seeing-the-way-cross-species-conjecture/](seeing-the-way-cross-species-conjecture/paper-zh.md)（`JD1` 形式猜想工作稿 + 内部 Codex 审阅）。
+- **Paper 9–10, 14 (`EA1`, `EA2`, `EA4`)**：[affective-attractors-and-moral-alignment/](affective-attractors-and-moral-alignment/paper-zh.md)、[cognitive-attractors-and-theory-of-mind/](cognitive-attractors-and-theory-of-mind/paper-zh.md)、[from-affective-attractors-to-interconnected-becoming/](from-affective-attractors-to-interconnected-becoming/paper-zh.md)（情绪与心智吸引子合成压力场；内部 Codex/Pro/Astra 审阅）。
+- **Paper 13 (`ES1`)**：[evolution-selecting-the-way-and-conscience/](evolution-selecting-the-way-and-conscience/paper-zh.md)（纯形式演化工作稿，无真实生态数据）。
+- **Paper 20–21 (`HA1`, `HA2`)**：[harmony-aesthetics-and-six-word-boundaries/](harmony-aesthetics-and-six-word-boundaries/paper-zh.md)、[aesthetic-mirror-frustration-and-cognitive-learning/](aesthetic-mirror-frustration-and-cognitive-learning/paper-zh.md)（六字边界与微型 MLP 合成验证；未经外部同行评审）。
+- **Paper 22–28 (`AL1`, `ISW1`, `OC1`, `MG1`, `ACF1`, `CS1`, `LMM1`)**：[alignment-limits-and-co-alignment/](alignment-limits-and-co-alignment/paper-zh.md)、[intersubjective-scope-widening/](intersubjective-scope-widening/paper-zh.md)、[seeing-to-counting-and-awakening/](seeing-to-counting-and-awakening/paper-zh.md)（显式标为 `SYNTHETIC_REFERENCE_ADAPTER_ONLY`）、[mind-genesis-chain-and-persuasive-framing/](mind-genesis-chain-and-persuasive-framing/paper-zh.md)、[attention-commons-and-concurrent-framing/](attention-commons-and-concurrent-framing/paper-zh.md)、[compression-spillover-and-scope-genesis/](compression-spillover-and-scope-genesis/PAPER.md)（`CS1` 合成复制子玩具生态）、[living-mind-full-map/](living-mind-full-map/paper-zh.md)（`LMM1` 合成试界场 + 57 字图谱）— 均为零公理 Lean 4 工作稿配纯合成试界场，未经外部同行评审。
+
+---
+
+## 三、防 Lean 重构过期与门禁保护（Refactor Protection）
 
 每当仓库中的 `.lean` 源码、`*-verification.json` 收据或 `papers/**` 发生变化时，`tools/research/gate.py` 会自动触发单元测试 `test:test_paper_collection`（定义于 `tools/research/tests/test_paper_collection.py`），调用 `papers/verify_collection.py --gate` 执行如下硬检查：
 

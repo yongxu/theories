@@ -1,5 +1,7 @@
 # Worldbuilding
 
+> **Historical Vision Archive (Frozen Since 2026-09-07):** This folder is an early September 2026 speculative civilization, spatial design, and worldbook archive preserved intact for provenance (`2026-09-05` to `2026-09-07`). It is **separate from** the November–December 2026 formal Lean 4 spine ([`theories/becoming/KERNEL.md`](../theories/becoming/KERNEL.md)), AI alignment foundation ([`ALIGNMENT-FOUNDATION.md`](../theories/becoming/ALIGNMENT-FOUNDATION.md)), and empirical test suite ([`TESTS.md`](../TESTS.md)), and carries no formal proof claims or post-September empirical results.
+
 **A project about turning existing AI, robotics, and industrial knowledge into shared productive capacity—so people can live freely and build a generative civilization together.**
 
 Started with Ren on 2026-09-05. The opening vision and the assistant’s development are preserved in full. This folder is the working home for further thinking, research, narratives, architecture, and eventually explorable 3D worlds.

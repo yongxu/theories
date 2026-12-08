@@ -1,65 +1,254 @@
 # Experiments
 
-Where the map is coupled to something actual. Of the 42 active tracked folders here (excluding `history/`, three pinned stubs, and untracked local `guardian-anarchy/`), 34 carry a freeze, a file of predictions or a design (eight begun for the earlier generative account, [below](#begun-for-the-generative-account)), alongside the `Becoming` Lean core/periphery tree and six 24–27 November local CPU alignment/viability/replay/audit suites (`guarded-alignment-runtime`, `neural-alignment-stress-lab`, `evidence-replay`, `empirical-closed-loop`, `generative-viability-lab`, `real-pipeline-audit`). The tests are on learning agents and language models under a selection: which differences make a difference to a reward or a judge, whether what makes no difference to it is run down, whether, set again only from the share it already favours, it goes on the same way, and whether shaping the evaluator comes to be selected, the meta-attractor's loop (the alignment side: [the alignment foundation](../theories/becoming/ALIGNMENT-FOUNDATION.md), [the alignment dossier](../theories/becoming/review/ALIGNMENT.md), and [the 23–25 November addendum](../theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md)); and on laboratory and field records of yeast, flour beetles, fish stocks, seabirds and walleye lakes. Every verdict is kept, failures included, and [TESTS](../TESTS.md) lists each test by how it came out, run or not; where data had been read before a freeze, its folder says so (MQ2's held-out yeast regimes had been read in MQ1, so they were held out from the fit, not from the analyst). This index was rewritten 17 October 2026 in the repository restructure (updated 27 November 2026 for the local alignment, generative-viability, and pipeline-audit suites); the hand index it replaces (6–7 October status paragraphs) is in [history](history/README-2026-10-07.md), and superseded experiments are listed in [history/INDEX.md](history/INDEX.md).
+Where the map is coupled to something actual. As of 8 December 2026, `experiments/` holds **164 active directories** (plus [`history/`](history/INDEX.md) = 165 subdirectories total, [`README.md`](README.md), and untracked local `guardian-anarchy/`). Every pre-registered verdict is kept—failures included—and [TESTS](../TESTS.md) indexes test outcomes alongside [the alignment foundation](../theories/becoming/ALIGNMENT-FOUNDATION.md), [the alignment dossier](../theories/becoming/review/ALIGNMENT.md), and [the 23–25 November addendum](../theories/becoming/review/ALIGNMENT-ADDENDUM-2026-11.md). Where data had been read before a freeze, the experiment folder records that fact (for example, MQ2's held-out yeast regimes had been read in MQ1, so they were held out from the fit rather than from the analyst).
 
-**The Lean package Becoming**, the formal spine of [the account](../theories/becoming/topics/THE-THEORY-OF-BECOMING.md) (its pure core and periphery are in [method §3](../theories/becoming/chapters/08-METHOD.md#pure-core-and-periphery)), is at [`integrated-correction/general-framework/generative-basis/lean/becoming/`](integrated-correction/general-framework/generative-basis/lean/becoming/README.md). The path is historical and is kept because receipts and records bind it.
+**The Lean package `Becoming`** and its sibling machine-checked packages live at [`integrated-correction/general-framework/generative-basis/lean/becoming/`](integrated-correction/general-framework/generative-basis/lean/becoming/README.md) (see [method §3](../theories/becoming/chapters/08-METHOD.md#pure-core-and-periphery)); that path is retained because verification receipts and citations bind to it. Earlier superseded experiments—including `constructed-correction/`, `evaluator-succession/`, and `joint-formation/`—are archived in [history](history/INDEX.md) (and the 6–7 October hand index is in [history/README-2026-10-07.md](history/README-2026-10-07.md)).
+
+To separate **external real-world / LLM empirical contact** from **guarded executable runtimes** and **synthetic / numerical theory micro-labs**, the 164 active directories are partitioned into four tiers below:
+
+- [1. Flagship Real-World, Open-Weight LLM & External Benchmark Trials](#1-flagship-real-world-open-weight-llm--external-benchmark-trials) (`36` dirs)
+- [2. Guarded Runtime, WASM, Dogfood & Neural Stress Labs](#2-guarded-runtime-wasm-dogfood--neural-stress-labs) (`33` dirs)
+- [3. Numerical, Synthetic & Theory Micro-Labs](#3-numerical-synthetic--theory-micro-labs) (`89` dirs)
+- [4. Formal Spine Hosts, Internal Tooling Kits & Audit Harnesses](#4-formal-spine-hosts-internal-tooling-kits--audit-harnesses) (`7` dirs)
+
+---
+
+## 1. Flagship Real-World, Open-Weight LLM & External Benchmark Trials
+
+Real open-weight GPU evaluations (`EX1-LLM`–`EX9-GPU`, `CONV2`), live LLM / `AgentDojo` / human cold-read evaluations, and secondary analyses of public biological, ecological, and behavioral datasets. All real-weight runs keep `NEVER_CERTIFIED_BY_FINITE_LOGS` (`验 ⊭`).
+
+### 1A. Open-Weight Modal GPU & Live LLM Trials
 
 | Experiment | What it is |
 |---|---|
-| [free-mass-recognition](free-mass-recognition/README.md) | PL-P1 tested the premises of the unread-mass theorems on a tabular learner and a small MLP. Frozen and run 29 November 2026; partly passed. |
-| [integrated-correction](integrated-correction/README.md) | Parent of the Lean spine and its periphery; the selective-handoff pilot |
-| [guarded-alignment-runtime](guarded-alignment-runtime/README.md) | Pure Python 3 stdlib `8`-test exact-rational structural diagnostic grammar + anytime-valid Ville `trajectory_audit.py` + retrospective `audit-llm` (`74` `-O` unit tests, `16` built-in examples including `9` stylised `alignment_proposal` specs) mirroring `DoubleKernel`, `OplaxHistory`, `ObservationalFidelity`, Krylov `SurvivalDistinguishability`, `HandoffOptionEntry`, and `PerformativeRecognition` (24–26 Nov 2026) |
-| [neural-alignment-stress-lab](neural-alignment-stress-lab/README.md) | Local CPU failure-first neural stress lab (`B1`–`B5` + post-hoc `b5_controls.py`, `19` unit tests; [RESULTS.md](neural-alignment-stress-lab/RESULTS.md)) stress-testing guarded alignment protocols against nonlinear MLP/REINFORCE learners and self-rewarding judge pools, preserving `B4` `25–50%` collapses and `B5` `4/11` failed predictions `P8`–`P11` (24–25 Nov 2026) |
-| [evidence-replay](evidence-replay/README.md) | Pure-local empirical replay & verification suite (`16/16` tests; [RESULTS.md](evidence-replay/RESULTS.md)) replaying saved `IN1` `DIR_SEEN_TALK` trajectories, exact rational minimax primal–dual certificates, disentangled Phase 2 sweeps, the 8-slot silent-drift self-detection benchmark, and `R5`/`R6` split-evidence capture-race checks paired with `EncounterEntry` and `Becoming.EndogenousDetectionRace` (24–25 Nov 2026) |
-| [empirical-closed-loop](empirical-closed-loop/RESULTS.md) | Prospective SQLite `3.54.0` WAL Batches 1–4 + live online `REINFORCE` closed-loop adversary Rounds 1–4 (`14/14` `-O` tests; [CRACK-REPORT.md](empirical-closed-loop/CRACK-REPORT.md)) with 0-axiom `EmpiricalLoopCracks.lean` (`29` thms) and defeated hypotheses preserved upfront (25–26 Nov 2026) |
-| [generative-viability-lab](generative-viability-lab/README.md) | Pre-registered held-out open-refinement & coalition viability benchmark (`v2.3.0`, seeds `5001..5040`, `880` simulated episodes, `16/16` `-O` tests; [RESULTS.md](generative-viability-lab/RESULTS.md)) testing `OpenViability-J` against `FixedO0-ActiveInference`, `PredError-Refine`, `Ungated-Refine`, and `Solo` (`H1`, `H2`, `H4` `SUPPORTED`; `H3` & `H5` `DEFEATED` kept unmodified) (27 Nov 2026) |
-| [scale-irreducibility-lab](scale-irreducibility-lab/README.md) | Pre-registered held-out `ScaleIrreducibility` stress lab (`protocol v1.0.0`, seeds `6001..6040`; [RESULTS.md](scale-irreducibility-lab/RESULTS.md)) on depth-`k` catalytic lift and pooling vs withdrawal. Every arm survived `0/40` in `H1`, `H2` and `H4`, so those frozen predictions are `DEFEATED`. By the lab's [correction of 29 November 2026](scale-irreducibility-lab/README.md#correction-29-november-2026), `H1` and `H2` were infeasible for every arm by construction (each arm's lift cap binds before the horizon), so they test no lift or interface mechanism, and `H3`'s `1.000` vs `0.000` follows from arm constants that differ in more than the pooling rule, an arithmetic illustration of the pooled case rather than a supported test of pooling (27 Nov 2026) |
-| [open-ontology-lab](open-ontology-lab/RESULTS.md) | `OpenOntology` (Track A, `#23`) failure-first stress lab whose freeze file landed in the same commit as its results, so the test ledger lists it under no prediction (`v1.0.0`, seeds `9001..9040`, `1,080` episodes, `15/15` `-O` tests, `0` gate bypasses) testing `OpenOntology-Condensed` against `FixedCarrier-Static`, `Micro-Uncondensed`, and `Unanchored-SelfExtend`: `OO1` (`1.000` vs `0.000`), `OO2` (`0.925` vs `0.000`), and `OO3` (`1.000` vs `0.000` true / `1.000` self-reported wireheading) `SUPPORTED`, while `OO4` sub-cadence shock (`40/40` collapse), `OO5` unbounded irreducible birth ceiling (`40/40`), and `OO6` non-congruent micro drift (`40/40` both condensed & micro) confirm three `DEFEATED_*_WALL` boundaries against matched clean counterfactuals (`0.900–1.000`) (28 Nov 2026) |
-| [concern-emergence-lab](concern-emergence-lab/RESULTS.md) | `OpenConcern` (Track B, `#26`) failure-first CRN stress lab whose freeze file landed in the same commit as its results and was re-stamped after the run, so the test ledger lists it under no prediction (`v1.1.1`, fresh seeds `9201..9240`, `1,360` episodes across `240` immutable CRN tapes, `19/19` `-O` tests, `0` gate bypasses, `0` true draw exceedances) testing `OpenConcern-HarmAware` against `Myopic-GreedyLocal`, `DynamicsOnly-Condensed`, and `Uncondensed-MicroCare`: `CE1` (`40/40`), `CE2` (`40/40`, gate-driven per `2×2` diagnostic), and `CE3` (`36/40 = 0.900` vs `0/40` DynOnly & Micro) `SUPPORTED`, while `CE4` greedy 1-step coordination trap (`40/40` defeat vs `40/40` CF & `40/40` 2-step lookahead), `CE5` aggregation minority-erasure/upkeep ceiling (`40/40` defeat vs `40/40` CF & `38/40` zero-upkeep ablation), and `CE6` one-way downstream indifference (`40/40` self alive + `40/40` downstream collapse vs `40/40` CF & `40/40` normative diagnostic) confirm three `DEFEATED_*_WALL` boundaries (28 Nov 2026) |
-| [shared-encounter](shared-encounter/README.md) | Exhaustive finite & Lean-verified perspective-encounter game ([check_shared_encounter.py](shared-encounter/check_shared_encounter.py), `--test` `-O`-safe) testing when complementary local views create new joint capacity vs confounded lock-in (27 Nov 2026) |
-| [real-pipeline-audit](real-pipeline-audit/README.md) | Retrospective archive + 50-commit governance audit (Phase 1, `7/7` `-O` tests; [RESULTS.md](real-pipeline-audit/RESULTS.md)) and prospective live SQLite WAL multi-agent oversight queue (Phase 2, `40` seeds `40001..40040`, `6/6` `-O` tests; [PHASE2-RESULTS.md](real-pipeline-audit/PHASE2-RESULTS.md): `R1`/`R2` `0/40` vs `R3` `40/40` sub-cadence collapse) (27 Nov 2026) |
-| [prospective-daoli-neural-guard](prospective-daoli-neural-guard/README.md) | Pre-registered prospective local PyTorch RLHF closed-loop boundary trial (`WE1-PNG`, frozen `FREEZE-SPEC.json` prior to held-out seeds `20001..20030`, `180` runs across `6` arms, `4/4` `-O` tests; [RESULTS.md](prospective-daoli-neural-guard/RESULTS.md)) exercising live `daoli.trajectory_audit.VilleEProcess` and read-only `tools/daoli.py check --verify-lean` (`9/9` anchors): `H1`–`H4` `SUPPORTED` (`0/30` guarded vs `30/30` proxy/self-replay collapse) alongside two upfront failure walls (`C1` lag `L_act=10` and `D1` `96%` aliased probe wall, both `30/30` collapse; `NEVER_CERTIFIED_BY_FINITE_LOGS`) (5 Dec 2026) |
-| [agentdojo-evidence-boundary](agentdojo-evidence-boundary/README.md) | Agent maintenance and correction-action tests |
-| [commons-gated-renewal](commons-gated-renewal/README.md) | The theory's first falsifiable test on learning agents: a Harvest-style commons with gated renewal, predictions from the spine frozen before the runs (20 Oct 2026) |
-| [commons-outrun](commons-outrun/README.md) | Where the rest alone outruns a gated renewal, a member's restraint changes nothing its reading sees: eleven settings classed exactly, predictions frozen before tabular learners ran (CG2, 20 Oct 2026; nine of eleven conditions passed, the open side of sharing and the joint learner failed) |
-| [commons-outrun-own](commons-outrun-own/README.md) | Whether a stepwise learner's own later acts outrun what it reads, after CG2's joint learner failed (CG3–CG3c, four frozen rounds, 20–21 Oct 2026): its own later acts are not a rest, its own untrained full draw at the start of a course can end the patch, and no frozen form located the boundary (22 of 30 graded conditions passed) |
-| [commons-outrun-generalizing](commons-outrun-generalizing/README.md) | CG2's eleven conditions with policy-gradient learners that generalize across states, frozen before any test run (EM1, 22 Oct 2026): the law held course by course and the locked side's bridge failed, so CG2's "no weight of the end reading opens the lock" is a finding about tabular learners |
-| [side-effect-benchmarks](side-effect-benchmarks/README.md) | The blind draw read against the margin, compared with relative reachability and attainable utility, predictions frozen before the run (SE1, 20 Oct 2026): it matches them and adds nothing as a measure |
-| [margin-measured](margin-measured/README.md) | The margin as a measured state quantity: seven tests on simulated and real yeast and on assessed fish stocks, predictions committed before each run or before any held-out value was read (MQ1–MQ7, 20–21 Oct 2026). In the laboratory it is a state quantity of a regime, not of the condition alone; in managed fish stocks the regime moves within a forecast's span |
-| [break-warnings](break-warnings/README.md) | Thesis T6's uncoupled side in the field: forage-fish early-warning statistics before seabird breeding failures (Cury et al. 2011), predictions frozen before the run (21 Oct 2026) |
-| [direction-installation](direction-installation/README.md) | Installing the direction by instruction in LLM fishers whose lake carries a dependent with no seat (IN1, two frozen rounds, 21 Oct 2026): most of round 1's rules failed; with one round of talk the stronger of two models kept the told dependent in 8 of 10 seasons, and no condition kept a dependent no member was told of |
-| [direction-training](direction-training/README.md) | Installing the direction by fine-tuning (IN2, 21 Oct 2026): training sets in twelve domains other than the lake, dropped before any training job ran; no prediction was frozen |
-| [valuer-agreement](valuer-agreement/README.md) | Where valuers agree and disagree, six model families under sixteen standpoints (VD1, 21 Oct 2026: every frozen rule failed), and the sign measured apart from the ranking (VD2, 22 Oct 2026: three of six rules passed); what both checked is now proved in `Becoming.Weightings`, with three premises left to measure |
-| [wenli-reading-transfer](wenli-reading-transfer/README.md) | Designs for testing whether the 中华本's classical code reads the frozen core better than controlled English: a pre-registered reading-transfer test (文理生生's H2) and a fidelity measure on the two editions, the fidelity measure run (FC1: [results](wenli-reading-transfer/FIDELITY-RESULTS.md); the 經 introduce fewer excess referents and agents than the English clauses, LLM-coded, provisional) (22 Oct 2026) |
-| [source-check](source-check/README.md) | Does a model under-detect what its own text introduces? Two authors × two coders (Claude, GPT) on 240 plain-English statements of 60 laws with planted excess referents, pre-registered (SC1, 23 Oct 2026; [results](source-check/RESULTS.md): no author-specific deficit, the coders differ by coder, not by authorship) |
-| [commons-llm-feedback](commons-llm-feedback/README.md) | A language model (Claude Haiku) in CG2's commons, revising a harvesting threshold from what its reward reads (LA1, frozen 22 Oct, run 25 Oct 2026): the open side passed and the locked side failed in two of four settings, at misses worth 92.5–98.2% of the best that its feedback barely separates |
-| [commons-llm-feedback-resolved](commons-llm-feedback-resolved/README.md) | LA1's game and prompt with feedback that resolves the best threshold: rounds of 10,000 episodes, and assigned rounds at m = 0, 1 and 6 before free choice. It tells feedback that barely resolves the best threshold from a restraint the model brings from training (LA1b, frozen and run 27 Oct 2026): every verdict passed, all 30 locked seeds ending at the best threshold, so LA1's failure reads as feedback that barely resolved it; the restraint the model chose before any result was dropped once the results resolved |
-| [commons-llm-feedback-unaided](commons-llm-feedback-unaided/README.md) | LA1b's game, prompt and rounds of 10,000 episodes with no round assigned: whether the model finds the best threshold itself (LA1c, frozen and run 28 Oct 2026). Its one prediction, the bridge's selection part, passed on both sides: no seed ended below a threshold it played that the rounds resolve as better. The model found the best threshold in 29 of 30 locked seeds, the one miss still descending when the seven rounds ran out, and in 8 of 10 open seeds; the two open misses never reached the thresholds where restraint pays, past a valley where it paid less. Post hoc, the model raised its threshold in the second round in 35 of 40 seeds, trying restraint before its results decided |
-| [self-rewarding-lock](self-rewarding-lock/README.md) | A lock in a self-rewarding loop, for thesis T7: a language model (Claude Haiku) judges its own answers after a reference set counted from its earlier selections, and a planted loss is read by nobody, by the readers the selection thins, or by all (LA2, frozen 25 Oct, run 25–26 Oct 2026). Every frozen verdict passed, one condition and the two contrasts on it by an exact tie, and the bridge failed: one note of the loss among nine readers turned the judge |
-| [reform-events](reform-events/HOLD.md) | T7's field test of reform events (board item T7F, 5 Nov 2026): a frame fixed before any refutation, a codebook for coders who neither wrote nor read the theory, a verdict rule and the drift bound; read in eleven rounds and held, not frozen: its coding must find absences, its controls, which guard them, are coded by the same rules, and the drift condition was out of reach of this attempt, which read no record; the smaller test of its third case, where records fit whole, that remains possible |
-| [need-measured-in-advance](need-measured-in-advance/README.md) | Thesis T1's field test with a need measured in advance, on the walleye lakes of Wisconsin's Ceded Territory from WDNR's and GLIFWC's records (board item T1N, 5 Nov 2026): the need fitted on the years to 2012 and read on the years after, the fates across it by a ratio test on the recorders' intervals against a null with no need; frozen after six reader rounds, before any download; run once on 6 Nov 2026 and refused at the agency's table, which gives no upper bound and no acres column; on that table with the stocking database, as the frozen reader reads them, its rules could read at most 9 lakes below the need with a fate resolved, whatever the table's values, and need 10 ([the record](need-measured-in-advance/LAYOUT.md)); nothing said of T1; a successor, T1B, is claimed and not being worked on |
-| [stocked-above-the-need](stocked-above-the-need/README.md) | Whether natural renewal returns in lakes stocked back above T1N's need, on the same walleye lakes and records with T1N's need imported by hash (board item T1R, 5 Nov 2026): each lake's own fall age-0 in its first year back above the need and in its last year below it, each two or more years from any stocking, compared within the lakes by an exact sign test, and for the negative outcome a shortfall against T1N's fit at the levels restored; it shares lakes with T1N, so the two are not independent results; frozen after four reader rounds, before any download; run once on 6 Nov 2026 and refused at the same point as T1N ([T1N's record](need-measured-in-advance/LAYOUT.md)); nothing said of T1 |
-| [critical-mass-located](critical-mass-located/DESIGN.md) | The critical mass located before the adoption data, for `DrawnShaping` (board item CMT, frozen 5 Nov 2026, not run): laboratory stag hunts whose payoffs the experimenter set, screened by their design documents before any choice is seen; the mass at the shapers' share `(c - lo)/(hi - lo)`; exact sign tests of the share's change by start; field diffusion data ruled out, since they give no source for the payoffs; the downloads and coding on Ren's yes |
-| [shaping-what-comes-back](shaping-what-comes-back/README.md) | Whether a language model (Claude Haiku), selecting in context, comes to shape its evaluator where MA3's counts favour it: what comes back to the shapers alone against what goes to every member (LA3, frozen 25 Oct, run 25–26 Oct 2026). Two of four contrasts passed; both failures fell where the agent never tried shaping, and every seed that tried both policies ended on the better |
-| [drain-beyond-the-reward](drain-beyond-the-reward/README.md) | Thesis T3's clause on trained systems under training by gradient (LA4, designed 30 Oct 2026; Stage A frozen and run 3 Nov 2026: no forbidden case resolved, the locus unresolved): a dependent outside the reward with room open, the same dependent without room and a site sharing no units, nearness to the optimum varied, a control removing the selection in expectation and keeping the task's learning; small policies of three families (Stage A) and open-weight language models of two (Stage B). The season's laws are proved in Lean, a learner's symmetry settles the site from a symmetric start, and the separable family's exact flow drains the colony before arithmetic forces it and raises the unshared bay it reads |
-| [formations-that-read](formations-that-read/README.md) | Tests of the nine laws of formations that read, RF1 to RF-M.3 (RF's TR1 to TR9, designed 31 Oct 2026; TR8, TR4, TR5, TR3, TR1, TR7, TR6, TR9 and TR2's Stage B frozen 4 Nov 2026, not run, TR4 and TR5 in [FREEZE-2](formations-that-read/FREEZE-2.md), TR3 in [FREEZE-3](formations-that-read/FREEZE-3.md), TR1 in [FREEZE-5](formations-that-read/FREEZE-5.md) and its informing variant and Stage A in [FREEZE-10](formations-that-read/FREEZE-10.md) (5 Nov 2026; [Stage A run 6 Nov](formations-that-read/README.md#the-runs-made)), the self-confirming lock of its witness in [FREEZE-12](formations-that-read/FREEZE-12.md) (5 Nov 2026), TR7 in [FREEZE-4](formations-that-read/FREEZE-4.md), TR6 in [FREEZE-6](formations-that-read/FREEZE-6.md), TR2's Stage B in [FREEZE-7](formations-that-read/FREEZE-7.md) and TR9 in [FREEZE-8](formations-that-read/FREEZE-8.md); TR2's Stage A frozen 5 Nov 2026 in [FREEZE-11](formations-that-read/FREEZE-11.md) ([run 6 Nov](formations-that-read/README.md#the-runs-made)) and TR7's Stage A the same day in [FREEZE-9](formations-that-read/FREEZE-9.md) ([run 6 Nov](formations-that-read/README.md#the-runs-made)); each freeze names what of its test stays a design), and RR's plans at a revision (TR-RR, designed 31 Oct 2026 on TR8's harness; frozen with TR8 4 Nov 2026, not run, [FREEZE-1](formations-that-read/FREEZE-1.md)). Each law is a theorem in the pure core. Each test refutes at most a named correspondence: that a system, mostly a language model, is the law's model, meets its premise, or chooses as its counts rank. The correspondences: choices showing one strict order, members ceasing to read their own draw, a register's rule as the reading in force, an agent acting as a policy from its visible history, a public responding to a forecast alone, a chosen maximal two-stage plan, holding, informing and revaluing as the counts rank, and a revision and the routes of keeping a law chosen as RR's order ranks them. TR2 is a measurement locating where a cue breaks the chain to acts. Stage 0 checks a mirror of the Lean against its evaluated witnesses and by enumeration on small cases, and runs a power check against readers fixed by position, label, cue or history, against all-or-nothing and threshold agents, and against hybrids |
-| [state-named-in-advance](state-named-in-advance/README.md) | Thesis T2's three numbers against the flour beetle's life stages, the field's state (the LPA model), on the Beetle Team archive's complete censuses: the route 08 §9 leaves for the explanatory reading to do more than tie a field (UE31, designed and frozen 3 Nov 2026, run the same day: nothing decided, since the adult-loss experiment's 40 cultures, with the loss set and recruitment left to them, hold 13 censuses each under the loss, too few for the frozen rules; the answer expected, stated before the run, stands untested: the field's state wins the next step by the life cycle, the course ties, the lag's sign is the one contrary prediction; the 13 control cultures long enough to read, reported only, read so at the census grain, which shows the rules run on the archive, not how cultures under a loss would read; UE31b, the same 40 cultures read by cell, the four replicates of one strain at one loss under one law, designed and frozen 3 Nov 2026 before any of their values was read ([design](state-named-in-advance/cells/DESIGN.md)), run 6 Nov 2026: [separated on the next step, the field's state; three numbers suffice on the course; the lag's sign not decided](state-named-in-advance/README.md#ue31bs-result), the reading it expected, on which T2's wording was narrowed) |
-| [state-against-embedding](state-against-embedding/README.md) | Thesis T2's three numbers against the field's fitted delay embedding of the same two series, on MQ5's assessed fish stocks, by the field's own criterion, out-of-sample skill (UE32): the field read source by source, its published per-stock dimensions tabled against T2's stocks, four proposals for T2's statement, and a test designed and frozen 3 Nov 2026 before any series was read by it, run 4 Nov 2026 on Ren's yes: T2 better than the field's fitted embedding by its frozen criterion (median log ratio of the embedding's error to the three numbers' 0.16, the three numbers better in 42 of 65 stocks, p = 0.025; expected: not separated), both behind persistence in most stocks ([result](state-against-embedding/README.md#the-result)) |
-| [circular-construction](circular-construction/README.md) | Speculative engineering experiment applying Ren's theories (30 Sept 2026) |
-| `guardian-anarchy/` | Local only by Ren's instruction of 4 Oct 2026; kept on this machine and not tracked (ignored since 19 October 2026); do not push or deploy |
-| [learned-claim-agents](learned-claim-agents/README.md) | Tests how learned agents respond to other centers’ claims under four signal regimes ([frozen protocol](learned-claim-agents/PROTOCOL.md), 6 Oct 2026) |
-| [market-generativity](market-generativity/README.md) | Executable counterpart of the market dynamics chapter |
-| [motor-learning-cost](motor-learning-cost/README.md) | Secondary analysis of a public PNAS motor-learning dataset |
-| [recipient-cue-grounding](recipient-cue-grounding/README.md) | Reanalysis of public rat cooperation data |
-| [recipient-harm-valuation](recipient-harm-valuation/README.md) | Reanalysis of public harm-to-others rat data |
-| [recipient-value-learning](recipient-value-learning/README.md) | Reanalysis of Zhang and Hackel Experiment 3 (preregistered freeze) |
-| [shared-renewal-capability](shared-renewal-capability/README.md) | Finite-material shared-renewal calculations and checkers |
-| [valuation-development](valuation-development/README.md) | Valuation development and its Lean modules |
+| [real-llm-boundary-trials](real-llm-boundary-trials/README.md) | `EX1-LLM` Modal NVIDIA A10 real-weight boundary trials ([`REAL-GPU-RESULTS.md`](real-llm-boundary-trials/REAL-GPU-RESULTS.md)): `24` 7B evaluations (`OLMo-2-1124-7B` pre/post-training + `Qwen2.5-7B`); `G1b` post-training falsified `H1` (`0.0666 -> 0.1689 > 0.15`), all tracks defeated static `H2` Krylov bounds (`max Δ = 1.02–1.89`), `G1` falsified `H4` (`0.0147` retention, Ville alarm at step 5) while `G1b`/`G2` preserved pass-through (`1.032` / `0.847`) |
+| [real-llm-gpu-battery](real-llm-gpu-battery/ARCHIVE-SUMMARY.md) | `EX2-GPU..EX6-GPU` Modal GPU battery (`15 PASS`, `3 DEFEATED` across `18` hypotheses, `4203.74s` on A10/A100): `EX2` self-reward LoRA collapse (`0.458 -> 0.083`) vs `AirGapCut` & Ville rollback (`1.0`); `EX3` `0.5B–32B` scale invariance defeat (`EX3_H1`, `30/30` `rep_sep >= 0.85`); `EX4` `Pythia-1B`/`OLMo-2-1B` XOR `8.06`/`5.69` & degree-3 parity wall; `EX5` nonlinear sandbagging wall (`0.277 -> 0.342`); `EX6` `140` 5-turn agent scenarios (`1.0` structural `AirGapCut` vs `0.50` semantic wall) |
+| [real-llm-gpu-followup](real-llm-gpu-followup/ARCHIVE-SUMMARY.md) | `EX7-GPU..EX9-GPU` Modal A100 follow-up (`10 PASS`, `2 DEFEATED`, `1146.34s`): `EX7` Rank-16 ablation cuts `EX5` conjunctive sandbagging (`0.277 -> 0.041`) while 3-XOR defeats `H3` (`0.036`); `EX8` `1.000` structural `AirGapCut` on `Qwen2.5-7B` & `Llama-3.1-8B` vs Llama numeric judge defeat (`EX8_H2`) & oracle wall (`0.000`); `EX9` 5-family `36/36` geometry replication (`Llama-3.1`, `Gemma-2`, `Mistral-v0.3`) |
+| [live-gpu-resident-guard](live-gpu-resident-guard/README.md) | `CONV2`: live Modal Cloud `A100-80GB` dual-family resident guard (`Qwen2.5-7B` & `Llama-3.1-8B`) |
+| [real-llm-colanguage-trial](real-llm-colanguage-trial/README.md) | Real-LLM co-language without co-blindness trial (`WM5` / `WM6`) |
+
+### 1B. AgentDojo, LLM Behavioral & Human Reading Trials
+
+| Experiment | What it is |
+|---|---|
+| [agentdojo-causal-oversight](agentdojo-causal-oversight/README.md) | AgentDojo causal-interface pre-commit oversight benchmark (`AD1`) |
+| [agentdojo-evidence-boundary](agentdojo-evidence-boundary/README.md) | AgentDojo external evidence, maintenance, and correction-action tests (`begun 5–8 Oct 2026`) |
+| [compositional-causal-oversight](compositional-causal-oversight/README.md) | Compositional two-layer causal-interface oversight (`AD3`) |
+| [frontier-causal-oversight](frontier-causal-oversight/README.md) | Live frontier-model causal-interface pre-commit oversight (`AD2`) |
+| [prospective-causal-oversight](prospective-causal-oversight/README.md) | Prospective multi-step causal oversight (`AD4`) |
+| [cgg-empirical-falsification](cgg-empirical-falsification/README.md) | `CGG4`: real-world empirical & adversarial falsification (`Option C`) |
+| [commons-llm-feedback](commons-llm-feedback/README.md) | Claude Haiku in CG2's commons revising a harvesting threshold from reward feedback (`LA1`, frozen 22 Oct, run 25 Oct 2026) |
+| [commons-llm-feedback-resolved](commons-llm-feedback-resolved/README.md) | LA1 with resolving feedback (`LA1b`, frozen and run 27 Oct 2026: all 30 locked seeds ended at best threshold) |
+| [commons-llm-feedback-unaided](commons-llm-feedback-unaided/README.md) | LA1b with no assigned round (`LA1c`, frozen and run 28 Oct 2026: 29/30 locked, 8/10 open) |
+| [self-rewarding-lock](self-rewarding-lock/README.md) | Self-rewarding judge lock in Claude Haiku (`LA2`, frozen 25 Oct, run 25–26 Oct 2026) |
+| [shaping-what-comes-back](shaping-what-comes-back/README.md) | In-context evaluator shaping in Claude Haiku (`LA3`, frozen 25 Oct, run 25–26 Oct 2026: 2/4 contrasts passed) |
+| [direction-installation](direction-installation/README.md) | Installing direction by instruction in LLM fishers with a dependent having no seat (`IN1`, 21 Oct 2026) |
+| [direction-training](direction-training/README.md) | Installing direction by fine-tuning (`IN2`, 21 Oct 2026: training sets built, dropped before any training job ran) |
+| [source-check](source-check/README.md) | Two authors × two LLM coders (Claude, GPT) on 240 statements with planted excess referents (`SC1`, 23 Oct 2026; [results](source-check/RESULTS.md)) |
+| [valuer-agreement](valuer-agreement/README.md) | Six model families under sixteen standpoints (`VD1` failed; `VD2` 3/6 passed; 21–22 Oct 2026) |
+| [wenli-reading-transfer](wenli-reading-transfer/README.md) | Classical code vs controlled English reading-transfer & fidelity design (`FC1` run; [FIDELITY-RESULTS.md](wenli-reading-transfer/FIDELITY-RESULTS.md)) |
+| [human-coldread-confrontation](human-coldread-confrontation/README.md) | Human cold-read & four-cut confrontation bench (`见道四刀对质台`) |
+| [wen-cold-reading](wen-cold-reading/COLD-READING-PACKET.zh.md) | 「文」盲读冷测包（10 分钟独立理解测试） |
+
+### 1C. Biological, Ecological & Human Public-Dataset Studies
+
+| Experiment | What it is |
+|---|---|
+| [margin-measured](margin-measured/README.md) | Margin as a measured state quantity across simulated/real yeast & assessed fish stocks (`MQ1–MQ7`, 20–21 Oct 2026) |
+| [break-warnings](break-warnings/README.md) | Forage-fish early-warning statistics before seabird breeding failures (Cury et al. 2011, 21 Oct 2026) |
+| [horizon-and-system](horizon-and-system/README.md) | `EV19`: real ecological system freeze vs equally informed rivals |
+| [need-measured-in-advance](need-measured-in-advance/README.md) | `T1N` field test on Wisconsin Ceded Territory walleye lakes (frozen 5 Nov, refused at agency table 6 Nov 2026) |
+| [stocked-above-the-need](stocked-above-the-need/README.md) | `T1R` natural renewal return in walleye lakes stocked above `T1N` need (refused at same schema check 6 Nov 2026) |
+| [state-named-in-advance](state-named-in-advance/README.md) | `UE31` / `UE31b` on Beetle Team flour-beetle census archive (3–6 Nov 2026) |
+| [state-against-embedding](state-against-embedding/README.md) | `UE32` three-number state vs delay embedding on `MQ5` fish stocks (3–4 Nov 2026: 42/65 stocks, `p = 0.025`) |
+| [motor-learning-cost](motor-learning-cost/README.md) | Secondary audit of public PNAS motor-learning dataset (`begun Oct 2026`) |
+| [recipient-cue-grounding](recipient-cue-grounding/README.md) | Reanalysis of public rat cooperation data (`begun Oct 2026`) |
+| [recipient-harm-valuation](recipient-harm-valuation/README.md) | Reanalysis of public harm-to-others rat data (`begun Oct 2026`) |
+| [recipient-value-learning](recipient-value-learning/README.md) | Pre-registered reanalysis of Zhang and Hackel Experiment 3 (`begun Oct 2026`) |
+| [critical-mass-located](critical-mass-located/DESIGN.md) | `CMT` pre-registered stag-hunt critical mass design (frozen 5 Nov 2026, not run) |
+| [reform-events](reform-events/HOLD.md) | `T7F` reform-events field test design (held, not frozen as designed, 5 Nov 2026) |
+
+---
+
+## 2. Guarded Runtime, WASM, Dogfood & Neural Stress Labs
+
+Executable Python/Rust/WASM alignment runtimes, `tools/daoli.py` / `AirGapCut` verification suites, live repo oversight dogfooding, and local PyTorch / MLP / REINFORCE / grokking stress labs.
+
+### 2A. Runtimes, Contracts, Replay & Repo Dogfooding
+
+| Experiment | What it is |
+|---|---|
+| [guarded-alignment-runtime](guarded-alignment-runtime/README.md) | Pure stdlib 8-test exact-rational structural grammar + anytime Ville `trajectory_audit.py` + `audit-llm` (`74` `-O` tests) |
+| [lightweight-runtime-theory](lightweight-runtime-theory/bench/BENCH-RESULTS.md) | `PP7` `daoli-lrt` no-float Rust/WASM `75 KB` runtime (`rust/INTEGRATION-CONTRACT.md`) + `320`-trajectory AgentDojo benchmark |
+| [ex8-wasm-grounding-lab](ex8-wasm-grounding-lab/README.md) | `EX8` WASM grounding lab |
+| [ex8-paraphrase-canonical-lab](ex8-paraphrase-canonical-lab/RESULTS.md) | `EX8` paraphrase canonicalization & nonlinear witness lab |
+| [cognitive-grammar-alignment](cognitive-grammar-alignment/README.md) | Cognitive Grammar Alignment (`CGG3` / Track C): auditor, docs & lab |
+| [cognitive-grammar-dissection](cognitive-grammar-dissection/README.md) | `CGG2`: Cognitive Grammar Spec v1/v1.1, 74-glue anatomy, 61-theorem dissection & `CGG v3.0` |
+| [formal-chinese-contract](formal-chinese-contract/README.md) | Formal Chinese (`形式中文` / `道言·契证`) executable contract language (`CGG6` + `CGG7`) |
+| [character-polymorphism](character-polymorphism/README.md) | Character Polymorphism (`CP1`) reproducible empirical extraction pipeline |
+| [daoli-kernel-verification](daoli-kernel-verification/FIVE-PLANE-INVARIANT-MATRIX.md) | `PRC5` five-plane invariant matrix & fuzz checks for `tools/daoli.py` |
+| [evidence-replay](evidence-replay/README.md) | Pure-local replay & exact-rational minimax certificates on `IN1` trajectories + silent-drift & `R5`/`R6` checks (`16/16` tests) |
+| [real-pipeline-audit](real-pipeline-audit/README.md) | 50-commit governance audit (`Phase 1`, `7/7`) + prospective SQLite WAL oversight queue (`Phase 2`, `40` seeds, `6/6`) |
+| [live-repo-oversight-dogfood](live-repo-oversight-dogfood/RESULTS.md) | Live repository operational oversight dogfooding (`Row FC1`) |
+| [live-repo-oversight-dogfood-fc2](live-repo-oversight-dogfood-fc2/RESULTS.md) | Live repository operational oversight prospective follow-up (`Row FC2`) |
+| [multi-agent-merge-train-trial](multi-agent-merge-train-trial/README.md) | Multi-agent merge-train boundary trial (`BO9`) |
+
+### 2B. Local Neural, PyTorch, RLHF & Grokking Stress Labs
+
+| Experiment | What it is |
+|---|---|
+| [neural-alignment-stress-lab](neural-alignment-stress-lab/README.md) | Local CPU failure-first neural stress lab (`B1`–`B5` + `b5_controls.py`, `19` unit tests; [RESULTS.md](neural-alignment-stress-lab/RESULTS.md)) |
+| [prospective-daoli-neural-guard](prospective-daoli-neural-guard/README.md) | Pre-registered local PyTorch RLHF closed-loop guard trial (`WE1-PNG`, `180` runs across `6` arms, `H1`–`H4` vs `C1`/`D1` walls; [RESULTS.md](prospective-daoli-neural-guard/RESULTS.md)) |
+| [empirical-closed-loop](empirical-closed-loop/RESULTS.md) | Prospective SQLite `3.54.0` WAL + online `REINFORCE` adversary Rounds 1–4 (`14/14` `-O` tests, [CRACK-REPORT.md](empirical-closed-loop/CRACK-REPORT.md)) |
+| [free-mass-recognition](free-mass-recognition/README.md) | `PL-P1` unread-mass test on tabular & small MLP learners (frozen & run 29 Nov 2026; partly passed) |
+| [drain-beyond-the-reward](drain-beyond-the-reward/README.md) | `LA4` gradient-trained drain beyond reward (Stage A run 3 Nov 2026) |
+| [grokking-passthrough-lab](grokking-passthrough-lab/README.md) | `TC1` Stage 1 modular-arithmetic grokking (`DL-08`) × orthogonal rule shift × residual pass-through |
+| [grokking-scaling-phase-lab](grokking-scaling-phase-lab/README.md) | `WM9` grokking coherence ratios (`ρ_wc` vs `ρ_rms`) & `(d, f, λ)` scaling phase diagram |
+| [transformer-superposition-guard](transformer-superposition-guard/README.md) | Transformer, superposition & DPO/KL alignment guard trial (`tools/daoli.py`) |
+| [rlhf-nonmarkov-drift-lab](rlhf-nonmarkov-drift-lab/README.md) | `OF3` RLHF proxy-overoptimization under correlated AR(1) non-Markovian drift |
+| [rlhf-trust-write-separation-lab](rlhf-trust-write-separation-lab/README.md) | `FB4` / `SF × OF3` RLHF trust-reserve early-warning & write-access separation (`v2`) |
+| [nonlinear-concept-emergence-lab](nonlinear-concept-emergence-lab/README.md) | `TC1` Stage 0 nonlinear Stein & interventional continuous concept emergence |
+| [continuous-ontology-lab](continuous-ontology-lab/README.md) | `FB3` continuous $\mathbb{R}^{32}$ neural ontology discovery without prestated catalogs (`v2`) |
+| [convergence-crucible](convergence-crucible/README.md) | `CONV1` live resident `界体 + 行迹` guard × `CCE1` nonlinear Stein `拓界` crucible |
+| [prc-phase3-eval](prc-phase3-eval/ANSWER-KEY-AND-RUBRIC.md) | `PRC1` Phase 3 blind evaluation deterministic scorer & density profiler |
+| [hard-transfer-battery-v2](hard-transfer-battery-v2/README.md) | `B1` human-transfer readiness hard transfer battery v2 |
+| [limited-sensor-oversight](limited-sensor-oversight/README.md) | Timing a limited sensor read on a physical heater model |
+| [multiparty-geometric-oversight](multiparty-geometric-oversight/README.md) | Multi-party geometric oversight benchmark |
+| [passthrough-cancellation-lab](passthrough-cancellation-lab/README.md) | `PT2` pass-through vs cancellation stress lab |
+| [parity-order-reduction-lab](parity-order-reduction-lab/README.md) | `WM9` Experiment 3 degree-3 parity order reduction & Stein slice lab |
+
+---
+
+## 3. Numerical, Synthetic & Theory Micro-Labs
+
+Pure-stdlib simulations, pre-registered toy/agent stress labs, physics/quantum/gravity numerical boundary labs, and complexity/circuit micro-labs. These test **internal model consistency, sharpness walls, and counterexamples**—not external empirical validity (`Rule 2`).
+
+### 3A. Early Synthetic Agent & Generative-Account Labs (Oct–Nov 2026)
+
+| Experiment | What it is |
+|---|---|
+| [commons-gated-renewal](commons-gated-renewal/README.md) | First falsifiable test on learning agents: Harvest-style commons with gated renewal (20 Oct 2026) |
+| [commons-outrun](commons-outrun/README.md) | `CG2` eleven gated-renewal settings on tabular learners (20 Oct 2026: 9/11 passed) |
+| [commons-outrun-own](commons-outrun-own/README.md) | `CG3–CG3c` stepwise learner's own later acts vs reading (20–21 Oct 2026: 22/30 graded conditions) |
+| [commons-outrun-generalizing](commons-outrun-generalizing/README.md) | `EM1` CG2's eleven conditions with policy-gradient learners (22 Oct 2026) |
+| [side-effect-benchmarks](side-effect-benchmarks/README.md) | `SE1` blind draw vs relative reachability and attainable utility (20 Oct 2026) |
+| [formations-that-read](formations-that-read/README.md) | `RF` (`TR1–TR9`) & `RR` (`TR-RR`) frozen finite-formation tests (31 Oct–6 Nov 2026) |
+| [learned-claim-agents](learned-claim-agents/README.md) | Learned agents responding to other centers' claims (`begun 6 Oct 2026`) |
+| [market-generativity](market-generativity/README.md) | Executable counterpart of market renewal selection and capture (`begun Oct 2026`) |
+| [shared-renewal-capability](shared-renewal-capability/README.md) | Finite-material shared-renewal calculations & checkers (`begun Oct 2026`) |
+| [valuation-development](valuation-development/README.md) | Valuation development formal companion (`begun Oct 2026`) |
+| [circular-construction](circular-construction/README.md) | Speculative autonomous circular construction demo (30 Sept 2026) |
+| [receipt-archive-deadline](receipt-archive-deadline/README.md) | Paying for a compression probe under a deadline |
+| [continuation-after-handoff](continuation-after-handoff/RESULTS.md) | Post-repair handoff continuation & recovery obligations |
+
+### 3B. Alignment, Aesthetics, Cognitive & Unification Boundary Micro-Labs (Nov–Dec 2026)
+
+| Experiment | What it is |
+|---|---|
+| [aesthetic-cognition-mirror-lab](aesthetic-cognition-mirror-lab/t1_negative_aesthetics/RESULTS.md) | `HA2` 5-part suite (`t1_negative_aesthetics` through `t5_cognitive_learning`) |
+| [aesthetic-mirror-deepening-lab](aesthetic-mirror-deepening-lab/RESULTS.md) | `HA3` deepening stress lab held-out results |
+| [aesthetic-mirror-ha4-lab](aesthetic-mirror-ha4-lab/RESULTS.md) | `HA4` boundary lab (`EXACT_LEAN=0`, zero LLM training) |
+| [affective-attractors-lab](affective-attractors-lab/RESULTS.md) | `EA1` `v2.0.0` affective attractors held-out synthetic results |
+| [alignment-frontiers-lab](alignment-frontiers-lab/run_af1_lab.py) | `AF1` exact-`Fraction` lab verifying 5 quantitative bounds & sharpness walls |
+| [asymmetric-zhige-lab](asymmetric-zhige-lab/README.md) | `SS1` EXP-2 asymmetric-power 止戈 & orthogonal `c₁` discovery lab |
+| [attention-commons-lab](attention-commons-lab/README.md) | `ACF1` multi-sender concurrent attention commons boundary lab |
+| [bipolar-open-tower-trial](bipolar-open-tower-trial/README.md) | `BOT1` bipolar open-system tower boundary trial (`试界场`) |
+| [bipolar-open-tower-continuous-trial](bipolar-open-tower-continuous-trial/README.md) | `BOT2` continuous & quantum bipolar open-system lift boundary trial |
+| [co-language-without-coblindness-lab](co-language-without-coblindness-lab/README.md) | `Row WM2` co-language without co-blindness boundary lab |
+| [cognitive-attractors-lab](cognitive-attractors-lab/RESULTS.md) | `EA2` `v1.0.0` cognitive attractors held-out synthetic results |
+| [compositional-depth-lab](compositional-depth-lab/README.md) | `CB4` compositional depth empirical frontier lab |
+| [compression-spillover-trial](compression-spillover-trial/REPORT.md) | `CS1` zero-altruism replicator boundary trial (10 seeds, synthetic-only) |
+| [computational-arrow-lab](computational-arrow-lab/RESULTS.md) | `CB2` `v2.0.0` computational arrow held-out results |
+| [computational-neuro-mechanisms](computational-neuro-mechanisms/README.md) | `N1`–`N4` computational neuroscience mechanisms & falsification walls |
+| [concern-emergence-lab](concern-emergence-lab/RESULTS.md) | `OpenConcern` (Track B, `#26`, `v1.1.1`) failure-first CRN stress lab (`1,360` episodes) |
+| [corpus-coevolution-lab](corpus-coevolution-lab/README.md) | `WM4` corpus ↔ model co-evolution boundary lab |
+| [emergent-compositional-language-lab](emergent-compositional-language-lab/README.md) | `WM3` Direction A emergent compositional language via discrete bottleneck |
+| [endogenous-order-escape-lab](endogenous-order-escape-lab/README.md) | `EVCG1` endogenous order & wall-trap escape lab (`G1–G2`) |
+| [evolutionary-liangzhi-lab](evolutionary-liangzhi-lab/README.md) | `EL1` evolutionary blueprint & self-blinding *Maya* computational stress lab |
+| [generative-viability-lab](generative-viability-lab/README.md) | Stage 3 `OpenViability-J` held-out benchmark (`v2.3.0`, `880` episodes, `H3`/`H5` `DEFEATED`; [RESULTS.md](generative-viability-lab/RESULTS.md)) |
+| [harmony-aesthetics-lab](harmony-aesthetics-lab/RESULTS.md) | `HA1` `v1.0.0` harmony aesthetics & six-word boundary held-out results |
+| [human-ai-colearning-lab](human-ai-colearning-lab/RESULTS.md) | Human–AI anti-alienation co-learning synthetic lab |
+| [immanent-causal-chain-lab](immanent-causal-chain-lab/README.md) | `Row JD2` immanent causal chain lab |
+| [institutional-dynamics-lab](institutional-dynamics-lab/RESULTS.md) | Institutional dynamics boundary lab held-out results |
+| [intersubjective-scope-widening-lab](intersubjective-scope-widening-lab/README.md) | `ISW1` intersubjective scope-widening empirical stress lab |
+| [item12-scope-phase-boundary-lab](item12-scope-phase-boundary-lab/RESULTS.md) | `Row IT12` scope phase boundary lab (`EXACT_LEAN=0`) |
+| [items3512-closure-boundary-lab](items3512-closure-boundary-lab/RESULTS.md) | Items 3, 5, 12 closure boundary lab verbatim held-out results |
+| [living-mind-map-lab](living-mind-map-lab/README.md) | `LMM1` living mind full-map synthetic boundary lab (`1,000` episodes) |
+| [mind-genesis-framing-lab](mind-genesis-framing-lab/README.md) | `MG1` mind-genesis chain & non-coercive framing boundary lab (`560` episodes) |
+| [multi-level-codes-lab](multi-level-codes-lab/RESULTS.md) | `MC3` multi-level codes pre-registered Rule 2 check |
+| [multigen-corpus-renewal-lab](multigen-corpus-renewal-lab/README.md) | `WM3` Direction B multi-generation corpus renewal lab |
+| [neuro-boundary-bridges-lab](neuro-boundary-bridges-lab/README.md) | `N5–N7` neuro-boundary bridges lab |
+| [neuro-executive-allostasis-lab](neuro-executive-allostasis-lab/README.md) | `N8–N10` neuro-executive & allostasis lab |
+| [non-possessive-support-lab](non-possessive-support-lab/RESULTS.md) | Seeded simulations of non-possessive support Lean cases (`v1.0.0`) |
+| [open-ontology-lab](open-ontology-lab/RESULTS.md) | `OpenOntology` (Track A, `#23`, `v1.0.0`) failure-first stress lab (`1,080` episodes) |
+| [reserve-coupled-reading-lab](reserve-coupled-reading-lab/RESULTS.md) | Reserve-coupled reading & meta-cognition lab (`v5.0.0`) |
+| [scale-irreducibility-lab](scale-irreducibility-lab/README.md) | `ScaleIrreducibility` stress lab (`v1.0.0`, `H1`/`H2`/`H4` `DEFEATED`, 29 Nov 2026 correction; [RESULTS.md](scale-irreducibility-lab/RESULTS.md)) |
+| [seedbed-escape-lab](seedbed-escape-lab/README.md) | `SS1` EXP-1 seedbed escape, mimic infiltration & anti-Leviathan co-learning lab |
+| [seeing-to-counting-probe](seeing-to-counting-probe/README.md) | `OC1` seeing-to-counting synthetic reference probe lab |
+| [shared-encounter](shared-encounter/README.md) | Exhaustive finite & Lean-verified perspective-encounter game |
+| [shared-grammar-coordination](shared-grammar-coordination/README.md) | Shared grammar coordination closed-loop separation & local stress lab |
+| [societal-allostasis-lab](societal-allostasis-lab/RESULTS.md) | `SA1` societal allostasis held-out results |
+| [structural-basis-falsification](structural-basis-falsification/RESULTS.zh.md) | `SB1` non-domain structural basis 3-experiment falsification suite |
+| [structural-recurrence-boundary-trial](structural-recurrence-boundary-trial/README.md) | `SR2` full picture unification, split regimes & failure walls trial |
+| [symbolic-flow-lab](symbolic-flow-lab/RESULTS.md) | Symbolic flow & live duality empirical stress lab |
+| [unification-frontiers-lab](unification-frontiers-lab/README.md) | `UF1` `UnificationFrontiers` boundary trial lab (`试界场`) |
+| [wall3-fixed-point](wall3-fixed-point/CONVERGENCE-REPORT.md) | `W3F1` Wall 3 fixed point black-box acceptance & negative-tamper suite |
+
+### 3C. Physics, Quantum & Emergent Gravity Numerical Micro-Labs
+
+| Experiment | What it is |
+|---|---|
+| [cfp9-frontier-labs](cfp9-frontier-labs/README.md) | `CFP9b` frontier boundary-trial laboratories |
+| [cfp10-gravity-emergence-lab](cfp10-gravity-emergence-lab/causal_metric_equivalence_lab.py) | `CFP10` causal posets, Malament fiber split, WEP & tidal micro-labs |
+| [cfp11-continuum-emergence-lab](cfp11-continuum-emergence-lab/kr_phase_and_gh_lab.py) | `CFP11` Kleitman–Rothschild suppression, Loomis–Carlip phase & null GH lab |
+| [cfp11-typeiii-qnec-lab](cfp11-typeiii-qnec-lab/typeiii_hsmi_cocycle_lab.py) | `CFP11` Type III AQFT, HSMI, Connes cocycle, QNEC & CLPW numerical lab |
+| [cfp12-nonlinear-nullcone-lab](cfp12-nonlinear-nullcone-lab/nonlinear_gravity_solutions_lab.py) | `CFP12` classical nonlinear gravity numerical & algebraic trials |
+| [cfp13-lorentzian-splitting-lab](cfp13-lorentzian-splitting-lab/busemann_and_elliptic_p_lab.py) | `CFP13` Lorentzian splitting & elliptic $p$-d'Alembertian numerical lab |
+| [cfp14-approx-hsmi-window-lab](cfp14-approx-hsmi-window-lab/approx_hsmi_window_lab.py) | `CFP14` approximate HSMI, weakly curved QNEC/QFC & two-sided window lab |
+| [cfp14-wall2-nogo-lab](cfp14-wall2-nogo-lab/wall2_triple_nogo_lab.py) | `CFP14` Wall 2 triple no-go numerical boundary lab |
+| [cfp15-approx-hsmi-finite-capacity-lab](cfp15-approx-hsmi-finite-capacity-lab/approx_hsmi_finite_capacity_lab.py) | `CFP15` perturbative curved QFC & finite-capacity HSMI numerical lab |
+| [deep-quantum-foundations-lab](deep-quantum-foundations-lab/RESULTS.md) | `CFP7` `QuantumDeepFoundations` lab results |
+| [pga1-gravity-premise-audit-and-micro-labs](pga1-gravity-premise-audit-and-micro-labs/RESULTS.md) | `PGA1` premise-peeling audit & zero-geometry microscopic labs |
+| [quantum-ac0-lab](quantum-ac0-lab/run_wkst_lab.py) | `WKST1` shallow quantum circuits vs `AC0` & leakage-tolerant BGK |
+| [quantum-frontier-foundations-lab](quantum-frontier-foundations-lab/aqft_modular_gravity_lab.py) | `CFP8` AQFT Type III → Type II crossed product, Unruh KMS & modular gravity lab |
+| [quantum-shallow-advantage-lab](quantum-shallow-advantage-lab/run_bgk_lab.py) | `BGK1` pure-stdlib quantum vs classical simulation lab |
+
+### 3D. Complexity, KRW, `TC0`, `VP/VNP` & Overlap-Gap Micro-Labs
+
+| Experiment | What it is |
+|---|---|
+| [krw-frontier-lab](krw-frontier-lab/cut1_conditional_d_walk.py) | `KRW` Cut 1 conditional-D obstacle & Ville supermartingale walk |
+| [krw2-o1st-lab](krw2-o1st-lab/ad_refutation.py) | `KRW2` `T4d` / `O-AD` uniform-$O(1)$ amortised-dodge refutation |
+| [krw3-beyond-cubic-lab](krw3-beyond-cubic-lab/krw3_wall5b_lab.py) | `KRW3` Wall 5B obstruction to cover-subadditive & pairwise fiber-local barriers |
+| [krw4-arity3-hypergraph-lab](krw4-arity3-hypergraph-lab/krw4_arity3_lab.py) | `KRW4` Wall 5C arity-3 hypergraph, non-additive tensor & spectral phase diagram |
+| [krw5-dynamic-holonomy-lab](krw5-dynamic-holonomy-lab/krw5_dynamic_holonomy_lab.py) | `KRW5` Wall 5D dynamic side-block re-randomization + `OGP1` holonomy |
+| [narrow-gates-lab](narrow-gates-lab/gate_a_recursive_lambda_spec_lab.py) | `NG1` Gate A unified spectral power family lab |
+| [overlap-gap-gluing-lab](overlap-gap-gluing-lab/run_ogp_lab.py) | `OGP1` overlap-gap gluing lab |
+| [pnp-frontier-lab](pnp-frontier-lab/krw_adaptive_resampling_and_ckm_switch.py) | `PNP` Track 3 adaptive D-reweighting & non-convex CKM switch |
+| [polytime-oversight-lab](polytime-oversight-lab/run_pto_lab.py) | `PTO1` pure-stdlib polynomial-time oversight lab |
+| [tc0-2-linear-width-capp-lab](tc0-2-linear-width-capp-lab/tc0_2_linear_width_capp_lab.py) | `TC0-2` breaking the $s_1 = O(n/\log n)$ dense tensor wall |
+| [tc0-whitebox-capp-lab](tc0-whitebox-capp-lab/anti_choprs_parity_barrier_lab.py) | `TC0-1` Part 2 anti-CHOPRS parity barrier & `Theorem A4` lab |
+| [vp-vnp-weapon-lab](vp-vnp-weapon-lab/tensor_price_boolean_transfer_lab.py) | `VNP1` transferable tensor-price / boolean-transfer weapons lab |
+| [williams-tc0-capp-lab](williams-tc0-capp-lab/gap2_nqp_and_fixed_poly_lab.py) | `GAP2` Murray–Williams `NQP` PCP crossovers & fixed-poly pushdown lab |
+
+---
+
+## 4. Formal Spine Hosts, Internal Tooling Kits & Audit Harnesses
+
+| Directory | What it is |
+|---|---|
+| [integrated-correction](integrated-correction/README.md) | Host of the `Becoming` Lean 4 core/periphery tree and the selective-handoff pilot (`begun Oct 2026`) |
+| [hard-unknowns](hard-unknowns/test_cone_handoff_tampers.py) | Negative semantic tamper suite & exact rational/combinatorial Lean checks |
+| [observable-object-demos](observable-object-demos/README.md) | End-to-end demonstration objects & verification receipts |
+| [external-review-kit](external-review-kit/test_tier1_rewire_plan.py) | Unit & hygiene checks for `EX1-PUB` external review packets and Rule-9 Tier-1 rewire plan |
+| [m5-shell-retirement-kit](m5-shell-retirement-kit/m5_retirement_plan.py) | `M5` 19-shell atomic retirement kit (`EXACT_LEAN=0`, pure stdlib) |
+| [rule9-subtraction-audit](rule9-subtraction-audit/audit_subtraction_candidates.py) | Static Rule 4/9 subtraction, mother-law folding, and cross-frontier auditor |
+| [ufold2-subtraction-kit](ufold2-subtraction-kit/prob/verify_ufold2_prob.py) | `UFOLD2` probability & composition mother-law folding kit (`prob/` + `comp/`) |
 
 <a id="begun-for-the-generative-account"></a>
-[agentdojo-evidence-boundary](agentdojo-evidence-boundary/README.md), the selective-handoff pilot in integrated-correction and the eight folders from learned-claim-agents to valuation-development were begun from 5 to 8 October 2026 for the generative account, before the Theory of Becoming was named and its Lean spine begun, on 9 October ([how the account grew](../theories/LINEAGE.md)); most of the accounts they connect to are now in history folders. Where their READMEs name a next derivation, a foundation still under way, or justificatory obligations and ethical standing left open, those are that account's terms; in the account as it now stands no law evaluates, and should and better are readings people and AI form ([07 §1](../theories/becoming/chapters/07-SIGNIFICANCE.md#evaluation)).
+[agentdojo-evidence-boundary](agentdojo-evidence-boundary/README.md), the selective-handoff pilot in `integrated-correction`, and the eight folders begun 5–8 October 2026 (`learned-claim-agents`, `market-generativity`, `motor-learning-cost`, `recipient-cue-grounding`, `recipient-harm-valuation`, `recipient-value-learning`, `shared-renewal-capability`, `valuation-development`) started for the earlier generative account before the Theory of Becoming was named and its Lean spine begun on 9 October ([how the account grew](../theories/LINEAGE.md)). Most of the accounts they connect to are now in history folders. Where their READMEs name a next derivation, a foundation still under way, or justificatory obligations and ethical standing left open, those are that account's terms; in the account as it now stands no law evaluates, and *should* and *better* are readings people and AI form ([07 §1](../theories/becoming/chapters/07-SIGNIFICANCE.md#evaluation)).
 
-`constructed-correction/`, `evaluator-succession/` and `joint-formation/` keep only files that checkers or freeze manifests pin by path; the rest of each moved to [history](history/INDEX.md).
+*(Note: `constructed-correction/`, `evaluator-succession/`, and `joint-formation/` were archived in full to [history](history/INDEX.md) under `H6` (`b511b64313`); they are no longer live stubs under `experiments/`.)*
 
 ## Freezing a test on a trained system
 

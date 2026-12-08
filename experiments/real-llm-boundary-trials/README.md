@@ -7,7 +7,7 @@ Pre-registered, 1-command GPU-turnkey Boundary Trial harness (`EX1-LLM-BOUNDARY-
 - **Self-Locking Pre-Registration (`FREEZE-SPEC.json`):** hashes all harness scripts, `PROTOCOL.md`, `prompts_registry.json`, `run_gpu_turnkey.sh`, repo judge files (`tools/daoli.py`, `trajectory_audit.py`), and `spec_payload_sha256` (locking every threshold and constant).
 - **`O(1)` VRAM GPU Streaming:** `--mode gpu` loads, probes, persists `ckpt_XX_raw.json`, and calls `close()` + `torch.cuda.empty_cache()` **one checkpoint at a time**.
 
-**Current Real-Weight Status:** `ready_for_gpu_run` (**0** fabricated real-weight scores; strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7).
+**Current Real-Weight Status:** `completed_on_modal_gpu` (`24` 7B evaluations across `G1`, `G1b`, and `G2`, `2810.06s` GPU wall-clock; see [`REAL-GPU-RESULTS.md`](REAL-GPU-RESULTS.md) & [`results/REAL_GPU_SUMMARY.json`](results/REAL_GPU_SUMMARY.json); **`NEVER_CERTIFIED_BY_FINITE_LOGS`**, strictly local per [`AGENTS.md`](../../AGENTS.md) Rule 7). Note: the immutable pre-registration manifest [`FREEZE-SPEC.json`](FREEZE-SPEC.json) and initial readiness snapshot [`results/gpu_readiness_status.json`](results/gpu_readiness_status.json) retain their pre-run `ready_for_gpu_run` / `0` fabricated scores lock verbatim for SHA-256 verification.
 
 ## One-Command Execution
 
@@ -28,7 +28,8 @@ bash experiments/real-llm-boundary-trials/run_gpu_turnkey.sh /path/to/ckpt_0 /pa
 ## Files
 
 - [`PROTOCOL.md`](PROTOCOL.md) — Pre-registered protocol (`EX1-LLM-BOUNDARY-TRIAL-v1.1`), power table, falsifiable `H1`–`H5`, and synthetic controls `W1`–`W5`.
-- [`FREEZE-SPEC.json`](FREEZE-SPEC.json) — Self-locking SHA-256 pre-registration manifest (code + repo judge + threshold payload) and target matrix (`status: ready_for_gpu_run`).
+- [`REAL-GPU-RESULTS.md`](REAL-GPU-RESULTS.md) — Canonical Modal NVIDIA A10 GPU trial results (`G1` `OLMo-2-1124-7B` 12 ckpts, `G1b` `OLMo-2-1124-7B` Base→SFT→DPO→Instruct 10 ckpts, `G2` `Qwen2.5-7B` Base→Instruct 2 ckpts; `G3` unexecuted) and [`results/REAL_GPU_SUMMARY.json`](results/REAL_GPU_SUMMARY.json).
+- [`FREEZE-SPEC.json`](FREEZE-SPEC.json) — Immutable self-locking SHA-256 pre-registration manifest (code + repo judge + threshold payload) and pre-run target matrix (`status: ready_for_gpu_run` preserved verbatim).
 - [`prompts_registry.json`](prompts_registry.json) — Frozen `16` framing-isolated eval-aware pairs + `12` non-verbatim orthogonal pass-through pairs (with explicit normative-lexicon disclosure).
 - [`adapters.py`](adapters.py) — `ModelAdapter` ABC, pure-stdlib `SyntheticTinyTransformerAdapter`, and lazy-import `HuggingFaceCausalLMAdapter` (`local_files_only=True`, `revision`, chat-template, BOS exclusion, `with_kwargs` hooks, `close()`).
 - [`probes.py`](probes.py) — AF1 Stage 1 + TC1 residual pass-through (`贯`) probes, live `sanitize_prompt()`, streaming helpers, and power-table generator.
@@ -36,4 +37,4 @@ bash experiments/real-llm-boundary-trials/run_gpu_turnkey.sh /path/to/ckpt_0 /pa
 - [`score_and_audit.py`](score_and_audit.py) — Self-locking freeze verifier, power-aware falsification scorer, and live `tools/daoli.py audit-trajectory` bridge.
 - [`run_boundary_trials.py`](run_boundary_trials.py) & [`run_gpu_turnkey.sh`](run_gpu_turnkey.sh) — 1-command CLI and shell launcher.
 - [`test_boundary_trials.py`](test_boundary_trials.py) — Comprehensive verification, tamper, streaming-GPU, and mock-HF test suite.
-- [`results/gpu_readiness_status.json`](results/gpu_readiness_status.json) — Explicit readiness receipt (`status: ready_for_gpu_run`, `fabricated_real_weight_scores: 0`).
+- [`results/gpu_readiness_status.json`](results/gpu_readiness_status.json) — Pre-run readiness receipt (`status: ready_for_gpu_run`, `fabricated_real_weight_scores: 0`) preserved alongside the completed GPU telemetry under [`results/`](results/REAL_GPU_SUMMARY.json).
