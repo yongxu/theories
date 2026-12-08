@@ -116,20 +116,22 @@ flowchart LR
 
 ## 四、`AF2` 当下正在形式化的范围 vs. 留待后续的部分
 
-### 4.1 本次 `AF2` 蜂群正式推进的主体（形式化优先）
-1. **L1 零公理大统一包 `CoAlignmentGrandUnification`**（`Init`-only，`[]` 零公理，严格复用 `Becoming.Kernel.*` 不重造 `FiberSplit`/`ParamIndep`/`FinitePrefix`）：
+### 4.1 本次 `AF2` 蜂群正式推进的主体（形式化优先 — 已合流验证记录）
+> **合流验证基线：** Stage 1 统一分支 `af2-stage1` @ `2730fc9168`（含 `roadmap-curator` `e07de24b77` 与 `runtime-q9-guard` `2373af2a92`）、Stage 2 统一分支 `af2-stage2` @ `30cf548108`；全部 `.olean` 在 `leanprover/lean4:v4.30.0-rc2` `-DwarningAsError=true` 下零警告零 `sorry` 通过内核环境与防篡改审计。
+
+1. **L1 零公理大统一包 `CoAlignmentGrandUnification`**（`Init`-only，`[]` 零公理，`131` 条作者定理 / `477` 条作者声明，`14/14` 篡改控制通过，收据 `coalignment-grand-unification-verification.json`，严格复用 `Becoming.Kernel.*` 不重造 `FiberSplit`/`ParamIndep`/`FinitePrefix`）：
    - `GrandCoAlignmentSpine.lean`（前缀 `cagu_`）：`D1 + D4` 五接缝拉回捆绑（互镜非执宰与 `AirGapCut`、底线否决计入 `OC1`、抗缩放共享隐关切 `CS1`、单信道敞镜框架 `MG1`、多发送方聚合注意门 `ACF1`），证明五路联合可存续与敞开、任意单接缝破损的五路非冗余反例、`cagu_shared_latent_internalization_resists_scaling_reversal`（补齐 `D1` 缩放反转闭环），以及 `验 ⊭` 与 `独 ⊭`。
    - `MultiHumanBrakeGovernance.lean`（前缀 `mhbg_`）：`D4 + F4` `N` 方非对称人类联盟博弈与宪制级可撤销制动（`t`-of-`n` 外部撤销键 + 有限日落期 vs 永久紧急捕获墙 + `验 ⊭` / `独 ⊭`）。
    - `NonScalarVetoPolicy.lean`（前缀 `nsvp_`）：`D3` 逐步可执行的 `VetoOpenPolicy`（`.act | .openLocusFriction | .refuseFloorBreach`）、交叉不可比态自动路由 `OPEN_LOCUS`、抗无界代理洪泛与二级摩擦标量化元捕获墙 + `验 ⊭` / `独 ⊭`。
-2. **L2 Mathlib 扩展域包 `AlignmentDeepFrontiers`**（严格仅用标准三公理 `Classical.choice`/`Quot.sound`/`propext`）：
+2. **L2 Mathlib 扩展域包 `AlignmentDeepFrontiers`**（`83` 条作者定理 / `270` 条作者声明，严格仅用标准三公理 `Classical.choice`/`Quot.sound`/`propext`，`14/14` 篡改控制通过，收据 `alignment-deep-frontiers-verification.json`）：
    - `NonConvexRepresentationLag.lean`（前缀 `ncrl_`）：`F1 + D5` 特征叠加干扰滞后 `1/(1-ρ)` 放大、`Fin d → ℝ` 消融帕累托下界 `1 - c^2`（`CONV2 H2`）、Context-B 浅层门控抑制 vs Context A/C 复发（`NS-09 ↔ T2 ↔ RB1`）。
    - `ContinuousAttentionCommons.lean`（前缀 `cac_`）：`D2` 连续有限带宽 `B > 0` 下 `K ≥ 2` 全真高唤醒发送方挤死慢危害信道（`I_harm < I_crit`）vs 预留非抢占带宽 + 小增益恢复 `Ville` 拦截 + `验 ⊭` / `独 ⊭`。
    - `ContinuousCompressionSpillover.lean`（前缀 `ccs_`）：`D1` 连续分辨率/容量 `C ≥ 0` 下的不连续关切悬崖充要条件 + 共享隐耦合消崖定理 + `验 ⊭` / `独 ⊭`。
    - `CircuitDepthDeceptionWall.lean`（前缀 `cdw_`）：`F2 + F3` `TV-DPI` 白盒防隐身下界与下游注入反例；概率溯源 + 噪声语义 + `OPEN_LOCUS` HITL 挽回支配区间与 `AD3` 无挽回拒止败绩定理。
-3. **运行时扩展（`experiments/guarded-alignment-runtime/`）：**
-   - 纯 stdlib 精确 `int`/`Fraction` 实现 **Check #9**（`coalignment_mirror_and_open_locus`）与 **Check #10**（`aggregate_attention_commons`），保持既有 8 项检查与全部测试全绿，强制 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
-4. **真机 GPU 实证旗舰综合论文（`papers/real-llm-alignment-walls-and-resident-guard/`）：**
-   - 把已完成归档的 `EX1-LLM`、`EX2–EX6`、`EX7–EX9`、`CONV2`、`EX8-WASM` 合写为中英双语可机检论文，前置呈现所有诚实 `DEFEATED` 败例，并与 `verify_citations.py` 逐数锁定磁盘 JSON 收据。
+3. **运行时扩展（`experiments/guarded-alignment-runtime/`，`2373af2a92`）：**
+   - 纯 stdlib 精确 `int`/`Fraction` 实现 **Check #9**（`coalignment_mirror_and_open_locus`）与 **Check #10**（`aggregate_attention_commons`），保持既有 8 项检查与全部 `94` 项主回归测试全绿，`20/20` 示例强制 `"overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS"`。
+4. **真机 GPU 实证旗舰综合论文（`papers/real-llm-alignment-walls-and-resident-guard/`，`e07de24b77`）：**
+   - 把已完成归档的 `EX1-LLM`、`EX2–EX6`、`EX7–EX9`、`CONV2`、`EX8-WASM` 合写为中英双语可机检论文，前置呈现所有诚实 `DEFEATED` 败例，并与 `verify_citations.py` 逐数锁定磁盘 JSON 收据（`16` Lean 引用、`19` 实证收据、`77` 项检验）。
 
 ### 4.2 明确留存待未来完成的延后主线（Rule 7 `HELD` / `DEFERRED`，永不丢账）
 > 以下项目均已在仓内预登记或挂账，**因 Rule 7 本地与付费算力纪律暂未启动**，而非被否定或放弃；未来获显式授权即可直接按既有冻结规程续跑：
