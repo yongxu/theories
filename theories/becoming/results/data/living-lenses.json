@@ -3395,7 +3395,7 @@
       "mathlib": true,
       "role": "living-lens",
       "lens": "L-life-mind",
-      "fan_in": 3,
+      "fan_in": 4,
       "file_count": 10,
       "direct_pillars": [
         "P1",
@@ -4183,7 +4183,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 8,
+      "file_count": 9,
       "direct_pillars": [
         "P1",
         "P2",
@@ -4201,6 +4201,7 @@
         "CoAlignmentGrandUnification",
         "ConstructiveSynthesis",
         "CryptoClosure",
+        "Item12ScopePhaseBoundary",
         "OperationalSpace",
         "OverlapGapGluing",
         "PnPFrontierBridge",
