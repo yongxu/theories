@@ -413,7 +413,7 @@
         "CognitiveEmpiricalFoundations.distCross_implies_factorized",
         "CognitiveEmpiricalFoundations.factorized_not_implies_distCross"
       ],
-      "sha256": "53bd224734c32102b74c87f4e735d42694120d43f407f1ec9b1b9d9f8cbb0e4f"
+      "sha256": "444db1af642876fb6cbfa30977f8f6bd51d8728114d56d2c52caea30976624c0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/DaoliGrammar/Empirical/SemanticBinding.lean",
@@ -611,17 +611,17 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/daoli-grammar-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "aa0442ac969325b258060ac8c6b1419b991a140bc479724e85393e2c8b594492"
+      "sha256": "b9288db95f8eb27f9e70e0cba304f9a15e40ce374b4ace5419bd3841eddbb0fa"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/check_daoli_grammar.py",
       "role": "integration",
-      "sha256": "0b9b226a3fd30419c1d34e000d4a372e30d1850880a0a915234be795bbd49dbb"
+      "sha256": "31c33a5820565222814c3ad2b3d3288453b9b34660737727ce9e281049e3c31d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/daoli-grammar/test_daoli_grammar_tampers.py",
       "role": "provenance",
-      "sha256": "59bc9c6cef6f844bd3db1ff9302b0e3885ffb39d3c3b8e356a1f3c67bfc6089d"
+      "sha256": "b8d41718ca68be266c2f8540b8dc30dce516cc7cdb67da0b85a00976ad844649"
     },
     {
       "path": "experiments/cgg-empirical-falsification/README.md",

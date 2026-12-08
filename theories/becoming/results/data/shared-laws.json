@@ -67,9 +67,9 @@
   ]
  },
  "counts": {
-  "laws": 5874,
+  "laws": 5879,
   "no_declarations": 10,
-  "outside": 1001,
+  "outside": 1006,
   "grammar": 1384,
   "balance, represented": 693,
   "anchor, not reached": 211,
@@ -11362,6 +11362,45 @@
      "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
      "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
      "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
+    ]
+   },
+   {
+    "law": 5,
+    "declarations": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+    ],
+    "outside": [
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+     "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+     "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+     "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+     "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+     "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+     "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+     "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+     "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+     "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+     "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+     "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+     "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
     ]
    }
   ],
@@ -70496,6 +70535,102 @@
     ],
     "grammar": false,
     "dependence": "anchor, not reached"
+   }
+  ],
+  "strategic-struggle-coalition-and-asymmetric-games": [
+   {
+    "law": 1,
+    "declarations": [
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness"
+    ],
+    "outside": [
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.hezong_blocks_hegemon_iff",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.individual_vulnerability_vs_hezong",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.lianheng_bribe_breaks_coalition_iff",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_core_nonempty_iff_no_blocking_pivot",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.empty_core_cyclic_betrayal_witness",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.principal_enemy_isolation_dominates_multi_front",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.swing_neutralization_strictly_improves_margin",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.united_front_isolation_concrete_witness",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_mechanics_param_indep",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_dominance_not_entails_orientation",
+     "ReflexiveEpistemicGame.CoalitionAndUnitedFront.coalition_evaluative_boundary_witness"
+    ]
+   },
+   {
+    "law": 2,
+    "declarations": [
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness"
+    ],
+    "outside": [
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.local_concentration_beats_uniform_defense",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.uniform_defense_thin_everywhere_wall",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.principal_aspect_flip_iff_net_attrition_gap",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.protracted_reversal_three_stage_witness",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.premature_decisive_clash_loses_wall",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_antagonism_transition_iff",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.contradiction_two_way_regime_shift",
+     "ReflexiveEpistemicGame.AsymmetricAttritionAndReversal.positional_conflict_five_endgames_witness"
+    ]
+   },
+   {
+    "law": 3,
+    "declarations": [
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness"
+    ],
+    "outside": [
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.feint_exploits_fiber_split",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.sunzi_guiguzi_feint_witness",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.deception_blocked_by_burdened_separating_signal",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.concrete_separating_signal_witness",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.schelling_option_removal_strictly_improves_equilibrium",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.overcommitment_brinkmanship_mutual_ruin_wall",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.tempo_asymmetry_preempts_slow_responder",
+     "ReflexiveEpistemicGame.DeceptionCommitmentAndDeterrence.ooda_tempo_preemption_witness"
+    ]
+   },
+   {
+    "law": 4,
+    "declarations": [
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good"
+    ],
+    "outside": [
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.totalizing_victory_locks_victor_into_closed_gfp",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.emergency_exception_ratchets_capture",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.bounded_victory_preserves_viability_and_open_correction",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.dragon_slayer_contrast_witness",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.finite_winning_streak_cannot_certify_invincibility",
+     "ReflexiveEpistemicGame.VictoryWithoutSelfCapture.strategic_win_rate_not_entails_normative_good"
+    ]
    }
   ],
   "strategy-proof-choice-has-a-dictator": [

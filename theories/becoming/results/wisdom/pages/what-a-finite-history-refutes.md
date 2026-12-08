@@ -10,7 +10,7 @@
 
 | Sayings | Independent lines | Languages | Systems | Agreement | Scope | Situational | Divergence | Contrary reading | Checked by a second reader |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 3 | 3 | 2 | 3 | 0 | 0 | 1 | 2 | 0 | 0 of 3 |
+| 7 | 7 | 4 | 6 | 0 | 0 | 1 | 6 | 0 | 0 of 7 |
 
 An independent line counts sayings that come from one another (translation, commentary, quotation, paraphrase, school, variant, parallel) once. Agreement and scope come first; where the sayings diverge from the law or read it contrary comes after, so that disagreement is as visible as agreement.
 
@@ -47,3 +47,34 @@ An independent line counts sayings that come from one another (translation, comm
   Heraclitus, Fragments, DK 22 B94 (the sun’s measures and the ministers of Justice), c. 500 BCE; cited; saying `s-greek-heraclitus-b94`, independent line s-greek-heraclitus-b94
   - **divergence**: DK B94, the conditional that if the sun transgresses its measures the helpers of Justice will find it out. — The saying asserts that a quantity is held within its measures and adds agents (the Erinyes, Justice) who detect and correct a departure. The record proves that a level opposed from both sides within its gap does not cross its mark and settles there, and that a rule reading late needs a band of a stated width; it includes no enforcer beyond the exchange and says nothing of the sun. Version 7 re-read r-ur3-07: A violation can have a finite detecting prefix under the stated test hypotheses, but that possibility neither appoints an agent who will discover it nor establishes the separate assertion that the sun will keep its measures. Blind read: Δίκης alone is a genitive; the locator identifies B94, where a potential transgression and its discovery are distinct from prevention. Regulation can prevent overshoot with appropriately bounded exchanges or oscillate if the bound fails. Neither dynamical witness is the Sun, and detecting an offense by agents of Justice is not proved by opposing a level’s departure. Fault-separated reporting would assume a reporting apparatus absent from the saying. Decision: The two assertions concern staying within limits and discovering a breach. The finite-refutation result is the closer binding for the expressly conditional discovery clause. Regulation bears on the first assertion and does not entail discovery by an agent. (read by UR-L07 (Claude Opus))
   - relation adopted from the second reader by the link's owner (Δίκης alone is a genitive; the locator identifies B94, where a potential transgression and its discovery are distinct from prevention. Regulation can prevent overshoot with appropriately bounded exchanges or oscillate if the bound fails. Neither dynamical witness is the Sun, and detecting an offense by agents of Justice is not proved by opposing a level’s departure. Fault-separated reporting would assume a reporting apparatus absent from the saying.)
+
+### Literary Chinese (`lzh`)
+
+#### chinese/legalist/hanfeizi
+
+- <span lang="lzh-Hant">是以聖人不期脩古，不法常可，論世之事，因爲之備。</span>  
+  韓非子, 五蠹第四十九 (FA1-S-H49:1), c. 3rd century BCE; stored, verbatim through `raw` at `exact`; saying `s-sd1-hanfei-wudu-nonstationary`, independent line s-sd1-hanfei-wudu-nonstationary
+  - rendering (eng, Row SD1 working rendering): <span lang="eng">Therefore the sage neither seeks to imitate antiquity nor takes any fixed rule as permanently valid, but examines the conditions of the present world and prepares measures accordingly.</span>
+  - **divergence**: 是以聖人不期脩古，不法常可，論世之事，因爲之備。. — Step 1: speaks to FinitePrefixFirewall (prefix_factored_closed, sound_prefix_monitor_passes_bad): fixed rules calibrated to past prefixes fail under regime shift. Step 2-3: prescribes sage-ruler conduct ('是以聖人...') and general historical adaptation beyond formal premises (独 ⊭ & 验 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
+  - not read by a second reader
+- <span lang="lzh-Hant">無參驗而必之者，愚也；弗能必而據之者，誣也。</span>  
+  韓非子, 顯學第五十 (FA1-S-H50:1), c. 3rd century BCE; stored, verbatim through `raw` at `exact`; saying `s-sd1-hanfei-xianxue-canyan`, independent line s-sd1-hanfei-xianxue-canyan
+  - rendering (eng, Row SD1 working rendering): <span lang="eng">To treat as certain without cross-checkable evidence is folly; to rely upon what cannot be established as certain is imposture.</span>
+  - **divergence**: 無參驗而必之者，愚也；弗能必而據之者，誣也。. — Step 1: speaks directly to FinitePrefixFirewall / Model-World Boundary (验 ⊭): unverified certainty over finite prefixes is unwarranted. Step 2-3: attaches evaluative labels of blame ('愚', '誣' — folly and imposture) outside bare dynamics (独 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
+  - not read by a second reader
+
+### Undetermined (`und`)
+
+#### chinese/mao/epistemology
+
+- *the original text is owed*  
+  Mao Zedong, On Practice (《实践论》, 1937), Concluding synthesis on practice, knowledge, re-practice, recalled; text owed; saying `s-sd1-mao-practice-loop`, independent line s-sd1-mao-practice-loop
+  - **divergence**: iterative practice-cognition-re-practice error correction loop. — Step 1: speaks to FinitePrefixFirewall and active error-correction probes against subjective blueprint closure. Step 2-3: claims universally that iterative practice-cognition loops advance knowledge toward objective truth across reality, an epistemological generalization beyond finite-prefix refutation (验 ⊭): divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
+  - not read by a second reader
+
+#### european/military/clausewitz
+
+- *the original text is owed*  
+  Carl von Clausewitz, On War (Vom Kriege, 1832), Book I ch. 1 §24 (politics) and ch. 7 (friction), recalled; text owed; saying `s-sd1-clausewitz-politics-friction`, independent line s-sd1-clausewitz-politics-friction
+  - **divergence**: war as continuation of politics, and execution friction / fog of war. — Step 1: friction/fog speaks to FinitePrefixFirewall and non-stationarity (验 ⊭); political subordination speaks to bounded struggle. Step 2-3: combines normative subordination of war to politics (独 ⊭) with universal historical generalizations about all real wars: divergence. (read by Antigravity (Row SD1, 8 Dec 2026))
+  - not read by a second reader

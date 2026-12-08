@@ -1,0 +1,790 @@
+// 《解码归约规约》—— Milestone M4 Wave 3: DCERT\x01 编解码规范与有限片段 β/ζ 归约元理论
+// Wall-4 (`Sort (u + 1)` verifies `Sort u`), `compress-v2` Classical Wen, 0 axioms, `goal_origin === "daoli-goal"`.
+序。
+
+// 0. 核心基础与压缩序言
+型 Exists.{u} (α:Sort u) (P:α→命):命 曰 mk (w:α) (h:P w)。
+型 Option.{u} (α:Type u):Type u 曰 none、 some (val:α)。
+型 List.{u} (α:Type u):Type u 曰 nil、 cons (hd:α) (tl:List.{u} α)。
+型 StratifiedLayer.{u}:Sort (u + 1) 曰 mk (obj:Sort u) (valid:obj→命)。
+
+律 exfalso_thm (P:命) (h:悖):P 证 确 (悖之归 (函 _=>P) h)。
+律 eq_subst.{u} {A:Sort u} (P:A→命) {x y:A} (q:x=y) (hx:P x):P y 证 确 (@同之归.{u,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm.{u} {A:Sort u} {x y:A} (q:x=y):y=x 证 确 (eq_subst.{u} (函 z=>z=x) q (@自同.{u} A x))。
+律 eq_trans.{u} {A:Sort u} {x y z:A} (h1:x=y) (h2:y=z):x=z 证 确 (eq_subst.{u} (函 w=>x=w) h2 h1)。
+律 congr_arg.{u,v} {A:Sort u} {B:Sort v} (f:A→B) {x y:A} (h:x=y):f x=f y 证 确 (eq_subst.{u} (函 z=>f x=f z) h (@自同.{v} B (f x)))。
+律 congr_two.{u,v,w} {A:Sort u} {B:Sort v} {C:Sort w} (f:A→B→C) {a a':A} {b b':B} (ha:a=a') (hb:b=b'):f a b=f a' b' 证
+  确 (eq_trans.{w} (congr_arg.{u,w} (函 x=>f x b) ha) (congr_arg.{v,w} (f a') hb))。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim.{u} {α:Sort u} {P:α→命} {G:命} (e:Exists.{u} α P) (k:凡 w:α,P w→G):G 证 确 (Exists.rec.{u} α P (函 _=>G) k e)。
+律 orElim {A B G:命} (h:A∨B) (ka:A→G) (kb:B→G):G 证 拆 h 曰 a | b、确 (ka a)、确 (kb b)。
+
+定 boolAnd (a b:然否):然否 曰 然否之归.{1} (函 (_:然否)=>然否) 否 b a。
+律 bool_absurd (G:命) (h:否=然):G 证
+  确 (悖之归 (函 _=>G) (@同之归.{1,0} 然否 否 (函 c _=>然否之归.{1} (函 _=>命) 固 悖 c) 固然 然 h))。
+律 boolAnd_split (a b:然否) (h:boolAnd a b=然):a=然∧b=然 证
+  确 (然否之归.{0} (函 x=>boolAnd x b=然→x=然∧b=然)
+    (函 hb=>bool_absurd (否=然∧b=然) hb) (函 hb=>⟨@自同.{1} 然否 然,hb⟩) a h)。
+律 boolAnd_intro {a b:然否} (ha:a=然) (hb:b=然):boolAnd a b=然 证
+  确 (eq_subst.{1} (函 x=>boolAnd x b=然) (eq_symm.{1} ha) hb)。
+
+定 natEq (a b:数):然否 曰
+  DNat.rec.{1} (函 (_:数)=>数→然否)
+    (函 (y:数)=>DNat.rec.{1} (函 (_:数)=>然否) 然 (函 (_:数) (_:然否)=>否) y)
+    (函 (_:数) (ih:数→然否) (y:数)=>DNat.rec.{1} (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+定 natLe (a b:数):然否 曰
+  DNat.rec.{1} (函 (_:数)=>数→然否)
+    (函 (_:数)=>然)
+    (函 (_:数) (ih:数→然否) (y:数)=>DNat.rec.{1} (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+定 natLt (a b:数):然否 曰 natLe (继 a) b。
+
+律 natEq_sound {a b:数} (h:natEq a b=然):a=b 证
+  确 (DNat.rec.{0} (函 x=>凡 y:数,natEq x y=然→x=y)
+    (函 y=>DNat.rec.{0} (函 z=>natEq 0 z=然→0=z) (函 _=>@自同.{1} 数 0) (函 z' _ hb=>bool_absurd (0=继 z') hb) y)
+    (函 x' ih y=>DNat.rec.{0} (函 z=>natEq (继 x') z=然→继 x'=z) (函 hb=>bool_absurd (继 x'=0) hb) (函 z' _ hz=>congr_arg.{1,1} 继 (ih z' hz)) y)
+    a b h)。
+律 natEq_refl (a:数):natEq a a=然 证
+  确 (DNat.rec.{0} (函 x=>natEq x x=然) (@自同.{1} 然否 然) (函 _ ih=>ih) a)。
+律 natLt_irrefl (a:数):~(natLt a a=然) 证
+  确 (DNat.rec.{0} (函 x=>~(natLt x x=然)) (函 h=>bool_absurd 悖 h) (函 _ ih h=>ih h) a)。
+律 natLt_asymm {a b:数} (h1:natLt a b=然) (h2:natLt b a=然):悖 证
+  确 (DNat.rec.{0} (函 x=>凡 y:数,natLt x y=然→natLt y x=然→悖)
+    (函 y _ hb=>bool_absurd 悖 hb)
+    (函 x' ih y=>DNat.rec.{0} (函 z=>natLt (继 x') z=然→natLt z (继 x')=然→悖) (函 ha _=>bool_absurd 悖 ha) (函 z' _ ha hb=>ih z' ha hb) y)
+    a b h1 h2)。
+律 natLe_succ_elim {a b:数} (h:natLe (继 a) b=然):natLe a b=然 证
+  确 (DNat.rec.{0} (函 x=>凡 y:数,natLe (继 x) y=然→natLe x y=然)
+    (函 _ _=>@自同.{1} 然否 然)
+    (函 x' ih y=>DNat.rec.{0} (函 z=>natLe (继 (继 x')) z=然→natLe (继 x') z=然)
+      (函 hb=>bool_absurd _ hb)
+      (函 z' _ hz=>ih z' hz) y)
+    a b h)。
+
+律 natLe_trans {a b c:数} (h1:natLe a b=然) (h2:natLe b c=然):natLe a c=然 证
+  确 (DNat.rec.{0} (函 x=>凡 y z:数,natLe x y=然→natLe y z=然→natLe x z=然)
+    (函 _ _ _ _=>@自同.{1} 然否 然)
+    (函 x' ih y z=>DNat.rec.{0} (函 u=>natLe (继 x') u=然→natLe u z=然→natLe (继 x') z=然)
+      (函 ha _=>bool_absurd _ ha)
+      (函 y' _=>DNat.rec.{0} (函 w=>natLe (继 x') (继 y')=然→natLe (继 y') w=然→natLe (继 x') w=然)
+        (函 _ hb=>bool_absurd _ hb)
+        (函 z' _ ha hb=>ih y' z' ha hb) z) y)
+    a b c h1 h2)。
+
+律 natLt_trans {a b c:数} (h1:natLt a b=然) (h2:natLt b c=然):natLt a c=然 证
+  确 (@natLe_trans (继 a) b c h1 (@natLe_succ_elim b c h2))。
+律 natLt_of_not_lt_ne {a b:数} (h1:natLt a b=否) (h2:natEq a b=否):natLt b a=然 证
+  确 (DNat.rec.{0} (函 x=>凡 y:数,natLt x y=否→natEq x y=否→natLt y x=然)
+    (函 y=>DNat.rec.{0} (函 z=>natLt 0 z=否→natEq 0 z=否→natLt z 0=然)
+      (函 _ he=>bool_absurd (natLt 0 0=然) (eq_symm.{1} he))
+      (函 z' _ hl _=>bool_absurd (natLt (继 z') 0=然) (eq_symm.{1} hl)) y)
+    (函 x' ih y=>DNat.rec.{0} (函 z=>natLt (继 x') z=否→natEq (继 x') z=否→natLt z (继 x')=然)
+      (函 _ _=>@自同.{1} 然否 然)
+      (函 z' _ hl he=>ih z' hl he) y)
+    a b h1 h2)。
+
+// 1. DCERT\x01 魔数头与严格递增污点/愿集规范 (`dcert.wen`, `taint.wen`)
+型 DcertHeader:型 曰 magic_dcert、 malformed (b0 b1 b2 b3 b4:数)。
+定 dcertMagic:DcertHeader 曰 DcertHeader.magic_dcert。
+
+定 isDcertMagic (bs:DcertHeader):然否 曰
+  DcertHeader.rec.{1} (函 (_:DcertHeader)=>然否) 然 (函 (_ _ _ _ _:数)=>否) bs。
+定 decodeHeaderOk (bs:DcertHeader) (ver:数):然否 曰 boolAnd (isDcertMagic bs) (natEq ver 1)。
+
+律 decodeHeaderOk_iff (bs:DcertHeader) (ver:数):(decodeHeaderOk bs ver=然)↔(bs=dcertMagic∧ver=1) 证
+  确 ⟨(DcertHeader.rec.{0} (函 z=>decodeHeaderOk z ver=然→z=dcertMagic∧ver=1)
+      (函 h=>⟨@自同.{1} DcertHeader dcertMagic,natEq_sound (sndP (boolAnd_split 然 (natEq ver 1) h))⟩)
+      (函 _ _ _ _ _ h=>bool_absurd _ (fstP (boolAnd_split 否 (natEq ver 1) h))) bs),
+     (函 h=>boolAnd_intro (eq_subst.{1} (函 z=>isDcertMagic z=然) (eq_symm.{1} (fstP h)) (@自同.{1} 然否 然))
+             (eq_subst.{1} (函 z=>natEq z 1=然) (eq_symm.{1} (sndP h)) (natEq_refl 1)))⟩。
+
+律 decodeHeaderOk_unique {b1 b2:DcertHeader} {v1 v2:数} (h1:decodeHeaderOk b1 v1=然) (h2:decodeHeaderOk b2 v2=然):b1=b2∧v1=v2 证
+  拆 (fstP (decodeHeaderOk_iff b1 v1) h1) 曰 ⟨hb1,hv1⟩、
+  拆 (fstP (decodeHeaderOk_iff b2 v2) h2) 曰 ⟨hb2,hv2⟩、
+  确 ⟨eq_trans.{1} hb1 (eq_symm.{1} hb2),eq_trans.{1} hv1 (eq_symm.{1} hv2)⟩。
+
+律 decodeHeaderOk_rejects_bad_magic {bs:DcertHeader} (ver:数) (h:~(bs=dcertMagic)):~(decodeHeaderOk bs ver=然) 证
+  入 hok、确 (h (fstP (fstP (decodeHeaderOk_iff bs ver) hok)))。
+
+律 decodeHeaderOk_rejects_bad_ver (bs:DcertHeader) {ver:数} (h:~(ver=1)):~(decodeHeaderOk bs ver=然) 证
+  入 hok、确 (h (sndP (fstP (decodeHeaderOk_iff bs ver) hok)))。
+
+定 ListIn (x:数) (xs:List.{0} 数):命 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>命) 悖 (函 (hd:数) (_:List.{0} 数) (ih:命)=>x=hd∨ih) xs。
+定 SubList (xs ys:List.{0} 数):命 曰 凡 x:数,ListIn x xs→ListIn x ys。
+定 StrictAscFrom (p:数) (xs:List.{0} 数):命 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>数→命) (函 (_:数)=>固)
+    (函 (hd:数) (_:List.{0} 数) (ih:数→命) (q:数)=>(natLt q hd=然)∧ih hd) xs p。
+定 StrictAsc (xs:List.{0} 数):命 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>命) 固 (函 (hd:数) (tl:List.{0} 数) (_:命)=>StrictAscFrom hd tl) xs。
+
+定 checkAscFrom (p:数) (xs:List.{0} 数):然否 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>数→然否) (函 (_:数)=>然)
+    (函 (v:数) (_:List.{0} 数) (ih:数→然否) (q:数)=>boolAnd (natLt q v) (ih v)) xs p。
+定 checkTaintSet (xs:List.{0} 数):然否 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>然否) 然 (函 (v:数) (tl:List.{0} 数) (_:然否)=>checkAscFrom v tl) xs。
+
+律 strictAscFrom_tail {p:数} {xs:List.{0} 数} (h:StrictAscFrom p xs):StrictAsc xs 证
+  确 (List.rec.{0,0} 数 (函 zs=>StrictAscFrom p zs→StrictAsc zs) (函 _=>固然) (函 _ _ _ ha=>sndP ha) xs h)。
+
+律 strictAscFrom_not_mem {b:数} {xs:List.{0} 数} (h:StrictAscFrom b xs) {x:数} (hin:ListIn x xs):natLt b x=然 证
+  确 (List.rec.{0,0} 数 (函 zs=>凡 q:数,StrictAscFrom q zs→ListIn x zs→natLt q x=然)
+    (函 q _ hf=>悖之归 (函 _=>natLt q x=然) hf)
+    (函 hd _ ih q hgt hl=>orElim hl (函 heq=>eq_subst.{1} (函 z=>natLt q z=然) (eq_symm.{1} heq) (fstP hgt)) (函 htl=>natLt_trans (fstP hgt) (ih hd (sndP hgt) htl)))
+    xs b h hin)。
+
+律 strictAsc_head_not_mem {x:数} {xs:List.{0} 数} (h:StrictAsc (List.cons.{0} 数 x xs)):~(ListIn x xs) 证
+  入 hin、确 (natLt_irrefl x (strictAscFrom_not_mem h hin))。
+
+律 checkAscFrom_iff_strictAscFrom (xs:List.{0} 数) (p:数):(checkAscFrom p xs=然)↔StrictAscFrom p xs 证
+  确 (List.rec.{0,0} 数 (函 zs=>凡 q:数,(checkAscFrom q zs=然)↔StrictAscFrom q zs)
+    (函 _=>⟨(函 _=>固然),(函 _=>@自同.{1} 然否 然)⟩)
+    (函 v _ ih q=>⟨(函 hc=>令 sp:=boolAnd_split (natLt q v) _ hc; ⟨fstP sp,fstP (ih v) (sndP sp)⟩),
+                   (函 hs=>boolAnd_intro (fstP hs) (sndP (ih v) (sndP hs)))⟩)
+    xs p)。
+
+律 checkTaintSet_iff_strictAsc (xs:List.{0} 数):(checkTaintSet xs=然)↔StrictAsc xs 证
+  确 (List.rec.{0,0} 数 (函 zs=>(checkTaintSet zs=然)↔StrictAsc zs)
+    ⟨(函 _=>固然),(函 _=>@自同.{1} 然否 然)⟩
+    (函 v tl _=>checkAscFrom_iff_strictAscFrom tl v) xs)。
+
+律 checkTaintSet_rejects_dup (x:数) (xs:List.{0} 数) (hin:ListIn x xs):~(checkTaintSet (List.cons.{0} 数 x xs)=然) 证
+  入 hc、确 (strictAsc_head_not_mem (fstP (checkTaintSet_iff_strictAsc (List.cons.{0} 数 x xs)) hc) hin)。
+
+律 checkTaintSet_rejects_unsorted (x y:数) (xs:List.{0} 数) (h:natLt y x=然):~(checkTaintSet (List.cons.{0} 数 x (List.cons.{0} 数 y xs))=然) 证
+  入 hc、确 (natLt_asymm (fstP (fstP (checkTaintSet_iff_strictAsc (List.cons.{0} 数 x (List.cons.{0} 数 y xs))) hc)) h)。
+
+律 strictAsc_head_eq {x y:数} {xt yt:List.{0} 数} (hx:StrictAscFrom x xt) (hy:StrictAscFrom y yt)
+    (h1:SubList (List.cons.{0} 数 x xt) (List.cons.{0} 数 y yt)) (h2:SubList (List.cons.{0} 数 y yt) (List.cons.{0} 数 x xt)):x=y 证
+  确 (orElim (h1 x (左择 (@自同.{1} 数 x))) (函 heq=>heq)
+    (函 hxin=>orElim (h2 y (左择 (@自同.{1} 数 y))) (函 heq2=>eq_symm.{1} heq2)
+      (函 hyin=>悖之归 (函 _=>x=y) (natLt_asymm (strictAscFrom_not_mem hy hxin) (strictAscFrom_not_mem hx hyin)))))。
+
+律 strictAsc_tail_sub {x y:数} {xt yt:List.{0} 数} (hxy:x=y) (hx:StrictAscFrom x xt)
+    (h1:SubList (List.cons.{0} 数 x xt) (List.cons.{0} 数 y yt)):SubList xt yt 证
+  确 (函 z hzin=>orElim (h1 z (右择 hzin))
+    (函 hzy=>悖之归 (函 _=>ListIn z yt) (natLt_irrefl x (eq_subst.{1} (函 w=>natLt x w=然) (eq_trans.{1} hzy (eq_symm.{1} hxy)) (strictAscFrom_not_mem hx hzin))))
+    (函 hzyt=>hzyt))。
+
+律 strictAsc_nil_of_sub_nil {bs:List.{0} 数} (h:SubList bs (List.nil.{0} 数)):List.nil.{0} 数=bs 证
+  确 (List.rec.{0,0} 数 (函 zs=>SubList zs (List.nil.{0} 数)→List.nil.{0} 数=zs)
+    (函 _=>@自同.{1} (List.{0} 数) (List.nil.{0} 数))
+    (函 y yt _ hs2=>悖之归 (函 _=>List.nil.{0} 数=List.cons.{0} 数 y yt) (hs2 y (左择 (@自同.{1} 数 y)))) bs h)。
+
+律 strictAsc_ext_eq {xs ys:List.{0} 数} (hxs:StrictAsc xs) (hys:StrictAsc ys) (h1:SubList xs ys) (h2:SubList ys xs):xs=ys 证
+  确 (List.rec.{0,0} 数 (函 as=>凡 bs:List.{0} 数,StrictAsc as→StrictAsc bs→SubList as bs→SubList bs as→as=bs)
+    (函 bs _ _ _ hs2=>strictAsc_nil_of_sub_nil hs2)
+    (函 x xt ih bs hsa=>List.rec.{0,0} 数 (函 zs=>StrictAsc zs→SubList (List.cons.{0} 数 x xt) zs→SubList zs (List.cons.{0} 数 x xt)→List.cons.{0} 数 x xt=zs)
+      (函 _ hs1 _=>悖之归 (函 _=>List.cons.{0} 数 x xt=List.nil.{0} 数) (hs1 x (左择 (@自同.{1} 数 x))))
+      (函 y yt _ hsb hs1 hs2=>
+        令 hxy:=strictAsc_head_eq hsa hsb hs1 hs2;
+        congr_two.{1,1,1} (List.cons.{0} 数) hxy
+          (ih yt (strictAscFrom_tail hsa) (strictAscFrom_tail hsb) (strictAsc_tail_sub hxy hsa hs1) (strictAsc_tail_sub (eq_symm.{1} hxy) hsb hs2)))
+      bs)
+    xs ys hxs hys h1 h2)。
+
+// 严格递增集合插入与归并 (`taint.wen`: setUnion)
+定 insertStep (x y:数) (yt r_gt:List.{0} 数):List.{0} 数 曰
+  然否之归.{1} (函 (_:然否)=>List.{0} 数)
+    (然否之归.{1} (函 (_:然否)=>List.{0} 数) (List.cons.{0} 数 y r_gt) (List.cons.{0} 数 y yt) (natEq x y))
+    (List.cons.{0} 数 x (List.cons.{0} 数 y yt)) (natLt x y)。
+
+定 insertAsc (x:数) (xs:List.{0} 数):List.{0} 数 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>List.{0} 数) (List.cons.{0} 数 x (List.nil.{0} 数))
+    (函 (y:数) (yt:List.{0} 数) (ih:List.{0} 数)=>insertStep x y yt ih) xs。
+
+定 setMerge (xs ys:List.{0} 数):List.{0} 数 曰
+  List.rec.{0,1} 数 (函 (_:List.{0} 数)=>List.{0} 数) ys
+    (函 (x:数) (_:List.{0} 数) (ih:List.{0} 数)=>insertAsc x ih) xs。
+
+律 insertStep_elim (P:List.{0} 数→命) (x y:数) (yt r_gt:List.{0} 数)
+    (hlt:natLt x y=然→P (List.cons.{0} 数 x (List.cons.{0} 数 y yt)))
+    (heq:natLt x y=否→natEq x y=然→P (List.cons.{0} 数 y yt))
+    (hgt:natLt x y=否→natEq x y=否→P (List.cons.{0} 数 y r_gt)):
+    P (insertStep x y yt r_gt) 证
+  确 (然否之归.{0} (函 c=>natLt x y=c→P (然否之归.{1} (函 (_:然否)=>List.{0} 数) (然否之归.{1} (函 (_:然否)=>List.{0} 数) (List.cons.{0} 数 y r_gt) (List.cons.{0} 数 y yt) (natEq x y)) (List.cons.{0} 数 x (List.cons.{0} 数 y yt)) c))
+    (函 hnl=>然否之归.{0} (函 d=>natEq x y=d→P (然否之归.{1} (函 (_:然否)=>List.{0} 数) (List.cons.{0} 数 y r_gt) (List.cons.{0} 数 y yt) d))
+      (函 hne=>hgt hnl hne) (函 heq0=>heq hnl heq0) (natEq x y) (@自同.{1} 然否 (natEq x y)))
+    (函 hlt0=>hlt hlt0)
+    (natLt x y) (@自同.{1} 然否 (natLt x y)))。
+
+律 insertAsc_preserves_strictAscFrom (b x:数) (xs:List.{0} 数) (hbx:natLt b x=然) (hxs:StrictAscFrom b xs):StrictAscFrom b (insertAsc x xs) 证
+  确 (List.rec.{0,0} 数 (函 zs=>凡 q:数,natLt q x=然→StrictAscFrom q zs→StrictAscFrom q (insertAsc x zs))
+    (函 _ hqx _=>⟨hqx,固然⟩)
+    (函 y yt ih q hqx ha=>insertStep_elim (StrictAscFrom q) x y yt (insertAsc x yt)
+      (函 hlt=>⟨hqx,hlt,sndP ha⟩) (函 _ _=>ha) (函 hnl hne=>⟨fstP ha,ih y (natLt_of_not_lt_ne hnl hne) (sndP ha)⟩))
+    xs b hbx hxs)。
+
+律 insertAsc_preserves_strictAsc (x:数) (xs:List.{0} 数) (hx:StrictAsc xs):StrictAsc (insertAsc x xs) 证
+  确 (List.rec.{0,0} 数 (函 zs=>StrictAsc zs→StrictAsc (insertAsc x zs))
+    (函 _=>固然)
+    (函 y yt _ ha=>insertStep_elim StrictAsc x y yt (insertAsc x yt)
+      (函 hlt=>⟨hlt,ha⟩) (函 _ _=>ha) (函 hnl hne=>insertAsc_preserves_strictAscFrom y x yt (natLt_of_not_lt_ne hnl hne) ha))
+    xs hx)。
+
+律 setMerge_preserves_strictAsc (xs ys:List.{0} 数) (hx:StrictAsc xs) (hy:StrictAsc ys):StrictAsc (setMerge xs ys) 证
+  确 (List.rec.{0,0} 数 (函 as=>StrictAsc as→StrictAsc (setMerge as ys))
+    (函 _=>hy)
+    (函 x _ ih ha=>insertAsc_preserves_strictAsc x _ (ih (strictAscFrom_tail ha)))
+    xs hx)。
+
+律 insertAsc_mem_eq {x:数} {xs:List.{0} 数} (hx:StrictAsc xs) (hm:ListIn x xs):insertAsc x xs=xs 证
+  确 (List.rec.{0,0} 数 (函 zs=>StrictAsc zs→ListIn x zs→insertAsc x zs=zs)
+    (函 _ hf=>exfalso_thm _ hf)
+    (函 y yt ih ha hmem=>令 c:=List.cons.{0} 数 y yt;
+      insertStep_elim (函 res=>res=c) x y yt (insertAsc x yt)
+        (函 hlt=>exfalso_thm _ (orElim hmem
+          (函 hxy=>natLt_irrefl y (eq_subst.{1} (函 w=>natLt w y=然) hxy hlt))
+          (函 hyt=>natLt_asymm hlt (strictAscFrom_not_mem ha hyt))))
+        (函 _ _=>@自同.{1} (List.{0} 数) c)
+        (函 _ hne=>orElim hmem
+          (函 hxy=>bool_absurd _ (eq_trans.{1} (eq_symm.{1} hne) (eq_subst.{1} (函 w=>natEq w y=然) (eq_symm.{1} hxy) (natEq_refl y))))
+          (函 hyt=>congr_arg.{1,1} (List.cons.{0} 数 y) (ih (strictAscFrom_tail ha) hyt))))
+    xs hx hm)。
+
+律 setMerge_sub_idem {xs ys:List.{0} 数} (hys:StrictAsc ys) (hsub:SubList xs ys):setMerge xs ys=ys 证
+  确 (List.rec.{0,0} 数 (函 as=>SubList as ys→setMerge as ys=ys)
+    (函 _=>@自同.{1} (List.{0} 数) ys)
+    (函 x _ ih hax=>eq_trans.{1}
+      (congr_arg.{1,1} (insertAsc x) (ih (函 z hz=>hax z (右择 hz))))
+      (insertAsc_mem_eq hys (hax x (左择 (@自同.{1} 数 x)))))
+    xs hsub)。
+
+律 setMerge_idem {xs:List.{0} 数} (hx:StrictAsc xs):setMerge xs xs=xs 证
+  确 (setMerge_sub_idem hx (函 _ h=>h))。
+
+// 2. FW2 污点格、正则污点合并及偏序性质
+型 Stratum:型 曰 S1、 S2、 S3、 U。
+型 TaintEffect:型 曰 eff (stratum:Stratum) (offers:List.{0} 数) (effVars:List.{0} 数)。
+
+定 TaintEffect.stratum (e:TaintEffect):Stratum 曰 TaintEffect.rec.{1} (函 (_:TaintEffect)=>Stratum) (函 (s:Stratum) (_ _:List.{0} 数)=>s) e。
+定 TaintEffect.offers (e:TaintEffect):List.{0} 数 曰 TaintEffect.rec.{1} (函 (_:TaintEffect)=>List.{0} 数) (函 (_:Stratum) (os _:List.{0} 数)=>os) e。
+定 TaintEffect.effVars (e:TaintEffect):List.{0} 数 曰 TaintEffect.rec.{1} (函 (_:TaintEffect)=>List.{0} 数) (函 (_:Stratum) (_ es:List.{0} 数)=>es) e。
+定 NotU (s:Stratum):命 曰 Stratum.rec.{1} (函 (_:Stratum)=>命) 固 固 固 悖 s。
+定 cleanS1Eff:TaintEffect 曰 TaintEffect.eff Stratum.S1 (List.nil.{0} 数) (List.nil.{0} 数)。
+
+型 StratumLeInd:Stratum→Stratum→命 曰
+  le_s1_s1:StratumLeInd Stratum.S1 Stratum.S1、
+  le_s1_s2:StratumLeInd Stratum.S1 Stratum.S2、
+  le_s1_s3:StratumLeInd Stratum.S1 Stratum.S3、
+  le_s2_s2:StratumLeInd Stratum.S2 Stratum.S2、
+  le_s2_s3:StratumLeInd Stratum.S2 Stratum.S3、
+  le_s3_s3:StratumLeInd Stratum.S3 Stratum.S3、
+  le_u_u:StratumLeInd Stratum.U Stratum.U。
+
+定 isS2 (s:Stratum):命 曰 Stratum.rec.{1} (函 (_:Stratum)=>命) 悖 固 悖 悖 s。
+定 isS3 (s:Stratum):命 曰 Stratum.rec.{1} (函 (_:Stratum)=>命) 悖 悖 固 悖 s。
+
+律 stratumLe_s2_up {b c:Stratum} (hb:isS2 b) (h:StratumLeInd b c):StratumLeInd Stratum.S1 c 证
+  确 (StratumLeInd.rec (函 x y _=>isS2 x→StratumLeInd Stratum.S1 y)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p)
+    (函 _=>StratumLeInd.le_s1_s2) (函 _=>StratumLeInd.le_s1_s3)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p) b c h hb)。
+
+律 stratumLe_s3_s1 {b c:Stratum} (hb:isS3 b) (h:StratumLeInd b c):StratumLeInd Stratum.S1 c 证
+  确 (StratumLeInd.rec (函 x y _=>isS3 x→StratumLeInd Stratum.S1 y)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p)
+    (函 _=>StratumLeInd.le_s1_s3) (函 p=>exfalso_thm _ p) b c h hb)。
+
+律 stratumLe_s3_s2 {b c:Stratum} (hb:isS3 b) (h:StratumLeInd b c):StratumLeInd Stratum.S2 c 证
+  确 (StratumLeInd.rec (函 x y _=>isS3 x→StratumLeInd Stratum.S2 y)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p)
+    (函 p=>exfalso_thm _ p) (函 p=>exfalso_thm _ p)
+    (函 _=>StratumLeInd.le_s2_s3) (函 p=>exfalso_thm _ p) b c h hb)。
+
+律 stratumLe_refl (s:Stratum):StratumLeInd s s 证
+  确 (Stratum.rec.{0} (函 x=>StratumLeInd x x) StratumLeInd.le_s1_s1 StratumLeInd.le_s2_s2 StratumLeInd.le_s3_s3 StratumLeInd.le_u_u s)。
+
+律 stratumLe_trans {a b c:Stratum} (h1:StratumLeInd a b) (h2:StratumLeInd b c):StratumLeInd a c 证
+  确 (StratumLeInd.rec (函 x y _=>StratumLeInd y c→StratumLeInd x c)
+    (函 h=>h) (函 h=>@stratumLe_s2_up Stratum.S2 c 固然 h) (函 h=>@stratumLe_s3_s1 Stratum.S3 c 固然 h)
+    (函 h=>h) (函 h=>@stratumLe_s3_s2 Stratum.S3 c 固然 h)
+    (函 h=>h) (函 h=>h) a b h1 h2)。
+
+律 notU_of_le {a b:Stratum} (hle:StratumLeInd a b) (hb:NotU b):NotU a 证
+  确 (StratumLeInd.rec (函 x y _=>NotU y→NotU x) (函 _=>固然) (函 _=>固然) (函 _=>固然) (函 _=>固然) (函 _=>固然) (函 _=>固然) (函 h=>h) a b hle hb)。
+
+定 TaintLeInd (a b:TaintEffect):命 曰
+  StratumLeInd (TaintEffect.stratum a) (TaintEffect.stratum b)
+  ∧ (SubList (TaintEffect.offers a) (TaintEffect.offers b) ∧ SubList (TaintEffect.effVars a) (TaintEffect.effVars b))。
+
+律 taintLe_trans {a b c:TaintEffect} (h1:TaintLeInd a b) (h2:TaintLeInd b c):TaintLeInd a c 证
+  确 ⟨stratumLe_trans (fstP h1) (fstP h2),
+     ⟨(函 x hx=>fstP (sndP h2) x (fstP (sndP h1) x hx)),
+      (函 x hx=>sndP (sndP h2) x (sndP (sndP h1) x hx))⟩⟩。
+
+定 CanonicalTaint (e:TaintEffect):命 曰
+  StrictAsc (TaintEffect.offers e) ∧ StrictAsc (TaintEffect.effVars e)。
+
+定 maxStratum (a b:Stratum):Stratum 曰
+  Stratum.rec.{1} (函 (_:Stratum)=>Stratum→Stratum) (函 (y:Stratum)=>y)
+    (Stratum.rec.{1} (函 (_:Stratum)=>Stratum) Stratum.S2 Stratum.S2 Stratum.S3 Stratum.U)
+    (Stratum.rec.{1} (函 (_:Stratum)=>Stratum) Stratum.S3 Stratum.S3 Stratum.S3 Stratum.U)
+    (函 (_:Stratum)=>Stratum.U) a b。
+
+定 promoteOffers (s:Stratum) (os:List.{0} 数):Stratum 曰
+  Stratum.rec.{1} (函 (_:Stratum)=>Stratum)
+    (List.rec.{0,1} 数 (函 (_:List.{0} 数)=>Stratum) Stratum.S1 (函 (_:数) (_:List.{0} 数) (_:Stratum)=>Stratum.S2) os)
+    Stratum.S2 Stratum.S3 Stratum.U s。
+
+定 taintMerge (a b:TaintEffect):TaintEffect 曰
+  令 os:=setMerge (TaintEffect.offers a) (TaintEffect.offers b)、
+  TaintEffect.eff (promoteOffers (maxStratum (TaintEffect.stratum a) (TaintEffect.stratum b)) os) os
+    (setMerge (TaintEffect.effVars a) (TaintEffect.effVars b))。
+
+律 taintMerge_preserves_canonical {a b:TaintEffect} (ha:CanonicalTaint a) (hb:CanonicalTaint b):CanonicalTaint (taintMerge a b) 证
+  确 ⟨setMerge_preserves_strictAsc (TaintEffect.offers a) (TaintEffect.offers b) (fstP ha) (fstP hb),
+     setMerge_preserves_strictAsc (TaintEffect.effVars a) (TaintEffect.effVars b) (sndP ha) (sndP hb)⟩。
+
+// 3. 有限片段 Term (Var/Sort/App/Lam/Let) 语法、移位替换与 β/ζ 小步/多步归约
+型 Term:型 曰
+  tVar (idx:数)、
+  tSort (u:数)、
+  tApp (fTerm aTerm:Term)、
+  tLam (domEff capEff:TaintEffect) (body:Term)、
+  tLet (val body:Term)。
+
+定 shiftVar (c i:数):数 曰
+  DNat.rec.{1} (函 (_:数)=>数→数) (函 (j:数)=>继 j)
+    (函 (_:数) (ih:数→数) (j:数)=>DNat.rec.{1} (函 (_:数)=>数) 0 (函 (j':数) (_:数)=>继 (ih j')) j) c i。
+
+定 optSucc (o:Option.{0} 数):Option.{0} 数 曰
+  Option.rec.{0,1} 数 (函 (_:Option.{0} 数)=>Option.{0} 数) (Option.none.{0} 数) (函 (n:数)=>Option.some.{0} 数 (继 n)) o。
+
+定 substIdx (k i:数):Option.{0} 数 曰
+  DNat.rec.{1} (函 (_:数)=>数→Option.{0} 数)
+    (DNat.rec.{1} (函 (_:数)=>Option.{0} 数) (Option.none.{0} 数) (函 (j':数) (_:Option.{0} 数)=>Option.some.{0} 数 j'))
+    (函 (_:数) (ih:数→Option.{0} 数)=>DNat.rec.{1} (函 (_:数)=>Option.{0} 数) (Option.some.{0} 数 0) (函 (j':数) (_:Option.{0} 数)=>optSucc (ih j'))) k i。
+
+定 substVar (k:数) (s:Term) (i:数):Term 曰
+  Option.rec.{0,1} 数 (函 (_:Option.{0} 数)=>Term) s Term.tVar (substIdx k i)。
+
+定 shift1 (c:数) (t:Term):Term 曰
+  Term.rec.{1} (函 (_:Term)=>数→Term)
+    (函 (i:数) (d:数)=>Term.tVar (shiftVar d i))
+    (函 (u:数) (_:数)=>Term.tSort u)
+    (函 (_ _:Term) (ihf ihb:数→Term) (d:数)=>Term.tApp (ihf d) (ihb d))
+    (函 (de ce:TaintEffect) (_:Term) (ihb:数→Term) (d:数)=>Term.tLam de ce (ihb (继 d)))
+    (函 (_ _:Term) (ihv ihb:数→Term) (d:数)=>Term.tLet (ihv d) (ihb (继 d)))
+    t c。
+
+定 subst (k:数) (s t:Term):Term 曰
+  Term.rec.{1} (函 (_:Term)=>数→Term→Term)
+    (函 (i d:数) (cur:Term)=>substVar d cur i)
+    (函 (u d:数) (_:Term)=>Term.tSort u)
+    (函 (_ _:Term) (ihf iha:数→Term→Term) (d:数) (cur:Term)=>Term.tApp (ihf d cur) (iha d cur))
+    (函 (de ce:TaintEffect) (_:Term) (ihb:数→Term→Term) (d:数) (cur:Term)=>Term.tLam de ce (ihb (继 d) (shift1 0 cur)))
+    (函 (_ _:Term) (ihv ihb:数→Term→Term) (d:数) (cur:Term)=>Term.tLet (ihv d cur) (ihb (继 d) (shift1 0 cur)))
+    t k s。
+
+定 subst0 (s t:Term):Term 曰 subst 0 s t。
+
+// 小步 head-step (β/ζ)、弱头小步归约 Step 与自反传递闭包 MultiStep
+型 HeadStep:Term→Term→命 曰
+  hs_beta (de ce:TaintEffect) (body arg:Term):HeadStep (Term.tApp (Term.tLam de ce body) arg) (subst0 arg body)、
+  hs_zeta (val body:Term):HeadStep (Term.tLet val body) (subst0 val body)。
+
+型 Step:Term→Term→命 曰
+  s_head (t u:Term) (h:HeadStep t u):Step t u、
+  s_appL (f f' a:Term) (h:Step f f'):Step (Term.tApp f a) (Term.tApp f' a)。
+
+型 MultiStep:Term→Term→命 曰
+  ms_refl (t:Term):MultiStep t t、
+  ms_step (t u v:Term) (h1:Step t u) (h2:MultiStep u v):MultiStep t v。
+
+型 IsValue:Term→命 曰
+  val_sort (u:数):IsValue (Term.tSort u)、
+  val_lam (de ce:TaintEffect) (body:Term):IsValue (Term.tLam de ce body)。
+
+律 headStep_to_step {t u:Term} (h:HeadStep t u):Step t u 证
+  确 (Step.s_head t u h)。
+
+律 optSome_inj {A:Type} {x y:A} (h:Option.some.{0} A x=Option.some.{0} A y):x=y 证
+  确 (@同之归.{1,0} (Option.{0} A) (Option.some.{0} A x) (函 o _=>Option.rec.{0,1} A (函 _=>命) 悖 (函 z=>x=z) o) (@自同.{1} A x) (Option.some.{0} A y) h)。
+
+律 optNone_ne_some {A:Type} {G:命} {x:A} (h:Option.none.{0} A=Option.some.{0} A x):G 证
+  确 (悖之归 (函 _=>G) (@同之归.{1,0} (Option.{0} A) (Option.none.{0} A) (函 o _=>Option.rec.{0,1} A (函 _=>命) 固 (函 _=>悖) o) 固然 (Option.some.{0} A x) h))。
+
+定 isValueTag (t:Term):命 曰
+  Term.rec.{1} (函 (_:Term)=>命) (函 (_:数)=>悖) (函 (_:数)=>固) (函 (_ _:Term) (_ _:命)=>悖) (函 (_ _:TaintEffect) (_:Term) (_:命)=>固) (函 (_ _:Term) (_ _:命)=>悖) t。
+
+律 isValue_tag {t:Term} (hv:IsValue t):isValueTag t 证
+  确 (IsValue.rec (函 x _=>isValueTag x) (函 _=>固然) (函 _ _ _=>固然) t hv)。
+
+律 headStep_not_val {t u:Term} (h:HeadStep t u):IsValue t→悖 证
+  确 (HeadStep.rec (函 x _ _=>IsValue x→悖) (函 _ _ _ _ hvx=>isValue_tag hvx) (函 _ _ hvx=>isValue_tag hvx) t u h)。
+
+律 isValue_normal_form {t:Term} (hv:IsValue t):凡 u:Term,~(Step t u) 证
+  入 u hs、确 (Step.rec (函 x _ _=>IsValue x→悖)
+    (函 _ _ hh hvx=>headStep_not_val hh hvx)
+    (函 _ _ _ _ _ hvx=>isValue_tag hvx)
+    t u hs hv)。
+
+定 mapApp (a:Term) (o:Option.{0} Term):Option.{0} Term 曰
+  Option.rec.{0,1} Term (函 (_:Option.{0} Term)=>Option.{0} Term) (Option.none.{0} Term) (函 (f':Term)=>Option.some.{0} Term (Term.tApp f' a)) o。
+
+定 appStep (f a:Term) (ihf:Option.{0} Term):Option.{0} Term 曰
+  Term.rec.{1} (函 (_:Term)=>Option.{0} Term)
+    (函 (_:数)=>mapApp a ihf) (函 (_:数)=>mapApp a ihf) (函 (_ _:Term) (_ _:Option.{0} Term)=>mapApp a ihf)
+    (函 (_ _:TaintEffect) (bd:Term) (_:Option.{0} Term)=>Option.some.{0} Term (subst0 a bd))
+    (函 (_ _:Term) (_ _:Option.{0} Term)=>mapApp a ihf) f。
+
+定 stepFn (t:Term):Option.{0} Term 曰
+  Term.rec.{1} (函 (_:Term)=>Option.{0} Term)
+    (函 (_:数)=>Option.none.{0} Term)
+    (函 (_:数)=>Option.none.{0} Term)
+    (函 (f a:Term) (ihf _:Option.{0} Term)=>appStep f a ihf)
+    (函 (_ _:TaintEffect) (_:Term) (_:Option.{0} Term)=>Option.none.{0} Term)
+    (函 (val bd:Term) (_ _:Option.{0} Term)=>Option.some.{0} Term (subst0 val bd))
+    t。
+
+律 headStep_implies_stepFn {t u:Term} (h:HeadStep t u):stepFn t=Option.some.{0} Term u 证
+  确 (HeadStep.rec (函 x y _=>stepFn x=Option.some.{0} Term y)
+    (函 de ce body arg=>@自同.{1} (Option.{0} Term) (Option.some.{0} Term (subst0 arg body)))
+    (函 val body=>@自同.{1} (Option.{0} Term) (Option.some.{0} Term (subst0 val body)))
+    t u h)。
+
+律 step_implies_stepFn {t u:Term} (h:Step t u):stepFn t=Option.some.{0} Term u 证
+  确 (Step.rec (函 x y _=>stepFn x=Option.some.{0} Term y)
+    (函 _ _ hh=>headStep_implies_stepFn hh)
+    (函 f f' a hs ih=>Term.rec.{0} (函 z=>Step z f'→stepFn z=Option.some.{0} Term f'→appStep z a (stepFn z)=Option.some.{0} Term (Term.tApp f' a))
+      (函 _ _ ih'=>congr_arg.{1,1} (mapApp a) ih')
+      (函 _ _ ih'=>congr_arg.{1,1} (mapApp a) ih')
+      (函 _ _ _ _ _ ih'=>congr_arg.{1,1} (mapApp a) ih')
+      (函 de ce bd _ hs' _=>exfalso_thm _ (isValue_normal_form (IsValue.val_lam de ce bd) f' hs'))
+      (函 _ _ _ _ _ ih'=>congr_arg.{1,1} (mapApp a) ih') f hs ih)
+    t u h)。
+
+律 step_det {t u1 u2:Term} (h1:Step t u1) (h2:Step t u2):u1=u2 证
+  确 (optSome_inj (eq_trans.{1} (eq_symm.{1} (step_implies_stepFn h1)) (step_implies_stepFn h2)))。
+
+律 headStep_det {t u1 u2:Term} (h1:HeadStep t u1) (h2:HeadStep t u2):u1=u2 证
+  确 (step_det (headStep_to_step h1) (headStep_to_step h2))。
+
+律 multiStep_val_eq_refl {t v:Term} (hv:IsValue t) (hm:MultiStep t v):t=v 证
+  确 (MultiStep.rec (函 a b _=>IsValue a→a=b)
+    (函 a _=>@自同.{1} Term a)
+    (函 _ u _ hs _ _ hva=>exfalso_thm _ (isValue_normal_form hva u hs))
+    t v hm hv)。
+
+律 multiStep_step_match {x y v:Term} (hs:Step x y) (hm:MultiStep x v) (hv:IsValue v):MultiStep y v 证
+  确 (MultiStep.rec (函 a b _=>Step a y→IsValue b→MultiStep y b)
+    (函 _ hsy hva=>exfalso_thm _ (isValue_normal_form hva y hsy))
+    (函 _ u b hsu hmu _ hsy _=>eq_subst.{1} (函 w=>MultiStep w b) (step_det hsu hsy) hmu)
+    x v hm hs hv)。
+
+律 multiStep_to_value_unique {t v1 v2:Term} (hm1:MultiStep t v1) (hm2:MultiStep t v2) (hv1:IsValue v1) (hv2:IsValue v2):v1=v2 证
+  确 (MultiStep.rec (函 x y _=>IsValue y→MultiStep x v2→y=v2)
+    (函 _ hx hm=>multiStep_val_eq_refl hx hm)
+    (函 _ _ _ hs _ ih hz hm=>ih hz (multiStep_step_match hs hm hv2))
+    t v1 hm1 hv1 hm2)。
+
+// 4. 污点类型系统、替换保污点、主归约保持（Subject Stratum/Taint Preservation）与进展定理
+型 Ty:型 曰 tySort、 tyArr (de ce:TaintEffect) (dom cod:Ty)。
+型 CtxEntry:型 曰 mk (ty:Ty) (eff:TaintEffect)。
+
+定 CtxEntry.ty (e:CtxEntry):Ty 曰 CtxEntry.rec.{1} (函 (_:CtxEntry)=>Ty) (函 (tp:Ty) (_:TaintEffect)=>tp) e。
+定 CtxEntry.eff (e:CtxEntry):TaintEffect 曰 CtxEntry.rec.{1} (函 (_:CtxEntry)=>TaintEffect) (函 (_:Ty) (ef:TaintEffect)=>ef) e。
+
+定 nthOpt.{u} (α:Type u) (xs:List.{u} α) (i:数):Option.{u} α 曰
+  List.rec.{u,u + 1} α (函 (_:List.{u} α)=>数→Option.{u} α) (函 (_:数)=>Option.none.{u} α)
+    (函 (hd:α) (_:List.{u} α) (ih:数→Option.{u} α) (n:数)=>DNat.rec.{u + 1} (函 (_:数)=>Option.{u} α) (Option.some.{u} α hd) (函 (m:数) (_:Option.{u} α)=>ih m) n) xs i。
+
+型 HasType:List.{0} CtxEntry→Term→Ty→TaintEffect→命 曰
+  wt_sort (ctx:List.{0} CtxEntry) (u:数) (eff:TaintEffect)
+    (hle:TaintLeInd cleanS1Eff eff):HasType ctx (Term.tSort u) Ty.tySort eff、
+  wt_var (ctx:List.{0} CtxEntry) (i:数) (A:Ty) (e0 eff:TaintEffect)
+    (hlk:nthOpt.{0} CtxEntry ctx i=Option.some.{0} CtxEntry (CtxEntry.mk A e0))
+    (hle:TaintLeInd e0 eff):HasType ctx (Term.tVar i) A eff、
+  wt_lam (ctx:List.{0} CtxEntry) (de ce:TaintEffect) (body:Term) (A B:Ty) (eff:TaintEffect)
+    (hbody:HasType (List.cons.{0} CtxEntry (CtxEntry.mk A de) ctx) body B ce)
+    (hle_ce:TaintLeInd ce eff):
+    HasType ctx (Term.tLam de ce body) (Ty.tyArr de ce A B) eff、
+  wt_app (ctx:List.{0} CtxEntry) (f a:Term) (de ce:TaintEffect) (A B:Ty) (eff:TaintEffect)
+    (hf:HasType ctx f (Ty.tyArr de ce A B) eff)
+    (ha:HasType ctx a A de)
+    (hle_ce:TaintLeInd ce eff):
+    HasType ctx (Term.tApp f a) B eff、
+  wt_let (ctx:List.{0} CtxEntry) (val body:Term) (A B:Ty) (ev eff:TaintEffect)
+    (hval:HasType ctx val A ev)
+    (hbody:HasType (List.cons.{0} CtxEntry (CtxEntry.mk A ev) ctx) body B eff)
+    (hle_v:TaintLeInd ev eff):
+    HasType ctx (Term.tLet val body) B eff。
+
+律 hasType_sub {ctx:List.{0} CtxEntry} {t:Term} {T:Ty} {e1 e2:TaintEffect}
+    (ht:HasType ctx t T e1) (hle:TaintLeInd e1 e2):HasType ctx t T e2 证
+  确 (HasType.rec (函 c x tp e _=>凡 e':TaintEffect,TaintLeInd e e'→HasType c x tp e')
+    (函 c u e hs e' hle'=>HasType.wt_sort c u e' (@taintLe_trans cleanS1Eff e e' hs hle'))
+    (函 c i A e0 e hlk hs e' hle'=>HasType.wt_var c i A e0 e' hlk (@taintLe_trans e0 e e' hs hle'))
+    (函 c de ce body A B e hbd hce _ e' hle'=>HasType.wt_lam c de ce body A B e' hbd (@taintLe_trans ce e e' hce hle'))
+    (函 c f a de ce A B e _ ha hce ihf _ e' hle'=>HasType.wt_app c f a de ce A B e' (ihf e' hle') ha (@taintLe_trans ce e e' hce hle'))
+    (函 c val body A B ev e hval _ hlev _ ihb e' hle'=>HasType.wt_let c val body A B ev e' hval (ihb e' hle') (@taintLe_trans ev e e' hlev hle'))
+    ctx t T e1 ht e2 hle)。
+
+// 语境插入 InsertAt（弱化 / shift1）与语境替换 SubstCtx（替换保污点）
+型 InsertAt:数→CtxEntry→List.{0} CtxEntry→List.{0} CtxEntry→命 曰
+  ins_zero (E:CtxEntry) (ctx:List.{0} CtxEntry):InsertAt 0 E ctx (List.cons.{0} CtxEntry E ctx)、
+  ins_succ (k:数) (E H:CtxEntry) (ctx ctx':List.{0} CtxEntry) (h:InsertAt k E ctx ctx'):
+    InsertAt (继 k) E (List.cons.{0} CtxEntry H ctx) (List.cons.{0} CtxEntry H ctx')。
+
+律 nthOpt_insertAt {k:数} {E:CtxEntry} {ctx ctx':List.{0} CtxEntry} (hins:InsertAt k E ctx ctx'):
+    凡 i:数,凡 X:CtxEntry,nthOpt.{0} CtxEntry ctx i=Option.some.{0} CtxEntry X→nthOpt.{0} CtxEntry ctx' (shiftVar k i)=Option.some.{0} CtxEntry X 证
+  确 (InsertAt.rec (函 m _ c c' _=>凡 i:数,凡 X:CtxEntry,nthOpt.{0} CtxEntry c i=Option.some.{0} CtxEntry X→nthOpt.{0} CtxEntry c' (shiftVar m i)=Option.some.{0} CtxEntry X)
+    (函 _ _ _ _ h=>h)
+    (函 m _ H c c' _ ih i X=>DNat.rec.{0} (函 n=>nthOpt.{0} CtxEntry (List.cons.{0} CtxEntry H c) n=Option.some.{0} CtxEntry X→nthOpt.{0} CtxEntry (List.cons.{0} CtxEntry H c') (shiftVar (继 m) n)=Option.some.{0} CtxEntry X)
+      (函 h=>h) (函 n' _ h=>ih n' X h) i)
+    k E ctx ctx' hins)。
+
+律 shift1_preserves_taint_type {ctx:List.{0} CtxEntry} {t:Term} {T:Ty} {eff:TaintEffect} (ht:HasType ctx t T eff):
+    凡 k:数,凡 E:CtxEntry,凡 ctx':List.{0} CtxEntry,InsertAt k E ctx ctx'→HasType ctx' (shift1 k t) T eff 证
+  确 (HasType.rec (函 c x tp e _=>凡 k:数,凡 E:CtxEntry,凡 c':List.{0} CtxEntry,InsertAt k E c c'→HasType c' (shift1 k x) tp e)
+    (函 _ u e hs _ _ c' _=>HasType.wt_sort c' u e hs)
+    (函 _ i A e0 e hlk hs k _ c' hins=>HasType.wt_var c' (shiftVar k i) A e0 e (nthOpt_insertAt hins i (CtxEntry.mk A e0) hlk) hs)
+    (函 c de ce body A B e _ hce ihb k E c' hins=>
+      HasType.wt_lam c' de ce (shift1 (继 k) body) A B e (ihb (继 k) E (List.cons.{0} CtxEntry (CtxEntry.mk A de) c') (InsertAt.ins_succ k E (CtxEntry.mk A de) c c' hins)) hce)
+    (函 _ f a de ce A B e _ _ hce ihf iha k E c' hins=>HasType.wt_app c' (shift1 k f) (shift1 k a) de ce A B e (ihf k E c' hins) (iha k E c' hins) hce)
+    (函 c val body A B ev e _ _ hlev ihv ihb k E c' hins=>
+      HasType.wt_let c' (shift1 k val) (shift1 (继 k) body) A B ev e (ihv k E c' hins) (ihb (继 k) E (List.cons.{0} CtxEntry (CtxEntry.mk A ev) c') (InsertAt.ins_succ k E (CtxEntry.mk A ev) c c' hins)) hlev)
+    ctx t T eff ht)。
+
+型 SubstCtx:数→CtxEntry→List.{0} CtxEntry→List.{0} CtxEntry→命 曰
+  sub_zero (E:CtxEntry) (ctx:List.{0} CtxEntry):SubstCtx 0 E (List.cons.{0} CtxEntry E ctx) ctx、
+  sub_succ (k:数) (E H:CtxEntry) (ctx ctx':List.{0} CtxEntry) (h:SubstCtx k E ctx ctx'):
+    SubstCtx (继 k) E (List.cons.{0} CtxEntry H ctx) (List.cons.{0} CtxEntry H ctx')。
+
+定 SubstIdxPred (E X:CtxEntry) (c':List.{0} CtxEntry) (o:Option.{0} 数):命 曰
+  Option.rec.{0,1} 数 (函 (_:Option.{0} 数)=>命) (E=X) (函 (j:数)=>nthOpt.{0} CtxEntry c' j=Option.some.{0} CtxEntry X) o。
+
+定 SubstIdxOk (k i:数) (E X:CtxEntry) (ctx':List.{0} CtxEntry):命 曰 SubstIdxPred E X ctx' (substIdx k i)。
+
+律 substIdxOk_succ {m n':数} {E X H:CtxEntry} {c':List.{0} CtxEntry}
+    (h:SubstIdxOk m n' E X c'):SubstIdxOk (继 m) (继 n') E X (List.cons.{0} CtxEntry H c') 证
+  确 (Option.rec.{0,0} 数 (函 o=>SubstIdxPred E X c' o→SubstIdxPred E X (List.cons.{0} CtxEntry H c') (optSucc o))
+    (函 he=>he) (函 _ hj=>hj) (substIdx m n') h)。
+
+律 substIdx_lookup {k:数} {E:CtxEntry} {ctx ctx':List.{0} CtxEntry} (hsub:SubstCtx k E ctx ctx'):
+    凡 i:数,凡 X:CtxEntry,nthOpt.{0} CtxEntry ctx i=Option.some.{0} CtxEntry X→SubstIdxOk k i E X ctx' 证
+  确 (SubstCtx.rec (函 m e c c' _=>
+      凡 i:数,凡 X:CtxEntry,nthOpt.{0} CtxEntry c i=Option.some.{0} CtxEntry X→SubstIdxOk m i e X c')
+    (函 e c' i X=>DNat.rec.{0} (函 n=>nthOpt.{0} CtxEntry (List.cons.{0} CtxEntry e c') n=Option.some.{0} CtxEntry X→SubstIdxOk 0 n e X c')
+      (函 h=>optSome_inj h) (函 _ _ h=>h) i)
+    (函 m e H c c' _ ih i X=>DNat.rec.{0} (函 n=>nthOpt.{0} CtxEntry (List.cons.{0} CtxEntry H c) n=Option.some.{0} CtxEntry X→SubstIdxOk (继 m) n e X (List.cons.{0} CtxEntry H c'))
+      (函 h=>h)
+      (函 n' _ h=>substIdxOk_succ (ih n' X h))
+      i)
+    k E ctx ctx' hsub)。
+
+律 substVar_preserves {k:数} {E:CtxEntry} {ctx ctx':List.{0} CtxEntry} (hsub:SubstCtx k E ctx ctx')
+    (s:Term) (hs:HasType ctx' s (CtxEntry.ty E) (CtxEntry.eff E))
+    (i:数) (T_i:Ty) (e0 eff:TaintEffect) (hlk:nthOpt.{0} CtxEntry ctx i=Option.some.{0} CtxEntry (CtxEntry.mk T_i e0))
+    (hle:TaintLeInd e0 eff):HasType ctx' (substVar k s i) T_i eff 证
+  确 (Option.rec.{0,0} 数 (函 o=>Option.rec.{0,1} 数 (函 _=>命) (E=CtxEntry.mk T_i e0) (函 j=>nthOpt.{0} CtxEntry ctx' j=Option.some.{0} CtxEntry (CtxEntry.mk T_i e0)) o→HasType ctx' (Option.rec.{0,1} 数 (函 _=>Term) s Term.tVar o) T_i eff)
+    (函 he=>hasType_sub (eq_subst.{1} (函 x=>HasType ctx' s (CtxEntry.ty x) (CtxEntry.eff x)) he hs) hle)
+    (函 j hj=>HasType.wt_var ctx' j T_i e0 eff hj hle)
+    (substIdx k i) (substIdx_lookup hsub i (CtxEntry.mk T_i e0) hlk))。
+
+律 weaken0 {ctx:List.{0} CtxEntry} {t:Term} {T:Ty} {eff:TaintEffect} (E:CtxEntry) (h:HasType ctx t T eff):
+    HasType (List.cons.{0} CtxEntry E ctx) (shift1 0 t) T eff 证
+  确 (shift1_preserves_taint_type h 0 E (List.cons.{0} CtxEntry E ctx) (InsertAt.ins_zero E ctx))。
+
+律 subst_preserves_taint_type {ctx:List.{0} CtxEntry} {body:Term} {B:Ty} {eff:TaintEffect} (hb:HasType ctx body B eff):
+    凡 k:数,凡 E:CtxEntry,凡 s:Term,凡 ctx':List.{0} CtxEntry,
+    SubstCtx k E ctx ctx'→HasType ctx' s (CtxEntry.ty E) (CtxEntry.eff E)→HasType ctx' (subst k s body) B eff 证
+  确 (HasType.rec (函 c x tp e _=>凡 k:数,凡 E:CtxEntry,凡 s:Term,凡 c':List.{0} CtxEntry,SubstCtx k E c c'→HasType c' s (CtxEntry.ty E) (CtxEntry.eff E)→HasType c' (subst k s x) tp e)
+    (函 _ u e hs _ _ _ c' _ _=>HasType.wt_sort c' u e hs)
+    (函 _ i A e0 e hlk hs k E s c' hsub hsc=>substVar_preserves hsub s hsc i A e0 e hlk hs)
+    (函 c de ce body0 A B0 e _ hce ihb k E s c' hsub hs=>
+      HasType.wt_lam c' de ce (subst (继 k) (shift1 0 s) body0) A B0 e
+        (ihb (继 k) E (shift1 0 s) (List.cons.{0} CtxEntry (CtxEntry.mk A de) c')
+          (SubstCtx.sub_succ k E (CtxEntry.mk A de) c c' hsub)
+          (weaken0 (CtxEntry.mk A de) hs))
+        hce)
+    (函 _ f a de ce A B0 e _ _ hce ihf iha k E s c' hsub hs=>
+      HasType.wt_app c' (subst k s f) (subst k s a) de ce A B0 e (ihf k E s c' hsub hs) (iha k E s c' hsub hs) hce)
+    (函 c val body0 A B0 ev e _ _ hlev ihv ihb k E s c' hsub hs=>
+      HasType.wt_let c' (subst k s val) (subst (继 k) (shift1 0 s) body0) A B0 ev e
+        (ihv k E s c' hsub hs)
+        (ihb (继 k) E (shift1 0 s) (List.cons.{0} CtxEntry (CtxEntry.mk A ev) c')
+          (SubstCtx.sub_succ k E (CtxEntry.mk A ev) c c' hsub)
+          (weaken0 (CtxEntry.mk A ev) hs))
+        hlev)
+    ctx body B eff hb)。
+
+律 subst0_preserves_taint {ctx:List.{0} CtxEntry} {A B:Ty} {e_x e_b:TaintEffect} {body s:Term}
+    (hb:HasType (List.cons.{0} CtxEntry (CtxEntry.mk A e_x) ctx) body B e_b) (hs:HasType ctx s A e_x):
+    HasType ctx (subst0 s body) B e_b 证
+  确 (subst_preserves_taint_type hb 0 (CtxEntry.mk A e_x) s ctx (SubstCtx.sub_zero (CtxEntry.mk A e_x) ctx) hs)。
+
+// 倒推引理与主体归约保持（Subject Stratum & Taint Preservation）
+定 tyArrDe (d:TaintEffect) (t:Ty):TaintEffect 曰 Ty.rec.{1} (函 (_:Ty)=>TaintEffect) d (函 (de _:TaintEffect) (_ _:Ty) (_ _:TaintEffect)=>de) t。
+定 tyArrCe (d:TaintEffect) (t:Ty):TaintEffect 曰 Ty.rec.{1} (函 (_:Ty)=>TaintEffect) d (函 (_ ce:TaintEffect) (_ _:Ty) (_ _:TaintEffect)=>ce) t。
+定 tyArrDom (d:Ty) (t:Ty):Ty 曰 Ty.rec.{1} (函 (_:Ty)=>Ty) d (函 (_ _:TaintEffect) (dom _ _ _:Ty)=>dom) t。
+定 tyArrCod (d:Ty) (t:Ty):Ty 曰 Ty.rec.{1} (函 (_:Ty)=>Ty) d (函 (_ _:TaintEffect) (_ cod _ _:Ty)=>cod) t。
+
+定 tyIsArr (t:Ty):命 曰 Ty.rec.{1} (函 (_:Ty)=>命) 悖 (函 (_ _:TaintEffect) (_ _:Ty) (_ _:命)=>固) t。
+定 listIsNil {α:Type} (xs:List.{0} α):命 曰 List.rec.{0,1} α (函 (_:List.{0} α)=>命) 固 (函 (_:α) (_:List.{0} α) (_:命)=>悖) xs。
+
+律 listIsNil_eq {α:Type} {xs:List.{0} α} (h:listIsNil xs):xs=List.nil.{0} α 证
+  确 (List.rec.{0,0} α (函 zs=>listIsNil zs→zs=List.nil.{0} α) (函 _=>@自同.{1} (List.{0} α) (List.nil.{0} α)) (函 _ _ _ hb=>exfalso_thm _ hb) xs h)。
+
+定 InvLamPred (c:List.{0} CtxEntry) (de ce:TaintEffect) (body:Term) (tp:Ty):命 曰
+  Exists.{1} Ty (函 (A:Ty)=>Exists.{1} Ty (函 (B:Ty)=>tp=Ty.tyArr de ce A B∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A de) c) body B ce))。
+
+型 InvAppRes (c:List.{0} CtxEntry) (f a:Term) (B:Ty) (eff:TaintEffect):命 曰
+  mk (de ce:TaintEffect) (A:Ty)
+    (hf:HasType c f (Ty.tyArr de ce A B) eff) (ha:HasType c a A de)
+    (hce:TaintLeInd ce eff)。
+
+定 InvLetPred (c:List.{0} CtxEntry) (val body:Term) (B:Ty) (eff:TaintEffect):命 曰
+  Exists.{1} Ty (函 (A:Ty)=>Exists.{1} TaintEffect (函 (ev:TaintEffect)=>HasType c val A ev∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A ev) c) body B eff))。
+
+定 HasTypeInv (c:List.{0} CtxEntry) (x:Term) (tp:Ty) (e:TaintEffect):命 曰
+  Term.rec.{1} (函 (_:Term)=>命)
+    (函 (_:数)=>listIsNil c→悖)
+    (函 (_:数)=>tyIsArr tp→悖)
+    (函 (f0 a0:Term) (_ _:命)=>InvAppRes c f0 a0 tp e)
+    (函 (d0 c0:TaintEffect) (bd:Term) (_:命)=>InvLamPred c d0 c0 bd tp)
+    (函 (vl bd:Term) (_ _:命)=>InvLetPred c vl bd tp e) x。
+
+律 hasType_inv {ctx:List.{0} CtxEntry} {t:Term} {T:Ty} {eff:TaintEffect} (h:HasType ctx t T eff):HasTypeInv ctx t T eff 证
+  确 (HasType.rec (函 c x tp e _=>HasTypeInv c x tp e)
+    (函 _ _ _ _ ha=>ha)
+    (函 c j A0 e0 _ hlk _ hc=>optNone_ne_some (eq_subst.{1} (函 xs=>nthOpt.{0} CtxEntry xs j=Option.some.{0} CtxEntry (CtxEntry.mk A0 e0)) (listIsNil_eq hc) hlk))
+    (函 c de0 ce0 bd0 A0 B0 e0 hbd0 _ _=>@Exists.mk.{1} Ty (函 A=>Exists.{1} Ty (函 B=>Ty.tyArr de0 ce0 A0 B0=Ty.tyArr de0 ce0 A B∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A de0) c) bd0 B ce0)) A0 (@Exists.mk.{1} Ty (函 B=>Ty.tyArr de0 ce0 A0 B0=Ty.tyArr de0 ce0 A0 B∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A0 de0) c) bd0 B ce0) B0 ⟨@自同.{1} Ty (Ty.tyArr de0 ce0 A0 B0),hbd0⟩))
+    (函 c f0 a0 de1 ce1 A1 B1 e1 hf1 ha1 hce1 _ _=>InvAppRes.mk c f0 a0 B1 e1 de1 ce1 A1 hf1 ha1 hce1)
+    (函 c vl bd A0 B0 ev0 e0 hvl0 hbd0 _ _ _=>@Exists.mk.{1} Ty (函 A=>Exists.{1} TaintEffect (函 ev=>HasType c vl A ev∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A ev) c) bd B0 e0)) A0 (@Exists.mk.{1} TaintEffect (函 ev=>HasType c vl A0 ev∧HasType (List.cons.{0} CtxEntry (CtxEntry.mk A0 ev) c) bd B0 e0) ev0 ⟨hvl0,hbd0⟩))
+    ctx t T eff h)。
+
+律 beta_hasType {c:List.{0} CtxEntry} {de ce:TaintEffect} {body arg:Term} {T:Ty} {eff:TaintEffect}
+    (htap:HasType c (Term.tApp (Term.tLam de ce body) arg) T eff):HasType c (subst0 arg body) T eff 证
+  确 (InvAppRes.rec c (Term.tLam de ce body) arg T eff (函 _=>HasType c (subst0 arg body) T eff)
+    (函 de' ce' A' hf ha hce'=>
+      ex_elim.{1} (hasType_inv hf) (函 A h1=>ex_elim.{1} h1 (函 B h2=>
+        令 hty:=fstP h2;
+        令 hde:=congr_arg.{1,1} (tyArrDe de) hty; 令 hce:=congr_arg.{1,1} (tyArrCe ce) hty;
+        令 hdom:=congr_arg.{1,1} (tyArrDom A) hty; 令 hcod:=congr_arg.{1,1} (tyArrCod B) hty;
+        hasType_sub
+          (eq_subst.{1} (函 w=>HasType c (subst0 arg body) w ce') (eq_symm.{1} hcod)
+            (eq_subst.{1} (函 w=>HasType c (subst0 arg body) B w) (eq_symm.{1} hce)
+              (subst0_preserves_taint (sndP h2)
+                (eq_subst.{1} (函 w=>HasType c arg A w) hde
+                  (eq_subst.{1} (函 w=>HasType c arg w de') hdom ha)))))
+          hce')))
+    (hasType_inv htap))。
+
+律 subject_reduction_head {ctx:List.{0} CtxEntry} {t t':Term} {T:Ty} {eff:TaintEffect}
+    (hh:HeadStep t t') (ht:HasType ctx t T eff):HasType ctx t' T eff 证
+  确 (HeadStep.rec (函 x y _=>HasType ctx x T eff→HasType ctx y T eff)
+    (函 _ _ _ _ htap=>beta_hasType htap)
+    (函 val body htlet=>
+      ex_elim.{1} (hasType_inv htlet) (函 _ h1=>ex_elim.{1} h1 (函 _ h2=>subst0_preserves_taint (sndP h2) (fstP h2))))
+    t t' hh ht)。
+
+律 subject_reduction_step {ctx:List.{0} CtxEntry} {t t':Term} {T:Ty} {eff:TaintEffect}
+    (hs:Step t t') (ht:HasType ctx t T eff):HasType ctx t' T eff 证
+  确 (Step.rec (函 x y _=>凡 c:List.{0} CtxEntry,凡 tp:Ty,凡 e:TaintEffect,HasType c x tp e→HasType c y tp e)
+    (函 _ _ hh c _ _ h=>subject_reduction_head hh h)
+    (函 f f' a _ ih c tp e htap=>
+      InvAppRes.rec c f a tp e (函 _=>HasType c (Term.tApp f' a) tp e)
+        (函 de ce A hf ha hce=>HasType.wt_app c f' a de ce A tp e (ih c (Ty.tyArr de ce A tp) e hf) ha hce)
+        (hasType_inv htap))
+    t t' hs ctx T eff ht)。
+
+律 subject_reduction_multi {ctx:List.{0} CtxEntry} {t t':Term} {T:Ty} {eff:TaintEffect}
+    (hm:MultiStep t t') (ht:HasType ctx t T eff):HasType ctx t' T eff 证
+  确 (MultiStep.rec (函 x y _=>HasType ctx x T eff→HasType ctx y T eff)
+    (函 _ h=>h) (函 _ _ _ hs _ ih h=>ih (subject_reduction_step hs h)) t t' hm ht)。
+
+律 subject_stratum_multi {ctx:List.{0} CtxEntry} {t t':Term} {T:Ty} {eff:TaintEffect} {s:Stratum}
+    (hm:MultiStep t t') (ht:HasType ctx t T eff) (hs:StratumLeInd (TaintEffect.stratum eff) s) (hsnu:NotU s):
+    HasType ctx t' T eff∧(StratumLeInd (TaintEffect.stratum eff) s∧NotU (TaintEffect.stratum eff)) 证
+  确 ⟨subject_reduction_multi hm ht,hs,notU_of_le hs hsnu⟩。
+
+律 stepEx {t:Term} (t':Term) (h:Step t t'):IsValue t∨Exists.{1} Term (函 (u:Term)=>Step t u) 证
+  确 (@DOr.inr (IsValue t) (Exists.{1} Term (函 (u:Term)=>Step t u)) (@Exists.mk.{1} Term (函 (u:Term)=>Step t u) t' h))。
+
+律 progress_app (f a:Term) (ihf:凡 T:Ty,凡 eff:TaintEffect,HasType (List.nil.{0} CtxEntry) f T eff→IsValue f∨Exists.{1} Term (函 (t':Term)=>Step f t'))
+    {T:Ty} {eff:TaintEffect} (htap:HasType (List.nil.{0} CtxEntry) (Term.tApp f a) T eff):
+    IsValue (Term.tApp f a)∨Exists.{1} Term (函 (t':Term)=>Step (Term.tApp f a) t') 证
+  确 (InvAppRes.rec (List.nil.{0} CtxEntry) f a T eff (函 _=>IsValue (Term.tApp f a)∨Exists.{1} Term (函 t'=>Step (Term.tApp f a) t'))
+    (函 de ce A hf _ _=>
+      DOr.rec (IsValue f) (Exists.{1} Term (函 f'=>Step f f')) (函 _=>IsValue (Term.tApp f a)∨Exists.{1} Term (函 t'=>Step (Term.tApp f a) t'))
+        (函 hval=>IsValue.rec (函 v _=>HasType (List.nil.{0} CtxEntry) v (Ty.tyArr de ce A T) eff→IsValue (Term.tApp v a)∨Exists.{1} Term (函 t'=>Step (Term.tApp v a) t'))
+          (函 u hsf=>exfalso_thm _ (hasType_inv hsf 固然))
+          (函 de0 ce0 bd0 _=>stepEx (subst0 a bd0) (Step.s_head (Term.tApp (Term.tLam de0 ce0 bd0) a) (subst0 a bd0) (HeadStep.hs_beta de0 ce0 bd0 a)))
+          f hval hf)
+        (函 hstep=>ex_elim.{1} hstep (函 f' hf'=>stepEx (Term.tApp f' a) (Step.s_appL f f' a hf')))
+        (ihf (Ty.tyArr de ce A T) eff hf))
+    (hasType_inv htap))。
+
+律 progress_closed (t:Term):凡 T:Ty,凡 eff:TaintEffect,HasType (List.nil.{0} CtxEntry) t T eff→IsValue t∨Exists.{1} Term (函 (t':Term)=>Step t t') 证
+  确 (Term.rec.{0} (函 x=>凡 T:Ty,凡 eff:TaintEffect,HasType (List.nil.{0} CtxEntry) x T eff→IsValue x∨Exists.{1} Term (函 t'=>Step x t'))
+    (函 i T eff h=>exfalso_thm _ (hasType_inv h 固然))
+    (函 u _ _ _=>左择 (IsValue.val_sort u))
+    (函 f a ihf _ _ _ htap=>progress_app f a ihf htap)
+    (函 de ce body _ _ _ _=>左择 (IsValue.val_lam de ce body))
+    (函 val body _ _ _ _ _=>stepEx (subst0 val body) (Step.s_head (Term.tLet val body) (subst0 val body) (HeadStep.hs_zeta val body)))
+    t)。
+
+律 normal_form_iff_value_closed {t:Term} {T:Ty} {eff:TaintEffect} (ht:HasType (List.nil.{0} CtxEntry) t T eff):
+    (凡 u:Term,~(Step t u))↔IsValue t 证
+  确 ⟨(函 hnf=>DOr.rec (IsValue t) (Exists.{1} Term (函 t'=>Step t t')) (函 _=>IsValue t)
+        (函 hv=>hv)
+        (函 hs=>ex_elim.{1} hs (函 u hu=>exfalso_thm _ (hnf u hu)))
+        (progress_closed t T eff ht)),
+     (函 hv=>isValue_normal_form hv)⟩。
+
+// 5. Wall-4 严格分层总定理 (`Sort (u + 1)` 验证 `Sort u`)
+定 StratifiedLayer.obj.{u} (L:StratifiedLayer.{u}):Sort u 曰
+  StratifiedLayer.rec.{u,u + 1} (函 (_:StratifiedLayer.{u})=>Sort u) (函 (o:Sort u) (_:o→命)=>o) L。
+
+律 wall4_codec_reduction_stratified.{u} (L:StratifiedLayer.{u})
+    (x:StratifiedLayer.obj.{u} L)
+    (hMeta:StratifiedLayer.rec.{u,1} (函 (_:StratifiedLayer.{u})=>命) (函 (o:Sort u) (v:o→命)=>凡 y:o,v y) L)
+    (xs:List.{0} 数) (t u1 u2 v:Term) (T:Ty) (eff:TaintEffect):
+    并 (并 (StrictAsc xs→setMerge xs xs=xs)
+           (并 (Step t u1→Step t u2→u1=u2)
+               (MultiStep t v→HasType (List.nil.{0} CtxEntry) t T eff→HasType (List.nil.{0} CtxEntry) v T eff)))
+       (StratifiedLayer.rec.{u,1} (函 (_:StratifiedLayer.{u})=>命) (函 (o:Sort u) (v:o→命)=>凡 y:o,v y) L) 证
+  确 (@并证
+    (并 (StrictAsc xs→setMerge xs xs=xs)
+        (并 (Step t u1→Step t u2→u1=u2)
+            (MultiStep t v→HasType (List.nil.{0} CtxEntry) t T eff→HasType (List.nil.{0} CtxEntry) v T eff)))
+    (StratifiedLayer.rec.{u,1} (函 (_:StratifiedLayer.{u})=>命) (函 (o:Sort u) (v:o→命)=>凡 y:o,v y) L)
+    (@并证 (StrictAsc xs→setMerge xs xs=xs)
+      (并 (Step t u1→Step t u2→u1=u2)
+          (MultiStep t v→HasType (List.nil.{0} CtxEntry) t T eff→HasType (List.nil.{0} CtxEntry) v T eff))
+      (函 hx=>@setMerge_idem xs hx)
+      (@并证 (Step t u1→Step t u2→u1=u2)
+        (MultiStep t v→HasType (List.nil.{0} CtxEntry) t T eff→HasType (List.nil.{0} CtxEntry) v T eff)
+        (函 h1 h2=>@step_det t u1 u2 h1 h2)
+        (函 hm ht=>@subject_reduction_multi (List.nil.{0} CtxEntry) t v T eff hm ht)))
+    hMeta)。
+
+// 6. 总束律
+律 解码归约规约总束 (P:命) (h:P):P 证
+  确 (令 t0:=@decodeHeaderOk_iff、
+    令 t1:=@decodeHeaderOk_unique、
+    令 t2:=@decodeHeaderOk_rejects_bad_magic、
+    令 t3:=@decodeHeaderOk_rejects_bad_ver、
+    令 t4:=@checkTaintSet_iff_strictAsc、
+    令 t5:=@checkTaintSet_rejects_dup、
+    令 t6:=@checkTaintSet_rejects_unsorted、
+    令 t7:=@strictAsc_ext_eq、
+    令 t8:=@setMerge_preserves_strictAsc、
+    令 t9:=@setMerge_idem、
+    令 t10:=@taintMerge_preserves_canonical、
+    令 t12:=@headStep_det、
+    令 t13:=@step_det、
+    令 t14:=@multiStep_to_value_unique、
+    令 t15:=@subst0_preserves_taint、
+    令 t16:=@subject_reduction_head、
+    令 t17:=@subject_reduction_multi、
+    令 t18:=@subject_stratum_multi、
+    令 t19:=@progress_closed、
+    令 t20:=@normal_form_iff_value_closed、
+    令 t21:=@wall4_codec_reduction_stratified.{0}、
+    令 t22:=@wall4_codec_reduction_stratified.{1}、
+    h)。
+

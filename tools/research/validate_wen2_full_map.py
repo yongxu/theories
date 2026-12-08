@@ -29,7 +29,7 @@ LEAN_REL_DIR = Path("experiments/integrated-correction/general-framework/generat
 
 # Ground-truth constants from daoli-glyph-dag.json & NDB1 189-slot matrix
 V25_SUBSTRATE_BUCKETS = (
-    "pure_grammar",
+    "structural_relators",
     "logic_combinators",
     "order_polarity",
     "finite_numerals",
@@ -788,7 +788,10 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
         if len(derived) != 223:
             errors.append(f"expected 223 derived entries, got {len(derived)}")
 
-        v25_chars = "".join(str(ls.get(k, "")) for k in V25_SUBSTRATE_BUCKETS)
+        v25_chars = "".join(
+            str(ls.get("structural_relators", ls.get("pure_grammar", "")) if k == "structural_relators" else ls.get(k, ""))
+            for k in V25_SUBSTRATE_BUCKETS
+        )
         if len(v25_chars) != 54 or len(set(v25_chars)) != 54:
             errors.append(
                 f"expected 54 unique v2.5 legacy substrate chars, got len={len(v25_chars)} unique={len(set(v25_chars))}"
@@ -816,15 +819,29 @@ def validate_dag_baseline(dag_data: dict[str, Any]) -> list[str]:
                 f"expected {expected_derived} distinct derived in {ver_label}, got len={len(derived)} distinct={len(derived_chars)}"
             )
 
-        pure_grammar = str(ls.get("pure_grammar", ""))
-        if len(pure_grammar) != 15 or "当" in pure_grammar:
+        if "pure_grammar" in ls:
+            errors.append(f"{ver_label} lexical_substrate must replace legacy 'pure_grammar' with 'structural_relators'")
+        structural_relators = str(ls.get("structural_relators", ""))
+        if len(structural_relators) != 15 or "当" in structural_relators:
             errors.append(
-                f"expected pure_grammar length 15 without bare `当` in {ver_label}, got len={len(pure_grammar)} value={pure_grammar!r}"
+                f"expected structural_relators length 15 without bare `当` in {ver_label}, got len={len(structural_relators)} value={structural_relators!r}"
             )
+        if is_v31:
+            reg = dag_data.get("structural_operator_registry")
+            expected_reg_chars = set(structural_relators) | {"而"}
+            if not isinstance(reg, list) or len(reg) != 16:
+                errors.append(f"{ver_label} structural_operator_registry must have 16 entries")
+            else:
+                reg_chars = {str(e.get("char", "")) for e in reg if isinstance(e, dict)}
+                if reg_chars != expected_reg_chars:
+                    errors.append(f"{ver_label} structural_operator_registry coverage mismatch")
         if ls.get("unmapped_yet") != "如":
             errors.append(f"expected {ver_label} unmapped_yet == '如', got {ls.get('unmapped_yet')!r}")
 
-        v25_chars = "".join(str(ls.get(k, "")) for k in V25_SUBSTRATE_BUCKETS)
+        v25_chars = "".join(
+            str(ls.get("structural_relators", ls.get("pure_grammar", "")) if k == "structural_relators" else ls.get(k, ""))
+            for k in V25_SUBSTRATE_BUCKETS
+        )
         v26_ext_all = "".join(str(ls.get(k, "")) for k in V26_EXT_BUCKETS)
         substrate_all = v25_chars + v26_ext_all
         if len(substrate_all) != expected_substrate or len(set(substrate_all)) != expected_substrate:

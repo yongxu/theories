@@ -142,7 +142,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "ecd2c4fc6292148828364fc7829d35eb605fc9c2c4f6a479bdfbd13792880580"
+      "sha256": "3a937119cf2f0f1d9aabfb8d409e88cb9c5e3c53927afa720a738825e09b2b5d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/InfiniteDimOperational/MeasureAndCStarBase.lean",
@@ -205,22 +205,22 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/infinite-dim-operational-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "05fc196d6aeec35540adfa01e554460f72c57929cfac78c2822b4b9dce285312"
+      "sha256": "69ca769f2f08f6bb6881aa6b4206fb42da8169ebeee323e96744ae67cbbfdeb1"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/check_infinite_dim_operational.py",
       "role": "integration",
-      "sha256": "fc87efe47b62aca89924b82cf08f87c6ad18119605e0e5bb73acd9fd728fb201"
+      "sha256": "8627b8fb7f55db648aadaec522e4d0fb04bbe0efa696d5438dd7f723e97a5b0b"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/test_infinite_dim_operational_tampers.py",
       "role": "provenance",
-      "sha256": "915990dc555767394cc550d5616e1cfc41504f9351dc1ec0894dac73a12baba6"
+      "sha256": "bef77f94fd65b5bd5b70ef64e3253bd95570871a02285103f0ddd7663d1e5941"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/infinite-dim-operational/tampers.json",
       "role": "provenance",
-      "sha256": "a39e8f02236b26e1b57f65da5e2d6e7f4fa8baa5711bc31fd0d5586a562fc431"
+      "sha256": "b56ddb4dade7f5926a0c77bb2bd64191f8adcde9db9c76fea1b7d11763113e57"
     }
   ],
   "proof_bindings": [

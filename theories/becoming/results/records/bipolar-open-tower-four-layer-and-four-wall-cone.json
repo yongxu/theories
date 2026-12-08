@@ -7,9 +7,9 @@
   "kind": "theorem",
   "status": "recorded-checked",
   "family": "F01",
-  "reviewed_at_utc": "2026-12-07T18:40:00+00:00",
+  "reviewed_at_utc": "2026-12-08T13:05:00+00:00",
   "statement": {
-    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 5 modules (68 theorems, 52 defs, 10 types, 130 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; and V_sim absorbing approximate seat invariance vs. supercritical tube escape."
+    "en": "BipolarOpenTower formalizes the discrete Init-only zero-axiom four-layer bipolar tower across 6 modules (98 theorems, 83 defs, 15 types, 196 total declarations): non-degeneracy of Carrier, Dissipative, Invariance, and Mutual-Renewal layers; the unified Four-Wall Headroom Cone certifying model-internal Gfp viability when coarse, interface, lag, and pooled draws fit reserve headroom and failing under any single-wall breach; the lossless V4 Klein group-slice degeneration limit destroyed by unit dissipation; V_sim absorbing approximate seat invariance vs. supercritical tube escape; and PluralHarmonicNexus fixing four directional inversions via AmbientUnfolding (not indexed by any locus by construction, with definitional reindexing invariance) proved unexhausted by any locus finite stage or quotient merging separated indices, plural Σ-of-loci origins vs. origin-erasing monistic collapse, three-way separation of asymmetric one-sided capture vs. collusive uniformity vs. substrate-coupled plural coupling (reading S.replenish - S.extResidual) maintaining model-internal Modal.Gfp and beating every fixed substrate-blind policy (activeNeed + extResidual; necessity under time-varying residual alone remains unmapped_yet), and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain and FinitePrefixFirewall non-certification (验 ⊭)."
   },
   "laws": [
     {
@@ -56,11 +56,32 @@
         "BipolarOpenTower.ApproxSeat.supercritical_drift_escapes_seat_tube",
         "BipolarOpenTower.ApproxSeat.supercritical_gain_cannot_close_tube"
       ]
+    },
+    {
+      "en": "Ambient unfolding, plural irreducible loci, three-way separation, and plural stances (BipolarOpenTower.PluralHarmonicNexus, Init 0-ax): AmbientUnfolding is not indexed by any locus by construction (so reindexing copies family definitionally), and Lean proves no locus's finite stage, single apex, or quotient merging indices the family separates exhausts it; monistic origin-erasing collapse over the Σ-of-loci carrier creates a fiber split and breaks uniform-policy viability while plural policies preserve all loci; asymmetric one-sided capture (distinct from every uniform policy) and collusive uniform consensus fail Modal.Gfp while substrate-coupled plural coupling (phnHarmonicDraw reading S.replenish - S.extResidual) maintains model-internal Modal.Gfp viability whenever activeNeed + extResidual <= replenish and beats every fixed substrate-blind policy (necessity under time-varying residual alone remains unmapped_yet); and PluralStances admits heterogeneous profiles and stays open via ParamIndep.cannot_entail while harmonic coexistence conditionally refutes one-way drain at the floor and finite prefixes never certify eternal viability (ambient_unfolding_transcends_every_locus, ambient_unfolding_reindexing_invariant, no_locus_quotient_exhausts_unfolding, no_monistic_apex_exhausts_unfolding, monistic_collapse_creates_fiber_split, monistic_collapse_breaks_plural_viability, phn_solipsistic_distinct_from_uniform, solipsistic_agency_drains_shared_substrate, uniform_consensus_without_residual_drains, plural_responsive_coupling_preserves_open_viability, plural_responsive_coupling_beats_residual_blind, plural_harmony_three_way_separation, plural_nexus_leaves_each_stance_open, phn_heterogeneous_stances_compatible, harmonic_coexistence_refutes_one_way_drain, phn_finite_prefix_cannot_certify_open_viability).",
+      "declarations": [
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+        "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+        "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+        "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+        "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+        "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+        "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+        "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+        "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+        "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+        "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+        "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+        "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+      ]
     }
   ],
   "hypotheses": [
     {
-      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 5 modules (68 theorems, 52 defs, 10 types, 130 total declarations)."
+      "en": "Lean v4.30.0-rc2 BipolarOpenTower package: strictly zero-axiom Init-only formalization across 6 modules (98 theorems, 83 defs, 15 types, 196 total declarations)."
     },
     {
       "en": "Discrete bipolar cone and tube theorems assume explicit four-wall envelope headroom, neutral/zero-dissipation conditions for group slices, and absorbing gain bounds for approximate seat invariance."
@@ -69,7 +90,7 @@
   "does_not_show": [
     {
       "kind": "non-implication",
-      "en": "Dynamical cone viability, group reversibility, and four-layer tower persistence never entail an external normative stance or Becoming.Unrestricted (独 ⊭).",
+      "en": "Dynamical cone viability, group reversibility, plural harmonic coexistence, and four-layer tower persistence never entail an external normative stance, PluralStances, or Becoming.Unrestricted (独 ⊭).",
       "witness": "BipolarOpenTower.tower_leaves_external_stance_open"
     },
     {
@@ -99,6 +120,12 @@
       "detail": {
         "en": "supercritical_drift_escapes_seat_tube exhibits explicit supercritical exponential escape past arbitrary tube radius R."
       }
+    },
+    {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean",
+      "detail": {
+        "en": "monistic_collapse_creates_fiber_split, monistic_collapse_breaks_plural_viability, solipsistic_agency_drains_shared_substrate, and uniform_consensus_without_residual_drains exhibit fiber splits, collapsed uniform-policy failures, solipsistic substrate drain, and collusive uniform consensus drain or starvation."
+      }
     }
   ],
   "standard_boundaries": [
@@ -110,7 +137,7 @@
     "omission-not-refutation"
   ],
   "validation_scope": {
-    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261206T190801.254866Z): 5 modules, 68 theorems, 52 defs, 10 types (130 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
+    "en": "Verified under Lean v4.30.0-rc2 in bipolar-open-tower-verification.json (status: passed, allowed_axioms: [], tampers_checked: true, utc: 20261208T130448.667310Z): 6 modules, 98 theorems, 83 defs, 15 types (196 total declarations), paired with the deterministic 7-regime Boundary Trial in experiments/bipolar-open-tower-trial/ (T = 40, NEVER_CERTIFIED_BY_FINITE_LOGS)."
   },
   "correspondence": {
     "en": "Formalizes the discrete Init-only bipolar open-system tower (Carrier / Dissipative / Invariance / Mutual Renewal), unified four-wall cone, V4 group-slice limit, and absorbing V_sim tube documented in BIPOLAR-OPEN-TOWER.md and BIPOLAR-OPEN-TOWER.zh.md."
@@ -123,7 +150,9 @@
     "BipolarOpenTower.FourWall.unified_four_wall_headroom_iff",
     "BipolarOpenTower.GroupSlice.v4_klein_group_slice_witness",
     "BipolarOpenTower.ApproxSeat.approxSeat_absorbing_preserves_gfp",
-    "BipolarOpenTower.tower_leaves_external_stance_open"
+    "BipolarOpenTower.tower_leaves_external_stance_open",
+    "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+    "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open"
   ],
   "dependencies": [
     {
@@ -140,7 +169,7 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower.lean",
       "role": "proof",
       "declarations": [],
-      "sha256": "c506913e8f2440372fb976b5d51cfaf87c08c1ed5fb8ef38fe8485fc0b069e81"
+      "sha256": "cab69155f35986d2f1b8932845ecaba65e077a03376cac5327613f1009dada28"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/Core.lean",
@@ -196,20 +225,43 @@
       "sha256": "909c8e250d7757980ff64c37e9d80836844ea449ed74714335a26b5f3e0a7962"
     },
     {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean",
+      "role": "proof",
+      "declarations": [
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus",
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant",
+        "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding",
+        "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding",
+        "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split",
+        "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability",
+        "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform",
+        "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate",
+        "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains",
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability",
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind",
+        "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+        "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+        "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible",
+        "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain",
+        "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability"
+      ],
+      "sha256": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef"
+    },
+    {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "03917a75232df469696bb9cbb68f1063a728919ca09fa57d0d730c0ca5c585c0"
+      "sha256": "e32f7265ce7b648a34239c76fc35f3e7cee5b2d302a44b1e216250c5a32d0ee0"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/check_bipolar_open_tower.py",
       "role": "integration",
-      "sha256": "56ba38b676fd8e987d43959bebddac5c09f8a7fedeb0b2a182b1ef60183e234f"
+      "sha256": "742689572ef521a7d9e9150fcad983b4679d264e36357ba9b2e126dba2546f8a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/test_bipolar_open_tower_tampers.py",
       "role": "provenance",
-      "sha256": "f391765388e874fd9980c3387c8d5a5974836cb7cad7f3ec9970a8f6b404aad3"
+      "sha256": "17ba4ad3845bf607ec41c8955f8bbedd191852223f611af9da475443e72bf069"
     },
     {
       "path": "experiments/bipolar-open-tower-trial/run_trial.py",
@@ -257,11 +309,21 @@
       "sha256_pointer": "/source_sha256/BipolarOpenTower.ApproximateSeatInvariance",
       "success_pointer": "/status",
       "success_value": "passed"
+    },
+    {
+      "source": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean",
+      "receipt": "experiments/integrated-correction/general-framework/generative-basis/lean/bipolar-open-tower/bipolar-open-tower-verification.json",
+      "sha256_pointer": "/source_sha256/BipolarOpenTower.PluralHarmonicNexus",
+      "success_pointer": "/status",
+      "success_value": "passed"
     }
   ],
   "history": [
     {
       "en": "2026-12-07 (Row NSUB1): Added Schema-2 record for verified BipolarOpenTower (BOT1) package and bipolar-open-tower-trial. AI-written."
+    },
+    {
+      "en": "2026-12-08: Added PluralHarmonicNexus module (30 theorems, 31 defs, 5 types) correcting four directional inversions (by-construction unindexed AmbientUnfolding proved unexhausted by finite stages or separating quotients, Σ-of-loci PluralLoci vs. origin-erasing collapse, Three-Way Separation with substrate-coupled phnHarmonicDraw beating fixed substrate-blind policies, PluralStances + conditional non-drain + FinitePrefixFirewall 验 ⊭; time-varying residual necessity and 神->和 remain unmapped_yet). AI-written."
     }
   ]
 }

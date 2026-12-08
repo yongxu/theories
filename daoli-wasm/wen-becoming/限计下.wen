@@ -1,0 +1,789 @@
+// 《限计下篇》—— Becoming.Kernel.FiniteCounting Sec 4 (10/43 律，compress-v2 古典文，双核零公理导出)
+序。
+
+// 0. 极简核底与算术基础 (单态 Type 0，零多态宇宙开销)
+型 Exists {α:Type 0} (P:α→命):命 曰 mk (w:α) (h:P w)。
+构 NatPair:Type 0 曰 fst:数、snd:数。
+型 Le (n:数):数→命 曰 refl:Le n n、step (m:数) (h:Le n m):Le n (继 m)。
+定 Lt (a b:数):命 曰 Le (继 a) b。
+
+定 pred (n:数):数 曰 数之归 (函 (_:数)=>数) 0 (函 (k _:数)=>k) n。
+定 sub (a b:数):数 曰 数之归 (函 (_:数)=>数) a (函 (_ ih:数)=>pred ih) b。
+定 mul (a b:数):数 曰 数之归 (函 (_:数)=>数) 0 (函 (_ ih:数)=>加 ih b) a。
+定 isZero (n:数):命 曰 数之归 (函 (_:数)=>命) 固 (函 (_:数) (_:命)=>悖) n。
+定 condA {α:Type 0} (c:然否) (t e:α):α 曰 然否之归 (函 (_:然否)=>α) e t c。
+定 natLe (a b:数):然否 曰
+  数之归 (函 (_:数)=>数→然否) (函 (_:数)=>然)
+    (函 (_:数) (ih:数→然否) (y:数)=>数之归 (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+定 natEq (a b:数):然否 曰
+  数之归 (函 (_:数)=>数→然否) (函 (y:数)=>数之归 (函 (_:数)=>然否) 然 (函 (_:数) (_:然否)=>否) y)
+    (函 (_:数) (ih:数→然否) (y:数)=>数之归 (函 (_:数)=>然否) 否 (函 (y':数) (_:然否)=>ih y') y) a b。
+
+律 exfalso_thm {P:命} (h:悖):P 证 反 h。
+律 eq_subst {A:Type 0} (P:A→命) {x y:A} (q:x = y) (hx:P x):P y 证
+  确 (@同之归.{1,0} A x (函 z _=>P z) hx y q)。
+律 eq_symm {A:Type 0} {x y:A} (q:x = y):y = x 证 确 (eq_subst (函 z=>z = x) q (自同 x))。
+律 eq_trans {A:Type 0} {x y z:A} (h1:x = y) (h2:y = z):x = z 证 确 (eq_subst (函 w=>x = w) h2 h1)。
+律 congrArg {A B:Type 0} (f:A→B) {x y:A} (h:x = y):f x = f y 证
+  确 (eq_subst (函 z=>f x = f z) h (自同 (f x)))。
+律 congrSucc {a b:数} (h:a = b):继 a = 继 b 证 确 (congrArg (函 z=>继 z) h)。
+律 succ_inj {a b:数} (h:继 a = 继 b):a = b 证 确 (congrArg pred h)。
+律 succ_ne_zero {n:数} (h:继 n = 0):悖 证 确 (eq_subst isZero (eq_symm h) 固然)。
+律 fstP {A B:命} (h:A∧B):A 证 拆 h 曰 ⟨a,_⟩、确 a。
+律 sndP {A B:命} (h:A∧B):B 证 拆 h 曰 ⟨_,b⟩、确 b。
+律 ex_elim {α:Type 0} {P:α→命} {G:命} (e:Exists P) (k:凡 w:α,P w→G):G 证 确 (Exists.rec _ P (函 _=>G) k e)。
+
+律 add_zero (n:数):加 n 0 = n 证 归 n、· 自反、· 确 (congrSucc ih)。
+律 add_succ (n m:数):加 n (继 m) = 继 (加 n m) 证 归 n、· 自反、· 确 (congrSucc ih)。
+律 add_comm (a b:数):加 a b = 加 b a 证 归 a、· 确 (eq_symm (add_zero b))、· 确 (eq_trans (congrSucc ih) (eq_symm (add_succ b a)))。
+律 add_assoc (a b c:数):加 (加 a b) c = 加 a (加 b c) 证 归 a、· 自反、· 确 (congrSucc ih)。
+律 add_right_comm (a b c:数):加 (加 a b) c = 加 (加 a c) b 证
+  确 (eq_trans (add_assoc a b c) (eq_trans (congrArg (函 z=>加 a z) (add_comm b c)) (eq_symm (add_assoc a c b))))。
+律 add_right_cancel {a b:数} (k:数) (h:加 a k = 加 b k):a = b 证
+  确 (数之归 (函 m=>加 m a = 加 m b→a = b) (函 e=>e) (函 m ih e=>ih (succ_inj e)) k
+    (eq_subst (函 z=>z = 加 k b) (add_comm a k) (eq_subst (函 z=>加 a k = z) (add_comm b k) h)))。
+律 add_left_cancel {a b k:数} (h:加 k a = 加 k b):a = b 证
+  确 (add_right_cancel k (eq_subst (函 z=>z = 加 b k) (add_comm k a) (eq_subst (函 z=>加 k a = z) (add_comm k b) h)))。
+
+律 zero_le (n:数):Le 0 n 证 归 n、· 立、· 确 (Le.step 0 n ih)。
+律 le_trans {a b c:数} (h1:Le a b) (h2:Le b c):Le a c 证
+  确 (Le.rec b (函 z _=>Le a z) h1 (函 z _ ih=>Le.step a z ih) c h2)。
+律 succ_le_succ {a b:数} (h:Le a b):Le (继 a) (继 b) 证
+  确 (Le.rec a (函 z _=>Le (继 a) (继 z)) (Le.refl (继 a)) (函 z _ ih=>Le.step (继 a) (继 z) ih) b h)。
+律 le_of_succ_le {a b:数} (h:Le (继 a) b):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a z) (Le.step a a (Le.refl a)) (函 z _ ih=>Le.step a z ih) b h)。
+律 le_of_succ_le_succ {a b:数} (h:Le (继 a) (继 b)):Le a b 证
+  确 (Le.rec (继 a) (函 z _=>Le a (pred z)) (Le.refl a) (函 z hz _=>le_of_succ_le hz) (继 b) h)。
+律 not_lt_zero {n:数} (h:Lt n 0):悖 证
+  确 (Le.rec (继 n) (函 z _=>isZero z→悖) (函 hz=>hz) (函 _ _ _ hz=>hz) 0 h 固然)。
+律 not_succ_le_self (n:数) (h:Le (继 n) n):悖 证
+  确 (数之归 (函 k=>Le (继 k) k→悖) (not_lt_zero) (函 k ih hs=>ih (le_of_succ_le_succ hs)) n h)。
+律 lt_irrefl (n:数) (h:Lt n n):悖 证 确 (not_succ_le_self n h)。
+律 zero_lt_succ (n:数):Lt 0 (继 n) 证 确 (succ_le_succ (zero_le n))。
+律 le_antisymm_aux (a:数):凡 b:数,Le a b→Le b a→a = b 证
+  归 a、
+  · 入 b、归 b、· 入 _ _、自反、· 入 _ h2、反 (not_lt_zero h2)、
+  · 得 ihA : (凡 b:数,Le a b→Le b a→a = b) := ih、入 b、归 b、· 入 h1 _、反 (not_lt_zero h1)、· 入 h1 h2、确 (congrSucc (ihA _ (le_of_succ_le_succ h1) (le_of_succ_le_succ h2)))。
+律 le_antisymm {a b:数} (h1:Le a b) (h2:Le b a):a = b 证 确 (le_antisymm_aux a b h1 h2)。
+律 eq_zero_of_le_zero {n:数} (h:Le n 0):n = 0 证 确 (le_antisymm h (zero_le n))。
+律 lt_or_ge_aux (a:数):凡 b:数,Lt a b∨Le b a 证
+  归 a、
+  · 入 b、归 b、· 确 (右择 (Le.refl 0))、· 确 (左择 (zero_lt_succ b))、
+  · 得 ihA : (凡 b:数,Lt a b∨Le b a) := ih、入 b、归 b、· 确 (右择 (zero_le (继 a)))、
+    · 确 (@DOr.rec (Lt a b) (Le b a) (函 _=>Lt (继 a) (继 b)∨Le (继 b) (继 a)) (函 hl=>左择 (succ_le_succ hl)) (函 hr=>右择 (succ_le_succ hr)) (ihA b))。
+律 lt_or_ge (a b:数):Lt a b∨Le b a 证 确 (lt_or_ge_aux a b)。
+律 eq_or_lt_of_le {a b:数} (h:Le a b):a = b∨Lt a b 证
+  确 (@DOr.rec (Lt a b) (Le b a) (函 _=>a = b∨Lt a b) (函 hl=>右择 hl) (函 hr=>左择 (le_antisymm h hr)) (lt_or_ge a b))。
+律 not_lt_of_ge {a b:数} (h:Le b a):~Lt a b 证 入 hlt、确 (not_succ_le_self a (le_trans hlt h))。
+律 le_succ_cases {n K:数} (h:Le n (继 K)):Le n K∨n = 继 K 证
+  确 (@DOr.rec (Lt n (继 K)) (Le (继 K) n) (函 _=>Le n K∨n = 继 K) (函 hl=>左择 (le_of_succ_le_succ hl)) (函 hg=>右择 (le_antisymm h hg)) (lt_or_ge n (继 K)))。
+
+律 natEq_refl (n:数):natEq n n = 然 证 归 n、· 自反、· 确 ih。
+律 natEq_pos {x y:数} (h:x = y):natEq x y = 然 证
+  确 (eq_subst (函 z=>natEq x z = 然) h (natEq_refl x))。
+律 natEq_ne_aux (a:数):凡 b:数,~(a = b)→natEq a b = 否 证
+  归 a、
+  · 入 b、归 b、· 入 h、反 (h (自同 0))、· 入 _、自反、
+  · 得 ihA : (凡 b:数,~(a = b)→natEq a b = 否) := ih、入 b、归 b、· 入 _、自反、· 入 h、确 (ihA b (函 he=>h (congrSucc he)))。
+律 natEq_neg {x y:数} (h:~(x = y)):natEq x y = 否 证 确 (natEq_ne_aux x y h)。
+律 nat_eq_dec_aux (a:数):凡 b:数,a = b∨~(a = b) 证
+  归 a、
+  · 入 b、归 b、· 施 左择、自反、· 施 右择、入 h、确 (succ_ne_zero (eq_symm h))、
+  · 得 ihA : (凡 b:数,a = b∨~(a = b)) := ih、入 b、归 b、
+    · 施 右择、入 h、确 (succ_ne_zero h)、
+    · 拆 (ihA b) 曰 heq | hne、· 施 左择、确 (congrSucc heq)、· 施 右择、入 h、确 (hne (succ_inj h))。
+律 nat_eq_dec (a b:数):a = b∨~(a = b) 证 确 (nat_eq_dec_aux a b)。
+
+律 condA_pos {α:Type 0} {c:然否} (hc:c = 然) (t e:α):condA c t e = t 证
+  确 (eq_subst (函 z=>condA z t e = t) (eq_symm hc) (@自同.{1} α t))。
+律 condA_neg {α:Type 0} {c:然否} (hc:c = 否) (t e:α):condA c t e = e 证
+  确 (eq_subst (函 z=>condA z t e = e) (eq_symm hc) (@自同.{1} α e))。
+
+定 skipAt (m n:数):数 曰
+  数之归 (函 (_:数)=>数→数) 继
+    (函 (m':数) (ih:数→数) (k:数)=>数之归 (函 (_:数)=>数) 0 (函 (k':数) (_:数)=>继 (ih k')) k) m n。
+律 skipAt_ne (m:数):凡 n:数,~(skipAt m n = m) 证
+  归 m、
+  · 入 n heq、确 (succ_ne_zero heq)、
+  · 得 ihM : (凡 n:数,~(skipAt m n = m)) := ih、入 n、归 n、
+    · 入 heq、确 (succ_ne_zero (eq_symm heq))、
+    · 入 heq、确 (ihM n (succ_inj heq))。
+律 skipAt_le (m:数):凡 n:数,Le (skipAt m n) (继 n) 证
+  归 m、
+  · 入 n、确 (Le.refl (继 n))、
+  · 得 ihM : (凡 n:数,Le (skipAt m n) (继 n)) := ih、入 n、归 n、
+    · 确 (zero_le 1)、
+    · 确 (succ_le_succ (ihM n))。
+律 skipAt_lt_aux (m:数):凡 i j:数,Lt i j→Lt (skipAt m i) (skipAt m j) 证
+  归 m、
+  · 入 i j h、确 (succ_le_succ h)、
+  · 得 ihM : (凡 i j:数,Lt i j→Lt (skipAt m i) (skipAt m j)) := ih、
+    入 i、归 i、
+    · 入 j、归 j、· 入 h、反 (not_lt_zero h)、· 入 _、确 (zero_lt_succ _)、
+    · 入 j、归 j、· 入 h、反 (not_lt_zero h)、· 入 h、确 (succ_le_succ (ihM i j (le_of_succ_le_succ h)))。
+律 skipAt_lt (m:数) {i j:数} (h:Lt i j):Lt (skipAt m i) (skipAt m j) 证 确 (skipAt_lt_aux m i j h)。
+
+定 Revisits (g:数→数) (K:数):命 曰
+  Exists (函 (i:数)=>Exists (函 (j:数)=>Lt i j∧(Le j K∧g i = g j)))。
+定 AllLt (g:数→数) (a K:数):命 曰 凡 n:数,Le n K→Lt (g n) a。
+定 HitOnceNat (g:数→数) (a K:数):命 曰
+  Exists (函 (m:数)=>Le m K∧(g m = a∧(凡 n:数,Le n K→~(n = m)→Lt (g n) a)))。
+
+律 split_at_top_step (g:数→数) (a K:数)
+    (held:凡 n:数,Le n (继 K)→Lt (g n) (继 a))
+    (ihK:Revisits g K∨(AllLt g a K∨HitOnceNat g a K)):
+    Revisits g (继 K)∨(AllLt g a (继 K)∨HitOnceNat g a (继 K)) 证
+  确 (@DOr.rec (Revisits g K) (AllLt g a K∨HitOnceNat g a K)
+    (函 _=>Revisits g (继 K)∨(AllLt g a (继 K)∨HitOnceNat g a (继 K)))
+    (函 r1=>@DOr.inl (Revisits g (继 K)) (AllLt g a (继 K)∨HitOnceNat g a (继 K))
+      (ex_elim r1 (函 i hi=>ex_elim hi (函 j hj=>⟨i,⟨j,fstP hj,Le.step j K (fstP (sndP hj)),sndP (sndP hj)⟩⟩))))
+    (函 r23=>@DOr.rec (AllLt g a K) (HitOnceNat g a K)
+      (函 _=>Revisits g (继 K)∨(AllLt g a (继 K)∨HitOnceNat g a (继 K)))
+      (函 all=>@DOr.rec (Lt (g (继 K)) a) (继 (g (继 K)) = 继 a)
+        (函 _=>Revisits g (继 K)∨(AllLt g a (继 K)∨HitOnceNat g a (继 K)))
+        (函 hlt=>@DOr.inr (Revisits g (继 K)) (AllLt g a (继 K)∨HitOnceNat g a (继 K))
+          (@DOr.inl (AllLt g a (继 K)) (HitOnceNat g a (继 K))
+            (函 n le=>@DOr.rec (Le n K) (n = 继 K) (函 _=>Lt (g n) a) (all n)
+              (函 heq=>eq_subst (函 z=>Lt (g z) a) (eq_symm heq) hlt) (le_succ_cases le))))
+        (函 hs=>@DOr.inr (Revisits g (继 K)) (AllLt g a (继 K)∨HitOnceNat g a (继 K))
+          (@DOr.inr (AllLt g a (继 K)) (HitOnceNat g a (继 K))
+            ⟨继 K,Le.refl (继 K),succ_inj hs,
+              函 n le ne=>@DOr.rec (Le n K) (n = 继 K) (函 _=>Lt (g n) a) (all n)
+                (函 heq=>悖之归 (函 _=>Lt (g n) a) (ne heq)) (le_succ_cases le)⟩))
+        (le_succ_cases (held (继 K) (Le.refl (继 K)))))
+      (函 wit=>ex_elim wit (函 m hm=>@DOr.rec (Lt (g (继 K)) a) (继 (g (继 K)) = 继 a)
+        (函 _=>Revisits g (继 K)∨(AllLt g a (继 K)∨HitOnceNat g a (继 K)))
+        (函 hlt=>@DOr.inr (Revisits g (继 K)) (AllLt g a (继 K)∨HitOnceNat g a (继 K))
+          (@DOr.inr (AllLt g a (继 K)) (HitOnceNat g a (继 K))
+            ⟨m,Le.step m K (fstP hm),fstP (sndP hm),
+              函 n le ne=>@DOr.rec (Le n K) (n = 继 K) (函 _=>Lt (g n) a) (函 ln=>sndP (sndP hm) n ln ne)
+                (函 heq=>eq_subst (函 z=>Lt (g z) a) (eq_symm heq) hlt) (le_succ_cases le)⟩))
+        (函 hs=>@DOr.inl (Revisits g (继 K)) (AllLt g a (继 K)∨HitOnceNat g a (继 K))
+          ⟨m,⟨继 K,succ_le_succ (fstP hm),Le.refl (继 K),eq_trans (fstP (sndP hm)) (eq_symm (succ_inj hs))⟩⟩)
+        (le_succ_cases (held (继 K) (Le.refl (继 K))))))
+      r23)
+    ihK)。
+
+律 split_at_top_zero (g:数→数) (a:数)
+    (held:凡 n:数,Le n 0→Lt (g n) (继 a)):
+    Revisits g 0∨(AllLt g a 0∨HitOnceNat g a 0) 证
+  确 (@DOr.rec (Lt (g 0) a) (继 (g 0) = 继 a) (函 _=>Revisits g 0∨(AllLt g a 0∨HitOnceNat g a 0))
+    (函 hlt=>@DOr.inr (Revisits g 0) (AllLt g a 0∨HitOnceNat g a 0)
+      (@DOr.inl (AllLt g a 0) (HitOnceNat g a 0)
+        (函 n le=>eq_subst (函 z=>Lt (g z) a) (eq_symm (eq_zero_of_le_zero le)) hlt)))
+    (函 hs=>@DOr.inr (Revisits g 0) (AllLt g a 0∨HitOnceNat g a 0)
+      (@DOr.inr (AllLt g a 0) (HitOnceNat g a 0)
+        ⟨0,Le.refl 0,succ_inj hs,函 n le ne=>悖之归 (函 _=>Lt (g n) a) (ne (eq_zero_of_le_zero le))⟩))
+    (le_succ_cases (held 0 (Le.refl 0))))。
+
+律 split_at_top (g:数→数) (a K:数):
+    (凡 n:数,Le n K→Lt (g n) (继 a))→
+    Revisits g K∨(AllLt g a K∨HitOnceNat g a K) 证
+  确 (数之归 (函 k=>(凡 n:数,Le n k→Lt (g n) (继 a))→Revisits g k∨(AllLt g a k∨HitOnceNat g a k))
+    (split_at_top_zero g a)
+    (函 k ih held=>split_at_top_step g a k held (ih (函 n le=>held n (Le.step n k le))))
+    K)。
+
+律 le_dest {a b:数} (h:Le a b):Exists (函 (m:数)=>b = 加 a m) 证
+  确 (Le.rec a (函 z _=>Exists (函 (m:数)=>z = 加 a m)) ⟨0,eq_symm (add_zero a)⟩
+    (函 z _ ih=>ex_elim ih (函 m hm=>⟨继 m,eq_trans (congrSucc hm) (eq_symm (add_succ a m))⟩)) b h)。
+律 gap_of_lt {i j:数} (h:Lt i j):Exists (函 (d:数)=>j = 加 i (继 d)) 证
+  确 (ex_elim (le_dest h) (函 d heq=>⟨d,eq_trans heq (eq_symm (add_succ i d))⟩))。
+
+// ============================================================================
+// 四、互素相位命中定理 / CRT (律 34–43)
+// ============================================================================
+
+// 4.0 鸽巢与减/乘/带余辅助引理
+律 nat_pigeonhole_bounded (M:数):
+    凡 (J:数→数),(凡 i:数,Le i M→Lt (J i) M)→Revisits J M 证
+  归 M、
+  · 入 g held、确 (exfalso_thm (not_lt_zero (held 0 (Le.refl 0))))、
+  · 入 g held、
+    确 (令 step := split_at_top g M (继 M) held;
+      @DOr.rec (Revisits g (继 M)) (AllLt g M (继 M)∨HitOnceNat g M (继 M)) (函 _=>Revisits g (继 M))
+      (函 fnd=>fnd)
+      (函 rest=>@DOr.rec (AllLt g M (继 M)) (HitOnceNat g M (继 M)) (函 _=>Revisits g (继 M))
+        (函 all=>ex_elim (ih g (函 n le=>all n (Le.step n M le))) (函 i hi=>ex_elim hi (函 j hj=>
+          ⟨i,⟨j,fstP hj,Le.step j M (fstP (sndP hj)),sndP (sndP hj)⟩⟩)))
+        (函 wit=>ex_elim wit (函 m hm=>
+          ex_elim (ih (函 n=>g (skipAt m n)) (函 n le=>(sndP (sndP hm)) (skipAt m n) (le_trans (skipAt_le m n) (succ_le_succ le)) (skipAt_ne m n))) (函 i hi=>ex_elim hi (函 j hj=>
+            ⟨skipAt m i,⟨skipAt m j,skipAt_lt m (fstP hj),le_trans (skipAt_le m j) (succ_le_succ (fstP (sndP hj))),sndP (sndP hj)⟩⟩))))
+        rest)
+      step)。
+
+律 exists_hit_or_miss (P:数→命) (dec:凡 t:数,P t∨~P t) (n:数):
+    (凡 t:数,Le t n→~P t) ∨ Exists (函 (k:数)=>Le k n∧P k) 证
+  归 n、
+  · 确 (@DOr.rec (P 0) (~P 0) (函 _=>(凡 t:数,Le t 0→~P t) ∨ Exists (函 (k:数)=>Le k 0∧P k))
+      (函 h=>@DOr.inr (凡 t:数,Le t 0→~P t) (Exists (函 (k:数)=>Le k 0∧P k)) ⟨0,Le.refl 0,h⟩)
+      (函 nh=>@DOr.inl (凡 t:数,Le t 0→~P t) (Exists (函 (k:数)=>Le k 0∧P k)) (函 t le=>eq_subst (函 z=>~P z) (eq_symm (eq_zero_of_le_zero le)) nh))
+      (dec 0))、
+  · 确 (@DOr.rec (凡 t:数,Le t n→~P t) (Exists (函 (k:数)=>Le k n∧P k))
+      (函 _=>(凡 t:数,Le t (继 n)→~P t) ∨ Exists (函 (k:数)=>Le k (继 n)∧P k))
+      (函 all=>@DOr.rec (P (继 n)) (~P (继 n))
+        (函 _=>(凡 t:数,Le t (继 n)→~P t) ∨ Exists (函 (k:数)=>Le k (继 n)∧P k))
+        (函 h=>@DOr.inr (凡 t:数,Le t (继 n)→~P t) (Exists (函 (k:数)=>Le k (继 n)∧P k)) ⟨继 n,Le.refl (继 n),h⟩)
+        (函 nh=>@DOr.inl (凡 t:数,Le t (继 n)→~P t) (Exists (函 (k:数)=>Le k (继 n)∧P k))
+          (函 t le=>@DOr.rec (Le t n) (t = 继 n) (函 _=>~P t) (all t) (函 same=>eq_subst (函 z=>~P z) (eq_symm same) nh) (le_succ_cases le)))
+        (dec (继 n)))
+      (函 wit=>ex_elim wit (函 k hk=>@DOr.inr (凡 t:数,Le t (继 n)→~P t) (Exists (函 (k:数)=>Le k (继 n)∧P k)) ⟨k,Le.step k n (fstP hk),sndP hk⟩))
+      ih)。
+
+律 natLe_of_le_aux (a:数):凡 b:数,Le a b→natLe a b = 然 证
+  归 a、· 入 _ _、自反、
+  · 得 ihA : (凡 b:数,Le a b→natLe a b = 然) := ih、入 b、归 b、· 入 h、反 (not_lt_zero h)、· 入 h、确 (ihA b (le_of_succ_le_succ h))。
+律 natLe_of_le {a b:数} (h:Le a b):natLe a b = 然 证 确 (natLe_of_le_aux a b h)。
+律 natLe_of_gt_aux (a:数):凡 b:数,Lt b a→natLe a b = 否 证
+  归 a、· 入 _ h、反 (not_lt_zero h)、
+  · 得 ihA : (凡 b:数,Lt b a→natLe a b = 否) := ih、入 b、归 b、· 入 _、自反、· 入 h、确 (ihA b (le_of_succ_le_succ h))。
+律 natLe_of_gt {a b:数} (h:Lt b a):natLe a b = 否 证 确 (natLe_of_gt_aux a b h)。
+律 natLe_cases (a:数):凡 b:数,(natLe a b = 然 ∧ Le a b) ∨ (natLe a b = 否 ∧ Lt b a) 证
+  确 (函 b=>@DOr.rec (Le a b) (Lt b a) (函 _=>(natLe a b = 然 ∧ Le a b) ∨ (natLe a b = 否 ∧ Lt b a))
+    (函 h=>左择 ⟨natLe_of_le h,h⟩)
+    (函 h=>右择 ⟨natLe_of_gt h,h⟩)
+    (@DOr.rec (Lt b a) (Le a b) (函 _=>Le a b ∨ Lt b a) (函 h=>右择 h) (函 h=>左择 h) (lt_or_ge b a)))。
+
+律 le_add_right (a b:数):Le a (加 a b) 证 归 a、· 确 (zero_le b)、· 确 (succ_le_succ ih)。
+律 le_add_left (a b:数):Le a (加 b a) 证 确 (eq_subst (函 z=>Le a z) (add_comm a b) (le_add_right a b))。
+律 add_le_add {a b c d:数} (h1:Le a b) (h2:Le c d):Le (加 a c) (加 b d) 证
+  确 (le_trans (数之归 (函 k=>Le (加 k c) (加 k d)) h2 (函 k ih=>succ_le_succ ih) a)
+    (eq_subst (函 z=>Le (加 a d) z) (add_comm d b) (eq_subst (函 z=>Le z (加 d b)) (add_comm d a)
+      (数之归 (函 k=>Le (加 k a) (加 k b)) h1 (函 k ih=>succ_le_succ ih) d))))。
+律 add_le_add_left {a b:数} (h:Le a b) (c:数):Le (加 c a) (加 c b) 证 确 (add_le_add (Le.refl c) h)。
+律 add_le_add_right {a b:数} (h:Le a b) (c:数):Le (加 a c) (加 b c) 证 确 (add_le_add h (Le.refl c))。
+律 add_lt_add_left {a b:数} (h:Lt a b) (c:数):Lt (加 c a) (加 c b) 证
+  确 (eq_subst (函 z=>Le z (加 c b)) (add_succ c a) (add_le_add_left h c))。
+律 add_lt_add_right {a b:数} (h:Lt a b) (c:数):Lt (加 a c) (加 b c) 证 确 (add_le_add_right h c)。
+律 le_of_add_le_right {a b c:数} (h:Le (加 a b) c):Le a c 证 确 (le_trans (le_add_right a b) h)。
+
+律 pred_le (n:数):Le (pred n) n 证 归 n、· 立、· 确 (Le.step n n (Le.refl n))。
+律 sub_le (a b:数):Le (sub a b) a 证 归 b、· 立、· 确 (le_trans (pred_le _) ih)。
+律 succ_pred_of_pos {n:数} (h:Le 1 n):继 (pred n) = n 证
+  确 (数之归 (函 z=>Le 1 z→继 (pred z) = z) (函 h0=>exfalso_thm (not_lt_zero h0)) (函 k _ _=>自同 (继 k)) n h)。
+律 sub_succ_succ (n m:数):sub (继 n) (继 m) = sub n m 证
+  确 (数之归 (函 k=>凡 x:数,sub (继 x) (继 k) = sub x k) (函 x=>自同 x)
+    (函 k ih x=>congrArg pred (ih x)) m n)。
+律 sub_add_cancel_aux (c:数):凡 a:数,Le c a→加 (sub a c) c = a 证
+  归 c、· 入 a _、确 (add_zero a)、
+  · 得 ihC : (凡 a:数,Le c a→加 (sub a c) c = a) := ih、入 a、归 a、
+    · 入 h0、反 (not_lt_zero h0)、
+    · 入 hle、确 (eq_trans (add_succ (sub (继 a) (继 c)) c) (congrSucc (eq_trans (congrArg (函 z=>加 z c) (sub_succ_succ a c)) (ihC a (le_of_succ_le_succ hle)))))。
+律 sub_add_cancel {a c:数} (h:Le c a):加 (sub a c) c = a 证 确 (sub_add_cancel_aux c a h)。
+律 add_sub_of_le {a c:数} (h:Le c a):加 c (sub a c) = a 证 确 (eq_trans (add_comm c (sub a c)) (sub_add_cancel h))。
+律 le_of_sub_eq_zero {n m:数} (h:sub n m = 0):Le n m 证
+  确 (@DOr.rec (Lt m n) (Le n m) (函 _=>Le n m)
+    (函 hlt=>exfalso_thm (not_succ_le_self m (eq_subst (函 z=>Le (继 m) z) (eq_trans (eq_symm (sub_add_cancel (le_of_succ_le hlt))) (congrArg (函 z=>加 z m) h)) hlt)))
+    (函 hge=>hge) (lt_or_ge m n))。
+
+律 mul_zero (a:数):mul a 0 = 0 证 归 a、· 自反、· 确 (@eq_trans 数 (加 (mul a 0) 0) (加 0 0) 0 (@congrArg 数 数 (函 z=>加 z 0) (mul a 0) 0 ih) (add_zero 0))。
+律 mul_one (a:数):mul a 1 = a 证 归 a、· 自反、· 确 (@eq_trans 数 (加 (mul a 1) 1) (加 a 1) (继 a) (@congrArg 数 数 (函 z=>加 z 1) (mul a 1) a ih) (@eq_trans 数 (加 a 1) (继 (加 a 0)) (继 a) (add_succ a 0) (congrSucc (add_zero a))))。
+律 mul_succ (a b:数):mul a (继 b) = 加 (mul a b) a 证
+  归 a、· 自反、· 确 (@eq_trans 数 (加 (mul a (继 b)) (继 b)) (加 (加 (mul a b) a) (继 b)) (加 (加 (mul a b) b) (继 a))
+    (@congrArg 数 数 (函 z=>加 z (继 b)) (mul a (继 b)) (加 (mul a b) a) ih)
+    (@eq_trans 数 (加 (加 (mul a b) a) (继 b)) (继 (加 (加 (mul a b) a) b)) (加 (加 (mul a b) b) (继 a))
+      (add_succ (加 (mul a b) a) b)
+      (@eq_trans 数 (继 (加 (加 (mul a b) a) b)) (继 (加 (加 (mul a b) b) a)) (加 (加 (mul a b) b) (继 a))
+        (congrSucc (add_right_comm (mul a b) a b))
+        (@eq_symm 数 (加 (加 (mul a b) b) (继 a)) (继 (加 (加 (mul a b) b) a)) (add_succ (加 (mul a b) b) a)))))。
+律 mul_comm (a b:数):mul a b = mul b a 证
+  归 a、· 确 (@eq_symm 数 (mul b 0) 0 (mul_zero b))、· 确 (@eq_trans 数 (加 (mul a b) b) (加 (mul b a) b) (mul b (继 a)) (@congrArg 数 数 (函 z=>加 z b) (mul a b) (mul b a) ih) (@eq_symm 数 (mul b (继 a)) (加 (mul b a) b) (mul_succ b a)))。
+律 add_mul_split (a b c:数):mul (加 a b) c = 加 (mul a c) (mul b c) 证
+  归 a、· 自反、· 确 (@eq_trans 数 (加 (mul (加 a b) c) c) (加 (加 (mul a c) (mul b c)) c) (加 (加 (mul a c) c) (mul b c)) (@congrArg 数 数 (函 z=>加 z c) (mul (加 a b) c) (加 (mul a c) (mul b c)) ih) (add_right_comm (mul a c) (mul b c) c))。
+律 mul_add (a b c:数):mul a (加 b c) = 加 (mul a b) (mul a c) 证
+  确 (@eq_trans 数 (mul a (加 b c)) (mul (加 b c) a) (加 (mul a b) (mul a c))
+    (mul_comm a (加 b c))
+    (@eq_trans 数 (mul (加 b c) a) (加 (mul b a) (mul c a)) (加 (mul a b) (mul a c))
+      (add_mul_split b c a)
+      (@eq_trans 数 (加 (mul b a) (mul c a)) (加 (mul a b) (mul c a)) (加 (mul a b) (mul a c))
+        (@congrArg 数 数 (函 z=>加 z (mul c a)) (mul b a) (mul a b) (mul_comm b a))
+        (@congrArg 数 数 (加 (mul a b)) (mul c a) (mul a c) (mul_comm c a)))))。
+律 mul_assoc (a b c:数):mul (mul a b) c = mul a (mul b c) 证
+  归 a、· 自反、· 确 (@eq_trans 数 (mul (加 (mul a b) b) c) (加 (mul (mul a b) c) (mul b c)) (加 (mul a (mul b c)) (mul b c))
+    (add_mul_split (mul a b) b c)
+    (@congrArg 数 数 (函 z=>加 z (mul b c)) (mul (mul a b) c) (mul a (mul b c)) ih))。
+律 mul_turn (a b c:数):mul a (mul b c) = mul b (mul a c) 证
+  确 (@eq_trans 数 (mul a (mul b c)) (mul (mul a b) c) (mul b (mul a c))
+    (@eq_symm 数 (mul (mul a b) c) (mul a (mul b c)) (mul_assoc a b c))
+    (@eq_trans 数 (mul (mul a b) c) (mul (mul b a) c) (mul b (mul a c))
+      (@congrArg 数 数 (函 z=>mul z c) (mul a b) (mul b a) (mul_comm a b))
+      (mul_assoc b a c)))。
+律 mul_le_mul_right {a b:数} (c:数) (h:Le a b):Le (mul a c) (mul b c) 证
+  确 (Le.rec a (函 z _=>Le (mul a c) (mul z c)) (Le.refl (mul a c)) (函 z _ ih=>le_trans ih (le_add_right (mul z c) c)) b h)。
+律 mul_lt_mul_of_pos_right {a b c:数} (h:Lt a b) (hc:Lt 0 c):Lt (mul a c) (mul b c) 证
+  确 (le_trans (@eq_subst 数 (函 z=>Le (继 (mul a c)) z) (加 c (mul a c)) (加 (mul a c) c) (add_comm c (mul a c)) (add_le_add_right hc (mul a c))) (mul_le_mul_right c h))。
+
+// 4.1 互素相位命中定理本体
+定 shiftRemoving (r v:数):数 曰 condA (natLe (继 v) r) v (pred v)。
+
+律 shiftRemoving_of_lt {r v:数} (hlt:Lt v r):shiftRemoving r v = v 证
+  确 (condA_pos (natLe_of_le hlt) v (pred v))。
+
+律 shiftRemoving_of_ge {r v:数} (hge:Le r v):shiftRemoving r v = pred v 证
+  确 (condA_neg (natLe_of_gt (succ_le_succ hge)) v (pred v))。
+
+律 inj_miss_lt_m (q:数) (f:数→数) (hBound:凡 k:数,Lt k (继 q)→Lt (f k) (继 q))
+    (r:数) (hr:Lt r (继 q)) (hMiss:凡 t:数,Le t q→~(f t = r)) (i:数) (hi:Le i q):
+    Lt (shiftRemoving r (f i)) q 证
+  确 (@DOr.rec (Lt (f i) r) (Le r (f i)) (函 _=>Lt (shiftRemoving r (f i)) q)
+    (函 hlt=>eq_subst (函 z=>Lt z q) (eq_symm (shiftRemoving_of_lt hlt)) (le_trans hlt (le_of_succ_le_succ hr)))
+    (函 hge=>@DOr.rec (r = f i) (Lt r (f i)) (函 _=>Lt (shiftRemoving r (f i)) q)
+      (函 heq=>exfalso_thm (hMiss i hi (eq_symm heq)))
+      (函 hgt=>eq_subst (函 z=>Lt z q) (eq_symm (shiftRemoving_of_ge hge))
+        (le_of_succ_le_succ (eq_subst (函 z=>Lt z (继 q)) (eq_symm (succ_pred_of_pos (le_trans (zero_lt_succ r) hgt))) (hBound i (succ_le_succ hi)))))
+      (eq_or_lt_of_le hge))
+    (lt_or_ge (f i) r))。
+
+律 le_pred_of_succ_le {r fj:数} (h:Le (继 r) fj):Le r (pred fj) 证
+  确 (数之归 (函 z=>Le (继 r) z→Le r (pred z)) (函 h0=>exfalso_thm (not_lt_zero h0)) (函 _ _ hk=>le_of_succ_le_succ hk) fj h)。
+
+律 inj_shift_contra (fi fj r:数) (hiR:Lt fi r) (hjGe:Le r fj) (hneJ:~(fj = r))
+    (hEq:shiftRemoving r fi = shiftRemoving r fj):悖 证
+  确 (@DOr.rec (r = fj) (Lt r fj) (函 _=>悖)
+    (函 he=>hneJ (eq_symm he))
+    (函 hjGt=>not_lt_of_ge (eq_subst (Le r) (eq_symm (eq_trans (eq_symm (shiftRemoving_of_lt hiR)) (eq_trans hEq (shiftRemoving_of_ge hjGe))))
+      (le_pred_of_succ_le hjGt)) hiR)
+    (eq_or_lt_of_le hjGe))。
+
+律 inj_shift_eq_eq (r fi fj:数) (hneI:~(fi = r)) (hneJ:~(fj = r))
+    (hEq:shiftRemoving r fi = shiftRemoving r fj):fi = fj 证
+  确 (@DOr.rec (Lt fi r) (Le r fi) (函 _=>fi = fj)
+    (函 hiR=>@DOr.rec (Lt fj r) (Le r fj) (函 _=>fi = fj)
+      (函 hjR=>eq_trans (eq_symm (shiftRemoving_of_lt hiR)) (eq_trans hEq (shiftRemoving_of_lt hjR)))
+      (函 hjGe=>exfalso_thm (inj_shift_contra fi fj r hiR hjGe hneJ hEq))
+      (lt_or_ge fj r))
+    (函 hiGe=>@DOr.rec (Lt fj r) (Le r fj) (函 _=>fi = fj)
+      (函 hjR=>exfalso_thm (inj_shift_contra fj fi r hjR hiGe hneI (eq_symm hEq)))
+      (函 hjGe=>@DOr.rec (r = fi) (Lt r fi) (函 _=>fi = fj)
+        (函 he=>exfalso_thm (hneI (eq_symm he)))
+        (函 hiGt=>@DOr.rec (r = fj) (Lt r fj) (函 _=>fi = fj)
+          (函 he=>exfalso_thm (hneJ (eq_symm he)))
+          (函 hjGt=>eq_trans (eq_symm (succ_pred_of_pos (le_trans (zero_lt_succ r) hiGt)))
+            (eq_trans (congrSucc (eq_trans (eq_symm (shiftRemoving_of_ge hiGe)) (eq_trans hEq (shiftRemoving_of_ge hjGe))))
+              (succ_pred_of_pos (le_trans (zero_lt_succ r) hjGt))))
+          (eq_or_lt_of_le hjGe))
+        (eq_or_lt_of_le hiGe))
+      (lt_or_ge fj r))
+    (lt_or_ge fi r))。
+
+律 surjective_of_inj_on_lt_succ (q':数) (f:数→数)
+    (hB:凡 k:数,Lt k (继 q')→Lt (f k) (继 q'))
+    (hI:凡 a b:数,Lt a (继 q')→Lt b (继 q')→f a = f b→a = b)
+    (r:数) (hr':Lt r (继 q')):Exists (函 (k:数)=>Lt k (继 q')∧f k = r) 证
+  确 (@DOr.rec (凡 t:数,Le t q'→~(f t = r)) (Exists (函 (k:数)=>Le k q'∧f k = r))
+    (函 _=>Exists (函 (k:数)=>Lt k (继 q')∧f k = r))
+    (函 hMiss=>ex_elim (nat_pigeonhole_bounded q' (函 k=>shiftRemoving r (f k)) (inj_miss_lt_m q' f hB r hr' hMiss))
+      (函 i hi=>ex_elim hi (函 j hj=>
+        exfalso_thm (not_succ_le_self i (@eq_subst 数 (函 z=>Le (继 i) z) j i
+          (@eq_symm 数 i j (hI i j (succ_le_succ (le_trans (le_of_succ_le (fstP hj)) (fstP (sndP hj)))) (succ_le_succ (fstP (sndP hj)))
+            (inj_shift_eq_eq r (f i) (f j) (hMiss i (le_trans (le_of_succ_le (fstP hj)) (fstP (sndP hj)))) (hMiss j (fstP (sndP hj))) (sndP (sndP hj)))))
+          (fstP hj))))))
+    (函 wit=>ex_elim wit (函 k hk=>⟨k,succ_le_succ (fstP hk),sndP hk⟩))
+    (exists_hit_or_miss (函 t=>f t = r) (函 t=>nat_eq_dec (f t) r) q'))。
+
+律 surjective_of_inj_on_lt (q:数) (f:数→数)
+    (hBound:凡 k:数,Lt k q→Lt (f k) q)
+    (hInj:凡 a b:数,Lt a q→Lt b q→f a = f b→a = b)
+    (r:数) (hr:Lt r q):Exists (函 (k:数)=>Lt k q∧f k = r) 证
+  确 (数之归 (函 q'=>(凡 k:数,Lt k q'→Lt (f k) q')→(凡 a b:数,Lt a q'→Lt b q'→f a = f b→a = b)→Lt r q'→Exists (函 (k:数)=>Lt k q'∧f k = r))
+    (函 _ _ hr0=>exfalso_thm (not_lt_zero hr0))
+    (函 q' _ hB hI hr'=>surjective_of_inj_on_lt_succ q' f hB hI r hr')
+    q hBound hInj hr)。
+
+定 BezoutCoprime (p q:数):命 曰
+  Exists (函 (x:数)=>Exists (函 (y:数)=>mul x p = 加 (mul y q) 1 ∨ mul y q = 加 (mul x p) 1))。
+
+定 gcdStep (self:数→数→数) (a b:数):数 曰
+  数之归 (函 (_:数)=>数) b
+    (函 (a':数) (_:数)=>数之归 (函 (_:数)=>数) (继 a')
+      (函 (b':数) (_:数)=>condA (natLe (继 a') (继 b')) (self (继 a') (sub (继 b') (继 a'))) (self (sub (继 a') (继 b')) (继 b'))) b) a。
+
+定 euclidGcd (fuel a b:数):数 曰
+  数之归 (函 (_:数)=>数→数→数) (函 (a _:数)=>a) (函 (_:数) (ih:数→数→数)=>gcdStep ih) fuel a b。
+
+律 bezout_step_le_l (f1 f2 g x y:数) (hAB:Le f1 f2) (hEq:mul x f1 = 加 (mul y (sub f2 f1)) g):
+    mul (加 x y) f1 = 加 (mul y f2) g 证
+  确 (@eq_trans 数 (mul (加 x y) f1) (加 (mul x f1) (mul y f1)) (加 (mul y f2) g)
+    (add_mul_split x y f1)
+    (@eq_trans 数 (加 (mul x f1) (mul y f1)) (加 (加 (mul y (sub f2 f1)) g) (mul y f1)) (加 (mul y f2) g)
+      (@congrArg 数 数 (函 z=>加 z (mul y f1)) (mul x f1) (加 (mul y (sub f2 f1)) g) hEq)
+      (@eq_trans 数 (加 (加 (mul y (sub f2 f1)) g) (mul y f1)) (加 (加 (mul y (sub f2 f1)) (mul y f1)) g) (加 (mul y f2) g)
+        (add_right_comm (mul y (sub f2 f1)) g (mul y f1))
+        (@eq_trans 数 (加 (加 (mul y (sub f2 f1)) (mul y f1)) g) (加 (mul y (加 (sub f2 f1) f1)) g) (加 (mul y f2) g)
+          (@congrArg 数 数 (函 z=>加 z g) (加 (mul y (sub f2 f1)) (mul y f1)) (mul y (加 (sub f2 f1) f1)) (@eq_symm 数 (mul y (加 (sub f2 f1) f1)) (加 (mul y (sub f2 f1)) (mul y f1)) (mul_add y (sub f2 f1) f1)))
+          (@congrArg 数 数 (函 z=>加 (mul y z) g) (加 (sub f2 f1) f1) f2 (sub_add_cancel hAB))))))。
+
+律 bezout_step_le_r (f1 f2 g x y:数) (hAB:Le f1 f2) (hEq:mul y (sub f2 f1) = 加 (mul x f1) g):
+    mul y f2 = 加 (mul (加 x y) f1) g 证
+  确 (@eq_trans 数 (mul y f2) (mul y (加 (sub f2 f1) f1)) (加 (mul (加 x y) f1) g)
+    (@congrArg 数 数 (mul y) f2 (加 (sub f2 f1) f1) (@eq_symm 数 (加 (sub f2 f1) f1) f2 (sub_add_cancel hAB)))
+    (@eq_trans 数 (mul y (加 (sub f2 f1) f1)) (加 (mul y (sub f2 f1)) (mul y f1)) (加 (mul (加 x y) f1) g)
+      (mul_add y (sub f2 f1) f1)
+      (@eq_trans 数 (加 (mul y (sub f2 f1)) (mul y f1)) (加 (加 (mul x f1) g) (mul y f1)) (加 (mul (加 x y) f1) g)
+        (@congrArg 数 数 (函 z=>加 z (mul y f1)) (mul y (sub f2 f1)) (加 (mul x f1) g) hEq)
+        (@eq_trans 数 (加 (加 (mul x f1) g) (mul y f1)) (加 (加 (mul x f1) (mul y f1)) g) (加 (mul (加 x y) f1) g)
+          (add_right_comm (mul x f1) g (mul y f1))
+          (@congrArg 数 数 (函 z=>加 z g) (加 (mul x f1) (mul y f1)) (mul (加 x y) f1) (@eq_symm 数 (mul (加 x y) f1) (加 (mul x f1) (mul y f1)) (add_mul_split x y f1)))))))。
+
+律 bezout_step_le (f1 f2 g x y:数) (hAB:Le f1 f2)
+    (hBez:mul x f1 = 加 (mul y (sub f2 f1)) g ∨ mul y (sub f2 f1) = 加 (mul x f1) g):
+    Exists (函 (x':数)=>Exists (函 (y':数)=>mul x' f1 = 加 (mul y' f2) g ∨ mul y' f2 = 加 (mul x' f1) g)) 证
+  确 (@DOr.rec (mul x f1 = 加 (mul y (sub f2 f1)) g) (mul y (sub f2 f1) = 加 (mul x f1) g)
+    (函 _=>Exists (函 (x':数)=>Exists (函 (y':数)=>mul x' f1 = 加 (mul y' f2) g ∨ mul y' f2 = 加 (mul x' f1) g)))
+    (函 hl=>⟨加 x y,⟨y,左择 (bezout_step_le_l f1 f2 g x y hAB hl)⟩⟩)
+    (函 hr=>⟨加 x y,⟨y,右择 (bezout_step_le_r f1 f2 g x y hAB hr)⟩⟩)
+    hBez)。
+
+定 BezoutGcdRel (fuel a b:数):命 曰
+  Exists (函 (u:数)=>Exists (函 (v:数)=>mul u a = 加 (mul v b) (euclidGcd fuel a b) ∨ mul v b = 加 (mul u a) (euclidGcd fuel a b)))。
+
+律 or_comm {A B:命} (h:A∨B):B∨A 证 确 (@DOr.rec A B (函 _=>B∨A) (函 a=>右择 a) (函 b=>左择 b) h)。
+
+律 bezout_euclidGcd_step_le (fuel a b:数) (hle:Le (加 (继 a) (继 b)) (继 fuel))
+    (ih:凡 x y:数,Le (加 x y) fuel→BezoutGcdRel fuel x y)
+    (hnT:natLe (继 a) (继 b) = 然) (hAB:Le (继 a) (继 b)):
+    BezoutGcdRel (继 fuel) (继 a) (继 b) 证
+  确 (ex_elim (ih (继 a) (sub (继 b) (继 a))
+      (@eq_subst 数 (函 z=>Le z fuel) (继 b) (加 (继 a) (sub (继 b) (继 a)))
+        (@eq_symm 数 (加 (继 a) (sub (继 b) (继 a))) (继 b) (add_sub_of_le hAB))
+        (le_of_succ_le_succ (le_trans (add_lt_add_right (zero_lt_succ a) (继 b)) hle))))
+    (函 x hx=>ex_elim hx (函 y hy=>
+      ex_elim (bezout_step_le (继 a) (继 b) (euclidGcd fuel (继 a) (sub (继 b) (继 a))) x y hAB hy)
+        (函 u hu=>ex_elim hu (函 v hv=>
+          ⟨u,⟨v,@eq_subst 数 (函 z=>mul u (继 a) = 加 (mul v (继 b)) z ∨ mul v (继 b) = 加 (mul u (继 a)) z)
+            (euclidGcd fuel (继 a) (sub (继 b) (继 a))) (euclidGcd (继 fuel) (继 a) (继 b))
+            (@eq_symm 数 (euclidGcd (继 fuel) (继 a) (继 b)) (euclidGcd fuel (继 a) (sub (继 b) (继 a)))
+              (condA_pos hnT (euclidGcd fuel (继 a) (sub (继 b) (继 a))) (euclidGcd fuel (sub (继 a) (继 b)) (继 b)))) hv⟩⟩)))))。
+
+律 bezout_euclidGcd_step_gt (fuel a b:数) (hle:Le (加 (继 a) (继 b)) (继 fuel))
+    (ih:凡 x y:数,Le (加 x y) fuel→BezoutGcdRel fuel x y)
+    (hnF:natLe (继 a) (继 b) = 否) (hBA':Lt (继 b) (继 a)):
+    BezoutGcdRel (继 fuel) (继 a) (继 b) 证
+  确 (ex_elim (ih (sub (继 a) (继 b)) (继 b)
+      (@eq_subst 数 (函 z=>Le z fuel) (继 a) (加 (sub (继 a) (继 b)) (继 b))
+        (@eq_symm 数 (加 (sub (继 a) (继 b)) (继 b)) (继 a) (sub_add_cancel (le_of_succ_le hBA')))
+        (le_of_succ_le_succ (le_trans (@eq_subst 数 (函 z=>Lt z (加 (继 a) (继 b))) (加 (继 a) 0) (继 a) (add_zero (继 a)) (add_lt_add_left (zero_lt_succ b) (继 a))) hle))))
+    (函 x hx=>ex_elim hx (函 y hy=>
+      ex_elim (bezout_step_le (继 b) (继 a) (euclidGcd fuel (sub (继 a) (继 b)) (继 b)) y x (le_of_succ_le hBA') (or_comm hy))
+        (函 v hv=>ex_elim hv (函 u hu=>
+          ⟨u,⟨v,@eq_subst 数 (函 z=>mul u (继 a) = 加 (mul v (继 b)) z ∨ mul v (继 b) = 加 (mul u (继 a)) z)
+            (euclidGcd fuel (sub (继 a) (继 b)) (继 b)) (euclidGcd (继 fuel) (继 a) (继 b))
+            (@eq_symm 数 (euclidGcd (继 fuel) (继 a) (继 b)) (euclidGcd fuel (sub (继 a) (继 b)) (继 b))
+              (condA_neg hnF (euclidGcd fuel (继 a) (sub (继 b) (继 a))) (euclidGcd fuel (sub (继 a) (继 b)) (继 b)))) (or_comm hu)⟩⟩)))))。
+
+律 bezout_euclidGcd_step (fuel a b:数) (hle:Le (加 (继 a) (继 b)) (继 fuel))
+    (ih:凡 x y:数,Le (加 x y) fuel→BezoutGcdRel fuel x y):
+    BezoutGcdRel (继 fuel) (继 a) (继 b) 证
+  确 (@DOr.rec (natLe (继 a) (继 b) = 然 ∧ Le (继 a) (继 b)) (natLe (继 a) (继 b) = 否 ∧ Lt (继 b) (继 a))
+    (函 _=>BezoutGcdRel (继 fuel) (继 a) (继 b))
+    (函 hT=>bezout_euclidGcd_step_le fuel a b hle ih (fstP hT) (sndP hT))
+    (函 hF=>bezout_euclidGcd_step_gt fuel a b hle ih (fstP hF) (sndP hF))
+    (natLe_cases (继 a) (继 b)))。
+
+律 bezout_euclidGcd_base_l (fuel b:数):BezoutGcdRel (继 fuel) 0 b 证
+  确 ⟨0,⟨1,右择 (自同 b)⟩⟩。
+
+律 bezout_euclidGcd_base_r (fuel a':数):BezoutGcdRel (继 fuel) (继 a') 0 证
+  确 ⟨1,⟨0,左择 (自同 (继 a'))⟩⟩。
+
+律 bezout_euclidGcd_succ_l (fuel a' b:数)
+    (ihF:凡 x y:数,Le (加 x y) fuel→BezoutGcdRel fuel x y)
+    (hleA:Le (加 (继 a') b) (继 fuel)):
+    BezoutGcdRel (继 fuel) (继 a') b 证
+  确 (数之归 (函 w=>Le (加 (继 a') w) (继 fuel)→BezoutGcdRel (继 fuel) (继 a') w)
+    (函 _=>bezout_euclidGcd_base_r fuel a')
+    (函 b' _ hleB=>bezout_euclidGcd_step fuel a' b' hleB ihF)
+    b hleA)。
+
+律 nat_zero_or_succ (n:数):n = 0 ∨ Exists (函 (k:数)=>n = 继 k) 证
+  归 n、· 施 左择、自反、· 施 右择、确 ⟨n,自同 (继 n)⟩。
+
+律 bezout_euclidGcd_succ (fuel:数)
+    (ihF:凡 x y:数,Le (加 x y) fuel→BezoutGcdRel fuel x y)
+    (a b:数) (hle:Le (加 a b) (继 fuel)):
+    BezoutGcdRel (继 fuel) a b 证
+  确 (@DOr.rec (a = 0) (Exists (函 (k:数)=>a = 继 k))
+    (函 _=>BezoutGcdRel (继 fuel) a b)
+    (函 ha0=>@eq_subst 数 (函 z=>BezoutGcdRel (继 fuel) z b) 0 a (@eq_symm 数 a 0 ha0) (bezout_euclidGcd_base_l fuel b))
+    (函 haS=>ex_elim haS (函 a' ha=>@eq_subst 数 (函 z=>BezoutGcdRel (继 fuel) z b) (继 a') a (@eq_symm 数 a (继 a') ha)
+      (bezout_euclidGcd_succ_l fuel a' b ihF (@eq_subst 数 (函 z=>Le (加 z b) (继 fuel)) a (继 a') ha hle))))
+    (nat_zero_or_succ a))。
+
+律 bezout_euclidGcd (fuel:数):凡 a b:数,Le (加 a b) fuel→BezoutGcdRel fuel a b 证
+  确 (数之归 (函 f=>凡 a b:数,Le (加 a b) f→BezoutGcdRel f a b)
+    (函 a b hle=>⟨0,⟨0,左择 (eq_symm (eq_zero_of_le_zero (le_of_add_le_right hle)))⟩⟩)
+    (函 f ihF a b hle=>bezout_euclidGcd_succ f ihF a b hle)
+    fuel)。
+
+律 bezoutCoprime_of_euclidGcd_one {p q:数} (h:euclidGcd (加 p q) p q = 1):BezoutCoprime p q 证
+  确 (ex_elim (bezout_euclidGcd (加 p q) p q (Le.refl (加 p q)))
+    (函 x hx=>ex_elim hx (函 y hy=>⟨x,⟨y,eq_subst (函 z=>mul x p = 加 (mul y q) z ∨ mul y q = 加 (mul x p) z) h hy⟩⟩)))。
+
+律 dvd_bezout_cancel (a b k q':数) (hEq:加 (mul a (继 q')) k = mul b (继 q')):
+    Exists (函 (c:数)=>k = mul c (继 q')) 证
+  确 (令 hLe := @DOr.rec (Lt b a) (Le a b) (函 _=>Le a b)
+      (函 hlt=>exfalso_thm (lt_irrefl _ (le_trans (mul_lt_mul_of_pos_right hlt (zero_lt_succ q')) (eq_subst (函 z=>Le (mul a (继 q')) z) hEq (le_add_right _ k)))))
+      (函 hge=>hge) (lt_or_ge b a);
+    ⟨sub b a,add_left_cancel (eq_trans hEq (eq_trans (congrArg (函 z=>mul z (继 q')) (eq_symm (add_sub_of_le hLe))) (add_mul_split a (sub b a) (继 q'))))⟩)。
+
+律 dvd_of_bezout_eq (A B k q:数) (hEq:加 (mul A q) k = mul B q):Exists (函 (c:数)=>k = mul c q) 证
+  确 (数之归 (函 z=>(加 (mul A z) k = mul B z)→Exists (函 (c:数)=>k = mul c z))
+    (函 hz=>⟨0,@eq_trans 数 k (加 (mul A 0) k) 0 (@congrArg 数 数 (函 w=>加 w k) 0 (mul A 0) (@eq_symm 数 (mul A 0) 0 (mul_zero A))) (@eq_trans 数 (加 (mul A 0) k) (mul B 0) 0 hz (mul_zero B))⟩)
+    (函 q' _ hz=>dvd_bezout_cancel A B k q' hz) q hEq)。
+
+律 dvd_of_bezoutCoprime_mul_l {p q k m x y:数} (hm:mul k p = mul m q) (hBez:mul x p = 加 (mul y q) 1):
+    Exists (函 (c:数)=>k = mul c q) 证
+  确 (dvd_of_bezout_eq (mul k y) (mul x m) k q
+    (@eq_trans 数 (加 (mul (mul k y) q) k) (加 (mul k (mul y q)) (mul k 1)) (mul (mul x m) q)
+      (@eq_trans 数 (加 (mul (mul k y) q) k) (加 (mul k (mul y q)) k) (加 (mul k (mul y q)) (mul k 1))
+        (@congrArg 数 数 (函 z=>加 z k) (mul (mul k y) q) (mul k (mul y q)) (mul_assoc k y q))
+        (@congrArg 数 数 (加 (mul k (mul y q))) k (mul k 1) (@eq_symm 数 (mul k 1) k (mul_one k))))
+      (@eq_trans 数 (加 (mul k (mul y q)) (mul k 1)) (mul k (mul x p)) (mul (mul x m) q)
+        (@eq_trans 数 (加 (mul k (mul y q)) (mul k 1)) (mul k (加 (mul y q) 1)) (mul k (mul x p))
+          (@eq_symm 数 (mul k (加 (mul y q) 1)) (加 (mul k (mul y q)) (mul k 1)) (mul_add k (mul y q) 1))
+          (@congrArg 数 数 (mul k) (加 (mul y q) 1) (mul x p) (@eq_symm 数 (mul x p) (加 (mul y q) 1) hBez)))
+        (@eq_trans 数 (mul k (mul x p)) (mul x (mul m q)) (mul (mul x m) q)
+          (@eq_trans 数 (mul k (mul x p)) (mul x (mul k p)) (mul x (mul m q))
+            (mul_turn k x p) (@congrArg 数 数 (mul x) (mul k p) (mul m q) hm))
+          (@eq_symm 数 (mul (mul x m) q) (mul x (mul m q)) (mul_assoc x m q))))))。
+
+律 dvd_of_bezoutCoprime_mul_r {p q k m x y:数} (hm:mul k p = mul m q) (hBez:mul y q = 加 (mul x p) 1):
+    Exists (函 (c:数)=>k = mul c q) 证
+  确 (dvd_of_bezout_eq (mul x m) (mul k y) k q
+    (@eq_trans 数 (加 (mul (mul x m) q) k) (加 (mul k (mul x p)) (mul k 1)) (mul (mul k y) q)
+      (@eq_trans 数 (加 (mul (mul x m) q) k) (加 (mul k (mul x p)) k) (加 (mul k (mul x p)) (mul k 1))
+        (@eq_trans 数 (加 (mul (mul x m) q) k) (加 (mul x (mul k p)) k) (加 (mul k (mul x p)) k)
+          (@eq_trans 数 (加 (mul (mul x m) q) k) (加 (mul x (mul m q)) k) (加 (mul x (mul k p)) k)
+            (@congrArg 数 数 (函 z=>加 z k) (mul (mul x m) q) (mul x (mul m q)) (mul_assoc x m q))
+            (@congrArg 数 数 (函 z=>加 (mul x z) k) (mul m q) (mul k p) (@eq_symm 数 (mul k p) (mul m q) hm)))
+          (@congrArg 数 数 (函 z=>加 z k) (mul x (mul k p)) (mul k (mul x p)) (mul_turn x k p)))
+        (@congrArg 数 数 (加 (mul k (mul x p))) k (mul k 1) (@eq_symm 数 (mul k 1) k (mul_one k))))
+      (@eq_trans 数 (加 (mul k (mul x p)) (mul k 1)) (mul k (加 (mul x p) 1)) (mul (mul k y) q)
+        (@eq_symm 数 (mul k (加 (mul x p) 1)) (加 (mul k (mul x p)) (mul k 1)) (mul_add k (mul x p) 1))
+        (@eq_trans 数 (mul k (加 (mul x p) 1)) (mul k (mul y q)) (mul (mul k y) q)
+          (@congrArg 数 数 (mul k) (加 (mul x p) 1) (mul y q) (@eq_symm 数 (mul y q) (加 (mul x p) 1) hBez))
+          (@eq_symm 数 (mul (mul k y) q) (mul k (mul y q)) (mul_assoc k y q))))))。
+
+律 dvd_of_bezoutCoprime_mul {p q k:数} (hCop:BezoutCoprime p q) (hDvd:Exists (函 (m:数)=>mul k p = mul m q)):
+    Exists (函 (c:数)=>k = mul c q) 证
+  确 (ex_elim hDvd (函 m hm=>ex_elim hCop (函 x hx=>ex_elim hx (函 y hy=>
+    @DOr.rec (mul x p = 加 (mul y q) 1) (mul y q = 加 (mul x p) 1) (函 _=>Exists (函 (c:数)=>k = mul c q))
+      (dvd_of_bezoutCoprime_mul_l hm)
+      (dvd_of_bezoutCoprime_mul_r hm)
+      hy))))。
+
+定 dmStep (m:数) (qr:NatPair):NatPair 曰
+  condA (natEq (继 (NatPair.snd qr)) m)
+    (NatPair.mk (继 (NatPair.fst qr)) 0)
+    (NatPair.mk (NatPair.fst qr) (继 (NatPair.snd qr)))。
+定 ddivMod (a m:数):NatPair 曰
+  数之归 (函 (_:数)=>NatPair) (NatPair.mk 0 0) (函 (_:数) (ih:NatPair)=>dmStep m ih) a。
+定 ddiv (a m:数):数 曰 NatPair.fst (ddivMod a m)。
+定 dmod (a m:数):数 曰 NatPair.snd (ddivMod a m)。
+
+律 div_mod_step_eq (m a:数) (hm:Lt 0 m) (hih:a = 加 (mul (ddiv a m) m) (dmod a m)) (hEq:继 (dmod a m) = m):
+    继 a = 加 (mul (NatPair.fst (dmStep m (ddivMod a m))) m) (NatPair.snd (dmStep m (ddivMod a m))) ∧ Lt (NatPair.snd (dmStep m (ddivMod a m))) m 证
+  确 (@eq_subst NatPair
+    (函 z=>继 a = 加 (mul (NatPair.fst z) m) (NatPair.snd z) ∧ Lt (NatPair.snd z) m)
+    (NatPair.mk (继 (ddiv a m)) 0) (dmStep m (ddivMod a m))
+    (@eq_symm NatPair (dmStep m (ddivMod a m)) (NatPair.mk (继 (ddiv a m)) 0)
+      (condA_pos (natEq_pos hEq) (NatPair.mk (继 (ddiv a m)) 0) (NatPair.mk (ddiv a m) (继 (dmod a m)))))
+    ⟨@eq_trans 数 (继 a) (加 (mul (ddiv a m) m) m) (加 (加 (mul (ddiv a m) m) m) 0)
+       (@eq_trans 数 (继 a) (继 (加 (mul (ddiv a m) m) (dmod a m))) (加 (mul (ddiv a m) m) m)
+         (congrSucc hih)
+         (@eq_trans 数 (继 (加 (mul (ddiv a m) m) (dmod a m))) (加 (mul (ddiv a m) m) (继 (dmod a m))) (加 (mul (ddiv a m) m) m)
+           (@eq_symm 数 (加 (mul (ddiv a m) m) (继 (dmod a m))) (继 (加 (mul (ddiv a m) m) (dmod a m))) (add_succ (mul (ddiv a m) m) (dmod a m)))
+           (@congrArg 数 数 (加 (mul (ddiv a m) m)) (继 (dmod a m)) m hEq)))
+       (@eq_symm 数 (加 (加 (mul (ddiv a m) m) m) 0) (加 (mul (ddiv a m) m) m) (add_zero (加 (mul (ddiv a m) m) m))),
+     hm⟩)。
+
+律 div_mod_step_ne (m a:数) (hih:a = 加 (mul (ddiv a m) m) (dmod a m) ∧ Lt (dmod a m) m) (hNe:~(继 (dmod a m) = m)):
+    继 a = 加 (mul (NatPair.fst (dmStep m (ddivMod a m))) m) (NatPair.snd (dmStep m (ddivMod a m))) ∧ Lt (NatPair.snd (dmStep m (ddivMod a m))) m 证
+  确 (@eq_subst NatPair
+    (函 z=>继 a = 加 (mul (NatPair.fst z) m) (NatPair.snd z) ∧ Lt (NatPair.snd z) m)
+    (NatPair.mk (ddiv a m) (继 (dmod a m))) (dmStep m (ddivMod a m))
+    (@eq_symm NatPair (dmStep m (ddivMod a m)) (NatPair.mk (ddiv a m) (继 (dmod a m)))
+      (condA_neg (natEq_neg hNe) (NatPair.mk (继 (ddiv a m)) 0) (NatPair.mk (ddiv a m) (继 (dmod a m)))))
+    ⟨@eq_trans 数 (继 a) (继 (加 (mul (ddiv a m) m) (dmod a m))) (加 (mul (ddiv a m) m) (继 (dmod a m)))
+       (congrSucc (fstP hih))
+       (@eq_symm 数 (加 (mul (ddiv a m) m) (继 (dmod a m))) (继 (加 (mul (ddiv a m) m) (dmod a m))) (add_succ (mul (ddiv a m) m) (dmod a m))),
+     @DOr.rec (继 (dmod a m) = m) (Lt (继 (dmod a m)) m) (函 _=>Lt (继 (dmod a m)) m) (函 e=>exfalso_thm (hNe e)) (函 l=>l) (eq_or_lt_of_le (sndP hih))⟩)。
+
+律 div_mod_decomp (m:数) (hm:Lt 0 m) (a:数):a = 加 (mul (ddiv a m) m) (dmod a m) ∧ Lt (dmod a m) m 证
+  归 a、
+  · 确 ⟨自同 0,hm⟩、
+  · 确 (@DOr.rec (继 (dmod a m) = m) (~(继 (dmod a m) = m))
+      (函 _=>继 a = 加 (mul (NatPair.fst (dmStep m (ddivMod a m))) m) (NatPair.snd (dmStep m (ddivMod a m))) ∧ Lt (NatPair.snd (dmStep m (ddivMod a m))) m)
+      (div_mod_step_eq m a hm (fstP ih))
+      (div_mod_step_ne m a ih)
+      (nat_eq_dec (继 (dmod a m)) m))。
+
+律 div_mod_unique_aux (m q1 r1 q2 r2:数) (hr1:Lt r1 m) (hLt:Lt q1 q2)
+    (hEq:加 (mul q1 m) r1 = 加 (mul q2 m) r2):悖 证
+  确 (ex_elim (gap_of_lt hLt) (函 d hd=>
+    (函 (hr:r1 = 加 (mul (继 d) m) r2)=>
+      not_lt_of_ge (le_trans (le_add_left m (mul d m)) (le_trans (le_add_right (加 (mul d m) m) r2)
+        (@eq_subst 数 (Le (加 (加 (mul d m) m) r2)) (加 (加 (mul d m) m) r2) r1 (@eq_symm 数 r1 (加 (mul (继 d) m) r2) hr) (Le.refl (加 (加 (mul d m) m) r2))))) hr1)
+    (add_left_cancel (@eq_trans 数 (加 (mul q1 m) r1) (加 (mul q2 m) r2) (加 (mul q1 m) (加 (mul (继 d) m) r2)) hEq
+      (@eq_trans 数 (加 (mul q2 m) r2) (加 (mul (加 q1 (继 d)) m) r2) (加 (mul q1 m) (加 (mul (继 d) m) r2))
+        (@congrArg 数 数 (函 z=>加 (mul z m) r2) q2 (加 q1 (继 d)) hd)
+        (@eq_trans 数 (加 (mul (加 q1 (继 d)) m) r2) (加 (加 (mul q1 m) (mul (继 d) m)) r2) (加 (mul q1 m) (加 (mul (继 d) m) r2))
+          (@congrArg 数 数 (函 z=>加 z r2) (mul (加 q1 (继 d)) m) (加 (mul q1 m) (mul (继 d) m)) (add_mul_split q1 (继 d) m))
+          (add_assoc (mul q1 m) (mul (继 d) m) r2)))))))。
+
+律 div_mod_unique (m q1 r1 q2 r2:数) (hr1:Lt r1 m) (hr2:Lt r2 m) (hEq:加 (mul q1 m) r1 = 加 (mul q2 m) r2):q1 = q2 ∧ r1 = r2 证
+  确 (@DOr.rec (Lt q1 q2) (Le q2 q1) (函 _=>q1 = q2 ∧ r1 = r2)
+    (函 hlt=>exfalso_thm (div_mod_unique_aux m q1 r1 q2 r2 hr1 hlt hEq))
+    (函 hge=>@DOr.rec (q2 = q1) (Lt q2 q1) (函 _=>q1 = q2 ∧ r1 = r2)
+      (函 heq=>⟨@eq_symm 数 q2 q1 heq,add_left_cancel (@eq_trans 数 (加 (mul q1 m) r1) (加 (mul q2 m) r2) (加 (mul q1 m) r2) hEq (@congrArg 数 数 (函 z=>加 (mul z m) r2) q2 q1 heq))⟩)
+      (函 hgt=>exfalso_thm (div_mod_unique_aux m q2 r2 q1 r1 hr2 hgt (@eq_symm 数 (加 (mul q1 m) r1) (加 (mul q2 m) r2) hEq)))
+      (eq_or_lt_of_le hge))
+    (lt_or_ge q1 q2))。
+
+律 mod_add_self (m:数) (hm:Lt 0 m) (a:数):dmod (加 a m) m = dmod a m 证
+  确 (sndP (div_mod_unique m (ddiv (加 a m) m) (dmod (加 a m) m) (继 (ddiv a m)) (dmod a m)
+    (sndP (div_mod_decomp m hm (加 a m))) (sndP (div_mod_decomp m hm a))
+    (@eq_trans 数 (加 (mul (ddiv (加 a m) m) m) (dmod (加 a m) m)) (加 a m) (加 (mul (继 (ddiv a m)) m) (dmod a m))
+      (@eq_symm 数 (加 a m) (加 (mul (ddiv (加 a m) m) m) (dmod (加 a m) m)) (fstP (div_mod_decomp m hm (加 a m))))
+      (@eq_trans 数 (加 a m) (加 (加 (mul (ddiv a m) m) (dmod a m)) m) (加 (mul (继 (ddiv a m)) m) (dmod a m))
+        (@congrArg 数 数 (函 z=>加 z m) a (加 (mul (ddiv a m) m) (dmod a m)) (fstP (div_mod_decomp m hm a)))
+        (add_right_comm (mul (ddiv a m) m) (dmod a m) m)))))。
+
+律 mod_eq_self_of_lt {m r:数} (hm:Lt 0 m) (hr:Lt r m):dmod r m = r 证
+  确 (sndP (div_mod_unique m (ddiv r m) (dmod r m) 0 r (sndP (div_mod_decomp m hm r)) hr
+    (@eq_symm 数 r (加 (mul (ddiv r m) m) (dmod r m)) (fstP (div_mod_decomp m hm r)))))。
+
+律 mod_mul_add_self {m:数} (hm:Lt 0 m) (r k:数):dmod (加 (mul k m) r) m = dmod r m 证
+  归 k、· 自反、
+  · 确 (@eq_trans 数 (dmod (加 (加 (mul k m) m) r) m) (dmod (加 (加 (mul k m) r) m) m) (dmod r m)
+      (@congrArg 数 数 (函 z=>dmod z m) (加 (加 (mul k m) m) r) (加 (加 (mul k m) r) m) (add_right_comm (mul k m) m r))
+      (@eq_trans 数 (dmod (加 (加 (mul k m) r) m) m) (dmod (加 (mul k m) r) m) (dmod r m)
+        (mod_add_self m hm (加 (mul k m) r)) ih))。
+
+律 diff_eq_mul_hq (m a b:数) (hm:Lt 0 m) (hle:Le a b) (hmod:dmod a m = dmod b m)
+    (da:a = 加 (mul (ddiv a m) m) (dmod a m)) (db:b = 加 (mul (ddiv b m) m) (dmod b m)):
+    Le (ddiv a m) (ddiv b m) 证
+  确 (@DOr.rec (Lt (ddiv b m) (ddiv a m)) (Le (ddiv a m) (ddiv b m)) (函 _=>Le (ddiv a m) (ddiv b m))
+    (函 hlt=>exfalso_thm (not_lt_of_ge hle
+      (@eq_subst 数 (函 z=>Lt b z) (加 (mul (ddiv a m) m) (dmod a m)) a (@eq_symm 数 a (加 (mul (ddiv a m) m) (dmod a m)) da)
+        (@eq_subst 数 (函 z=>Lt z (加 (mul (ddiv a m) m) (dmod a m))) (加 (mul (ddiv b m) m) (dmod b m)) b (@eq_symm 数 b (加 (mul (ddiv b m) m) (dmod b m)) db)
+          (@eq_subst 数 (函 z=>Lt (加 (mul (ddiv b m) m) z) (加 (mul (ddiv a m) m) (dmod a m))) (dmod a m) (dmod b m) hmod
+            (add_lt_add_right (mul_lt_mul_of_pos_right hlt hm) (dmod a m)))))))
+    (函 hge=>hge) (lt_or_ge (ddiv b m) (ddiv a m)))。
+
+律 diff_eq_mul_aux (m a b:数) (hm:Lt 0 m) (hle:Le a b) (hmod:dmod a m = dmod b m)
+    (da:a = 加 (mul (ddiv a m) m) (dmod a m)) (db:b = 加 (mul (ddiv b m) m) (dmod b m)):
+    Exists (函 (d:数)=>sub b a = mul d m) 证
+  确 ⟨sub (ddiv b m) (ddiv a m),
+    add_right_cancel a (@eq_trans 数 (加 (sub b a) a) b (加 (mul (sub (ddiv b m) (ddiv a m)) m) a) (sub_add_cancel hle)
+      (@eq_trans 数 b (加 (mul (ddiv b m) m) (dmod a m)) (加 (mul (sub (ddiv b m) (ddiv a m)) m) a)
+        (@eq_trans 数 b (加 (mul (ddiv b m) m) (dmod b m)) (加 (mul (ddiv b m) m) (dmod a m)) db
+          (@congrArg 数 数 (加 (mul (ddiv b m) m)) (dmod b m) (dmod a m) (@eq_symm 数 (dmod a m) (dmod b m) hmod)))
+        (@eq_trans 数 (加 (mul (ddiv b m) m) (dmod a m)) (加 (mul (sub (ddiv b m) (ddiv a m)) m) (加 (mul (ddiv a m) m) (dmod a m))) (加 (mul (sub (ddiv b m) (ddiv a m)) m) a)
+          (@eq_trans 数 (加 (mul (ddiv b m) m) (dmod a m)) (加 (加 (mul (sub (ddiv b m) (ddiv a m)) m) (mul (ddiv a m) m)) (dmod a m)) (加 (mul (sub (ddiv b m) (ddiv a m)) m) (加 (mul (ddiv a m) m) (dmod a m)))
+            (@eq_trans 数 (加 (mul (ddiv b m) m) (dmod a m)) (加 (mul (加 (sub (ddiv b m) (ddiv a m)) (ddiv a m)) m) (dmod a m)) (加 (加 (mul (sub (ddiv b m) (ddiv a m)) m) (mul (ddiv a m) m)) (dmod a m))
+              (@congrArg 数 数 (函 z=>加 (mul z m) (dmod a m)) (ddiv b m) (加 (sub (ddiv b m) (ddiv a m)) (ddiv a m))
+                (@eq_symm 数 (加 (sub (ddiv b m) (ddiv a m)) (ddiv a m)) (ddiv b m) (sub_add_cancel (diff_eq_mul_hq m a b hm hle hmod da db))))
+              (@congrArg 数 数 (函 z=>加 z (dmod a m)) (mul (加 (sub (ddiv b m) (ddiv a m)) (ddiv a m)) m) (加 (mul (sub (ddiv b m) (ddiv a m)) m) (mul (ddiv a m) m))
+                (add_mul_split (sub (ddiv b m) (ddiv a m)) (ddiv a m) m)))
+            (add_assoc (mul (sub (ddiv b m) (ddiv a m)) m) (mul (ddiv a m) m) (dmod a m)))
+          (@congrArg 数 数 (加 (mul (sub (ddiv b m) (ddiv a m)) m)) (加 (mul (ddiv a m) m) (dmod a m)) a (@eq_symm 数 a (加 (mul (ddiv a m) m) (dmod a m)) da)))))⟩。
+
+律 diff_eq_mul_of_mod_eq {m a b:数} (hm:Lt 0 m) (hle:Le a b) (hmod:dmod a m = dmod b m):
+    Exists (函 (d:数)=>sub b a = mul d m) 证
+  确 (diff_eq_mul_aux m a b hm hle hmod (fstP (div_mod_decomp m hm a)) (fstP (div_mod_decomp m hm b)))。
+
+律 sub_mul_nat {a b:数} (hle:Le a b) (p:数):sub (mul b p) (mul a p) = mul (sub b a) p 证
+  确 (add_right_cancel (mul a p) (@eq_trans 数 (加 (sub (mul b p) (mul a p)) (mul a p)) (mul b p) (加 (mul (sub b a) p) (mul a p))
+    (sub_add_cancel (mul_le_mul_right p hle))
+    (@eq_trans 数 (mul b p) (mul (加 (sub b a) a) p) (加 (mul (sub b a) p) (mul a p))
+      (@congrArg 数 数 (函 z=>mul z p) b (加 (sub b a) a) (@eq_symm 数 (加 (sub b a) a) b (sub_add_cancel hle)))
+      (add_mul_split (sub b a) a p))))。
+
+定 crtPhase (p r1 q k:数):数 曰 dmod (加 (mul k p) r1) q。
+
+律 crt_diff_pos (x y:数) (hxy:Lt x y):Lt 0 (sub y x) 证
+  确 (@DOr.rec (sub y x = 0) (Lt 0 (sub y x)) (函 _=>Lt 0 (sub y x))
+    (函 hz=>exfalso_thm (not_lt_of_ge (le_of_sub_eq_zero hz) hxy)) (函 hp=>hp)
+    (数之归 (函 z=>z = 0 ∨ Lt 0 z) (左择 (自同 0)) (函 k _=>右择 (zero_lt_succ k)) (sub y x)))。
+
+律 crt_mul_cancel_contra (c bd diff:数) (hpos:Lt 0 diff) (hltB:Lt diff bd) (hc:diff = mul c bd):悖 证
+  确 (数之归 (函 z=>diff = mul z bd→悖)
+    (函 hz=>not_lt_of_ge (Le.refl 0) (eq_subst (Lt 0) hz hpos))
+    (函 c' _ hcc=>lt_irrefl bd (le_trans (succ_le_succ (le_add_right bd (mul c' bd)))
+      (@eq_subst 数 (函 z=>Lt z bd) diff (加 bd (mul c' bd)) (@eq_trans 数 diff (加 (mul c' bd) bd) (加 bd (mul c' bd)) hcc (add_comm (mul c' bd) bd)) hltB)))
+    c hc)。
+
+律 crt_diff_mul_eq (p r1 x y:数) (hleXY:Le x y):mul (sub y x) p = sub (加 (mul y p) r1) (加 (mul x p) r1) 证
+  确 (@eq_symm 数 (sub (加 (mul y p) r1) (加 (mul x p) r1)) (mul (sub y x) p)
+    (add_right_cancel (加 (mul x p) r1)
+      (@eq_trans 数 (加 (sub (加 (mul y p) r1) (加 (mul x p) r1)) (加 (mul x p) r1)) (加 (mul y p) r1) (加 (mul (sub y x) p) (加 (mul x p) r1))
+        (sub_add_cancel (add_le_add_right (mul_le_mul_right p hleXY) r1))
+        (@eq_trans 数 (加 (mul y p) r1) (加 (加 (mul (sub y x) p) (mul x p)) r1) (加 (mul (sub y x) p) (加 (mul x p) r1))
+          (@congrArg 数 数 (函 z=>加 z r1) (mul y p) (加 (mul (sub y x) p) (mul x p))
+            (@eq_trans 数 (mul y p) (mul (加 (sub y x) x) p) (加 (mul (sub y x) p) (mul x p))
+              (@congrArg 数 数 (函 z=>mul z p) y (加 (sub y x) x) (@eq_symm 数 (加 (sub y x) x) y (sub_add_cancel hleXY)))
+              (add_mul_split (sub y x) x p)))
+          (add_assoc (mul (sub y x) p) (mul x p) r1)))))。
+
+律 crt_inj_aux {p q:数} (hCop:BezoutCoprime p q) (hq:Lt 0 q) (r1:数)
+    (x y:数) (hlt:Lt x y) (hy:Lt y q) (hxy:crtPhase p r1 q x = crtPhase p r1 q y):悖 证
+  确 (ex_elim (diff_eq_mul_of_mod_eq hq (add_le_add_right (mul_le_mul_right p (le_of_succ_le hlt)) r1) hxy) (函 m hm=>
+    ex_elim (dvd_of_bezoutCoprime_mul hCop ⟨m,@eq_trans 数 (mul (sub y x) p) (sub (加 (mul y p) r1) (加 (mul x p) r1)) (mul m q) (crt_diff_mul_eq p r1 x y (le_of_succ_le hlt)) hm⟩) (函 c hc=>
+      crt_mul_cancel_contra c q (sub y x) (crt_diff_pos x y hlt) (le_trans (succ_le_succ (sub_le y x)) hy) hc)))。
+
+律 crt_inj {p q:数} (hCop:BezoutCoprime p q) (hq:Lt 0 q) (r1:数)
+    (a b:数) (ha:Lt a q) (hb:Lt b q) (hEq:crtPhase p r1 q a = crtPhase p r1 q b):a = b 证
+  确 (@DOr.rec (Lt a b) (Le b a) (函 _=>a = b)
+    (函 hlt=>exfalso_thm (crt_inj_aux hCop hq r1 a b hlt hb hEq))
+    (函 hge=>@DOr.rec (b = a) (Lt b a) (函 _=>a = b)
+      (函 hba=>@eq_symm 数 b a hba)
+      (函 hgt=>exfalso_thm (crt_inj_aux hCop hq r1 b a hgt ha (@eq_symm 数 (crtPhase p r1 q a) (crtPhase p r1 q b) hEq)))
+      (eq_or_lt_of_le hge))
+    (lt_or_ge a b))。
+
+律 crt_uniq_aux {p q:数} (hCop:BezoutCoprime p q) (hp:Lt 0 p) (hq:Lt 0 q)
+    (x y:数) (hlt:Lt x y) (hy:Lt y (mul p q)) (hxp:dmod x p = dmod y p) (hxq:dmod x q = dmod y q):悖 证
+  确 (ex_elim (diff_eq_mul_of_mod_eq hp (le_of_succ_le hlt) hxp) (函 a ha=>
+    ex_elim (diff_eq_mul_of_mod_eq hq (le_of_succ_le hlt) hxq) (函 b hb=>
+      ex_elim (dvd_of_bezoutCoprime_mul hCop ⟨b,@eq_trans 数 (mul a p) (sub y x) (mul b q) (@eq_symm 数 (sub y x) (mul a p) ha) hb⟩) (函 c hc=>
+        crt_mul_cancel_contra c (mul p q) (sub y x) (crt_diff_pos x y hlt) (le_trans (succ_le_succ (sub_le y x)) hy)
+          (@eq_trans 数 (sub y x) (mul a p) (mul c (mul p q)) ha
+            (@eq_trans 数 (mul a p) (mul (mul c q) p) (mul c (mul p q)) (@congrArg 数 数 (函 z=>mul z p) a (mul c q) hc)
+              (@eq_trans 数 (mul (mul c q) p) (mul c (mul q p)) (mul c (mul p q)) (mul_assoc c q p) (@congrArg 数 数 (mul c) (mul q p) (mul p q) (mul_comm q p)))))))))。
+
+律 coprime_phase_hit {p q:数} (hCop:BezoutCoprime p q) {r1 r2:数} (hr1:Lt r1 p) (hr2:Lt r2 q):
+    Exists (函 (t:数)=>Lt t (mul p q) ∧ (dmod t p = r1 ∧ dmod t q = r2)) ∧
+    (凡 t1 t2:数,Lt t1 (mul p q)→Lt t2 (mul p q)→dmod t1 p = dmod t2 p→dmod t1 q = dmod t2 q→t1 = t2) 证
+  确 (令 hp := le_trans (zero_lt_succ r1) hr1;
+    令 hq := le_trans (zero_lt_succ r2) hr2;
+    ⟨ex_elim (surjective_of_inj_on_lt q (crtPhase p r1 q) (函 k _=>sndP (div_mod_decomp q hq (加 (mul k p) r1)))
+        (crt_inj hCop hq r1) r2 hr2)
+      (函 k hk=>⟨加 (mul k p) r1,
+        le_trans (add_lt_add_left hr1 (mul k p)) (@eq_subst 数 (函 z=>Le (加 (mul k p) p) z) (mul q p) (mul p q) (mul_comm q p) (mul_le_mul_right p (fstP hk))),
+        @eq_trans 数 (dmod (加 (mul k p) r1) p) (dmod r1 p) r1 (mod_mul_add_self hp r1 k) (mod_eq_self_of_lt hp hr1),
+        sndP hk⟩),
+     函 t1 t2 ht1 ht2 hmp hmq=>@DOr.rec (Lt t1 t2) (Le t2 t1) (函 _=>t1 = t2)
+      (函 hlt=>exfalso_thm (crt_uniq_aux hCop hp hq t1 t2 hlt ht2 hmp hmq))
+      (函 hge=>@DOr.rec (t2 = t1) (Lt t2 t1) (函 _=>t1 = t2)
+        (函 hEq=>@eq_symm 数 t2 t1 hEq)
+        (函 hgt=>exfalso_thm (crt_uniq_aux hCop hp hq t2 t1 hgt ht1 (@eq_symm 数 (dmod t1 p) (dmod t2 p) hmp) (@eq_symm 数 (dmod t1 q) (dmod t2 q) hmq)))
+        (eq_or_lt_of_le hge))
+      (lt_or_ge t1 t2)⟩)。
+
+// 总束律
+律 FiniteCountingLower_all (P:命) (h:P):P 证
+  确 (令 s34 := @shiftRemoving_of_lt;
+      令 s35 := @shiftRemoving_of_ge;
+      令 s36 := surjective_of_inj_on_lt;
+      令 s37 := bezout_euclidGcd;
+      令 s38 := @bezoutCoprime_of_euclidGcd_one;
+      令 s39 := @dvd_of_bezoutCoprime_mul;
+      令 s40 := @mod_mul_add_self;
+      令 s41 := @diff_eq_mul_of_mod_eq;
+      令 s42 := @sub_mul_nat;
+      令 s43 := @coprime_phase_hit;
+      h)。
+
+
+

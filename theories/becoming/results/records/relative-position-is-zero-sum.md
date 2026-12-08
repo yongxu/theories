@@ -76,7 +76,7 @@ States the counting half of the opening's sentence on the game of winning (OPENI
   - Preserved conditions: The continuation condition, as a hypothesis. [Significance.lean](../../../../experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Significance.lean)
 - related, not a proved adapter: [raising-what-couples-in-draws-from-beyond](raising-what-couples-in-draws-from-beyond.md). Where the whole gains nothing (a premise), a rise of an observed family's stock is paid from beyond it; rise_needs_fall is the counterpart for position, with no premise, since position is relative by definition.
 
-**Used by:** [least-parts-and-equal-shares](least-parts-and-equal-shares.md) · [the-selection-term-and-a-lineages-fate](the-selection-term-and-a-lineages-fate.md) · [what-position-reads](what-position-reads.md)
+**Used by:** [least-parts-and-equal-shares](least-parts-and-equal-shares.md) · [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md) · [the-selection-term-and-a-lineages-fate](the-selection-term-and-a-lineages-fate.md) · [what-position-reads](what-position-reads.md)
 
 <a id="sources--来源"></a>
 ### Sources

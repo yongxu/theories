@@ -5,18 +5,18 @@
 
 [Home](README.md) · [中文](README.zh.md) · **Read** · [One page](theories/becoming/ONE-PAGE.md) · [The theory](theories/becoming/topics/THE-THEORY-OF-BECOMING.md) · [Chapters](theories/becoming/chapters/README.md) · [Uses](theories/becoming/topics/USES.md) · **Check** · [Tests](TESTS.md) · [Results](RESULTS.md) · [Proofs](MAP.md#check-the-proofs-yourself) · [Open questions](OPEN-QUESTIONS.md) · [Reviewers](theories/becoming/review/README.md) · **See** · [Atlas](theories/becoming/results/atlas/ATLAS.md) · [Graph](theories/becoming/results/THEORY-GRAPH.md) · [Connections](theories/becoming/results/atlas/CROSSWALK.md) · [How it grew](theories/LINEAGE.md) · [Glossary](GLOSSARY.md) · [Where everything is](MAP.md)
 
-824 registered results: 791 with a recorded Lean receipt (`recorded-checked`), 22 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
+825 registered results: 792 with a recorded Lean receipt (`recorded-checked`), 22 reviewed at their stated scope (`reviewed-scoped`), 3 open targets (`open`), 7 superseded (`superseded`) and 1 withdrawn (`withdrawn`). Results not yet migrated keep their existing sources and are not counted here. `recorded-checked` credits an existing Lean receipt and `reviewed-scoped` an existing substantive review; neither certifies a stronger claim. Files, checks and repeated acceptances are not independent results. Each row links the result's record, which names its premises, evidence and boundary.
 
 <a id="主干分层视图-core-spine-by-dependency-tier-tier-0--tier-1--tier-2"></a>
 ## Core spine by dependency tier (Tier 0 / Tier 1 / Tier 2)
 
-Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`43`)** · **Tier 1 Core Counterexamples & Pillars (`43`)** · **Tier 2 Leaf Corollaries & Domain Instances (`738`)** (total `824`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
+Computed purely from live record DAG topology and Lean bindings (zero edits to sealed JSONs): **Tier 0 Mother Laws (`44`)** · **Tier 1 Core Counterexamples & Pillars (`43`)** · **Tier 2 Leaf Corollaries & Domain Instances (`738`)** (total `825`). [Kernel module & layer index](theories/becoming/results/KERNEL-INDEX.md).
 
-### Tier 0 — Core Mother Laws (43)
+### Tier 0 — Core Mother Laws (44)
 
 | ID | Result | In-Degree | Status |
 |---|---|---:|---|
-| `what-the-dynamics-leave-open` | [What the dynamics leave open of the continuation condition, and what closes it](theories/becoming/results/records/what-the-dynamics-leave-open.md) | `56` | `recorded-checked` |
+| `what-the-dynamics-leave-open` | [What the dynamics leave open of the continuation condition, and what closes it](theories/becoming/results/records/what-the-dynamics-leave-open.md) | `57` | `recorded-checked` |
 | `recurrence-without-premise` | [Recurrence under every law of change](theories/becoming/results/records/recurrence-without-premise.md) | `51` | `recorded-checked` |
 | `continuation-relative-to-a-class` | [Continuation relative to a class](theories/becoming/results/records/continuation-relative-to-a-class.md) | `32` | `recorded-checked` |
 | `shared-laws-on-the-grammar` | [The shared laws on the grammar](theories/becoming/results/records/shared-laws-on-the-grammar.md) | `29` | `recorded-checked` |
@@ -38,6 +38,7 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `selection-term-over-generations` | [The selection term proper, over generations](theories/becoming/results/records/selection-term-over-generations.md) | `16` | `recorded-checked` |
 | `selection-through-couplings` | [Selection through the couplings](theories/becoming/results/records/selection-through-couplings.md) | `16` | `recorded-checked` |
 | `becoming-renewal-reading` | [Renewal on runs and the relational reading of living](theories/becoming/results/records/becoming-renewal-reading.md) | `15` | `recorded-checked` |
+| `what-a-finite-history-refutes` | [What a finite history refutes](theories/becoming/results/records/what-a-finite-history-refutes.md) | `15` | `recorded-checked` |
 | `identification-where-bounded` | [Identification where bounded](theories/becoming/results/records/identification-where-bounded.md) | `13` | `recorded-checked` |
 | `universal-process-kernel-and-classicality-separations` | [Two-tier universal process kernel, four classicality separations, Rule-2-bounded cross-language map](theories/becoming/results/records/universal-process-kernel-and-classicality-separations.md) | `12` | `recorded-checked` |
 | `joins-between-the-layers` | [Joins between the relational, probabilistic and operator models](theories/becoming/results/records/joins-between-the-layers.md) | `3` | `recorded-checked` |
@@ -68,8 +69,8 @@ Computed purely from live record DAG topology and Lean bindings (zero edits to s
 | `projection-carrying-a-law` | [A projection carrying a law](theories/becoming/results/records/projection-carrying-a-law.md) | `14` | `3` |
 | `how-much-difference-arrives` | [How much difference arrives](theories/becoming/results/records/how-much-difference-arrives.md) | `13` | `2` |
 | `no-finite-part-bears-taking` | [Recurring taking keeps finite families from staying closed](theories/becoming/results/records/no-finite-part-bears-taking.md) | `13` | `9` |
+| `timely-response-necessity` | [Necessary relations for a timely response](theories/becoming/results/records/timely-response-necessity.md) | `13` | `1` |
 | `evaluative-independence-universal` | [Evaluative independence, observation-factored coupled dynamics, and the 6-rung scope preorder](theories/becoming/results/records/evaluative-independence-universal.md) | `12` | `1` |
-| `timely-response-necessity` | [Necessary relations for a timely response](theories/becoming/results/records/timely-response-necessity.md) | `12` | `1` |
 | `map-of-premises` | [The map of premises](theories/becoming/results/records/map-of-premises.md) | `11` | `2` |
 | `metaethical-core-characterization` | [Living significance on the Becoming spine, characterized by a seed and boundary neutrality](theories/becoming/results/records/metaethical-core-characterization.md) | `11` | `5` |
 | `own-count-misses-joint-excess` | [Counting one's own draw misses joint excess](theories/becoming/results/records/own-count-misses-joint-excess.md) | `11` | `2` |
@@ -126,7 +127,7 @@ Every evaluation is with respect to something that formed, and no theorem here p
 <a id="已登记成果--registered-results"></a>
 ## Registered results
 
-By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (158).
+By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-01) (91) · [Chapter 2](#chapter-02) (110) · [Chapter 3](#chapter-03) (155) · [Chapter 4](#chapter-04) (69) · [Chapter 5](#chapter-05) (91) · [Chapter 6](#chapter-06) (16) · [Chapter 7](#chapter-07) (109) · [Chapter 8](#chapter-08) (25) · [Stated in no chapter](#not-in-a-chapter) (159).
 
 <a id="chapter-01"></a>
 ### Chapter 1. The root: continuation relative to a class
@@ -989,6 +990,7 @@ By the chapter that states each, in that chapter's order: [Chapter 1](#chapter-0
 | `societal-allostasis-and-guardian-free-probing` | [Societal allostasis, nested three-scale coupling, revocable handoffs, and guardian-free active probing](theories/becoming/results/records/societal-allostasis-and-guardian-free-probing.md) | theorem | recorded-checked | [SocietalAllostasisCore.lean](experiments/integrated-correction/general-framework/generative-basis/lean/societal-allostasis/SocietalAllostasisCore.lean) |
 | `stabilization-from-witnessed-bounds` | [Stabilization from witnessed lower bounds](theories/becoming/results/records/stabilization-from-witnessed-bounds.md) | theorem | recorded-checked | [Enriched.lean](experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Enriched.lean) |
 | `statistical-learning-bounds-and-bandit-blindness` | [VC-Rademacher generalization, Catoni PAC-Bayes, bandit minimax blindness, and linear/two-layer implicit bias](theories/becoming/results/records/statistical-learning-bounds-and-bandit-blindness.md) | theorem | recorded-checked | [StatisticalLearningBounds.lean](experiments/integrated-correction/general-framework/generative-basis/lean/statistical-learning-bounds/StatisticalLearningBounds.lean) |
+| `strategic-struggle-coalition-and-asymmetric-games` | [Strategic struggle: coalition cores, asymmetric attrition, deceptive signaling, Schelling commitment, and victory without self-capture](theories/becoming/results/records/strategic-struggle-coalition-and-asymmetric-games.md) | theorem | recorded-checked | [ReflexiveEpistemicGame.lean](experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean) |
 | `structural-basis-erlangen-and-minimal-generators` | [Zero-axiom non-domain structural basis: minimal generators, Erlangen G0-G5 hierarchy, and three-tier boundary](theories/becoming/results/records/structural-basis-erlangen-and-minimal-generators.md) | theorem | recorded-checked | [StructuralBasis.lean](experiments/integrated-correction/general-framework/generative-basis/lean/structural-basis/StructuralBasis.lean) |
 | `structural-recurrence-and-dynamical-nexus-laws` | [Zero-axiom cross-carrier structural recurrence, decoupled poset vitality, five-pair non-entailments, four matrix laws, and two-wall cone grand unification](theories/becoming/results/records/structural-recurrence-and-dynamical-nexus-laws.md) | theorem | recorded-checked | [StructuralRecurrence.lean](experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean) |
 | `symbolic-flow-and-live-duality` | [Live duality, trust-coupled symbolic flow, active immune rejection, and tripartite residual pass-through](theories/becoming/results/records/symbolic-flow-and-live-duality.md) | theorem | recorded-checked | [SymbolicFlow.lean](experiments/integrated-correction/general-framework/generative-basis/lean/symbolic-flow/SymbolicFlow.lean) |

@@ -12,7 +12,7 @@
 | [buddhist/epistemology/pramana](../by-system/buddhist.md) | 7 | 8 | 8 |
 | [buddhist/madhyamaka](../by-system/buddhist.md) | 8 | 15 | 15 |
 | [buddhist/yogacara](../by-system/buddhist.md) | 1 | 5 | 5 |
-| [indian/artha/statecraft](../by-system/indian.md) | 7 | 9 | 9 |
+| [indian/artha/statecraft](../by-system/indian.md) | 7 | 9 | 11 |
 | [indian/ayurveda/caraka](../by-system/indian.md) | 3 | 3 | 3 |
 | [indian/ayurveda/susruta](../by-system/indian.md) | 2 | 2 | 2 |
 | [indian/brahmanical/bhagavad-gita](../by-system/indian.md) | 16 | 24 | 26 |
@@ -785,6 +785,21 @@ Original text owed
 - `s-indian-gita-injury` · independent line `s-indian-gita-injury` · [indian/brahmanical/bhagavad-gita](../by-system/indian.md)
 - Source: Bhagavad Gītā, 18.25, opening, GRETIL Sanskrit edition of the epic excerpt
 - [selection-right-exactly-where-read](../selection-right-exactly-where-read.md) · **divergence** · not read by a second reader — Bhagavadgītā 18.25, the classification of an act begun in delusion without considering consequences, loss, injury and one’s capacity.
+
+
+## [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md)
+
+<span lang="san-Latn">bhūmy.eka.antarā mitra.prakṛtiḥ</span>
+
+- `s-indian-kautilya-ally` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
+- Source: Kauṭilya, Arthaśāstra, 6.2.15, position of the ally, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.eka.antarā mitra.prakṛtiḥ (second-hop neighbor as balancing ally)
+
+<span lang="san-Latn">bhūmy.anantarā ari.prakṛtiḥ</span>
+
+- `s-indian-kautilya-neighbour` · independent line `s-indian-kautilya-ally` · [indian/artha/statecraft](../by-system/indian.md)
+- Source: Kauṭilya, Arthaśāstra, 6.2.14–22, geographical position at 6.2.14, Kangle, 2nd ed., University of Bombay 1969, Tokunaga transcription, GRETIL
+- [strategic-struggle-coalition-and-asymmetric-games](../strategic-struggle-coalition-and-asymmetric-games.md) · **scope** · not read by a second reader — bhūmy.anantarā ari.prakṛtiḥ (immediate spatial neighbor as structural adversary)
 
 
 ## [tasks-and-what-performs-them](../tasks-and-what-performs-them.md)

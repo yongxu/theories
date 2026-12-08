@@ -62,6 +62,8 @@ Formalizes Row RB1 closing eval-awareness and mirror-steering boundaries linked 
 - **formal-reuse**: [what-the-dynamics-leave-open](what-the-dynamics-leave-open.md). Maintains ParamIndep separation between strategic epistemic equilibria and normative choice.
 - **formal-reuse**: [what-a-finite-history-refutes](what-a-finite-history-refutes.md). Uses FinitePrefixFirewall against eval-aware finite-log spoofing.
 
+**Used by:** [strategic-struggle-coalition-and-asymmetric-games](strategic-struggle-coalition-and-asymmetric-games.md)
+
 <a id="sources--来源"></a>
 ### Sources
 

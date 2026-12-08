@@ -6,6 +6,7 @@ import PnPFrontierBridge.WilliamsBridge
 import PnPFrontierBridge.CatalyticAndConvexityWalls
 import PnPFrontierBridge.WhiteBoxTC0FastCAPP
 import PnPFrontierBridge.SuperlinearWireTC0FastCAPP
+import PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0
 
 /-!
 # P vs NP Frontier Bridge (`PnPFrontierBridge`)
@@ -50,6 +51,15 @@ light-cone geometry lives in `OGP1` `OverlapGapGluing`*):
   full-rank expander obstruction (`w = s₁ * n`, `G_C = K_n`, `|K| ≤ 1`, `s₁ ≤ r`) preserving
   `Depth2Superlinear ⊭ General TC^0`, `NEXP ⊭ NP`, `Finite ⊭ Eternal`, and
   `Dynamics ⊭ Orientation`.
+- **Stage 6 — White-Box Seam (`pK^t` × `Wall 1C` × `GAP_2`), Depth-3 `TC^0` (`s₂` Arbitrary), &
+  Fourier Wall 1B-2 Probe (`PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0`, L2):**
+  Bridges `MetaComplexityKt` (`BoundedDescribed`, `SoITriple`) to `Wall 1C` SPN de-obfuscation
+  and `GAP_2` Murray–Williams `NQP` pushdown; internalizes quantitative Hoeffding exponential
+  tails and Berry–Esseen / Gaussian-smoothing constants; extends `IS-Collapse` and
+  `Derandomized-RR-CI` from `d = 2` to general `d = 3` (`s₂` arbitrary); proves exact
+  Rademacher characteristic-function cosine-product factorization, Gram orthogonality/spectral-gap
+  decoupling, and Fourier-smoothing CAPP bounds probing `Wall 1B-2` while explicitly preserving
+  `Wall 1B-2`, `Wall 1C`, `GAP_1`, `GAP_2`, `验 ⊭`, and `独 ⊭`.
 - **Explicit Proved Non-Entailments (`pnp_finite_monitors_never_entail_eternal_premise`,
   `pnp_complexity_invariants_never_entail_orientation`,
   `spatial_packing_never_entails_p_ne_np`):**
@@ -68,6 +78,7 @@ open PnPFrontierBridge.WilliamsBridge
 open PnPFrontierBridge.CatalyticAndConvexityWalls
 open PnPFrontierBridge.WhiteBoxTC0FastCAPP
 open PnPFrontierBridge.SuperlinearWireTC0FastCAPP
+open PnPFrontierBridge.WhiteBoxSeamAndDepth3TC0
 
 /-! ## 1. Finite-Prefix Empirical Monitoring vs. Asymptotic Separation (`Finite ⊭ Eternal`) -/
 

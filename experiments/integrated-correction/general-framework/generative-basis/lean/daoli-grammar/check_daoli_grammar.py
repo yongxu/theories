@@ -114,6 +114,10 @@ REQUIRED_DECLARATIONS = (
     "DaoliGrammar.ClassicalClosure.clf1_closure_hierarchy_ranking_stance_dependent",
     "DaoliGrammar.ClassicalClosure.clf1_hall_criterion_iff",
     "DaoliGrammar.ClassicalClosure.clf1_classical_closure_master",
+    "CognitiveEmpiricalFoundations.slotDisjoint_iff_exactSummary",
+    "CognitiveEmpiricalFoundations.relator_erasure_breaks_lossless",
+    "CognitiveEmpiricalFoundations.wei_fw2_conflation_leaks",
+    "CognitiveEmpiricalFoundations.wei_fw2_split_restores_isolation",
 )
 
 SCOPE = (
@@ -319,16 +323,16 @@ def shown(path: Path) -> str:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Verify DaoliGrammar Lean 4 package.")
     parser.add_argument("--with-tampers", action="store_true", help="Also run test_daoli_grammar_tampers.py.")
+    parser.add_argument(
+        "--static-only",
+        action="store_true",
+        help="Run source hygiene, scanner, and market-word checks only without invoking Lean.",
+    )
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     lean_files = [HERE / "DaoliGrammar.lean", *sorted((HERE / "DaoliGrammar").rglob("*.lean"))]
     require(len(lean_files) == 29, f"Expected 29 Lean files in daoli-grammar/, found {len(lean_files)}")
     for path in lean_files:
         audit_source_hygiene(path)
-
-    out_receipt, out_runs = core.output_paths(RECEIPT, RETAINED)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    retained = out_runs / stamp
-    retained.mkdir(parents=True, exist_ok=False)
 
     index = core.module_index()
     order = mc.closure(index, TARGET)
@@ -340,6 +344,45 @@ def main(argv: list[str] | None = None) -> None:
 
     paths = {name: index[name][0] for name in order}
     sources = {name: paths[name].read_bytes() for name in order}
+
+    if args.static_only:
+        mc.regression_self_test(target=TARGET)
+        total_static_decls = 0
+        total_static_thms = 0
+        scanned_names: set[str] = set()
+        for mod in own_mods:
+            src_text = sources[mod].decode("utf-8")
+            registry, private_registry = mc.strict_scan_split(src_text, target=mod)
+            legacy_scan = mc.normalized_legacy_scan(src_text)
+            require(
+                not legacy_scan["unnamed_instances"],
+                ("unaudited unnamed instances in module", mod, legacy_scan["unnamed_instances"]),
+            )
+            require(legacy_scan["declarations"] == registry, ("Scanner mismatch", mod))
+            require(legacy_scan["private"] == private_registry, ("Private scanner mismatch", mod))
+            market = {
+                item["name"]: sorted(set(core.name_words(item["name"])) & core.MARKET_WORDS)
+                for item in [*registry, *private_registry]
+                if item["name"] not in core.MARKET_ALLOWED and set(core.name_words(item["name"])) & core.MARKET_WORDS
+            }
+            require(not market, ("disallowed market words in declaration names", mod, market))
+            total_static_decls += len(registry)
+            total_static_thms += sum(1 for d in registry if d["kind"] in ("theorem", "lemma"))
+            scanned_names.update(d["name"] for d in registry)
+        for req in REQUIRED_DECLARATIONS:
+            require(req in scanned_names, f"Missing required declaration in static scan: {req}")
+        print(json.dumps({
+            "status": "static_ok",
+            "own_modules": len(own_mods),
+            "theorem_count": total_static_thms,
+            "declarations_count": total_static_decls,
+        }))
+        return
+
+    out_receipt, out_runs = core.output_paths(RECEIPT, RETAINED)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    retained = out_runs / stamp
+    retained.mkdir(parents=True, exist_ok=False)
     helper_paths = [
         Path(__file__).resolve(),
         LEAN_ROOT / "module_checker.py",
@@ -563,7 +606,7 @@ def main(argv: list[str] | None = None) -> None:
                 )
                 require(cc_tamper_proc.returncode == 0, ("ClassicalClosure tamper suite failed", cc_tamper_proc.stdout))
                 receipt["tampers_checked"] = True
-                receipt["tamper_count"] = 12
+                receipt["tamper_count"] = 16
 
         module_records = []
         env_summaries: dict[str, dict] = {}

@@ -1,14 +1,14 @@
 {
   "allowed_axioms": [],
   "checker_files": {
-    "check_bipolar_open_tower.py": "56ba38b676fd8e987d43959bebddac5c09f8a7fedeb0b2a182b1ef60183e234f",
-    "test_bipolar_open_tower_tampers.py": "f391765388e874fd9980c3387c8d5a5974836cb7cad7f3ec9970a8f6b404aad3"
+    "check_bipolar_open_tower.py": "742689572ef521a7d9e9150fcad983b4679d264e36357ba9b2e126dba2546f8a",
+    "test_bipolar_open_tower_tampers.py": "17ba4ad3845bf607ec41c8955f8bbedd191852223f611af9da475443e72bf069"
   },
   "counts": {
-    "def": 52,
-    "theorem": 68,
-    "total": 130,
-    "type": 10
+    "def": 83,
+    "theorem": 98,
+    "total": 196,
+    "type": 15
   },
   "modules": {
     "BipolarOpenTower": {
@@ -21,9 +21,10 @@
         "BipolarOpenTower.Core",
         "BipolarOpenTower.GroupSliceDegeneration",
         "BipolarOpenTower.ApproximateSeatInvariance",
-        "BipolarOpenTower.FourWallUnifiedCone"
+        "BipolarOpenTower.FourWallUnifiedCone",
+        "BipolarOpenTower.PluralHarmonicNexus"
       ],
-      "sha256": "c506913e8f2440372fb976b5d51cfaf87c08c1ed5fb8ef38fe8485fc0b069e81",
+      "sha256": "cab69155f35986d2f1b8932845ecaba65e077a03376cac5327613f1009dada28",
       "union_axioms": []
     },
     "BipolarOpenTower.ApproximateSeatInvariance": {
@@ -620,25 +621,312 @@
       ],
       "sha256": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c",
       "union_axioms": []
+    },
+    "BipolarOpenTower.PluralHarmonicNexus": {
+      "authored": {
+        "BipolarOpenTower.PluralNexus.AmbientUnfolding": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.AmbientUnfolding.reindex": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.OpenViable": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.PluralHarmonicNexus": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.PluralLoci": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.PluralLoci.AllPoliciesAllowed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.PluralLoci.locusAllowed": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.PluralLoci.reindex": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.PluralSigmaState": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.PluralStances": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.PluralSubstrateState": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.RegenerativeSubstrate": {
+          "axioms": [],
+          "kind": "structure"
+        },
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_reindexing_invariant": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.ambient_unfolding_transcends_every_locus": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.canonicalPluralHarmonicNexus": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.harmonic_coexistence_refutes_one_way_drain": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.monistic_collapse_breaks_plural_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.no_locus_quotient_exhausts_unfolding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.no_monistic_apex_exhausts_unfolding": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalHarmonicSeq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalHarmonicStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalStartState": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnCanonicalSubstrate": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnDelayedCollapseSeq": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnHarmonicDraw": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnHarmonicProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnIter": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnNextHealthy": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnOriginCarrier": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnOriginDissipative": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnOriginInvariance": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnOriginStorage": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnPluralOriginsLoci": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnPrefixList": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnReserveStep": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaCarrier": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaDissipative": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaOriginCollapsedInvariance": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSigmaPluralInvariance": {
+          "axioms": [],
+          "kind": "abbrev"
+        },
+        "BipolarOpenTower.PluralNexus.phnSolipsisticProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnSubstrateProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phnUniformProcess": {
+          "axioms": [],
+          "kind": "def"
+        },
+        "BipolarOpenTower.PluralNexus.phn_add_sub_cancel": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_ble_false_of_lt": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_ble_true_of_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_ble_two_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_canonical_harmonic_seq_viable": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_det_reserve_eq": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_det_trace_of_steps": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_fiber_split_refutes_exact_readout": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_finite_prefix_cannot_certify_open_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_heterogeneous_stances_compatible": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_iter_drain_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_originStorage_flip": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_originStorage_le_one": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_originStorage_self": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_prefix_agree_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_reserve_step_drain_le": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.phn_solipsistic_distinct_from_uniform": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_beats_residual_blind": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.plural_responsive_coupling_preserves_open_viability": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.solipsistic_agency_drains_shared_substrate": {
+          "axioms": [],
+          "kind": "theorem"
+        },
+        "BipolarOpenTower.PluralNexus.uniform_consensus_without_residual_drains": {
+          "axioms": [],
+          "kind": "theorem"
+        }
+      },
+      "authored_def_count": 31,
+      "authored_theorem_count": 30,
+      "authored_type_count": 5,
+      "file": "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean",
+      "header_imports": [
+        "Becoming.Prelude",
+        "Becoming.CoreHelpers",
+        "GenerativeCore",
+        "Becoming.Kernel.Modal",
+        "Becoming.Kernel.DissipativeOpen",
+        "Becoming.Kernel.Diagonal",
+        "Becoming.Grammar",
+        "Becoming.FinitePrefixFirewall",
+        "BipolarOpenTower.Core"
+      ],
+      "sha256": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef",
+      "union_axioms": []
     }
   },
   "package": "BipolarOpenTower",
   "row": "BOT1",
   "schema_version": 3,
-  "scope": "BipolarOpenTower (Row BOT1, 0-axiom Init-only L1-L3-constructive package): formalizes the stratified 4-layer bipolar open-system tower unifying CarrierLayer, DissipativeLayer (Becoming.Kernel.DissipativeOpen.DiscreteDissipative), InvarianceLayer (Rel quotient), AgencyUnfoldingLayer (bounded local readout vs Becoming.Kernel.Diagonal.Unfolds), downward projections with constructive upward non-determination separations, and ExternalStance unentailment via ParamIndep.cannot_entail (BipolarOpenTower.Core); exact iff embedding group_slice_degeneration_iff of reversible Bij macro-histories as the zero-dissipation and Beck-Chevalley (chi bijective) slice with finite Klein V4 witness v4_klein_group_slice_witness and sharp unit-dissipation / BC-failure breaking witnesses (BipolarOpenTower.GroupSliceDegeneration); VSimulation approximate seat-tube semantics recovering exact simulation / \u00ab\u4f4d\u6838\u00bb at zero excursion, lifting Modal.Gfp under absorbing gain, and escaping under supercritical drift (BipolarOpenTower.ApproximateSeatInvariance); and the FourWallEnvelope unifying coarse-quotient draw, interface upkeep, Becoming.CutAt turnaround lag, and Network.pooled_le into unified_four_wall_headroom_iff, unified_four_wall_certifies_gfp, and four surgical single-wall breach witnesses (BipolarOpenTower.FourWallUnifiedCone). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on physical, biological, or AI substrates; eternal viability certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative stances from dynamical laws.",
+  "scope": "BipolarOpenTower (Row BOT1, 0-axiom Init-only L1-L3-constructive package): formalizes the stratified 4-layer bipolar open-system tower unifying CarrierLayer, DissipativeLayer (Becoming.Kernel.DissipativeOpen.DiscreteDissipative), InvarianceLayer (Rel quotient), AgencyUnfoldingLayer (bounded local readout vs Becoming.Kernel.Diagonal.Unfolds), downward projections with constructive upward non-determination separations, and ExternalStance unentailment via ParamIndep.cannot_entail (BipolarOpenTower.Core); exact iff embedding group_slice_degeneration_iff of reversible Bij macro-histories as the zero-dissipation and Beck-Chevalley (chi bijective) slice with finite Klein V4 witness v4_klein_group_slice_witness and sharp unit-dissipation / BC-failure breaking witnesses (BipolarOpenTower.GroupSliceDegeneration); VSimulation approximate seat-tube semantics recovering exact simulation / \u00ab\u4f4d\u6838\u00bb at zero excursion, lifting Modal.Gfp under absorbing gain, and escaping under supercritical drift (BipolarOpenTower.ApproximateSeatInvariance); and the FourWallEnvelope unifying coarse-quotient draw, interface upkeep, Becoming.CutAt turnaround lag, and Network.pooled_le into unified_four_wall_headroom_iff, unified_four_wall_certifies_gfp, and four surgical single-wall breach witnesses (BipolarOpenTower.FourWallUnifiedCone); and ambient non-layer unfolding (AmbientUnfolding), plural irreducible loci (PluralLoci I), monistic-collapse fiber split and viability failure, three-way separation of solipsistic drain vs. collusive uniformity vs. plural responsive coupling preserving Modal.Gfp, and PluralStances openness across ParamIndep.cannot_entail with conditional non-drain (BipolarOpenTower.PluralHarmonicNexus). Not proved and outside this package (Rule 2 limitations): empirical premise satisfaction on physical, biological, or AI substrates; eternal viability certification from finite logs (NEVER_CERTIFIED_BY_FINITE_LOGS); or derivation of normative stances from dynamical laws.",
   "source_paths": {
     "BipolarOpenTower": "bipolar-open-tower/BipolarOpenTower.lean",
     "BipolarOpenTower.ApproximateSeatInvariance": "bipolar-open-tower/BipolarOpenTower/ApproximateSeatInvariance.lean",
     "BipolarOpenTower.Core": "bipolar-open-tower/BipolarOpenTower/Core.lean",
     "BipolarOpenTower.FourWallUnifiedCone": "bipolar-open-tower/BipolarOpenTower/FourWallUnifiedCone.lean",
-    "BipolarOpenTower.GroupSliceDegeneration": "bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean"
+    "BipolarOpenTower.GroupSliceDegeneration": "bipolar-open-tower/BipolarOpenTower/GroupSliceDegeneration.lean",
+    "BipolarOpenTower.PluralHarmonicNexus": "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean"
   },
   "source_sha256": {
-    "BipolarOpenTower": "c506913e8f2440372fb976b5d51cfaf87c08c1ed5fb8ef38fe8485fc0b069e81",
+    "BipolarOpenTower": "cab69155f35986d2f1b8932845ecaba65e077a03376cac5327613f1009dada28",
     "BipolarOpenTower.ApproximateSeatInvariance": "909c8e250d7757980ff64c37e9d80836844ea449ed74714335a26b5f3e0a7962",
     "BipolarOpenTower.Core": "4232a5e057e0c4b01525e4bea253ed37ecb421814a79e25d8ab0a5472fd34cef",
     "BipolarOpenTower.FourWallUnifiedCone": "b86ba67c0c1d0e0302df636925df062523947c89d9a93329184ab3b25634be14",
-    "BipolarOpenTower.GroupSliceDegeneration": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c"
+    "BipolarOpenTower.GroupSliceDegeneration": "eaddb4419d867035a0350aa43b154901f8866ee14025c723e67410f2f7fe0c7c",
+    "BipolarOpenTower.PluralHarmonicNexus": "40c361edc45963ba9baa01f9338ab1f0befc0766deaed99a6bf1b795f8c46cef"
   },
   "status": "passed",
   "tampers_checked": true,
@@ -649,17 +937,20 @@
     "tamper_broken_proof_rejected": "passed",
     "tamper_custom_axiom_rejected": "passed",
     "tamper_path_leak_rejected": "passed",
+    "tamper_plural_nexus_market_word_rejected": "passed",
+    "tamper_plural_nexus_sorry_rejected": "passed",
     "tamper_propext_rejected": "passed",
     "tamper_sorry_rejected": "passed",
     "zero_axiom_audit": "passed"
   },
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261206T190801.254866Z",
+  "utc": "20261208T131055.500912Z",
   "zero_axiom_modules": [
     "BipolarOpenTower.Core",
     "BipolarOpenTower.GroupSliceDegeneration",
     "BipolarOpenTower.ApproximateSeatInvariance",
     "BipolarOpenTower.FourWallUnifiedCone",
+    "BipolarOpenTower.PluralHarmonicNexus",
     "BipolarOpenTower"
   ]
 }
