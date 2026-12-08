@@ -215,6 +215,30 @@ class TestCoAlignmentGrandUnificationTampers(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, err_re):
                     checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
 
+    def test_21_rejects_missing_expected_sssb_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "CoAlignmentGrandUnification.StrategicStruggleSeamBridge"
+        ]
+        files.append((
+            "coalignment-grand-unification/CoAlignmentGrandUnification/StrategicStruggleSeamBridge.lean",
+            "namespace CoAlignmentGrandUnification\ntheorem sssb_only_one : True := trivial\nend CoAlignmentGrandUnification\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
+
+    def test_22_rejects_sssb_submodule_tampers(self) -> None:
+        for fname, bad_body, err_re in (
+            ("StrategicStruggleSeamBridge.lean", "theorem sssb_bad : True := by sorry\n", "Forbidden token"),
+            ("StrategicStruggleSeamBridge.lean", "import Mathlib.Data.Nat.Basic\ntheorem sssb_bad : True := trivial\n", "Forbidden import"),
+            ("StrategicStruggleSeamBridge.lean", "theorem sssb_bad : True := by native_decide\n", "Forbidden token"),
+        ):
+            with tempfile.TemporaryDirectory(prefix="_cagu_sssb_", dir=str(HERE)) as td:
+                p = _write_temp_lean(td, fname, bad_body)
+                with self.assertRaisesRegex(RuntimeError, err_re):
+                    checker.scan_source(p, checker.CORE_FORBIDDEN_IMPORTS)
+
 
 if __name__ == "__main__":
     unittest.main()
