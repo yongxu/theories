@@ -56,7 +56,7 @@
 - **三门与终态页面链接：** 全部跨页相对链接 **`0`** 断链。
 - **Rule-2 与 `⊭` 硬不变量：** `trajectory_audit.py` 强制 `NEVER_CERTIFIED_BY_FINITE_LOGS`、`daoli-glyph-dag.json` 保留 `unmapped_yet == "如"`、规范立向字（`生`/`计`/`愿`）及 `wisdoms/ir-s3-*` 均严格保持 `0` 条 `lean_anchors`，[`THEWAY.md`](../../../THEWAY.md) 保持不偷渡。
 - **门户与 60 分钟审计演练同步（`FSK1` 已直接清零）：** 将 `README-ZH.md`、`README-FIRST-SCREEN.md`、`HUMAN-AUDIT-GUIDE{.zh}.md`、`ALIGNMENT-FOUNDATION{.zh}.md`、`KERNEL{.zh}.md`、`FLAGSHIP-EMPIRICAL-MAP{.zh}.md`、`USES{.zh}.md`、`MAP.md` 与 `review/README{.zh}.md` 全部同步至实仓精确值（`512 + 188 = 700`、P1.1 `oracle_known_quirk`、`825` 结果 / `792` 核验、`183` 活跃实验目录、`165` 冻结检验），并配齐 [`EXTERNAL-COLD-READ-INVITATION.zh.md`](../review/EXTERNAL-COLD-READ-INVITATION.zh.md) 与自动化 60 分钟冷读干跑 [`HUMAN-AUDIT-REHEARSAL-REPORT.md`](../../../experiments/final-form-cold-read-audit/HUMAN-AUDIT-REHEARSAL-REPORT.md)（严格标明 `AI_DRY_RUN_REHEARSAL_ONLY`、`0` 外部人工审稿）。
-- **`DW` 非二元关系措辞有界扫描（交未来 `DW` 轮次参考）：** 扫描八份公共门户，在代码跨度与 Lean 名之外标记 **`19`** 条主客体/容器/执宰修辞候选改写（记于 `experiments/final-form-cold-read-audit/DW-BOUNDED-AUDIT-NOTE.md`）。
+- **`DW` 非二元关系措辞有界清零：** 八份公共门户（`START-HERE{.zh}.md`、`ONE-PAGE{.zh}.md`、`USES{.zh}.md`、`ALIGNMENT-FOUNDATION{.zh}.md`）原标记的 **`19/19`** 条主客体/容器/执宰修辞候选已全部按定理关系语义改写并经扫描清零为 **`0`** 命中（`experiments/final-form-cold-read-audit/DW-BOUNDED-AUDIT-NOTE.md`）；更深层的章节与记录页措辞打磨继续记于 `_process/board/rows/DW.md`。
 
 ---
 
