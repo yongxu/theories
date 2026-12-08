@@ -12,12 +12,12 @@ On each part, theorems and lemmas are individually listed and definitions and ty
 <a id="其他形式研究--other-formal-studies"></a>
 ## Other formal studies
 
-This group's 134 modules are listed on 2 parts of about equal size, the largest 762,839 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
+This group's 148 modules are listed on 2 parts of about equal size, the largest 794,829 bytes, under the size at which GitHub stops showing a Markdown file. Browser find on a part finds the names on that part only; the module table below says which part holds each module.
 
 | Page | Modules, in the catalogue's order | theorem/lemma occurrences |
 |---|---|---:|
-| [Part 1 of 2](../lean-declarations/other-part-1.md) | 57, from FiniteWitnessSoundness.lean to EvaluativeIndependenceLowerEquiv.lean | 2,957 |
-| [Part 2 of 2](../lean-declarations/other-part-2.md) | 77, from FiniteCountingEquiv.lean to boundary_check.lean | 3,116 |
+| [Part 1 of 2](../lean-declarations/other-part-1.md) | 58, from FiniteWitnessSoundness.lean to FiniteCountingEquiv.lean | 3,113 |
+| [Part 2 of 2](../lean-declarations/other-part-2.md) | 90, from FiniteCountingLowerEquiv.lean to boundary_check.lean | 3,243 |
 
 | Module | Page | theorem/lemma |
 |---|---|---:|
@@ -78,7 +78,7 @@ This group's 134 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-e3d04a0c1649"></a>[EnrichedEquiv.lean](../lean-declarations/other-part-1.md#module-e3d04a0c1649) | part 1 | 133 |
 | <a id="module-25fa9eafdd7e"></a>[EvaluativeIndependenceEquiv.lean](../lean-declarations/other-part-1.md#module-25fa9eafdd7e) | part 1 | 279 |
 | <a id="module-d7e43e1e0578"></a>[EvaluativeIndependenceLowerEquiv.lean](../lean-declarations/other-part-1.md#module-d7e43e1e0578) | part 1 | 128 |
-| <a id="module-36194823188b"></a>[FiniteCountingEquiv.lean](../lean-declarations/other-part-2.md#module-36194823188b) | part 2 | 156 |
+| <a id="module-36194823188b"></a>[FiniteCountingEquiv.lean](../lean-declarations/other-part-1.md#module-36194823188b) | part 1 | 156 |
 | <a id="module-b62598a32451"></a>[FiniteCountingLowerEquiv.lean](../lean-declarations/other-part-2.md#module-b62598a32451) | part 2 | 62 |
 | <a id="module-ea3c42ffdf40"></a>[FirewallEquiv.lean](../lean-declarations/other-part-2.md#module-ea3c42ffdf40) | part 2 | 28 |
 | <a id="module-42baed96ee73"></a>[ModalEquiv.lean](../lean-declarations/other-part-2.md#module-42baed96ee73) | part 2 | 271 |
@@ -95,6 +95,18 @@ This group's 134 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-538c26f5eb21"></a>[ModalExport.lean](../lean-declarations/other-part-2.md#module-538c26f5eb21) | part 2 | 91 |
 | <a id="module-0038dba36163"></a>[PredicateIterationExport.lean](../lean-declarations/other-part-2.md#module-0038dba36163) | part 2 | 43 |
 | <a id="module-889d62fb8fb0"></a>[ViabilityExport.lean](../lean-declarations/other-part-2.md#module-889d62fb8fb0) | part 2 | 142 |
+| <a id="module-046bccd2ec85"></a>[DiagonalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-046bccd2ec85) | part 2 | 14 |
+| <a id="module-09acc13e3cb5"></a>[FirewallIdealEquiv.lean](../lean-declarations/other-part-2.md#module-09acc13e3cb5) | part 2 | 18 |
+| <a id="module-6c05ebd64799"></a>[GluingIdealEquiv.lean](../lean-declarations/other-part-2.md#module-6c05ebd64799) | part 2 | 11 |
+| <a id="module-5fcfe4070ace"></a>[ModalIdealEquiv.lean](../lean-declarations/other-part-2.md#module-5fcfe4070ace) | part 2 | 15 |
+| <a id="module-7f71cd352eff"></a>[OpenGrowthSeamLoopEquiv.lean](../lean-declarations/other-part-2.md#module-7f71cd352eff) | part 2 | 95 |
+| <a id="module-6f2aaffcfed6"></a>[PersistenceIdealEquiv.lean](../lean-declarations/other-part-2.md#module-6f2aaffcfed6) | part 2 | 17 |
+| <a id="module-ae9d92c31206"></a>[DiagonalIdealExport.lean](../lean-declarations/other-part-2.md#module-ae9d92c31206) | part 2 | 7 |
+| <a id="module-72518fe6e6d5"></a>[FirewallIdealExport.lean](../lean-declarations/other-part-2.md#module-72518fe6e6d5) | part 2 | 6 |
+| <a id="module-b3fa1e33bed2"></a>[GluingIdealExport.lean](../lean-declarations/other-part-2.md#module-b3fa1e33bed2) | part 2 | 4 |
+| <a id="module-33d4a24b371d"></a>[ModalIdealExport.lean](../lean-declarations/other-part-2.md#module-33d4a24b371d) | part 2 | 5 |
+| <a id="module-7ef2ec95a1e0"></a>[OpenGrowthSeamLoopExport.lean](../lean-declarations/other-part-2.md#module-7ef2ec95a1e0) | part 2 | 46 |
+| <a id="module-99002693fd4e"></a>[PersistenceIdealExport.lean](../lean-declarations/other-part-2.md#module-99002693fd4e) | part 2 | 10 |
 | <a id="module-9778986eb97a"></a>[BoundedSoundnessExport.lean](../lean-declarations/other-part-2.md#module-9778986eb97a) | part 2 | 32 |
 | <a id="module-783f9acca30f"></a>[CodecReductionSpecExport.lean](../lean-declarations/other-part-2.md#module-783f9acca30f) | part 2 | 85 |
 | <a id="module-189271dbb068"></a>[ErasurePreservationExport.lean](../lean-declarations/other-part-2.md#module-189271dbb068) | part 2 | 29 |
@@ -153,5 +165,7 @@ This group's 134 modules are listed on 2 parts of about equal size, the largest 
 | <a id="module-143ecd3aed3c"></a>[TwoRoundGrid.lean](../lean-declarations/other-part-2.md#module-143ecd3aed3c) | part 2 | 3 |
 | <a id="module-3f7ba2898947"></a>[TwoRoundResponse.lean](../lean-declarations/other-part-2.md#module-3f7ba2898947) | part 2 | 2 |
 | <a id="module-89f448de7125"></a>[WholeReading.lean](../lean-declarations/other-part-2.md#module-89f448de7125) | part 2 | 6 |
+| <a id="module-66f965e20ed2"></a>[Challenge.lean](../lean-declarations/other-part-2.md#module-66f965e20ed2) | part 2 | 12 |
+| <a id="module-ae691b1d56a8"></a>[Solution.lean](../lean-declarations/other-part-2.md#module-ae691b1d56a8) | part 2 | 23 |
 | <a id="module-32cdeb7712e1"></a>[Dump.lean](../lean-declarations/other-part-2.md#module-32cdeb7712e1) | part 2 | 0 |
 | <a id="module-9c753b6e9d67"></a>[boundary_check.lean](../lean-declarations/other-part-2.md#module-9c753b6e9d67) | part 2 | 0 |
