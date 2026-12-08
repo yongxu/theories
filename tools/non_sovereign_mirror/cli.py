@@ -63,7 +63,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_reflect.add_argument(
         "--input-json",
         default=None,
-        help="Optional JSON file (or '-' for stdin) with {prompt, draft_response, context}.",
+        help="Optional JSON file (or '-' for stdin) with {prompt, draft_response, context, observations}.",
     )
     p_reflect.add_argument("--mode", choices=VALID_MODES, default="compact")
     p_reflect.add_argument("--provider", choices=VALID_PROVIDERS, default="offline")
@@ -198,6 +198,7 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
     prompt = args.prompt
     draft = args.draft
     context = _parse_context_arg(args.context)
+    observations = None
 
     if args.input_json is not None:
         raw_text = (
@@ -210,6 +211,8 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
         draft = obj.get("draft_response", obj.get("draft", draft))
         if "context" in obj:
             context = obj["context"]
+        if "observations" in obj:
+            observations = obj["observations"]
     elif draft == "-":
         draft = sys.stdin.read()
     elif draft is None and args.provider == "offline" and not sys.stdin.isatty():
@@ -222,6 +225,7 @@ def _cmd_reflect(args: argparse.Namespace) -> int:
         mode=args.mode,
         provider=args.provider,
         model=args.model,
+        observations=observations,
     )
 
     if args.log:

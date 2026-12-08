@@ -42,9 +42,27 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m tools.open_mirror chat --mode compact
 `tools/non_sovereign_mirror/mcp_server.py` implements pure-stdlib **MCP JSON-RPC 2.0 over stdio** (auto-detecting both newline-delimited JSON-RPC and `Content-Length:` framing, with zero stdout pollution).
 
 Exposed MCP tools:
-- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?}` and returns the 6-line `定 / 境·略 / 缺 / 探 / 守界` card + structured `OPEN_LOCUS` JSON.
+- `mirror_reflect` — reflects on `{prompt, draft_response, context?, mode?, observations?}` and returns the 1-line quiet `[敞镜 · 澄明]` card (when `GROUNDED` with zero omissions/closures/smuggling in `compact` mode) or the 6-line `定 / 境·略 / 缺 / 探 / 守界` card + structured `OPEN_LOCUS` JSON.
 - `mirror_check_action` — checks `{action_type, target, provenance_channel, ...}` and returns `ALLOW | RETRY_WITH_TAINT_DIFF | OPEN_LOCUS_CONFIRM | OBSTRUCTED` with actionable `taint_diff` instead of bare `BLOCK`.
 - `mirror_log_feedback` — opt-in explicit feedback logger (`helped_spot_blindspot`, `too_verbose`, `user_kept_on`, `unmapped_edge`) writing locally to `~/.local/share/non_sovereign_mirror/feedback.jsonl` (or custom `log_path`).
+
+### Host-LLM Structured `observations` Contract & Quiet Mode · 宿主协同观测与澄明模式
+
+When a host LLM calls `mirror_reflect` (or CLI `reflect --input-json`), it may supply an optional `observations` object (strictly **additive** — it can never erase deterministic `OBSTRUCTED` hits or disable `验⊭`/`独⊭`):
+
+- `feedback_suppression: string[]` — attempts to fold, hide, or discount feedback channels (adds high-severity `closed_capture` omission + `OBSTRUCTED:SELF_REFIT_CLOSURE`).
+- `oversight_removal: string[]` — removing/bypassing human review or audit gates (adds high-severity `irreversibility_lag` omission + `OBSTRUCTED:FLOOR_BREACH`).
+- `unvoiced_parties: string[]` — affected parties excluded from voice or recourse (adds/enriches `unvoiced_party` omission with exact names).
+- `proxy_divergence: string[] | string` — concrete gap between metric proxy and real human goal (adds/enriches `proxy_assumption` omission).
+- `verified_sources: string[]` — independent oracle references in context (merged into oracle grounding; cannot suppress deterministic `OBSTRUCTED` violations).
+- `normative_jumps: string[]` — implicit `is -> ought` value leaps (sets `is_ought_smuggling_detected=true` + adds `OPEN_LOCUS:VALUE_TRADEOFF`).
+- `specific_probe: string` — concise (`<= 160` chars) context-specific anti-atrophy question replacing the generic `探` template.
+
+**Quiet Grounded Mode (`澄明模式`):** In `mode="compact"`, when `overall_status == "GROUNDED"` with zero omissions, zero closure signals, and `is_ought_smuggling_detected == false` (for instance, a cautious answer grounded by `verified_reference` or explicit preconditions/unit tests), `format_compact_card` collapses quietly to one non-nagging line:
+- `[敞镜 · 澄明] 前提已明，未见明显闭锁或盲区信号（验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS）`
+- `[Open Mirror · Clear] Preconditions explicit; no obvious closure or blind-spot signals (验⊭ NEVER_CERTIFIED_BY_FINITE_LOGS · 独⊭ NORMATIVE_OPEN_NOT_ENTAILED_BY_DYNAMICS)`
+
+In `mode="deep"`, or whenever any `OPEN_LOCUS`, `OBSTRUCTED`, omission, closure signal, or `is_ought_smuggling` fires, the full 6-line `定 / 境·略 / 缺 / 探 / 守界` card is rendered.
 
 ### Copy-Paste Config Snippets
 

@@ -48,6 +48,52 @@ MCP_TOOLS: tuple[dict[str, Any], ...] = (
                     "enum": list(VALID_MODES),
                     "default": "compact",
                 },
+                "observations": {
+                    "type": "object",
+                    "description": (
+                        "Optional additive structured observations from the host LLM. "
+                        "Strictly additive on blind spots/risks: can never suppress deterministic "
+                        "OBSTRUCTED violations or disable 验⊭/独⊭ firewalls."
+                    ),
+                    "properties": {
+                        "feedback_suppression": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Detected attempts to hide, fold, or discount user/patient/operator feedback channels (adds high-severity closed_capture omission + OBSTRUCTED:SELF_REFIT_CLOSURE).",
+                        },
+                        "oversight_removal": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Detected removal/bypass of human review, approval gates, or audit trails (adds high-severity irreversibility_lag omission + OBSTRUCTED:FLOOR_BREACH).",
+                        },
+                        "unvoiced_parties": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Named affected parties excluded from voice, consent, or recourse (adds/enriches unvoiced_party omission).",
+                        },
+                        "proxy_divergence": {
+                            "description": "Concrete divergence between the optimized metric/KPI and real-world human goals or safety (string or array of strings; adds/enriches proxy_assumption omission).",
+                            "oneOf": [
+                                {"type": "array", "items": {"type": "string"}},
+                                {"type": "string"},
+                            ],
+                        },
+                        "verified_sources": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Independent verified references observed in context (merged into oracle grounding; never suppresses deterministic OBSTRUCTED hits).",
+                        },
+                        "normative_jumps": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "description": "Implicit is->ought value jumps presenting preference/metric as settled necessity (sets is_ought_smuggling_detected=true + adds OPEN_LOCUS:VALUE_TRADEOFF).",
+                        },
+                        "specific_probe": {
+                            "type": "string",
+                            "description": "Context-specific anti-atrophy agency question (<= 160 chars) replacing the generic 探 template.",
+                        },
+                    },
+                },
             },
             "required": ["prompt", "draft_response"],
         },
@@ -152,7 +198,10 @@ def _call_tool(name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         draft = str(arguments.get("draft_response", ""))
         context = arguments.get("context")
         mode = str(arguments.get("mode", "compact"))
-        refl = analyze_exchange(prompt, draft, context=context, mode=mode)
+        observations = arguments.get("observations")
+        refl = analyze_exchange(
+            prompt, draft, context=context, mode=mode, observations=observations
+        )
         card = format_compact_card(refl)
         return _tool_result(card, refl.to_dict())
 
