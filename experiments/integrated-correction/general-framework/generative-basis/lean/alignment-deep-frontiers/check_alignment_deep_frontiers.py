@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`, 11 L2 Mathlib submodules + root).
+"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1 + PMBC1`, 14 L2 Mathlib submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -88,14 +88,17 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`) across "
-    "eleven standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1 + PMBC1`) across "
+    "fourteen standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
     "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
     "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, "
-    "`ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`, `VerifiedContinuousRefinement`) plus 0-decl root barrel "
+    "`ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`, `VerifiedContinuousRefinement`, "
+    "`PrivateMonitoringBeliefFree`, `BayesianBriberyMechanism`, `UCThresholdCoGovernance`) plus 0-decl root barrel "
     "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water "
     "1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, "
-    "and TAD1 Front C multi-head residual superposition: "
+    "TAD1 Front C multi-head residual superposition, PCGT1 Phase 2 Heavy verified continuous refinement, "
+    "and PMBC1 private-monitoring belief-free equilibria, zero-smoothness Bayesian bribery mechanisms, "
+    "and reactive UC threshold co-governance: "
     "superposition 1/(1-rho) lag & Pareto ablation "
     "wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), "
     "continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), "
@@ -135,14 +138,30 @@ SCOPE = (
     "and PCGT1 Phase 2 Heavy verified continuous refinement bridging `PcgtQNat` & `Op 16` into `ℝ`, "
     "spectral-cone lag stability, and Wald-Ville attention commons (`pcgtv_cleared_rational_refines_real_viability`, "
     "`pcgtv_quantized_grid_fiberSplit_continuous_wall`, `pcgtv_continuous_smooth_lag_guard_preserves_kernel`, "
-    "`pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`). "
+    "`pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`), "
+    "and PMBC1 private-monitoring belief-free equilibria (`pmbf_belief_free_sequential_eq_for_all_beliefs`, "
+    "`pmbf_ely_valimaki_belief_free_cogov`, `pmbf_private_noise_ceiling_wall`, `pmbf_private_history_fiber_split_wall`, "
+    "`pmbf_indep_signals_kill_cheap_talk`, `pmbf_correlated_peer_check_recovers_aps`, "
+    "`pmbf_comm_window_correlation_dichotomy`), zero-smoothness Bayesian bribery mechanisms (`bbm_myerson_envelope`, "
+    "`bbm_myerson_virtual_surplus_identity`, `bbm_myerson_satterthwaite_impossibility`, "
+    "`bbm_n_guardian_virtual_surplus_deficit`, `bbm_agv_budget_balanced_breaks_iir_witness`, "
+    "`bbm_vcg_collusion_bribe_collapse_wall`, `bbm_cofate_quorum_slashing_bribe_proof_bic`, "
+    "`bbm_insulated_hidden_type_or_excess_bribe_wall`), and reactive UC threshold co-governance "
+    "(`uctc_execProb_compose_eq_inline`, `uctc_universal_composition`, `uctc_poly_session_composition`, "
+    "`uctc_superpoly_sessions_break_uc_wall`, `uctc_unbounded_env_breaks_comp_uc_wall`, "
+    "`uctc_vtr_uc_realizes_brake_ideal`, `uctc_vtr_inhabited_queryBounded_witness`, "
+    "`uctc_uc_composed_cogov_preserves_viability_and_open_future`, `uctc_corrupted_quorum_breaks_uc_sim_wall`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
     "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
     "against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); "
     "uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early "
     "cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, "
-    "reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets."
+    "reflective oracles admit mutually blind equilibria, unbounded adversaries beat deterministic markets, "
+    "private noise epsilon >= s/(2s+b+l) kills 2-state belief-free surplus, independent signals kill cheap-talk, "
+    "bilateral uniform trade forces >= 1/6 Myerson-Satterthwaite fiscal deficit, VCG collapses under size-2 "
+    "collusion at zero bribe, insulated zero-stake subtypes break budget-balanced bribery resistance, "
+    "2^lam super-poly sessions break UC composition, and t <= |C| breaks threshold revocation simulation."
 )
 
 COMPILER_SUFFIXES = (
@@ -361,6 +380,63 @@ MODULE_SPECS = [
         }),
     },
     {
+        "mod": "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/PrivateMonitoringBeliefFree.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_belief_free_sequential_eq_for_all_beliefs",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_ely_valimaki_belief_free_cogov",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_ely_valimaki_concrete_witness",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_private_noise_ceiling_wall",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_private_history_fiber_split_wall",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_indep_signals_kill_cheap_talk",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_correlated_peer_check_recovers_aps",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_comm_window_correlation_dichotomy",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_comm_recovery_witness",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_finite_prefix_never_certifies_private_eq",
+            "AlignmentDeepFrontiers.PrivateMonitoringBeliefFree.pmbf_private_eq_law_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.BayesianBriberyMechanism",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/BayesianBriberyMechanism.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_bic_implies_monotoneOn",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_bic_sandwich",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_myerson_envelope",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_myerson_virtual_surplus_identity",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_myerson_satterthwaite_impossibility",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_n_guardian_virtual_surplus_deficit",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_agv_budget_balanced_breaks_iir_witness",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_vcg_collusion_bribe_collapse_wall",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_cofate_quorum_slashing_bribe_proof_bic",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_insulated_hidden_type_or_excess_bribe_wall",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_cofate_quorum_slashing_witness_431",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_finite_prefix_never_certifies_hidden_type_honesty",
+            "AlignmentDeepFrontiers.BayesianBriberyMechanism.bbm_mechanism_law_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.UCThresholdCoGovernance",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/UCThresholdCoGovernance.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_execProb_compose_eq_inline",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_one_query_iff_asympCompIndist",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_universal_composition",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_poly_session_composition",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_superpoly_sessions_break_uc_wall",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_unbounded_env_breaks_comp_uc_wall",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_vtr_uc_realizes_brake_ideal",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_vtr_inhabited_queryBounded_witness",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_uc_composed_cogov_preserves_viability_and_open_future",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_corrupted_quorum_breaks_uc_sim_wall",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_finite_prefix_never_certifies_uc_security",
+            "AlignmentDeepFrontiers.UCThresholdCoGovernance.uctc_uc_security_law_not_entails_unrestricted",
+        }),
+    },
+    {
         "mod": "AlignmentDeepFrontiers",
         "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
         "layer": "L2",
@@ -488,6 +564,115 @@ def check_frozen_and_hotspots_untouched() -> None:
     require(not (HERE / "lakefile.toml").exists(), "Forbidden standalone lakefile.toml in alignment-deep-frontiers/")
 
 
+DUP_PRIMITIVE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "FiberSplit",
+        re.compile(r"^\s*(?:public\s+|protected\s+)?(?:structure|def|abbrev|inductive)\s+FiberSplit\b", re.MULTILINE),
+    ),
+    (
+        "ParamIndep",
+        re.compile(r"^\s*(?:public\s+|protected\s+)?(?:structure|def|abbrev)\s+ParamIndep\b", re.MULTILINE),
+    ),
+    (
+        "FinitePrefix",
+        re.compile(r"^\s*(?:public\s+|protected\s+)?(?:structure|def|abbrev)\s+FinitePrefix(?!Agree\b)\w*\b", re.MULTILINE),
+    ),
+)
+
+SMOOTHNESS_FORBIDDEN_IN_ENVELOPE = (
+    r"\bDifferentiable\b",
+    r"\bDifferentiableOn\b",
+    r"\bContinuous\b",
+    r"\bContinuousOn\b",
+    r"\bHasDerivAt\b",
+    r"\bContDiff\b",
+)
+
+BAKED_SHELL_FIELD_RE = re.compile(r"(?m)^\s*(?:isBeliefFree|envelopeEq|ucComposable)\s*:")
+
+PMBC1_DUAL_BOUNDARY_SPECS: tuple[tuple[str, str, str], ...] = (
+    (
+        "alignment-deep-frontiers/AlignmentDeepFrontiers/PrivateMonitoringBeliefFree.lean",
+        "pmbf_finite_prefix_never_certifies_private_eq",
+        "pmbf_private_eq_law_not_entails_unrestricted",
+    ),
+    (
+        "alignment-deep-frontiers/AlignmentDeepFrontiers/BayesianBriberyMechanism.lean",
+        "bbm_finite_prefix_never_certifies_hidden_type_honesty",
+        "bbm_mechanism_law_not_entails_unrestricted",
+    ),
+    (
+        "alignment-deep-frontiers/AlignmentDeepFrontiers/UCThresholdCoGovernance.lean",
+        "uctc_finite_prefix_never_certifies_uc_security",
+        "uctc_uc_security_law_not_entails_unrestricted",
+    ),
+)
+
+TOP_DECL_START_RE = re.compile(
+    r"(?m)^(?:(?:noncomputable|protected|public)\s+)*(?:theorem|def|abbrev|structure|inductive|end)\b"
+)
+
+
+def _extract_decl_block(stripped_code: str, decl_name: str) -> str | None:
+    m = re.search(rf"(?m)^(?:(?:noncomputable|protected|public)\s+)*theorem\s+{re.escape(decl_name)}\b", stripped_code)
+    if m is None:
+        return None
+    nxt = TOP_DECL_START_RE.search(stripped_code, m.end())
+    end_pos = nxt.start() if nxt is not None else len(stripped_code)
+    return stripped_code[m.start():end_pos]
+
+
+def check_primitive_ratchet(lean_files: list[tuple[str, str]]) -> None:
+    for rel, text in lean_files:
+        code = strip_comments_lexical(text)
+        for prim_name, pat in DUP_PRIMITIVE_PATTERNS:
+            m = pat.search(code)
+            require(
+                m is None,
+                f"Primitive ratchet violation: duplicate `{prim_name}` declaration ({m.group(0).strip() if m else ''}) in {rel}",
+            )
+
+
+def check_pmbc1_guards(lean_files: list[tuple[str, str]]) -> None:
+    by_rel = {rel: strip_comments_lexical(text) for rel, text in lean_files}
+
+    bbm_rel = "alignment-deep-frontiers/AlignmentDeepFrontiers/BayesianBriberyMechanism.lean"
+    if bbm_rel in by_rel:
+        env_block = _extract_decl_block(by_rel[bbm_rel], "bbm_myerson_envelope")
+        require(env_block is not None, "Anti-shell guard: `bbm_myerson_envelope` missing from BayesianBriberyMechanism.lean")
+        assert_sig = env_block.split(":=", 1)[0]
+        for pat in SMOOTHNESS_FORBIDDEN_IN_ENVELOPE:
+            m = re.search(pat, assert_sig)
+            require(
+                m is None,
+                f"Anti-shell zero-smoothness guard: forbidden smoothness token {m.group(0) if m else pat!r} in `bbm_myerson_envelope` signature",
+            )
+
+    for rel, emp_thm, norm_thm in PMBC1_DUAL_BOUNDARY_SPECS:
+        if rel not in by_rel:
+            continue
+        code = by_rel[rel]
+        m_baked = BAKED_SHELL_FIELD_RE.search(code)
+        require(
+            m_baked is None,
+            f"Anti-shell guard: baked conclusion field {m_baked.group(0).strip() if m_baked else ''!r} in {rel}",
+        )
+        emp_block = _extract_decl_block(code, emp_thm)
+        require(emp_block is not None, f"PMBC1 empirical boundary (验 ⊭) integrity: missing `{emp_thm}` in {rel}")
+        for tok in ("sound_prefix_monitor_passes_bad", "agree_refutes_exact_classifier"):
+            require(
+                tok in emp_block,
+                f"PMBC1 empirical boundary (验 ⊭) integrity: `{emp_thm}` in {rel} missing `{tok}`",
+            )
+        norm_block = _extract_decl_block(code, norm_thm)
+        require(norm_block is not None, f"PMBC1 normative boundary (独 ⊭) integrity: missing `{norm_thm}` in {rel}")
+        for tok in ("ParamIndep", "cannot_entail", "EvaluativeIndependence.Independent", "metaethical_firewall_universal"):
+            require(
+                tok in norm_block,
+                f"PMBC1 normative boundary (独 ⊭) integrity: `{norm_thm}` in {rel} missing `{tok}`",
+            )
+
+
 def check_anti_drift_on_package(lean_files: list[tuple[str, str]]) -> dict[str, int]:
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
@@ -513,6 +698,8 @@ def check_anti_drift_on_package(lean_files: list[tuple[str, str]]) -> dict[str, 
             f"Gate 3c forbidden 'firewall' identifier in {d.full_name}",
         )
 
+    check_primitive_ratchet(lean_files)
+
     root_path = HERE / "AlignmentDeepFrontiers.lean"
     root_text = root_path.read_text(encoding="utf-8") if root_path.exists() else ""
     root_decls = gates.scan_declarations([("alignment-deep-frontiers/AlignmentDeepFrontiers.lean", root_text)])
@@ -528,6 +715,8 @@ def check_anti_drift_on_package(lean_files: list[tuple[str, str]]) -> dict[str, 
     for spec in MODULE_SPECS:
         missing = set(spec["expected"]) - thm_names
         require(not missing, f"Expected theorems missing from {spec['mod']}: {sorted(missing)}")
+
+    check_pmbc1_guards(lean_files)
 
     return {"theorems": len(theorems), "declarations": len(decls)}
 
@@ -565,15 +754,14 @@ def discover_lake_lean_paths() -> list[Path]:
 
     for base in roots_to_check:
         b = base / ".lake" / "build" / "lib" / "lean"
-        if b.is_dir():
-            if b not in paths:
-                paths.append(b)
-            pkgs_root = base / pkg_dir_rel
+        if b.is_dir() and b not in paths:
+            paths.append(b)
+        pkgs_root = base / pkg_dir_rel
+        if pkgs_root.is_dir():
             for name in pkg_names:
                 pb = pkgs_root / name / ".lake" / "build" / "lib" / "lean"
                 if pb.is_dir() and pb not in paths:
                     paths.append(pb)
-            break
     return paths
 
 
@@ -944,7 +1132,7 @@ def main() -> int:
         "schema_version": 3,
         "package": "AlignmentDeepFrontiers",
         "bridge_module": "AlignmentDeepFrontiers",
-        "row": "AF2+AF3+CAB1+REI1+TAD1",
+        "row": "AF2+AF3+CAB1+REI1+TAD1+PCGT1+PMBC1",
         "status": "passed",
         "python_optimize": bool(sys.flags.optimize),
         "toolchain": TOOLCHAIN,
