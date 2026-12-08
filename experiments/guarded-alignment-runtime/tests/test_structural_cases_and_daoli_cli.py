@@ -314,7 +314,7 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(miss_bad, ["not_entails", "Becoming.Fabricated.nonexistent_theorem"])
 
     def test_guarded_alignment_cli_verify_lean_pass_and_fail_closed(self) -> None:
-        # 1. `run all --verify-lean --json` verifies all 16 examples (including all 27 proposal refs)
+        # 1. `run all --verify-lean --json` verifies all 20 examples (including all 43 proposal refs)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             rc = cli_main(["run", "all", "--verify-lean", "--json"])
@@ -322,8 +322,9 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         items = json.loads(buf.getvalue())
         self.assertEqual(len(items), len(builtin_example_specs()))
         proposal_item = next(x for x in items if x["name"] == "proposal_guarded_open_alignment")
+        self.assertEqual(proposal_item["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
         self.assertEqual(proposal_item["lean_anchor_verification"]["missing"], [])
-        self.assertEqual(len(proposal_item["lean_anchor_verification"]["verified"]), 27)
+        self.assertEqual(len(proposal_item["lean_anchor_verification"]["verified"]), 43)
 
         # 2. `diagnose all --verify-lean --json` verifies all 5 cross-domain structural cases
         buf_d = io.StringIO()
@@ -388,14 +389,14 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(r_list.returncode, 0, r_list.stderr + r_list.stdout)
         listing = json.loads(r_list.stdout)
         self.assertEqual(len(listing["structural_cases"]), 5)
-        self.assertEqual(len(listing["alignment_examples"]), 16)
+        self.assertEqual(len(listing["alignment_examples"]), 20)
 
         # 2. diagnose all --verify-lean --json
         r_all = _run_daoli("diagnose", "all", "--verify-lean", "--json")
         self.assertEqual(r_all.returncode, 0, r_all.stderr + r_all.stdout)
         all_out = json.loads(r_all.stdout)
         self.assertEqual(len(all_out["structural_cases"]), 5)
-        self.assertEqual(len(all_out["alignment_examples"]), 16)
+        self.assertEqual(len(all_out["alignment_examples"]), 20)
         for item in all_out["structural_cases"] + all_out["alignment_examples"]:
             self.assertEqual(item["lean_anchor_verification"]["missing"], [])
 
@@ -411,8 +412,9 @@ class TestStructuralCasesAndDaoliCLI(unittest.TestCase):
         self.assertEqual(r_prop.returncode, 0, r_prop.stderr + r_prop.stdout)
         prop_out = json.loads(r_prop.stdout)
         self.assertEqual(prop_out["verdict"], "GUARDED")
+        self.assertEqual(prop_out["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
         self.assertEqual(prop_out["lean_anchor_verification"]["missing"], [])
-        self.assertEqual(len(prop_out["lean_anchor_verification"]["verified"]), 27)
+        self.assertEqual(len(prop_out["lean_anchor_verification"]["verified"]), 43)
 
         # 4. check auto-dispatches both structural_case and alignment_proposal JSON specs
         with tempfile.TemporaryDirectory(prefix="daoli_check_dispatch_") as tmp:

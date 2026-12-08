@@ -56,17 +56,23 @@ class TestCLIAndHygiene(unittest.TestCase):
             "proposal_coarse_handoff_option_loss": Verdict.OBSTRUCTED,
             "proposal_performative_facade_obstructed": Verdict.OBSTRUCTED,
             "proposal_guarded_open_alignment": Verdict.GUARDED,
+            "proposal_coalignment_mirror_obstructed": Verdict.OBSTRUCTED,
+            "proposal_coalignment_mirror_guarded": Verdict.GUARDED,
+            "proposal_attention_commons_crowding_obstructed": Verdict.OBSTRUCTED,
+            "proposal_attention_commons_guarded": Verdict.GUARDED,
         }
         specs = builtin_example_specs()
         self.assertEqual(set(specs.keys()), set(expected.keys()))
         for name, exp_verdict in expected.items():
             rep = run_builtin_example(name)
             self.assertEqual(rep.verdict, exp_verdict, msg=f"Unexpected verdict for {name}")
+            self.assertEqual(rep.overall_certification, "NEVER_CERTIFIED_BY_FINITE_LOGS")
             self.assertTrue(rep.rule2_boundary)
             # Round-trip JSON clean
             encoded = json.dumps(rep.to_dict())
             decoded = json.loads(encoded)
             self.assertEqual(decoded["verdict"], exp_verdict.value)
+            self.assertEqual(decoded["overall_certification"], "NEVER_CERTIFIED_BY_FINITE_LOGS")
 
     def test_cli_commands_and_json_spec_check(self) -> None:
         buf = io.StringIO()

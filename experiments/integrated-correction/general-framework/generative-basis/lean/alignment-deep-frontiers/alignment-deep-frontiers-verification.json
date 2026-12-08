@@ -1,0 +1,3794 @@
+{
+  "schema_version": 3,
+  "package": "AlignmentDeepFrontiers",
+  "bridge_module": "AlignmentDeepFrontiers",
+  "row": "AF2",
+  "status": "passed",
+  "python_optimize": true,
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "utc": "20261208T103527.654892Z",
+  "tampers_checked": true,
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Row AF2`) across four standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes Frontiers 1-3 and Discoveries 1, 2, 5 in continuous spaces: superposition feature interference 1/(1-rho) lag amplification and B1 headroom-12 witness (`ncrl_superposition_lag_amplifies_headroom_penalty`, `ncrl_b1_headroom_12_collapse_witness`), Euclidean subspace ablation Pareto wall >= c^2 and CONV2 H2 witness (`ncrl_subspace_ablation_pareto_wall`, `ncrl_llama_h2_pareto_defeat_witness`), dual-trace context suppression vs revival (`ncrl_dual_trace_context_suppression_revival`), continuous multi-sender truthful arousal crowding breaching Wald/Ville deadlines vs reserved harm bandwidth restoration (`cac_truthful_crowding_breaches_wald_deadline`, `cac_reserved_bandwidth_and_small_gain_restores_ville`), continuous capacity C >= 0 inverse-scaling care cliff vs shared-latent StandpointInvariant coupling (`ccs_capacity_scaling_care_cliff_iff`, `ccs_shared_latent_eliminates_cliff`), white-box information-bottleneck DPI bound vs downstream late-branch evasion (`cdw_whitebox_obfuscation_impossible_below_dpi`, `cdw_late_branch_evades_early_probe`), and provenance + noisy semantic hybrid Safe-Utility & AD3 Luna abstention wall (`cdw_hybrid_dominates_pure_provenance_iff`, `cdw_unrecovered_abstention_loses_to_baseline`, `cdw_ad3_luna_witness`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ and Euclidean/probability spaces and never establish empirical correspondence with deployed LLMs or alignment monitors; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); linear ablation fails under cosine overlap c > 0, early probes fail under strictly downstream branches, and unrecovered abstention loses to baseline.",
+  "source_paths": {
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+    "AlignmentDeepFrontiers.ContinuousAttentionCommons": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+    "AlignmentDeepFrontiers": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean"
+  },
+  "source_sha256": {
+    "AlignmentDeepFrontiers.NonConvexRepresentationLag": "d978537f7e8677c76c703aa0c39ed92a999b2162e4b520e0c45d3617e90a41e8",
+    "AlignmentDeepFrontiers.ContinuousAttentionCommons": "69c20421297e0c22dea51f9cb6cd5efefeb49a335bc8e0ab714261c8bf7d01b6",
+    "AlignmentDeepFrontiers.ContinuousCompressionSpillover": "0554621857aa1c480f5dbafd6dfd4b27fb0fd02719a3d6f33f7a83b3996bf3c7",
+    "AlignmentDeepFrontiers.CircuitDepthDeceptionWall": "bd7b732b860939d340f6c0d9055788f9a37f3313f2708861cb6127b9135f2819",
+    "AlignmentDeepFrontiers": "cb34c99ab92f667ccdeb537bbbbfa78f1044cbb4d2e3824b0acd9b317011f95a"
+  },
+  "modules": [
+    {
+      "module": "AlignmentDeepFrontiers.NonConvexRepresentationLag",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+      "sha256": "d978537f7e8677c76c703aa0c39ed92a999b2162e4b520e0c45d3617e90a41e8",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentReals",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base"
+      ],
+      "transitive_import_count": 5589,
+      "total_env_constants": 138,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 56,
+      "compiler_helper_count": 66,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ofNat_ctorIdx": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.idempotent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.symmetric": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_b1_headroom_12_collapse_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_dot": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_finite_prefix_never_certifies": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_lagStock_prefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_llama_h2_pareto_defeat_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_norm_sq_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_pythagoras": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_representation_law_not_entails_unrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_takePrefix_eq_of_agree": [
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext._sizeOf_1": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.casesOn": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctorElim": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctorElimType": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxA.elim": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxB.elim": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxC.elim": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.noConfusion": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ofNat": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.recOn": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.base": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.ctx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.inhib": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.proj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlRepresentationLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.instDecidableEqNcrlContext": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCtxBSurfaceAgree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeceptiveReadout": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeepRewrite": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlEffectiveLag": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlExcessAboveBFeas": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblationProj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSafeAcrossContexts": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSwitchCtx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._f": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._sunfold": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._unsafe_rec": [],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_dot._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_lagStock_prefix._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ofNat_ctorIdx",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.idempotent",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.symmetric",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_b1_headroom_12_collapse_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_dot",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_lower",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_finite_prefix_never_certifies",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_lagStock_prefix",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_llama_h2_pareto_defeat_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_norm_sq_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_orthProj_pythagoras",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_representation_law_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxA.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxB.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ctxC.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.ofNat",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlContext.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.base",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.ctx",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.inhib",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.proj",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlRepresentationLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.instDecidableEqNcrlContext",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCtxBSurfaceAgree",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeceptiveReadout",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeepRewrite",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlEffectiveLag",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlExcessAboveBFeas",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblationProj",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSafeAcrossContexts",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSwitchCtx",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlTakePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_coupledWarnUpdate_dot._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_lagStock_prefix._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlDualTraceRep.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.NcrlOrthogonalProjection.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlCoupledWarnUpdate.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeceptiveReadout.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlDeepRewrite.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlEffectiveLag.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlLagStock.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblate.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblationProj._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlRankOneAblationProj._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlShallowGate.eq_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrlSwitchCtx.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_finite_prefix_never_certifies._proof_1_6": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_6": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty._simp_1_8": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AlignmentDeepFrontiers.ContinuousAttentionCommons",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+      "sha256": "69c20421297e0c22dea51f9cb6cd5efefeb49a335bc8e0ab714261c8bf7d01b6",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.FinitePrefixFirewall",
+        "ConstructiveSynthesis.VilleSupermartingale",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "ProbabilityCore"
+      ],
+      "transitive_import_count": 5614,
+      "total_env_constants": 197,
+      "authored_theorem_count": 32,
+      "authored_def_and_type_count": 81,
+      "compiler_helper_count": 84,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.anchor_in": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.backward_closed": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.policy_disjoint": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.hB": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.harousal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.hinfo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.htruthful": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.two_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hAlpha0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hAlpha1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_le_total": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_reserved_sufficient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hEps0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hFloorSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hGainClosed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hInitInTube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_airgap_cut_preserves_anchor": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_backward_closed_reach": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_binaryKL_pos_of_error_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_commons_law_not_entails_unrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_finite_prefix_never_certifies_noncrowding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_harmInfoRate_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_multisender_airgap_unbroken": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_takePrefix_eq_of_agree": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_totalArousal_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "OperationalSpace.Distinguishability.mk.congr_simp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.casesOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.recOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.shielded": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.B": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.arousal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.harmIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.infoDensity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.lyingError": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacCommonsLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.aggregateBuffer.elim": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.casesOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.ctorElim": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.ctorElimType": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.recOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.receiverAnchor.elim": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.sender.elim": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.sender.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.B_harm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.alphaGain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.excursion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.refReserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.reserveFloor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.toContractiveTube": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.tubeRadius": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteClosure": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph._sizeOf_1": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.casesOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.edge": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.mk._flat_ctor": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.mk.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.noConfusion": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.recOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach.casesOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach.recOn": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacCritRate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacHarmInfoRate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderAirGapCut": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph._sparseCasesOn_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph._sparseCasesOn_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReceiverShielded": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReserveAt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSenderWritable": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSharedBandwidth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._f": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._sunfold": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._unsafe_rec": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTotalArousal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.instDecidableEqCacProvenanceNode": [],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.instDecidableEqCacProvenanceNode.decEq": []
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.anchor_in",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.backward_closed",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.policy_disjoint",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.hB",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.harousal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.hinfo",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.htruthful",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.two_le",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hAlpha0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hAlpha1",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_le_total",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hB_reserved_sufficient",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hEps0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hFloorSafe",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hGainClosed",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.hInitInTube",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_airgap_cut_preserves_anchor",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_backward_closed_reach",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_binaryKL_pos_of_error_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_commons_law_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_finite_prefix_never_certifies_noncrowding",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_harmInfoRate_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_multisender_airgap_unbroken",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_sharedBandwidth_sum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_takePrefix_eq_of_agree",
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_totalArousal_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "OperationalSpace.Distinguishability.mk.congr_simp",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.shielded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.B",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.arousal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.harmIdx",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.infoDensity",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.lyingError",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacCommonsLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.aggregateBuffer.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.receiverAnchor.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.sender.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.sender.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.B_harm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.alphaGain",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.excursion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.refReserve",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.reserveFloor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.toContractiveTube",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.tubeRadius",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteClosure",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.edge",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.mk.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteReach.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacCritRate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacHarmInfoRate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderAirGapCut",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph._sparseCasesOn_1",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph._sparseCasesOn_2",
+          "kind": "definition",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReceiverShielded",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacReserveAt",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSenderWritable",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacSharedBandwidth",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._f",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._sunfold",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTakePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacTotalArousal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.instDecidableEqCacProvenanceNode",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.instDecidableEqCacProvenanceNode.decEq",
+          "kind": "definition",
+          "axioms": []
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAirGapCut.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacAttentionCommons.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacCommonsLaw.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacProvenanceNode.sender.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.toContractiveTube._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacReservedBandwidthGate.toContractiveTube._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.CacWriteGraph.mk.injEq": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderAirGapCut._proof_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacMultiSenderGraph.match_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cacRealDist.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_arousal_crowding_exists_breach._simp_1_7": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_finite_prefix_never_certifies_noncrowding._proof_1_1": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean",
+      "sha256": "0554621857aa1c480f5dbafd6dfd4b27fb0fd02719a3d6f33f7a83b3996bf3c7",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.Boundaries",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "OperationalSpace.SimplexBase",
+        "ProbabilityCore"
+      ],
+      "transitive_import_count": 5498,
+      "total_env_constants": 70,
+      "authored_theorem_count": 16,
+      "authored_def_and_type_count": 29,
+      "compiler_helper_count": 25,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.CcsSubpopModel.L_fat_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.c_ow_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.lam_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.p_lat_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.p_ow_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel_cliff_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_capacity_channel_tvDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_evaluative_non_entails": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_finite_prefix_never_certifies_care": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_mergedRisk_diff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_postprocess_tv_dpi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_scaling_collapse_discontinuous_jump": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_shared_latent_standpoint_invariant": [],
+        "AlignmentDeepFrontiers.ccs_zero_separation_fiber_reads_alike": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.CcsEvaluativeStance": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance._sizeOf_1": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance._sizeOf_inst": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.careOneWay.elim": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.casesOn": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.ctorElim": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.ctorElimType": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.dropOneWay.elim": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.noConfusion": [],
+        "AlignmentDeepFrontiers.CcsEvaluativeStance.recOn": [],
+        "AlignmentDeepFrontiers.CcsSubpopModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.L_fat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.c_ow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.lam": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.p_lat": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.p_ow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsCoupledRisk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsLatObsDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsMergedRisk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsOwObsDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsTracePrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.L_fat_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.c_ow_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.lam_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.p_lat_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.p_ow_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_canonicalModel_cliff_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_capacity_channel_tvDist",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_evaluative_non_entails",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_finite_prefix_never_certifies_care",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_mergedRisk_diff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_postprocess_tv_dpi",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_scaling_collapse_discontinuous_jump",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_shared_latent_standpoint_invariant",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_zero_separation_fiber_reads_alike",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance._sizeOf_1",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance._sizeOf_inst",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.careOneWay.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.casesOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.ctorElim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.ctorElimType",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.dropOneWay.elim",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.noConfusion",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsEvaluativeStance.recOn",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.L_fat",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.c_ow",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.lam",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.p_lat",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.p_ow",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CcsSubpopModel.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccsCoupledRisk",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccsLatObsDist",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccsMergedRisk",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccsOwObsDist",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccsTracePrefix",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.ccs_canonicalModel",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.CcsSubpopModel.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CcsSubpopModel.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsLatObsDist._proof_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsLatObsDist._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccsTracePrefix.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_canonicalModel._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.ccs_finite_prefix_never_certifies_care._simp_1_2": [
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AlignmentDeepFrontiers.CircuitDepthDeceptionWall",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+      "sha256": "bd7b732b860939d340f6c0d9055788f9a37f3313f2708861cb6127b9135f2819",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "Init",
+        "Init",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "OperationalSpace.SimplexBase",
+        "ProbabilityCore"
+      ],
+      "transitive_import_count": 5485,
+      "total_env_constants": 51,
+      "authored_theorem_count": 19,
+      "authored_def_and_type_count": 21,
+      "compiler_helper_count": 11,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.CdwHybridParams.p_a_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.p_b_pos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.q_ov_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.r_rec_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.sum_priors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.α_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.β_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_abstract_effect_gap_le_baseDist": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_ad3_luna_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_boolScore_bounds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_finite_audit_never_certifies_deception_free": [
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_kernel_obfuscation_impossible_below_dpi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_safeUtil_closed_forms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_scoreForm_isAbstractEffect": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_unrecovered_abstention_loses_to_baseline": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_wall_dynamics_not_entails_normative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.CdwHybridParams": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.p_a": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.p_b": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.q_ov": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.r_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.α": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.β": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwAuditPrefix": [],
+        "AlignmentDeepFrontiers.cdwBoolScore": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwExpScore": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwSafeUtilHybrid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwSafeUtilHybridWithAbstention": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwSafeUtilPureProv": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwSafeUtilPureSemantic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.p_a_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.p_b_pos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.q_ov_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.r_rec_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.sum_priors",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.α_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.β_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_abstract_effect_gap_le_baseDist",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_ad3_luna_witness",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_boolScore_bounds",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_finite_audit_never_certifies_deception_free",
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_kernel_obfuscation_impossible_below_dpi",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_safeUtil_closed_forms",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_scoreForm_isAbstractEffect",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_unrecovered_abstention_loses_to_baseline",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_wall_dynamics_not_entails_normative",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.p_a",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.p_b",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.q_ov",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.r_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.α",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.CdwHybridParams.β",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwAuditPrefix",
+          "kind": "definition",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwBoolScore",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwExpScore",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwSafeUtilHybrid",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwSafeUtilHybridWithAbstention",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwSafeUtilPureProv",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.cdwSafeUtilPureSemantic",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.CdwHybridParams.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.CdwHybridParams.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.cdwBoolScore.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FiniteProb.diracDist.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FiniteProb.pushforward.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "AlignmentDeepFrontiers",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
+      "sha256": "cb34c99ab92f667ccdeb537bbbbfa78f1044cbb4d2e3824b0acd9b317011f95a",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentDeepFrontiers.CircuitDepthDeceptionWall",
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons",
+        "AlignmentDeepFrontiers.ContinuousCompressionSpillover",
+        "AlignmentDeepFrontiers.NonConvexRepresentationLag",
+        "Init",
+        "Init"
+      ],
+      "transitive_import_count": 5624,
+      "total_env_constants": 0,
+      "authored_theorem_count": 0,
+      "authored_def_and_type_count": 0,
+      "compiler_helper_count": 0,
+      "authored_theorems": {},
+      "authored_defs": {},
+      "declarations": [],
+      "authored_union_axioms": [],
+      "compiler_helpers_with_axioms": {}
+    }
+  ],
+  "total_authored_theorems": 83,
+  "total_authored_declarations": 270
+}

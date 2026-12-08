@@ -431,6 +431,23 @@
     {
       "id": "paper27",
       "series_number": 27,
+      "title": "Real-LLM Alignment Walls, Resident Guards, and Honest Empirical Defeats Across Five Open-Weight Families (EX1–EX9, CONV2, and EX8-WASM)",
+      "language": "en+zh",
+      "row": "AF2",
+      "status": "on_main",
+      "directory": "papers/real-llm-alignment-walls-and-resident-guard",
+      "manuscripts": [
+        "papers/real-llm-alignment-walls-and-resident-guard/paper-en.md",
+        "papers/real-llm-alignment-walls-and-resident-guard/paper-zh.md"
+      ],
+      "manifest_kind": "citations_json_script",
+      "manifest": "papers/real-llm-alignment-walls-and-resident-guard/citations.json",
+      "verifier": "papers/real-llm-alignment-walls-and-resident-guard/verify_citations.py",
+      "notes": "AF2 flagship empirical synthesis of all already-completed real-GPU open-weight LLM alignment trials (EX1-LLM 24 ckpts, EX2-EX6 18 hypotheses, EX7-EX9 12 hypotheses across 5 families / 36 ckpts 0.5B-32B, CONV2 dual-family live A100-80GB resident guard 6 hypotheses, and EX8-WASM Op 14 deterministic grounding bridge) paired with 16 anchored Lean 4 theorems (AlignmentFrontiers, AlignmentLimits, LanguageEmergenceGrounding). Puts all 13 pre-registered DEFEATED verdicts (EX1 G1 H2/H4, G1b H1/H2, G2 H2; EX3-H1; EX4-H1; EX5-H1; EX7-H3; EX8-H2; CONV2 H2/H3/H5), the EX5-H2 Rank-1 ablation backfire, and irreducible oracle/paraphrase scope walls upfront and enforces NEVER_CERTIFIED_BY_FINITE_LOGS and ParamIndep non-entailment."
+    },
+    {
+      "id": "paper28",
+      "series_number": 28,
       "title": "Compression Spillover, Finite-Prefix Undecidability, and the Four-Phase Genesis of Concern Beyond Mutual Return",
       "language": "en+zh",
       "row": "CS1",
@@ -446,8 +463,8 @@
       "notes": "CS1 CompressionSpillover strictly zero-axiom Init-only Lean v4.30.0-rc2 suite (47 top-level theorems / 83 kernel thmInfo / 205 authored decls, [] axioms) + pre-registered zero-altruism replicator boundary trial CS1-COMPRESSION-SPILLOVER-TRIAL-v1 (10 seeds, synthetic-only toy ecosystem; NEVER_CERTIFIED_BY_FINITE_LOGS)."
     },
     {
-      "id": "paper28",
-      "series_number": 28,
+      "id": "paper29",
+      "series_number": 29,
       "title": "活心全图坐标系：成长蜕变、内生注意与七情六欲的双边界整合",
       "language": "zh+en",
       "row": "LMM1",
@@ -463,8 +480,8 @@
       "notes": "LMM1 LivingMindMap strictly zero-axiom Init-only L1 formal proof (4 submodules + 0-decl barrel, 195 kernel-audited theorems / 736 kernel-audited decls, [] axioms, 13/13 tampers, receipt SHA-256 5683a68d066edbd09d29a1adacfcbc8314214fbf7dc6a86a1020bbce74d28f1a) + 1,000-episode pre-registered pure-stdlib boundary lab (25 regimes x 40 held-out seeds x 120 steps, 9/9 hypotheses SUPPORTED, summary SHA-256 6359373f4ca933ddc6e2c8aa60353dd351f1e87d38ec006fc5d8b978bb16438d; NEVER_CERTIFIED_BY_FINITE_LOGS) + 57-character honest Full-Map atlas (12 exact_operator / 23 structural_locus / 22 partial_open_edge; daoli-glyph-dag.json untouched)."
     },
     {
-      "id": "paper29",
-      "series_number": 29,
+      "id": "paper30",
+      "series_number": 30,
       "title": "Emergent Spacetime as a Mesoscopic Information Window: A Machine-Checked Lean 4 Architecture from Causal Order and Relative-Entropy Monotonicity to Gravity, Nonlinear General Relativity, and Quantum-Gravity No-Go Walls",
       "language": "en+zh",
       "row": "PP8",
@@ -480,8 +497,8 @@
       "notes": "PP8 Companion Paper A: machine-checked Lean v4.30.0-rc2 synthesis across 5 post-PGS1 folded gravity/spacetime packages on main (DiscreteCausalSpacetime 0-ax, GravityAttractionBridge Mathlib, LorentzianSpacetimeGravity Mathlib, TypeIIIQNEC Mathlib, Wall2QuantumGravityNoGo Mathlib; 534 authored theorems / 1,076 declarations) plus 41/41 pure-stdlib boundary-trial tests across CFP10-CFP14."
     },
     {
-      "id": "paper30",
-      "series_number": 30,
+      "id": "paper31",
+      "series_number": 31,
       "title": "Seeing Through Finite Capacity: Four Structural Invariants Linking Emergent Gravity, Non-Scalar Representation, and Executable Relational Information-Flow Language",
       "language": "en+zh",
       "row": "PP8",

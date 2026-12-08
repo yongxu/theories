@@ -45,22 +45,111 @@ function appendCopyLean4Block(wrap, leanText, title = '0-Axiom Lean 4 Export') {
   wrap.append(hdr, el('pre', { class: 'lean-export' }, leanText));
 }
 
+function renderMirrorKernelCard(title, verdict) {
+  const ok = Boolean(verdict?.ok);
+  const card = el('div', { class: `dual-mirror-card ${ok ? 'is-ok' : 'is-bad'}` });
+  const hdr = el('div', { class: 'dual-mirror-hdr' });
+  hdr.append(
+    el('span', {}, title),
+    el('span', { class: ok ? 'badge ok' : 'badge bad' }, verdict?.code ?? (ok ? 'ACCEPTED' : 'REJECTED')),
+  );
+  card.append(hdr);
+  if (verdict) {
+    const meta = [
+      verdict.root_id !== null && verdict.root_id !== undefined ? `root #${verdict.root_id}` : null,
+      verdict.stratum ? `stratum=${verdict.stratum}` : null,
+      verdict.steps !== null && verdict.steps !== undefined ? `steps=${verdict.steps}` : null,
+      verdict.traversals !== null && verdict.traversals !== undefined ? `traversals=${verdict.traversals}` : null,
+      verdict.alloc_bytes !== null && verdict.alloc_bytes !== undefined ? `alloc=${verdict.alloc_bytes}B` : null,
+    ].filter(Boolean).join(' · ');
+    if (meta) card.append(el('div', { class: 'trace-kv' }, meta));
+    if (verdict.sha256) card.append(el('div', { class: 'trace-kv' }, `bundle sha256: ${String(verdict.sha256).slice(0, 24)}…`));
+    if (!ok && verdict.detail) card.append(el('div', { class: 'trace-kv' }, `detail: ${verdict.detail}`));
+  } else {
+    card.append(el('div', { class: 'trace-kv' }, 'Not reached (elaboration stopped before kernel replay)'));
+  }
+  return card;
+}
+
+function renderDualMirrorInspector(wrap, result) {
+  const hasMirror = Boolean(result.rust_verdict || result.wen_verdict);
+  const ok = Boolean(result.ok);
+  const agree = result.agree;
+  const panel = el('div', {
+    class: `dual-mirror-panel ${ok ? 'is-ok' : 'is-rejected'}`,
+    'data-panel': 'dual-mirror-inspector',
+  });
+  panel.append(el('div', { class: 'viz-title' }, 'Dual-Mirror Certificate & Wall-4 Inspector (Rust v1.1 ⇄ Classical Wen)'));
+
+  const badges = el('div', { class: 'badges' });
+  if (agree === true && ok) {
+    badges.append(el('span', { class: 'badge ok' }, 'AGREE · 2/2 Kernels ACCEPT'));
+  } else if (agree === true && !ok) {
+    badges.append(el('span', { class: 'badge warn' }, `AGREE · 2/2 Kernels REJECT (${result.rust_verdict?.code ?? result.verdict})`));
+  } else if (agree === false) {
+    badges.append(el('span', { class: 'badge bad' }, 'MISMATCH · Rust vs Wen Disagree'));
+  } else {
+    badges.append(el('span', { class: 'badge bad' }, `PRE-KERNEL STOP · ${result.verdict ?? 'REJECTED'}`));
+  }
+  if (result.goal_origin) {
+    badges.append(el('span', { class: result.goal_origin === 'daoli-goal' ? 'badge ok' : 'badge' }, `goal_origin: ${result.goal_origin}`));
+  }
+  if (result.dcert_bytes !== undefined) {
+    badges.append(el('span', { class: 'badge' }, `DCERT: ${result.dcert_bytes} B`));
+  }
+  if (result.dcert_sha256) {
+    badges.append(el('span', { class: 'badge' }, `dcert_sha256: ${String(result.dcert_sha256).slice(0, 16)}…`));
+  }
+  if (result.tamper_applied) {
+    badges.append(el('span', { class: 'badge bad' }, `Tamper Injected: ${result.tamper_applied}`));
+  }
+  panel.append(badges);
+
+  if (hasMirror) {
+    const grid = el('div', { class: 'dual-mirror-grid' });
+    grid.append(
+      renderMirrorKernelCard('Rust Kernel v1.1 (daoli_kernel_wasm)', result.rust_verdict),
+      renderMirrorKernelCard('Classical Wen Kernel (wen-kernel.wasm)', result.wen_verdict),
+    );
+    panel.append(grid);
+  }
+
+  if (result.dcert_hex_preview) {
+    panel.append(el('div', { class: 'dual-mirror-hex' }, `DCERT preview: ${result.dcert_hex_preview}`));
+  }
+  if (result.dcert_sha256) {
+    panel.append(el('div', { class: 'trace-kv' }, `SHA-256: ${result.dcert_sha256}${result.root_name ? ` · root: ${result.root_name}` : ''}`));
+  }
+  if (result.tamper_detail) {
+    panel.append(el('p', { class: 'viz-note' }, `Tamper probe: ${result.tamper_detail}`));
+  }
+  if (result.budget_note) {
+    panel.append(el('p', { class: 'viz-note' }, result.budget_note));
+  }
+  panel.append(el('div', { class: 'dual-mirror-bounds' },
+    'Boundaries: NEVER_CERTIFIED_BY_FINITE_LOGS · 验 ⊭ (finite prefix ≠ world) · 独 ⊭ (S1 ⊬ S3) · Wall-4 (层内可闭，层间不封)'));
+  wrap.append(panel);
+}
+
 function renderElabInfoView(container, result) {
   const wrap = el('div', { class: 'infoview' });
   wrap.append(makeThreeRegisterHeader(result));
   const badges = el('div', { class: 'badges' });
   const ok = Boolean(result.ok);
   badges.append(
-    el('span', { class: ok ? 'badge ok' : 'badge bad' }, ok ? 'PROVED · DUAL REFEREE OK' : `REJECTED · ${result.verdict ?? 'ERROR'}`),
+    el('span', { class: ok ? 'badge ok' : 'badge bad' }, ok ? 'PROVED · DUAL-MIRROR OK' : `REJECTED · ${result.verdict ?? 'ERROR'}`),
     el('span', { class: 'badge' }, `DCERT: ${result.dcert_bytes ?? 0} B`),
     el('span', { class: result.kernel?.ok ? 'badge ok' : 'badge bad' },
       result.kernel?.ok ? `Kernel SHA256: ${String(result.kernel.sha256 ?? '').slice(0, 12)}…` : 'Kernel: not accepted'),
     el('span', { class: result.lean4 ? 'badge ok' : 'badge' }, result.lean4 ? 'Lean 4 (0-axiom) ready' : 'No Lean export'),
   );
   wrap.append(badges);
+  renderDualMirrorInspector(wrap, result);
   if (result.kernel?.ok) {
     wrap.append(el('p', { class: 'viz-note' },
-      `Independent μCIC kernel replayed root #${result.kernel.root_id} in ${result.kernel.steps} steps (${result.kernel.traversals} traversals), 0 WASI imports.`));
+      `Dual-Mirror μCIC kernels replayed root #${result.kernel.root_id} (${result.kernel.steps} steps, ${result.kernel.traversals} traversals), 0 WASI imports.`));
+  } else if (result.elab && !result.elab.ok && result.elab.detail) {
+    wrap.append(el('p', { class: 'viz-note' }, `Elaborator diagnostic: ${result.elab.detail}`));
   }
   if (Array.isArray(result.module_order) && result.module_order.length) {
     wrap.append(el('p', { class: 'viz-note' },
@@ -104,6 +193,9 @@ function renderDcertReceiptCard(container, result) {
   }
   if (!ok && (k.code || k.detail)) {
     wrap.append(el('p', { class: 'viz-note' }, `Kernel diagnostic: ${k.code ?? 'REJECTED'}${k.detail ? ` — ${k.detail}` : ''}`));
+  }
+  if (result.rust_verdict || result.wen_verdict) {
+    renderDualMirrorInspector(wrap, result);
   }
 
   if (Array.isArray(result.certificate) && result.certificate.length) {
