@@ -29,9 +29,9 @@ The map lives in five stores built apart. `tools/research/atlas_index.py` reads 
 | Crosswalk entries none of whose targets resolves to a record (or with no target) | 273 of 1,187 |
 | Crosswalk entries that reach a dynamic through a record | 837 of 1,187 |
 | Live theorem records the atlas's dynamics do not cite | 305 of 789 |
-| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,868 |
-| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,043 of 9,578 |
-| Live hypotheses, and their distinct wordings | 1,997, 1,899 |
+| Nodes of the theory graph that are a dynamic, exit, transition, test, premise or correspondence | 0 of 3,869 |
+| `formal-reuse` edges in the theory graph (non-Lean-verified record links) | 2,043 of 9,582 |
+| Live hypotheses, and their distinct wordings | 1,999, 1,901 |
 | Wisdoms with no law | 0 |
 | Teachings with no counterpart | 128 |
 | Texts owed | 563 |
@@ -758,9 +758,9 @@ Where a folder holds several tests, a join through it cannot tell which: 14 fold
 
 ## The atlas and the theory graph
 
-The theory graph has 3,868 nodes (1,724 text, 819 result, 666 section, 615 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 265 of 272 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
+The theory graph has 3,869 nodes (1,724 text, 820 result, 666 section, 615 module, 41 concept, 3 dossier), and none of them is a dynamic, exit, transition, test, premise or correspondence: the atlas and the graph share no node. They meet only through records: 265 of 272 dynamics cite a record that is a result node of the graph, and 7 cite no record ([four-routes-of-transition](families/a.md#four-routes-of-transition), reading; [capture-reaching-the-routes-of-correction](families/c.md#capture-reaching-the-routes-of-correction), reading; [selection-for-narrowing-what-couples-in](families/c.md#selection-for-narrowing-what-couples-in), reading; [self-reproducing-selection-across-carriers](families/c.md#self-reproducing-selection-across-carriers), open; [locked-seeking](families/d.md#locked-seeking), reading; [obscuration-and-reopening](families/d.md#obscuration-and-reopening), reading; [cooperation-read-as-giving-that-waits](families/e.md#cooperation-read-as-giving-that-waits), reading).
 
-> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,868 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,043 `formal-reuse` edges (of 9,578 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
+> **Honesty warning (machine-generated):** `theory-graph.json` carries 0 of 3,869 atlas nodes (atlas entities live in `atlas.json` and meet the graph through records and chapter-section anchors) and 2,043 `formal-reuse` edges (of 9,582 total edges). Those `formal-reuse` edges are non-Lean-verified record metadata links (`dependencies` fields in record JSON), not checked against Lean proof terms; for Lean-checked theorem-level connectivity and proof-use dependencies, read `THEOREM-CONNECTIVITY.json` and `theories/becoming/results/atlas/proof-uses/`.
 
 ## Declarations
 
@@ -775,7 +775,7 @@ The core run lists 40,776 declarations. The atlas's dynamics name 4,368, of whic
 
 ## Records the atlas does not cite
 
-811 records are live, 789 of them theorems. The atlas's dynamics cite 484 of the theorems (in their records, exits, transitions, hypotheses or standings; 482 in an entry's own list of records) and leave 305. Of those, 78 are reached by a crosswalk target, which ties them to a domain and no dynamic. 146 live theorems have no home section in a chapter in the theory graph.
+812 records are live, 789 of them theorems. The atlas's dynamics cite 484 of the theorems (in their records, exits, transitions, hypotheses or standings; 482 in an entry's own list of records) and leave 305. Of those, 78 are reached by a crosswalk target, which ties them to a domain and no dynamic. 146 live theorems have no home section in a chapter in the theory graph.
 
 **By family.** The family is the record's own field, the session map's of 8 October 2026, not the atlas's.
 
@@ -837,7 +837,7 @@ Where two rows share a folder (LA4's two stages, IN1's two rounds), only an id c
 
 ## Pilot: premise ids
 
-K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 585 of the 1,997 live hypotheses match some premise, and 101 match more than one.
+K3's 17 premises (`COVERAGE.json`) were the one place premises were data until step 2 of the next phase made premises entries of their own ([the premise ledger](PREMISES.md)), seeded from them and from 08's card; this pilot is still measured, at each render, on K3's patterns. For each, a proposed id, the live record hypotheses that name it in words and those its Lean pattern matches, the dynamics that quote such a hypothesis, and how many of its witnesses the core run lists. A hypothesis is text, so a match is a candidate join, not a reading of it. 585 of the 1,999 live hypotheses match some premise, and 101 match more than one.
 
 | Premise | Proposed id | Hypotheses naming it (records) | Matching its pattern (records) | Dynamics quoting one | Witnesses in the core |
 |---|---|---:|---:|---:|---:|
