@@ -87,6 +87,8 @@ const STAGE_CATALOG = [
   { id: "21b", tags: ["cgg"], sealOnly: false },
   { id: "22", tags: ["stage0", "elab", "smt", "web", "cgg"], sealOnly: false },
   { id: "23", tags: ["kernel", "lean"], sealOnly: true },
+  { id: "24", tags: ["wen6", "elab", "kernel"], sealOnly: false },
+  { id: "25", tags: ["wen6", "lean"], sealOnly: true },
 ];
 const ALL_STAGE_IDS = STAGE_CATALOG.map((s) => s.id);
 const STAGE_MAP = new Map(STAGE_CATALOG.map((s) => [s.id, s]));
@@ -259,9 +261,10 @@ function computePlan(opts) {
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-goal/") ||
         f.startsWith("daoli-wasm/crates/daoli-elab/") ||
-        f.startsWith("daoli-wasm/crates/daoli-elab-wasm/") ||
-        f === "daoli-wasm/tests/test_elab_wasm.mjs"
+        f.startsWith("daoli-wasm/crates/daoli-elab-wasm/")
       ) {
+        addBuild(["daoli-goal", ...TAG_CRATES.elab], TAG_WASMS.elab, ["12", "13", "22", "24", "25"]);
+      } else if (f === "daoli-wasm/tests/test_elab_wasm.mjs") {
         addBuild(["daoli-goal", ...TAG_CRATES.elab], TAG_WASMS.elab, ["12", "13", "22"]);
       } else if (
         f.startsWith("daoli-wasm/crates/daoli-smt/") ||
@@ -323,6 +326,15 @@ function computePlan(opts) {
         f === "daoli-wasm/tests/test_kernel_soundness_cross.mjs"
       ) {
         selectedStages.add("23");
+      } else if (
+        f.startsWith("daoli-wasm/wen-kernel/") ||
+        f.startsWith("daoli-wasm/wen-becoming/") ||
+        f.startsWith("daoli-wasm/wen-meta/") ||
+        f.startsWith("daoli-wasm/wen-equivalence/") ||
+        (f.startsWith("daoli-wasm/tests/test_wen6_") && f.endsWith(".mjs"))
+      ) {
+        selectedStages.add("24");
+        selectedStages.add("25");
       } else if (f.startsWith("daoli-wasm/")) {
         // Safe conservative fallback for unmapped files inside daoli-wasm/.
         addAll();
@@ -829,6 +841,109 @@ if (activeStages.has("23")) {
     ...nodeFlags,
     "daoli-wasm/tests/test_kernel_soundness_cross.mjs",
   ]);
+}
+
+if (activeStages.has("24")) {
+  const wen6InnerEnv = { EXACT_LEAN: "0" };
+  run(
+    "24a. WEN6 M1 unified Classical Wen frontend & relevance erasure",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen6_m1_unify_front.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24b. WEN6 Wave 2 compression & 128 MiB arena gate",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen6_w2_compress.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24c. WEN6 L3 wen-kernel.wasm vs frozen daoli_kernel_wasm.wasm differential gate",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/wen-kernel/test_wen_kernel_diff.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24d. WEN6 L3 real-corpus differential & K-ATK-15 gate",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/wen-kernel/test_wen_kernel_corpus_diff.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24e. WEN6 M2a Becoming Firewall + Modal static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2a.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24f. WEN6 M2b Becoming 4-pillar + Viability static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2b.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  if (existsSync(path.join(repoRoot, "daoli-wasm/wen-becoming/verify_m2c.py"))) {
+    run(
+      "24g. WEN6 M2c Becoming FiniteCounting + EvaluativeIndependence static/WASM gate (--no-lean)",
+      "python3",
+      ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py", "--no-lean"],
+      repoRoot,
+      wen6InnerEnv,
+    );
+  }
+  run(
+    "24h. WEN6 M4 Wall-4 stratified wen-meta static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-meta/verify_m4.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+}
+
+if (activeStages.has("25")) {
+  const wen6LeanEnv = { LEAN_NUM_THREADS: "1" };
+  run(
+    "25a. WEN6 M2a live Lean 4.30 zero-axiom equivalence gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2a.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25b. WEN6 M2b live Lean 4.30 zero-axiom equivalence gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2b.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  if (existsSync(path.join(repoRoot, "daoli-wasm/wen-becoming/verify_m2c.py"))) {
+    run(
+      "25c. WEN6 M2c live Lean 4.30 zero-axiom equivalence gate",
+      "python3",
+      ["-B", "-O", "daoli-wasm/wen-becoming/verify_m2c.py"],
+      repoRoot,
+      wen6LeanEnv,
+    );
+  }
+  run(
+    "25d. WEN6 M4 live Lean 4.30 Wall-4 self-proof zero-axiom replay",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-meta/verify_m4.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25e. WEN6 WenEquivalence standalone live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-equivalence/check_wen_equivalence.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
 }
 
 if (hygienePassed) {
