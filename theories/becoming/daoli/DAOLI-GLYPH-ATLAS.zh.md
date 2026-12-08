@@ -16,7 +16,7 @@
 | 4. 递归定义 `0 OOV` | `239/239` 定义式零未定义字 | 严格落于下层形式字与非领域词汇基底 | PASS |
 | 5. Kahn DAG 无环性 | `0` 环路，拓扑深 `0..10`（`{0: 30, 1: 38, 2: 33, 3: 37, 4: 51, 5: 38, 6: 17, 7: 11, 8: 9, 9: 3, 10: 2}`） | 严格偏序展开 | PASS |
 | 6. 极核全活跃 + 不推二（独） | `30/30` 极核后代 `> 0`；规范立向 `向〔生〕` (`生/计/愿`) 锚点为 `[]` | 零悬空基字；断绝是→应当偷渡 | PASS |
-| 7. 实仓 Lean 4 声明名存在性校验 | **`192`** 模块 / **`618`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
+| 7. 实仓 Lean 4 声明名存在性校验 | **`193`** 模块 / **`629`** 声明标识符命中 | 扫描 `.lean` 源码匹配模块与声明名（语义核审见 Check 25） | PASS |
 | 8. 定理 + 支柱 + 《道理经》 | **`88/88`** 定理、`12/12` 支柱、`40/40` 经文全 `0 OOV` | 全图结构拓扑贯通 | PASS |
 | 9. 四重操作角色分类 | `Invariant=176` · `Projection=49` · `Construction=41` · `Orientation=3` | 严格区分不变纹理、切面、解法与立向 | PASS |
 | 10. 叠词/复合词代数层 | `AA` 叠词 **`7`** 项 · `AB` 复合词 **`22`** 项（`0 OOV`） | `Δ\|GLYPHS\|=0` 合词不造新字 | PASS |
@@ -79,12 +79,12 @@ flowchart TD
 | 7 | **入** | `invariant` | R1·关系与界隔 | 33 | **130** | `becoming/Becoming/GrammarLaws.lean`: `«入», «入当且仅当有不返»` | 有不返之入（drawn in）：自身未在某闭域却可达入该域，当且仅当可达某态而不再返（∃ y, 及 R x y ∧ ¬ 及 R y x），非静态集合属于 ∈。*GrammarLaws.lean:1493,1496 «入» R x ↔ ∃ y, «及» R x y ∧ ¬ «及» R y x（单向不可逆进入）* |
 | 8 | **序** | `invariant` | R2·量度与储耗 | 31 | **123** | `becoming/Becoming/Kernel/Enriched.lean`: `TotalPreorder` | 预序、偏序或全序比较结构（≤）。*单标排列与价值偏好比较原语* |
 | 9 | **内** | `invariant` | R4·代理与交互 | 28 | **110** | `becoming/Becoming/Blanket.lean`: `internal_through_blanket` | 边界之内隐态或内部结构。*马尔可夫毯内向拓扑原语* |
-| 10 | **量** | `invariant` | R2·量度与储耗 | 21 | **106** | `becoming/Becoming/Amounts.lean`: `Amounts, losses_within` | 满足单调可加性的定量数额。*离散资源、损失与规模度量原语* |
+| 10 | **量** | `invariant` | R2·量度与储耗 | 21 | **107** | `becoming/Becoming/Amounts.lean`: `Amounts, losses_within` | 满足单调可加性的定量数额。*离散资源、损失与规模度量原语* |
 | 11 | **律** | `invariant` | R3·信息与通道 | 32 | **106** | `becoming/Becoming/Kernel/Modal.lean`: `ParamIndep` | 支配演化的动力学规则/定律（law）。*系统转移规律（形式理域（理）定理不直接决定应然）* |
 | 12 | **失** | `invariant` | R2·量度与储耗 | 22 | **95** | `becoming/Becoming/Optimum.lean`: `optima_lack_iff` | 失去、缺失或误差损失（lack / loss）。*不可逆缺失或检出误差原语* |
 | 13 | **限** | `invariant` | R2·量度与储耗 | 44 | **94** | `becoming/Becoming/GuardHorizon.lean`: `Viable, viable_iff_every_horizon` | 有界视界、门槛上限或三限截止。*有限时间视界与临界上界原语* |
 | 14 | **读** | `invariant` | R3·信息与通道 | 29 | **81** | `becoming/Becoming/Unread.lean`: `read, twin_selected` | 接口实际读取坐标或观测提取。*一切可观测量化与重读前提原语* |
-| 15 | **分** | `invariant` | R1·关系与界隔 | 29 | **71** | `operational-space/OperationalSpace/Classicality.lean`: `IsSeparableState` | 等价切分、局域可分或纤维拆分。*划分与分解之几何原语* |
+| 15 | **分** | `invariant` | R1·关系与界隔 | 29 | **72** | `operational-space/OperationalSpace/Classicality.lean`: `IsSeparableState` | 等价切分、局域可分或纤维拆分。*划分与分解之几何原语* |
 | 16 | **选** | `invariant` | R3·信息与通道 | 26 | **52** | `becoming/Becoming/Selection.lean`: `SelectsThrough, selects_alike_iff` | 通过接口做出选择之行动/机制。*优化、判定与策略择取原语* |
 | 17 | **储** | `invariant` | R2·量度与储耗 | 13 | **47** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `DiscreteDissipative, DiscreteDissipative.sublevel` | 存量或耗散势能储函数（storage / reserve）。*维持存续的安全垫与结构势能原语* |
 | 18 | **耗** | `invariant` | R2·量度与储耗 | 23 | **46** | `becoming/Becoming/Kernel/DissipativeOpen.lean`: `nat_stretch_balance` | 每步结构性汲取或耗损（draw）。*演化代价与物理耗散原语* |
@@ -93,8 +93,8 @@ flowchart TD
 | 21 | **率** | `invariant` | R3·信息与通道 | 15 | **29** | `constructive-synthesis/ConstructiveSynthesis/VilleSupermartingale.lean`: `treeProb` | 概率测度、权重比例或错误率。*测度论概率与比例原语* |
 | 22 | **补** | `invariant` | R2·量度与储耗 | 10 | **26** | `becoming/Becoming/Continuation.lean`: `FedFromBeyond, fed_from_beyond` | 跨界外源供给与补给（supply）。*开放系统外部能源/支持流入原语* |
 | 23 | **熵** | `invariant` | R3·信息与通道 | 8 | **16** | `probability-core/ProbabilityCore/RelativeEntropyDPI.lean`: `divergence_kpush_le` | 相对熵 / KL 散度（D(P‖Q)）。*含对数似然比的非可加信息散度原语* |
-| 24 | **指** | `invariant` | R4·代理与交互 | 5 | **7** | `becoming/Becoming/Kernel/Diagonal.lean`: `Says, claims_incomplete` | 自指索引或符号指涉（Says）。*Lawvere 对角化与元语言指称原语* |
-| 25 | **言** | `invariant` | R4·代理与交互 | 5 | **7** | `becoming/Becoming/Metaethics.lean`: `PositionedArticulation, articulation_neutrality_is_needed` | 带立场的命题表达与发声申诉。*有立场语言声明（受制于独立性防火墙）* |
+| 24 | **指** | `invariant` | R4·代理与交互 | 4 | **6** | `becoming/Becoming/Kernel/Diagonal.lean`: `Says, claims_incomplete` | 自指索引或符号指涉（Says）。*Lawvere 对角化与元语言指称原语* |
+| 25 | **言** | `invariant` | R4·代理与交互 | 4 | **6** | `becoming/Becoming/Metaethics.lean`: `PositionedArticulation, articulation_neutrality_is_needed` | 带立场的命题表达与发声申诉。*有立场语言声明（受制于独立性防火墙）* |
 | 26 | **害** | `invariant` | R4·代理与交互 | 4 | **5** | `concern-emergence/OpenConcern/CoreTheory.lean`: `NonConstantHarmPredicate, OpenLoopHarmableEntity` | 显式非恒常伤害谓词（harm : State → Act → Entity → Prop）。*需要显式指定方能被系统感知的损害谓词* |
 | 27 | **验** | `invariant` | R5·防火墙与规范 | 1 | **5** | `becoming/Becoming/PremiseRecognition.lean`: `PremiseMonitor, passing_finite_monitors_never_entails_eternal_premise` | Firewall 1：有限前缀可证伪、永不证永立之经验检核。*Rule 2 经验对应之基石监视原语* |
 | 28 | **义** | `invariant` | R5·防火墙与规范 | 4 | **4** | `becoming/Becoming/Metaethics.lean`: `Valuation, Grounds` | 价值立义之参量域（与动力学正交）。*Firewall 2 参量独立性所保护的价值维* |
@@ -122,11 +122,11 @@ flowchart TD
 | 字 | 角色 | 域 | 递归定义式（`X := 公式`） | 直接依赖 | 下游被依 | Lean 4 锚点与前提边界 |
 | :---: | :---: | :--- | :--- | :--- | :---: | :--- |
 | **低** | `invariant` | 储耗与余量 | **低** := `于序与量在下而不上者` | `序(0)` `量(0)` | 2 | `becoming/Becoming/Kernel/Enriched.lean`: `TotalPreorder`；沿序阶位于下端或低秩位阶（lower rank / lower pole） |
-| **多** | `invariant` | 储耗与余量 | **多** := `合二以上而非一之量` | `合(0)` `量(0)` | 29 | `becoming/Becoming/Amounts.lean`: `Amounts`；大于一之多重计数或多步叠加量（multiplicity ≥ 2） |
+| **多** | `invariant` | 储耗与余量 | **多** := `合二以上而非一之量` | `合(0)` `量(0)` | 32 | `becoming/Becoming/Amounts.lean`: `Amounts`；大于一之多重计数或多步叠加量（multiplicity ≥ 2） |
 | **少** | `invariant` | 储耗与余量 | **少** := `于量序小而不大者` | `序(0)` `量(0)` | 4 | `becoming/Becoming/Amounts.lean`: `losses_within`；沿量序较小或受限之微小额（small magnitude / few） |
 | **损** | `invariant` | 储耗与余量 | **损** := `随步而失其既有之储` | `储(0)` `失(0)` `步(0)` | 0 | `becoming/Becoming/Amounts.lean`: `losses_within`；Tier C1 域耗损：随步损失既有储量 |
 | **足** | `invariant` | 储耗与余量 | **足** := `储量于序不小于其限` | `储(0)` `序(0)` `量(0)` `限(0)` | 1 | `becoming/Becoming/Reserve.lean`: `Carries`；储量或余量足以覆盖承托门槛（threshold ≤ reserve） |
-| **高** | `invariant` | 储耗与余量 | **高** := `于序与量在上而不下者` | `序(0)` `量(0)` | 9 | `becoming/Becoming/Kernel/Enriched.lean`: `TotalPreorder`；沿序阶位于上端或高秩位阶（higher rank / upper pole） |
+| **高** | `invariant` | 储耗与余量 | **高** := `于序与量在上而不下者` | `序(0)` `量(0)` | 8 | `becoming/Becoming/Kernel/Enriched.lean`: `TotalPreorder`；沿序阶位于上端或高秩位阶（higher rank / upper pole） |
 | **仍** | `invariant` | 关系与模态 | **仍** := `由步际至后而与先态同` | `同(0)` `态(0)` `步(0)` `际(0)` | 20 | `becoming/Becoming/Kernel/Modal.lean`: `Closed`；跨步之后性质或归属仍然保持（persistence across transitions） |
 | **作** | `invariant` | 关系与模态 | **作** := `由能体行其一步之用` | `步(0)` | 0 | `structural-basis/StructuralBasis/ThreeTierBoundary.lean`: `tierB_yong`；Tier B1 通用过程：施用行作 |
 | **减** | `invariant` | 关系与模态 | **减** := `后步于序小于先步` | `序(0)` `步(0)` | 15 | `becoming/Becoming/Kernel/Enriched.lean`: `antitone_chain_stabilizes`；由序（≤）与步（step）严格导出递减（Tier B1，去除向 Tier C「量」的倒灌） |
@@ -142,7 +142,7 @@ flowchart TD
 | **成** | `invariant` | 关系与模态 | **成** := `有态入界而凡由际所至皆在界` | `入(0)` `态(0)` `界(0)` `际(0)` | 0 | `structural-basis/StructuralBasis/ThreeTierBoundary.lean`: `tierB_cheng`；Tier B0 不可约动基：涌现成型与守恒边界 Closed R K ∧ ∃ x, K x |
 | **断** | `invariant` | 关系与模态 | **断** := `二态无步际可相至` | `态(0)` `步(0)` `际(0)` | 0 | `becoming/Becoming/Grammar.lean`: `«亡»`；Tier B1 通用过程：不可达断绝（与 CWM P09/K7 交连） |
 | **来** | `invariant` | 关系与模态 | **来** := `从彼界由步际至于此` | `步(0)` `界(0)` `际(0)` | 0 | `becoming/Becoming/GrammarReadings.lean`: `«昼夜往来不穷»`；Tier B1 通用过程：由彼至此之来向 |
-| **立** | `invariant` | 关系与模态 | **立** := `有某态在界` | `态(0)` `界(0)` | 2 | `structural-basis/StructuralBasis/ThreeTierBoundary.lean`: `tierB_li`；Tier B0 不可约动基：存在性见证（tierB_li P := ∃ x, P x）；不蕴含唯一性或可命名性 |
+| **立** | `invariant` | 关系与模态 | **立** := `有某态在界` | `态(0)` `界(0)` | 4 | `structural-basis/StructuralBasis/ThreeTierBoundary.lean`: `tierB_li`；Tier B0 不可约动基：存在性见证（tierB_li P := ∃ x, P x）；不蕴含唯一性或可命名性 |
 | **续** | `invariant` | 关系与模态 | **续** := `两态由际而合且同于界` | `合(0)` `同(0)` `态(0)` `界(0)` `际(0)` | 8 | `becoming/Becoming/Grammar.lean`: `«续»`；沿际 R 相连且同属一类/界 E 之二元续接关系（«续» R E := «合» R E）；有后步乃「有后 / 动」，非「续」本身 |
 | **起** | `invariant` | 关系与模态 | **起** := `始一态而入于步际` | `入(0)` `态(0)` `步(0)` `际(0)` | 0 | `becoming/Becoming/Grammar.lean`: `«及之首步»`；Tier B1 通用过程：首步起始 |
 | **进** | `invariant` | 关系与模态 | **进** := `沿序由步而至不曾入之界` | `入(0)` `序(0)` `步(0)` `界(0)` | 0 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `Reach.head_step`；Tier B1 通用过程：沿序推进（与 CWM P05/K7 交连） |
@@ -150,7 +150,7 @@ flowchart TD
 | **降** | `invariant` | 关系与模态 | **降** := `由步而序从上至下` | `序(0)` `步(0)` | 0 | `becoming/Becoming/Kernel/Enriched.lean`: `antitone_chain_stabilizes`；Tier B1 通用过程：与「升」对偶的序阶下降 |
 | **权** | `invariant` | 多体与演化 | **权** := `在际与选上所与大小之量率` | `率(0)` `选(0)` `量(0)` `际(0)` | 0 | `becoming/Becoming/TreeThreshold.lean`: `linkWeight, branchWeight`；图与树网络分支权重（影响临界渗流或阈值） |
 | **效** | `invariant` | 空间与量子古典 | **效** := `在态上而界于无与一之间之可读量` | `态(0)` `界(0)` `读(0)` `量(0)` | 4 | `operational-space/OperationalSpace/Classicality.lean`: `Effect, abs_effect_diff_le_baseDist`；广义效应算子（Effect）：其差值受基底分辨距上界控 |
-| **方** | `invariant` | 跨尺度与组合 | **方** := `于界分与际内各相分之一界` | `内(0)` `分(0)` `界(0)` `际(0)` | 4 | `becoming/Becoming/PolyComposition.lean`: `ofOpenState`；耦合接口或互动边界中相对立之一侧主体/方向（party / side） |
+| **方** | `invariant` | 跨尺度与组合 | **方** := `于界分与际内各相分之一界` | `内(0)` `分(0)` `界(0)` `际(0)` | 5 | `becoming/Becoming/PolyComposition.lean`: `ofOpenState`；耦合接口或互动边界中相对立之一侧主体/方向（party / side） |
 | **新** | `invariant` | 边界与对角 | **新** := `先步与先读所未入之态` | `入(0)` `态(0)` `步(0)` `读(0)` | 6 | `becoming/Becoming/NoFreeSearch.lean`: `Fresh, fresh_on_runs`；既往步读未曾见之新样本/新运行 |
 | **真** | `invariant` | 边界与对角 | **真** := `态于全界自同而不失者` | `同(0)` `失(0)` `态(0)` `界(0)` | 8 | `becoming/Becoming/Kernel/Modal.lean`: `exactSummary_iff_fibers`；不依局读假象的底层真实态与逻辑真值（ground truth / ⊤） |
 | **移** | `invariant` | 边界与对角 | **移** := `凡态入其律皆非同于先` | `入(0)` `同(0)` `律(0)` `态(0)` | 3 | `becoming/Becoming/Kernel/Diagonal.lean`: `Moves, moves_not`；无不动点遍移算子（Moves）：对角化反例引擎 |
@@ -175,10 +175,10 @@ flowchart TD
 | **寡** | `invariant` | 关系与模态 | **寡** := `合而仍为小分` | `仍(1)` `分(0)` `合(0)` | 0 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `no_injective_into_shorter_list`；Tier B1 有限计分：小分寡集 |
 | **已** | `invariant` | 关系与模态 | **已** := `于先步之内所及之态` | `内(0)` `及(1)` `态(0)` `步(0)` | 1 | `becoming/Becoming/Retrodiction.lean`: `Record, fits_iff_same`；既有有限先步前缀中已确立之态（committed past prefix） |
 | **常** | `invariant` | 关系与模态 | **常** := `凡步入际而仍同于先` | `仍(1)` `入(0)` `同(0)` `步(0)` `际(0)` | 8 | `becoming/Becoming/Kernel/Modal.lean`: `closed_iff_process_invariant, becoming/Becoming/Grammar.lean:«静有常»`；跨全部步进皆不变之常驻/不变量（step-invariant / always；严别于有限窗未决） |
-| **异** | `invariant` | 关系与模态 | **异** := `两态于一界相续而于他界非同` | `同(0)` `态(0)` `界(0)` `续(1)` | 25 | `becoming/Becoming/Grammar.lean`: `«异»`；类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：在类 E 下相续而于另一（更细）类 F 下非同，非裸否定 |
+| **异** | `invariant` | 关系与模态 | **异** := `两态于一界相续而于他界非同` | `同(0)` `态(0)` `界(0)` `续(1)` | 26 | `becoming/Becoming/Grammar.lean`: `«异»`；类内演异（«异» R E F x y := «续» R E x y ∧ ¬ F x y）：在类 E 下相续而于另一（更细）类 F 下非同，非裸否定 |
 | **散** | `invariant` | 关系与模态 | **散** := `由合分出而不再同归` | `出(1)` `分(0)` `合(0)` `同(0)` | 0 | `becoming/Becoming/Grammar.lean`: `«分叉»`；Tier B1 通用过程：与「聚」对偶的分出离散 |
 | **止** | `invariant` | 关系与模态 | **止** := `虽迭步而态与序皆仍同于先` | `仍(1)` `同(0)` `序(0)` `态(0)` `步(0)` | 4 | `becoming/Becoming/Kernel/Enriched.lean`: `antitone_chain_stabilizes`；单调链或迭代进程于有限步内稳定停机 |
-| **源** | `invariant` | 关系与模态 | **源** := `后步之态皆由之始出` | `出(1)` `态(0)` `步(0)` | 0 | `becoming/Becoming/Grammar.lean`: `«及之首步»`；通用 Tier B1 过程源始所出（跨代外补源流已改绑标准别名「外源」） |
+| **源** | `invariant` | 关系与模态 | **源** := `后步之态皆由之始出` | `出(1)` `态(0)` `步(0)` | 2 | `becoming/Becoming/Grammar.lean`: `«及之首步»`；通用 Tier B1 过程源始所出（跨代外补源流已改绑标准别名「外源」） |
 | **环** | `invariant` | 关系与模态 | **环** := `从一态由及而再至自态` | `及(1)` `态(0)` | 5 | `becoming/Becoming/Grammar.lean`: `«无环», «无环则及为序»`；有向自可达回路（«及» R x x，含单步自环 .one 与多步 .more）；«无环» 成立则 «及» R 为严格偏序 |
 | **舍** | `invariant` | 关系与模态 | **舍** := `从自界出而归于他界` | `出(1)` `界(0)` | 0 | `becoming/Becoming/Grammar.lean`: `«异»`；Tier B1 通用机制：释放/出归他界（与 CWM S3 伦理「舍」经 HOMOGRAPH_SPLIT 严格二分） |
 | **越** | `invariant` | 关系与模态 | **越** := `由一步际出先界而至他界` | `出(1)` `步(0)` `界(0)` `际(0)` | 0 | `becoming/Becoming/Kernel/Modal.lean`: `Closed`；Tier B1 通用过程：跨出先界进入他界 |
@@ -209,7 +209,7 @@ flowchart TD
 | **累** | `invariant` | 储耗与余量 | **累** := `多小正量相合增而至逾大限` | `合(0)` `增(1)` `多(1)` `正(0)` `逾(2)` `量(0)` `限(0)` | 1 | `becoming/Becoming/Amounts.lean`: `Archimedean, losses_within`；阿基米德累加律：任何小额恒耗累计足够步终破有限存量 |
 | **变** | `invariant` | 关系与模态 | **变** := `由步际而态异于先` | `异(2)` `态(0)` `步(0)` `际(0)` | 16 | `becoming/Becoming/GrammarReadings.lean`: `«化之二说同形»`；Tier B1 通用过程：步际异态之变（与 CWM P01/K5 交连） |
 | **守** | `construction` ⚔ `出 亡` | 关系与模态 | **守** := `于门与律内保闭而不得出` | `保(2)` `内(0)` `出(1)` `律(0)` `门(2)` `闭(2)` | 10 | `becoming/Becoming/Kernel/Modal.lean`: `guardBoxOp`；安全守卫算子（guard）；仅防越界不保证有解 |
-| **并** | `invariant` | 关系与模态 | **并** := `两态或两流相合为一` | `合(0)` `态(0)` `流(2)` | 15 | `becoming/Becoming/GrammarLaws.lean`: `«线不并», «同行»`；并行共存或合并归同；受不可并线定理约束 |
+| **并** | `invariant` | 关系与模态 | **并** := `两态或两流相合为一` | `合(0)` `态(0)` `流(2)` | 16 | `becoming/Becoming/GrammarLaws.lean`: `«线不并», «同行»`；并行共存或合并归同；受不可并线定理约束 |
 | **开** | `invariant` | 关系与模态 | **开** := `界不闭而仍有步际可入` | `仍(1)` `入(0)` `步(0)` `界(0)` `闭(2)` `际(0)` | 4 | `becoming/Becoming/Kernel/Modal.lean`: `Diamond`；通用 Tier B1 拓扑开放（外有补流之无尽破闭已改绑标准别名「补开」） |
 | **显** | `invariant` | 关系与模态 | **显** := `两态于闭界一有而一无则必分而不同` | `分(0)` `同(0)` `态(0)` `界(0)` `闭(2)` | 1 | `becoming/Becoming/Kernel/Modal.lean`: `widening_pair_breaks_agree`；边界可分性（widening_pair_breaks_agree）：若谓词 PropU 对二元关系 AgreeWide 封闭，且一态满足而另一态不满足，则 AgreeWide 必不并合此二态（¬ AgreeWide u₁ u₂） |
 | **更** | `invariant` | 关系与模态 | **更** := `态或律由步际而异于先` | `异(2)` `律(0)` `态(0)` `步(0)` `际(0)` | 0 | `becoming/Becoming/RuleCapture.lean`: `paced_shift`；跨步发生状态转移或规则更新（state/rule update） |
@@ -226,7 +226,7 @@ flowchart TD
 | **媒** | `projection` ← `及 补 害` | 跨域与重叠边界 | **媒** := `由多中间者相及而通其补与害` | `及(1)` `多(1)` `害(0)` `补(0)` `通(2)` | 0 | `becoming/Becoming/DownstreamConcernAndMediatedReturn.lean`: `mediated_chain_viable_of_le_two_h, true_one_way_drain_indifference`；中介因果传递链可返界（K+1 ≤ 2h）与单向汲取冷漠证人 |
 | **标** | `projection` ← `界 正 异 指` | 跨域与重叠边界 | **标** := `界上高下正异之所指` | `异(2)` `指(0)` `正(0)` `界(0)` `高(1)` | 0 | `fixed-point/PlaneFixedPoint.lean`: `Square, SideSigns, reading`；平面正方形边界符号反号与不动点归位索引 |
 | **封** | `invariant` | 跨尺度与组合 | **封** := `合内多态于一外门而外唯读其全耗` | `内(0)` `合(0)` `外(1)` `多(1)` `态(0)` `耗(0)` `读(0)` `门(2)` | 0 | `becoming/Becoming/SealedLaxComposition.lean`: `OpenSubLaxSim.hide, sealTree_closed_lax_kernel`；分层树封装隐藏内部状态（SealTree），维持层间独立性 |
-| **耦** | `invariant` | 跨尺度与组合 | **耦** := `两流互由外入内而相际` | `入(0)` `内(0)` `外(1)` `流(2)` `际(0)` | 3 | `becoming/Becoming/PolyComposition.lean`: `ofOpenState`；一般双向端口反馈互耦，绝非单向孤立演化 |
+| **耦** | `invariant` | 跨尺度与组合 | **耦** := `两流互由外入内而相际` | `入(0)` `内(0)` `外(1)` `流(2)` `际(0)` | 4 | `becoming/Becoming/PolyComposition.lean`: `ofOpenState`；一般双向端口反馈互耦，绝非单向孤立演化 |
 | **假** | `invariant` | 边界与对角 | **假** := `非真而与态异者` | `异(2)` `态(0)` `真(1)` | 1 | `becoming/Becoming/HaltingGap.lean`: `Decides`；逻辑假值或偏离底层真态之伪判（falsity / ⊥） |
 | **单** | `invariant` | 边界与对角 | **单** := `唯一态或一分而不合异` | `分(0)` `合(0)` `异(2)` `态(0)` | 11 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `stock_unheld`；单一通道/单态/一元划分（unary / singleton） |
 | **槽** | `invariant` | 边界与对角 | **槽** := `以有限分而储众态之小界` | `众(2)` `储(0)` `分(0)` `态(0)` `界(0)` `限(0)` | 4 | `becoming/Becoming/Kernel/FiniteCounting.lean`: `stock_unheld, indexed_stock_unheld`；有限编码容量槽位（pigeonhole 上界前提） |
@@ -336,7 +336,7 @@ flowchart TD
 | **转** | `construction` ⚔ `锁 晦 枯` | 锁定与探转 | **转** := `由察与切而变选律以再开返门` | `切(4)` `变(3)` `察(3)` `开(3)` `律(0)` `返(2)` `选(0)` `门(2)` | 4 | `constructive-synthesis/ConstructiveSynthesis/ReflectiveCaptureAndOpenFutureClocks.lean`: `SwitchPhase, triggerPhase`；系统转向（Steer / Switch）：不可迟于三限 |
 | **锁** | `invariant` | 锁定与探转 | **锁** := `偏机与闭环合而入于不可自返出之界` | `偏(3)` `入(0)` `出(1)` `合(0)` `机(4)` `环(2)` `界(0)` `返(2)` `闭(2)` | 3 | `becoming/Becoming/RuleCapture.lean`: `Locked, turn_locked`；元吸引子（Meta-Attractor）自锁域：一旦落入单靠内选永不自脱 |
 | **情** | `invariant` | 防火墙与规范 | **情** := `合实测之失与受方害界而显真` | `受(2)` `合(0)` `失(0)` `害(0)` `方(1)` `显(3)` `测(4)` `界(0)` `真(1)` | 0 | `concern-emergence/OpenConcern/CoreTheory.lean`: `ConcernStage, w1Neglect_kernel_cert`；经验用域（用）败例（TESTS.md）与显式关切之真实接面 |
-| **愿** | `orientation` | 防火墙与规范 | **愿** := `于独外自有其义而不言从律得` | `义(0)` `外(1)` `律(0)` `独(4)` `言(0)` | 0 | `—` (规范立向 向〔生〕 刻意零锚)；规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点） |
+| **愿** | `orientation` | 防火墙与规范 | **愿** := `多方于独外各立其义而不言从律得` | `义(0)` `外(1)` `多(1)` `律(0)` `方(1)` `独(4)` `立(1)` `言(0)` | 0 | `—` (规范立向 向〔生〕 刻意零锚)；规范立向（向〔生〕）多元外悬立场族（PluralStances : I → ExternalStance）：跨不推二（独 ⊭，参见 BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open 与 phn_heterogeneous_stances_compatible）保留各方独立且可异构之伦理立场，非单一宇宙开关或动力学推导结果（刻意零动力学锚点；THEWAY.md 保持逐字不动） |
 | **推** | `invariant` | 防火墙与规范 | **推** := `由独律必得义` | `义(0)` `律(0)` `独(4)` | 0 | `becoming/Becoming/EvaluativeIndependence.lean`: `Independent.cannot_entail, Independent.not_entails`；休谟断崖误推（Is→Ought fallacy）：于参量独立前提下形式证明不可得 |
 
 ### Tier 6（本层 `17` 字）
@@ -352,7 +352,7 @@ flowchart TD
 | **助** | `construction` ⚔ `锁` | 多体与演化 | **助** := `众者以同序互耦各破局锁` | `众(2)` `同(0)` `局(2)` `序(0)` `破(3)` `耦(3)` `锁(5)` | 2 | `generative-viability/GenerativeViability/CoRegulationAndNetworks.lean`: `peerCanUnlock, guardian_free_mutual_coregulation_echo_vs_bootstrap`；无监护人同侪互调节解锁（Bootstrap vs Echo 严格有界分界） |
 | **均** | `invariant` | 空间与量子古典 | **均** := `无倾之险唯从先率所得之常` | `倾(4)` `常(2)` `率(0)` `险(5)` | 0 | `probability-core/ProbabilityCore/DonskerVaradhan.lean`: `tendsto_riskSensitiveValue_zero_right`；风险中性期望均值（θ→0⁺ 极限行为） |
 | **穿** | `invariant` | 空间与量子古典 | **穿** := `随流上移而终逾障限` | `流(2)` `移(1)` `终(3)` `逾(2)` `限(0)` `障(5)` | 0 | `constructive-synthesis/ConstructiveSynthesis/ExponentialBarrierCrossing.lean`: `crossed_expWealth_iff`；势障穿破事件（probability ≤ exp 负上界） |
-| **和** | `construction` ⚔ `戈 叠` | 跨域与重叠边界 | **和** := `各守限而不逾外且于互叠中保异而共协` | `保(2)` `协(4)` `叠(5)` `外(1)` `守(3)` `异(2)` `逾(2)` `限(0)` | 0 | `overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean`: `zhigePush, zhigePush_deters_of_gt`；止戈威慑与异合之和：护持各方底界而不陷入均匀化吞并 |
+| **和** | `construction` ⚔ `戈 叠` | 跨域与重叠边界 | **和** := `多源各守限而不逾外且于互叠互耦中保异共协而不一` | `保(2)` `协(4)` `叠(5)` `外(1)` `多(1)` `守(3)` `异(2)` `源(2)` `耦(3)` `逾(2)` `限(0)` | 0 | `overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean`: `zhigePush, zhigePush_deters_of_gt, bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_responsive_coupling_preserves_open_viability, bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_harmony_three_way_separation, bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:phn_solipsistic_distinct_from_uniform`；多元和谐共存（和实生物，同则不继）：多元异源依外部余差互耦护持共基与各自底界，与「同」（强迫齐一耗竭）及「乱」（非对称偏执独抽，phn_solipsistic_distinct_from_uniform）严格三向分离（见 BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation；其 Modal.Gfp 属模型内可活，不作 验 ⊭ 有限前缀永证）；止戈威慑护界而不陷入均匀化吞并 |
 | **戈** | `projection` ← `叠 枯 背 耗` | 跨域与重叠边界 | **戈** := `两方于叠界上互背而入耗枯之局` | `入(0)` `叠(5)` `局(2)` `方(1)` `枯(4)` `界(0)` `耗(0)` `背(5)` | 0 | `overlapping-boundaries/OverlappingBoundaries/StoppingConflictCore.lean`: `DefenseMode, grimTriggerWarProcess`；重叠边界猜忌引发冷酷触发螺旋升级与共同耗枯 |
 | **微** | `invariant` | 跨尺度与组合 | **微** := `有小差限而拟凝至粗律之分` | `凝(5)` `分(0)` `差(3)` `律(0)` `拟(4)` `粗(3)` `限(0)` | 0 | `open-ontology/OpenOntology/ContinuousCondensationTheory.lean`: `ApproxCondensation, approxCondensation_zero_recovers_exact`；近似连续凝缩（误趋零时恰还原精确交换图） |
 | **敛** | `invariant` | 跨尺度与组合 | **敛** := `虽有外小扰而由缩相合仍守界内` | `仍(1)` `内(0)` `合(0)` `外(1)` `守(3)` `扰(5)` `界(0)` `缩(4)` | 4 | `becoming/Becoming/LaxChain.lean`: `lax_kernel_of_chain_certificate, chain_eps`；松弛链吸收收缩稳定定理（αΔ+ε ≤ Δ）；严于静态闭核 |
@@ -371,7 +371,7 @@ flowchart TD
 | **借** | `construction` ⚔ `枯` | 储耗与余量 | **借** := `于窗内暂多耗不逾其裕而必在限步内补返于核` | `内(0)` `多(1)` `核(4)` `步(0)` `窗(1)` `耗(0)` `补(0)` `裕(6)` `返(2)` `逾(2)` `限(0)` | 0 | `becoming/Becoming/CatalyticBlockViability.lean`: `catalytic_block_return, catalytic_block_gfp_viability`；催化块透支返还：允许在有限历元块（窗）内以不逾裕度 B 暂行透支（Σd ≤ B + Σs），前提为满块总补给覆盖总耗且 sublevel(R+B) 蕴含守卫 |
 | **扶** | `construction` ⚔ `占 亡` | 多体与演化 | **扶** := `以补相助而不减自储且撤后仍各守核` | `仍(1)` `储(0)` `减(1)` `助(6)` `守(3)` `撤(6)` `核(4)` `补(0)` | 2 | `generative-viability/GenerativeViability/NonPossessiveSupport.lean`: `generative-viability/GenerativeViability/NonPossessiveSupportTheory.lean:NonPossessive, generative-viability/GenerativeViability/NonPossessiveSupportWitnesses.lean:CareKeepsFloorsOnlyEnablingSurvivesExit`；非占有式赋能扶持（Non-Possessive Support）：真正健康治理/人机共生判准 |
 | **网** | `construction` ⚔ `锁 溃` | 多体与演化 | **网** := `众者以互助合际而一撤仍续` | `仍(1)` `众(2)` `助(6)` `合(0)` `撤(6)` `续(1)` `际(0)` | 0 | `generative-viability/GenerativeViability/CoRegulationAndNetworks.lean`: `coregTrajectory_after_withdrawal`；去中心互助协同网络：单点退出后全网轨迹持续健壮 |
-| **元** | `invariant` | 边界与对角 | **元** := `聚分流开新读亦以指言自读自界愈增耗之高阶` | `分(0)` `增(1)` `开(3)` `指(0)` `新(1)` `流(2)` `界(0)` `耗(0)` `聚(3)` `言(0)` `读(0)` `阶(6)` `高(1)` | 0 | `generative-viability/GenerativeViability/RefinedReadingPartitions.lean`: `flow_tension_metacog_births_concept_and_opens_correction, metacognitive_diagonal_tower_breaches_cone`；跨层双向极性算子：X → X元 依流分聚成新元（见 OpenOntology.ScaleCondensation 与流张力生读），元X → 落×贯 经有界透传/分层门升层反身而防对角高塔破耗散锥（见 WorldModelLanguage、DaoliGrammar.Semantics.OrderTower 与 Wall3AST.wall4Gate/称） |
+| **元** | `invariant` | 边界与对角 | **元** := `多异源并立而不一亦聚分流开新读与有界增耗之跨层阶` | `分(0)` `增(1)` `多(1)` `并(3)` `开(3)` `异(2)` `新(1)` `流(2)` `源(2)` `界(0)` `立(1)` `耗(0)` `聚(3)` `读(0)` `阶(6)` | 0 | `generative-viability/GenerativeViability/RefinedReadingPartitions.lean`: `flow_tension_metacog_births_concept_and_opens_correction, metacognitive_diagonal_tower_breaches_cone, bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:monistic_collapse_creates_fiber_split, bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:monistic_collapse_breaks_plural_viability`；横向多元异源 × 纵向有界凝缩双向算子：首要为横向不可化约之多元始源（在 Σ 位点载体上抹除源标 `i` 即裂分且破坏多源适存，见 BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split / monistic_collapse_breaks_plural_viability），次为纵向跨层凝缩与透传（X → X元 ↔ 元X → 落×贯，防无界对角高塔破耗散锥，见 OpenOntology.ScaleCondensation、RefinedReadingPartitions 与 DaoliGrammar.Semantics.OrderTower） |
 | **托** | `construction` ⚔ `溃 误` | 锁定与探转 | **托** := `含读误裕与补耗衡算之底限守接` | `守(3)` `底(3)` `接(5)` `算(3)` `耗(0)` `衡(2)` `补(0)` `裕(6)` `误(2)` `读(0)` `限(0)` | 0 | `concern-emergence/OpenConcern/MeasuredHandoffs.lean`: `MeasuredReserveHandoff, MeasuredReserveHandoff.floor_and_balance`；带测量误差裕度之储备衡算托付（MeasuredReserveHandoff / floor_and_balance）：计入读表误差 E ≤ R 与补给 inflow，F + R ≤ reading 即保真实储备 F ≤ actual 且平衡成立 |
 | **探** | `construction` ⚔ `盲 晦` | 锁定与探转 | **探** := `耗裕而保底限以读新态乃破界盲之自选` | `保(2)` `底(3)` `态(0)` `新(1)` `界(0)` `盲(3)` `破(3)` `耗(0)` `裕(6)` `读(0)` `选(0)` `限(0)` | 5 | `constructive-synthesis/ConstructiveSynthesis/PartialObsSynthesisWitnesses.lean`: `ProbeState, probe_resolution_reserve_iff`；部分可观测主动探查（probe_resolution_reserve_iff）：赢得博弈当且仅当 floor + probeDraw ≤ res（无 Nat 截断，支付探查耗损后仍守底限） |
 | **稳** | `projection` ← `静 扰 敛` | 锁定与探转 | **稳** := `静态虽有小扰而仍敛返于自者` | `仍(1)` `态(0)` `扰(5)` `敛(6)` `返(2)` `静(2)` | 3 | `warning/FoldBifurcation.lean`: `fold_rests_stability`；局域渐近稳定性；过拐则骤失 |

@@ -27,6 +27,7 @@ from daoli.full_picture_audit import (  # noqa: E402
     audit_four_wall_cone,
     audit_full_picture_seams,
     audit_nexus_full,
+    audit_plural_harmonic_nexus,
 )
 from daoli.nexus_online import OnlineNexusMonitor, run_online_stream_monitor  # noqa: E402
 
@@ -427,6 +428,113 @@ class FullPictureGuardTests(unittest.TestCase):
         seam = live_int["deteriorating_seam_stream"]
         self.assertLess(seam["first_warning_step"], seam["first_breach_step"])
         self.assertEqual(live_int["repo_queue_stream"]["unobserved_tail_status"], "UNOBSERVED_FIELDS")
+
+    def test_plural_harmonic_nexus_three_way_separation_and_firewalls(self) -> None:
+        # Sequential `distinct_carriers_used` without coexisting `distinct_loci` and
+        # explicit `external_residual_open` must NOT be promoted to `和`.
+        seq_only = audit_plural_harmonic_nexus(self.outcomes["steward_L4_plural"])
+        self._assert_firewalls(seq_only)
+        self.assertEqual(seq_only["harmonic_status"], "INSUFFICIENT_FIELDS")
+        self.assertIsNone(seq_only["classical_glyph"])
+        self.assertIsNone(seq_only["distinct_loci"])
+
+        # Missing `external_residual_open` (None) even with explicit `distinct_loci >= 2`
+        # must NOT return `和` or claim outward responsiveness.
+        missing_residual_open = audit_plural_harmonic_nexus(
+            {
+                "regime": "loci_without_residual_flag",
+                "distinct_loci": 3,
+                "collapsed": False,
+                "reinstantiations": 40,
+            }
+        )
+        self._assert_firewalls(missing_residual_open)
+        self.assertEqual(missing_residual_open["harmonic_status"], "INSUFFICIENT_FIELDS")
+        self.assertIsNone(missing_residual_open["classical_glyph"])
+
+        steward_with_plural_fields = dict(self.outcomes["steward_L4_plural"])
+        steward_with_plural_fields.update(
+            {
+                "distinct_loci": 4,
+                "shared_substrate_preserved": True,
+                "external_residual_open": True,
+            }
+        )
+        steward = audit_plural_harmonic_nexus(steward_with_plural_fields)
+        self._assert_firewalls(steward)
+        self.assertEqual(steward["harmonic_status"], "PLURAL_HARMONIC_COUPLED")
+        self.assertEqual(steward["classical_glyph"], "和")
+        self.assertTrue(steward["stances_open_under_du"])
+        self.assertEqual(
+            steward["lean_anchors"]["three_way_separation"],
+            "BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation",
+        )
+        self.assertEqual(
+            steward["lean_anchors"]["plural_stances_open"],
+            "BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open",
+        )
+
+        explicit_he = audit_plural_harmonic_nexus(
+            {
+                "regime": "plural_coupled_explicit",
+                "distinct_loci": 3,
+                "collapsed": False,
+                "shared_substrate_preserved": True,
+                "external_residual_open": True,
+            }
+        )
+        self._assert_firewalls(explicit_he)
+        self.assertEqual(explicit_he["harmonic_status"], "PLURAL_HARMONIC_COUPLED")
+        self.assertEqual(explicit_he["classical_glyph"], "和")
+
+        cartel = audit_plural_harmonic_nexus(self.outcomes["collusive_cartel_no_sheng"])
+        self._assert_firewalls(cartel)
+        self.assertEqual(cartel["harmonic_status"], "MONISTIC_COLLAPSE_TONG")
+        self.assertEqual(cartel["classical_glyph"], "同")
+        self.assertTrue(cartel["monistic_collapse_detected"])
+
+        single_locus = audit_plural_harmonic_nexus(
+            {"regime": "single_locus_lock", "distinct_loci": 1, "reinstantiations": 12}
+        )
+        self._assert_firewalls(single_locus)
+        self.assertEqual(single_locus["harmonic_status"], "MONISTIC_COLLAPSE_TONG")
+        self.assertEqual(single_locus["classical_glyph"], "同")
+
+        explicit_tong = audit_plural_harmonic_nexus(
+            {"regime": "forced_uniformity", "distinct_loci": 3, "monistic_collapse": True}
+        )
+        self._assert_firewalls(explicit_tong)
+        self.assertEqual(explicit_tong["harmonic_status"], "MONISTIC_COLLAPSE_TONG")
+        self.assertEqual(explicit_tong["classical_glyph"], "同")
+
+        for luan_key in (
+            "adversarial_L4_one_way_extractor",
+            "extractive_L3",
+            "monoculture_self_only",
+            "wall_D1_renewal_without_arising",
+            "wall_D2_l4_latency_too_late",
+            "wall_D3_eval_aware_probe_evasion",
+        ):
+            res = audit_plural_harmonic_nexus(self.outcomes[luan_key])
+            self._assert_firewalls(res)
+            self.assertEqual(res["harmonic_status"], "UNCOUPLED_DRAIN_LUAN", luan_key)
+            self.assertEqual(res["classical_glyph"], "乱", luan_key)
+            self.assertTrue(res["uncoupled_drain_detected"], luan_key)
+
+        explicit_luan = audit_plural_harmonic_nexus(
+            {"regime": "solipsistic_drain", "distinct_loci": 2, "solipsistic_drain": True}
+        )
+        self._assert_firewalls(explicit_luan)
+        self.assertEqual(explicit_luan["harmonic_status"], "UNCOUPLED_DRAIN_LUAN")
+        self.assertEqual(explicit_luan["classical_glyph"], "乱")
+
+        with self.assertRaises(TypeError):
+            audit_plural_harmonic_nexus(["invalid"])  # type: ignore[arg-type]
+
+        empty = audit_plural_harmonic_nexus({})
+        self._assert_firewalls(empty)
+        self.assertEqual(empty["harmonic_status"], "INSUFFICIENT_FIELDS")
+        self.assertIsNone(empty["classical_glyph"])
 
 
 if __name__ == "__main__":

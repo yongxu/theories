@@ -1023,16 +1023,18 @@
     {
       "char": "元",
       "tag": "边界与对角",
-      "def_expr": "聚分流开新读亦以指言自读自界愈增耗之高阶",
+      "def_expr": "多异源并立而不一亦聚分流开新读与有界增耗之跨层阶",
       "module": "generative-viability/GenerativeViability/RefinedReadingPartitions.lean",
       "anchors": [
         "flow_tension_metacog_births_concept_and_opens_correction",
-        "metacognitive_diagonal_tower_breaches_cone"
+        "metacognitive_diagonal_tower_breaches_cone",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:monistic_collapse_creates_fiber_split",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:monistic_collapse_breaks_plural_viability"
       ],
-      "premise_note": "跨层双向极性算子：X → X元 依流分聚成新元（见 OpenOntology.ScaleCondensation 与流张力生读），元X → 落×贯 经有界透传/分层门升层反身而防对角高塔破耗散锥（见 WorldModelLanguage、DaoliGrammar.Semantics.OrderTower 与 Wall3AST.wall4Gate/称）",
+      "premise_note": "横向多元异源 × 纵向有界凝缩双向算子：首要为横向不可化约之多元始源（在 Σ 位点载体上抹除源标 `i` 即裂分且破坏多源适存，见 BipolarOpenTower.PluralNexus.monistic_collapse_creates_fiber_split / monistic_collapse_breaks_plural_viability），次为纵向跨层凝缩与透传（X → X元 ↔ 元X → 落×贯，防无界对角高塔破耗散锥，见 OpenOntology.ScaleCondensation、RefinedReadingPartitions 与 DaoliGrammar.Semantics.OrderTower）",
       "role": "invariant",
       "semantic_status": "verified_against_lean",
-      "semantic_audit_note": "RefinedReadingPartitions.lean:244-290 flow_tension_metacog_births_concept_and_opens_correction (post-step reserve divergence triggers splitBy, witnesses OpensAlong on closedLoopProcess, and certifies Viability.Kernel within headroom) & RefinedReadingPartitions.lean:46-85 metacognitive_diagonal_tower_breaches_cone (unbounded Diagonal.unfolding_open cover pays >= n * stepMetaDraw and breaches every finite R_max, while interior c1_coarse_viable_fine_sandwich stays viable). Cross-layer polarity X -> X元 / 元X -> 落×贯 links to OpenOntology.ScaleCondensation, DaoliGrammar.Semantics.OrderTower (L131), Wall3AST.wall4Gate / K_6c (Metatheory.lean:541), and WorldModelLanguage."
+      "semantic_audit_note": "RefinedReadingPartitions.lean:244-290 flow_tension_metacog_births_concept_and_opens_correction & :46-85 metacognitive_diagonal_tower_breaches_cone; plus BipolarOpenTower/PluralHarmonicNexus.lean (BipolarOpenTower.PluralNexus): monistic_collapse_creates_fiber_split (over PluralSigmaState Σ-of-loci carrier) & monistic_collapse_breaks_plural_viability. Primary horizontal plurality (多元) × bounded vertical cross-layer condensation X -> X元 <-> 元X -> 落×贯 links to OpenOntology.ScaleCondensation, DaoliGrammar.Semantics.OrderTower (L131), Wall3AST.wall4Gate / K_6c (Metatheory.lean:541), and WorldModelLanguage."
     },
     {
       "char": "逾",
@@ -2651,13 +2653,13 @@
     {
       "char": "愿",
       "tag": "防火墙与规范",
-      "def_expr": "于独外自有其义而不言从律得",
+      "def_expr": "多方于独外各立其义而不言从律得",
       "module": "Normative / THEWAY.md",
       "anchors": [],
-      "premise_note": "规范立向（向〔生〕）自主规范承诺：明白宣布自身之伦理立场（刻意零动力学锚点）",
+      "premise_note": "规范立向（向〔生〕）多元外悬立场族（PluralStances : I → ExternalStance）：跨不推二（独 ⊭，参见 BipolarOpenTower.PluralNexus.plural_nexus_leaves_each_stance_open 与 phn_heterogeneous_stances_compatible）保留各方独立且可异构之伦理立场，非单一宇宙开关或动力学推导结果（刻意零动力学锚点；THEWAY.md 保持逐字不动）",
       "role": "orientation",
       "semantic_status": "normative_zero_anchor",
-      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): intentional zero dynamics Lean anchors."
+      "semantic_audit_note": "Firewall 2 (EvaluativeIndependence / ∅_dyn): plural non-derived heterogeneous external orientations (BipolarOpenTower.PluralNexus.PluralStances : I → ExternalStance, plural_nexus_leaves_each_stance_open, phn_heterogeneous_stances_compatible) across 独 ⊭; intentional zero dynamics Lean anchors."
     },
     {
       "char": "异",
@@ -3425,13 +3427,16 @@
     {
       "char": "和",
       "tag": "跨域与重叠边界",
-      "def_expr": "各守限而不逾外且于互叠中保异而共协",
+      "def_expr": "多源各守限而不逾外且于互叠互耦中保异共协而不一",
       "module": "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean",
       "anchors": [
         "zhigePush",
-        "zhigePush_deters_of_gt"
+        "zhigePush_deters_of_gt",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_responsive_coupling_preserves_open_viability",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_harmony_three_way_separation",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:phn_solipsistic_distinct_from_uniform"
       ],
-      "premise_note": "止戈威慑与异合之和：护持各方底界而不陷入均匀化吞并",
+      "premise_note": "多元和谐共存（和实生物，同则不继）：多元异源依外部余差互耦护持共基与各自底界，与「同」（强迫齐一耗竭）及「乱」（非对称偏执独抽，phn_solipsistic_distinct_from_uniform）严格三向分离（见 BipolarOpenTower.PluralNexus.plural_harmony_three_way_separation；其 Modal.Gfp 属模型内可活，不作 验 ⊭ 有限前缀永证）；止戈威慑护界而不陷入均匀化吞并",
       "role": "construction",
       "counters": [
         "戈",
@@ -8380,16 +8385,19 @@
       ],
       "relation": "相合",
       "proof_status": "PROVED_REPO",
-      "def_expr": "各守限而不逾外且于互叠中保异而共协",
+      "def_expr": "多源各守限而不逾外且于互叠互耦中保异共协而不一",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
         "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush",
-        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt"
+        "overlapping-boundaries/OverlappingBoundaries/StoppingConflictDynamics.lean:zhigePush_deters_of_gt",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_responsive_coupling_preserves_open_viability",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_harmony_three_way_separation",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:phn_solipsistic_distinct_from_uniform"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "礼乐中和之美感与社会融洽氛围。"
+      "residue": "《国语·郑语》“和实生物，同则不继”与礼乐中和之美感及社会融洽氛围：动力学核锚定多元异源互耦保续（和 vs 同 vs 乱，模型内 Modal.Gfp，守 验 ⊭ phn_finite_prefix_cannot_certify_open_viability），超越审美与伦理感发之部分及“神是否必然呈现为和”之哲学桥接（标为 argued / unmapped_yet，非 PROVED_REPO）留为残余。"
     },
     {
       "char": "谐",
@@ -11828,17 +11836,20 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "于局内分层耦动而能反观盲分并转策之能",
+      "def_expr": "依有限元而向他元与外界余差开以察盲分并及时转策之耦动",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
         "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean:l4_iff_l2_and_a2",
         "structural-recurrence/StructuralRecurrence/VitalitySpectrum.lean:l3_blind_vs_l4_separates_witness",
-        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:stratified_poset_non_total_and_no_terminal_stage"
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:stratified_poset_non_total_and_no_terminal_stage",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_responsive_coupling_preserves_open_viability",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:plural_responsive_coupling_beats_residual_blind",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:harmonic_coexistence_refutes_one_way_drain"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "灵魂不朽、鬼神灵异或超自然感通（相分），此仅定域为有限局部系统在分层耦应中能识别盲分并及时转策的动力能力（八字网络 灵↔神 之左极，且本身仍不推向生立向）。"
+      "residue": "灵魂不朽、鬼神灵异或超自然感通（相分），此仅定域为扎根有限「元」、横向向其他「元」并读取基质供需与外界余差（S.replenish - S.extResidual，phnHarmonicDraw）的有限活应能力：Lean 已证其维持模型内 Modal.Gfp 存续并胜过固定基质盲策略（substrate-blind，由 activeNeed + extResidual 共同决定，见 plural_responsive_coupling_preserves_open_viability 与 plural_responsive_coupling_beats_residual_blind），守 验 ⊭（phn_finite_prefix_cannot_certify_open_viability）且不推向〔生〕立向；而“仅随时间变化的外部残差本身即使残差响应成为严格必需”当前标为 unmapped_yet。"
     },
     {
       "char": "神",
@@ -11854,18 +11865,22 @@
       ],
       "relation": "定域",
       "proof_status": "PROVED_REPO",
-      "def_expr": "无方无体且跨层自协而永非有限局观所能测尽之开展",
+      "def_expr": "无方无体非定层而永非任一局观或同读所尽之开展",
       "mech_expr": "",
       "eth_expr": "",
       "lean_anchors": [
         "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:local_family_never_exhausts_unfolding",
         "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:no_complete_internal_readout_of_nontrivial_domain",
         "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:cross_diagonal_no_exhaustive_certification_or_readout",
-        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:dynamical_nexus_with_unfolding_not_entails_towardLife"
+        "structural-recurrence/StructuralRecurrence/FullPictureBridge.lean:dynamical_nexus_with_unfolding_not_entails_towardLife",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:ambient_unfolding_transcends_every_locus",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:ambient_unfolding_reindexing_invariant",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:no_locus_quotient_exhausts_unfolding",
+        "bipolar-open-tower/BipolarOpenTower/PluralHarmonicNexus.lean:no_monistic_apex_exhausts_unfolding"
       ],
       "mechanism_hooks": [],
       "homograph_note": "",
-      "residue": "严禁解释为外部人格神、造物主宰或崇拜对象，亦不作 Lean 标识符；此纯取《周易·系辞》‘神无方而易无体’‘阴阳不测之谓神’之动力学义，定域为跨层自协而永非任何有限局观所能测尽的开放开展（八字网络 灵↔神 之右极；规范立向 愿 / 向〔生〕 独立悬于八字之外，不从神推导出）。"
+      "residue": "严禁解释为外部人格神、造物主宰或崇拜对象，亦不作 Lean 伦理权威或标识符；此纯取《周易·系辞》‘神无方而易无体’‘阴阳不测之谓神’之动力学义。在形式构造上，AmbientUnfolding 的展开族 family 本身不带任何局处索引 I（跨多源重标不变属构造定义）；Lean 严格证明部分在于：没有任何局处的有限阶段（ambient_unfolding_transcends_every_locus）、也没有任何把展开所区分的索引合并的商映射（no_locus_quotient_exhausts_unfolding / no_monistic_apex_exhausts_unfolding）能穷尽该展开——而非以定理形式证明‘神不占层’或非平凡‘重标不变性’。【诚实未形式化边界】“神跨多元位点表现为无执宰之‘和’”系哲学诠释与论证桥接，当前标记为 argued / unmapped_yet（非 PROVED_REPO，Lean 中 AmbientUnfolding 与 RegenerativeSubstrate 并列而不互相蕴涵）；规范多元立向 愿 / 向〔生〕 跨 独 ⊭ 独立悬置，绝不从神推导出。"
     }
   ],
   "native_kernel_bindings": [

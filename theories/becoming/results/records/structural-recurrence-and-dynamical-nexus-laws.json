@@ -132,10 +132,10 @@
     "en": "Verified under Lean v4.30.0-rc2 in structural-recurrence-verification.json (status: passed, zero axioms, 10/10 tamper controls passed): 7 Init-only modules, 147 authored theorems."
   },
   "correspondence": {
-    "en": "Provides the zero-axiom kernel foundation for the 4-pair eight-character Common Ground bridge (物↔子 · 动↔生 · 位↔命 · 灵↔神), external 愿 (向〔生〕), five evaluative pairs, the two-wall to BipolarOpenTower four-wall cone specialization, and daoli.full_picture_audit / daoli.nexus_online runtime diagnostics."
+    "en": "Provides the zero-axiom kernel foundation for the embodied 3-pair Common Ground bridge (物↔子 · 动↔生 · 位↔命), five evaluative pairs, the two-wall to BipolarOpenTower four-wall cone specialization, and daoli.full_picture_audit / daoli.nexus_online runtime diagnostics. PHN1 (2026-12-08) retired the Dec 7 4x2 fourth-row pairing of 灵 and 神: plural-harmonic triad (元 · 灵 · 神) and plural external 愿 (PluralStances) now live in bipolar-open-tower-four-layer-and-four-wall-cone (BipolarOpenTower.PluralNexus)."
   },
   "next_delta": {
-    "en": "L2/Mathlib real-valued quantitative margins and risk-sensitive recurrence live in StructuralRecurrenceDynamics and BipolarOpenTowerContinuous; online human-AI interactive loop validation remains open."
+    "en": "L2/Mathlib real-valued quantitative margins and risk-sensitive recurrence live in StructuralRecurrenceDynamics and BipolarOpenTowerContinuous; plural harmonic coexistence and layer-free ambient unfolding live in BipolarOpenTower.PluralNexus (PHN1); online human-AI interactive loop validation remains open."
   },
   "canonical_source": "experiments/integrated-correction/general-framework/generative-basis/lean/structural-recurrence/StructuralRecurrence.lean",
   "aliases": [
@@ -302,6 +302,9 @@
     },
     {
       "en": "2026-12-07 (Row NX5): Connected StructuralRecurrence two-wall feasibility directly into BipolarOpenTower.FourWallEnvelope as its exact zero-lag / zero-pooled slice (6 zero-axiom bridge theorems, 147 total authored theorems) and wired four-wall online monitor/intervene CLI loops. AI-written."
+    },
+    {
+      "en": "2026-12-08 (Row PHN1): Updated correspondence note for historical traceability: retired the Dec 7 4x2 fourth-row pairing of 灵 and 神 in favor of 3 embodied bipolar pairs (物↔子 · 动↔生 · 位↔命) x plural-harmonic triad (元 · 灵 · 神) x plural external 愿 in BipolarOpenTower.PluralNexus (Lean proofs in StructuralRecurrence untouched). AI-written."
     }
   ]
 }
