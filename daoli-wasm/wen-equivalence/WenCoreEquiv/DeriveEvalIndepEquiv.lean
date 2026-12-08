@@ -38,7 +38,7 @@ theorem iff_to_dand {A B : Prop} (h : A ↔ B) : DAnd (A → B) (B → A) :=
   DAnd.conj h.mp h.mpr
 
 theorem dor_iff_or (A B : Prop) : DOr A B ↔ A ∨ B :=
-  ⟨fun h => @DOr.rec.{0} A B (fun _ => A ∨ B) Or.inl Or.inr h,
+  ⟨fun h => @DOr.rec A B (fun _ => A ∨ B) Or.inl Or.inr h,
    fun h => match h with | Or.inl a => DOr.inl a | Or.inr b => DOr.inr b⟩
 
 theorem dnot_iff_not (A : Prop) : (A → DFalse) ↔ ¬ A :=
@@ -182,7 +182,8 @@ theorem localValid_assignToWen (c : Becoming.EvaluativeIndependence.TriangleCont
   rw [ctx_rt2] at h
   have hAssign : ∀ v, assignToLean (assignToWen f) v = f v := by
     intro v
-    exact boolOfDb_dbOfBool _
+    dsimp [assignToLean, assignToWen]
+    rw [triVar_rt2, boolOfDb_dbOfBool]
   constructor
   · intro hv
     refine h.mp ?_
@@ -208,13 +209,13 @@ theorem surviveStep_bridge (b : DaoliKernelExport.WorldBranch) (a : DBool) (d : 
       Becoming.EvaluativeIndependence.surviveStep (branchToLean b) (boolOfDb a) (natOfDn d) := by
   cases b <;> cases a <;> rfl
 
-def twoWorldToLean (s : DaoliKernelExport.TwoWorldState) :
+noncomputable def twoWorldToLean (s : DaoliKernelExport.TwoWorldState) :
     Becoming.EvaluativeIndependence.TwoWorldState :=
   ⟨natOfDn (DaoliKernelExport.TwoWorldState.upstream s),
    natOfDn (DaoliKernelExport.TwoWorldState.downstream s),
    branchToLean (DaoliKernelExport.TwoWorldState.branch s)⟩
 
-def sysToLean {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
+noncomputable def sysToLean {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
     (sys : DaoliKernelExport.CoupledValueSystem.{u, v, w, x} S V Obs Act) :
     Becoming.EvaluativeIndependence.CoupledValueSystem S V Obs Act where
   obs := DaoliKernelExport.CoupledValueSystem.obs S V Obs Act sys
@@ -222,7 +223,7 @@ def sysToLean {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
   update := DaoliKernelExport.CoupledValueSystem.update S V Obs Act sys
   step := DaoliKernelExport.CoupledValueSystem.step S V Obs Act sys
 
-def leanToSys {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
+noncomputable def leanToSys {S : Type u} {V : Type v} {Obs : Type w} {Act : Type x}
     (sys : Becoming.EvaluativeIndependence.CoupledValueSystem S V Obs Act) :
     DaoliKernelExport.CoupledValueSystem.{u, v, w, x} S V Obs Act :=
   DaoliKernelExport.CoupledValueSystem.mk sys.obs sys.policy sys.update sys.step
@@ -320,6 +321,7 @@ theorem twoWorldOrbit_toLean {V : Type v}
       congrArg Becoming.EvaluativeIndependence.TwoWorldState.downstream ih1
     have hBr : branchToLean (DaoliKernelExport.TwoWorldState.branch sW) = sL.branch :=
       congrArg Becoming.EvaluativeIndependence.TwoWorldState.branch ih1
+    have hV : vW = vL := ih2
     constructor
     · change Becoming.EvaluativeIndependence.TwoWorldState.mk
         (natOfDn (DaoliKernelExport.TwoWorldState.upstream sW) + 1)
@@ -331,9 +333,9 @@ theorem twoWorldOrbit_toLean {V : Type v}
           (sL.upstream + 1)
           (Becoming.EvaluativeIndependence.surviveStep sL.branch (pol sL.upstream vL) sL.downstream)
           sL.branch
-      rw [surviveStep_bridge, boolOfDb_dbOfBool, hUp, hDn, hBr, ih2]
+      rw [surviveStep_bridge, boolOfDb_dbOfBool, hUp, hDn, hBr, hV]
     · change upd vW (natOfDn (DaoliKernelExport.TwoWorldState.upstream sW)) = upd vL sL.upstream
-      rw [hUp, ih2]
+      rw [hUp, hV]
 
 theorem twoWorldOrbit_toWen {V : Type v}
     (pol : DNat → V → DBool) (upd : V → DNat → V)
@@ -372,6 +374,7 @@ theorem twoWorldOrbit_toWen {V : Type v}
     have hDUp : dnOfNat (natOfDn (DaoliKernelExport.TwoWorldState.upstream sW)) =
         dnOfNat sL.upstream := congrArg dnOfNat hUp
     rw [dnOfNat_natOfDn] at hDUp
+    have hV : vW = vL := ih2
     constructor
     · change Becoming.EvaluativeIndependence.TwoWorldState.mk
         (natOfDn (DaoliKernelExport.TwoWorldState.upstream sW) + 1)
@@ -384,9 +387,9 @@ theorem twoWorldOrbit_toWen {V : Type v}
           (Becoming.EvaluativeIndependence.surviveStep sL.branch
             (boolOfDb (pol (dnOfNat sL.upstream) vL)) sL.downstream)
           sL.branch
-      rw [surviveStep_bridge, hUp, hDn, hBr, hDUp, ih2]
+      rw [surviveStep_bridge, hUp, hDn, hBr, hDUp, hV]
     · change upd vW (DaoliKernelExport.TwoWorldState.upstream sW) = upd vL (dnOfNat sL.upstream)
-      rw [hDUp, ih2]
+      rw [hDUp, hV]
 
 theorem reachesAlong_iff {F : Type v} (rel : F → F → Prop) (a b : F) :
     DaoliKernelExport.ReachesAlong.{v} F rel a b ↔
@@ -397,8 +400,8 @@ theorem reachesAlong_iff {F : Type v} (rel : F → F → Prop) (a b : F) :
      (fun _ _ _ hr ih => Becoming.EvaluativeIndependence.ReachesAlong.step ih hr) b h,
    fun h => by
      induction h with
-     | refl => exact DaoliKernelExport.ReachesAlong.refl a
-     | @step y z _ hr ih => exact DaoliKernelExport.ReachesAlong.step a y z ih hr⟩
+     | refl => exact DaoliKernelExport.ReachesAlong.refl
+     | @step y z _ hr ih => exact DaoliKernelExport.ReachesAlong.step y z ih hr⟩
 
 theorem scopeLe_iff {Pos : Type u} {F : Type v}
     (s1 : Pos → DNat → F → Prop) (s2 : Pos → DNat → F → Prop) :
@@ -410,6 +413,7 @@ theorem scopeLe_iff {Pos : Type u} {F : Type v}
     exact h p (dnOfNat n) f hs
   · intro h p dn f hs
     have h' := h p (natOfDn dn) f
+    dsimp at h'
     rw [dnOfNat_natOfDn] at h'
     exact h' hs
 
@@ -427,8 +431,8 @@ theorem scopeLt_iff {Pos : Type u} {F : Type v}
     rcases (dexists_iff_exists _).mp hex3 with ⟨f, hpair⟩
     have ⟨h2, hnot1⟩ := (dand_iff_and _ _).mp hpair
     refine ⟨p, natOfDn dn, f, ?_, fun h1 => (dnot_iff_not _).mp hnot1 ?_⟩
-    · rw [dnOfNat_natOfDn]; exact h2
-    · rw [dnOfNat_natOfDn] at h1; exact h1
+    · dsimp; rw [dnOfNat_natOfDn]; exact h2
+    · dsimp at h1; rw [dnOfNat_natOfDn] at h1; exact h1
   · intro ⟨hle, p, n, f, h2, hnot1⟩
     refine (dand_iff_and _ _).mpr ⟨(scopeLe_iff s1 s2).mpr hle, ?_⟩
     exact DaoliKernelExport.Exists.mk p (DaoliKernelExport.Exists.mk (dnOfNat n)
@@ -461,40 +465,45 @@ theorem ladderRel_iff (a b : DaoliKernelExport.LadderFormation) :
     | exact ⟨rfl, rfl⟩
     | exact DAnd.conj DEq.refl DEq.refl
     | (have ⟨h1, h2⟩ := (dand_iff_and _ _).mp h
+       have e1 := (deq_iff_eq _ _).mp h1
+       have e2 := (deq_iff_eq _ _).mp h2
        first
-       | (have e := (deq_iff_eq _ _).mp h1; cases e)
-       | (have e := (deq_iff_eq _ _).mp h2; cases e))
+       | exact False.elim (DaoliKernelExport.LadderFormation.noConfusion e1)
+       | exact False.elim (DaoliKernelExport.LadderFormation.noConfusion e2))
     | (rcases h with ⟨h1, h2⟩
-       first | cases h1 | cases h2)
+       dsimp [ladderToLean] at h1 h2
+       first
+       | exact False.elim (Becoming.EvaluativeIndependence.LadderFormation.noConfusion h1)
+       | exact False.elim (Becoming.EvaluativeIndependence.LadderFormation.noConfusion h2))
 
 theorem ladderReaches_actor_iff (f : DaoliKernelExport.LadderFormation) :
     DaoliKernelExport.ReachesAlong.{0} DaoliKernelExport.LadderFormation
       DaoliKernelExport.ladderRel DaoliKernelExport.LadderFormation.actor f ↔
     Becoming.EvaluativeIndependence.ReachesAlong
-      Becoming.EvaluativeIndependence.ladderRel .actor (ladderToLean f) := by
+      Becoming.EvaluativeIndependence.ladderRel Becoming.EvaluativeIndependence.LadderFormation.actor (ladderToLean f) := by
   constructor
   · intro h
     refine @DaoliKernelExport.ReachesAlong.rec.{0} DaoliKernelExport.LadderFormation
       DaoliKernelExport.ladderRel DaoliKernelExport.LadderFormation.actor
       (fun y _ => Becoming.EvaluativeIndependence.ReachesAlong
-        Becoming.EvaluativeIndependence.ladderRel .actor (ladderToLean y))
-      (Becoming.EvaluativeIndependence.ReachesAlong.refl .actor)
+        Becoming.EvaluativeIndependence.ladderRel Becoming.EvaluativeIndependence.LadderFormation.actor (ladderToLean y))
+      (Becoming.EvaluativeIndependence.ReachesAlong.refl _)
       (fun _ _ _ hr ih => Becoming.EvaluativeIndependence.ReachesAlong.step ih ((ladderRel_iff _ _).mp hr))
       f h
   · intro h
     have h' : ∀ g, Becoming.EvaluativeIndependence.ReachesAlong
-        Becoming.EvaluativeIndependence.ladderRel .actor g →
+        Becoming.EvaluativeIndependence.ladderRel Becoming.EvaluativeIndependence.LadderFormation.actor g →
         DaoliKernelExport.ReachesAlong.{0} DaoliKernelExport.LadderFormation
           DaoliKernelExport.ladderRel DaoliKernelExport.LadderFormation.actor (leanToLadder g) := by
       intro g hg
       induction hg with
-      | refl => exact DaoliKernelExport.ReachesAlong.refl _
+      | refl => exact DaoliKernelExport.ReachesAlong.refl
       | @step y z _ hr ih =>
         have hr' : DaoliKernelExport.ladderRel (leanToLadder y) (leanToLadder z) := by
           refine (ladderRel_iff _ _).mpr ?_
           rw [ladder_rt2, ladder_rt2]
           exact hr
-        exact DaoliKernelExport.ReachesAlong.step _ _ _ ih hr'
+        exact DaoliKernelExport.ReachesAlong.step _ _ ih hr'
     have res := h' (ladderToLean f) h
     rw [ladder_rt1] at res
     exact res
@@ -886,7 +895,7 @@ theorem witness_necessary_countermodel_equiv :
     have ⟨h1, h23⟩ := (dand_iff_and _ _).mp h
     have ⟨h2, h3⟩ := (dand_iff_and _ _).mp h23
     refine ⟨fun () _ _ hf => hf,
-            fun () v hf => (congrArg boolOfDb ((deq_iff_eq _ _).mp (h2 DUnit.unit (dbOfBool v) (False.elim hf)))),
+            fun () _ hf => False.elim hf,
             fun hall => (dnot_iff_not _).mp h3 (fun v => (deq_iff_eq _ _).mpr (by
               calc v = dbOfBool (boolOfDb v) := (dbOfBool_boolOfDb _).symm
                    _ = dbOfBool true := congrArg dbOfBool (hall (boolOfDb v))))⟩
@@ -950,12 +959,12 @@ theorem rivalPredicate_iff_lacks_equiv :
   · intro h I P
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h I P)
     exact ⟨fun hr => (exLacksIff I P).mp (h1 ((rpIff I P).mpr hr)),
-           fun hl => (rpIff I P).mp (h2 ((exLacksIff I P).mpr hl))⟩
+           fun hex => (rpIff I P).mp (h2 ((exLacksIff I P).mpr hex))⟩
   · intro h I P
     have ⟨h1, h2⟩ := h I P
     exact (dand_iff_and _ _).mpr
       ⟨fun hr => (exLacksIff I P).mpr (h1 ((rpIff I P).mp hr)),
-       fun hl => (rpIff I P).mpr (h2 ((exLacksIff I P).mp hl))⟩
+       fun hex => (rpIff I P).mpr (h2 ((exLacksIff I P).mp hex))⟩
 
 -- 16. not_rivalPredicate_iff
 def not_rivalPredicate_iff_wen_stmt : Prop :=
@@ -988,16 +997,19 @@ theorem not_rivalPredicate_iff_equiv :
       exact DaoliKernelExport.Exists.mk R
         ((dand_iff_and _ _).mpr ⟨fun j => iff_to_dand (hEq j),
           DaoliKernelExport.Exists.mk i ((dnot_iff_not _).mpr hni)⟩)
+  have dnnIff : ∀ A : Prop, ((A → DFalse) → DFalse) ↔ ¬ ¬ A :=
+    fun A => ⟨fun h nna => DFalse.rec (fun _ => False) (h fun a => False.elim (nna a)),
+              fun h fna => False.elim (h fun a => DFalse.rec (fun _ => False) (fna a))⟩
   constructor
   · intro h I P
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h I P)
-    exact ⟨fun hnr i => (dnot_iff_not _).mp (h1 (fun hr => (dnot_iff_not _).mpr hnr ((rpIff I P).mp hr)) i),
-           fun hnn hr => (dnot_iff_not _).mp (h2 (fun i => (dnot_iff_not _).mpr (hnn i))) ((rpIff I P).mpr hr)⟩
+    exact ⟨fun hnr i => (dnnIff (P i)).mp (h1 (fun hr => (dnot_iff_not _).mpr hnr ((rpIff I P).mp hr)) i),
+           fun hnn hr => (dnot_iff_not _).mp (h2 (fun i => (dnnIff (P i)).mpr (hnn i))) ((rpIff I P).mpr hr)⟩
   · intro h I P
     have ⟨h1, h2⟩ := h I P
     exact (dand_iff_and _ _).mpr
-      ⟨fun hnr i => (dnot_iff_not _).mpr (h1 (fun hr => (dnot_iff_not _).mp hnr ((rpIff I P).mpr hr)) i),
-       fun hnn hr => h2 (fun i => (dnot_iff_not _).mp (hnn i)) ((rpIff I P).mp hr)⟩
+      ⟨fun hnr i => (dnnIff (P i)).mpr (h1 (fun hr => (dnot_iff_not _).mp hnr ((rpIff I P).mpr hr)) i),
+       fun hnn hr => (dnot_iff_not _).mpr (h2 (fun i => (dnnIff (P i)).mp (hnn i))) ((rpIff I P).mp hr)⟩
 
 -- 17. excludes_rivals_universal_iff
 def excludes_rivals_universal_iff_wen_stmt : Prop :=
@@ -1032,19 +1044,23 @@ theorem excludes_rivals_universal_iff_equiv :
       exact DaoliKernelExport.Exists.mk R
         ((dand_iff_and _ _).mpr ⟨fun j => iff_to_dand (hEq j),
           DaoliKernelExport.Exists.mk i ((dnot_iff_not _).mpr hni)⟩)
+  have dnnIff : ∀ A : Prop, ((A → DFalse) → DFalse) ↔ ¬ ¬ A :=
+    fun A => ⟨fun h nna => DFalse.rec (fun _ => False) (h fun a => False.elim (nna a)),
+              fun h fna => False.elim (h fun a => DFalse.rec (fun _ => False) (fna a))⟩
   constructor
   · intro h I Q
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h I Q)
-    exact ⟨fun ha P hQ i => (dnot_iff_not _).mp
+    exact ⟨fun ha P hQ i => (dnnIff (P i)).mp
              (h1 (fun P' hQ' hr => (dnot_iff_not _).mpr (ha P' hQ') ((rpIff I P').mp hr)) P hQ i),
            fun hb P hQ hr => (dnot_iff_not _).mp
-             (h2 (fun P' hQ' i => (dnot_iff_not _).mpr (hb P' hQ' i)) P hQ) ((rpIff I P).mpr hr)⟩
+             (h2 (fun P' hQ' i => (dnnIff (P' i)).mpr (hb P' hQ' i)) P hQ) ((rpIff I P).mpr hr)⟩
   · intro h I Q
     have ⟨h1, h2⟩ := h I Q
     exact (dand_iff_and _ _).mpr
-      ⟨fun ha P hQ i => (dnot_iff_not _).mpr
+      ⟨fun ha P hQ i => (dnnIff (P i)).mpr
          (h1 (fun P' hQ' hr => (dnot_iff_not _).mp (ha P' hQ') ((rpIff I P').mpr hr)) P hQ i),
-       fun hb P hQ hr => h2 (fun P' hQ' i => (dnot_iff_not _).mp (hb P' hQ' i)) P hQ ((rpIff I P).mp hr)⟩
+       fun hb P hQ hr => (dnot_iff_not _).mpr
+         (h2 (fun P' hQ' i => (dnnIff (P' i)).mp (hb P' hQ' i)) P hQ) ((rpIff I P).mp hr)⟩
 
 -- 18. all_iff_not_rivalPredicate_of_decidable
 def all_iff_not_rivalPredicate_of_decidable_wen_stmt : Prop :=
@@ -1093,7 +1109,7 @@ theorem all_iff_not_rivalPredicate_of_decidable_equiv :
            fun hnr => h2 fun hr => (dnot_iff_not _).mpr hnr ((rpIff I P).mp hr)⟩
   · intro h I P dec
     have dec' : ∀ i, P i ∨ ¬ P i := fun i =>
-      @DOr.rec.{0} (P i) (P i → DFalse) (fun _ => P i ∨ ¬ P i)
+      @DOr.rec (P i) (P i → DFalse) (fun _ => P i ∨ ¬ P i)
         Or.inl (fun hnp => Or.inr ((dnot_iff_not _).mp hnp)) (dec i)
     have ⟨h1, h2⟩ := h I P dec'
     exact (dand_iff_and _ _).mpr
@@ -1137,20 +1153,23 @@ theorem not_rivalPredicate_implies_all_iff_dne_equiv :
       exact DaoliKernelExport.Exists.mk R
         ((dand_iff_and _ _).mpr ⟨fun j => iff_to_dand (hEq j),
           DaoliKernelExport.Exists.mk i ((dnot_iff_not _).mpr hni)⟩)
+  have dnnIff : ∀ A : Prop, ((A → DFalse) → DFalse) ↔ ¬ ¬ A :=
+    fun A => ⟨fun h nna => DFalse.rec (fun _ => False) (h fun a => False.elim (nna a)),
+              fun h fna => False.elim (h fun a => DFalse.rec (fun _ => False) (fna a))⟩
   constructor
   · intro h I i0
     have ⟨h1, h2⟩ := (dand_iff_and _ _).mp (h I i0)
     exact ⟨fun closes q nnq => h1 (fun P hnr => closes P (fun hr => (dnot_iff_not _).mp hnr ((rpIff I P).mpr hr)))
-             q (fun hnq => (dnot_iff_not _).mpr nnq fun hq => (dnot_iff_not _).mp hnq hq),
-           fun dne P hnr => h2 (fun q nnq => dne q ((dnot_iff_not _).mp nnq)) P
-             (fun hr => (dnot_iff_not _).mpr hnr ((rpIff I P).mp hr))⟩
+             q ((dnnIff q).mpr nnq),
+           fun dne P hnr => h2 (fun q nnq => dne q ((dnnIff q).mp nnq)) P
+             ((dnot_iff_not _).mpr fun hr => hnr ((rpIff I P).mp hr))⟩
   · intro h I i0
     have ⟨h1, h2⟩ := h I i0
     exact (dand_iff_and _ _).mpr
       ⟨fun closes q nnq => h1 (fun P hnr => closes P (fun hr => (dnot_iff_not _).mpr hnr ((rpIff I P).mp hr)))
-         q (fun hnq => (dnot_iff_not _).mp nnq fun hq => (dnot_iff_not _).mpr hnq hq),
-       fun dne P hnr => h2 (fun q nnq => dne q ((dnot_iff_not _).mpr nnq)) P
-         (fun hr => (dnot_iff_not _).mp hnr ((rpIff I P).mpr hr))⟩
+         q ((dnnIff q).mp nnq),
+       fun dne P hnr => h2 (fun q nnq => dne q ((dnnIff q).mpr nnq)) P
+         (fun hr' => (dnot_iff_not _).mp hnr ((rpIff I P).mpr hr'))⟩
 
 -- ============================================================================
 -- 4. Section 2C — Specker Contextual Triangle (6/6)
@@ -1349,8 +1368,15 @@ theorem specker_contextual_valuations_not_entails_equiv :
     have e1 := congrArg boolOfDb ((deq_iff_eq _ _).mp hfst)
     have e2 := congrArg boolOfDb ((deq_iff_eq _ _).mp hsnd)
     dsimp [famToLean, assignToLean]
-    rw [← contextVars_fst_bridge (leanToCtx c), ← contextVars_snd_bridge (leanToCtx c),
-        ctx_rt2, triVar_rt1, triVar_rt1] at e1 e2 ⊢
+    have hcf : (Becoming.EvaluativeIndependence.contextVars c).1 =
+        triVarToLean (DaoliKernelExport.Prod.fst _ _ (DaoliKernelExport.contextVars (leanToCtx c))) :=
+      (congrArg (fun x => (Becoming.EvaluativeIndependence.contextVars x).1) (ctx_rt2 c).symm).trans
+        (contextVars_fst_bridge (leanToCtx c)).symm
+    have hcs : (Becoming.EvaluativeIndependence.contextVars c).2 =
+        triVarToLean (DaoliKernelExport.Prod.snd _ _ (DaoliKernelExport.contextVars (leanToCtx c))) :=
+      (congrArg (fun x => (Becoming.EvaluativeIndependence.contextVars x).2) (ctx_rt2 c).symm).trans
+        (contextVars_snd_bridge (leanToCtx c)).symm
+    rw [hcf, hcs, triVar_rt1, triVar_rt1]
     exact ⟨e1, e2⟩
   have globToWen : ∀ fam, Becoming.EvaluativeIndependence.GlobalRealization fam →
       DaoliKernelExport.GlobalRealization (famToWen fam) := by
@@ -1360,7 +1386,7 @@ theorem specker_contextual_valuations_not_entails_equiv :
     have e1 := congrArg dbOfBool hfst
     have e2 := congrArg dbOfBool hsnd
     dsimp [famToWen, assignToWen]
-    rw [← contextVars_fst_bridge c, ← contextVars_snd_bridge c] at e1 e2
+    rw [contextVars_fst_bridge c, contextVars_snd_bridge c]
     exact (dand_iff_and _ _).mpr ⟨(deq_iff_eq _ _).mpr e1, (deq_iff_eq _ _).mpr e2⟩
   constructor
   · intro h D law d holds
@@ -1412,13 +1438,13 @@ def context_indexed_not_entails_becoming_stmt : Prop :=
         law d' → ∀ c t f, csig c t f)
 
 theorem context_indexed_not_entails_wen_witness :
-    context_indexed_not_entails_wen_stmt.{w, v} :=
-  @DaoliKernelExport.context_indexed_not_entails.{w, v}
+    context_indexed_not_entails_wen_stmt.{v, w} :=
+  fun D F law d holds f0 => @DaoliKernelExport.context_indexed_not_entails.{w, v} D F law d holds f0
 theorem context_indexed_not_entails_becoming_witness :
-    context_indexed_not_entails_becoming_stmt.{w, v} :=
-  fun _ _ _ _ holds f0 => @Becoming.EvaluativeIndependence.context_indexed_not_entails.{w, v} _ _ _ _ holds f0
+    context_indexed_not_entails_becoming_stmt.{v, w} :=
+  fun _ _ _ _ holds f0 => Becoming.EvaluativeIndependence.context_indexed_not_entails holds f0
 theorem context_indexed_not_entails_equiv :
-    context_indexed_not_entails_wen_stmt.{w, v} ↔ context_indexed_not_entails_becoming_stmt.{w, v} := by
+    context_indexed_not_entails_wen_stmt.{v, w} ↔ context_indexed_not_entails_becoming_stmt.{v, w} := by
   constructor
   · intro h D F law d holds f0 entails
     refine DFalse.rec (fun _ => False) (h D F law d holds f0 fun d' csig hd' c t f => ?_)
@@ -1619,7 +1645,16 @@ theorem coupled_obs_only_cannot_save_both_worlds_equiv :
       have hU' := congrArg natOfDn ((deq_iff_eq _ _).mp hU)
       have hV' := (deq_iff_eq _ _).mp hV
       have hAct' := congrArg boolOfDb ((deq_iff_eq _ _).mp hAct)
-      change boolOfDb (dbOfBool (pol (natOfDn _) _)) = boolOfDb (dbOfBool (pol (natOfDn _) _)) at hAct'
+      change boolOfDb (dbOfBool (pol (natOfDn (DaoliKernelExport.TwoWorldState.upstream
+        (DaoliKernelExport.Prod.fst _ _ (DaoliKernelExport.coupledOrbit _ V DNat DBool
+          (DaoliKernelExport.twoWorldSystem V (fun dn v => dbOfBool (pol (natOfDn dn) v))
+            (fun v dn => upd v (natOfDn dn)))
+          (DaoliKernelExport.TwoWorldState.mk DNat.zero (DNat.succ DNat.zero) DaoliKernelExport.WorldBranch.worldA) v0 (dnOfNat t))))) _)) =
+        boolOfDb (dbOfBool (pol (natOfDn (DaoliKernelExport.TwoWorldState.upstream
+        (DaoliKernelExport.Prod.fst _ _ (DaoliKernelExport.coupledOrbit _ V DNat DBool
+          (DaoliKernelExport.twoWorldSystem V (fun dn v => dbOfBool (pol (natOfDn dn) v))
+            (fun v dn => upd v (natOfDn dn)))
+          (DaoliKernelExport.TwoWorldState.mk DNat.zero (DNat.succ DNat.zero) DaoliKernelExport.WorldBranch.worldB) v0 (dnOfNat t))))) _)) at hAct'
       rw [boolOfDb_dbOfBool, boolOfDb_dbOfBool] at hAct'
       rw [hUpA, hUpB] at hU' hAct'
       rw [eA2, eB2] at hV' hAct'
@@ -1706,8 +1741,16 @@ theorem coupled_obs_only_cannot_save_both_worlds_equiv :
         have hDUpA := congrArg dnOfNat hUpA
         have hDUpB := congrArg dnOfNat hUpB
         rw [dnOfNat_natOfDn] at hDUpA hDUpB
-        change boolOfDb (pol (dnOfNat _) _) = boolOfDb (pol (dnOfNat _) _) at hAct
+        change boolOfDb (pol (dnOfNat (Becoming.EvaluativeIndependence.TwoWorldState.upstream _)) _) =
+          boolOfDb (pol (dnOfNat (Becoming.EvaluativeIndependence.TwoWorldState.upstream _)) _) at hAct
         have e := congrArg dbOfBool hAct
+        have h2A : twoWorldToLean (DaoliKernelExport.TwoWorldState.mk DNat.zero (DNat.succ DNat.zero) DaoliKernelExport.WorldBranch.worldA) =
+            ⟨0, 1, Becoming.EvaluativeIndependence.WorldBranch.worldA⟩ := rfl
+        have h2B : twoWorldToLean (DaoliKernelExport.TwoWorldState.mk DNat.zero (DNat.succ DNat.zero) DaoliKernelExport.WorldBranch.worldB) =
+            ⟨0, 1, Becoming.EvaluativeIndependence.WorldBranch.worldB⟩ := rfl
+        dsimp [polL, updL] at e hDUpA hDUpB eA2 eB2
+        rw [h2A] at hDUpA eA2
+        rw [h2B] at hDUpB eB2
         rw [dbOfBool_boolOfDb, dbOfBool_boolOfDb, ← hDUpA, ← hDUpB, ← eA2, ← eB2] at e
         exact e
       exact (dand_iff_and _ _).mpr
@@ -1748,8 +1791,8 @@ theorem rung0_le_rung1_becoming_witness : rung0_le_rung1_becoming_stmt.{u, v} :=
 theorem rung0_le_rung1_equiv :
     rung0_le_rung1_wen_stmt.{u, v} ↔ rung0_le_rung1_becoming_stmt.{u, v} := by
   constructor
-  · intro h Pos F center p t f hf
-    exact False.elim (DFalse.rec (fun _ => False) (h Pos F center p (dnOfNat t) f (False.elim hf)))
+  · intro _ _ _ _ _ _ _ hf
+    exact False.elim hf
   · intro h Pos F center p t f hf
     exact DFalse.rec (fun _ => DEq.{v + 1} F f (center p)) hf
 
@@ -1838,6 +1881,7 @@ theorem rung2_le_rung4_equiv :
     cases (dor_iff_or _ _).mp raw with
     | inl hr' => exact Or.inl ((reachesAlong_iff rel (center p) f).mp hr')
     | inr ha =>
+      dsimp at ha
       rw [natOfDn_dnOfNat] at ha
       exact Or.inr ha
   · intro h Pos F rel center affected p t f hr
@@ -1846,6 +1890,7 @@ theorem rung2_le_rung4_equiv :
     cases raw with
     | inl hr' => exact DOr.inl ((reachesAlong_iff rel (center p) f).mpr hr')
     | inr ha =>
+      dsimp at ha
       rw [dnOfNat_natOfDn] at ha
       exact DOr.inr ha
 
@@ -1876,14 +1921,14 @@ theorem rung4_le_rung5_equiv :
         (fun p' dn f' => affected p' (natOfDn dn) f') p (dnOfNat t) f :=
       match hf with
       | Or.inl hr => DOr.inl ((reachesAlong_iff rel (center p) f).mpr hr)
-      | Or.inr ha => DOr.inr (by rw [natOfDn_dnOfNat]; exact ha)
+      | Or.inr ha => DOr.inr (by dsimp; rw [natOfDn_dnOfNat]; exact ha)
     exact (dtrue_iff_true).mp (h Pos F rel center (fun p' dn f' => affected p' (natOfDn dn) f') p (dnOfNat t) f hf')
   · intro h Pos F rel center affected p t f hf
     have hf' : Becoming.EvaluativeIndependence.rungAffected rel center
         (fun p' n f' => affected p' (dnOfNat n) f') p (natOfDn t) f :=
       match (dor_iff_or _ _).mp hf with
       | Or.inl hr => Or.inl ((reachesAlong_iff rel (center p) f).mp hr)
-      | Or.inr ha => Or.inr (by rw [dnOfNat_natOfDn]; exact ha)
+      | Or.inr ha => Or.inr (by dsimp; rw [dnOfNat_natOfDn]; exact ha)
     exact (dtrue_iff_true).mpr (h Pos F rel center (fun p' n f' => affected p' (dnOfNat n) f') p (natOfDn t) f hf')
 
 -- 33. rung3_le_rung5
@@ -1964,11 +2009,11 @@ theorem affected_strictly_weaker_yet_counts_every_dependent_equiv :
     · intro h
       cases (dor_iff_or _ _).mp h with
       | inl hr => exact Or.inl ((reachesAlong_iff rel (center p) f).mp hr)
-      | inr ha => rw [natOfDn_dnOfNat] at ha; exact Or.inr ha
+      | inr ha => dsimp at ha; rw [natOfDn_dnOfNat] at ha; exact Or.inr ha
     · intro h
       cases h with
       | inl hr => exact DOr.inl ((reachesAlong_iff rel (center p) f).mpr hr)
-      | inr ha => exact DOr.inr (by rw [natOfDn_dnOfNat]; exact ha)
+      | inr ha => exact DOr.inr (by dsimp; rw [natOfDn_dnOfNat]; exact ha)
   have affWenIff : ∀ (Pos : Type u) (F : Type v) (rel : F → F → Prop) (center : Pos → F)
       (affected : Pos → DNat → F → Prop) p t f,
       Becoming.EvaluativeIndependence.rungAffected rel center
@@ -1979,11 +2024,11 @@ theorem affected_strictly_weaker_yet_counts_every_dependent_equiv :
     · intro h
       cases h with
       | inl hr => exact DOr.inl ((reachesAlong_iff rel (center p) f).mpr hr)
-      | inr ha => rw [dnOfNat_natOfDn] at ha; exact DOr.inr ha
+      | inr ha => dsimp at ha; rw [dnOfNat_natOfDn] at ha; exact DOr.inr ha
     · intro h
       cases (dor_iff_or _ _).mp h with
       | inl hr => exact Or.inl ((reachesAlong_iff rel (center p) f).mp hr)
-      | inr ha => exact Or.inr (by rw [dnOfNat_natOfDn]; exact ha)
+      | inr ha => exact Or.inr (by dsimp; rw [dnOfNat_natOfDn]; exact ha)
   constructor
   · intro h Pos F rel center affected ⟨p0, t0, f0, hnr0, hna0⟩
     have hB : DaoliKernelExport.Exists.{u + 1} Pos (fun p =>
@@ -2213,7 +2258,7 @@ theorem scope_ladder_strict_separations_equiv :
       | inr ha => exact DOr.inr (affIff.mpr ha)
   have r5_iff : ∀ p t f,
       DaoliKernelExport.rungUnrestricted.{0, 0} DUnit DaoliKernelExport.LadderFormation DUnit.unit (dnOfNat t) f ↔
-      Becoming.EvaluativeIndependence.rungUnrestricted p t (ladderToLean f) := by
+      Becoming.EvaluativeIndependence.rungUnrestricted (Pos := Unit) p t (ladderToLean f) := by
     intro _ _ _
     exact dtrue_iff_true
   have leBridge : ∀ (sw : DUnit → DNat → DaoliKernelExport.LadderFormation → Prop)

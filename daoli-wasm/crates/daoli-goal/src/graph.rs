@@ -407,7 +407,8 @@ pub fn encode_goal_graph_with_guitu(
             for d in &ex.decls {
                 let key = decl_key(d);
                 if seen.insert(key) {
-                    dec.env.add_decl(d.clone(), &mut dec.budget)?;
+                    let mut kb = KernelBudget::default();
+                    dec.env.add_decl(d.clone(), &mut kb)?;
                     dec.decls.push(d.clone());
                 } else if let Some(prev) = dec.decls.iter().find(|p| decl_key(p) == key) {
                     if prev != d {

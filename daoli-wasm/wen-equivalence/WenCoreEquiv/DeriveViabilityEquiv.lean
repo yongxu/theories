@@ -111,25 +111,28 @@ theorem length_listToLean {A : Type u} :
 
 theorem mem_leanToList_iff {A : Type u} (x : A) :
     ∀ xs : _root_.List A, Mem.{u} A x (leanToList xs) ↔ x ∈ xs
-  | [] => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | [] => Iff.intro (fun h => by cases h) (fun h => by cases h)
   | hd :: tl =>
-    ⟨fun h => match h with
-      | Mem.head _ => .head _
-      | Mem.tail _ _ h' => .tail _ ((mem_leanToList_iff x tl).mp h'),
-     fun h => match h with
-      | .head _ => Mem.head _
-      | .tail _ h' => Mem.tail _ _ ((mem_leanToList_iff x tl).mpr h')⟩
+    Iff.intro
+      (fun h => match h with
+        | @Mem.head _ _ _ => .head _
+        | @Mem.tail _ _ _ _ h' => .tail _ ((mem_leanToList_iff x tl).mp h'))
+      (fun h => match h with
+        | .head _ => @Mem.head.{u} A x (leanToList tl)
+        | .tail _ h' => @Mem.tail.{u} A x hd (leanToList tl) ((mem_leanToList_iff x tl).mpr h'))
 
 theorem mem_listToLean_iff {A : Type u} (x : A) :
     ∀ xs : DaoliKernelExport.List.{u} A, Mem.{u} A x xs ↔ x ∈ listToLean xs
-  | DaoliKernelExport.List.nil => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | DaoliKernelExport.List.nil =>
+    Iff.intro (fun h => by cases h) (fun h => by cases h)
   | DaoliKernelExport.List.cons hd tl =>
-    ⟨fun h => match h with
-      | Mem.head _ => .head _
-      | Mem.tail _ _ h' => .tail _ ((mem_listToLean_iff x tl).mp h'),
-     fun h => match h with
-      | .head _ => Mem.head _
-      | .tail _ h' => Mem.tail _ _ ((mem_listToLean_iff x tl).mpr h')⟩
+    Iff.intro
+      (fun h => match h with
+        | @Mem.head _ _ _ => .head _
+        | @Mem.tail _ _ _ _ h' => .tail _ ((mem_listToLean_iff x tl).mp h'))
+      (fun h => match h with
+        | .head _ => @Mem.head.{u} A x tl
+        | .tail _ h' => @Mem.tail.{u} A x hd tl ((mem_listToLean_iff x tl).mpr h'))
 
 noncomputable def procToLean {S : Type u} {A : Type v}
     (P : DaoliKernelExport.Process.{u, v} S A) : Generative.Process S A :=
@@ -155,7 +158,7 @@ theorem trace_ofLean {S : Type u} {A : Type v} (P : Generative.Process S A)
   | cons hSt _ ih => exact DaoliKernelExport.Trace.cons _ _ _ _ _ hSt ih
 
 theorem reach_iff {S : Type u} {A : Type v} (P : Generative.Process S A) (s t : S) :
-    Reach.{u, v} S A (leanToProc P) s t ↔ Generative.Reach P s t :=
+    Reach.{u, v} S A (leanToProc P) s t ↔ Becoming.Reach P s t :=
   ⟨fun h => let ⟨as, has⟩ := (dexists_iff_exists _).mp h; ⟨listToLean as, trace_toLean P has⟩,
    fun ⟨as, has⟩ => DaoliKernelExport.Exists.mk (leanToList as) (trace_ofLean P has)⟩
 
@@ -201,7 +204,7 @@ theorem cert_iff {S : Type u} {A : Type v} (P : Generative.Process S A) (guard K
 theorem iter_guardBox_dn_iff {S : Type u} {A : Type v} (P : Generative.Process S A)
     (guard : S → Prop) : ∀ (n : Nat) (s : S),
     iter.{u} S (guardBoxOp.{u} S (StepRel.{u, v} S A (leanToProc P)) guard) guard (dnOfNat n) s ↔
-      Becoming.Iteration.iter (Becoming.Viability.regionStep (Becoming.Viability.Steps P) guard) guard n s
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard n s
   | 0, _ => Iff.rfl
   | n + 1, s => by
     constructor
@@ -217,7 +220,7 @@ theorem iter_guardBox_dn_iff {S : Type u} {A : Type v} (P : Generative.Process S
 theorem iter_guardBox_nat_iff {S : Type u} {A : Type v} (P : Generative.Process S A)
     (guard : S → Prop) (n : DNat) (s : S) :
     iter.{u} S (guardBoxOp.{u} S (StepRel.{u, v} S A (leanToProc P)) guard) guard n s ↔
-      Becoming.Iteration.iter (Becoming.Viability.regionStep (Becoming.Viability.Steps P) guard) guard (natOfDn n) s := by
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard (natOfDn n) s := by
   have h := iter_guardBox_dn_iff P guard (natOfDn n) s
   rw [dnat_roundtrip] at h
   exact h
@@ -258,7 +261,7 @@ theorem leaves_trace_ofLean {s₀ t₀ : Bool} {as : _root_.List _root_.Unit}
 
 theorem leaves_reach_iff (t : DBool) :
     Reach.{0, 0} DBool DaoliKernelExport.Unit leavesProc DBool.btrue t ↔
-      Generative.Reach Becoming.Viability.Leaves.process true (boolToLean t) :=
+      Becoming.Reach Becoming.Viability.Leaves.process true (boolToLean t) :=
   ⟨fun h => let ⟨as, has⟩ := (dexists_iff_exists _).mp h; ⟨listMapToLean unitToLean as, leaves_trace_toLean has⟩,
    fun ⟨as, has⟩ => DaoliKernelExport.Exists.mk (listMapOfLean unitOfLean as) (leaves_trace_ofLean has rfl rfl)⟩
 
@@ -348,13 +351,13 @@ theorem inv_iff_closed_wen_witness : inv_iff_closed_wen_stmt.{u, v} :=
   @DaoliKernelExport.inv_iff_closed.{u, v}
 
 theorem inv_iff_closed_becoming_witness : inv_iff_closed_becoming_stmt.{u, v} :=
-  fun {_ _} P K => Becoming.Viability.inv_iff_closed P K
+  fun {_ _} P K => (Becoming.Kernel.Modal.closed_iff_process_invariant (P := P) (I := K)).symm
 
 theorem inv_iff_closed_equiv : inv_iff_closed_wen_stmt.{u, v} ↔ inv_iff_closed_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P K =>
     let hRaw := (dand_iff_and _ _).mp (hWen S A (leanToProc P) K)
     ⟨fun hi => (closed_iff P K).mp (hRaw.1 hi), fun hc => hRaw.2 ((closed_iff P K).mpr hc)⟩,
-   fun hBec S A P K =>
+   fun hBec _ _ P K =>
     let hRaw := hBec (procToLean P) K
     (dand_iff_and _ _).mpr ⟨fun hi => (closed_iff (procToLean P) K).mpr (hRaw.mp hi),
       fun hc => hRaw.mpr ((closed_iff (procToLean P) K).mp hc)⟩⟩
@@ -400,7 +403,7 @@ def kernel_iff_iter_becoming_stmt : Prop :=
   ∀ {S : Type u} {A : Type v} {P : Generative.Process S A} {guard : S → Prop}
     {all : _root_.List S}, (∀ x, guard x → x ∈ all) → ∀ {s},
     Becoming.Viability.Kernel P guard s ↔
-      Becoming.Iteration.iter (Becoming.Viability.regionStep (Becoming.Viability.Steps P) guard) guard all.length s
+      Becoming.Iteration.iter (Becoming.regionStep (Becoming.Steps P) guard) guard all.length s
 
 theorem kernel_iff_iter_wen_witness : kernel_iff_iter_wen_stmt.{u, v} :=
   @DaoliKernelExport.kernel_iff_iter.{u, v}
@@ -450,7 +453,7 @@ theorem Certificate_kernel_equiv :
     Certificate_kernel_wen_stmt.{u, v} ↔ Certificate_kernel_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard K hCert s hs =>
     (kernel_iff P guard s).mp (hWen S A (leanToProc P) guard K ((cert_iff P guard K).mpr hCert) s hs),
-   fun hBec S A P guard K hCert s hs =>
+   fun hBec _ _ P guard K hCert s hs =>
     (kernel_iff (procToLean P) guard s).mpr (hBec ((cert_iff (procToLean P) guard K).mp hCert) hs)⟩
 
 -- (5) kernel_certificate
@@ -471,10 +474,10 @@ theorem kernel_certificate_becoming_witness : kernel_certificate_becoming_stmt.{
 theorem kernel_certificate_equiv :
     kernel_certificate_wen_stmt.{u, v} ↔ kernel_certificate_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard =>
-    let hRaw := (dand_iff_and _ _).mp ((cert_iff P guard (DaoliKernelExport.Kernel.{u, v} S A (leanToProc P) guard)).mp
-      (hWen S A (leanToProc P) guard))
-    ⟨fun s hs => hRaw.1 s ((kernel_iff P guard s).mpr hs),
-     fun s a t hSt hs => (kernel_iff P guard t).mp (hRaw.2 s a t hSt ((kernel_iff P guard s).mpr hs))⟩,
+    let hRaw := (cert_iff P guard (DaoliKernelExport.Kernel.{u, v} S A (leanToProc P) guard)).mp
+      (hWen S A (leanToProc P) guard)
+    ⟨fun s hs => hRaw.within s ((kernel_iff P guard s).mpr hs),
+     fun s a t hSt hs => (kernel_iff P guard t).mp (hRaw.closed s a t hSt ((kernel_iff P guard s).mpr hs))⟩,
    fun hBec S A P guard =>
     let hRaw := hBec (procToLean P) guard
     (cert_iff (procToLean P) guard (DaoliKernelExport.Kernel.{u, v} S A P guard)).mpr
@@ -535,7 +538,7 @@ theorem kernel_largest_wen_witness : kernel_largest_wen_stmt.{u, v} :=
   @DaoliKernelExport.kernel_largest.{u, v}
 
 theorem kernel_largest_becoming_witness : kernel_largest_becoming_stmt.{u, v} :=
-  fun {_ _} P guard => Becoming.Viability.kernel_largest P guard
+  fun {_ _} P guard => @Becoming.Viability.kernel_largest _ _ P guard
 
 theorem kernel_largest_equiv : kernel_largest_wen_stmt.{u, v} ↔ kernel_largest_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard =>
@@ -544,7 +547,7 @@ theorem kernel_largest_equiv : kernel_largest_wen_stmt.{u, v} ↔ kernel_largest
     ⟨⟨fun s hs => hC.1 s ((kernel_iff P guard s).mpr hs),
       fun s a t hSt hs => (kernel_iff P guard t).mp (hC.2 s a t hSt ((kernel_iff P guard s).mpr hs))⟩,
      fun K hCert s hs => (kernel_iff P guard s).mp (hRaw.2 K ((cert_iff P guard K).mpr hCert) s hs)⟩,
-   fun hBec S A P guard =>
+   fun hBec _ _ P guard =>
     let hRaw := hBec (procToLean P) guard
     (dand_iff_and _ _).mpr
       ⟨(dand_iff_and _ _).mpr
@@ -609,7 +612,7 @@ theorem Kernel_mono_becoming_witness : Kernel_mono_becoming_stmt.{u, v} :=
 theorem Kernel_mono_equiv : Kernel_mono_wen_stmt.{u, v} ↔ Kernel_mono_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard guard' hW s hK =>
     (kernel_iff P guard' s).mp (hWen S A (leanToProc P) guard guard' hW s ((kernel_iff P guard s).mpr hK)),
-   fun hBec S A P guard guard' hW s hK =>
+   fun hBec _ _ P guard guard' hW s hK =>
     (kernel_iff (procToLean P) guard' s).mpr (hBec hW ((kernel_iff (procToLean P) guard s).mp hK))⟩
 
 -- (10) within_not_kernel
@@ -689,13 +692,13 @@ theorem certificate_disturbed_iff_equiv :
 
 -- (12) ScaleTube_toViabilityInvariant
 def ScaleTube_toViabilityInvariant_wen_stmt : Prop :=
-  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (S : Type v) (d : S → S → V) (qr : ∀ x, DEq.{u + 1} V (d x x) z0)
-    (qt : ∀ x y z, le0 (d x z) (ad (d x y) (d y z)))
-    (st rf : S → S) (gn : V → V) (ep rd : V),
+  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V),
+    (∀ a, le0 a a) → (∀ a b c, le0 a b → le0 b c → le0 a c) →
+    (∀ a, DEq.{u + 1} V (ad z0 a) a) → (∀ a, DEq.{u + 1} V (ad a z0) a) →
+    (∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d)) →
+    ∀ (S : Type v) (d : S → S → V), (∀ x, DEq.{u + 1} V (d x x) z0) →
+    (∀ x y z, le0 (d x z) (ad (d x y) (d y z))) →
+    ∀ (st rf : S → S) (gn : V → V) (ep rd : V),
     (∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2)) → le0 (ad (gn rd) ep) rd →
     (∀ s, le0 (d (st s) (rf (st s))) (ad (gn (d s (rf s))) ep)) →
     Invariant.{v, 0} S DaoliKernelExport.Unit
@@ -724,20 +727,20 @@ theorem ScaleTube_toViabilityInvariant_equiv :
       _ T.metric.d (fun x => (deq_iff_eq _ _).mpr (T.metric.refl x)) T.metric.tri
       T.step T.ref T.gain T.ε T.radius (fun _ _ h => T.gain_mono h) T.radius_closed T.step_contract
       s DaoliKernelExport.Unit.star t ((deq_iff_eq _ _).mpr hSt) hs,
-   fun hBec V z0 le0 ad hr ht hza haz ha S d qr qt st rf gn ep rd gm rc sc s _ t hSt hs =>
+   fun hBec _ z0 le0 ad hr ht hza haz ha _ d qr qt st rf gn ep rd gm rc sc s _ t hSt hs =>
     let M := mkScale z0 le0 ad hr ht hza haz ha
     let T := mkTube M d (fun x => (deq_iff_eq _ _).mp (qr x)) qt st rf (fun _ => True) gn ep rd gm rc sc (fun _ _ => trivial)
     hBec T s () t ((deq_iff_eq _ _).mp hSt) hs⟩
 
 -- (13) ScaleTube_toViabilityCertificate
 def ScaleTube_toViabilityCertificate_wen_stmt : Prop :=
-  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (S : Type v) (d : S → S → V) (qr : ∀ x, DEq.{u + 1} V (d x x) z0)
-    (qt : ∀ x y z, le0 (d x z) (ad (d x y) (d y z)))
-    (st rf : S → S) (vb : S → Prop) (gn : V → V) (ep rd : V),
+  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V),
+    (∀ a, le0 a a) → (∀ a b c, le0 a b → le0 b c → le0 a c) →
+    (∀ a, DEq.{u + 1} V (ad z0 a) a) → (∀ a, DEq.{u + 1} V (ad a z0) a) →
+    (∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d)) →
+    ∀ (S : Type v) (d : S → S → V), (∀ x, DEq.{u + 1} V (d x x) z0) →
+    (∀ x y z, le0 (d x z) (ad (d x y) (d y z))) →
+    ∀ (st rf : S → S) (vb : S → Prop) (gn : V → V) (ep rd : V),
     (∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2)) → le0 (ad (gn rd) ep) rd →
     (∀ s, le0 (d (st s) (rf (st s))) (ad (gn (d s (rf s))) ep)) →
     (∀ s, le0 (d s (rf s)) rd → vb s) →
@@ -780,13 +783,13 @@ theorem ScaleTube_toViabilityCertificate_equiv :
 
 -- (14) ScaleTube_certifies_kernel
 def ScaleTube_certifies_kernel_wen_stmt : Prop :=
-  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (S : Type v) (d : S → S → V) (qr : ∀ x, DEq.{u + 1} V (d x x) z0)
-    (qt : ∀ x y z, le0 (d x z) (ad (d x y) (d y z)))
-    (st rf : S → S) (vb : S → Prop) (gn : V → V) (ep rd : V),
+  ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V),
+    (∀ a, le0 a a) → (∀ a b c, le0 a b → le0 b c → le0 a c) →
+    (∀ a, DEq.{u + 1} V (ad z0 a) a) → (∀ a, DEq.{u + 1} V (ad a z0) a) →
+    (∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d)) →
+    ∀ (S : Type v) (d : S → S → V), (∀ x, DEq.{u + 1} V (d x x) z0) →
+    (∀ x y z, le0 (d x z) (ad (d x y) (d y z))) →
+    ∀ (st rf : S → S) (vb : S → Prop) (gn : V → V) (ep rd : V),
     (∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2)) → le0 (ad (gn rd) ep) rd →
     (∀ s, le0 (d (st s) (rf (st s))) (ad (gn (d s (rf s))) ep)) →
     (∀ s, le0 (d s (rf s)) rd → vb s) →
@@ -817,7 +820,7 @@ theorem ScaleTube_certifies_kernel_equiv :
         S T.metric.d (fun x => (deq_iff_eq _ _).mpr (T.metric.refl x)) T.metric.tri
         T.step T.ref T.viable T.gain T.ε T.radius
         (fun _ _ h => T.gain_mono h) T.radius_closed T.step_contract T.tube_sound s hs),
-   fun hBec V z0 le0 ad hr ht hza haz ha S d qr qt st rf vb gn ep rd gm rc sc ts s hs =>
+   fun hBec _ z0 le0 ad hr ht hza haz ha _ d qr qt st rf vb gn ep rd gm rc sc ts s hs =>
     let M := mkScale z0 le0 ad hr ht hza haz ha
     let T := mkTube M d (fun x => (deq_iff_eq _ _).mp (qr x)) qt st rf vb gn ep rd gm rc sc ts
     (detProc_kernel_iff st vb s).mpr (hBec T hs)⟩

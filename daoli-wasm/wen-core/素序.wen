@@ -74,13 +74,19 @@
     确 (Mem.rec.{u} α x (函 xs _=>List.rec.{u,1} α (函 _=>命) 固 (函 hd tl _=>x=hd∨Mem.{u} α x tl) xs) (函 _=>左择 (自同 x)) (函 _ _ hm _=>右择 hm) (List.cons.{u} α b l) h)。
 }
 
-// 4. 素序总束（全基础原语洁净锚点，daoli-goal 独立可证）
-律 素序总束 (P:命) (h:P):P 证
+// 4. 素序总束（全基础原语洁净锚点，daoli-goal 独立可证，语句锁定核心定律）
+律 素序总束 :
+    (∀ (a b c:数), 加 (加 a b) c = 加 a (加 b c)) ∧
+    ((∀ (a b:数), 加 a b = 加 b a) ∧
+     (∀ (a b c d:数), Le a b → Le c d → Le (加 a c) (加 b d))) 证
   确 (令 _:=@Exists.mk.{1}、令 _:=@Prod.mk.{0,0}、令 _:=@Dec.isTrue、令 _:=@Perm.nil.{0}、
       令 _:=@Process.mk.{0,0}、令 _:=@Trace.nil.{0,0}、
       令 _:=@exfalso_thm、令 _:=@fstP、令 _:=@sndP、令 _:=@ex_elim.{0}、令 _:=@iff_symm、
       令 _:=@eq_subst.{0}、令 _:=@eq_symm.{0}、令 _:=@eq_trans.{0}、令 _:=@eq_congr.{0,0}、
-      令 _:=@le_of_succ_le、令 _:=@le_trans、令 _:=@da_zero、令 _:=@da_succ、令 _:=@da_assoc、
-      令 _:=@da_comm、令 _:=@da_congr、令 _:=@da_le_add、令 _:=@pred_le_of_succ_le、
+      令 _:=@le_of_succ_le、令 _:=@le_trans、令 _:=@da_zero、令 _:=@da_succ、
+      令 _:=@da_congr、令 _:=@pred_le_of_succ_le、
       令 _:=@le_of_add_le_add_left、令 _:=@total.{0}、令 _:=@listMap.{0,0}、
-      令 _:=@mem_nil_absurd.{0}、令 _:=@mem_cons_cases.{0}、h)。
+      令 _:=@mem_nil_absurd.{0}、令 _:=@mem_cons_cases.{0}、
+      并证 (函 (a b c:数)=>da_assoc a b c)
+           (并证 (函 (a b:数)=>da_comm a b)
+                (函 (a b c d:数) (h1:Le a b) (h2:Le c d)=>@da_le_add a b c d h1 h2)))。

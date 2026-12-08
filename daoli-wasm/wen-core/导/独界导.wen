@@ -385,9 +385,9 @@
     (pol 零 v0) (@自同.{1} 然否 (pol 零 v0)))。
 
 // 4. 第 4 节：六阶构造性域序阶梯（ReachesAlong / rung0..rung5 / LadderFormation，9 律）
-型 ReachesAlong.{v} {F:Type v} (rel:F→F→命):F→F→命 曰
-  refl (x:F):@ReachesAlong.{v} F rel x x、
-  step {x y z:F} (h1:@ReachesAlong.{v} F rel x y) (h2:rel y z):@ReachesAlong.{v} F rel x z。
+型 ReachesAlong.{v} {F:Type v} (rel:F→F→命) (x:F):F→命 曰
+  refl:@ReachesAlong.{v} F rel x x、
+  step {y z:F} (h1:@ReachesAlong.{v} F rel x y) (h2:rel y z):@ReachesAlong.{v} F rel x z。
 
 定 rungEmpty.{u,v} (Pos:Type u) (F:Type v):Pos→数→F→命 曰 函 (_:Pos) (_:数) (_:F)=>悖。
 定 rungSelf.{u,v} (Pos:Type u) (F:Type v) (center:Pos→F):Pos→数→F→命 曰 函 (p:Pos) (_:数) (f:F)=>f = center p。
@@ -467,11 +467,11 @@
     @ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f ↔
     (f = LadderFormation.actor ∨ f = LadderFormation.sustainer) 证
   施 并证、
-  入 h、确 (@ReachesAlong.rec.{0} LadderFormation ladderRel
-    (函 (x y:LadderFormation) (_:@ReachesAlong.{0} LadderFormation ladderRel x y)=>x = LadderFormation.actor → (y = LadderFormation.actor ∨ y = LadderFormation.sustainer))
-    (函 x hx=>@DOr.inl (x = LadderFormation.actor) (x = LadderFormation.sustainer) hx)
-    (函 x y z _ hstep _ _=>@DOr.inr (z = LadderFormation.actor) (z = LadderFormation.sustainer) (sndP hstep))
-    LadderFormation.actor f h (@自同.{1} LadderFormation LadderFormation.actor))、
+  入 h、确 (@ReachesAlong.rec.{0} LadderFormation ladderRel LadderFormation.actor
+    (函 (y:LadderFormation) (_:@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor y)=>y = LadderFormation.actor ∨ y = LadderFormation.sustainer)
+    (@DOr.inl (LadderFormation.actor = LadderFormation.actor) (LadderFormation.actor = LadderFormation.sustainer) (@自同.{1} LadderFormation LadderFormation.actor))
+    (函 y z _ hstep _=>@DOr.inr (z = LadderFormation.actor) (z = LadderFormation.sustainer) (sndP hstep))
+    f h)、
   入 h、确 (@DOr.rec (f = LadderFormation.actor) (f = LadderFormation.sustainer)
     (函 _=>@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor f)
     (函 ha=>@eq_subst.{0} LadderFormation (函 (z:LadderFormation)=>@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor z) LadderFormation.actor f (@eq_symm.{0} LadderFormation f LadderFormation.actor ha) (@ReachesAlong.refl.{0} LadderFormation ladderRel LadderFormation.actor))
@@ -547,11 +547,22 @@
     ladder_not_downstream le_succ_le_one_absurd
     (hle DUnit.unit (继 (继 零)) LadderFormation.downstream (@DOr.inr (@ReachesAlong.{0} LadderFormation ladderRel LadderFormation.actor LadderFormation.downstream) (ladderAffected DUnit.unit (继 (继 零)) LadderFormation.downstream) (@DAnd.conj _ _ (@自同.{1} LadderFormation LadderFormation.downstream) (Le.refl (继 (继 零)))))))。
 
-// 5. 独界导总束（全 37 律锚点）
-律 独界导总束 (P:命) (h:P):P 证
+// 5. 独界导总束（全 37 律锚点，语句直连独立性、Specker 与作用域阶梯核心）
+律 独界导总束 :
+    (∀ (D:Type 0) (V:Type 0) (law:D→V→命),
+      @Independent.{0,0} D V law → ∀ (Target:V→命) (d:D) (v:V), law d v → ∀ (v0:V), ~Target v0 → ~(∀ (d':D) (v':V), law d' v' → Target v')) ∧
+    ((~(@Exists.{1} (TriVar→然否) (函 (g:TriVar→然否)=>~(g TriVar.v0 = g TriVar.v1) ∧ (~(g TriVar.v1 = g TriVar.v2) ∧ ~(g TriVar.v2 = g TriVar.v0))))) ∧
+     (ScopeLt.{0,0} DUnit LadderFormation (rungEmpty.{0,0} DUnit LadderFormation) (rungSelf.{0,0} DUnit LadderFormation ladderCenter) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSelf.{0,0} DUnit LadderFormation ladderCenter) (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungSustaining.{0,0} DUnit LadderFormation ladderRel ladderCenter) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+      (ScopeLt.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungUnrestricted.{0,0} DUnit LadderFormation) ∧
+      (~ScopeLe.{0,0} DUnit LadderFormation (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)) (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) ∧
+       ~ScopeLe.{0,0} DUnit LadderFormation (rungAffected.{0,0} DUnit LadderFormation ladderRel ladderCenter ladderAffected) (rungHorizon.{0,0} DUnit LadderFormation ladderRel ladderCenter (继 零)))))))))) 证
   确 (令 _:=@independent_of_dynamics.{0,0}、令 _:=@Independent.admits_rival.{0,0}、
       令 _:=@Independent.not_entails.{0,0}、令 _:=@Independent.not_entails_dep.{0,0}、
-      令 _:=@Independent.cannot_entail.{0,0}、令 _:=@Independent.cannot_entail_dep.{0,0}、
+      令 _:=@Independent.cannot_entail_dep.{0,0}、
       令 _:=@Independent.entails_iff_universal.{0,0}、令 _:=@Independent.entails_iff_universal_at_dep.{0,0}、
       令 _:=@Independent.implies_target.{0,0}、令 _:=@Independent.not_strictly_weaker.{0,0}、
       令 _:=@Independent.iff_of_weaker.{0,0}、
@@ -560,11 +571,13 @@
       令 _:=@excludes_rivals_universal_iff.{0}、令 _:=@all_iff_not_rivalPredicate_of_decidable.{0}、
       令 _:=@not_rivalPredicate_implies_all_iff_dne.{0}、
       令 _:=triangle_each_context_has_local_section、令 _:=triangle_any_two_contexts_have_common_section、
-      令 _:=triangle_no_global_section、令 _:=triangle_no_global_classical_assignment、
+      令 _:=triangle_no_global_section、
       令 _:=@specker_contextual_valuations_not_entails.{0}、令 _:=@context_indexed_not_entails.{0,0}、
       令 _:=@coupled_orbit_invariant_beyond_obs.{0,0,0,0,0}、令 _:=@coupled_obs_only_cannot_save_both_worlds.{0}、
       令 _:=@rung0_le_rung1.{0,0}、令 _:=@rung1_le_rung2.{0,0}、
       令 _:=@rung2_le_rung3.{0,0}、令 _:=@rung2_le_rung4.{0,0}、
       令 _:=@rung4_le_rung5.{0,0}、令 _:=@rung3_le_rung5.{0,0}、
       令 _:=@affected_strictly_weaker_yet_counts_every_dependent.{0,0}、
-      令 _:=@reaches_ladder_iff、令 _:=scope_ladder_strict_separations、h)。
+      令 _:=@reaches_ladder_iff、
+      并证 (函 D V law ind Target d v holds v0 fails=>@Independent.cannot_entail.{0,0} D V law ind Target d v holds v0 fails)
+           (并证 triangle_no_global_classical_assignment scope_ladder_strict_separations))。

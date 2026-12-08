@@ -337,8 +337,9 @@ function computePlan(opts) {
         f.startsWith("daoli-wasm/wen-kernel/") ||
         f.startsWith("daoli-wasm/wen-becoming/") ||
         f.startsWith("daoli-wasm/wen-meta/") ||
+        f.startsWith("daoli-wasm/wen-core/") ||
         f.startsWith("daoli-wasm/wen-equivalence/") ||
-        (f.startsWith("daoli-wasm/tests/test_wen6_") && f.endsWith(".mjs"))
+        ((f.startsWith("daoli-wasm/tests/test_wen6_") || f.startsWith("daoli-wasm/tests/test_wen7_")) && f.endsWith(".mjs"))
       ) {
         selectedStages.add("24");
         selectedStages.add("25");
@@ -929,6 +930,20 @@ if (activeStages.has("24")) {
     repoRoot,
     wen6InnerEnv,
   );
+  run(
+    "24l. WEN7 Multi-module daoli-goal & cone pruning gate (test_wen7_module_graph_goal.mjs)",
+    nodeBin,
+    [...nodeFlags, "daoli-wasm/tests/test_wen7_module_graph_goal.mjs"],
+    repoRoot,
+    wen6InnerEnv,
+  );
+  run(
+    "24m. WEN7 Four-Pillar Generative Core & 220-bridge static/WASM gate (--no-lean)",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-core/verify_wen_core.py", "--no-lean"],
+    repoRoot,
+    wen6InnerEnv,
+  );
 }
 
 if (activeStages.has("25")) {
@@ -965,6 +980,13 @@ if (activeStages.has("25")) {
     "25e. WEN6 WenEquivalence standalone live Lean 4.30 gate",
     "python3",
     ["-B", "-O", "daoli-wasm/wen-equivalence/check_wen_equivalence.py"],
+    repoRoot,
+    wen6LeanEnv,
+  );
+  run(
+    "25f. WEN7 Four-Pillar Generative Core + 13 WenCoreEquiv live Lean 4.30 gate",
+    "python3",
+    ["-B", "-O", "daoli-wasm/wen-core/verify_wen_core.py"],
     repoRoot,
     wen6LeanEnv,
   );

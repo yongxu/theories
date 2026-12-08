@@ -113,64 +113,76 @@ theorem natEq_dn_false {a b : Nat} (h : a ≠ b) : p3_natEq (dnOfNat a) (dnOfNat
     | succ b => exact ih (fun hEq => h (congrArg Nat.succ hEq))
 
 theorem divMod_spec (m : Nat) (hm : 0 < m) : ∀ a : Nat,
-    let q := natOfDn (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m)))
-    let r := natOfDn (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))
+    let q := natOfDn (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m)))
+    let r := natOfDn (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))
     a = q * m + r ∧ r < m
-  | 0 => ⟨rfl, hm⟩
+  | 0 => ⟨(Nat.zero_mul m).symm, hm⟩
   | a + 1 => by
     have ih := divMod_spec m hm a
-    set q := natOfDn (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m)))
-    set r := natOfDn (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))
-    have hq0 : natOfDn (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m))) = q := rfl
-    have hr0 : natOfDn (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m))) = r := rfl
+    let q := natOfDn (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m)))
+    let r := natOfDn (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))
     change
-      let p := dmStep (dnOfNat m) (ddivMod (dnOfNat a) (dnOfNat m))
-      a + 1 = natOfDn (Prod.fst p) * m + natOfDn (Prod.snd p) ∧ natOfDn (Prod.snd p) < m
-    cases hDec : Nat.decEq (r + 1) m with
-    | isTrue hEq =>
-      have hBool : p3_natEq (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m) = DBool.btrue := by
-        have hs : DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m))) = dnOfNat (r + 1) :=
-          congrArg DNat.succ (dnat_roundtrip _)
+      let p := dmStep (dnOfNat m) (ddivMod (dnOfNat a) (dnOfNat m));
+      a + 1 = natOfDn (DaoliKernelExport.Prod.fst _ _ p) * m + natOfDn (DaoliKernelExport.Prod.snd _ _ p) ∧ natOfDn (DaoliKernelExport.Prod.snd _ _ p) < m
+    match Nat.eq_or_lt_of_le (show r + 1 ≤ m from ih.2) with
+    | .inl hEq =>
+      have hBool : p3_natEq (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m) = DBool.btrue := by
+        have hs : DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m))) = dnOfNat (r + 1) :=
+          congrArg DNat.succ (dnat_roundtrip _).symm
         rw [hs, hEq]
         exact natEq_dn_true
       change
-        let p := p3_condA _ (p3_natEq (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m))
-          (Prod.mk (DNat.succ (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m)))) DNat.zero)
-          (Prod.mk (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m))) (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))))
-        a + 1 = natOfDn (Prod.fst p) * m + natOfDn (Prod.snd p) ∧ natOfDn (Prod.snd p) < m
+        let p := p3_condA _ (p3_natEq (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m))
+          (DaoliKernelExport.Prod.mk (DNat.succ (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) DNat.zero)
+          (DaoliKernelExport.Prod.mk (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m))) (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))));
+        a + 1 = natOfDn (DaoliKernelExport.Prod.fst _ _ p) * m + natOfDn (DaoliKernelExport.Prod.snd _ _ p) ∧ natOfDn (DaoliKernelExport.Prod.snd _ _ p) < m
       rw [hBool]
       change a + 1 = (q + 1) * m + 0 ∧ 0 < m
       refine ⟨?_, hm⟩
-      rw [Nat.add_zero, Nat.succ_mul, ← hEq, ← Nat.add_assoc, ih.1]
-    | isFalse hNe =>
-      have hBool : p3_natEq (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m) = DBool.bfalse := by
-        have hs : DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m))) = dnOfNat (r + 1) :=
-          congrArg DNat.succ (dnat_roundtrip _)
+      rw [ih.1, Nat.succ_mul, Nat.add_assoc, hEq]
+      exact (Nat.add_zero _).symm
+    | .inr hLt =>
+      have hNe : r + 1 ≠ m := Nat.ne_of_lt hLt
+      have hBool : p3_natEq (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m) = DBool.bfalse := by
+        have hs : DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m))) = dnOfNat (r + 1) :=
+          congrArg DNat.succ (dnat_roundtrip _).symm
         rw [hs]
         exact natEq_dn_false hNe
       change
-        let p := p3_condA _ (p3_natEq (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m))
-          (Prod.mk (DNat.succ (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m)))) DNat.zero)
-          (Prod.mk (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m))) (DNat.succ (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))))
-        a + 1 = natOfDn (Prod.fst p) * m + natOfDn (Prod.snd p) ∧ natOfDn (Prod.snd p) < m
+        let p := p3_condA _ (p3_natEq (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) (dnOfNat m))
+          (DaoliKernelExport.Prod.mk (DNat.succ (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m)))) DNat.zero)
+          (DaoliKernelExport.Prod.mk (DaoliKernelExport.Prod.fst _ _ (ddivMod (dnOfNat a) (dnOfNat m))) (DNat.succ (DaoliKernelExport.Prod.snd _ _ (ddivMod (dnOfNat a) (dnOfNat m)))));
+        a + 1 = natOfDn (DaoliKernelExport.Prod.fst _ _ p) * m + natOfDn (DaoliKernelExport.Prod.snd _ _ p) ∧ natOfDn (DaoliKernelExport.Prod.snd _ _ p) < m
       rw [hBool]
       change a + 1 = q * m + (r + 1) ∧ r + 1 < m
-      refine ⟨congrArg (· + 1) ih.1, ?_⟩
-      exact Nat.lt_of_le_of_ne ih.2 hNe
+      exact ⟨congrArg (· + 1) ih.1, hLt⟩
+
+theorem nat_div_mod_unique {m q₁ r₁ q₂ r₂ : Nat}
+    (hr₁ : r₁ < m) (hr₂ : r₂ < m)
+    (hEq : q₁ * m + r₁ = q₂ * m + r₂) : r₁ = r₂ := by
+  have aux : ∀ a b c d : Nat, a < c → b < m → d < m → a * m + b = c * m + d → False := by
+    intro a b c d hlt hb hd h
+    have h1 : (a + 1) * m ≤ c * m := Nat.mul_le_mul_right m hlt
+    have h2 : a * m + b < (a + 1) * m := by
+      rw [Nat.succ_mul]
+      exact Nat.add_lt_add_left hb (a * m)
+    have h3 : a * m + b < c * m + d :=
+      Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 (Nat.le_add_right (c * m) d))
+    exact Nat.lt_irrefl _ (h ▸ h3)
+  match Nat.lt_or_ge q₁ q₂ with
+  | .inl hlt => exact False.elim (aux q₁ r₁ q₂ r₂ hlt hr₁ hr₂ hEq)
+  | .inr hge =>
+    match Nat.eq_or_lt_of_le hge with
+    | .inl hQ =>
+      have hEq2 : q₂ * m + r₁ = q₂ * m + r₂ := (congrArg (· * m + r₁) hQ).trans hEq
+      exact Becoming.Naturals.add_left_cancel hEq2
+    | .inr hgt => exact False.elim (aux q₂ r₂ q₁ r₁ hgt hr₂ hr₁ hEq.symm)
 
 theorem natOfDn_dmod (a m : Nat) (hm : 0 < m) :
     natOfDn (dmod (dnOfNat a) (dnOfNat m)) = a % m := by
-  have ⟨hDecomp, hLt⟩ := divMod_spec m hm a
-  set q := natOfDn (Prod.fst (ddivMod (dnOfNat a) (dnOfNat m)))
-  set r := natOfDn (Prod.snd (ddivMod (dnOfNat a) (dnOfNat m)))
-  have hMod : (q * m + r) % m = r % m := by
-    induction q with
-    | zero => rw [Nat.zero_mul, Nat.zero_add]
-    | succ q ih =>
-      rw [Nat.succ_mul, Nat.add_right_comm, Nat.add_mod_right]
-      exact ih
-  rw [← hDecomp] at hMod
-  exact (Nat.mod_eq_of_lt hLt).symm.trans hMod.symm
+  have ⟨h1, hr1⟩ := divMod_spec m hm a
+  have ⟨h2, hr2⟩ := Becoming.CoreHelpers.div_mod_decomp hm a
+  exact nat_div_mod_unique hr1 hr2 (h1.symm.trans h2)
 
 theorem natOfDn_dmod_dn (a m : DNat) (hm : 0 < natOfDn m) :
     natOfDn (dmod a m) = natOfDn a % natOfDn m := by
@@ -204,13 +216,13 @@ theorem bezoutCoprime_dn_iff (p q : Nat) :
       left
       apply (deq_iff_eq _ _).mpr
       apply natOfDn_inj
-      rw [mul_eq_mul, dadd_eq_add, mul_eq_mul, nat_roundtrip, nat_roundtrip]
+      rw [mul_eq_mul, dadd_eq_add, mul_eq_mul, nat_roundtrip, nat_roundtrip, nat_roundtrip, nat_roundtrip]
       exact hEq
     | inr hEq =>
       right
       apply (deq_iff_eq _ _).mpr
       apply natOfDn_inj
-      rw [mul_eq_mul, dadd_eq_add, mul_eq_mul, nat_roundtrip, nat_roundtrip]
+      rw [mul_eq_mul, dadd_eq_add, mul_eq_mul, nat_roundtrip, nat_roundtrip, nat_roundtrip, nat_roundtrip]
       exact hEq
 
 theorem bezoutCoprime_iff_dn (p q : DNat) :

@@ -68,11 +68,19 @@
     (函 h=>p4_bool_false_ne_true (@eq_symm.{0} 然否 然 否 h))
     b)。
 
-// 3. 对角导总束（全 18 律：6 母律 + 9 折叠 + 3 域见证）
-律 对角导总束 (P:命) (h:P):P 证
+// 3. 对角导总束（全 18 律：6 母律 + 9 折叠 + 3 域见证，语句直连核心导出律）
+律 对角导总束 :
+    (∀ (A:Type 0) (ψ:A→A→命), ~Says.{0,0} A 命 (函 (P Q:命)=>P ↔ Q) ψ (函 (x:A)=>~ψ x x)) ∧
+    ((∀ (A:Type 0) (B:Type 0) (same:B→B→命) (f:B→B) (φ:数→A→A→B),
+      Unfolds.{0,0} A B same f φ → Moves.{0} B same f → ∀ (n k:数),
+      ~(∀ g:A→B, Says.{0,0} A B same (φ (加 (继 n) k)) g → Says.{0,0} A B same (φ n) g)) ∧
+     Moves.{0} 然否 (函 (a b:然否)=>a = b) 反) 证
   确 (令 _:=@gap_unsaid.{0,0}、令 _:=@fixed_of_complete.{0,0}、令 _:=@Says.congr.{0,0}、
-      令 _:=moves_not、令 _:=@claims_incomplete.{0}、令 _:=@claims_gap.{0}、
+      令 _:=moves_not、令 _:=@claims_incomplete.{0}、
       令 _:=@alike_of_complete.{0,0}、令 _:=@complete_of_alike.{0,0}、令 _:=@complete_iff_alike.{0,0}、
       令 _:=@Unfolds.keeps_on.{0,0}、令 _:=@Unfolds.incomplete.{0,0}、令 _:=@Unfolds.gap_new.{0,0}、
-      令 _:=@Unfolds.gaps_differ.{0,0}、令 _:=@Unfolds.never_returns.{0,0}、
-      令 _:=unfolding_fresh、令 _:=unfolding_zero、令 _:=flip_moves、令 _:=unfolding_unfolds、h)。
+      令 _:=@Unfolds.gaps_differ.{0,0}、
+      令 _:=unfolding_fresh、令 _:=unfolding_zero、令 _:=unfolding_unfolds、
+      并证 (函 A ψ=>@claims_gap.{0} A ψ)
+           (并证 (函 A B same f φ U moves n k=>@Unfolds.never_returns.{0,0} A B same f φ U moves n k)
+                flip_moves))。

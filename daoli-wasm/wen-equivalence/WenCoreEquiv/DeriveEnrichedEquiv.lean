@@ -59,7 +59,7 @@ theorem sub_eq_sub (a b : DNat) : natOfDn (p3_sub a b) = natOfDn a - natOfDn b :
     rfl
 
 theorem dn_sub_eq (a b : Nat) : dnOfNat (a - b) = p3_sub (dnOfNat a) (dnOfNat b) :=
-  natOfDn_inj ((nat_roundtrip _).trans ((congrArg₂ (· - ·) (nat_roundtrip a).symm (nat_roundtrip b).symm).trans (sub_eq_sub _ _).symm))
+  natOfDn_inj ((nat_roundtrip _).trans ((congr (congrArg (· - ·) (nat_roundtrip a).symm) (nat_roundtrip b).symm).trans (sub_eq_sub _ _).symm))
 
 theorem natLe_of_dnatLe {a b : DNat} (h : Le a b) : natOfDn a ≤ natOfDn b := by
   induction h with
@@ -182,7 +182,7 @@ theorem total_refutes_crossed_relations_equiv :
     (dfalse_iff_false).mp (hWen _ _ live le (fun x y => (dor_iff_or _ _).mpr (hTot x y))
       c d a b hCA (fun h => (dfalse_iff_false).mpr (hCnB h))
       hDB (fun h => (dfalse_iff_false).mpr (hDnA h)) hSafe),
-   fun hBec C S live le hTot c d a b hCA hCnB hDB hDnA hSafe =>
+   fun hBec _ _ live le hTot _ _ _ _ hCA hCnB hDB hDnA hSafe =>
     (dfalse_iff_false).mpr (hBec live le (fun x y => (dor_iff_or _ _).mp (hTot x y))
       hCA (fun h => (dfalse_iff_false).mp (hCnB h))
       hDB (fun h => (dfalse_iff_false).mp (hDnA h)) hSafe)⟩
@@ -257,7 +257,7 @@ theorem monotone_scalar_collapse_equiv :
     (dfalse_iff_false).mp (hWen _ _ (tpToWen P) Viab a b hComp
       ((dnot_iff_not _).mpr hA) ((dnot_iff_not _).mpr hB) J Cert hUp
       ((dand_iff_and _ _).mpr hEquiv)),
-   fun hBec α V P Viab a b hComp hA hB J Cert hUp hEquiv =>
+   fun hBec _ _ P Viab _ _ hComp hA hB J Cert hUp hEquiv =>
     (dfalse_iff_false).mpr (hBec (tpToLean P) Viab hComp
       ((dnot_iff_not _).mp hA) ((dnot_iff_not _).mp hB) J Cert hUp
       ((dand_iff_and _ _).mp hEquiv))⟩
@@ -294,7 +294,7 @@ theorem monotone_aggregator_clone_dominates_equiv :
       monotone_aggregator_clone_dominates_becoming_stmt.{u, v, w} :=
   ⟨fun hWen {_ _ _} P Q G hMono J a b =>
     (dor_iff_or _ _).mp (hWen _ _ _ (tpToWen P) (poToWen Q) G hMono J a b),
-   fun hBec α V W P Q G hMono J a b =>
+   fun hBec _ _ _ P Q G hMono J a b =>
     (dor_iff_or _ _).mpr (hBec (tpToLean P) (poToLean Q) G hMono J a b)⟩
 
 -- ============================================================================
@@ -309,14 +309,14 @@ def witnessed_rank_steady_or_grown_wen_stmt : Prop :=
     (∀ j m, G j m → DOr (Steady j) (G (DNat.succ j) (DNat.succ m))) →
     ∀ c, G DNat.zero c → ∀ j,
       DOr (DaoliKernelExport.Exists.{1} DNat fun k => DAnd (Le (dadd k c) N) (Steady k))
-          (DaoliKernelExport.Exists.{1} DNat fun m => DAnd (Le (dadd j c) m) (G j m))
+          (G j (dadd c j))
 
 def witnessed_rank_steady_or_grown_becoming_stmt : Prop :=
   ∀ {G : Nat → Nat → Prop} {Steady : Nat → Prop} {N : Nat},
     (∀ j m, G j m → m ≤ N) →
     (∀ j m, G j m → Steady j ∨ G (j + 1) (m + 1)) →
     ∀ {c : Nat}, G 0 c → ∀ j : Nat,
-      (∃ k, k + c ≤ N ∧ Steady k) ∨ (∃ m, j + c ≤ m ∧ G j m)
+      (∃ k, k + c ≤ N ∧ Steady k) ∨ G j (c + j)
 
 theorem witnessed_rank_steady_or_grown_wen_witness : witnessed_rank_steady_or_grown_wen_stmt :=
   DaoliKernelExport.witnessed_rank_steady_or_grown
@@ -330,7 +330,7 @@ theorem witnessed_rank_steady_or_grown_equiv :
   constructor
   · intro hWen G Steady N hB hS c h0 j
     have hB' : ∀ j m, G (natOfDn j) (natOfDn m) → Le m (dnOfNat N) :=
-      fun j m h => dnatLe_of_natLe (hB (natOfDn j) (natOfDn m) h)
+      fun j m h => (dle_iff_le_dn _ _).mpr (by rw [nat_roundtrip]; exact hB (natOfDn j) (natOfDn m) h)
     have hS' : ∀ j m, G (natOfDn j) (natOfDn m) →
         DOr (Steady (natOfDn j)) (G (natOfDn (DNat.succ j)) (natOfDn (DNat.succ m))) :=
       fun j m h => (dor_iff_or _ _).mpr (hS (natOfDn j) (natOfDn m) h)
@@ -345,13 +345,11 @@ theorem witnessed_rank_steady_or_grown_equiv :
       have h1 := natLe_of_dnatLe hle
       rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at h1
       exact h1
-    | Or.inr hEx =>
-      have ⟨m, hm⟩ := (dexists_iff_exists _).mp hEx
-      have ⟨hle, hgm⟩ := (dand_iff_and _ _).mp hm
-      refine Or.inr ⟨natOfDn m, ?_, hgm⟩
-      have h1 := natLe_of_dnatLe hle
-      rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at h1
-      exact h1
+    | Or.inr hG =>
+      refine Or.inr ?_
+      change G (natOfDn (dnOfNat j)) (natOfDn (dadd (dnOfNat c) (dnOfNat j))) at hG
+      rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at hG
+      exact hG
   · intro hBec G Steady N hB hS c h0 j
     have hB' : ∀ j m, G (dnOfNat j) (dnOfNat m) → m ≤ natOfDn N :=
       fun j m h => by have h1 := natLe_of_dnatLe (hB _ _ h); rw [nat_roundtrip] at h1; exact h1
@@ -362,16 +360,16 @@ theorem witnessed_rank_steady_or_grown_equiv :
     match hBec hB' hS' h0' (natOfDn j) with
     | Or.inl ⟨k, hle, hst⟩ =>
       refine Or.inl (DaoliKernelExport.Exists.mk (dnOfNat k) ((dand_iff_and _ _).mpr ⟨?_, hst⟩))
-      have h1 := dnatLe_of_natLe hle
-      rw [dnat_roundtrip] at h1
       apply (dle_iff_le_dn _ _).mpr
       rw [dadd_eq_add, nat_roundtrip]
       exact hle
-    | Or.inr ⟨m, hle, hgm⟩ =>
-      refine Or.inr (DaoliKernelExport.Exists.mk (dnOfNat m) ((dand_iff_and _ _).mpr ⟨?_, hgm⟩))
-      apply (dle_iff_le_dn _ _).mpr
-      rw [dadd_eq_add, nat_roundtrip]
-      exact hle
+    | Or.inr hG =>
+      refine Or.inr ?_
+      have hG' : G (dnOfNat (natOfDn j)) (dnOfNat (natOfDn (dadd c j))) := by
+        rw [dadd_eq_add]
+        exact hG
+      rw [dnat_roundtrip, dnat_roundtrip] at hG'
+      exact hG'
 
 -- (6) witnessed_rank_stabilizes
 
@@ -399,7 +397,7 @@ theorem witnessed_rank_stabilizes_equiv :
   constructor
   · intro hWen G Steady N hB hS c h0
     have hB' : ∀ j m, G (natOfDn j) (natOfDn m) → Le m (dnOfNat N) :=
-      fun j m h => dnatLe_of_natLe (hB (natOfDn j) (natOfDn m) h)
+      fun j m h => (dle_iff_le_dn _ _).mpr (by rw [nat_roundtrip]; exact hB (natOfDn j) (natOfDn m) h)
     have hS' : ∀ j m, G (natOfDn j) (natOfDn m) →
         DOr (Steady (natOfDn j)) (G (natOfDn (DNat.succ j)) (natOfDn (DNat.succ m))) :=
       fun j m h => (dor_iff_or _ _).mpr (hS (natOfDn j) (natOfDn m) h)
@@ -639,7 +637,7 @@ theorem BoundedRankChain_strict_ascent_lower_bound_equiv :
         exact h0))
     have h0 := natLe_of_dnatLe (hWen (dnOfNat N) (brcToWen C) (dnOfNat L) hSt')
     change natOfDn (dadd (dnOfNat (C.rank 0)) (dnOfNat L)) ≤ natOfDn (dnOfNat (C.rank (natOfDn (dnOfNat L)))) at h0
-    rw [dadd_eq_add, nat_roundtrip, nat_roundtrip, nat_roundtrip, nat_roundtrip] at h0
+    rw [dadd_eq_add, nat_roundtrip, nat_roundtrip, nat_roundtrip] at h0
     exact h0
   · intro hBec N C L hStrict
     have hSt' : ∀ k, k < natOfDn L → natOfDn (BRC_rank N C (dnOfNat k)) < natOfDn (BRC_rank N C (dnOfNat (k + 1))) :=
@@ -707,9 +705,10 @@ theorem antitone_le_zero_becoming_witness : antitone_le_zero_becoming_stmt :=
   Becoming.Kernel.Enriched.antitone_le_zero
 
 theorem antitone_le_zero_equiv : antitone_le_zero_wen_stmt ↔ antitone_le_zero_becoming_stmt :=
-  ⟨fun hWen f hAnti k =>
-    (dle_iff_le (f k) (f 0)).mp
-      (hWen (fun j => dnOfNat (f (natOfDn j))) (fun j => dnatLe_of_natLe (hAnti (natOfDn j))) (dnOfNat k)),
+  ⟨fun hWen f hAnti k => by
+    have h0 := natLe_of_dnatLe (hWen (fun j => dnOfNat (f (natOfDn j))) (fun j => dnatLe_of_natLe (hAnti (natOfDn j))) (dnOfNat k))
+    rw [nat_roundtrip, nat_roundtrip, nat_roundtrip] at h0
+    exact h0,
    fun hBec f hAnti k => by
     have h0 := hBec (fun j => natOfDn (f (dnOfNat j))) (fun j => natLe_of_dnatLe (hAnti (dnOfNat j))) (natOfDn k)
     apply (dle_iff_le_dn _ _).mpr

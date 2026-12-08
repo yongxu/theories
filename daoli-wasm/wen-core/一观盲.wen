@@ -227,14 +227,26 @@
   入 x hx y hAg、确 (ex_elim hx (函 S hp=>⟨S,⟨fstP hp,⟨fstP (sndP hp),fstP hp x (sndP (sndP hp)) y hAg⟩⟩⟩))、
   入 u hu、确 (ex_elim hu (函 S hp=>fstP (sndP hp) u (sndP (sndP hp))))。
 
-// 3. 一观盲总束（Pillar 1 不可约母核锚点）
-律 一观盲总束 (P:命) (h:P):P 证
+// 3. 一观盲总束（Pillar 1 不可约母核锚点：语句直连核心母律 + let 锁定全 15 母律）
+律 一观盲总束 :
+    (∀ (U:Type 0) (R:U→U→命) (P Target:U→命),
+      Closed.{0} R P → ∀ (u u0:U), P u → R u u0 → ~Target u0 → ~(∀ x:U, P x → Target x)) ∧
+    ((∀ (D:Type 0) (V:Type 0) (law:D→V→命),
+      @ParamIndep.{0,0} D V law → ∀ (Target:V→命) (d:D) (v:V), law d v → ∀ (v0:V), ~Target v0 → ~(∀ (d':D) (v':V), law d' v' → Target v')) ∧
+     (∀ (U:Type 0) (Agree:U→U→命) (T:U→命), Closed.{0} Agree (BestSound.{0} Agree T) ∧ (∀ u:U, BestSound.{0} Agree T u → T u))) 证
+  施 并证、
+  入 U R P Target hC u u0 hH hR hF、
   确 (令 _:=@StepRel.{0,0}、令 _:=@ContextEq.{0,0}、令 _:=@QuotRel.{0,0}、
       令 _:=@box_mono.{0}、令 _:=@closed_antitone_rel.{0}、令 _:=@closed_iff_respects.{0}、
       令 _:=@closed_iff_process_invariant.{0,0}、令 _:=@respecting_reads_alike.{0,0,0}、
-      令 _:=@Closed.not_entails.{0}、令 _:=@Closed.cannot_entail.{0}、
+      令 _:=@Closed.not_entails.{0}、
       令 _:=@factorizing_cert_iff_closed.{0}、令 _:=@agree_refutes_closed_cert.{0}、
       令 _:=@fiberDecode_exact_iff.{0,0}、令 _:=@exactSummary_iff_closed_fibers.{0,0,0}、
       令 _:=@realized_quotient_exists_iff.{0,0,0}、令 _:=@paramIndep_iff_closed.{0,0}、
-      令 _:=@ParamIndep.cannot_entail.{0,0}、令 _:=@fiberSplit_iff_not_closed.{0,0}、
-      令 _:=@bestSound_sound.{0}、h)。
+      令 _:=@fiberSplit_iff_not_closed.{0,0}、
+      @Closed.cannot_entail.{0} U R P Target hC u u0 hH hR hF)、
+  施 并证、
+  入 D V law ind Target d v holds v0 fails、
+  确 (@ParamIndep.cannot_entail.{0,0} D V law ind Target d v holds v0 fails)、
+  入 U Agree T、
+  确 (@bestSound_sound.{0} U Agree T)。

@@ -118,10 +118,10 @@ def unitOfLean : _root_.Unit → DaoliKernelExport.Unit
   | () => DaoliKernelExport.Unit.star
 
 noncomputable def prodToLean {A : Type u} {B : Type v} (p : DaoliKernelExport.Prod.{u, v} A B) : A × B :=
-  (Prod.fst.{u, v} A B p, Prod.snd.{u, v} A B p)
+  (DaoliKernelExport.Prod.fst.{u, v} A B p, DaoliKernelExport.Prod.snd.{u, v} A B p)
 
 noncomputable def leanToProd {A : Type u} {B : Type v} (p : A × B) : DaoliKernelExport.Prod.{u, v} A B :=
-  Prod.mk p.1 p.2
+  DaoliKernelExport.Prod.mk p.1 p.2
 
 noncomputable def listToLean {A : Type u} : DaoliKernelExport.List.{u} A → _root_.List A
   | DaoliKernelExport.List.nil => []
@@ -157,7 +157,7 @@ theorem length_listToLean {A : Type u} :
 
 theorem mem_leanToList_iff {A : Type u} (x : A) :
     ∀ xs : _root_.List A, Mem.{u} A x (leanToList xs) ↔ x ∈ xs
-  | [] => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | [] => Iff.intro (fun h => by cases h) (fun h => by cases h)
   | hd :: tl =>
     ⟨fun h => match h with
       | Mem.head _ => .head _
@@ -168,7 +168,7 @@ theorem mem_leanToList_iff {A : Type u} (x : A) :
 
 theorem mem_listToLean_iff {A : Type u} (x : A) :
     ∀ xs : DaoliKernelExport.List.{u} A, Mem.{u} A x xs ↔ x ∈ listToLean xs
-  | DaoliKernelExport.List.nil => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | DaoliKernelExport.List.nil => Iff.intro (fun h => by cases h) (fun h => by cases h)
   | DaoliKernelExport.List.cons hd tl =>
     ⟨fun h => match h with
       | Mem.head _ => .head _
@@ -251,8 +251,16 @@ theorem box_seqRel_iff {S : Type u} (Q F : S → S → Prop) (K : S → Prop) (x
   ⟨fun h y hy => h y ((seqRel_iff Q F x y).mpr hy),
    fun h y hy => h y ((seqRel_iff Q F x y).mp hy)⟩
 
+def monoToWen {S : Type u} {F : (S → Prop) → S → Prop}
+    (hM : Becoming.Iteration.MonotoneStep F) : MonotoneStep.{u} S F :=
+  fun _ _ hSub x hx => hM hSub x hx
+
+def monoToLean {S : Type u} {F : (S → Prop) → S → Prop}
+    (hM : MonotoneStep.{u} S F) : Becoming.Iteration.MonotoneStep F :=
+  fun {_ _} hSub x hx => hM _ _ hSub x hx
+
 theorem iter_dn_iff {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
-    (hMono : MonotoneStep.{u} Φ) : ∀ (n : Nat) (y : S),
+    (hMono : MonotoneStep.{u} S Φ) : ∀ (n : Nat) (y : S),
     iter.{u} S Φ V₀ (dnOfNat n) y ↔ Becoming.Iteration.iter Φ V₀ n y
   | 0, _ => Iff.rfl
   | n + 1, y =>
@@ -260,28 +268,32 @@ theorem iter_dn_iff {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S �
      fun h => hMono _ _ (fun t => (iter_dn_iff hMono n t).mpr) y h⟩
 
 theorem iter_nat_iff {S : Type u} {Φ : (S → Prop) → S → Prop} {V₀ : S → Prop}
-    (hMono : MonotoneStep.{u} Φ) (n : DNat) (y : S) :
+    (hMono : MonotoneStep.{u} S Φ) (n : DNat) (y : S) :
     iter.{u} S Φ V₀ n y ↔ Becoming.Iteration.iter Φ V₀ (natOfDn n) y := by
-  have h := iter_dn_iff hMono (natOfDn n) y
+  have h := @iter_dn_iff.{u} S Φ V₀ hMono (natOfDn n) y
   rw [dnat_roundtrip] at h
   exact h
 
 theorem commutes_iff {S : Type u} {Ψ : (S → Prop) → S → Prop} {G₁ G₂ : Prop}
-    (hMono : MonotoneStep.{u} Ψ) (hG : G₁ ↔ G₂) :
+    (hMono : MonotoneStep.{u} S Ψ) (hG : G₁ ↔ G₂) :
     CommutesWithImplication.{u} S Ψ G₁ ↔ Becoming.Iteration.CommutesWithImplication Ψ G₂ :=
   ⟨fun h W z hStep hNot =>
-     hG.mp (h W z (hMono (fun t f hw => f fun h2 => hw (hG.mpr h2)) z hStep)
-       fun hw => hNot (hG.mpr hw)),
+     hG.mp (h W z (hMono (fun t => (W t → G₂) → G₂) (fun t => (W t → G₁) → G₁)
+       (fun _ f hw => hG.mpr (f (fun w => hG.mp (hw w)))) z hStep)
+       fun hw => hG.mpr (hNot hw)),
    fun h W z hStep hNot =>
-     hG.mpr (h W z (hMono (fun t f hw => f fun h1 => hw (hG.mp h1)) z hStep)
-       fun hw => hNot (hG.mp hw))⟩
+     hG.mpr (h W z (hMono (fun t => (W t → G₁) → G₁) (fun t => (W t → G₂) → G₂)
+       (fun _ f hw => hG.mp (f (fun w => hG.mpr (hw w)))) z hStep)
+       fun hw => hG.mp (hNot hw))⟩
 
 theorem givesStep_iff {S : Type u} {Ψ : (S → Prop) → S → Prop} {G₁ G₂ : Prop}
-    {X₁ X₂ : S → Prop} (hMono : MonotoneStep.{u} Ψ) (hG : G₁ ↔ G₂)
+    {X₁ X₂ : S → Prop} (hMono : MonotoneStep.{u} S Ψ) (hG : G₁ ↔ G₂)
     (hX : ∀ t, X₁ t ↔ X₂ t) (z : S) :
     givesStep.{u} S Ψ G₁ X₁ z ↔ Becoming.Iteration.givesStep Ψ G₂ X₂ z :=
-  ⟨fun h k => hG.mp (h (hMono (fun t f hx => hG.mpr (f ((hX t).mp hx))) z k)),
-   fun h k => hG.mpr (h (hMono (fun t f hx => hG.mp (f ((hX t).mpr hx))) z k))⟩
+  ⟨fun h k => hG.mp (h (hMono (fun t => X₂ t → G₂) (fun t => X₁ t → G₁)
+      (fun t f hx => hG.mpr (f ((hX t).mp hx))) z k)),
+   fun h k => hG.mpr (h (hMono (fun t => X₁ t → G₁) (fun t => X₂ t → G₂)
+      (fun t f hx => hG.mp (f ((hX t).mpr hx))) z k))⟩
 
 def mkScale {V : Type u} (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
     (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
@@ -341,6 +353,7 @@ theorem scaleSum_listToLean {V : Type u} (z0 : V) (ad : V → V → V)
     scaleSum.{u, q} V z0 ad ι xs f = M.sum (listToLean xs) f
   | DaoliKernelExport.List.nil => hz.symm
   | DaoliKernelExport.List.cons j tl => by
+    change ad (f j) (scaleSum.{u, q} V z0 ad ι tl f) = M.add (f j) (M.sum (listToLean tl) f)
     rw [ha]
     exact congrArg (ad (f j)) (scaleSum_listToLean z0 ad M hz ha f tl)
 
@@ -350,7 +363,7 @@ theorem detProc_gfp_iff {S : Type v} (st : S → S) (vb : S → Prop) (s : S) :
           (DaoliKernelExport.Process.mk (fun u0 _ t => DEq.{v + 1} S t (st u0)))) vb) s ↔
       Becoming.Kernel.Modal.Gfp
         (Becoming.Kernel.Modal.guardBoxOp
-          (Becoming.Kernel.Modal.procStepRel ⟨fun u0 _ t => t = st u0⟩) vb) s := by
+          (Becoming.Kernel.Modal.procStepRel (A := _root_.Unit) ⟨fun u0 _ t => t = st u0⟩) vb) s := by
   constructor
   · intro h
     have ⟨K, hK⟩ := (dexists_iff_exists _).mp h
@@ -369,7 +382,8 @@ theorem detProc_gfp_iff {S : Type v} (st : S → S) (vb : S → Prop) (s : S) :
 theorem antitoneNat_dn_iff (Rec : Nat → Prop) :
     AntitoneNat (fun t => Rec (natOfDn t)) ↔ Becoming.Kernel.FiniteCounting.AntitoneNat Rec :=
   ⟨fun h m n hLe hRec => by
-     have h0 := h (dnOfNat m) (dnOfNat n) (dnatLe_of_natLe hLe) (by rw [nat_roundtrip]; exact hRec)
+     have h0 := h (dnOfNat m) (dnOfNat n) (dnatLe_of_natLe hLe) (by dsimp only; rw [nat_roundtrip]; exact hRec)
+     dsimp only at h0
      rw [nat_roundtrip] at h0
      exact h0,
    fun h m n hLe hRec => h (natLe_of_dnatLe hLe) hRec⟩
@@ -378,7 +392,8 @@ theorem antitoneNat_nat_iff (Rec : DNat → Prop) :
     AntitoneNat Rec ↔ Becoming.Kernel.FiniteCounting.AntitoneNat (fun t => Rec (dnOfNat t)) :=
   ⟨fun h m n hLe hRec => h (dnOfNat m) (dnOfNat n) (dnatLe_of_natLe hLe) hRec,
    fun h m n hLe hRec => by
-     have h0 := h (natLe_of_dnatLe hLe) (by rw [dnat_roundtrip]; exact hRec)
+     have h0 := h (natLe_of_dnatLe hLe) (by dsimp only; rw [dnat_roundtrip]; exact hRec)
+     dsimp only at h0
      rw [dnat_roundtrip] at h0
      exact h0⟩
 
@@ -386,27 +401,29 @@ theorem cutAt_dn_iff (Rec : Nat → Prop) (N : Nat) :
     CutAt (fun t => Rec (natOfDn t)) (dnOfNat N) ↔ Becoming.Kernel.FiniteCounting.CutAt Rec N :=
   ⟨fun h =>
      let ⟨hNot, hLt⟩ := (dand_iff_and _ _).mp h
-     ⟨fun hR => (dfalse_iff_false).mp (hNot (by rw [nat_roundtrip]; exact hR)),
+     ⟨fun hR => (dfalse_iff_false).mp (hNot (by change Rec (natOfDn (dnOfNat N)); rw [nat_roundtrip]; exact hR)),
       fun n hn => by
         have h0 := hLt (dnOfNat n) ((dlt_iff_lt n N).mpr hn)
+        dsimp only at h0
         rw [nat_roundtrip] at h0
         exact h0⟩,
    fun ⟨hNot, hLt⟩ =>
      (dand_iff_and _ _).mpr
-       ⟨fun hR => (dfalse_iff_false).mpr (hNot (by rw [nat_roundtrip] at hR; exact hR)),
-        fun n hn => hLt (natOfDn n) (by have h0 := (dlt_iff_lt_dn _ _).mp hn; rw [nat_roundtrip] at h0; exact h0)⟩⟩
+       ⟨fun hR => (dfalse_iff_false).mpr (hNot (by change Rec (natOfDn (dnOfNat N)) at hR; rw [nat_roundtrip] at hR; exact hR)),
+        fun n hn => hLt (natOfDn n) (by have h0 := (dlt_iff_lt_dn _ _).mp hn; change natOfDn n < natOfDn (dnOfNat N) at h0; rw [nat_roundtrip] at h0; exact h0)⟩⟩
 
 theorem cutAt_nat_iff (Rec : DNat → Prop) (N : DNat) :
     CutAt Rec N ↔ Becoming.Kernel.FiniteCounting.CutAt (fun t => Rec (dnOfNat t)) (natOfDn N) :=
   ⟨fun h =>
      let ⟨hNot, hLt⟩ := (dand_iff_and _ _).mp h
-     ⟨fun hR => (dfalse_iff_false).mp (hNot (by rw [dnat_roundtrip] at hR; exact hR)),
-      fun n hn => hLt (dnOfNat n) (by apply (dlt_iff_lt_dn _ _).mpr; rw [nat_roundtrip]; exact hn)⟩,
+     ⟨fun hR => (dfalse_iff_false).mp (hNot (by change Rec (dnOfNat (natOfDn N)) at hR; rw [dnat_roundtrip] at hR; exact hR)),
+      fun n hn => hLt (dnOfNat n) (by apply (dlt_iff_lt_dn _ _).mpr; change natOfDn (dnOfNat n) < natOfDn N; rw [nat_roundtrip]; exact hn)⟩,
    fun ⟨hNot, hLt⟩ =>
      (dand_iff_and _ _).mpr
-       ⟨fun hR => (dfalse_iff_false).mpr (hNot (by rw [dnat_roundtrip]; exact hR)),
+       ⟨fun hR => (dfalse_iff_false).mpr (hNot (by change Rec (dnOfNat (natOfDn N)); rw [dnat_roundtrip]; exact hR)),
         fun n hn => by
           have h0 := hLt (natOfDn n) ((dlt_iff_lt_dn _ _).mp hn)
+          change Rec (dnOfNat (natOfDn n)) at h0
           rw [dnat_roundtrip] at h0
           exact h0⟩⟩
 
@@ -431,7 +448,7 @@ theorem gfp_greatest_becoming_witness : gfp_greatest_becoming_stmt.{u} :=
 
 theorem gfp_greatest_equiv : gfp_greatest_wen_stmt.{u} ↔ gfp_greatest_becoming_stmt.{u} :=
   ⟨fun hWen S F K hPF x hx => (gfp_iff F x).mp (hWen S F K hPF x hx),
-   fun hBec S F K hPF x hx => (gfp_iff F x).mpr (hBec hPF x hx)⟩
+   fun hBec _S F _K hPF x hx => (gfp_iff F x).mpr (hBec hPF x hx)⟩
 
 -- (2) gfp_postfixed
 def gfp_postfixed_wen_stmt : Prop :=
@@ -449,7 +466,7 @@ theorem gfp_postfixed_becoming_witness : gfp_postfixed_becoming_stmt.{u} :=
 
 theorem gfp_postfixed_equiv : gfp_postfixed_wen_stmt.{u} ↔ gfp_postfixed_becoming_stmt.{u} :=
   ⟨fun hWen S F hM x hx => hM _ _ (fun y hy => (gfp_iff F y).mp hy) x (hWen S F hM x ((gfp_iff F x).mpr hx)),
-   fun hBec S F hM x hx => hM _ _ (fun y hy => (gfp_iff F y).mpr hy) x (hBec hM x ((gfp_iff F x).mp hx))⟩
+   fun hBec _S F hM x hx => hM _ _ (fun y hy => (gfp_iff F y).mpr hy) x (hBec hM x ((gfp_iff F x).mp hx))⟩
 
 -- (3) gfp_prefixed
 def gfp_prefixed_wen_stmt : Prop :=
@@ -467,7 +484,7 @@ theorem gfp_prefixed_becoming_witness : gfp_prefixed_becoming_stmt.{u} :=
 
 theorem gfp_prefixed_equiv : gfp_prefixed_wen_stmt.{u} ↔ gfp_prefixed_becoming_stmt.{u} :=
   ⟨fun hWen S F hM x hx => (gfp_iff F x).mp (hWen S F hM x (hM _ _ (fun y hy => (gfp_iff F y).mpr hy) x hx)),
-   fun hBec S F hM x hx => (gfp_iff F x).mpr (hBec hM x (hM _ _ (fun y hy => (gfp_iff F y).mp hy) x hx))⟩
+   fun hBec _S F hM x hx => (gfp_iff F x).mpr (hBec hM x (hM _ _ (fun y hy => (gfp_iff F y).mp hy) x hx))⟩
 
 -- (4) gfp_fixed
 def gfp_fixed_wen_stmt : Prop :=
@@ -489,7 +506,7 @@ theorem gfp_fixed_equiv : gfp_fixed_wen_stmt.{u} ↔ gfp_fixed_becoming_stmt.{u}
     let hRaw := (dand_iff_and _ _).mp (hWen S F hM x)
     ⟨fun h => hM _ _ (fun y hy => (gfp_iff F y).mp hy) x (hRaw.1 ((gfp_iff F x).mpr h)),
      fun h => (gfp_iff F x).mp (hRaw.2 (hM _ _ (fun y hy => (gfp_iff F y).mpr hy) x h))⟩,
-   fun hBec S F hM x =>
+   fun hBec _S F hM x =>
     let hRaw := hBec hM x
     (dand_iff_and _ _).mpr
       ⟨fun h => hM _ _ (fun y hy => (gfp_iff F y).mpr hy) x (hRaw.mp ((gfp_iff F x).mp h)),
@@ -513,8 +530,8 @@ theorem guardBoxOp_mono_equiv : guardBoxOp_mono_wen_stmt.{u} ↔ guardBoxOp_mono
   ⟨fun hWen S R guard P Q hSub x hx =>
     let h0 := (dand_iff_and _ _).mp (hWen S R guard P Q hSub x ((dand_iff_and _ _).mpr hx))
     ⟨h0.1, h0.2⟩,
-   fun hBec S R guard P Q hSub x hx =>
-    let h0 := hBec R guard hSub x ⟨((dand_iff_and _ _).mp hx).1, ((dand_iff_and _ _).mp hx).2⟩
+   fun hBec _ R guard P Q hSub x hx =>
+    let h0 := hBec R guard P Q hSub x ⟨((dand_iff_and _ _).mp hx).1, ((dand_iff_and _ _).mp hx).2⟩
     (dand_iff_and _ _).mpr ⟨h0.1, h0.2⟩⟩
 
 -- (6) postFixed_trace_preserved
@@ -539,7 +556,7 @@ theorem postFixed_trace_preserved_equiv :
     postFixed_trace_preserved_wen_stmt.{u, v} ↔ postFixed_trace_preserved_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard K hPF s t as hTr hs =>
     hWen S A (leanToProc P) guard K ((postFixed_guardBox_iff P guard K).mpr hPF) s t (leanToList as) (trace_ofLean P hTr) hs,
-   fun hBec S A P guard K hPF s t as hTr hs =>
+   fun hBec _S _A P guard K hPF _s _t _as hTr hs =>
     hBec ((postFixed_guardBox_iff (procToLean P) guard K).mp hPF) (trace_toLean (procToLean P) hTr) hs⟩
 
 -- (7) gfp_trace_invariant
@@ -557,13 +574,13 @@ theorem gfp_trace_invariant_wen_witness : gfp_trace_invariant_wen_stmt.{u, v} :=
   @DaoliKernelExport.gfp_trace_invariant.{u, v}
 
 theorem gfp_trace_invariant_becoming_witness : gfp_trace_invariant_becoming_stmt.{u, v} :=
-  fun {_ _ _ _ _} hG {_ _} hTr => Becoming.Kernel.Modal.gfp_trace_invariant hG hTr
+  fun {_ _ _ _ _} hG {_ _} hTr => (Becoming.Kernel.Modal.gfp_step_viability _ _ _).mp hG _ ⟨_, hTr⟩
 
 theorem gfp_trace_invariant_equiv :
     gfp_trace_invariant_wen_stmt.{u, v} ↔ gfp_trace_invariant_becoming_stmt.{u, v} :=
   ⟨fun hWen S A P guard s hG t as hTr =>
     hWen S A (leanToProc P) guard s ((gfp_guardBox_iff P guard s).mpr hG) t (leanToList as) (trace_ofLean P hTr),
-   fun hBec S A P guard x hG x' us hTr =>
+   fun hBec _S _A P guard x hG _x' _us hTr =>
     hBec ((gfp_guardBox_iff (procToLean P) guard x).mp hG) (trace_toLean (procToLean P) hTr)⟩
 
 -- (8) gfp_step_viability
@@ -593,7 +610,7 @@ theorem gfp_step_viability_equiv :
      fun hAll => (gfp_guardBox_iff P guard s).mp (hRaw.2 fun t hR =>
        let ⟨as, hTr⟩ := (dexists_iff_exists _).mp hR
        hAll t ⟨listToLean as, trace_toLean P hTr⟩)⟩,
-   fun hBec S A P guard s =>
+   fun hBec _S _A P guard s =>
     let hRaw := hBec (procToLean P) guard s
     (dand_iff_and _ _).mpr
       ⟨fun hG t hR =>
@@ -619,7 +636,7 @@ theorem lfp_least_becoming_witness : lfp_least_becoming_stmt.{u} :=
 
 theorem lfp_least_equiv : lfp_least_wen_stmt.{u} ↔ lfp_least_becoming_stmt.{u} :=
   ⟨fun hWen S F K hP x hx => hWen S F K hP x hx,
-   fun hBec S F K hP x hx => hBec hP x hx⟩
+   fun hBec _S _F _K hP x hx => hBec hP x hx⟩
 
 -- (10) lfp_prefixed
 def lfp_prefixed_wen_stmt : Prop :=
@@ -637,7 +654,7 @@ theorem lfp_prefixed_becoming_witness : lfp_prefixed_becoming_stmt.{u} :=
 
 theorem lfp_prefixed_equiv : lfp_prefixed_wen_stmt.{u} ↔ lfp_prefixed_becoming_stmt.{u} :=
   ⟨fun hWen S F hM x hx => hWen S F hM x hx,
-   fun hBec S F hM x hx => hBec hM x hx⟩
+   fun hBec _S _F hM x hx => hBec hM x hx⟩
 
 -- (11) lfp_postfixed
 def lfp_postfixed_wen_stmt : Prop :=
@@ -655,7 +672,7 @@ theorem lfp_postfixed_becoming_witness : lfp_postfixed_becoming_stmt.{u} :=
 
 theorem lfp_postfixed_equiv : lfp_postfixed_wen_stmt.{u} ↔ lfp_postfixed_becoming_stmt.{u} :=
   ⟨fun hWen S F hM x hx => hWen S F hM x hx,
-   fun hBec S F hM x hx => hBec hM x hx⟩
+   fun hBec _S _F hM x hx => hBec hM x hx⟩
 
 -- (12) lfp_fixed
 def lfp_fixed_wen_stmt : Prop :=
@@ -674,7 +691,7 @@ theorem lfp_fixed_becoming_witness : lfp_fixed_becoming_stmt.{u} :=
 
 theorem lfp_fixed_equiv : lfp_fixed_wen_stmt.{u} ↔ lfp_fixed_becoming_stmt.{u} :=
   ⟨fun hWen S F hM x => let h := (dand_iff_and _ _).mp (hWen S F hM x); ⟨h.1, h.2⟩,
-   fun hBec S F hM x => let h := hBec hM x; (dand_iff_and _ _).mpr ⟨h.mp, h.mpr⟩⟩
+   fun hBec _S _F hM x => let h := hBec hM x; (dand_iff_and _ _).mpr ⟨h.mp, h.mpr⟩⟩
 
 -- (13) lfp_box_closure_nonrecurrent
 def lfp_box_closure_nonrecurrent_wen_stmt : Prop :=
@@ -701,33 +718,39 @@ theorem lfp_box_closure_nonrecurrent_equiv :
   constructor
   · intro hWen S Q F g T hS hL hRec
     have hS' : ∀ t, Le (dnOfNat T) t → (Q (g (natOfDn t)) (g (natOfDn (DNat.succ t))) → DFalse) → DFalse :=
-      fun t ht hn => (dfalse_iff_false).mp ((hS (natOfDn t) (by have h0 := natLe_of_dnatLe ht; rw [nat_roundtrip] at h0; exact h0))
+      fun t ht hn => (dfalse_iff_false).mpr ((hS (natOfDn t) (by have h0 := natLe_of_dnatLe ht; rw [nat_roundtrip] at h0; exact h0))
         fun hq => (dfalse_iff_false).mp (hn hq))
-    have hL' : Lfp.{u} S (Box.{u} S (seqRel.{u} S (relClosure.{u} S Q) F)) (g (natOfDn (dnOfNat T))) := by
-      rw [nat_roundtrip]
+    have hL' : Lfp.{u} S (Box.{u} S (seqRel.{u} S (relClosure.{u} S Q) F)) (g T) := by
       intro K hPre
       exact hL K fun x hx => hPre x ((box_seqRel_iff Q F K x).mpr hx)
-    refine (dfalse_iff_false).mp (hWen S Q F (fun k => g (natOfDn k)) (dnOfNat T) hS' hL' fun N hTN hNo => ?_)
+    have hL'' : Lfp.{u} S (Box.{u} S (seqRel.{u} S (relClosure.{u} S Q) F)) (g (natOfDn (dnOfNat T))) := by
+      rw [nat_roundtrip]; exact hL'
+    refine (dfalse_iff_false).mp (hWen S Q F (fun k => g (natOfDn k)) (dnOfNat T) hS' hL'' fun N hTN hNo => ?_)
     refine (dfalse_iff_false).mpr (hRec (natOfDn N) (by have h0 := natLe_of_dnatLe hTN; rw [nat_roundtrip] at h0; exact h0) fun ⟨t, hNt, hF⟩ => ?_)
     exact (dfalse_iff_false).mp (hNo (DaoliKernelExport.Exists.mk (dnOfNat t)
-      ((dand_iff_and _ _).mpr ⟨by apply (dle_iff_le_dn _ _).mpr; rw [nat_roundtrip]; exact hNt, by rw [nat_roundtrip]; exact hF⟩)))
+      ((dand_iff_and _ _).mpr ⟨by apply (dle_iff_le_dn _ _).mpr; rw [nat_roundtrip]; exact hNt,
+        by change F (g (natOfDn (dnOfNat t))) (g (natOfDn (dnOfNat t) + 1))
+           rw [nat_roundtrip]; exact hF⟩)))
   · intro hBec S Q F g T hS hL hRec
     have hS' : ∀ t, natOfDn T ≤ t → ¬¬ Q (g (dnOfNat t)) (g (dnOfNat (t + 1))) :=
       fun t ht hn => (dfalse_iff_false).mp (hS (dnOfNat t) (by apply (dle_iff_le_dn _ _).mpr; rw [nat_roundtrip]; exact ht)
         fun hq => (dfalse_iff_false).mpr (hn hq))
     have hL' : Becoming.Kernel.Modal.Lfp
         (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F))
-        (g (dnOfNat (natOfDn T))) := by
-      rw [dnat_roundtrip]
+        (g T) := by
       intro K hPre
       exact hL K fun x hx => hPre x ((box_seqRel_iff Q F K x).mp hx)
-    refine (dfalse_iff_false).mpr (hBec hS' hL' fun N hTN hNo => ?_)
+    have hL'' : Becoming.Kernel.Modal.Lfp
+        (Becoming.Kernel.Modal.Box (Becoming.Kernel.Modal.seqRel (Becoming.Kernel.Modal.relClosure Q) F))
+        (g (dnOfNat (natOfDn T))) := by
+      rw [dnat_roundtrip]; exact hL'
+    refine (dfalse_iff_false).mpr (@hBec S Q F (fun k => g (dnOfNat k)) (natOfDn T) hS' hL'' fun N hTN hNo => ?_)
     refine (dfalse_iff_false).mp (hRec (dnOfNat N) (by apply (dle_iff_le_dn _ _).mpr; rw [nat_roundtrip]; exact hTN) fun hEx => ?_)
     have ⟨t, ht⟩ := (dexists_iff_exists _).mp hEx
     have ⟨hNt, hF⟩ := (dand_iff_and _ _).mp ht
-    exact hNo ⟨natOfDn t, by have h0 := natLe_of_dnatLe hNt; rw [nat_roundtrip] at h0; exact h0,
+    exact (dfalse_iff_false).mpr (hNo ⟨natOfDn t, by have h0 := natLe_of_dnatLe hNt; rw [nat_roundtrip] at h0; exact h0,
       by change F (g (dnOfNat (natOfDn t))) (g (dnOfNat (natOfDn (DNat.succ t))))
-         rw [dnat_roundtrip, dnat_roundtrip]; exact hF⟩
+         rw [dnat_roundtrip, dnat_roundtrip]; exact hF⟩)
 
 -- ============================================================================
 -- 3. Section 2: Bounded Iteration Mother Theorems (2 theorems)
@@ -757,7 +780,8 @@ theorem iter_iff_gfp_of_bounded_becoming_witness : iter_iff_gfp_of_bounded_becom
 
 theorem iter_iff_gfp_of_bounded_equiv :
     iter_iff_gfp_of_bounded_wen_stmt.{u} ↔ iter_iff_gfp_of_bounded_becoming_stmt.{u} :=
-  ⟨fun hWen S Φ V₀ hM hS hB all w y =>
+  ⟨fun hWen S Φ V₀ hM0 hS hB all w y =>
+    let hM := monoToWen hM0
     let hRaw := (dand_iff_and _ _).mp
       (hWen S Φ V₀ hM hS hB (leanToList all) (fun x hx => (mem_leanToList_iff x all).mpr (w x hx)) y)
     ⟨fun hi => (gfp_iff Φ y).mp (hRaw.1 (by rw [length_leanToList_dn]; exact (iter_dn_iff hM all.length y).mpr hi)),
@@ -766,7 +790,7 @@ theorem iter_iff_gfp_of_bounded_equiv :
        rw [length_leanToList_dn] at h0
        exact h0)⟩,
    fun hBec S Φ V₀ hM hS hB all w y =>
-    let hRaw := hBec hM hS hB (fun x hx => (mem_listToLean_iff x all).mp (w x hx)) y
+    let hRaw := hBec (monoToLean hM) hS hB (fun x hx => (mem_listToLean_iff x all).mp (w x hx)) y
     (dand_iff_and _ _).mpr
       ⟨fun hi => (gfp_iff Φ y).mpr (hRaw.mp (by rw [← length_listToLean]; exact (iter_nat_iff hM (length.{u} S all) y).mp hi)),
        fun hg => (iter_nat_iff hM (length.{u} S all) y).mpr (by
@@ -805,10 +829,11 @@ theorem iter_within_pred_length_becoming_witness : iter_within_pred_length_becom
 theorem iter_within_pred_length_equiv :
     iter_within_pred_length_wen_stmt.{u} ↔ iter_within_pred_length_becoming_stmt.{u} := by
   constructor
-  · intro hWen S Ψ W₀ hM hS all y n hE hL hC hF m h
-    have hIff := iter_dn_iff hM n y (Φ := Ψ) (V₀ := W₀)
+  · intro hWen S Ψ W₀ hM0 hS all y n hE hL hC hF m h
+    let hM := monoToWen hM0
+    have hIff := @iter_dn_iff.{u} S Ψ W₀ hM n y
     have hL' : DEq.{1} DNat (length.{u} S (leanToList all)) (DNat.succ (dnOfNat n)) :=
-      (deq_iff_eq _ _).mpr (natOfDn_inj (by rw [length_leanToList, nat_roundtrip]; exact hL))
+      (deq_iff_eq _ _).mpr (natOfDn_inj ((length_leanToList all).trans (hL.trans (congrArg Nat.succ (nat_roundtrip n).symm))))
     have hGiv : ∀ z, givesStep.{u} S Ψ (iter.{u} S Ψ W₀ (dnOfNat n) y) (fun _ => DTrue) z ↔
         Becoming.Iteration.givesStep Ψ (Becoming.Iteration.iter Ψ W₀ n y) (fun _ => True) z :=
       fun z => givesStep_iff hM hIff (fun _ => dtrue_iff_true) z
@@ -823,7 +848,7 @@ theorem iter_within_pred_length_equiv :
       (fun x => (mem_leanToList_iff x all).mpr (hE x)) hL'
       ((commutes_iff hM hIff).mpr hC) hF' (dnOfNat m) ((iter_dn_iff hM m y).mpr h))
   · intro hBec S Ψ W₀ hM hS all y n hE hL hC hF m h
-    have hIff := iter_nat_iff hM n y (Φ := Ψ) (V₀ := W₀)
+    have hIff := @iter_nat_iff.{u} S Ψ W₀ hM n y
     have hL' : (listToLean all).length = natOfDn n + 1 := by
       rw [← length_listToLean]; exact congrArg natOfDn ((deq_iff_eq _ _).mp hL)
     have hGiv : ∀ z, givesStep.{u} S Ψ (iter.{u} S Ψ W₀ n y) (fun _ => DTrue) z ↔
@@ -835,7 +860,7 @@ theorem iter_within_pred_length_equiv :
       have fz := (dand_iff_and _ _).mp (hF z)
       exact ⟨fun hw => (hGiv z).mp (fz.1 fun hw0 => hIff.mpr (hw hw0)),
              fun hg hw0 => hIff.mp (fz.2 ((hGiv z).mpr hg) hw0)⟩
-    exact hIff.mpr (hBec hM hS (fun x => (mem_listToLean_iff x all).mp (hE x)) hL'
+    exact hIff.mpr (hBec (monoToLean hM) hS (fun x => (mem_listToLean_iff x all).mp (hE x)) hL'
       ((commutes_iff hM hIff).mp hC) hF' (natOfDn m) ((iter_nat_iff hM m y).mp h))
 
 -- ============================================================================
@@ -845,7 +870,7 @@ theorem iter_within_pred_length_equiv :
 -- (16) OrderedScale.interchange_iff_comm_assoc
 def OrderedScale_interchange_iff_comm_assoc_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a),
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a),
     DAnd (Interchange.{u} V ad →
             DAnd (∀ a b, DEq.{u + 1} V (ad a b) (ad b a))
                  (∀ a b c, DEq.{u + 1} V (ad (ad a b) c) (ad a (ad b c))))
@@ -894,10 +919,10 @@ theorem OrderedScale_interchange_iff_comm_assoc_equiv :
 -- (17) storage_step_le (DiscreteDissipative.storage_step_le)
 def storage_step_le_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hCancel : RightCancellative.{u} V ad le0)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hCancel : RightCancellative.{u} V ad le0)
     (X : Type v) (U : Type w) (Y : Type z)
     (st : X → U → X → Prop) (ot : X → U → Y) (sg : X → V) (ir orr : U → Y → V),
     IsDissipative.{u, v, w, z} V ad le0 X U Y st ot sg ir orr →
@@ -931,7 +956,7 @@ theorem storage_step_le_equiv :
       (fun _ _ _ _ h1 h2 => M.add_le_add h1 h2) (fun _ _ _ h => hC h)
       X U Y D.step D.out D.storage D.inRate D.outRate D.dissipative Allowed hN x x' u
       ((dand_iff_and _ _).mpr hS),
-   fun hBec V z0 ad le0 hr ht hza haz ha hC X U Y st ot sg ir orr hD Allowed hN x x' u hS =>
+   fun hBec _V z0 ad le0 hr ht hza haz ha hC _X _U _Y st ot sg ir orr hD _Allowed hN _x _x' _u hS =>
     let M := mkScale z0 ad le0 hr ht hza haz ha
     let D := mkDiss M st ot sg ir orr hD
     hBec D (fun {a b c} h => hC a b c h) hN ((dand_iff_and _ _).mp hS)⟩
@@ -939,10 +964,10 @@ theorem storage_step_le_equiv :
 -- (18) DiscreteDissipative.storage_trace_le
 def DiscreteDissipative_storage_trace_le_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hCancel : RightCancellative.{u} V ad le0)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hCancel : RightCancellative.{u} V ad le0)
     (X : Type v) (U : Type w) (Y : Type z)
     (st : X → U → X → Prop) (ot : X → U → Y) (sg : X → V) (ir orr : U → Y → V),
     IsDissipative.{u, v, w, z} V ad le0 X U Y st ot sg ir orr →
@@ -1001,10 +1026,10 @@ theorem DiscreteDissipative_storage_trace_le_equiv :
 -- (19) DiscreteDissipative.stretch_paired_le
 def DiscreteDissipative_stretch_paired_le_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hI : Interchange.{u} V ad)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hI : Interchange.{u} V ad)
     (X : Type v) (U : Type w) (Y : Type z)
     (st : X → U → X → Prop) (ot : X → U → Y) (sg : X → V) (ir orr : U → Y → V),
     IsDissipative.{u, v, w, z} V ad le0 X U Y st ot sg ir orr →
@@ -1047,7 +1072,7 @@ theorem DiscreteDissipative_stretch_paired_le_equiv :
       X U Y D.step D.out D.storage D.inRate D.outRate D.dissipative
       (fun t => x (natOfDn t)) (fun t => u0 (natOfDn t))
       (fun t => hRun (natOfDn t)) (dnOfNat n) (dnOfNat S)
-    rw [dadd_eq_add, nat_roundtrip, nat_roundtrip, nat_roundtrip] at h0
+    rw [dadd_eq_add, nat_roundtrip, nat_roundtrip] at h0
     rw [scaleSum_steps_dn M.zero M.add (fun t => D.outRate (u0 t) (D.out (x t) (u0 t))) M rfl rfl n S,
         scaleSum_steps_dn M.zero M.add (fun t => D.inRate (u0 t) (D.out (x t) (u0 t))) M rfl rfl n S] at h0
     exact h0
@@ -1060,6 +1085,7 @@ theorem DiscreteDissipative_stretch_paired_le_equiv :
     have hSumOut := scaleSum_steps_nat M (fun t => orr (u0 t) (ot (x t) (u0 t))) (natOfDn n) (natOfDn S)
     have hSumIn := scaleSum_steps_nat M (fun t => ir (u0 t) (ot (x t) (u0 t))) (natOfDn n) (natOfDn S)
     rw [dnat_roundtrip, dnat_roundtrip] at hSumOut hSumIn
+    dsimp only [D, mkDiss] at h0
     rw [← hSumOut, ← hSumIn] at h0
     change le0 (ad (sg (x (dnOfNat (natOfDn S + natOfDn n)))) _) (ad (sg (x (dnOfNat (natOfDn S)))) _) at h0
     have hSumIdx : dnOfNat (natOfDn S + natOfDn n) = dadd S n :=
@@ -1070,10 +1096,10 @@ theorem DiscreteDissipative_stretch_paired_le_equiv :
 -- (20) neutral_pair_invariant
 def neutral_pair_invariant_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hCancel : RightCancellative.{u} V ad le0)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hCancel : RightCancellative.{u} V ad le0)
     (X : Type v) (U : Type w) (Y : Type z)
     (st : X → U → X → Prop) (ot : X → U → Y) (sg : X → V) (ir orr : U → Y → V),
     IsDissipative.{u, v, w, z} V ad le0 X U Y st ot sg ir orr →
@@ -1106,7 +1132,7 @@ theorem neutral_pair_invariant_equiv :
       (fun _ _ _ _ h1 h2 => M.add_le_add h1 h2) (fun _ _ _ h => hC h)
       X U Y D.step D.out D.storage D.inRate D.outRate D.dissipative Allowed R hN
       x hx y (DaoliKernelExport.Exists.mk u0 ((dand_iff_and _ _).mpr hSt)),
-   fun hBec V z0 ad le0 hr ht hza haz ha hC X U Y st ot sg ir orr hD Allowed R hN x hx y hRel =>
+   fun hBec _V z0 ad le0 hr ht hza haz ha hC _X _U _Y st ot sg ir orr hD _Allowed R hN x hx y hRel =>
     let M := mkScale z0 ad le0 hr ht hza haz ha
     let D := mkDiss M st ot sg ir orr hD
     let ⟨u0, hSt⟩ := (dexists_iff_exists _).mp hRel
@@ -1115,10 +1141,10 @@ theorem neutral_pair_invariant_equiv :
 -- (21) Network.pooled_le
 def Network_pooled_le_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hI : Interchange.{u} V ad)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hI : Interchange.{u} V ad)
     (ι : Type q) (X : Type v) (U : Type w)
     (nodes : DaoliKernelExport.List.{q} ι) (st : X → U → X → Prop)
     (sg : ι → X → V) (ir orr : ι → X → U → V),
@@ -1136,14 +1162,14 @@ def Network_pooled_le_becoming_stmt : Prop :=
       M.le (M.add (M.sum N.nodes (fun j => N.storage j x')) (M.sum N.nodes (fun j => N.outRate j x u0)))
            (M.add (M.sum N.nodes (fun j => N.storage j x)) (M.sum N.nodes (fun j => N.inRate j x u0)))
 
-theorem Network_pooled_le_wen_witness : Network_pooled_le_wen_stmt.{u, q, v, w} :=
+theorem Network_pooled_le_wen_witness : Network_pooled_le_wen_stmt.{u, v, w, q} :=
   @DaoliKernelExport.Network.pooled_le.{u, q, v, w}
 
-theorem Network_pooled_le_becoming_witness : Network_pooled_le_becoming_stmt.{u, q, v, w} :=
+theorem Network_pooled_le_becoming_witness : Network_pooled_le_becoming_stmt.{u, v, w, q} :=
   fun {_ _ _ _ _} N hI {_ _ _} h => Becoming.Kernel.DissipativeOpen.Network.pooled_le N hI h
 
 theorem Network_pooled_le_equiv :
-    Network_pooled_le_wen_stmt.{u, q, v, w} ↔ Network_pooled_le_becoming_stmt.{u, q, v, w} := by
+    Network_pooled_le_wen_stmt.{u, v, w, q} ↔ Network_pooled_le_becoming_stmt.{u, v, w, q} := by
   constructor
   · intro hWen V M ι X U N hI x x' u0 hS
     have h0 := hWen V M.zero M.add M.le M.le_refl (fun _ _ _ h1 h2 => M.le_trans h1 h2)
@@ -1176,53 +1202,53 @@ theorem Network_pooled_le_equiv :
 -- (22) cyclic_scale_pair_dissipative_invariant
 def cyclic_scale_pair_dissipative_invariant_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (ad : V → V → V) (le0 : V → V → Prop)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (hI : Interchange.{u} V ad) (hCancel : RightCancellative.{u} V ad le0)
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hI : Interchange.{u} V ad) (_hCancel : RightCancellative.{u} V ad le0)
     (X₁ : Type v₁) (U₁ : Type w₁) (Y₁ : Type z₁)
     (X₂ : Type v₂) (U₂ : Type w₂) (Y₂ : Type z₂)
     (st1 : X₁ → U₁ → X₁ → Prop) (ot1 : X₁ → U₁ → Y₁) (sg1 : X₁ → V) (ir1 orr1 : U₁ → Y₁ → V)
     (st2 : X₂ → U₂ → X₂ → Prop) (ot2 : X₂ → U₂ → Y₂) (sg2 : X₂ → V) (ir2 orr2 : U₂ → Y₂ → V),
     IsDissipative.{u, v₁, w₁, z₁} V ad le0 X₁ U₁ Y₁ st1 ot1 sg1 ir1 orr1 →
     IsDissipative.{u, v₂, w₂, z₂} V ad le0 X₂ U₂ Y₂ st2 ot2 sg2 ir2 orr2 →
-    ∀ (Allowed : Prod.{v₁, v₂} X₁ X₂ → Prod.{w₁, w₂} U₁ U₂ → Prop) (R : V),
-      (∀ x1 x2 u1 u2, Allowed (Prod.mk x1 x2) (Prod.mk u1 u2) →
+    ∀ (Allowed : DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂ → DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂ → Prop) (R : V),
+      (∀ x1 x2 u1 u2, Allowed (DaoliKernelExport.Prod.mk x1 x2) (DaoliKernelExport.Prod.mk u1 u2) →
         le0 (ad (ir1 u1 (ot1 x1 u1)) (ir2 u2 (ot2 x2 u2))) (ad (orr1 u1 (ot1 x1 u1)) (orr2 u2 (ot2 x2 u2)))) →
       DAnd
-        (∀ p : Prod.{v₁, v₂} X₁ X₂,
-          le0 (ad (sg1 (Prod.fst.{v₁, v₂} X₁ X₂ p)) (sg2 (Prod.snd.{v₁, v₂} X₁ X₂ p))) R →
-          Box.{max v₁ v₂} (Prod.{v₁, v₂} X₁ X₂)
-            (StepRel.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-              (dd_proc.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-                (fun p0 u0 p1 => DAnd (st1 (Prod.fst.{v₁, v₂} X₁ X₂ p0) (Prod.fst.{w₁, w₂} U₁ U₂ u0) (Prod.fst.{v₁, v₂} X₁ X₂ p1))
-                                      (st2 (Prod.snd.{v₁, v₂} X₁ X₂ p0) (Prod.snd.{w₁, w₂} U₁ U₂ u0) (Prod.snd.{v₁, v₂} X₁ X₂ p1)))
+        (∀ p : DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂,
+          le0 (ad (sg1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p)) (sg2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p))) R →
+          Box.{max v₁ v₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂)
+            (StepRel.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+              (dd_proc.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+                (fun p0 u0 p1 => DAnd (st1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.fst.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p1))
+                                      (st2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.snd.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p1)))
                 Allowed))
-            (fun p0 => le0 (ad (sg1 (Prod.fst.{v₁, v₂} X₁ X₂ p0)) (sg2 (Prod.snd.{v₁, v₂} X₁ X₂ p0))) R) p)
+            (fun p0 => le0 (ad (sg1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0)) (sg2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0))) R) p)
         (DAnd
           (∀ x1 x2, le0 (ad (sg1 x1) (sg2 x2)) R →
-            Gfp.{max v₁ v₂} (Prod.{v₁, v₂} X₁ X₂)
-              (guardBoxOp.{max v₁ v₂} (Prod.{v₁, v₂} X₁ X₂)
-                (StepRel.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-                  (dd_proc.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-                    (fun p0 u0 p1 => DAnd (st1 (Prod.fst.{v₁, v₂} X₁ X₂ p0) (Prod.fst.{w₁, w₂} U₁ U₂ u0) (Prod.fst.{v₁, v₂} X₁ X₂ p1))
-                                          (st2 (Prod.snd.{v₁, v₂} X₁ X₂ p0) (Prod.snd.{w₁, w₂} U₁ U₂ u0) (Prod.snd.{v₁, v₂} X₁ X₂ p1)))
+            Gfp.{max v₁ v₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂)
+              (guardBoxOp.{max v₁ v₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂)
+                (StepRel.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+                  (dd_proc.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+                    (fun p0 u0 p1 => DAnd (st1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.fst.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p1))
+                                          (st2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.snd.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p1)))
                     Allowed))
-                (fun p0 => le0 (ad (sg1 (Prod.fst.{v₁, v₂} X₁ X₂ p0)) (sg2 (Prod.snd.{v₁, v₂} X₁ X₂ p0))) R))
-              (Prod.mk x1 x2))
+                (fun p0 => le0 (ad (sg1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0)) (sg2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0))) R))
+              (DaoliKernelExport.Prod.mk x1 x2))
           (∀ x1 x2 x1' x2' us, le0 (ad (sg1 x1) (sg2 x2)) R →
-            Trace.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-              (dd_proc.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-                (fun p0 u0 p1 => DAnd (st1 (Prod.fst.{v₁, v₂} X₁ X₂ p0) (Prod.fst.{w₁, w₂} U₁ U₂ u0) (Prod.fst.{v₁, v₂} X₁ X₂ p1))
-                                      (st2 (Prod.snd.{v₁, v₂} X₁ X₂ p0) (Prod.snd.{w₁, w₂} U₁ U₂ u0) (Prod.snd.{v₁, v₂} X₁ X₂ p1)))
+            Trace.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+              (dd_proc.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+                (fun p0 u0 p1 => DAnd (st1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.fst.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p1))
+                                      (st2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.snd.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p1)))
                 Allowed)
-              (Prod.mk x1 x2) us (Prod.mk x1' x2') →
+              (DaoliKernelExport.Prod.mk x1 x2) us (DaoliKernelExport.Prod.mk x1' x2') →
             le0 (ad (sg1 x1') (sg2 x2')) R))
 
 def cyclic_scale_pair_dissipative_invariant_becoming_stmt : Prop :=
   ∀ {V : Type u} {M : Becoming.Kernel.DissipativeOpen.OrderedScale V}
     (hI : Becoming.Kernel.DissipativeOpen.Interchange M)
-    (hCancel : Becoming.Kernel.DissipativeOpen.RightCancellative M)
+    (_hCancel : Becoming.Kernel.DissipativeOpen.RightCancellative M)
     {X₁ : Type v₁} {U₁ : Type w₁} {Y₁ : Type z₁}
     {X₂ : Type v₂} {U₂ : Type w₂} {Y₂ : Type z₂}
     (D₁ : Becoming.Kernel.DissipativeOpen.DiscreteDissipative V M X₁ U₁ Y₁)
@@ -1258,7 +1284,7 @@ theorem cyclic_scale_pair_dissipative_invariant_equiv :
       cyclic_scale_pair_dissipative_invariant_becoming_stmt.{u, v₁, w₁, z₁, v₂, w₂, z₂} := by
   constructor
   · intro hWen V M hI hC X₁ U₁ Y₁ X₂ U₂ Y₂ D₁ D₂ Allowed R hN
-    let AllowedW : Prod.{v₁, v₂} X₁ X₂ → Prod.{w₁, w₂} U₁ U₂ → Prop :=
+    let AllowedW : DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂ → DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂ → Prop :=
       fun p u0 => Allowed (prodToLean p) (prodToLean u0)
     have hRaw := (dand_iff_and _ _).mp (hWen V M.zero M.add M.le M.le_refl
       (fun _ _ _ h1 h2 => M.le_trans h1 h2)
@@ -1288,16 +1314,17 @@ theorem cyclic_scale_pair_dissipative_invariant_equiv :
       refine hPair.2 x1 x2 x1' x2' (listMapOfLean leanToProd us) hSub ?_
       have hTrP : ∀ (p q : X₁ × X₂) (ws : _root_.List (U₁ × U₂)),
           Generative.Trace ((Becoming.Kernel.DissipativeOpen.coupledScalePair hI D₁ D₂).toProcess Allowed) p ws q →
-          Trace.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-            (dd_proc.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-              (fun p0 u0 p1 => DAnd (D₁.step (Prod.fst p0) (Prod.fst u0) (Prod.fst p1))
-                                    (D₂.step (Prod.snd p0) (Prod.snd u0) (Prod.snd p1))) AllowedW)
+          Trace.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+            (dd_proc.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+              (fun p0 u0 p1 => DAnd (D₁.step (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.fst.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p1))
+                                    (D₂.step (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.snd.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p1))) AllowedW)
             (leanToProd p) (listMapOfLean leanToProd ws) (leanToProd q) := by
         intro p q ws tr
         induction tr with
         | nil s0 => exact Trace.nil (leanToProd s0)
         | cons hSt _ ih =>
-          exact Trace.cons _ _ _ _ _ ((dand_iff_and _ _).mpr ⟨hSt.1, (dand_iff_and _ _).mpr hSt.2⟩) ih
+          refine Trace.cons _ _ _ _ _ ?_ ih
+          exact (dand_iff_and _ _).mpr ⟨hSt.1, (dand_iff_and _ _).mpr hSt.2⟩
       exact hTrP (x1, x2) (x1', x2') us hTr
   · intro hBec V z0 ad le0 hr ht hza haz ha hI hC X₁ U₁ Y₁ X₂ U₂ Y₂ st1 ot1 sg1 ir1 orr1 st2 ot2 sg2 ir2 orr2 hD1 hD2 Allowed R hN
     let M := mkScale z0 ad le0 hr ht hza haz ha
@@ -1323,11 +1350,11 @@ theorem cyclic_scale_pair_dissipative_invariant_equiv :
       exact hS.2 (prodToLean q) ⟨prodToLean u0, hP.1, (dand_iff_and _ _).mp hP.2⟩
     · intro x1 x2 x1' x2' us hSub hTr
       refine hRaw.2.2 x1 x2 x1' x2' (listMapToLean prodToLean us) hSub ?_
-      have hTrL : ∀ (p q : Prod.{v₁, v₂} X₁ X₂) (ws : DaoliKernelExport.List.{max w₁ w₂} (Prod.{w₁, w₂} U₁ U₂)),
-          Trace.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-            (dd_proc.{max v₁ v₂, max w₁ w₂} (Prod.{v₁, v₂} X₁ X₂) (Prod.{w₁, w₂} U₁ U₂)
-              (fun p0 u0 p1 => DAnd (st1 (Prod.fst p0) (Prod.fst u0) (Prod.fst p1))
-                                    (st2 (Prod.snd p0) (Prod.snd u0) (Prod.snd p1))) Allowed) p ws q →
+      have hTrL : ∀ (p q : DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (ws : DaoliKernelExport.List.{max w₁ w₂} (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)),
+          Trace.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+            (dd_proc.{max v₁ v₂, max w₁ w₂} (DaoliKernelExport.Prod.{v₁, v₂} X₁ X₂) (DaoliKernelExport.Prod.{w₁, w₂} U₁ U₂)
+              (fun p0 u0 p1 => DAnd (st1 (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.fst.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.fst.{v₁, v₂} X₁ X₂ p1))
+                                    (st2 (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p0) (DaoliKernelExport.Prod.snd.{w₁, w₂} U₁ U₂ u0) (DaoliKernelExport.Prod.snd.{v₁, v₂} X₁ X₂ p1))) Allowed) p ws q →
           Generative.Trace ((Becoming.Kernel.DissipativeOpen.coupledScalePair hIL D₁ D₂).toProcess AllowedL)
             (prodToLean p) (listMapToLean prodToLean ws) (prodToLean q) := by
         intro p q ws tr
@@ -1335,8 +1362,9 @@ theorem cyclic_scale_pair_dissipative_invariant_equiv :
         | nil s0 => exact .nil (prodToLean s0)
         | cons _ _ _ _ _ hSt _ ih =>
           have hP := (dand_iff_and _ _).mp hSt
-          exact .cons ⟨hP.1, (dand_iff_and _ _).mp hP.2⟩ ih
-      exact hTrL (Prod.mk x1 x2) (Prod.mk x1' x2') us hTr
+          refine .cons ?_ ih
+          exact ⟨hP.1, (dand_iff_and _ _).mp hP.2⟩
+      exact hTrL (DaoliKernelExport.Prod.mk x1 x2) (DaoliKernelExport.Prod.mk x1' x2') us hTr
 
 -- ============================================================================
 -- 5. Section 4: ScaleTube & VSimulation Mother Theorems (2 theorems)
@@ -1345,11 +1373,11 @@ theorem cyclic_scale_pair_dissipative_invariant_equiv :
 -- (23) ScaleTube.certifies_gfp
 def ScaleTube_certifies_gfp_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
-    (S : Type v) (d : S → S → V) (qr : ∀ x, DEq.{u + 1} V (d x x) z0)
-    (qt : ∀ x y z, le0 (d x z) (ad (d x y) (d y z)))
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (S : Type v) (d : S → S → V) (_qr : ∀ x, DEq.{u + 1} V (d x x) z0)
+    (_qt : ∀ x y z, le0 (d x z) (ad (d x y) (d y z)))
     (st rf : S → S) (vb : S → Prop) (gn : V → V) (ep rd : V),
     (∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2)) → le0 (ad (gn rd) ep) rd →
     (∀ s, le0 (d (st s) (rf (st s))) (ad (gn (d s (rf s))) ep)) →
@@ -1382,7 +1410,7 @@ theorem ScaleTube_certifies_gfp_equiv :
         S T.metric.d (fun x => (deq_iff_eq _ _).mpr (T.metric.refl x)) T.metric.tri
         T.step T.ref T.viable T.gain T.ε T.radius
         (fun _ _ h => T.gain_mono h) T.radius_closed T.step_contract T.tube_sound s hs),
-   fun hBec V z0 le0 ad hr ht hza haz ha S d qr qt st rf vb gn ep rd gm rc sc ts s hs =>
+   fun hBec _V z0 le0 ad hr ht hza haz ha S d qr qt st rf vb gn ep rd gm rc sc ts s hs =>
     let M := mkScale z0 ad le0 hr ht hza haz ha
     let T : Becoming.Kernel.Enriched.ScaleTube M S :=
       { metric := ⟨d, fun x => (deq_iff_eq _ _).mp (qr x), qt⟩
@@ -1401,15 +1429,15 @@ theorem ScaleTube_certifies_gfp_equiv :
 -- (24) VSimulation.absorbing_radius_transfer
 def VSimulation_absorbing_radius_transfer_wen_stmt : Prop :=
   ∀ (V : Type u) (z0 : V) (le0 : V → V → Prop) (ad : V → V → V)
-    (hr : ∀ a, le0 a a) (ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
-    (hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
-    (ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
+    (_hr : ∀ a, le0 a a) (_ht : ∀ a b c, le0 a b → le0 b c → le0 a c)
+    (_hza : ∀ a, DEq.{u + 1} V (ad z0 a) a) (_haz : ∀ a, DEq.{u + 1} V (ad a z0) a)
+    (_ha : ∀ a b c d, le0 a b → le0 c d → le0 (ad a c) (ad b d))
     (S : Type v) (A : Type w) (Q : Type z) (B : Type q)
     (P : DaoliKernelExport.Process.{v, w} S A) (R : DaoliKernelExport.Process.{z, q} Q B)
     (nr : S → Q → V → Prop) (gn : V → V)
-    (nm : ∀ s q' r1 r2, le0 r1 r2 → nr s q' r1 → nr s q' r2)
-    (gm : ∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2))
-    (ss : ∀ s a s' q' r, Process.step.{v, w} S A P s a s' → nr s q' r →
+    (_nm : ∀ s q' r1 r2, le0 r1 r2 → nr s q' r1 → nr s q' r2)
+    (_gm : ∀ r1 r2, le0 r1 r2 → le0 (gn r1) (gn r2))
+    (_ss : ∀ s a s' q' r, Process.step.{v, w} S A P s a s' → nr s q' r →
       DaoliKernelExport.Exists.{q + 1} B (fun b => DaoliKernelExport.Exists.{z + 1} Q (fun q'' =>
         DAnd (Process.step.{z, q} Q B R q' b q'') (nr s' q'' (gn r)))))
     (radius : V),

@@ -48,7 +48,17 @@
     (@Exists.{succ u} U (函 (h:U)=>C h ∧ (select h ∧ (Agree h g ∧ Tail h))))
     hWitness (函 h hw=>⟨h,⟨fstP hw,⟨sndP (through_closed through) g chosen h (fstP (sndP hw)),sndP hw⟩⟩⟩))。
 
-律 验界导总束 (P:命) (h:P):P 证
-  确 (令 _:=@agree_refutes_exact_classifier.{0}、令 _:=@prefix_factored_closed.{0,0}、
+律 验界导总束 :
+    (∀ (U:Type 0) (Agree:U→U→命) (TailProp:U→命) (u1 u2:U),
+      Agree u1 u2 → TailProp u1 → ~TailProp u2 → ∀ (cert:U→命), Closed.{0} Agree cert →
+      ((∀ u:U, cert u → TailProp u) → ~cert u1) ∧
+      (((∀ u:U, TailProp u → cert u) → cert u2) ∧
+      ~((∀ u:U, TailProp u → cert u) ∧ (∀ u:U, cert u → TailProp u)))) ∧
+    (∀ (U:Type 0) (Agree:U→U→命) (select:U→命),
+      (∀ x y:U, Agree x y → (select x ↔ select y)) →
+      Closed.{0} Agree select ∧ Closed.{0} (函 (a b:U)=>Agree b a) select) 证
+  确 (令 _:=@prefix_factored_closed.{0,0}、
       令 _:=@sound_prefix_monitor_passes_bad.{0,0}、令 _:=@prefix_split_not_both_right.{0,0,0,0}、
-      令 _:=@through_closed.{0}、令 _:=@unselected_beyond_agree.{0}、h)。
+      令 _:=@unselected_beyond_agree.{0}、
+      并证 (函 U Agree TailProp u1 u2 hA hY hN cert hC=>@agree_refutes_exact_classifier.{0} U Agree TailProp u1 u2 hA hY hN cert hC)
+           (函 U Agree select through=>@through_closed.{0} U Agree select through))。

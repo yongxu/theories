@@ -185,8 +185,15 @@
   确 (@eq_subst.{0} 然否 (函 (b:然否)=>condBool b (反 (unfolding n x x)) (unfolding n (继 n) x) = 反 (unfolding n x x))
     然 (natEq (继 n) (继 n)) (@eq_symm.{0} 然否 (natEq (继 n) (继 n)) 然 (p4_natEq_refl (继 n))) (@自同.{1} 然否 (反 (unfolding n x x))))。
 
-// 4. 四展开总束（Pillar 4 不可约母核锚点）
-律 四展开总束 (P:命) (h:P):P 证
-  确 (令 _:=@gap_unsaid.{0,0}、令 _:=@fixed_of_complete.{0,0}、
-      令 _:=@claims_incomplete.{0}、令 _:=@complete_iff_alike.{0,0}、
-      令 _:=@Unfolds.never_returns.{0,0}、令 _:=unfolding_unfolds、h)。
+// 4. 四展开总束（Pillar 4 不可约母核锚点：语句直连核心母律 + let 锁定全 6 母律）
+律 四展开总束 :
+    (∀ (A:Type 0) (B:Type 0) (same:B→B→命) (f:B→B),
+      Moves.{0} B same f → ∀ (ψ:A→A→B), ~Says.{0,0} A B same ψ (gap.{0,0} A B f ψ)) ∧
+    ((∀ (A:Type 0) (ψ:A→A→命), ~(∀ g:A→命, Says.{0,0} A 命 (函 (P Q:命)=>P ↔ Q) ψ g)) ∧
+     Unfolds.{0,0} 数 然否 (函 (a b:然否)=>a = b) 反 unfolding) 证
+  确 (令 _:=@fixed_of_complete.{0,0}、
+      令 _:=@complete_iff_alike.{0,0}、
+      令 _:=@Unfolds.never_returns.{0,0}、
+      并证 (函 A B same f moves ψ=>@gap_unsaid.{0,0} A B same f moves ψ)
+           (并证 (函 A ψ=>@claims_incomplete.{0} A ψ)
+                unfolding_unfolds))。

@@ -49,7 +49,7 @@ theorem dadd_eq_add (a b : DNat) : natOfDn (dadd a b) = natOfDn a + natOfDn b :=
     rw [ih, Nat.succ_add]
 
 theorem dn_add_eq (a b : Nat) : dnOfNat (a + b) = dadd (dnOfNat a) (dnOfNat b) :=
-  natOfDn_inj ((nat_roundtrip _).trans ((congrArg₂ (· + ·) (nat_roundtrip a).symm (nat_roundtrip b).symm).trans (dadd_eq_add _ _).symm))
+  natOfDn_inj ((nat_roundtrip _).trans ((congr (congrArg (· + ·) (nat_roundtrip a).symm) (nat_roundtrip b).symm).trans (dadd_eq_add _ _).symm))
 
 theorem pred_eq_pred (n : DNat) : natOfDn (p3_pred n) = Nat.pred (natOfDn n) := by
   cases n <;> rfl
@@ -63,7 +63,7 @@ theorem sub_eq_sub (a b : DNat) : natOfDn (p3_sub a b) = natOfDn a - natOfDn b :
     rfl
 
 theorem dn_sub_eq (a b : Nat) : dnOfNat (a - b) = p3_sub (dnOfNat a) (dnOfNat b) :=
-  natOfDn_inj ((nat_roundtrip _).trans ((congrArg₂ (· - ·) (nat_roundtrip a).symm (nat_roundtrip b).symm).trans (sub_eq_sub _ _).symm))
+  natOfDn_inj ((nat_roundtrip _).trans ((congr (congrArg (· - ·) (nat_roundtrip a).symm) (nat_roundtrip b).symm).trans (sub_eq_sub _ _).symm))
 
 theorem mul_eq_mul (a b : DNat) : natOfDn (p3_mul a b) = natOfDn a * natOfDn b := by
   induction a with
@@ -152,29 +152,29 @@ theorem length_listToLean {A : Type u} :
 
 theorem mem_leanToList_iff {A : Type u} (x : A) :
     ∀ xs : _root_.List A, Mem.{u} A x (leanToList xs) ↔ x ∈ xs
-  | [] => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | [] => ⟨fun h => False.elim (DFalse.rec (fun _ => False) (mem_nil_absurd.{u} A x h)), fun h => nomatch h⟩
   | hd :: tl =>
     ⟨fun h => match h with
-      | Mem.head _ => .head _
-      | Mem.tail _ _ h' => .tail _ ((mem_leanToList_iff x tl).mp h'),
+      | @Mem.head _ _ _ => .head _
+      | @Mem.tail _ _ _ _ h' => .tail _ ((mem_leanToList_iff x tl).mp h'),
      fun h => match h with
-      | .head _ => Mem.head _
-      | .tail _ h' => Mem.tail _ _ ((mem_leanToList_iff x tl).mpr h')⟩
+      | .head _ => @Mem.head A x (leanToList tl)
+      | .tail _ h' => @Mem.tail A x hd (leanToList tl) ((mem_leanToList_iff x tl).mpr h')⟩
 
 theorem mem_listToLean_iff {A : Type u} (x : A) :
     ∀ xs : DaoliKernelExport.List.{u} A, Mem.{u} A x xs ↔ x ∈ listToLean xs
-  | DaoliKernelExport.List.nil => ⟨fun h => nomatch h, fun h => nomatch h⟩
+  | DaoliKernelExport.List.nil => ⟨fun h => False.elim (DFalse.rec (fun _ => False) (mem_nil_absurd.{u} A x h)), fun h => nomatch h⟩
   | DaoliKernelExport.List.cons hd tl =>
     ⟨fun h => match h with
-      | Mem.head _ => .head _
-      | Mem.tail _ _ h' => .tail _ ((mem_listToLean_iff x tl).mp h'),
+      | @Mem.head _ _ _ => .head _
+      | @Mem.tail _ _ _ _ h' => .tail _ ((mem_listToLean_iff x tl).mp h'),
      fun h => match h with
-      | .head _ => Mem.head _
-      | .tail _ h' => Mem.tail _ _ ((mem_listToLean_iff x tl).mpr h')⟩
+      | .head _ => @Mem.head A x tl
+      | .tail _ h' => @Mem.tail A x hd tl ((mem_listToLean_iff x tl).mpr h')⟩
 
 theorem distinct_leanToList_iff {A : Type u} :
     ∀ xs : _root_.List A, Distinct.{u} A (leanToList xs) ↔ Becoming.Distinct xs
-  | [] => ⟨fun _ => trivial, fun _ => trivial⟩
+  | [] => ⟨fun _ => trivial, fun _ => DTrue.intro⟩
   | hd :: tl =>
     ⟨fun h =>
        let ⟨hNot, hRest⟩ := (dand_iff_and _ _).mp h
@@ -187,7 +187,7 @@ theorem distinct_leanToList_iff {A : Type u} :
 
 theorem distinct_listToLean_iff {A : Type u} :
     ∀ xs : DaoliKernelExport.List.{u} A, Distinct.{u} A xs ↔ Becoming.Distinct (listToLean xs)
-  | DaoliKernelExport.List.nil => ⟨fun _ => trivial, fun _ => trivial⟩
+  | DaoliKernelExport.List.nil => ⟨fun _ => trivial, fun _ => DTrue.intro⟩
   | DaoliKernelExport.List.cons hd tl =>
     ⟨fun h =>
        let ⟨hNot, hRest⟩ := (dand_iff_and _ _).mp h
@@ -373,7 +373,7 @@ theorem total_refutes_crossed_relations_equiv :
     (dfalse_iff_false).mp (hWen _ _ live le (fun x y => (dor_iff_or _ _).mpr (hTot x y))
       c d a b hCA (fun h => (dfalse_iff_false).mpr (hCnB h))
       hDB (fun h => (dfalse_iff_false).mpr (hDnA h)) hSafe),
-   fun hBec C S live le hTot c d a b hCA hCnB hDB hDnA hSafe =>
+   fun hBec _ _ live le hTot _ _ _ _ hCA hCnB hDB hDnA hSafe =>
     (dfalse_iff_false).mpr (hBec live le (fun x y => (dor_iff_or _ _).mp (hTot x y))
       hCA (fun h => (dfalse_iff_false).mp (hCnB h))
       hDB (fun h => (dfalse_iff_false).mp (hDnA h)) hSafe)⟩
@@ -407,7 +407,7 @@ theorem monotone_scalar_collapse_equiv :
     (dfalse_iff_false).mp (hWen _ _ (tpToWen P) Viab a b hComp
       ((dnot_iff_not _).mpr hA) ((dnot_iff_not _).mpr hB) J Cert hUp
       ((dand_iff_and _ _).mpr hEquiv)),
-   fun hBec α V P Viab a b hComp hA hB J Cert hUp hEquiv =>
+   fun hBec _ _ P Viab _ _ hComp hA hB J Cert hUp hEquiv =>
     (dfalse_iff_false).mpr (hBec (tpToLean P) Viab hComp
       ((dnot_iff_not _).mp hA) ((dnot_iff_not _).mp hB) J Cert hUp
       ((dand_iff_and _ _).mp hEquiv))⟩
