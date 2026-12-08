@@ -2,9 +2,10 @@
 
 # Wisdom Minimal Formal Kernel (`WISDOM-KERNEL` · Compiled Brief)
 
-[Home](../../../README.md) · [中文](WISDOM-KERNEL.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [Map of Wisdom](THE-MAP-OF-WISDOM.md)
+[Home](../../../README.md) · [中文](WISDOM-KERNEL.zh.md) · [Pure Math `KERNEL`](../KERNEL.md) · [Map of Wisdom (Entrypoint)](THE-MAP-OF-WISDOM.md) · [`DAOLI-ROSETTA`](DAOLI-ROSETTA.md) · [`BREAKAGE-ATLAS`](BREAKAGE-ATLAS.md) · [`Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.md)
 
 > Which changes can affect a decision, and when is there still time to act? Each row points to a theorem. The Lean declaration gives its exact premises, the English and Chinese statements explain them, and the Classical Chinese line serves as a mnemonic.
+> **Bridge Hierarchy (Layer 2 Brief):** Layer 1 canonical human entrypoint is [`THE-MAP-OF-WISDOM.md`](THE-MAP-OF-WISDOM.md); Layer 2 compiled references are this brief, [`DAOLI-ROSETTA.md`](DAOLI-ROSETTA.md), and [`BREAKAGE-ATLAS.md`](BREAKAGE-ATLAS.md); Layer 3 `Daoli-Wen 2.0` compiler & glyph-DAG specs live in [`DAOLI-WEN-FULL-MAP.md`](DAOLI-WEN-FULL-MAP.md) and [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md).
 
 ## Three Registers · Two Proved Non-Entailments (⊭) · Common Ground (⇄)
 

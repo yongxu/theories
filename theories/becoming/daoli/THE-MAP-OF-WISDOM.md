@@ -1,8 +1,15 @@
 # The Map of Wisdom (Mapping 道理)
 
-[Home](../../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](../KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [One page](../ONE-PAGE.md) · [Canonical map](../topics/CANONICAL-MAP.md) · [Alignment foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md)
+[Home](../../../README.md) · [中文](THE-MAP-OF-WISDOM.zh.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses](../LIVING-LENSES.md) · [Kernel Index](../results/KERNEL-INDEX.md) · [Wisdom Kernel](WISDOM-KERNEL.md) · [Daoli Rosetta](DAOLI-ROSETTA.md) · [Breakage Atlas](BREAKAGE-ATLAS.md) · [Daoli-Wen 2.0](DAOLI-WEN-FULL-MAP.md) · [One page](../ONE-PAGE.md) · [Alignment foundation](../ALIGNMENT-FOUNDATION.md) · [Tests](../../../TESTS.md)
 
-*28 November 2026 (updated 3 December 2026). Allow 23–30 minutes.*
+*28 November 2026 (updated 8 December 2026 to unify the Common Ground `daoli/` hierarchy and sync live repository references). Allow 23–30 minutes.*
+
+> **Common Ground (`公 ⇄`) 3-Layer Hierarchy & December 2026 Repository Status:** This page is the **Layer 1 Canonical Human Entrypoint** for Mapping 道理 / Wisdom:
+> - **Layer 1 — Canonical Human Entrypoint (this page):** [`THE-MAP-OF-WISDOM.md`](THE-MAP-OF-WISDOM.md) ([中文](THE-MAP-OF-WISDOM.zh.md)) — plain-language narrative bridge across traps, the viability cone, emotions/ToM, shared-language limits, and `⊭` / `生生`.
+> - **Layer 2 — Compiled Wisdom IR Reference (`tools/research/wisdom_ir.py`):** [`WISDOM-KERNEL.md`](WISDOM-KERNEL.md) (1-page brief) · [`DAOLI-ROSETTA.md`](DAOLI-ROSETTA.md) (`K1–K12` cross-paradigm Rosetta with auto-pulled Lean signatures & empirical failure strips) · [`BREAKAGE-ATLAS.md`](BREAKAGE-ATLAS.md) (`L2` classical vs `L3` quantum substrate breaks).
+> - **Layer 3 — `Daoli-Wen 2.0` Formal Writing-System & Compiler Specs:** [`DAOLI-WEN-FULL-MAP.md`](DAOLI-WEN-FULL-MAP.md) ([`.wen`](DAOLI-WEN-FULL-MAP.wen) M5.0 spec) · [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md) (`431`-glyph DAG & 25-check ledger) · [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) · [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md).
+>
+> **Live Spine Sync (8 December 2026):** The former `CANONICAL-MAP` was archived on 7 December 2026 (`Row CS4`); the live formal spine sits in [`KERNEL.md`](../KERNEL.md) (`One Tension · Four Pillars`), [`LIVING-LENSES.md`](../LIVING-LENSES.md) (`136` active domains), and [`KERNEL-INDEX.md`](../results/KERNEL-INDEX.md) (`619` closure / `596` core `Becoming.*` modules, `490` core unit + `188` e2e `-O` runtime tests in [`tools/daoli.py`](../../../tools/daoli.py)), while [`THEWAY.md`](../../../THEWAY.md) is the 6 December distillation (original 27 November exchange archived at [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)).
 
 > **Three questions before any math:**
 > **What keeps this going? Which changes can reach the decision? When can they still change what happens?**
@@ -143,16 +150,17 @@ A map that hides its own broken predictions is propaganda, not wisdom. Alongside
 - **Our own benchmarks record defeats unmodified:** Both our adaptive-boundary benchmark and our new coordination benchmark include criteria that missed their target thresholds (for instance, in our coordination benchmark, real solo local stewardship already saved most mild runs, and lagged reserve release hurt throughput even where cross-channel alerts saved the reserve)—all kept honestly as unmet rather than tuned away.
 - **Quantum non-commutation broke a naive bound:** A natural non-commutative recovery inequality was refuted on the spot by a concrete 2×2 quantum dephasing counterexample.
 
-### Where to go next
+### Where to go next (Unified Bridge & Repository Spine)
 
-| If you want to... | Start here |
+| Layer / If you want to... | Start here |
 |---|---|
-| **Explore how the formal kernel connects relational theorems to operational models, then follow Constructive Methods and the Two Non-Entailments** | [Formal Kernel](../KERNEL.md) ([中文](../KERNEL.zh.md)) |
-| **See the kernel's invariants and non-entailments mapped across traditions, science & AI** | [The Daoli Rosetta](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) |
+| **Layer 2 · Compiled Rosetta & Breakage Reference (`K1–K12`, Lean signatures, `L2` vs `L3` breaks & `TESTS.md` strips)** | [Wisdom Kernel Brief](WISDOM-KERNEL.md) ([中文](WISDOM-KERNEL.zh.md)) · [The Daoli Rosetta](DAOLI-ROSETTA.md) ([中文](DAOLI-ROSETTA.zh.md)) · [Breakage Atlas](BREAKAGE-ATLAS.md) ([中文](BREAKAGE-ATLAS.zh.md)) · [Crosswalk](../results/atlas/CROSSWALK.md) |
+| **Layer 3 · `Daoli-Wen 2.0` Formal Writing-System & Compiler Specs (`431`-glyph DAG, `.wen` M5.0, native Lean spine)** | [Full Map of `Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.md) ([中文](DAOLI-WEN-FULL-MAP.zh.md) · [`.wen`](DAOLI-WEN-FULL-MAP.wen)) · [431-Glyph Atlas (ZH)](DAOLI-GLYPH-ATLAS.zh.md) · [Native Kernel (ZH)](DAOLI-NATIVE-KERNEL.zh.md) · [L2 Lossless Spec (ZH)](DAOLI-L2-LOSSLESS-SPEC.zh.md) |
+| **Explore the formal mathematical warp (`One Tension · Four Pillars`) and open situational lenses** | [Formal Kernel](../KERNEL.md) ([中文](../KERNEL.zh.md)) · [Living Lenses](../LIVING-LENSES.md) ([中文](../LIVING-LENSES.zh.md)) · [Kernel Index](../results/KERNEL-INDEX.md) |
 | **Check a real AI loop, institution, or classical reading against exact rational bounds** | [`tools/daoli.py`](../../../tools/daoli.py) · [Alignment Guard](../../../experiments/guarded-alignment-runtime/README.md) (`python3 -B -O tools/daoli.py diagnose all --verify-lean`) |
 | **Inspect the 0-axiom closed-loop coordination proof & 1,960-episode benchmark** | [`experiments/shared-grammar-coordination/`](../../../experiments/shared-grammar-coordination/README.md) |
 | **See how emotions, desires, envy, and Theory of Mind sit inside the viability cone (`EA1` / `EA2`)** | [Affective Attractors Map](../topics/AFFECTIVE-ATTRACTORS.md) ([中文](../topics/AFFECTIVE-ATTRACTORS.zh.md)) · [Paper 9 (ZH)](../../../papers/affective-attractors-and-moral-alignment/paper-zh.md) · [`affective-attractors-lab`](../../../experiments/affective-attractors-lab/RESULTS.md) (EA1 · 37 · 9/10 · H-A1-1 UNEXPECTED) · [Paper 10](../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md) · [`cognitive-attractors-lab` v1.0.0](../../../experiments/cognitive-attractors-lab/RESULTS.md) (EA2 · 38 = 26 zero-axiom L1 + 12 Std 3 L2 · 10/10) · [POSTHOC-DIAGNOSTICS.md](../../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md) |
-| **Dive into the full technical spine & verification ledger** | [Canonical Map](../topics/CANONICAL-MAP.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) |
+| **Dive into the alignment diagnostic matrix & verification ledger** | [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) ([中文](../ALIGNMENT-FOUNDATION.zh.md)) · [Archived `CANONICAL-MAP`](../topics/CANONICAL-MAP.md) |
 | **Audit proofs and empirical failures yourself in 60 minutes** | [1-Hour Human Audit Guide](../topics/HUMAN-AUDIT-GUIDE.md) · [Tests](../../../TESTS.md) |
 | **Read the author's first-person motivation & open ethical essay (held beside dynamics, not a theorem)** | [Opening Essay: Truth Exists](../topics/OPENING.md) · [THEWAY.md](../../../THEWAY.md) |
 

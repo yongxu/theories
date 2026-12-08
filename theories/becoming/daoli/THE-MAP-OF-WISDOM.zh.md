@@ -1,10 +1,15 @@
 # 道理地图（The Map of Wisdom）
 
-[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [一页](../ONE-PAGE.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
+[English](THE-MAP-OF-WISDOM.md) · [首页](../../../README.zh.md) · [形式数学核](../KERNEL.zh.md) · [经纬活镜](../LIVING-LENSES.zh.md) · [内核索引](../results/KERNEL-INDEX.md) · [智慧精要](WISDOM-KERNEL.zh.md) · [道理罗塞塔](DAOLI-ROSETTA.zh.md) · [破缺图谱](BREAKAGE-ATLAS.zh.md) · [文之全图 Daoli-Wen 2.0](DAOLI-WEN-FULL-MAP.zh.md) · [一页](../ONE-PAGE.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) · [检验](../../../TESTS.zh.md)
 
-*2026 年 11 月 28 日版（2026 年 12 月 3 日更新，2026 年 12 月 8 日补充公共桥面状态标牌），约需 23–29 分钟读完。*
+*2026 年 11 月 28 日版（2026 年 12 月 8 日统一公共桥面三层架构与实况更新），约需 23–29 分钟读完。*
 
-> **2026 年 12 月公共桥面（`公 ⇄`）状态说明：** 本篇为「测绘道理 / Wisdom」的中文叙事总桥。全仓最新形式结构（`一动四柱`与情境活镜）见[形式数学核](../KERNEL.zh.md)与[经纬活镜](../LIVING-LENSES.zh.md)（原 `CANONICAL-MAP` 已于 12 月 7 日归档），最新精要指标见[内核总索引](../results/KERNEL-INDEX.md)（`619` 闭包 / `596` 核心、`136` 算析拓域、`489` 项核心单元 + `188` 项端到端 = `677` 项 `-O` 运行时测试）；规范立向[`THEWAY.md`](../../../THEWAY.md)为 12 月 6 日凝练版（11 月 27 日初版完整归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)）。本页部分细节仍沿用 12 月初版本，有出入处以英文对应页与实时自动索引为准。
+> **公共桥面（`公 ⇄`）三层统一架构与 2026 年 12 月 8 日全仓实况：** 本篇是 `theories/becoming/daoli/` 的**第一层（规范人类总入口）**：
+> - **第一层 · 规范人类叙事总入口（本页）：** [`THE-MAP-OF-WISDOM.zh.md`](THE-MAP-OF-WISDOM.zh.md)（[English](THE-MAP-OF-WISDOM.md)）——以零黑话故事贯通四个日常陷阱、存活性锥、情绪与心智理论、共有语言四重边界与 `⊭` / `生生`。
+> - **第二层 · 编译桥面参考（`tools/research/wisdom_ir.py` 自动生成）：** [`WISDOM-KERNEL.zh.md`](WISDOM-KERNEL.zh.md)（一页精要）· [`DAOLI-ROSETTA.zh.md`](DAOLI-ROSETTA.zh.md)（`K1–K12` 跨范式罗塞塔：自动拉取 Lean 签名与实测失败条带）· [`BREAKAGE-ATLAS.zh.md`](BREAKAGE-ATLAS.zh.md)（经典 `L2` vs 量子非对易 `L3` 破缺表）。
+> - **第三层 · `Daoli-Wen 2.0` 形式文字系统与编译器规范：** [`DAOLI-WEN-FULL-MAP.zh.md`](DAOLI-WEN-FULL-MAP.zh.md)（[`.wen`](DAOLI-WEN-FULL-MAP.wen) M5.0 规范）· [`DAOLI-GLYPH-ATLAS.zh.md`](DAOLI-GLYPH-ATLAS.zh.md)（431 字 DAG 与 25 重核审台账）· [`DAOLI-NATIVE-KERNEL.zh.md`](DAOLI-NATIVE-KERNEL.zh.md) · [`DAOLI-L2-LOSSLESS-SPEC.zh.md`](DAOLI-L2-LOSSLESS-SPEC.zh.md)。
+>
+> **实况对齐：** 全仓最新形式脊柱（`一动四柱`与情境活镜）见[形式数学核](../KERNEL.zh.md)与[经纬活镜](../LIVING-LENSES.zh.md)（`136` 活跃扩展域；原 `CANONICAL-MAP` 已于 12 月 7 日归档，Row `CS4`），实时指标见[内核总索引](../results/KERNEL-INDEX.md)（`619` 闭包 / `596` 核心、`490` 项核心单元 + `188` 项端到端 = `678` 项 `-O` 运行时测试）；规范立向[`THEWAY.md`](../../../THEWAY.md) 为 12 月 6 日凝练版（11 月 27 日初版完整归档于 [`THEWAY-2026-11-27.md`](../../../_process/history/theway/THEWAY-2026-11-27.md)）。
 
 > **在碰任何数学之前，先问三个问题：**
 > **是什么维系它继续下去？哪些变化能到达它的决策？它们何时还来得及改变走向？**
@@ -145,16 +150,17 @@ $$\text{生存底线} + \text{最坏动作消耗} + \text{监控维护开销} \l
 - **我们自己的基准测试如实记败：** 无论自适应边界压测还是这次新建的协调压测，凡未达到预定门槛的指标（例如在协调压测里，真实单干的本地守护者本身就保住了多数温和回合；在滞后储备表下，跨视角警报虽保住了储备却因滞后释放压低了服务产出）全部原样保留为未达标，绝不调参抹平。
 - **量子非对易打破了朴素不等式：** 一条看似自然的非对易恢复不等式，在具体的 2×2 量子退相干反例上被当场证伪。
 
-### 接下来往哪里走
+### 接下来往哪里走（统一桥面与全仓脊柱）
 
-| 如果你想…… | 直接从这里进 |
+| 层级 / 如果你想…… | 直接从这里进 |
 |---|---|
-| **看形式数学核怎样把关系素核与操作算核连起来，再读构造法与二不推** | [形式数学核](../KERNEL.zh.md)（[English](../KERNEL.md)） |
-| **一眼看清形式数学核的本律与二不推横跨传统、科学与 AI 的总对照** | [道理罗塞塔](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） |
+| **第二层 · 编译桥面参考（`K1–K12` 罗塞塔、Lean 签名、`L2` vs `L3` 破缺与 `TESTS` 败绩条带）** | [智慧最小形式核 `WISDOM-KERNEL`](WISDOM-KERNEL.zh.md)（[English](WISDOM-KERNEL.md)） · [道理罗塞塔 `DAOLI-ROSETTA`](DAOLI-ROSETTA.zh.md)（[English](DAOLI-ROSETTA.md)） · [跨基底破缺图谱 `BREAKAGE-ATLAS`](BREAKAGE-ATLAS.zh.md)（[English](BREAKAGE-ATLAS.md)） · [跨范式对照表](../results/atlas/CROSSWALK.zh.md) |
+| **第三层 · `Daoli-Wen 2.0` 形式文字系统与编译器规范（`431` 字 DAG、`.wen` M5.0、原生 Lean 脊梁）** | [《文之全图》`Daoli-Wen 2.0`](DAOLI-WEN-FULL-MAP.zh.md)（[English](DAOLI-WEN-FULL-MAP.md) · [`.wen`](DAOLI-WEN-FULL-MAP.wen)） · [431 字全图释字总谱](DAOLI-GLYPH-ATLAS.zh.md) · [原生字数内核](DAOLI-NATIVE-KERNEL.zh.md) · [L2 无损规范](DAOLI-L2-LOSSLESS-SPEC.zh.md) |
+| **看形式数学核（一动四柱）与开放情境活镜（`136` 扩展域）** | [形式数学核](../KERNEL.zh.md)（[English](../KERNEL.md)） · [经纬活镜](../LIVING-LENSES.zh.md)（[English](../LIVING-LENSES.md)） · [内核总索引](../results/KERNEL-INDEX.md) |
 | **把真实 AI 管线、公司制度或古文读法放进精确有理数检验器核对** | [`tools/daoli.py`](../../../tools/daoli.py) · [对齐护轨器](../../../experiments/guarded-alignment-runtime/README.md)（`python3 -B -O tools/daoli.py diagnose all --verify-lean`） |
 | **查看零公理闭环协调证明与 1,960 回合本地压测账簿** | [`experiments/shared-grammar-coordination/`](../../../experiments/shared-grammar-coordination/README.md) |
 | **看情绪、欲望、嫉妒与心智理论怎样落进存活性锥与双面相图（`EA1` / `EA2`）** | [情绪与行为吸引子地图](../topics/AFFECTIVE-ATTRACTORS.zh.md)（[English](../topics/AFFECTIVE-ATTRACTORS.md)） · [Paper 9 完整论文](../../../papers/affective-attractors-and-moral-alignment/paper-zh.md) · [`affective-attractors-lab`](../../../experiments/affective-attractors-lab/RESULTS.md) (EA1 · 37 · 9/10 · H-A1-1 UNEXPECTED) · [Paper 10](../../../papers/cognitive-attractors-and-theory-of-mind/paper-zh.md) · [`cognitive-attractors-lab` v1.0.0](../../../experiments/cognitive-attractors-lab/RESULTS.md) (EA2 · 38 = 26 零公理 L1 + 12 Std 3 L2 · 10/10) · [POSTHOC-DIAGNOSTICS.md](../../../experiments/cognitive-attractors-lab/POSTHOC-DIAGNOSTICS.md) |
-| **深潜完整技术脊柱与核验总账** | [道理总图](../topics/CANONICAL-MAP.zh.md) · [对齐基础](../ALIGNMENT-FOUNDATION.zh.md) |
+| **深潜对齐基础九问与核验总账** | [对齐基础](../ALIGNMENT-FOUNDATION.zh.md)（[English](../ALIGNMENT-FOUNDATION.md)） · [已归档旧版 `CANONICAL-MAP`](../topics/CANONICAL-MAP.zh.md) |
 | **在 60 分钟内自己跑一遍证明与失败记录** | [1 小时人工审计指南](../topics/HUMAN-AUDIT-GUIDE.zh.md) · [检验总表](../../../TESTS.zh.md) |
 | **读作者第一人称的初心与开放伦理随笔（置于 `not_entails` 之旁、非形式定理）** | [开篇：真理存在](../topics/OPENING.zh.md) · [THEWAY.md](../../../THEWAY.md) |
 
