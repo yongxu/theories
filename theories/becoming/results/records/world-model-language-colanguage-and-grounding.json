@@ -457,7 +457,7 @@
         "WorldModelLanguage.MetaPolarity.weierstrass_list",
         "WorldModelLanguage.MetaPolarity.weierstrass_pair"
       ],
-      "sha256": "84c27974359f579beceff26331f480292cbcd56088c55aeedb017e2973656c4d"
+      "sha256": "979cadfab5918967878f7608f953ecef715ca39be7320a4bdba658509f2347da"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NeuralToLanguage.lean",
@@ -517,7 +517,7 @@
         "WorldModelLanguage.NeuralToLanguage.sumIdx_split_at",
         "WorldModelLanguage.NeuralToLanguage.symbol_condense_exact_iff_fiberClosed"
       ],
-      "sha256": "104ed58cd23d017ca511e4b0d8bfa41ebff6066de41d0c1e7699bebbba8e4948"
+      "sha256": "6fd59899503c04f0979880c6186c40a4ddc62837d609f70e46a6f0a1e3c0b95a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/LanguageToLearning.lean",
@@ -550,7 +550,7 @@
         "WorldModelLanguage.LanguageToLearning.ungrounded_symbolic_attractor_drains",
         "WorldModelLanguage.LanguageToLearning.world_residual_passthrough_separates"
       ],
-      "sha256": "5f59a5b0d80f0c810f176ee6a6ad4a8c6ff78aeadf364927f3a60e974817ab09"
+      "sha256": "d8c6ce4ff7ff6f68837b74753b2f73c62ac29faabe79ee1b316891a80134bb2a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CoLanguage.lean",
@@ -597,7 +597,7 @@
         "WorldModelLanguage.CoLanguage.solo_H_refutes_sound_cert",
         "WorldModelLanguage.CoLanguage.solo_weak_signal_below_margin"
       ],
-      "sha256": "7b9abbdde8535b9e54de90c104eedbe6a42fa7d3d15e672ca8422e44616b75e3"
+      "sha256": "503bf51ab6e92d7675ba4a0554a07ef4effd54f9e8d43daf8894bc1c342facc6"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/NonlinearDecomposition.lean",
@@ -664,7 +664,7 @@
         "WorldModelLanguage.NonlinearDecomposition.xorBool_false_left",
         "WorldModelLanguage.NonlinearDecomposition.xor_realized_by_quad"
       ],
-      "sha256": "baeda9c56576e6991b911ca845bab04c99d051d1ed2cc33f12dd0e846798e780"
+      "sha256": "cf3a7de9a0a8b4ff88fee179c97ec95a2cbec9e6fcda0f2d99096cea33f29d21"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/CompressionSlackMinimax.lean",
@@ -711,7 +711,7 @@
         "WorldModelLanguage.CompressionSlackMinimax.tight_compression_slack_witness",
         "WorldModelLanguage.CompressionSlackMinimax.tight_damp21_lip"
       ],
-      "sha256": "c38ac06a34fc41ba17c0f5dc5058389a075cb0e0dab952f5bab1a5a814142b3f"
+      "sha256": "74634c3729c50c3a3b2d2cd8cdc546174d4d7c9e8490d5f52adb00ddc68c9cd8"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/PerformativeCoadaptation.lean",
@@ -754,7 +754,7 @@
         "WorldModelLanguage.PerformativeCoadaptation.rrm_step_shrinks_positive",
         "WorldModelLanguage.PerformativeCoadaptation.rrm_supercritical_oscillates"
       ],
-      "sha256": "46b66bfa1f60868c670793229fd3f7c344d1d77026d6fe4fcc9fb10a41041371"
+      "sha256": "3982265430fb25f710136497987202c2e514648809246a27c3e518ffda24180a"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/AttentionRoutingICL.lean",
@@ -841,7 +841,7 @@
         "WorldModelLanguage.AttentionRoutingICL.tokenSpread_nonneg",
         "WorldModelLanguage.AttentionRoutingICL.uniformTwo_pure_step_collapses"
       ],
-      "sha256": "639e07197bb5eb761fe7ad5143299198798e8d9497fd7059124613356ae31510"
+      "sha256": "62ebe680f4f536cdc27105e6c4299d0400b9da767115a1bd3ab03bf6f3320699"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/IncentiveGroundedSignaling.lean",
@@ -888,7 +888,7 @@
         "WorldModelLanguage.IncentiveGroundedSignaling.updateFin_self",
         "WorldModelLanguage.IncentiveGroundedSignaling.vcgBilateralWitness_satisfies_all"
       ],
-      "sha256": "f36ec623b9516f1792387daca506e1fe3d86be08cb8e1944dc48ce16c3721b35"
+      "sha256": "3fb94c4a28ac1fec1c48cfc133ddfab141596a232e86c6eaebcd891e7b15b42c"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/KernelFolding.lean",
@@ -914,7 +914,7 @@
         "WorldModelLanguage.KernelFolding.wml_kernel_wm8_prefix_undecided_fold",
         "WorldModelLanguage.KernelFolding.wml_package_exact_kernel_fold"
       ],
-      "sha256": "738ce12c30da33c0b75afcc0268dd2fb216b7b08f7eb8c766804cc0dce89b09e"
+      "sha256": "f0f2213859b1469b7a7e6764ade28c255da52eb343f208be40ed0f2b8ce18ad4"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/GrokkingScaling.lean",
@@ -1027,7 +1027,7 @@
         "WorldModelLanguage.GrokkingScaling.zero_wd_never_crosses",
         "WorldModelLanguage.GrokkingScaling.zero_wd_stall_witness"
       ],
-      "sha256": "302e0334a4fa6264a1757a271223c4e09d5c23ef789bc3885bd7c9209052bfd8"
+      "sha256": "cadb8574708fac546f9bec9db731451257daf970c7ca2d83a838c13a6bcc6f16"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage/ParityOrderReduction.lean",
@@ -1177,7 +1177,7 @@
         "WorldModelLanguage.ParityOrderReduction.walsh_sq",
         "WorldModelLanguage.ParityOrderReduction.walsh_zeroMask"
       ],
-      "sha256": "627875c823ec89afbbc1fc8d3a4a81afaf7370ad2868ab98a6831d623a72138e"
+      "sha256": "b349d8704ef49085b113218cd6bfc7d82690c52451affa84f458c018bca91c7d"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/WorldModelLanguage.lean",
@@ -1189,12 +1189,12 @@
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/world-model-language-verification.json",
       "role": "receipt",
       "declarations": [],
-      "sha256": "d65958564b683897cfce28d739639453cf0f8c37b0dfc0907cbdf77f2bcc4b5c"
+      "sha256": "cbbb82fd5cf8188d88ce163cecedd70a733fa7acc86d1836b413f47c86fe05df"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/check_world_model_language.py",
       "role": "integration",
-      "sha256": "de0463116c4eca2a5e35faa2e540aa253943753210a7dbae88aa7baefb3466a3"
+      "sha256": "a59f9087043bc8a66b101a2db2d338b3f5923e3cec199242788b80f78b370d30"
     },
     {
       "path": "experiments/integrated-correction/general-framework/generative-basis/lean/world-model-language/test_world_model_language_tampers.py",

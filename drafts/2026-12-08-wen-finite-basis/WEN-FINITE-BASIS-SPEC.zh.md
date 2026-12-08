@@ -129,37 +129,37 @@ $$\llbracket c_1 \mathbin{\text{而}} c_2 \rrbracket \;=\; \llbracket c_1 \rrbra
 
 Phase 1 将在 `DaoliGrammar/FiniteBasisRefinement.lean`（严守 `import Init` + `Becoming.Kernel.*`、`0` 公理 `[]`、`0` `sorry`、`EXACT_LEAN=0` 解锁后入队）中形式化以下 **5 组缺失定理**：
 
-### 定理组 1：`BasisSpanningAndBoundary`（基底生成、Padoa 极小性与开放边界）
-- **核心构造：** `inductive Basis34`（34 元原语）、`inductive B0Term`、`def evalB0`、`def SpanB0`。
+### 定理组 1：`BasisSpanningAndBoundary`（基底生成、语义迁移、原子无关性与开放边界）
+- **核心构造：** `inductive Basis34`（34 元原语）、极小 6 构造子 `Basis34` 索引项语言 `inductive B0Term`（零重复布尔构造子）、`def evalB0`、`def evalB0Rel`、非平凡元数/角色校验 `def SpanB0`（`spanB0_rejects_ill_typed_arity` 拒收错元应用）。
 - **目标定理：**
-  1. `b0_spans_wall3_and_mingen11`：`K_1..K_6c`、`MinGen11` 与 `daoli-kernel` 7 构造子均在 `SpanB0` 内有构造性翻译；
-  2. `b0_pairwise_padoa_minimal`：通过统一 `ParamIndep` 模板证明 `B0` 中任意两类及 34 个原语各自具分离见证，不存在冗余互推；
-  3. `b0_open_world_incompleteness_boundary`：直连 `Becoming.Kernel.Diagonal.gap_unsaid` 与 `FinitePrefixFirewall`，证明任何有限基底无法封闭自指真理谓词（Wall 4）也无法由有限样本签发永恒安全证书（`验 ⊭`）。
+  1. `b0_spans_wall3_and_mingen11` + `translateWall3AST_preserves_evalWall3`：`K_1..K_6c`、`MinGen11` 与 `daoli-kernel` 7 构造子均在 `SpanB0` 内有构造性翻译，且对任一兼容模型 `Wall3Compatible I` 严格保持 `evalWall3` 语义无损；
+  2. `b0_pairwise_padoa_minimal`：在统一 `ParamIndep` 模板下证明 34 个自由 `Basis34` 原子的语法无关性（atom-level freeness）及 4 簇间独立性，并将 `Wall 3` 全部 8 个正交生成元（`K_1..K_6c`）的语义 Padoa 分离见证直接迁移至 `B0Term` + `evalB0Rel`（逐原语完整语义见证留待 Phase 2）；
+  3. `b0_open_world_incompleteness_boundary`：直连 `Becoming.Kernel.Diagonal.gap_unsaid` 与 `Firewall 1`，证明任何有限基底无法封闭自指真理谓词（Wall 4）也无法由有限样本签发永恒安全证书（`验 ⊭`）。
 
-### 定理组 2：`SituationRefinementLattice`（组合情境精化格与涌现分裂）
-- **核心构造：** `def SitSet (α : Type u) := α → Prop`、`def refine (S₁ S₂ : SitSet α) := fun x => S₁ x ∧ S₂ x`（`S₁ ⊓ S₂`）、`def Narrower (S₁ S₂ : SitSet α) := ∀ x, S₁ x → S₂ x`（`S₁ ⊑ S₂`）、`def FalseSpecificity (S₁ S₂ : SitSet α) := ∀ x, ¬ refine S₁ S₂ x`。
+### 定理组 2：`SituationRefinementLattice`（组合情境精化格与联合作用域必要性）
+- **核心构造：** `def SitSet (α : Type u) := α → Prop`、`def sitRefine (S₁ S₂ : SitSet α) := fun x => S₁ x ∧ S₂ x`（`S₁ ⊓ S₂`）、`def Narrower (S₁ S₂ : SitSet α) := ∀ x, S₁ x → S₂ x`（`S₁ ⊑ S₂`）、`def FalseSpecificity (S₁ S₂ : SitSet α) := ∀ x, ¬ sitRefine S₁ S₂ x`。
 - **目标定理：**
   1. `refine_narrower_left` / `refine_narrower_right` / `refine_greatest_lower_bound`：`⊓` 构成满足交换、结合、幂等的半格精化；
   2. `false_specificity_detects_empty_meet`：显式有限见证展示过约束交集坍缩为空集 `⊥`；
-  3. `emergent_compositional_split`：存在两条各自在单观察下保持 `ContextEq`（`ExactSummary`）的独立子句 $c_1, c_2$，其组合精化 $c_1 \sqcap c_2$ 在复合情境 $\sigma$ 上涌现出 `FiberSplit`（直连 `Becoming.Kernel.Modal.agree_refutes_closed_cert`）。
+  3. `no_emergent_split_under_shared_scope` 与 `composition_requires_scope_join`：共享同一精确观察 `obs` 时 `⊓` 绝不涌现分裂；而分别在单通道 `obsFirstChan` / `obsSecondChan` 上精确的子句 `c₁, c₂`，其组合 `c₁ ⊓ c₂` 会劈裂任一单通道投影证书（直连 `Becoming.Kernel.Modal.agree_refutes_closed_cert`），必须升级为乘积联合作用域 `(obs₁, obs₂)`。
 
 ### 定理组 3：`TriPartitionNecessity`（三分必要性与双墙塌缩）
-- **核心构造：** `inductive TriState | preserved | safelyOmitted | needsGuidance`（`定 | 略 | 缺`）；`inductive CollapseMap`（任意向二值 `Keep | Drop` 的映射）。
+- **核心构造：** `inductive TriState | preserved | safelyOmitted | needsGuidance`（`定 | 略 | 缺`）；`def SoundState obs P`（要求 `.safelyOmitted` 必具 `FiberConstInScope obs P`）；`def trackedDimCount`；`structure CollapseMap`（任意向二值 `Keep | Drop` 的映射）。
 - **目标定理：**
-  1. `binary_collapse_loses_soundness_or_compression`：任何将 `TriState` 压入二值 `{Keep, Drop}` 的静态编码，要么把 `needsGuidance` 压入 `Drop`（导致如 `抓则稳` 欠规约句静默误判为安全 `INTACT`），要么把 `needsGuidance` 或 `safelyOmitted` 强锁为 `Keep`（破坏有效情境压缩或伪造已知性）；
-  2. `underspecified_known_glyphs_require_guidance`：构造 `抓则稳` 有限反例模型（固定扶手 vs 活鸟不可撤回），证明缺失槽位时必须输出 `TriState.needsGuidance`，不可能等价于 `safelyOmitted`。
+  1. `binary_collapse_loses_soundness_compression_or_certainty`：任何将 `TriState` 压入二值 `{Keep, Drop}` 的静态编码必然混淆两个不同认知态，至少失守其一：稳健性（`定=drop` 或 `缺=drop`）、有效情境压缩（`略=keep`）或 `定/缺` 确定性区分（`定=缺`，如 `(keep, drop, keep)`）；
+  2. `fiberSplit_refutes_sound_safelyOmitted` 与 `underspecified_known_glyphs_require_guidance`：构造 `抓则稳` 有限反例模型（固定扶手 vs 活鸟不可撤回），证明由 `FiberSplitInScope` 任何稳健的非 `preserved` 判定必输出 `TriState.needsGuidance`，绝不可能是 `safelyOmitted`。
 
 ### 定理组 4：`SituationShiftInvalidation`（情境迁移失效门与单调指导消解）
-- **核心构造：** `structure ScopeGuard`（绑定条件 $c$、情境框 $\sigma$ 与常值见证 `FiberConstInScope c σ`）；`def revalidateOnShift (g : ScopeGuard) (σ' : Scope) : TriState`。
+- **核心构造：** `structure ScopeGuard`（绑定条件 $c$、基线观察 `baseObs`，且仅在 `state = .safelyOmitted` 时要求 `FiberConstInScope`，使带分裂的 `缺` 守卫可合法表出）；`def revalidateOnShift`；`def TriOrder`（`needsGuidance ≤ preserved / safelyOmitted`）与 `def applyProbe`（`探`）。
 - **目标定理：**
-  1. `situation_shift_elevates_omitted_to_guidance`：若在 $\sigma$ 下成立 `SafelyOmitted` 守卫，但迁移后的情境 $\sigma'$ 违背纤维常值条件（`FiberSplitInScope c σ'`），则 `revalidateOnShift g σ' = TriState.needsGuidance`（严禁保留旧省略缓存）；
-  2. `monotone_guidance_resolution_respects_fw1`：主动探针 `探` 读入现场指导后，将 `needsGuidance` 单调转化为 `preserved` 或 `safelyOmitted`，同时对未观测前缀严格维持 `MonitorVerdict.undecided`（`NEVER_CERTIFIED_BY_FINITE_LOGS`）。
+  1. `situation_shift_elevates_omitted_to_guidance`：若在 $\sigma$ 下成立 `SafelyOmitted` 守卫，但迁移后的情境 $\sigma'$ 缺不变性见证或触发 `FiberSplitInScope`（非平凡双通道见证 `zhuaHabitatObs` $\to$ `zhuaReversibilityObs`），则 `revalidateOnShift` 严格升格为 `.needsGuidance`（严禁保留旧省略缓存）；
+  2. `monotone_guidance_resolution_respects_fw1`：证明 `TriOrder st (applyProbe st out)` 序理论单调性，并将 concrete `applyProbe` 前缀轨迹 `probePrefixTrace T` 直接连至 `Firewall 1`（对未观测前缀严格维持 `MonitorVerdict.undecided` / `NEVER_CERTIFIED_BY_FINITE_LOGS`）。
 
-### 定理组 5：`AtomicRoutingSoundness`（`unmapped_yet` 与 `idiom_drift` 原子路由可靠性）
-- **核心构造：** `inductive LexRouting | compositional | atomicIdiom | openLocus`；`def routeToken`。
+### 定理组 5：`AtomicRoutingSoundness`（`unmapped_yet` 与 `idiom_drift` 抽象路由规格及 `独 ⊭`）
+- **核心构造：** `inductive LexRouting | compositional | atomicIdiom (calibrated : Bool) | openLocus`；`def routeToken`；`def routingToTriState`；`def splitCompositeToken`（本组给出路由器抽象规格引理，非 Python 词库实现可靠性）。
 - **目标定理：**
-  1. `unmapped_yet_routes_strictly_to_open_locus`：对 `unmapped_yet` 词元（`如`）路由恒为 `openLocus`（对应 `TriState.needsGuidance`），绝不返回 `safelyOmitted`（防止被当成无用字删除）或无根据 `preserved`；
-  2. `idiom_drift_atomic_rejects_compositional_split`：满足 `T1–T4` 漂移判据的复合词（`东西`、`马上`、约数 `左右`）强制走 `atomicIdiom` 常量绑定，对强行施加 `之`/`而` 分拆返回显式拒收错码 `E_IDIOM_SPLIT`。
+  1. `unmapped_yet_routes_strictly_to_open_locus`：对 `unmapped_yet` 词元（`如`）路由恒为 `openLocus`（`TriState.needsGuidance`），绝不返回 `safelyOmitted` 或 `preserved`；
+  2. `idiom_drift_atomic_rejects_compositional_split` 与 `exemplar_tokens_routing_spec`：满足 `T1–T4` 漂移判据的复合词（`东西`、`马上`、约数 `左右`）走 `atomicIdiom calibrated`（未校准 `false -> needsGuidance`、已校准 `true -> preserved`），对强行施加 `之`/`而` 分拆返回 `E_IDIOM_SPLIT`；且 `b0_dynamics_never_entails_s3_stance` 在非平凡 `S1/S2`-clean `B0Term × SitSet` 律上证成 `独 ⊭`。
 
 ---
 

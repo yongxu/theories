@@ -1940,7 +1940,7 @@
       "region": "knowing",
       "layer": "L1-L3-constructive",
       "package": "BecomingConstructive",
-      "role": "zero-axiom-5-seam-coalignment-spine-n-party-coalition-constitutional-sunset-governance-and-non-scalar-veto-open-policy",
+      "role": "zero-axiom-6-submodule-coalignment-spine-embedded-reflective-agency-private-monitoring-bayesian-cogov-and-verified-guard-refinement",
       "axiom_policy": "zero-axiom-init-only",
       "toolchain": "leanprover/lean4:v4.30.0-rc2",
       "mathlib": false,
@@ -1976,6 +1976,20 @@
       "receipt": "exchange-law-representation/exchange-law-representation-verification.json",
       "checker": "exchange-law-representation/check_exchange_law_representation.py",
       "tamper_test": "exchange-law-representation/test_exchange_law_representation_tampers.py"
+    },
+    {
+      "module": "TransitionGluingSplit",
+      "region": "method",
+      "layer": "L1-L3-constructive",
+      "package": "BecomingConstructive",
+      "role": "zero-axiom-transition-gluing-split-unstabilized-irreversibility-closed-finite-slack-and-antisymmetric-codimension-probes",
+      "axiom_policy": "zero-axiom-init-only",
+      "toolchain": "leanprover/lean4:v4.30.0-rc2",
+      "mathlib": false,
+      "source": "transition-gluing-split/TransitionGluingSplit.lean",
+      "receipt": "transition-gluing-split/transition-gluing-split-verification.json",
+      "checker": "transition-gluing-split/check_transition_gluing_split.py",
+      "tamper_test": "transition-gluing-split/test_transition_gluing_split_tampers.py"
     }
   ]
 }

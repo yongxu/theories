@@ -4,7 +4,7 @@
 Strictly `-O`-safe (zero `assert` statements; runtime `mc.require(...)`).
 Enforces:
 - Strict `Init`-only + `Becoming.Kernel.*` + `DaoliGrammar.*` import allowlist across all
-  29 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
+  30 `DaoliGrammar` source modules (zero `Mathlib`, zero `OperationalSpace`, zero `Std`).
 - Strictly `0` axioms (`[]` — zero `propext`, `Classical.choice`, `Quot.sound`) across every
   authored declaration (public and `private`) and kernel environment constant (`ZERO_AXIOMS`).
 - Full kernel environment constant reconciliation (`ENV_CONST`, `ENV_STRUCT`, `ENV_INDUCT`)
@@ -118,6 +118,24 @@ REQUIRED_DECLARATIONS = (
     "CognitiveEmpiricalFoundations.relator_erasure_breaks_lossless",
     "CognitiveEmpiricalFoundations.wei_fw2_conflation_leaks",
     "CognitiveEmpiricalFoundations.wei_fw2_split_restores_isolation",
+    "DaoliGrammar.FiniteBasisRefinement.b0_spans_wall3_and_mingen11",
+    "DaoliGrammar.FiniteBasisRefinement.translateWall3AST_preserves_evalWall3",
+    # Atom-level freeness + 8 Wall-3 semantic separations; per-primitive semantic witnesses remain Phase 2.
+    "DaoliGrammar.FiniteBasisRefinement.b0_pairwise_padoa_minimal",
+    "DaoliGrammar.FiniteBasisRefinement.b0_open_world_incompleteness_boundary",
+    "DaoliGrammar.FiniteBasisRefinement.false_specificity_detects_empty_meet",
+    "DaoliGrammar.FiniteBasisRefinement.no_emergent_split_under_shared_scope",
+    "DaoliGrammar.FiniteBasisRefinement.composition_requires_scope_join",
+    "DaoliGrammar.FiniteBasisRefinement.safe_omission_sound_and_compresses",
+    "DaoliGrammar.FiniteBasisRefinement.binary_collapse_loses_soundness_compression_or_certainty",
+    "DaoliGrammar.FiniteBasisRefinement.fiberSplit_refutes_sound_safelyOmitted",
+    "DaoliGrammar.FiniteBasisRefinement.underspecified_known_glyphs_require_guidance",
+    "DaoliGrammar.FiniteBasisRefinement.situation_shift_elevates_omitted_to_guidance",
+    "DaoliGrammar.FiniteBasisRefinement.monotone_guidance_resolution_respects_fw1",
+    "DaoliGrammar.FiniteBasisRefinement.unmapped_yet_routes_strictly_to_open_locus",
+    "DaoliGrammar.FiniteBasisRefinement.idiom_drift_atomic_rejects_compositional_split",
+    "DaoliGrammar.FiniteBasisRefinement.exemplar_tokens_routing_spec",
+    "DaoliGrammar.FiniteBasisRefinement.b0_dynamics_never_entails_s3_stance",
 )
 
 SCOPE = (
@@ -330,14 +348,14 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv if argv is not None else sys.argv[1:])
     lean_files = [HERE / "DaoliGrammar.lean", *sorted((HERE / "DaoliGrammar").rglob("*.lean"))]
-    require(len(lean_files) == 29, f"Expected 29 Lean files in daoli-grammar/, found {len(lean_files)}")
+    require(len(lean_files) == 30, f"Expected 30 Lean files in daoli-grammar/, found {len(lean_files)}")
     for path in lean_files:
         audit_source_hygiene(path)
 
     index = core.module_index()
     order = mc.closure(index, TARGET)
     own_mods = [m for m in order if m == TARGET or m.startswith(TARGET + ".")]
-    require(len(own_mods) == 29, f"Expected 29 DaoliGrammar modules in closure, found {len(own_mods)}")
+    require(len(own_mods) == 30, f"Expected 30 DaoliGrammar modules in closure, found {len(own_mods)}")
     for m in order:
         require(m == "GenerativeCore" or m.startswith(("Becoming.", "DaoliGrammar")),
                 f"Unexpected non-Kernel/Grammar module in closure: {m}")

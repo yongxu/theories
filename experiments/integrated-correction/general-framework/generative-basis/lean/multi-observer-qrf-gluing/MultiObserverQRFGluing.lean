@@ -1,5 +1,10 @@
 import MultiObserverQRFGluing.RelationalGluingCore
 import MultiObserverQRFGluing.CLPWMultiObserverBridge
+import MultiObserverQRFGluing.NonAbelianQRFHolonomy
+import MultiObserverQRFGluing.RelationalBackreactionDynamics
+import MultiObserverQRFGluing.SingularityUVPhaseTransition
+import MultiObserverQRFGluing.CausalSuperpositionDynamics
+import MultiObserverQRFGluing.LowDimNonPerturbativeCalibration
 import Becoming.Kernel.Modal
 import Becoming.FinitePrefixFirewall
 import OperationalSpace.Base
@@ -31,7 +36,17 @@ with concrete CLPW Type II crossed-product gravitational dressing on `L2Real` an
      `gluingDefect ≥ |G * Phi_ABC|` (`curved_gravitational_dressing_gluing_nogo`),
    - Approximate `eps_QRF` gluing corridor folded into `CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem`
      (`qrfCorridorMotherSystem`, `qrf_mother_system_corridor_and_fiber_split`).
-3. **Root Synthesis & Non-Overclaim `ParamIndep` Boundaries:**
+3. **`MultiObserverQRFGluing.NonAbelianQRFHolonomy` (`0`-Axiom Core + Mathlib `Std 3` $SU(2)$):**
+   - `0`-axiom non-Abelian 1-cocycle gauge covariance (`nonabelian_qrf_gauge_covariance`,
+     `nonabelian_qrf_cycle_holonomy_conj_invariant`, `nonabelian_qrf_cech_cocycle_gluing_iff`) and
+     Abelianization blindness (`nonabelian_commutator_abelianization_fiber_split`,
+     `d3_abelianization_blind_to_commutator_holonomy`),
+   - Exact $SU(2)$ Pauli exponential via `HasDerivAt` (`su2_exp_formula`), strong-coupling unitary
+     saturation ceiling `‖U - 1‖ ≤ 2` (`su2_unitary_saturation_ceiling`, explaining `P_QRF_2`),
+     irreducible quadratic $O(G^2 |\phi_1 \phi_2|)$ BCH curvature (`su2_bch_quadratic_curvature_hasDerivAt`),
+     and zero-flux `(σ_x, σ_y, σ_z)` triangle obstruction (`pauli_triangle_zero_flux_nonabelian_obstruction`,
+     `pqrf6_concrete_balanced_flux_defeat`, explaining `P_QRF_6`), folded into `nonAbelianQRFMotherSystem`.
+4. **Root Synthesis & Non-Overclaim `ParamIndep` Boundaries:**
    - `MultiObserverQRFGluingConfig`, `MultiObserverQRFGluingLaw`, `multiObserverQRFGluingLaw_holds`,
      `multiObserverQRFGluingLaw_inhabited`,
    - Wall 1 (`multi_observer_qrf_cannot_entail_4d_continuum_qft`),
@@ -75,12 +90,23 @@ structure MultiObserverQRFGluingConfig where
   clpw : MultiObserverCLPWConfig
   bareShift : Int
 
+def MultiObserverCLPWConfig.toNonAbelianSU2QRFConfig (cfg : MultiObserverCLPWConfig) :
+    NonAbelianSU2QRFConfig where
+  G := cfg.G
+  hG := cfg.hG
+  alg := cfg.alg
+  crossedData := cfg.crossedData
+  cShift := cfg.cShift
+
 set_option genSizeOfSpec false in
 /-- Joint structural law uniting the `0`-axiom relational Čech/anti-scalarity/fiber-split core
-with the CLPW `MotherSystem` corridor and `ParamIndep` clock-shift invariance. -/
+and non-Abelian gauge-covariant `D₃` core with the CLPW & $SU(2)$ `MotherSystem` corridors and
+`ParamIndep` clock-shift invariance. -/
 structure MultiObserverQRFGluingLaw (cfg : MultiObserverQRFGluingConfig) : Prop where
   coreBundle : RelationalGluingCoreBundle
+  nonAbelianCore : NonAbelianCoreBundle
   motherSummary : QRFMotherCorridorSummary cfg.clpw
+  nonAbelianMother : NonAbelianQRFMotherSummary cfg.clpw.toNonAbelianSU2QRFConfig
   clpwParamIndep : ParamIndep CrossedProductDynamicsLaw
   crossedLawHolds : CrossedProductDynamicsLaw cfg.clpw.crossedData cfg.clpw.cShift
   holonomyDefectBound :
@@ -90,7 +116,9 @@ structure MultiObserverQRFGluingLaw (cfg : MultiObserverQRFGluingConfig) : Prop 
 theorem multiObserverQRFGluingLaw_holds (cfg : MultiObserverQRFGluingConfig) :
     MultiObserverQRFGluingLaw cfg where
   coreBundle := relationalGluingCoreBundle_holds
+  nonAbelianCore := nonAbelianCoreBundle_holds
   motherSummary := qrf_mother_system_corridor_and_fiber_split cfg.clpw
+  nonAbelianMother := nonabelian_qrf_mother_system_fiber_split cfg.clpw.toNonAbelianSU2QRFConfig
   clpwParamIndep := crossed_product_law_paramIndep
   crossedLawHolds := crossed_product_law_holds cfg.clpw.crossedData cfg.clpw.cShift
   holonomyDefectBound hBare := cfg.clpw.gluingDefect_ge_holonomy_of_bare_flat hBare
@@ -259,6 +287,154 @@ theorem multi_observer_qrf_cannot_entail_target {Eval : Type}
     (d := multiObserverQRFGluingConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
 
 end EpistemicBoundaries
+
+/-! ## Section 4: Strong Wall 2 Relational QG Dynamics Synthesis & Locks (`SW2`) -/
+
+section StrongWall2RelationalDynamics
+
+open QuantumOperatorLayer
+open UmegakiDPI
+
+set_option genSizeOfSpec false in
+/-- Joint SW2 configuration pairing a `MultiObserverQRFGluingConfig`, a finite-capacity UV
+phase-transition configuration `uv : SW2UVPhaseTransitionConfig`, and a low-dimensional
+non-perturbative calibration configuration `lowDim : Sw2LowDimCalibrationConfig`. -/
+structure StrongWall2RelationalDynamicsConfig where
+  qrf : MultiObserverQRFGluingConfig
+  uv : SW2UVPhaseTransitionConfig
+  lowDim : Sw2LowDimCalibrationConfig
+
+set_option genSizeOfSpec false in
+/-- Unified Strong Wall 2 relational QG dynamics law uniting Route 3A multi-observer QRF gluing
+with finite-capacity SU(2) backreaction & generalized free-energy monotonicity, UV capacity-floor
+bounce beyond smooth quotient breakdown, indefinite causal Quantum Switch superposition, and
+exact 2+1D CS/BTZ + 1+1D JT non-perturbative calibrations. -/
+structure StrongWall2RelationalDynamicsLaw (cfg : StrongWall2RelationalDynamicsConfig) : Prop where
+  qrfGluing : MultiObserverQRFGluingLaw cfg.qrf
+  backreactionPauli :
+    ∀ {G flux : ℝ}, |G * flux| ≤ Real.pi / 2 →
+      (sw2HolonomyDefect pauliZ G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) ∧
+      (sw2MatterTransportDeflection pauliZ pauliX G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0)
+  freeEnergyMonotone :
+    (∀ s s', sw2CoupledStep s () s' →
+      sw2GenFreeEnergy cfg.uv.params s' ≤ sw2GenFreeEnergy cfg.uv.params s) ∧
+    (∃ s₀ s₁, sw2CoupledStep s₀ () s₁ ∧
+      sw2GenFreeEnergy cfg.uv.params s₁ < sw2GenFreeEnergy cfg.uv.params s₀)
+  uvPhaseTransition : SW2UVPhaseTransitionLaw cfg.uv
+  quantumSwitchUnitary :
+    ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
+      IsUnitary U_A → IsUnitary U_B →
+      IsUnitary (sw2QuantumSwitch U_A U_B) ∧
+      ((∀ (P : TotalPreorder CausalOrderBranch), ¬ SafeOrder sw2CausalOrderLive P.le) ∧
+        ¬ NestedProfiles sw2CausalOrderLive)
+  lowDimCalibration : Sw2LowDimCalibrationLaw cfg.lowDim
+
+theorem strongWall2RelationalDynamicsLaw_holds (cfg : StrongWall2RelationalDynamicsConfig) :
+    StrongWall2RelationalDynamicsLaw cfg where
+  qrfGluing := multiObserverQRFGluingLaw_holds cfg.qrf
+  backreactionPauli hBranch := sw2_pauli_coupled_backreaction_witness hBranch
+  freeEnergyMonotone :=
+    ⟨(sw2_relational_free_energy_monotone cfg.uv.params 0).1,
+      (sw2_relational_free_energy_monotone cfg.uv.params 0).2.2.2.2⟩
+  uvPhaseTransition := sw2_uvPhaseTransitionLaw_holds cfg.uv
+  quantumSwitchUnitary hA hB :=
+    ⟨(sw2_quantum_switch_unitary_without_scalar_order hA hB).1,
+      (sw2_quantum_switch_unitary_without_scalar_order hA hB).2.2.2⟩
+  lowDimCalibration := sw2_lowDimCalibrationLaw_holds cfg.lowDim
+
+/-- Concrete inhabited witness configuration for `StrongWall2RelationalDynamicsLaw`. -/
+def strongWall2RelationalDynamicsConfigWitness : StrongWall2RelationalDynamicsConfig where
+  qrf := multiObserverQRFGluingConfigWitness
+  uv := sw2CanonicalUVConfig
+  lowDim := sw2CanonicalLowDimConfig
+
+theorem strongWall2RelationalDynamicsLaw_inhabited :
+    StrongWall2RelationalDynamicsLaw strongWall2RelationalDynamicsConfigWitness :=
+  strongWall2RelationalDynamicsLaw_holds strongWall2RelationalDynamicsConfigWitness
+
+def StrongWall2LawWith4DContinuum (cfg : StrongWall2RelationalDynamicsConfig)
+    (_ : MultiObserverQRFContinuumSpec) : Prop :=
+  StrongWall2RelationalDynamicsLaw cfg
+
+/-- **SW2 Wall 1 Lock (`sw2_cannot_entail_4d_continuum_qft`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, finite-capacity relational QG dynamics never entail
+existence of 4D interacting continuum Wightman/Haag–Kastler QFT. -/
+theorem sw2_cannot_entail_4d_continuum_qft (spec : MultiObserverQRFContinuumSpec) :
+    ParamIndep StrongWall2LawWith4DContinuum ∧
+    ¬ ∀ cfg s, StrongWall2LawWith4DContinuum cfg s → QRFContinuumCertified s := by
+  have hInd : ParamIndep StrongWall2LawWith4DContinuum := fun _ _ _ h => h
+  have hWit : StrongWall2LawWith4DContinuum strongWall2RelationalDynamicsConfigWitness spec :=
+    strongWall2RelationalDynamicsLaw_inhabited
+  have hFail : ¬ QRFContinuumCertified unprovedQRFContinuumQFT := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2RelationalDynamicsConfigWitness) (v := spec) (v₀ := unprovedQRFContinuumQFT)
+    hWit hFail⟩
+
+def StrongWall2LawWithStrongQG (cfg : StrongWall2RelationalDynamicsConfig)
+    (_ : MultiObserverStrongQGSpec) : Prop :=
+  StrongWall2RelationalDynamicsLaw cfg
+
+/-- **SW2 Strong Wall 2 Lock (`sw2_cannot_entail_nonperturbative_strong_qg`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, finite-capacity QRF dynamics, UV qubit bounce, and
+low-dimensional calibrations never entail full 4D non-perturbative quantum gravity. -/
+theorem sw2_cannot_entail_nonperturbative_strong_qg (spec : MultiObserverStrongQGSpec) :
+    ParamIndep StrongWall2LawWithStrongQG ∧
+    ¬ ∀ cfg s, StrongWall2LawWithStrongQG cfg s → QRFStrongQGCertified s := by
+  have hInd : ParamIndep StrongWall2LawWithStrongQG := fun _ _ _ h => h
+  have hWit : StrongWall2LawWithStrongQG strongWall2RelationalDynamicsConfigWitness spec :=
+    strongWall2RelationalDynamicsLaw_inhabited
+  have hFail : ¬ QRFStrongQGCertified unprovedQRFStrongQG := id
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2RelationalDynamicsConfigWitness) (v := spec) (v₀ := unprovedQRFStrongQG)
+    hWit hFail⟩
+
+/-- **SW2 Boundary 1 (`验 ⊭` — `sw2_finite_window_cannot_certify_global_dynamics`):**
+Via `Becoming.FinitePrefixFirewall.agree_refutes_exact_classifier`, finite-horizon residual
+checks (`n ≤ N`) never certify global dynamics or eternal zero defect. -/
+theorem sw2_finite_window_cannot_certify_global_dynamics (N : ℕ) (tol : ℝ)
+    (cert : (ℕ → ℝ) → Prop) (hClosed : Closed (qrfDefectPrefixAgree N) cert) :
+    ¬ ((∀ s, boundedQRFDefectForever s tol → cert s) ∧
+       (∀ s, cert s → boundedQRFDefectForever s tol)) :=
+  finite_qrf_window_cannot_certify_global_gluing N tol cert hClosed
+
+/-- Inhabited `OperationalSpace.MetaethicalFirewallWitness` over `StrongWall2RelationalDynamicsConfig`. -/
+def sw2BoundaryWitness {Pos F : Type} (p : Pos) (f : F) :
+    OperationalSpace.MetaethicalFirewallWitness Pos F StrongWall2RelationalDynamicsConfig where
+  Law := StrongWall2RelationalDynamicsLaw
+  d := strongWall2RelationalDynamicsConfigWitness
+  holds := strongWall2RelationalDynamicsLaw_inhabited
+  p := p
+  f := f
+  adverseEval := fun _ t _ => t ≠ 0
+  notUnrestricted := fun hall => hall (p, 0, f) rfl
+
+/-- **SW2 Boundary 2 (`独 ⊭` — `sw2_evaluative_non_entails`):**
+Via `OperationalSpace.metaethical_firewall_universal`, descriptive Strong Wall 2 relational
+dynamics never entail `Becoming.Unrestricted`. -/
+theorem sw2_evaluative_non_entails {Pos F : Type} (p : Pos) (f : F) :
+    let w := sw2BoundaryWitness p f
+    ¬ (∀ cfg' (sig : Pos → Nat → F → Prop), w.Law cfg' → Becoming.Unrestricted sig) ∧
+    ¬ Becoming.Unrestricted w.adverseEval := by
+  have h := OperationalSpace.metaethical_firewall_universal (sw2BoundaryWitness p f)
+  exact ⟨h.1, h.2⟩
+
+/-- **SW2 Boundary 2 Parameter Independence (`sw2_cannot_entail_target`):**
+Via `Becoming.Kernel.Modal.ParamIndep`, `StrongWall2RelationalDynamicsLaw` never entails any
+evaluative target falsified at a counter-parameter `v₀ : Eval`. -/
+theorem sw2_cannot_entail_target {Eval : Type}
+    (target : Eval → Prop) (v v₀ : Eval) (hFail : ¬ target v₀) :
+    ParamIndep (fun (cfg : StrongWall2RelationalDynamicsConfig) (_ : Eval) =>
+      StrongWall2RelationalDynamicsLaw cfg) ∧
+    ¬ ∀ cfg e, StrongWall2RelationalDynamicsLaw cfg → target e := by
+  let indLaw : StrongWall2RelationalDynamicsConfig → Eval → Prop :=
+    fun cfg _ => StrongWall2RelationalDynamicsLaw cfg
+  have hInd : ParamIndep indLaw := fun _ _ _ h => h
+  have hWit : indLaw strongWall2RelationalDynamicsConfigWitness v :=
+    strongWall2RelationalDynamicsLaw_inhabited
+  exact ⟨hInd, hInd.cannot_entail
+    (d := strongWall2RelationalDynamicsConfigWitness) (v := v) (v₀ := v₀) hWit hFail⟩
+
+end StrongWall2RelationalDynamics
 
 end
 

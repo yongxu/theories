@@ -208,7 +208,7 @@ def parse_authored_decls(text: str) -> tuple[list[tuple[str, str]], int]:
             ns_stack.pop()
             continue
 
-        m_decl = re.match(r"^(def|theorem)\s+([^\s:(\[{]+)", line)
+        m_decl = re.match(r"^(def|abbrev|theorem)\s+([^\s:(\[{]+)", line)
         if m_decl:
             kind, name = m_decl.group(1), m_decl.group(2)
             full_name = ".".join([*ns_stack, name]) if ns_stack else name
@@ -382,7 +382,7 @@ def compile_and_audit(
                             f"{mod_name}: {full_name} uses forbidden axioms {ax_list}"
                         )
                     authored[full_name] = {"axioms": [], "kind": kind}
-                    if kind == "def":
+                    if kind in ("def", "abbrev"):
                         def_count += 1
                     else:
                         thm_count += 1

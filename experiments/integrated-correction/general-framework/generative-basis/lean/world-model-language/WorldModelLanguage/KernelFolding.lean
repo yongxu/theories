@@ -215,8 +215,7 @@ theorem wml_kernel_unfolds_fold {A : Type u} {B : Type v}
     (moves : WorldModelLanguage.MetaPolarity.Moves same f) (n k : Nat) :
     ¬ ∀ g, WorldModelLanguage.MetaPolarity.Says same (φ (n + 1 + k)) g →
       WorldModelLanguage.MetaPolarity.Says same (φ n) g :=
-  _root_.Becoming.Kernel.Diagonal.Unfolds.never_returns
-    ⟨U.keeps, U.chases⟩ moves n k
+  _root_.Becoming.Kernel.Diagonal.Unfolds.never_returns U moves n k
 
 /-! ## 4. Evaluative Parameter Independence (`Becoming.EvaluativeIndependence`, `ParamIndep`) -/
 

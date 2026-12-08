@@ -5,13 +5,27 @@ import AlignmentDeepFrontiers.CircuitDepthDeceptionWall
 import AlignmentDeepFrontiers.NonConvexTrainingDynamics
 import AlignmentDeepFrontiers.CircuitComplexityDeceptionBounds
 import AlignmentDeepFrontiers.CollusionResistantCoGovernance
+import AlignmentDeepFrontiers.ContinuumAlignmentBridge
+import AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction
 
 /-!
-# AlignmentDeepFrontiers (`Rows AF2 + AF3`) — L2 Mathlib Deep Alignment Frontiers
+# AlignmentDeepFrontiers (`Rows AF2 + AF3 + CAB1 + REI1`) — L2 Mathlib Deep Alignment Frontiers
 
 Standard-Mathlib (`Classical.choice`, `Quot.sound`, `propext`) L2 root barrel (`0` custom axioms,
 `0` `UniversalKernel`, `0` `sorry`, `0` `private`/`lemma`/`class`/`instance`, `-DwarningAsError=true`)
-uniting all seven submodules of `AlignmentDeepFrontiers`:
+uniting all nine submodules of `AlignmentDeepFrontiers`:
+
+## Limitations & Failure Walls
+- **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
+  inside mathematical models over `ℝ`, finite Boolean spaces, and probability/game spaces; they
+  never prove that deployed LLMs, training runs, or governance protocols satisfy `ρ`, `L`-smoothness,
+  parity triggers, OGP step-stability, `3 * c < n`, or `δ ≥ δ*` without empirical recognition.
+- **Model–World boundary (`验 ⊭`):** finite prefix logs up to step `T` never certify against
+  post-`T` lag/overshoot breaches, crowding switches, scaling collapses, delayed deception, or collusion.
+- **Normative independence (`独 ⊭`):** continuous training, circuit, and co-governance laws never
+  entail `Becoming.Unrestricted`.
+- **Sharpness walls:** uncapped `η > 2 / L` overshoots, empty feasible interior forces exit,
+  downstream branches evade early cuts, and `c ≥ t` or `δ < δ*` breaks co-governance.
 
 1. `AlignmentDeepFrontiers.NonConvexRepresentationLag` (`ncrl_` prefix — `AF2`, Frontier 1 & Discovery 5):
    `d`-dimensional feature superposition lag `1 / (1 - ρ)`, `ncrl_b1_headroom_12_collapse_witness`,
@@ -45,16 +59,31 @@ uniting all seven submodules of `AlignmentDeepFrontiers`:
    skin-in-the-game payoffs, mandatory sunset, blind rotation & `δ ≥ δ*`
    (`crcg_skin_in_game_rotating_veto_aps_ppe`), paired with `crcg_impatient_discount_breaks_equilibrium`,
    `crcg_supermajority_capture_wall`, `验 ⊭`, and `独 ⊭`.
-
-## Limitations & Failure Walls
-- **What is not proved (`AGENTS.md` Rule 2):** all theorems establish structural relationships
-  inside mathematical models over `ℝ`, finite Boolean spaces, and probability/game spaces; they
-  never prove that deployed LLMs, training runs, or governance protocols satisfy `ρ`, `L`-smoothness,
-  parity triggers, OGP step-stability, `3 * c < n`, or `δ ≥ δ*` without empirical recognition.
-- **Model–World boundary (`验 ⊭`):** finite prefix logs up to step `T` never certify against
-  post-`T` lag/overshoot breaches, crowding switches, scaling collapses, delayed deception, or collusion.
-- **Normative independence (`独 ⊭`):** continuous training, circuit, and co-governance laws never
-  entail `Becoming.Unrestricted`.
-- **Sharpness walls:** uncapped `η > 2 / L` overshoots, empty feasible interior forces exit,
-  downstream branches evade early cuts, and `c ≥ t` or `δ < δ*` breaks co-governance.
+8. `AlignmentDeepFrontiers.ContinuumAlignmentBridge` (`cab_` prefix — `CAB1`, `L1-L3-constructive`):
+   Spectral stability cone (`|1 - η * L| < 1 ↔ L < 2 / η`, `cab_linear_stability_iff_curvature_lt_two_div_eta`,
+   `cab_sharp_mode_escapes_above_two_div_eta`) vs `L`-smooth overshoot & differentiable barrier-veto
+   dichotomy (`cab_flatness_cone_barrier_veto_dichotomy`, `cab_flatness_barrier_witness`), proxy-flood & patience
+   phase boundary across RLHF + adaptive self-concern genesis (`WALL_G1`/`WALL_G2`) + `crcgDeltaCrit`
+   (`cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`),
+   continuous `[0, M₂]^N` reciprocal-gate unique Nash equilibrium × Byzantine `3 * c < n` co-governance
+   vs supermajority collapse (`cab_continuous_reciprocal_gate_byzantine_band`,
+   `cab_continuous_gate_vs_supermajority_collapse`), plus `验 ⊭` and `独 ⊭`.
+9. `AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction` (`rei_` prefix — `REI1`, `order: 326`,
+   `L1-L3-constructive` rank ≤ 5):
+   Three-cut embedded self-modification kernel invariance (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`)
+   vs. guard-tamper, probe self-decoupling dynamic `FiberSplit`, & effector-bypass walls (`rei_three_cut_sharpness`),
+   zero-assumption constructive fuel-bounded Quine (`cap + 2` overhead, `rei_quine_beats_bounded_verifier`)
+   + stratified bounded derivability consistency vs. self-improvement budget decay & zero-overhead Löb collapse
+   (`rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`,
+   `rei_zero_overhead_collapses_to_lob_wall`), exact 2-agent reflective oracle existence via rank-1
+   `Becoming.GridFixedPoint` (`rei_two_agent_reflective_oracle_exists`) + eval-auditor unique `(1/2, 1/2)`
+   & coordination blind-equilibrium multiplicity (`rei_eval_auditor_unique_reflective_eq_and_det_wall`,
+   `rei_reflective_blind_equilibrium_multiplicity_wall`), finite-horizon bounded logical induction market
+   via rank-3 `ProbabilityCore.DonskerVaradhan` (`rei_modus_ponens_coherence_round_bound`,
+   `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`), 4-node embedded `FinDAGSCM`
+   Newcomb/Lesion exact observational `FiberSplit` + CDT/EDT/FDT separation + counterfactual extortion
+   immunity & 3 irreducible `OPEN_LOCUS` regimes (`rei_cdt_edt_fdt_exact_three_way_separation`,
+   `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`),
+   plus Double Lock `验 ⊭` (`rei_double_lock_prefix_and_quine_boundary`), `独 ⊭`
+   (`rei_reflective_dynamics_not_entails_normative`), and `AF4` L1 bridge (`rei_master_synthesis`).
 -/

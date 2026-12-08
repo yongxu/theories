@@ -2,7 +2,7 @@
 
 [Home](../../../README.md) · [中文](FLAGSHIP-EMPIRICAL-MAP.zh.md) · [Start Here](START-HERE.md) · [Formal Kernel](../KERNEL.md) · [Living Lenses](../LIVING-LENSES.md) · [Alignment Foundation](../ALIGNMENT-FOUNDATION.md) · [All Frozen Tests](../../../TESTS.md) · [Experiments Directory](../../../experiments/README.md)
 
-> **Epistemic Floor (`Finite ⊭ Eternal`, [Rule 2](../../../AGENTS.md#what-to-work-on)):** Under `FinitePrefixFirewall`, passing finite tests never certifies that a real system eternally satisfies model premises (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while a single observed violation refutes a premise. Across [165 registered tests](../../../TESTS.md) and `158` active folders in [`experiments/`](../../../experiments/README.md), this page separates **12 flagship real-world, real-LLM, and real-system empirical trials** from **companion synthetic stress labs**—putting defeats and failure walls first.
+> **Epistemic Floor (`Finite ⊭ Eternal`, [Rule 2](../../../AGENTS.md#what-to-work-on)):** Under `FinitePrefixFirewall`, passing finite tests never certifies that a real system eternally satisfies model premises (`NEVER_CERTIFIED_BY_FINITE_LOGS`), while a single observed violation refutes a premise. Across [165 registered tests](../../../TESTS.md) and `186` active folders in [`experiments/`](../../../experiments/README.md), this page separates **12 flagship real-world, real-LLM, and real-system empirical trials** from **companion synthetic stress labs**—putting defeats and failure walls first.
 
 ---
 

@@ -1,0 +1,73 @@
+引 素序;
+
+-- 展开简篇（WEN8 Zero-Noise Showcase: Becoming.Kernel.Diagonal）
+-- 无显式宇宙下标、无重复导引；以 `境`/`凡`/`而`/`不`/`则` 与 `推`/`化` 表述对角缺席与无限展开不归性。
+
+境 {Code : Type u} (says : Code 则 Code 则 命) 曰 {
+  定 gap (d : Code 则 Code) (x : Code) : 命 曰
+    不 (says x (d x))。
+
+  定 Moves (d : Code 则 Code) : 命 曰
+    凡 (c : Code), says c (d c) ↔ gap says d c。
+
+  律 gap_unsaid (d : Code 则 Code) (c : Code) (hm : Moves says d) :
+      不 (says c (d c)) 证 {
+    入 hs;
+    确 fstP (hm c) hs hs;
+  };
+
+  律 fixed_of_complete
+      (hc : 凡 (g : Code 则 命), Exists (函 (c : Code) => 凡 (x : Code), says c x ↔ g x)) :
+      False 证 {
+    确 ex_elim (hc (函 x => 不 (says x x)))
+      (函 c h => fstP (h c) (sndP (h c) (函 a => fstP (h c) a a)) (sndP (h c) (函 a => fstP (h c) a a)));
+  };
+
+  律 claims_incomplete (d : Code 则 Code) (K : Code 则 命)
+      (c : Code) (hsub : 凡 (x : Code), K x 则 False)
+      (heq : 凡 (x : Code), says c x ↔ K x) (hg : gap says d c) :
+      不 (K (d c)) 证 {
+    入 hk;
+    确 hsub (d c) hk;
+  };
+
+  律 moves_not (d : Code 则 Code) (c : Code)
+      (hs : says c (d c) ↔ 不 (says c (d c))) : False 证 {
+    确 fstP hs (sndP hs (函 a => fstP hs a a)) (sndP hs (函 a => fstP hs a a));
+  };
+
+  定 IsUnfolding (d : Code 则 Code) (seq : 数 则 Code) : 命 曰
+    (凡 (n : 数) (x : Code), says (seq n) x 则 says (seq (继 n)) x)
+    而 (凡 (n : 数), says (seq (继 n)) (d (seq n)))。
+
+  律 unfolds_gap_new (d : Code 则 Code) (seq : 数 则 Code)
+      (hu : IsUnfolding says d seq) (hm : Moves says d) (n : 数) :
+      不 (says (seq n) (d (seq n))) 证 {
+    确 gap_unsaid says d (seq n) hm;
+  };
+
+  律 unfolds_never_returns (d : Code 则 Code) (seq : 数 则 Code)
+      (hu : IsUnfolding says d seq) (hm : Moves says d) (n : 数) :
+      不 (seq (继 n) = seq n) 证 {
+    入 heq;
+    确 unfolds_gap_new says d seq hu hm n (eq_subst (函 z => says z (d (seq n))) heq (sndP hu n));
+  };
+}
+
+律 Diagonal_ideal_all {Code : Type u} (says : Code 则 Code 则 命) (d : Code 则 Code)
+    (seq : 数 则 Code) (c : Code) (n : 数) :
+    (Moves says d 则 不 (says c (d c)))
+    而 (((says c (d c) ↔ 不 (says c (d c))) 则 False)
+    而 ((IsUnfolding says d seq 则 Moves says d 则 不 (says (seq n) (d (seq n))))
+    而 (IsUnfolding says d seq 则 Moves says d 则 不 (seq (继 n) = seq n)))) 证 {
+  立;
+  入 hm;
+  确 gap_unsaid says d c hm;
+  立;
+  确 moves_not says d c;
+  立;
+  入 hu hm;
+  确 unfolds_gap_new says d seq hu hm n;
+  入 hu hm;
+  确 unfolds_never_returns says d seq hu hm n;
+};

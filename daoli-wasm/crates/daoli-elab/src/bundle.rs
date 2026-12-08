@@ -11,7 +11,9 @@ use daoli_kernel::{
 };
 
 use crate::ast::{SDecl, SExpr, SModule, STactic};
-use crate::elab::{elaborate_module, ElabContext};
+use crate::elab::{
+    elaborate_module_ext_detailed, ElabContext, OmissionReport,
+};
 use crate::error::ElabError;
 use crate::surface::{parse_expr, parse_module};
 use crate::unify::{term_to_eterm, ElabState};
@@ -29,6 +31,7 @@ pub struct CompiledProof {
     /// `"caller"` (caller-supplied goal), or `"elaborated-statement"` (M5.3 syntax the
     /// independent decoder does not read: the elaborated statement with its proof erased).
     pub goal_origin: &'static str,
+    pub omission_report: OmissionReport,
 }
 
 /// Compile a Tri-Surface module (or standalone proof against `caller_goal_bytes`),
@@ -38,48 +41,83 @@ pub fn compile_and_verify(
     caller_goal_bytes: Option<&[u8]>,
     export_lean: bool,
 ) -> Result<CompiledProof, ElabError> {
+    compile_and_verify_detailed(source, caller_goal_bytes, export_lean).map_err(|(e, _)| e)
+}
+
+/// Detailed compiler entrypoint returning the structured `OmissionReport` even on `E-OPEN-LOCUS`.
+pub fn compile_and_verify_detailed(
+    source: &str,
+    caller_goal_bytes: Option<&[u8]>,
+    export_lean: bool,
+) -> Result<CompiledProof, (ElabError, Option<OmissionReport>)> {
     let mut budget = KernelBudget::default();
 
-    let (dcert_bytes, goal_bytes, root_name, goal_origin) = if let Some(goal_bytes) =
-        caller_goal_bytes
-    {
-        let (c, g, n) = compile_against_goal(source, goal_bytes, &mut budget)?;
-        (c, g, n, "caller")
-    } else {
-        let module = parse_module(source)?;
-        let (_state, root_id, decls) = elaborate_module(&module, None, None)?;
-        let elab_root_name = decl_name(&decls, root_id).unwrap_or_else(|| String::from("root"));
-        let cert_bundle = CertBundle {
-            root_id,
-            decls,
-        };
-        let cert_bytes = encode_dcert(&cert_bundle, &mut budget)?;
-        match daoli_goal::encode_goal_bundle(source) {
-            Ok(goal_bytes) => {
-                let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)?;
-                let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
-                if goal_root_name.as_deref() != Some(elab_root_name.as_str()) {
-                    return Err(ElabError::Kernel(
-                        daoli_kernel::KernelError::CertRootGoalMismatch,
-                    ));
-                }
+    let (dcert_bytes, goal_bytes, root_name, goal_origin, omission_report) =
+        if let Some(goal_bytes) = caller_goal_bytes {
+            let (c, g, n, rep) = compile_against_goal(source, goal_bytes, &mut budget)?;
+            (c, g, n, "caller", rep)
+        } else {
+            let module = parse_module(source).map_err(|e| (e, None))?;
+            let m = elaborate_module_ext_detailed(&module, None, None, None)
+                .map_err(|(e, rep)| (e, Some(rep)))?;
+            let root_id = m.root_id.ok_or_else(|| {
                 (
-                    cert_bytes,
-                    goal_bytes,
-                    goal_root_name.unwrap_or(elab_root_name),
-                    "daoli-goal",
+                    ElabError::MissingGoalRoot(String::from(
+                        "module contains no theorem or definition root",
+                    )),
+                    Some(m.omission_report.clone()),
                 )
+            })?;
+            let decls = m.decls;
+            let omission_report = m.omission_report;
+            let elab_root_name = decl_name(&decls, root_id).unwrap_or_else(|| String::from("root"));
+            let cert_bundle = CertBundle { root_id, decls };
+            let cert_bytes =
+                encode_dcert(&cert_bundle, &mut budget).map_err(|e| (ElabError::from(e), Some(omission_report.clone())))?;
+            match daoli_goal::encode_goal_bundle(source) {
+                Ok(goal_bytes) => {
+                    let (goal_bundle, _) = decode_dcert(&goal_bytes, &mut budget)
+                        .map_err(|e| (ElabError::from(e), Some(omission_report.clone())))?;
+                    let goal_root_name = decl_name(&goal_bundle.decls, goal_bundle.root_id);
+                    if goal_root_name.as_deref() != Some(elab_root_name.as_str()) {
+                        return Err((
+                            ElabError::Kernel(daoli_kernel::KernelError::CertRootGoalMismatch),
+                            Some(omission_report),
+                        ));
+                    }
+                    (
+                        cert_bytes,
+                        goal_bytes,
+                        goal_root_name.unwrap_or(elab_root_name),
+                        "daoli-goal",
+                        omission_report,
+                    )
+                }
+                Err(e) if module_uses_m53(&module) => {
+                    let _ = e;
+                    let goal_bytes = derive_goal_bytes(&cert_bytes)
+                        .map_err(|er| (er, Some(omission_report.clone())))?;
+                    (
+                        cert_bytes,
+                        goal_bytes,
+                        elab_root_name,
+                        "elaborated-statement",
+                        omission_report,
+                    )
+                }
+                Err(e) => return Err((goal_err_to_elab(e), Some(omission_report))),
             }
-            Err(e) if module_uses_m53(&module) => {
-                let _ = e;
-                let goal_bytes = derive_goal_bytes(&cert_bytes)?;
-                (cert_bytes, goal_bytes, elab_root_name, "elaborated-statement")
-            }
-            Err(e) => return Err(goal_err_to_elab(e)),
-        }
-    };
+        };
 
-    finish_proof(dcert_bytes, goal_bytes, root_name, export_lean, goal_origin)
+    finish_proof(
+        dcert_bytes,
+        goal_bytes,
+        root_name,
+        export_lean,
+        goal_origin,
+        omission_report,
+    )
+    .map_err(|e| (e, None))
 }
 
 /// Independent kernel replay (ZERO TCB expansion) + optional Lean 4 export.
@@ -89,6 +127,7 @@ pub(crate) fn finish_proof(
     root_name: String,
     export_lean: bool,
     goal_origin: &'static str,
+    omission_report: OmissionReport,
 ) -> Result<CompiledProof, ElabError> {
     let mut v_budget = KernelBudget::default();
     let (verified, env) =
@@ -113,12 +152,13 @@ pub(crate) fn finish_proof(
         verified,
         lean4,
         goal_origin,
+        omission_report,
     })
 }
 
 /// Goal bundle = the certificate with the root theorem's proof erased (`Term::prop()`
 /// placeholder, as `daoli-smt` does); definitions keep their bodies.
-pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+fn derive_goal_bytes_inner(dcert_bytes: &[u8], prune_to_root: bool) -> Result<Vec<u8>, ElabError> {
     let mut budget = KernelBudget::default();
     let (mut bundle, _) = decode_dcert(dcert_bytes, &mut budget)?;
     let root_id = bundle.root_id;
@@ -129,7 +169,20 @@ pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError
             }
         }
     }
+    if prune_to_root {
+        bundle.decls = crate::module_graph::prune_bundle_to_root(root_id, &bundle.decls);
+    }
     Ok(encode_dcert(&bundle, &mut budget)?)
+}
+
+pub(crate) fn derive_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+    derive_goal_bytes_inner(dcert_bytes, false)
+}
+
+/// Pruned goal bundle for `module_graph` library replay and `elaborated-statement` fallback,
+/// preserving exact 3-surface `goal_dcert` parity in single-file `compile_and_verify`.
+pub(crate) fn derive_pruned_goal_bytes(dcert_bytes: &[u8]) -> Result<Vec<u8>, ElabError> {
+    derive_goal_bytes_inner(dcert_bytes, true)
 }
 
 fn tactics_use_m53(tacs: &[STactic]) -> bool {
@@ -150,7 +203,7 @@ fn tactics_use_m53(tacs: &[STactic]) -> bool {
     })
 }
 
-fn expr_uses_m53(e: &SExpr) -> bool {
+pub(crate) fn expr_uses_m53(e: &SExpr) -> bool {
     match e {
         SExpr::By(t) => tactics_use_m53(t),
         SExpr::Pi { cod: b, .. } | SExpr::Lam { body: b, .. } | SExpr::Not(b) => expr_uses_m53(b),
@@ -180,8 +233,8 @@ fn compile_against_goal(
     source: &str,
     goal_bytes: &[u8],
     budget: &mut KernelBudget,
-) -> Result<(Vec<u8>, Vec<u8>, String), ElabError> {
-    let (goal_bundle, _) = decode_dcert(goal_bytes, budget)?;
+) -> Result<(Vec<u8>, Vec<u8>, String, OmissionReport), (ElabError, Option<OmissionReport>)> {
+    let (goal_bundle, _) = decode_dcert(goal_bytes, budget).map_err(|e| (ElabError::from(e), None))?;
     let mut vocab_env = Env::new();
     let mut goal_root: Option<DeclInput> = None;
     for d in &goal_bundle.decls {
@@ -189,18 +242,25 @@ fn compile_against_goal(
             DeclInput::Def { id, .. } | DeclInput::Thm { id, .. } => *id,
             DeclInput::Inductive(ind) => ind.id,
             DeclInput::Offer { .. } | DeclInput::Reading { .. } => {
-                vocab_env.add_decl(d.clone(), budget)?;
+                vocab_env
+                    .add_decl(d.clone(), budget)
+                    .map_err(|e| (ElabError::from(e), None))?;
                 continue;
             }
         };
         if id == goal_bundle.root_id {
             goal_root = Some(d.clone());
         } else {
-            vocab_env.add_decl(d.clone(), budget)?;
+            vocab_env
+                .add_decl(d.clone(), budget)
+                .map_err(|e| (ElabError::from(e), None))?;
         }
     }
     let root_sig = goal_root.ok_or_else(|| {
-        ElabError::MissingGoalRoot(String::from("goal bundle missing root declaration"))
+        (
+            ElabError::MissingGoalRoot(String::from("goal bundle missing root declaration")),
+            None,
+        )
     })?;
 
     // Try parsing as a module first; if source is a single expr/tactic script, elaborate against `root_sig`.
@@ -210,37 +270,41 @@ fn compile_against_goal(
             .iter()
             .any(|d| matches!(d, SDecl::Def { .. }))
         {
-            let (_state, root_id, decls) =
-                elaborate_module(&module, Some(&vocab_env), Some(goal_bundle.root_id))?;
-            let root_name = decl_name(&decls, root_id).unwrap_or_else(|| String::from("root"));
-            let cert_bytes = encode_dcert(&CertBundle { root_id, decls }, budget)?;
-            return Ok((cert_bytes, goal_bytes.to_vec(), root_name));
+            let m = elaborate_module_ext_detailed(
+                &module,
+                Some(&vocab_env),
+                Some(goal_bundle.root_id),
+                None,
+            )
+            .map_err(|(e, rep)| (e, Some(rep)))?;
+            let root_id = m.root_id.ok_or_else(|| {
+                (
+                    ElabError::MissingGoalRoot(String::from(
+                        "module contains no theorem or definition root",
+                    )),
+                    Some(m.omission_report.clone()),
+                )
+            })?;
+            let root_name = decl_name(&m.decls, root_id).unwrap_or_else(|| String::from("root"));
+            let cert_bytes = encode_dcert(
+                &CertBundle {
+                    root_id,
+                    decls: m.decls,
+                },
+                budget,
+            )
+            .map_err(|e| (ElabError::from(e), Some(m.omission_report.clone())))?;
+            return Ok((cert_bytes, goal_bytes.to_vec(), root_name, m.omission_report));
         }
     }
 
     // Standalone expression or `by { ... }` tactic script against `root_sig`:
-    let expr = parse_expr(source)?;
+    let expr = parse_expr(source).map_err(|e| (e, None))?;
     let mut state = ElabState::new();
     let mut decl_inputs = Vec::new();
-    // Seed vocab_env into state by wrapping an empty module
-    let (_, _, seeded_decls) = elaborate_module(
-        &crate::ast::SModule {
-            decls: Vec::new(),
-        },
-        Some(&vocab_env),
-        None,
-    )
-    .or_else(|e| {
-        if matches!(e, ElabError::MissingGoalRoot(_)) {
-            Ok((ElabState::new(), 0, Vec::new()))
-        } else {
-            Err(e)
-        }
-    })?;
-    let _ = seeded_decls;
-
     // Seed directly via helper
-    seed_vocab_into_state(&mut state, &vocab_env, &mut decl_inputs, budget)?;
+    seed_vocab_into_state(&mut state, &vocab_env, &mut decl_inputs, budget)
+        .map_err(|e| (e, None))?;
 
     let (id, name, lp, ep, eff, ty, is_thm, transparent, lc) = match root_sig {
         DeclInput::Thm {
@@ -285,9 +349,10 @@ fn compile_against_goal(
             level_constraints,
         ),
         _ => {
-            return Err(ElabError::MissingGoalRoot(String::from(
-                "goal root must be Def or Thm",
-            )))
+            return Err((
+                ElabError::MissingGoalRoot(String::from("goal root must be Def or Thm")),
+                None,
+            ))
         }
     };
 
@@ -296,14 +361,49 @@ fn compile_against_goal(
     let mut ectx = ElabContext::new(&mut state, lp_names, ep_names);
     let expected_et = term_to_eterm(&ty);
     let mut ctx = Vec::new();
-    let (proof_et, proof_eff) = ectx.check(&mut ctx, &expr, &expected_et, &eff, 0)?;
-    ectx.resolve_pending_instances()?;
+    let (proof_et, proof_eff) = match ectx.check(&mut ctx, &expr, &expected_et, &eff, 0) {
+        Ok(v) => v,
+        Err(e) => {
+            let loci = if !ectx.open_loci.is_empty() {
+                core::mem::take(&mut ectx.open_loci)
+            } else {
+                ectx.collect_all_unsolved_holes()
+            };
+            if !loci.is_empty() {
+                let mut rep = OmissionReport::default();
+                rep.needs_guidance = loci;
+                return Err((e, Some(rep)));
+            }
+            return Err((e, None));
+        }
+    };
+    ectx.resolve_pending_instances().map_err(|e| (e, None))?;
     if !proof_eff.le_taint(&eff) {
-        return Err(ElabError::TaintDrop(String::from(
-            "proof taint exceeds goal declared_eff",
-        )));
+        return Err((
+            ElabError::TaintDrop(String::from("proof taint exceeds goal declared_eff")),
+            None,
+        ));
     }
-    let proof_term = ectx.finalize_eterm(&proof_et)?;
+    let loci = ectx.collect_open_loci(&proof_et);
+    if !loci.is_empty() {
+        let mut rep = OmissionReport::default();
+        let msg = format!(
+            "E-OPEN-LOCUS: unresolved hole `{}` expects `{}`",
+            loci[0].locus, loci[0].expected_type
+        );
+        rep.needs_guidance = loci;
+        return Err((ElabError::TacticFailed(msg), Some(rep)));
+    }
+    let proof_term = ectx.finalize_eterm(&proof_et).map_err(|e| (e, None))?;
+    let mut rep = OmissionReport {
+        preserved_count: 1,
+        safely_omitted_count: 0,
+        omitted_universe_params: ectx.omitted_universe_uses,
+        omitted_implicit_binders: ectx.omitted_implicit_uses,
+        scope_binders: 0,
+        needs_guidance: Vec::new(),
+    };
+    rep.recompute_total();
 
     let root_decl = if is_thm {
         DeclInput::Thm {
@@ -338,8 +438,9 @@ fn compile_against_goal(
             decls: decl_inputs,
         },
         budget,
-    )?;
-    Ok((cert_bytes, goal_bytes.to_vec(), name))
+    )
+    .map_err(|e| (ElabError::from(e), Some(rep.clone())))?;
+    Ok((cert_bytes, goal_bytes.to_vec(), name, rep))
 }
 
 fn seed_vocab_into_state(
@@ -457,13 +558,16 @@ pub(crate) fn decl_name(decls: &[DeclInput], target_id: u32) -> Option<String> {
     None
 }
 
-fn goal_err_to_elab(e: daoli_goal::GoalError) -> ElabError {
+pub(crate) fn goal_err_to_elab(e: daoli_goal::GoalError) -> ElabError {
     match e.code {
         "E-CERT-ROOT-MISMATCH" => ElabError::MissingGoalRoot(e.detail),
         "E-FW2-TAINT-DROP" => ElabError::TaintDrop(e.detail),
         "E-READ-IMPORT" => ElabError::ReadImport(e.detail),
         "E-FW2-OFFER-LEAN-ANCHOR" => ElabError::OfferLeanAnchor(e.detail),
         "E-KERNEL-PARTIAL-LOGICAL" => ElabError::PartialInLogical(e.detail),
+        "E-MODULE-CYCLE" => ElabError::ModuleCycle(e.detail),
+        "E-MODULE-UNKNOWN" => ElabError::UnknownModule(e.detail),
+        "E-LIMIT:MODULES" => ElabError::LimitExceeded("E-LIMIT:MODULES"),
         _ => ElabError::Syntax {
             pos: 0,
             msg: format!("{}: {}", e.code, e.detail),

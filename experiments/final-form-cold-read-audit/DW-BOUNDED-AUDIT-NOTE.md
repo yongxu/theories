@@ -2,14 +2,14 @@
 
 > **Scope & Guardrail:** Read-only bounded scan across the 8 untouched public fronts (`START-HERE{.zh}.md`, `ONE-PAGE{.zh}.md`, `USES{.zh}.md`, `ALIGNMENT-FOUNDATION{.zh}.md`). Following `_process/board/rows/DW.md` and `dw-dualist-wording/NOTE.md`, this scan does **not** run a blind word-ban; it flags specific subject-object, bare-container, and ruler/contest prose metaphors outside code spans/Lean names and proposes theorem-faithful relational rewrites for a future `DW` pass.
 
-## Summary (19 Candidate Lines Across 8 Files)
+## Summary (16 Candidate Lines Across 6 Files)
 
 | File | Candidate Lines |
 |---|---:|
 | `theories/becoming/topics/START-HERE.zh.md` | 1 |
 | `theories/becoming/topics/START-HERE.md` | 2 |
-| `theories/becoming/ONE-PAGE.zh.md` | 2 |
-| `theories/becoming/ONE-PAGE.md` | 1 |
+| `theories/becoming/ONE-PAGE.zh.md` | 0 |
+| `theories/becoming/ONE-PAGE.md` | 0 |
 | `theories/becoming/topics/USES.zh.md` | 7 |
 | `theories/becoming/topics/USES.md` | 4 |
 | `theories/becoming/ALIGNMENT-FOUNDATION.zh.md` | 1 |
@@ -19,10 +19,10 @@
 |---|---:|
 | `en_container_beyond_outside` | 2 |
 | `en_knower_verb_read_see` | 3 |
-| `en_ruler_contest_metaphor` | 3 |
+| `en_ruler_contest_metaphor` | 2 |
 | `zh_container_beyond_outside` | 2 |
-| `zh_knower_verb_read_see` | 5 |
-| `zh_ruler_contest_metaphor` | 4 |
+| `zh_knower_verb_read_see` | 4 |
+| `zh_ruler_contest_metaphor` | 3 |
 
 ## Candidate Rewrites (Preserving Exact Theorem Premises & Rule 2)
 
@@ -41,20 +41,13 @@
   - *Current:* `` 2. **A rule reset only from the share it favours can lock.** Under three noiseless conditions, a self-resetting rule can stay locked as uncoupled losses grow ([record](../result... ``
   - *Candidate relational rewrite:* Re-say via fixed-point / loop closure: `stays invariant under the step`, `has no course satisfying...`, or `excludes`.
 
-### `theories/becoming/ONE-PAGE.zh.md` (2 hits)
+### `theories/becoming/ONE-PAGE.zh.md` (0 hits)
 
-- **Line 11 (`zh_knower_verb_read_see`, matched `读不到`):**
-  - *Current:* `` **它是什么。** 一张把本来就在那里的**「道理」（wisdom）**测绘出来的公共地图——刻画万物在一个关系展开中如何形成、延续、变化与终结，让不同语言、人与 AI 能一起核验道路。一个选择（一项奖励、一个评判者、一个市场、一次投票或一次训练）只是诸动态中的一个，另一些动态在背后维系着它。只要两条路径在选择能读到的信号上完全一样，选择就会给出同样的... ``
-  - *Candidate relational rewrite:* 改以关系措辞表述：`不对其造成差别的条件`、`未能耦合进选择的变化`、`相待而不及之处`（保留 Lean 定理名与 `读取之环` 原名）。
-- **Line 43 (`zh_ruler_contest_metaphor`, matched `规则可以锁定`):**
-  - *Current:* `` | | 一条只由它已偏向的份额重新定出的规则可以锁定，并在定理的三个条件下一直保持锁定，不论对下一步所选与规则都不造成差别的损失增长到多大（[02](chapters/02-MAP.md#r-closed-capture)） | 对任何类型都已证明，但仅在模型内且无噪声。T7：猜想。在一个上下文读取参考集的单一模型上（训练形成未测），锁定形成而按类计数... ``
-  - *Candidate relational rewrite:* 改以动力与比较关系直陈：`自重设回路在步进下保持不变`、`由动力学与参数分界所不蕴涵`。
+- No bounded DW candidate hits flagged outside code spans.
 
-### `theories/becoming/ONE-PAGE.md` (1 hits)
+### `theories/becoming/ONE-PAGE.md` (0 hits)
 
-- **Line 43 (`en_ruler_contest_metaphor`, matched `forbids`):**
-  - *Current:* `` | | A rule set again only from the share it already favours can lock and, on the theorem's three conditions, stay locked however large a loss grows that makes no difference eith... ``
-  - *Candidate relational rewrite:* Re-say via fixed-point / loop closure: `stays invariant under the step`, `has no course satisfying...`, or `excludes`.
+- No bounded DW candidate hits flagged outside code spans.
 
 ### `theories/becoming/topics/USES.zh.md` (7 hits)
 

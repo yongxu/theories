@@ -123,7 +123,7 @@
 | `DiscreteCausalSpacetime` (`PGS1A`) | `discrete-causal-spacetime/discrete-causal-spacetime-verification.json` | `e0329bc3b2f3` | `265` / `606`（`[]` ax） |
 | `CFP10B` (`#144`) | `gravity-attraction-bridge/gravity-attraction-bridge-verification.json` | `01d6df6ed610` | `49` / `74`（`Std 3`） |
 | `LorentzianSpacetimeGravity` (`PGS1B`+`PF1`) | `lorentzian-spacetime-gravity/lorentzian-spacetime-gravity-verification.json` | `6e6d43a74f53` | `157` / `285`（`Std 3`） |
-| `CFP11C` (`#148`) | `typeiii-qnec/typeiii-qnec-verification.json` | `ef7d53a1040a` | `56` / `92`（`Std 3`） |
+| `CFP11C` (`#148`+`PF2`) | `typeiii-qnec/typeiii-qnec-verification.json` | `7b2460ec8fb2` | `64` / `108`（`Std 3`） |
 | `CFP14` (`#152`) | `wall2-qg-nogo/wall2-qg-nogo-verification.json` | `60b86a9d1dc6` | `27` / `48`（`Std 3`） |
 
 | ID | Package | Axiom Tier | Lean Theorem (`#L`) | Verified Claim |

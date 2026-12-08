@@ -17,7 +17,7 @@ import check_multi_observer_qrf_gluing as check
 
 PRELUDE = '''import MultiObserverQRFGluing
 open MultiObserverQRFGluing Becoming.Kernel.Modal Becoming.Kernel.Enriched OperationalSpace
-open QuantumFrontierFoundations TypeIIIQNEC CFP9AnalyticFrontiers
+open QuantumFrontierFoundations TypeIIIQNEC CFP9AnalyticFrontiers QuantumOperatorLayer
 '''
 
 # Phase-2 semantic-wall probes anchored to committed MultiObserverQRFGluing theorem signatures.
@@ -48,6 +48,23 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),
+    'nonabelian_abelianization_fiber_wall': (
+        '''∃ d : Bool → Prop, ∀ st, nonAbelianTriGlues d3QRFGroup st ↔ d (abelianFluxSum d3AbelianHom st)''',
+        '''exact d3_abelianization_blind_to_commutator_holonomy.2.1''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'nonabelian_zero_flux_pauli_gluing_wall': (
+        '''∀ G : ℝ, 0 < G → G < 1 →
+          su2PauliTriangleLoop 1 1 1 G (4 / 5) (3 / 5) (-7 / 5) = 1''',
+        '''intro h
+  exact (pqrf6_concrete_balanced_flux_defeat 1 1 1
+    isUnitary_one isUnitary_one isUnitary_one).2.2.1
+    (h (1 / 2) (by norm_num) (by norm_num))''',
+        '''intro G _ _
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
     'wall1_continuum_qft_non_entailment_wall': (
         '''∀ cfg s, MultiObserverLawWith4DContinuum cfg s → QRFContinuumCertified s''',
         '''exact (multi_observer_qrf_cannot_entail_4d_continuum_qft unprovedQRFContinuumQFT).2''',
@@ -69,6 +86,34 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''intro cfg sig law
   exact law''',
         r'type mismatch.*Unrestricted',
+    ),
+    'sw2_strong_wall2_non_entailment_wall': (
+        '''∀ cfg s, StrongWall2LawWithStrongQG cfg s → QRFStrongQGCertified s''',
+        '''exact (sw2_cannot_entail_nonperturbative_strong_qg unprovedQRFStrongQG).2''',
+        '''intro cfg s h
+  exact h''',
+        r'type mismatch',
+    ),
+    'sw2_quantum_switch_scalar_order_wall': (
+        '''∃ (P : TotalPreorder CausalOrderBranch), SafeOrder sw2CausalOrderLive P.le''',
+        '''intro ⟨P, hSafe⟩
+  exact (sw2_quantum_switch_unitary_without_scalar_order
+    (H := Fin 2) isUnitary_one isUnitary_one).2.2.2.1 P hSafe''',
+        '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
+    ),
+    'sw2_uv_caustic_wall': (
+        '''∀ (s : SW2ConjugateAreaState sw2CanonicalUVParams), s.dA = 0''',
+        '''intro h
+  let s : SW2ConjugateAreaState sw2CanonicalUVParams :=
+    { A_mean := 1, dA := 1, dtheta := 1 / 4, hA := zero_le_one, hdA := zero_le_one,
+      hdTheta := by norm_num, hUncert := by norm_num [sw2CanonicalUVParams,
+        SW2FiniteCapacityParams.newtonG] }
+  have hPos := (sw2_uv_capacity_floor_forbids_sharp_caustic sw2CanonicalUVParams s).2.1.1
+  linarith [hPos, h s]''',
+        '''intro s
+  exact (zero_le_one : (0 : ℝ) ≤ 1)''',
+        r'type mismatch',
     ),
 }
 

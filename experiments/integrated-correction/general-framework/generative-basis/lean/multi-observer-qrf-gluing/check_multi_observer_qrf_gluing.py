@@ -26,7 +26,7 @@ RECEIPT_FILE = HERE / 'multi-observer-qrf-gluing-verification.json'
 PATH_LEAK = '/' + 'Users' + '/'
 
 SCOPE = (
-    'Multi-Observer QRF & Gravitational Dressing Gluing Obstruction (Route 3A): '
+    'Multi-Observer QRF, Gravitational Dressing & Strong Wall 2 Relational QG Dynamics (Route 3A + SW2): '
     '(1) RelationalGluingCore (0-axiom Init-only): Cech 1-cocycle / cycle-holonomy gluing '
     'iff (qrf_cech_cocycle_gluing_iff), Becoming.LinearGluing 3-observer triangle obstruction '
     '(qrf_triangle_nonzero_holonomy_contradicts_linear_gluing, qrf_triangle_linear_gluing_iff, '
@@ -36,12 +36,28 @@ SCOPE = (
     '(2) CLPWMultiObserverBridge (Mathlib Std 3): concrete CLPW crossed-product dressing on '
     'L2Real, G = 0 flat recovery, G > 0 gravitational commutator & gluingDefect >= |G * Phi_ABC| '
     'no-go, and approximate eps_QRF corridor folded into CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem; '
-    '(3) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw and ParamIndep locks for Wall 1, '
-    'Strong Wall 2, Boundary 1 (FinitePrefixFirewall), and Boundary 2 (MetaethicalFirewallWitness). '
+    '(3) NonAbelianQRFHolonomy (0-axiom Init-only core + Mathlib Std 3 SU(2)): non-Abelian 1-cocycle '
+    'gauge covariance, D3 Abelianization FiberSplit, exact SU(2) exponential via HasDerivAt, '
+    'strong-coupling unitary ceiling ||U - I|| <= 2 (P_QRF_2), quadratic O(G^2 |phi1*phi2|) BCH '
+    'curvature, zero-flux (sigma_x, sigma_y, sigma_z) triangle obstruction (P_QRF_6), and '
+    'nonAbelianQRFMotherSystem fold; '
+    '(4) RelationalBackreactionDynamics (Mathlib Std 3): finite-capacity G = 1 / (4 * hbar * eta_S), '
+    'bidirectional SU(2) QRF-matter backreaction iff, decoupled CLPW flat recovery, generalized '
+    'free-energy monotonicity via DissipativeOpen & UmegakiDPI, and frozen-cut balance violation; '
+    '(5) SingularityUVPhaseTransition (Mathlib Std 3): UV area floor A_min = 1/eta_S = 4*hbar*G, '
+    'sharp caustic obstruction, Modal.Closed/Gfp micro-relational continuation past smooth quotient '
+    'breakdown, classical hbar -> 0 / eta_S -> inf limit, and 4D BH evaporation ParamIndep lock; '
+    '(6) CausalSuperpositionDynamics (Mathlib Std 3): unitary Quantum Switch on C^2 x H, '
+    'crossed-branch anti-scalarity, commutator witness [U_B, U_A], and corridor decoherence; '
+    '(7) LowDimNonPerturbativeCalibration (Mathlib Std 3): 2+1D CS conical/BTZ hyperbolic SL(2,R) '
+    'holonomies & entropy, 1+1D JT ramp-plateau SFF, and 4D graviton ParamIndep lock; '
+    '(8) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw, StrongWall2RelationalDynamicsLaw, '
+    'and ParamIndep locks for Wall 1, Strong Wall 2, Boundary 1 (FinitePrefixFirewall), and '
+    'Boundary 2 (MetaethicalFirewallWitness). '
     'Explicit limitations and non-overclaim boundaries (Not proved): existence of a = 0 4D continuum '
-    'interacting QFT (Wall 1), general strong non-perturbative quantum gravity beyond semiclassical '
-    'CLPW dressing (Strong Wall 2), finite-window certification of global zero holonomy, and '
-    'evaluative orientation.'
+    'interacting QFT (Wall 1), general strong non-perturbative 4D quantum gravity, 4D black-hole '
+    'evaporation unitarity, and 4D propagating graviton renormalization (Strong Wall 2), '
+    'finite-window certification of global zero holonomy, and evaluative orientation.'
 )
 
 EXPECTED: dict[str, list[str]] = {
@@ -65,17 +81,96 @@ EXPECTED: dict[str, list[str]] = {
         flat_holonomy_recovers_exact_clpw_gluing
         curved_gravitational_dressing_gluing_nogo
         qrf_mother_system_corridor_and_fiber_split'''.split(),
+    PACKAGE + '.NonAbelianQRFHolonomy': '''nonabelian_qrf_gauge_covariance
+        nonabelian_qrf_cycle_holonomy_conj_invariant
+        nonabelian_qrf_gluing_iff_triangle_cocycle
+        nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy
+        nonabelian_qrf_cech_cocycle_gluing_iff
+        nonabelian_abelianize_preserves_gluing
+        nonabelian_commutator_abelianization_fiber_split
+        d3_abelianization_blind_to_commutator_holonomy
+        nonAbelianCoreBundle_holds
+        pauliAxis_sq_eq_one
+        su2_exp_formula
+        su2Exp_isUnitary
+        su2_unitary_saturation_ceiling
+        su2_dressed_loop_gauge_covariance
+        su2_dressed_loop_flat_recovery
+        su2_bch_quadratic_curvature_hasDerivAt
+        pauli_triangle_zero_flux_nonabelian_obstruction
+        pqrf6_concrete_balanced_flux_defeat
+        nonabelian_qrf_mother_system_fiber_split
+        nonAbelianSU2Law_holds
+        nonAbelianSU2Law_inhabited
+        nonabelian_qrf_cannot_entail_4d_continuum_qft
+        nonabelian_qrf_cannot_entail_nonperturbative_strong_qg
+        nonabelian_qrf_finite_window_cannot_certify_global_gluing
+        nonabelian_qrf_evaluative_non_entails'''.split(),
+    PACKAGE + '.RelationalBackreactionDynamics': '''sw2_newtonG_pos
+        sw2_holonomy_stiffness_eq_capacity
+        sw2_genFreeEnergy_nonneg
+        sw2_coupled_backreaction_nonzero_iff
+        sw2_pauli_coupled_backreaction_witness
+        sw2_decoupled_flat_limit_recovers_clpw
+        sw2_coupledStep_free_energy_le
+        sw2_relational_free_energy_monotone
+        sw2_frozen_cut_breaks_backreaction_balance'''.split(),
+    PACKAGE + '.SingularityUVPhaseTransition': '''sw2_areaFloor_pos
+        sw2_areaFloor_eq_four_hbar_G
+        sw2_planckLength_pos
+        sw2_mesoscopicWindow_inhabited
+        sw2_uv_capacity_floor_forbids_sharp_caustic
+        sw2_areaOp_expectation_ge_floor
+        sw2_micro_relational_continuation_beyond_quotient_breakdown
+        sw2_classical_limit_recovers_caustic_floor_zero
+        sw2_uvPhaseTransitionLaw_holds
+        sw2_uvPhaseTransitionLaw_inhabited
+        sw2_uv_phase_transition_cannot_entail_4d_bh_evaporation'''.split(),
+    PACKAGE + '.CausalSuperpositionDynamics': '''sw2_quantumSwitch_isUnitary
+        sw2_quantumSwitch_norm_preserved
+        sw2_quantum_switch_unitary_without_scalar_order
+        sw2_minus_postselect_eq_half_commutator
+        sw2_indefinite_order_distinguishable_iff_noncommuting
+        sw2_corridor_decoherence_recovers_definite_order'''.split(),
+    PACKAGE + '.LowDimNonPerturbativeCalibration': '''sw2_conical_holonomy_trace
+        sw2_conical_flat_limit_iff
+        sw2_sl2_hyp_exp_formula
+        sw2_btz_holonomy_trace_and_det
+        sw2_btz_entropy_calibration
+        sw2_jt_sff_ramp_plateau_floor_and_semiclassical_decay
+        sw2_lowDimCalibrationLaw_holds
+        sw2_lowDimCalibrationLaw_inhabited
+        sw2_lowdim_calibration_cannot_entail_4d_graviton_dynamics'''.split(),
     PACKAGE: '''multiObserverQRFGluingLaw_holds
         multiObserverQRFGluingLaw_inhabited
         multi_observer_qrf_cannot_entail_4d_continuum_qft
         multi_observer_qrf_cannot_entail_nonperturbative_strong_qg
         finite_qrf_window_cannot_certify_global_gluing
         multi_observer_qrf_evaluative_non_entails
-        multi_observer_qrf_cannot_entail_target'''.split(),
+        multi_observer_qrf_cannot_entail_target
+        strongWall2RelationalDynamicsLaw_holds
+        strongWall2RelationalDynamicsLaw_inhabited
+        sw2_cannot_entail_4d_continuum_qft
+        sw2_cannot_entail_nonperturbative_strong_qg
+        sw2_finite_window_cannot_certify_global_dynamics
+        sw2_evaluative_non_entails
+        sw2_cannot_entail_target'''.split(),
 }
 
 ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset({
     PACKAGE + '.' + name for name in EXPECTED[PACKAGE + '.RelationalGluingCore']
+} | {
+    PACKAGE + '.' + name for name in (
+        'nonabelian_qrf_gauge_covariance',
+        'nonabelian_qrf_cycle_holonomy_conj_invariant',
+        'nonabelian_qrf_gluing_iff_triangle_cocycle',
+        'nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy',
+        'nonabelian_qrf_cech_cocycle_gluing_iff',
+        'nonabelian_abelianize_preserves_gluing',
+        'nonabelian_commutator_abelianization_fiber_split',
+        'd3_abelianization_blind_to_commutator_holonomy',
+        'nonAbelianCoreBundle_holds',
+    )
 })
 CLASSICAL_ALLOWED: frozenset[str] = frozenset({'Classical.choice', 'Quot.sound', 'propext'})
 STANDARD = set(CLASSICAL_ALLOWED)
@@ -98,9 +193,14 @@ PHASE2_EXTRA_TAMPERS = frozenset('''unused_variable_warning unreferenced_axiom_l
 
 SEMANTIC_WALL_TAMPERS = frozenset('''curved_holonomy_gluing_wall
     crossed_branch_scalar_order_wall
+    nonabelian_abelianization_fiber_wall
+    nonabelian_zero_flux_pauli_gluing_wall
     wall1_continuum_qft_non_entailment_wall
     strong_wall2_qg_non_entailment_wall
-    evaluative_independence_wall'''.split())
+    evaluative_independence_wall
+    sw2_strong_wall2_non_entailment_wall
+    sw2_quantum_switch_scalar_order_wall
+    sw2_uv_caustic_wall'''.split())
 
 MANDATORY_TAMPERS = STATIC_TAMPERS | PHASE2_EXTRA_TAMPERS | SEMANTIC_WALL_TAMPERS
 
@@ -121,10 +221,15 @@ FROZEN_LEAN = (
     'quantum-frontier-foundations/QuantumFrontierFoundations.lean',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean',
-    'typeiii-qnec/TypeIIIQNEC',
-    'typeiii-qnec/TypeIIIQNEC.lean',
+    'typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean',
+    'typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo.lean',
+    'umegaki-dpi/UmegakiDPI/Core.lean',
+    'umegaki-dpi/UmegakiDPI/Corollaries.lean',
+    'quantum-operator-layer/QuantumOperatorLayer/QuantumOperatorBase.lean',
+    'quantum-operator-layer/QuantumOperatorLayer/IncompatibleObservables.lean',
+    'quantum-operator-layer/QuantumOperatorLayer/PartialTrace.lean',
 )
 FROZEN_REPO = (
     'papers/CATALOG.json',
@@ -149,9 +254,14 @@ FORBIDDEN_IMPORT_ROOTS = frozenset({'UniversalKernel', 'CausalMetricEquivalence'
 ALLOWED_DOWNWARD_IMPORTS = frozenset({
     'Becoming.Kernel.Modal',
     'Becoming.Kernel.Enriched',
+    'Becoming.Kernel.DissipativeOpen',
     'Becoming.LinearGluing',
     'Becoming.FinitePrefixFirewall',
     'OperationalSpace.Base',
+    'QuantumOperatorLayer.QuantumOperatorBase',
+    'QuantumOperatorLayer.IncompatibleObservables',
+    'QuantumOperatorLayer.PartialTrace',
+    'UmegakiDPI.Corollaries',
     'QuantumFrontierFoundations.ObserverCrossedProductAndCausalSets',
     'TypeIIIQNEC.HalfSidedModularInclusion',
     'TypeIIIQNEC.ArakiQNECAndCLPWBridge',
@@ -833,6 +943,8 @@ def main() -> int:
                         help='Phase-2: explicitly enable all mandatory and semantic-wall tampers (default).')
     parser.add_argument('--check-only', action='store_true',
                         help='Phase-2: verify fresh build and compare against existing receipt without overwriting.')
+    parser.add_argument('--write-receipt', action='store_true',
+                        help='Phase-2: write updated receipt (default when running Phase-2 without --check-only).')
     parser.add_argument('--jobs', type=int, default=1)
     args = parser.parse_args()
 
