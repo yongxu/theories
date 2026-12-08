@@ -132,6 +132,8 @@ class DiagnosticReport:
     rule2_boundary: str
     lean_anchors: tuple[str, ...] = ()
     structural_diagnosis: Mapping[str, Any] | None = None
+    completeness: str | None = None
+    unchecked_sections: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -145,14 +147,24 @@ class DiagnosticReport:
             out["lean_anchors"] = list(self.lean_anchors)
         if self.structural_diagnosis is not None:
             out["structural_diagnosis"] = _json_safe(self.structural_diagnosis)
+        if self.completeness is not None:
+            out["completeness"] = self.completeness
+            out["unchecked_sections"] = list(self.unchecked_sections)
+        elif self.unchecked_sections:
+            out["completeness"] = "INCOMPLETE"
+            out["unchecked_sections"] = list(self.unchecked_sections)
         return out
 
     def format_text(self) -> str:
         lines = [
             f"[{self.verdict.value}] {self.name}",
             f"Summary: {self.summary}",
-            "Checks:",
         ]
+        if self.completeness is not None or self.unchecked_sections:
+            lines.append(f"Completeness: {self.completeness or 'INCOMPLETE'}")
+            if self.unchecked_sections:
+                lines.append(f"Unchecked sections: {', '.join(self.unchecked_sections)}")
+        lines.append("Checks:")
         for chk in self.checks:
             lines.append(f"  - [{chk.verdict.value}] {chk.label}: {chk.detail}")
             if chk.missing_guard:
@@ -1597,6 +1609,18 @@ def check_performative_anti_gaming(spec: Mapping[str, Any]) -> CheckItem:
     )
 
 
+REQUIRED_PROPOSAL_SECTIONS: tuple[str, ...] = (
+    "coupling_closure",
+    "self_refit_lock",
+    "fiber_split",
+    "pace_margin_deadline",
+    "concurrent_reserve",
+    "survival_distinguishability",
+    "handoff_option_slack",
+    "performative_anti_gaming",
+)
+
+
 def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
     """Run up to all 8 structural failure tests over an alignment proposal JSON spec."""
     name = str(spec.get("name", "alignment_proposal"))
@@ -1614,12 +1638,15 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
         ("performative_anti_gaming", check_performative_anti_gaming),
     )
     total_checks = len(section_handlers)
+    unchecked_sections: list[str] = []
     for key, handler in section_handlers:
         if key in spec:
             section = spec[key]
             if not isinstance(section, Mapping) or not section:
                 raise FidelityError(f"alignment_proposal section {key!r} must be a non-empty mapping")
             checks.append(handler(section))
+        else:
+            unchecked_sections.append(key)
 
     if not checks:
         raise FidelityError(
@@ -1630,7 +1657,8 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
     tup = tuple(checks)
     verdict = combine_verdicts(tup)
     obstructed_labels = [c.label for c in tup if c.verdict == Verdict.OBSTRUCTED]
-    omitted = total_checks - len(tup)
+    omitted = len(unchecked_sections)
+    completeness = "INCOMPLETE" if omitted > 0 else "COMPLETE"
     if obstructed_labels:
         tail = f"; obstructed on {obstructed_labels}."
     elif omitted == 0:
@@ -1654,6 +1682,8 @@ def evaluate_alignment_proposal(spec: Mapping[str, Any]) -> DiagnosticReport:
             "rational model only; empirical recognition that a real system matches these substrates, "
             "rates, capacity bounds, and disturbance bounds remains fallible and outside the theorem."
         ),
+        completeness=completeness,
+        unchecked_sections=tuple(unchecked_sections),
     )
 
 
@@ -1726,6 +1756,7 @@ def to_observation_envelope(
         "checks_guarded": format_exact_rational(
             sum(1 for c in report.checks if c.verdict == Verdict.GUARDED)
         ),
+        "unchecked_sections_count": format_exact_rational(len(report.unchecked_sections)),
     }
 
     has_capture = False
@@ -2042,6 +2073,8 @@ def to_observation_envelope(
                 "checks": [c.to_dict() for c in report.checks],
                 "rule2_boundary": report.rule2_boundary,
                 "normative_offer": normative_offer,
+                "completeness": report.completeness,
+                "unchecked_sections": list(report.unchecked_sections),
             },
             "proposal_audit.diagnostics",
         ),

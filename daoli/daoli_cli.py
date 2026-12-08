@@ -293,7 +293,11 @@ def _handle_check(args: argparse.Namespace, repo_root: Path) -> int:
     if missing:
         return 1
     verdict = payload.get("verdict", payload.get("overall_structural_status"))
-    return 3 if verdict == "OBSTRUCTED" else 0
+    if verdict == "OBSTRUCTED":
+        return 3
+    if payload.get("completeness") == "INCOMPLETE" or bool(payload.get("unchecked_sections")):
+        return 4
+    return 0
 
 
 def _handle_diagnose(args: argparse.Namespace, repo_root: Path) -> int:
@@ -1088,21 +1092,156 @@ def _register_optional_verify_dcert(sub: argparse._SubParsersAction) -> None:
         reg(sub)
 
 
+_CANONICAL_COMMANDS: tuple[str, ...] = (
+    "check",
+    "diagnose",
+    "run",
+    "guard",
+    "trace",
+    "prove",
+    "wen",
+    "wasm-exec",
+    "smt",
+    "verify-dcert",
+    "colearning",
+    "nexus",
+    "colanguage",
+    "lsp",
+    "ir",
+)
+_AUDIT_COMMANDS: tuple[str, ...] = (
+    "audit-demo",
+    "audit-trajectory",
+    "audit-real",
+    "audit-llm",
+)
+_LEGACY_INTERNAL_COMMANDS: tuple[str, ...] = (
+    "refute",
+    "monitor",
+    "compile",
+    "parse",
+    "roundtrip",
+    "zh-compile",
+    "zh-judge",
+    "zh-verify-transition",
+    "zh-target-b",
+    "unify",
+    "contract",
+)
+
+
+class _GroupedSubcommandsFormatter(argparse.RawDescriptionHelpFormatter):
+    """Render top-level subcommands grouped into canonical, audit, and legacy/internal sections."""
+
+    def _format_subaction_lines(self, subaction: argparse.Action) -> str:
+        help_position = min(self._action_max_length + 2, self._max_help_position)
+        help_width = max(self._width - help_position, 11)
+        indent_first = max(help_position - len(subaction.dest) - 2, 1)
+        lines: list[str] = [f"    {subaction.dest}{' ' * indent_first}"]
+        if subaction.help:
+            help_text = self._expand_help(subaction)
+            help_lines = self._split_lines(help_text, help_width)
+            if len(subaction.dest) + 4 >= help_position:
+                lines.append(f"\n{' ' * (help_position + 2)}{help_lines[0]}\n")
+            else:
+                lines[0] = f"    {subaction.dest}{' ' * (help_position - len(subaction.dest) - 2)}{help_lines[0]}\n"
+            for line in help_lines[1:]:
+                lines.append(f"{' ' * (help_position + 2)}{line}\n")
+        else:
+            lines[0] += "\n"
+        return "".join(lines)
+
+    def _format_action(self, action: argparse.Action) -> str:
+        if not isinstance(action, argparse._SubParsersAction):
+            return super()._format_action(action)
+        by_name = {sa.dest: sa for sa in action._get_subactions()}
+        grouped_names = set(_CANONICAL_COMMANDS) | set(_AUDIT_COMMANDS) | set(_LEGACY_INTERNAL_COMMANDS)
+        extra_names = [name for name in by_name if name not in grouped_names]
+        groups: list[tuple[str, tuple[str, ...]]] = [
+            ("Canonical commands", _CANONICAL_COMMANDS),
+            ("Empirical & trajectory audits", _AUDIT_COMMANDS),
+            ("Legacy / internal commands", _LEGACY_INTERNAL_COMMANDS),
+        ]
+        if extra_names:
+            groups.append(("Other commands", tuple(extra_names)))
+        out: list[str] = []
+        for title, names in groups:
+            present = [by_name[n] for n in names if n in by_name]
+            if not present:
+                continue
+            out.append(f"  {title}:\n")
+            for subaction in present:
+                out.append(self._format_subaction_lines(subaction))
+        return "".join(out)
+
+
+def _handle_builtin_run(
+    args: argparse.Namespace,
+    repo_root: Path,
+    specs: dict[str, Any],
+) -> int:
+    target = args.target
+    verify_lean = bool(getattr(args, "verify_lean", False))
+    as_json = bool(getattr(args, "json", False))
+    if target == "all":
+        anchor_index = load_verified_anchor_index(repo_root) if verify_lean else None
+        source_cache: dict[str, str] = {}
+        dicts: list[dict[str, Any]] = []
+        texts: list[str] = []
+        any_missing = False
+        for name in sorted(specs):
+            rep = run_builtin_example(name)
+            d, t, miss = _format_pipeline_item(
+                rep,
+                verify_lean=verify_lean,
+                repo_root=repo_root,
+                anchor_index=anchor_index,
+                source_cache=source_cache,
+            )
+            dicts.append(d)
+            texts.append(t)
+            if miss:
+                any_missing = True
+        if as_json:
+            print(json.dumps(dicts, indent=2, ensure_ascii=False))
+        else:
+            print("\n\n".join(texts))
+        return 1 if any_missing else 0
+
+    if target in specs:
+        rep = run_builtin_example(target)
+        d, t, miss = _format_pipeline_item(
+            rep,
+            verify_lean=verify_lean,
+            repo_root=repo_root,
+        )
+        if as_json:
+            print(json.dumps(d, indent=2, ensure_ascii=False))
+        else:
+            print(t)
+        return 1 if miss else 0
+
+    print(f"Unknown example or missing file {target!r}", file=sys.stderr)
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="daoli",
+        formatter_class=_GroupedSubcommandsFormatter,
         description=(
             "Unified 道理 / Wisdom CLI: exact-rational structural case & alignment proposal "
             "checker, anytime-valid Ville trajectory auditor, and Rosetta/Wisdom IR verifier."
         ),
     )
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command", required=True, metavar="<command>")
 
     p_check = sub.add_parser(
         "check",
         help="Auto-dispatch and check a pipeline, alignment proposal, or structural_case JSON spec.",
         description=(
-            "Exit codes: 0 top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "Exit codes: 0 complete top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "4 INCOMPLETE (required proposal sections omitted), "
             "1 a Lean anchor missing from passed receipts, 2 bad input."
         ),
     )
@@ -1276,7 +1415,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_colang_demo.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
 
-    add_prc_commands(sub)
+    add_prc_commands(sub, builtin_run=True)
     add_zh_compiler_commands(sub)
 
     # `zh-compile --verify-kernel`: the flag is read by `semantic_compiler.cli` as
@@ -1374,7 +1513,18 @@ def main(argv: Sequence[str] | None = None, *, repo_root: Path = REPO_ROOT) -> i
     parser = build_parser()
     args = parser.parse_args(arg_list)
 
-    if args.command in {"refute", "run", "monitor", "compile", "parse", "roundtrip"}:
+    if args.command == "run":
+        specs = builtin_example_specs()
+        is_prc_target = (
+            getattr(args, "sub", None) is not None
+            or getattr(args, "surface", False)
+            or Path(args.target).suffix.lower() in {".json", ".wen", ".prc"}
+            or (args.target != "all" and args.target not in specs and Path(args.target).is_file())
+        )
+        if not is_prc_target:
+            return _handle_builtin_run(args, repo_root, specs)
+        return run_prc_command(args, repo_root)
+    if args.command in {"refute", "monitor", "compile", "parse", "roundtrip"}:
         return run_prc_command(args, repo_root)
     if args.command in {"zh-compile", "zh-judge", "zh-target-b", "zh-verify-transition"}:
         return run_zh_compiler_command(args)

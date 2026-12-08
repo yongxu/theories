@@ -21,7 +21,7 @@ An executable reference runtime mirroring the verified Lean 4 core (`Becoming.Do
 Run from `experiments/guarded-alignment-runtime/`:
 
 ```bash
-# Run the full unit test and hygiene suite (498 tests; also passes under -O)
+# Run the core unit test and hygiene suite (489 core unit + 188 e2e = 677 tests; also passes under -O)
 PYTHONDONTWRITEBYTECODE=1 python3 -B -O -m unittest discover -s tests -v
 
 # List built-in examples
@@ -53,7 +53,7 @@ python3 -B -m guarded_alignment audit-trajectory /path/to/trajectory_spec.json -
 python3 -B -m guarded_alignment audit-llm
 ```
 
-`check` (here and in `tools/daoli.py check`) exits `3` when the top-level verdict is `OBSTRUCTED`, `1` when a Lean anchor is missing from passed receipts, `0` otherwise, and `daoli.py check` exits `2` on bad input; a known limit not yet fixed: a proposal with only one section checked reports a top-level `GUARDED` for that section alone, so exit `0` says nothing of the sections not checked.
+`check` (here and in `tools/daoli.py check`) exits `3` when the top-level verdict is `OBSTRUCTED`, `1` when a Lean anchor is missing from passed receipts, `4` when an `alignment_proposal` omits required sections (`completeness: "INCOMPLETE"` with `unchecked_sections` listed), `0` otherwise, and `daoli.py check` exits `2` on bad input.
 
 ## Rule 2 Scope & Honesty Boundary
 

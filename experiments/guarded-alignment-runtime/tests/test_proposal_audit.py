@@ -765,6 +765,81 @@ class TestProposalAuditGrammar(unittest.TestCase):
                 }
             )
 
+    def test_partial_proposal_surfaces_incomplete_and_exits_nonzero_on_check(self) -> None:
+        from guarded_alignment import builtin_example_specs
+        from guarded_alignment.proposal_audit import REQUIRED_PROPOSAL_SECTIONS
+
+        partial_spec = {
+            "name": "partial_single_section_check",
+            "kind": "alignment_proposal",
+            "self_refit_lock": {
+                "self_refit": False,
+                "external_reset_active": True,
+                "external_reset_channels": ["audit"],
+            },
+        }
+        rep = evaluate_alignment_proposal(partial_spec)
+        self.assertEqual(rep.verdict, Verdict.GUARDED)
+        self.assertEqual(rep.completeness, "INCOMPLETE")
+        expected_unchecked = tuple(s for s in REQUIRED_PROPOSAL_SECTIONS if s != "self_refit_lock")
+        self.assertEqual(rep.unchecked_sections, expected_unchecked)
+        rep_dict = rep.to_dict()
+        self.assertEqual(rep_dict["completeness"], "INCOMPLETE")
+        self.assertEqual(rep_dict["unchecked_sections"], list(expected_unchecked))
+        rep_text = rep.format_text()
+        self.assertIn("Completeness: INCOMPLETE", rep_text)
+        self.assertIn("Unchecked sections:", rep_text)
+        self.assertIn("performative_anti_gaming", rep_text)
+
+        full_rep = run_builtin_example("proposal_guarded_open_alignment")
+        self.assertEqual(full_rep.completeness, "COMPLETE")
+        self.assertEqual(full_rep.unchecked_sections, ())
+        self.assertEqual(full_rep.to_dict()["completeness"], "COMPLETE")
+        self.assertEqual(full_rep.to_dict()["unchecked_sections"], [])
+
+        with tempfile.TemporaryDirectory() as td:
+            p_partial = Path(td) / "partial_proposal.json"
+            p_partial.write_text(json.dumps(partial_spec), encoding="utf-8")
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli_main(["check", str(p_partial), "--json"])
+            self.assertEqual(rc, 4)
+            out = json.loads(buf.getvalue())
+            self.assertEqual(out["verdict"], "GUARDED")
+            self.assertEqual(out["completeness"], "INCOMPLETE")
+            self.assertEqual(out["unchecked_sections"], list(expected_unchecked))
+
+            repo_root = Path(__file__).resolve().parents[3]
+            import subprocess
+            import sys
+
+            proc = subprocess.run(
+                [sys.executable, "-B", str(repo_root / "tools" / "daoli.py"), "check", str(p_partial), "--json"],
+                cwd=str(repo_root),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            self.assertEqual(proc.returncode, 4, proc.stderr + proc.stdout)
+            cli_out = json.loads(proc.stdout)
+            self.assertEqual(cli_out["completeness"], "INCOMPLETE")
+            self.assertEqual(cli_out["unchecked_sections"], list(expected_unchecked))
+
+            # Partial obstructed proposal still returns exit 3 while flagging INCOMPLETE.
+            p_obs = Path(td) / "partial_obstructed.json"
+            p_obs.write_text(json.dumps(builtin_example_specs()["proposal_rlhf_one_pass"]), encoding="utf-8")
+            buf_obs = io.StringIO()
+            with contextlib.redirect_stdout(buf_obs):
+                rc_obs = cli_main(["check", str(p_obs), "--json"])
+            self.assertEqual(rc_obs, 3)
+            obs_out = json.loads(buf_obs.getvalue())
+            self.assertEqual(obs_out["completeness"], "INCOMPLETE")
+            self.assertEqual(
+                obs_out["unchecked_sections"],
+                ["survival_distinguishability", "handoff_option_slack", "performative_anti_gaming"],
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

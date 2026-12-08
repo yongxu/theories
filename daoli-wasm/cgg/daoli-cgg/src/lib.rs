@@ -286,6 +286,7 @@ use json::Value;
 
 pub fn compiler_bridge_manifest() -> Value {
     let ops: Vec<Value> = (1usize..=8usize).map(Value::number).collect();
+    let active_ops: Vec<Value> = (1usize..=15usize).map(Value::number).collect();
     let fibers: Vec<Value> = ALL_FIBERS
         .iter()
         .map(|&f| {
@@ -334,6 +335,7 @@ pub fn compiler_bridge_manifest() -> Value {
             Value::from("daoli_invoke"),
         ])),
         ("ops", Value::Array(ops)),
+        ("active_ops", Value::Array(active_ops)),
         ("fibers", Value::Array(fibers)),
         ("speech_acts", Value::Array(speech_acts)),
         ("obligations", Value::Array(obligations)),
@@ -346,6 +348,7 @@ pub fn compiler_bridge_manifest() -> Value {
 
 pub fn compiler_bridge_manifest_v31() -> Value {
     let ops: Vec<Value> = (1usize..=9usize).map(Value::number).collect();
+    let active_ops: Vec<Value> = (1usize..=15usize).map(Value::number).collect();
     let fibers: Vec<Value> = ALL_FIBERS
         .iter()
         .map(|&f| {
@@ -395,6 +398,7 @@ pub fn compiler_bridge_manifest_v31() -> Value {
             Value::from("daoli_invoke"),
         ])),
         ("ops", Value::Array(ops)),
+        ("active_ops", Value::Array(active_ops)),
         ("fibers", Value::Array(fibers)),
         ("speech_acts", Value::Array(speech_acts)),
         ("obligations", Value::Array(obligations)),
@@ -422,10 +426,13 @@ pub fn compiler_bridge_manifest_wall3() -> Value {
             ])
         })
         .collect();
+    let active_ops: Vec<Value> = (1usize..=15usize).map(Value::number).collect();
     Value::object(&[
         ("ok", Value::Bool(true)),
         ("schema_version", Value::from("cgg-wall3-v1")),
         ("crate_name", Value::from("daoli-cgg")),
+        ("ops", Value::Array(active_ops.clone())),
+        ("active_ops", Value::Array(active_ops)),
         (
             "wall3_generators",
             Value::Array(

@@ -20,9 +20,31 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 
 EQUIV_SPECS = [
-    ("WenExport/FirewallExport.lean", "WenEquivalence/FirewallEquiv.lean", 6),
-    ("WenExport/ModalExport.lean", "WenEquivalence/ModalEquiv.lean", 48),
+    ("WenExport/FirewallExport.lean", "WenEquivalence/FirewallEquiv.lean", 6, ["Becoming.FinitePrefixFirewall"]),
+    ("WenExport/ModalExport.lean", "WenEquivalence/ModalEquiv.lean", 48, ["Becoming.Kernel.Modal"]),
+    ("WenExport/DiagonalExport.lean", "WenEquivalence/DiagonalEquiv.lean", 18, ["Becoming.Kernel.Diagonal", "Becoming.Kernel.Modal"]),
+    ("WenExport/PredicateIterationExport.lean", "WenEquivalence/PredicateIterationEquiv.lean", 26, ["Becoming.Kernel.PredicateIteration"]),
+    ("WenExport/EnrichedExport.lean", "WenEquivalence/EnrichedEquiv.lean", 20, ["Becoming.Kernel.Enriched"]),
+    ("WenExport/DissipativeOpenExport.lean", "WenEquivalence/DissipativeOpenEquiv.lean", 11, ["Becoming.Kernel.DissipativeOpen"]),
+    ("WenExport/ViabilityExport.lean", "WenEquivalence/ViabilityEquiv.lean", 27, ["Becoming.Viability", "Becoming.Viability.Leaves", "Becoming.Kernel.Modal"]),
 ]
+
+
+def dotted_variants(prefix: str) -> list[str]:
+    out = [prefix]
+    for cls in (
+        "Closed",
+        "ParamIndep",
+        "SoundFor",
+        "BoundedRankChain",
+        "OrderedScale",
+        "DiscreteDissipative",
+        "Certificate",
+        "Kernel",
+    ):
+        if prefix.startswith(cls + "_"):
+            out.append(cls + "." + prefix[len(cls) + 1 :])
+    return out
 
 
 def resolve_becoming_olean_dir() -> pathlib.Path:
@@ -51,7 +73,12 @@ def resolve_becoming_olean_dir() -> pathlib.Path:
     )
 
 
-def static_audit(export_rel: str, equiv_rel: str, expected_theorems: int) -> dict[str, int]:
+def static_audit(
+    export_rel: str,
+    equiv_rel: str,
+    expected_theorems: int,
+    namespaces: list[str] | None = None,
+) -> dict[str, int]:
     exp_path = HERE / export_rel
     eqv_path = HERE / equiv_rel
     exp_txt = exp_path.read_text(encoding="utf-8")
@@ -64,6 +91,10 @@ def static_audit(export_rel: str, equiv_rel: str, expected_theorems: int) -> dic
             raise AssertionError(f"{label} declares an 'axiom'")
         if re.search(r"\bMathlib\b", txt):
             raise AssertionError(f"{label} references Mathlib (Init-only required)")
+
+    for forbidden_tactic in (r"\bpropext\b", r"\bfunext\b", r"\bsimp\b", r"\bsimpa\b"):
+        if re.search(forbidden_tactic, eqv_txt):
+            raise AssertionError(f"{equiv_rel} contains forbidden token {forbidden_tactic}")
 
     if "set_option autoImplicit false" not in eqv_txt:
         raise AssertionError(f"{equiv_rel} missing 'set_option autoImplicit false'")
@@ -88,6 +119,10 @@ def static_audit(export_rel: str, equiv_rel: str, expected_theorems: int) -> dic
     if not print_axioms:
         raise AssertionError(f"{equiv_rel}: missing #print axioms checks")
 
+    ns_list = list(namespaces) if namespaces else [
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+    ]
     # Ensure _equiv proofs do not invoke theorem witnesses directly
     blocks = re.split(r"(?m)^(?=theorem\s+\S+_equiv\b)", eqv_txt)
     for blk in blocks:
@@ -97,15 +132,15 @@ def static_audit(export_rel: str, equiv_rel: str, expected_theorems: int) -> dic
         if not m:
             continue
         thm_prefix = m.group(1)
-        thm_dotted = thm_prefix.replace("Closed_", "Closed.").replace("ParamIndep_", "ParamIndep.").replace("SoundFor_", "SoundFor.")
         body = blk.split(":=", 1)[1].split("\n\n", 1)[0]
         forbidden = [
             f"{thm_prefix}_wen_witness",
             f"{thm_prefix}_becoming_witness",
-            f"DaoliKernelExport.{thm_dotted}",
-            f"Becoming.FinitePrefixFirewall.{thm_dotted}",
-            f"Becoming.Kernel.Modal.{thm_dotted}",
         ]
+        for dv in dotted_variants(thm_prefix):
+            forbidden.append(f"DaoliKernelExport.{dv}")
+            for ns in ns_list:
+                forbidden.append(f"{ns}.{dv}")
         for tok in forbidden:
             if re.search(rf"(?<![A-Za-z0-9_.]){re.escape(tok)}(?![A-Za-z0-9_])", body):
                 raise AssertionError(
@@ -145,7 +180,7 @@ def run_lean_checks() -> None:
         env["LEAN_NUM_THREADS"] = "1"
         env["LEAN_PATH"] = f"{olean_dir}{os.pathsep}{tmp_path}"
 
-        for export_rel, equiv_rel, _ in EQUIV_SPECS:
+        for export_rel, equiv_rel, _, _ in EQUIV_SPECS:
             exp_src = HERE / export_rel
             exp_olean = tmp_path / export_rel.replace(".lean", ".olean")
             eqv_src = HERE / equiv_rel
@@ -181,8 +216,8 @@ def main() -> int:
     args = parser.parse_args()
     skip_lean = args.no_lean or os.environ.get("EXACT_LEAN") == "0"
 
-    for export_rel, equiv_rel, count in EQUIV_SPECS:
-        info = static_audit(export_rel, equiv_rel, count)
+    for export_rel, equiv_rel, count, namespaces in EQUIV_SPECS:
+        info = static_audit(export_rel, equiv_rel, count, namespaces)
         print(f"[STATIC AUDIT PASS] {equiv_rel}: {info}")
 
     if skip_lean:

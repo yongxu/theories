@@ -18,7 +18,7 @@
 | **Lean → `DCERT\x01` 带外普查** | **`2,271 / 2,287` = `99.3%`**（精确 `99.30%` 总目标；扣除 `1` 项 `OperationalSpace.Base` `lean_checked_std3_cited`，`0`-公理 `Init` 目标为 `2,271 / 2,286 = 99.34%`，`13/14` 核心模块 `100.0%`；剩余 `15` 项均在 `Becoming.DoubleKernel` 且仅因冻结核 `budget` 超限，`nat_depth / k_like / struct_eta / proj / nested_ind / string_lit / other` 全部为 **`0`**） | [`experiments/wall3-fixed-point/lean-dcert-census.json`](../experiments/wall3-fixed-point/lean-dcert-census.json)、`FC1A` |
 | **`WEN5` 自举执行不动点** | **`wen-stage2.wasm == wen-stage3.wasm` 比特级精确一致，体积 `112,967 B`（`0` WASM 导入）**；单序无标古典「文」（`一动`）× 诚实 WASM 底层分界；`245/245` Cargo 测试 + `16/16` 内环 WASM 阶段全绿 | `WEN5`（`HC-TRAIN-146`）、[`daoli-wasm/wen-compiler/`](wen-compiler/main.wen) |
 | **冻结 Rust `daoli-kernel` v1.1** | **`daoli_kernel_wasm.wasm` 体积 `178,251 B`（`0` 导入、`0` 浮点）**，**SHA-256 `18a4c3069ffa82d00deefe88ed85138b49f8c9f5ffc797e6b2a3345950dd7cd9`**（`18a4c3069ffa82d0...`）；`#![no_std]` + `#![forbid(unsafe_code)]`、`0` 外部 crate；`12` 个 `.rs` 源码共 `6,315` 行 | [`daoli-kernel/src/lib.rs`](crates/daoli-kernel/src/lib.rs)、[`STEP6B.md`](STEP6B.md) |
-| **现有独立裁判与伴侣形式化** | `daoli-goal`（`641` 行 `#![no_std]`，仅依 `daoli-kernel`，不依 `daoli-elab`）；`daoli-elab`（Rust 三表面细化 + LCF 策略 + `daoli-smt` 只读预言机）；[`KernelSoundness.lean`](proofs/KernelSoundness.lean)（`import Init` `0`-ax）；Step 6B 三条编译器通用定理；`spec/` 单一真源 | [`daoli-goal/Cargo.toml`](crates/daoli-goal/Cargo.toml)、[`daoli-elab/Cargo.toml`](crates/daoli-elab/Cargo.toml)、[`spec/wen_atoms.json`](../spec/wen_atoms.json) |
+| **现有独立裁判与伴侣形式化** | `daoli-goal`（基线 `641` 行；现拆分 `7` 源码文件共 `3,917` 行，`#![no_std]`，仅依 `daoli-kernel`，不依 `daoli-elab`）；`daoli-elab`（Rust 三表面细化 + LCF 策略 + `daoli-smt` 只读预言机）；[`KernelSoundness.lean`](proofs/KernelSoundness.lean)（`import Init` `0`-ax）；Step 6B 三条编译器通用定理；`spec/` 单一真源 | [`daoli-goal/Cargo.toml`](crates/daoli-goal/Cargo.toml)、[`daoli-elab/Cargo.toml`](crates/daoli-elab/Cargo.toml)、[`spec/wen_atoms.json`](../spec/wen_atoms.json) |
 
 **核心诊断：** 截至 `WEN5` 与 `FC1A`，我们已经分别把「程序编译器的自举不动点（`wen-stage2 == wen-stage3`）」和「古典『文』的证明细化 + `daoli-kernel` v1.1 独立裁判」推至成熟；但两者在语言表层、目标检查、自证层级与全图知识重现上仍存在四道待打通的接缝：
 1. **`WEN3`（证明）与 `WEN5`（执行）表层尚未合并**，逻辑项与可执行程序仍分用两套前端入口；
@@ -89,7 +89,7 @@
 
 ### 2.3 `L2`：独立目标解码器 `daoli-goal` v2
 
-- **定位：** 位于 [`daoli-wasm/crates/daoli-goal/`](crates/daoli-goal/src/lib.rs)（当前 `641` 行、`#![no_std]`、`#![forbid(unsafe_code)]`、仅依赖 `daoli-kernel`），是防止“证明器自己编造假目标欺骗裁判”的独立守门员。
+- **定位：** 位于 [`daoli-wasm/crates/daoli-goal/src/`](crates/daoli-goal/src/lib.rs)（`7` 个模块共 `3,917` 行：`lib.rs` `61` 行、`lex.rs` `326` 行、`types.rs` `312` 行、`parser.rs` `1,618` 行、`macros.rs` `583` 行、`resolver.rs` `993` 行、`prelude.rs` `24` 行；`#![no_std]`、`#![forbid(unsafe_code)]`、仅依赖 `daoli-kernel`），是防止“证明器自己编造假目标欺骗裁判”的独立守门员。
 - **v2 升级契约：**
   - **严格零 `daoli-elab` 依赖：** 永远不得在 `daoli-goal/Cargo.toml` 中引入 `daoli-elab`、`daoli-smt` 或 `daoli-core`；
   - **Unified Wen 3.0 目标全覆盖：** 完整解析合并后的 L1 `律` / `型` / `构` 声明头、`域` 语境参数、绑定变量及 `归图` 外部符号签名，在彻底剥离所有 `证` 证明体与 `函` 实现体之后，独立编码调用方持有的 `.goal.dcert` 目标帧；

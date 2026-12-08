@@ -369,6 +369,7 @@ fn wother_9_fibers_and_op7_pragmatics_and_op8_manifest() {
     assert_eq!(man.get("ok").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(man.str("schema_version"), Some("cgg-v3.0"));
     assert_eq!(man.get("ops").unwrap().as_array().unwrap().len(), 8);
+    assert_eq!(man.get("active_ops").unwrap().as_array().unwrap().len(), 15);
     assert_eq!(man.get("fibers").unwrap().as_array().unwrap().len(), 9);
     assert_eq!(man.get("speech_acts").unwrap().as_array().unwrap().len(), 7);
 
@@ -378,6 +379,15 @@ fn wother_9_fibers_and_op7_pragmatics_and_op8_manifest() {
     assert_eq!(man31.get("ok").and_then(|v| v.as_bool()), Some(true));
     assert_eq!(man31.str("schema_version"), Some("cgg-v3.1"));
     assert_eq!(man31.get("ops").unwrap().as_array().unwrap().len(), 9);
+    assert_eq!(man31.get("active_ops").unwrap().as_array().unwrap().len(), 15);
+
+    let man_w3 =
+        json::parse(core::str::from_utf8(&execute_json_op(8, br#"{"version":"wall3"}"#)).unwrap())
+            .unwrap();
+    assert_eq!(man_w3.get("ok").and_then(|v| v.as_bool()), Some(true));
+    assert_eq!(man_w3.str("schema_version"), Some("cgg-wall3-v1"));
+    assert_eq!(man_w3.get("ops").unwrap().as_array().unwrap().len(), 15);
+    assert_eq!(man_w3.get("active_ops").unwrap().as_array().unwrap().len(), 15);
     assert_eq!(man31.str("smt_bridge"), Some("daoli-smt"));
     assert_eq!(
         man31.get("polarity_aware_fw2").and_then(|v| v.as_bool()),

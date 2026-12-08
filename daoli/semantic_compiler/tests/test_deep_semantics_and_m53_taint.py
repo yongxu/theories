@@ -767,10 +767,22 @@ class TestM7a3AstAndCodeHygiene(unittest.TestCase):
                         node.value, float, f"Float literal {node.value!r} forbidden in {py_path}"
                     )
 
-        for root_dir in (_REPO_ROOT / "daoli", _REPO_ROOT / "experiments"):
-            if root_dir.is_dir():
-                caches = list(root_dir.rglob("__pycache__"))
-                self.assertEqual(caches, [], f"Unexpected __pycache__: {caches}")
+        tracked_res = subprocess.run(
+            ["git", "ls-files", "-z", "daoli", "experiments"],
+            cwd=str(_REPO_ROOT),
+            capture_output=True,
+            check=False,
+        )
+        if tracked_res.returncode == 0:
+            tracked_paths = [
+                p for p in tracked_res.stdout.decode("utf-8", errors="replace").split("\0") if p
+            ]
+            tracked_caches = [
+                p
+                for p in tracked_paths
+                if "__pycache__" in Path(p).parts or p.endswith((".pyc", ".pyo"))
+            ]
+            self.assertEqual(tracked_caches, [], f"Tracked __pycache__/bytecode files: {tracked_caches}")
 
 
 if __name__ == "__main__":

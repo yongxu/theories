@@ -891,6 +891,13 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
         for r in sub_reports:
             sub_anchors.extend(r.lean_anchors)
         merged_anchors = tuple(dict.fromkeys(list(extra_anchors) + sub_anchors))
+        sub_unchecked: list[str] = []
+        any_incomplete = False
+        for r in sub_reports:
+            if r.completeness == "INCOMPLETE" or r.unchecked_sections:
+                any_incomplete = True
+            for sec in r.unchecked_sections:
+                sub_unchecked.append(f"{r.name}.{sec}")
         v = combine_verdicts(checks)
         report = DiagnosticReport(
             name=str(spec.get("name", "pipeline_suite")),
@@ -899,6 +906,8 @@ def evaluate_pipeline_spec(spec: Mapping[str, Any]) -> DiagnosticReport:
             checks=checks,
             rule2_boundary="Aggregates formal finite-model checks; Rule 2 empirical boundary applies to every sub-pipeline.",
             lean_anchors=merged_anchors,
+            completeness="INCOMPLETE" if any_incomplete else None,
+            unchecked_sections=tuple(dict.fromkeys(sub_unchecked)),
         )
         return report
     else:

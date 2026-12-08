@@ -614,7 +614,8 @@ def build_parser() -> argparse.ArgumentParser:
         "check",
         help="Evaluate a declarative JSON pipeline, proposal, or structural_case spec file (exact Fraction parsing).",
         description=(
-            "Exit codes: 0 top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "Exit codes: 0 complete top-level verdict not OBSTRUCTED, 3 OBSTRUCTED, "
+            "4 INCOMPLETE (required proposal sections omitted), "
             "1 a Lean anchor missing from passed receipts; unreadable or invalid input raises an error."
         ),
     )
@@ -824,7 +825,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(out_text)
         if any_missing:
             return 1
-        return 3 if report.verdict.value == "OBSTRUCTED" else 0
+        if report.verdict.value == "OBSTRUCTED":
+            return 3
+        if report.completeness == "INCOMPLETE" or bool(report.unchecked_sections):
+            return 4
+        return 0
 
     if args.command == "diagnose":
         target = args.target
