@@ -36,7 +36,12 @@ SCOPE = (
     '(2) CLPWMultiObserverBridge (Mathlib Std 3): concrete CLPW crossed-product dressing on '
     'L2Real, G = 0 flat recovery, G > 0 gravitational commutator & gluingDefect >= |G * Phi_ABC| '
     'no-go, and approximate eps_QRF corridor folded into CFP9AnalyticFrontiers.UnifiedMotherLaw.MotherSystem; '
-    '(3) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw and ParamIndep locks for Wall 1, '
+    '(3) NonAbelianQRFHolonomy (0-axiom Init-only core + Mathlib Std 3 SU(2)): non-Abelian 1-cocycle '
+    'gauge covariance, D3 Abelianization FiberSplit, exact SU(2) exponential via HasDerivAt, '
+    'strong-coupling unitary ceiling ||U - I|| <= 2 (P_QRF_2), quadratic O(G^2 |phi1*phi2|) BCH '
+    'curvature, zero-flux (sigma_x, sigma_y, sigma_z) triangle obstruction (P_QRF_6), and '
+    'nonAbelianQRFMotherSystem fold; '
+    '(4) Root MultiObserverQRFGluing: MultiObserverQRFGluingLaw and ParamIndep locks for Wall 1, '
     'Strong Wall 2, Boundary 1 (FinitePrefixFirewall), and Boundary 2 (MetaethicalFirewallWitness). '
     'Explicit limitations and non-overclaim boundaries (Not proved): existence of a = 0 4D continuum '
     'interacting QFT (Wall 1), general strong non-perturbative quantum gravity beyond semiclassical '
@@ -65,6 +70,31 @@ EXPECTED: dict[str, list[str]] = {
         flat_holonomy_recovers_exact_clpw_gluing
         curved_gravitational_dressing_gluing_nogo
         qrf_mother_system_corridor_and_fiber_split'''.split(),
+    PACKAGE + '.NonAbelianQRFHolonomy': '''nonabelian_qrf_gauge_covariance
+        nonabelian_qrf_cycle_holonomy_conj_invariant
+        nonabelian_qrf_gluing_iff_triangle_cocycle
+        nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy
+        nonabelian_qrf_cech_cocycle_gluing_iff
+        nonabelian_abelianize_preserves_gluing
+        nonabelian_commutator_abelianization_fiber_split
+        d3_abelianization_blind_to_commutator_holonomy
+        nonAbelianCoreBundle_holds
+        pauliAxis_sq_eq_one
+        su2_exp_formula
+        su2Exp_isUnitary
+        su2_unitary_saturation_ceiling
+        su2_dressed_loop_gauge_covariance
+        su2_dressed_loop_flat_recovery
+        su2_bch_quadratic_curvature_hasDerivAt
+        pauli_triangle_zero_flux_nonabelian_obstruction
+        pqrf6_concrete_balanced_flux_defeat
+        nonabelian_qrf_mother_system_fiber_split
+        nonAbelianSU2Law_holds
+        nonAbelianSU2Law_inhabited
+        nonabelian_qrf_cannot_entail_4d_continuum_qft
+        nonabelian_qrf_cannot_entail_nonperturbative_strong_qg
+        nonabelian_qrf_finite_window_cannot_certify_global_gluing
+        nonabelian_qrf_evaluative_non_entails'''.split(),
     PACKAGE: '''multiObserverQRFGluingLaw_holds
         multiObserverQRFGluingLaw_inhabited
         multi_observer_qrf_cannot_entail_4d_continuum_qft
@@ -76,6 +106,18 @@ EXPECTED: dict[str, list[str]] = {
 
 ZERO_AXIOM_EXPECTED: frozenset[str] = frozenset({
     PACKAGE + '.' + name for name in EXPECTED[PACKAGE + '.RelationalGluingCore']
+} | {
+    PACKAGE + '.' + name for name in (
+        'nonabelian_qrf_gauge_covariance',
+        'nonabelian_qrf_cycle_holonomy_conj_invariant',
+        'nonabelian_qrf_gluing_iff_triangle_cocycle',
+        'nonabelian_qrf_triangle_cocycle_iff_cycle_holonomy',
+        'nonabelian_qrf_cech_cocycle_gluing_iff',
+        'nonabelian_abelianize_preserves_gluing',
+        'nonabelian_commutator_abelianization_fiber_split',
+        'd3_abelianization_blind_to_commutator_holonomy',
+        'nonAbelianCoreBundle_holds',
+    )
 })
 CLASSICAL_ALLOWED: frozenset[str] = frozenset({'Classical.choice', 'Quot.sound', 'propext'})
 STANDARD = set(CLASSICAL_ALLOWED)
@@ -98,6 +140,8 @@ PHASE2_EXTRA_TAMPERS = frozenset('''unused_variable_warning unreferenced_axiom_l
 
 SEMANTIC_WALL_TAMPERS = frozenset('''curved_holonomy_gluing_wall
     crossed_branch_scalar_order_wall
+    nonabelian_abelianization_fiber_wall
+    nonabelian_zero_flux_pauli_gluing_wall
     wall1_continuum_qft_non_entailment_wall
     strong_wall2_qg_non_entailment_wall
     evaluative_independence_wall'''.split())
@@ -121,8 +165,8 @@ FROZEN_LEAN = (
     'quantum-frontier-foundations/QuantumFrontierFoundations.lean',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers',
     'cfp9-analytic-quantum-frontiers/CFP9AnalyticFrontiers.lean',
-    'typeiii-qnec/TypeIIIQNEC',
-    'typeiii-qnec/TypeIIIQNEC.lean',
+    'typeiii-qnec/TypeIIIQNEC/HalfSidedModularInclusion.lean',
+    'typeiii-qnec/TypeIIIQNEC/ArakiQNECAndCLPWBridge.lean',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo',
     'wall2-qg-nogo/Wall2QuantumGravityNoGo.lean',
 )
