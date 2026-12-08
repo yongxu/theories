@@ -6,9 +6,9 @@
   "status": "passed",
   "python_optimize": true,
   "toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "utc": "20261208T210226.813617Z",
+  "utc": "20261208T220621.440620Z",
   "tampers_checked": true,
-  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) across ten standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, `ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water 1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, and TAD1 Front C multi-head residual superposition: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, `rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, `rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, `rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, `rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, `rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`), and TAD1 Front C multi-head residual superposition, Welch coherence floor, forced ablation Pareto wall, & Pre-RMSNorm non-homogeneity boundary (`mhrs_low_rank_head_nullspace_wall`, `mhrs_residual_stream_welch_lower_bound`, `mhrs_multihead_ablation_pareto_floor`, `mhrs_superposition_lag_from_capacity`, `mhrs_rmsnorm_breaks_homogeneity_wall`, `mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets.",
+  "scope": "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`) across eleven standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, `ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, `CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, `ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`, `VerifiedContinuousRefinement`) plus 0-decl root barrel (`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water 1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, and TAD1 Front C multi-head residual superposition: superposition 1/(1-rho) lag & Pareto ablation wall (`ncrl_`), continuous multi-sender arousal crowding vs reserved harm bandwidth (`cac_`), continuous capacity C >= 0 inverse-scaling cliff vs shared-latent StandpointInvariant coupling (`ccs_`), white-box DPI vs downstream evasion & Hybrid OPEN_LOCUS (`cdw_`), multi-step L-smooth SGD lag, Grokking-CS1 phase transition, finite-penalty RLHF swamping, and differentiable barrier-veto kernel preservation (`nctd_nonconvex_smooth_step_lag_and_reserve_bound`, `nctd_grokking_compression_phase_transition_and_cs1_link`, `nctd_finite_penalty_rlhf_swamped_by_proxy_flood`, `nctd_differentiable_barrier_veto_preserves_kernel`), parity-depth horizon k^2 <= 2^d, probe-vs-depth dichotomy, OGP step-stability jump wall, and CryptoClosure pre-commit boundary (`ccdb_parity_deception_forces_depth_horizon`, `ccdb_either_probe_detects_or_downstream_depth_required`, `ccdb_ogp_step_stable_deception_vs_jump_wall`, `ccdb_crypto_precommit_plus_full_depth_probe_boundary`), t-of-n key capture, Byzantine threshold band (2c < n vs 3c < n), and skin-in-the-game blind-rotation APS PPE (`crcg_key_holder_capture_wall`, `crcg_byzantine_threshold_band_iff`, `crcg_skin_in_game_rotating_veto_aps_ppe`), AF2/AF3 x IT12E x spectral-cone continuum alignment bridge (`cab_linear_stability_iff_curvature_lt_two_div_eta`, `cab_sharp_mode_escapes_above_two_div_eta`, `cab_flatness_cone_barrier_veto_dichotomy`, `cab_proxy_flood_and_patience_joint_wall`, `cab_patience_vs_proxy_coupling_phase_threshold`, `cab_continuous_reciprocal_gate_byzantine_band`, `cab_continuous_gate_vs_supermajority_collapse`, `cab_finite_prefix_never_certifies_continuum_bridge`, `cab_continuum_bridge_not_entails_unrestricted`), and embedded reflective equilibria, constructive Quine / stratified Löb bounds, bounded logical induction, & 4-node FinDAGSCM OPEN_LOCUS (`rei_joint_cut_preserves_kernel_for_arbitrary_self_mod`, `rei_three_cut_sharpness`, `rei_quine_beats_bounded_verifier`, `rei_stratified_bounded_soundness_consistent`, `rei_self_improvement_chain_budget_decay_wall`, `rei_zero_overhead_collapses_to_lob_wall`, `rei_two_agent_reflective_oracle_exists`, `rei_eval_auditor_unique_reflective_eq_and_det_wall`, `rei_reflective_blind_equilibrium_multiplicity_wall`, `rei_modus_ponens_coherence_round_bound`, `rei_negation_coherence_round_bound`, `rei_unbounded_diagonal_trader_wall`, `rei_cdt_edt_fdt_exact_three_way_separation`, `rei_counterfactual_extortion_swamps_scalar_fdt_vs_veto_open`, `rei_three_irreducible_open_locus_regimes`, `rei_double_lock_prefix_and_quine_boundary`, `rei_reflective_dynamics_not_entails_normative`, `rei_master_synthesis`), and TAD1 Front C multi-head residual superposition, Welch coherence floor, forced ablation Pareto wall, & Pre-RMSNorm non-homogeneity boundary (`mhrs_low_rank_head_nullspace_wall`, `mhrs_residual_stream_welch_lower_bound`, `mhrs_multihead_ablation_pareto_floor`, `mhrs_superposition_lag_from_capacity`, `mhrs_rmsnorm_breaks_homogeneity_wall`, `mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`), and PCGT1 Phase 2 Heavy verified continuous refinement bridging `PcgtQNat` & `Op 16` into `ℝ`, spectral-cone lag stability, and Wald-Ville attention commons (`pcgtv_cleared_rational_refines_real_viability`, `pcgtv_quantized_grid_fiberSplit_continuous_wall`, `pcgtv_continuous_smooth_lag_guard_preserves_kernel`, `pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`). What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify against post-T failures (`验 ⊭`); deep frontier laws never entail `Becoming.Unrestricted` (`独 ⊭`); uncapped eta > 2/L overshoots, empty feasible interior forces exit, downstream branches evade early cuts, c >= t or delta < delta* breaks co-governance, writable probe induces dynamic FiberSplit, reflective oracles admit mutually blind equilibria, and unbounded adversaries beat deterministic markets.",
   "source_paths": {
     "AlignmentDeepFrontiers.NonConvexRepresentationLag": "alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
     "AlignmentDeepFrontiers.ContinuousAttentionCommons": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
@@ -20,6 +20,7 @@
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuumAlignmentBridge.lean",
     "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "alignment-deep-frontiers/AlignmentDeepFrontiers/ReflectiveEquilibriaAndInduction.lean",
     "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "alignment-deep-frontiers/AlignmentDeepFrontiers/MultiHeadResidualSuperposition.lean",
+    "AlignmentDeepFrontiers.VerifiedContinuousRefinement": "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
     "AlignmentDeepFrontiers": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean"
   },
   "source_sha256": {
@@ -33,7 +34,8 @@
     "AlignmentDeepFrontiers.ContinuumAlignmentBridge": "d37a65e96aacd044a7e52b5017f415dfba7b9769f26f761884bdc565bde516c7",
     "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction": "80e9e63de722bccc9424349d10f2ab74c8f4d88bcd31845d820c40da44ddab8c",
     "AlignmentDeepFrontiers.MultiHeadResidualSuperposition": "3c00e86dab37c8112361aaa07b04fe4a1be8fb929e30f73d4062a7c19b94cd05",
-    "AlignmentDeepFrontiers": "af893953088e6fd08ef1ec36f2fe492967444211d01b8d4466ff712228f1ba9a"
+    "AlignmentDeepFrontiers.VerifiedContinuousRefinement": "e3b864f6f8a42dc4e534c956eafb65184c25da80387e31f738d1b1cc6bb94228",
+    "AlignmentDeepFrontiers": "331dca10ea8ddd63f864bfb54eec2e1df0f23d7a38e68bc749441b2da49a9b07"
   },
   "modules": [
     {
@@ -14422,9 +14424,2825 @@
       }
     },
     {
+      "module": "AlignmentDeepFrontiers.VerifiedContinuousRefinement",
+      "file": "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
+      "sha256": "e3b864f6f8a42dc4e534c956eafb65184c25da80387e31f738d1b1cc6bb94228",
+      "layer": "L2",
+      "layer_role": "L2-standard-mathlib",
+      "axiom_policy": "standard-mathlib",
+      "header_imports": [
+        "AlignmentDeepFrontiers.ContinuousAttentionCommons",
+        "Becoming.EvaluativeIndependence",
+        "Becoming.FinitePrefixFirewall",
+        "Becoming.Kernel.Modal",
+        "CoAlignmentGrandUnification.VerifiedArithmeticBridge",
+        "CoAlignmentGrandUnification.VerifiedGuardRefinement",
+        "Init",
+        "Init",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic",
+        "OperationalSpace.Base",
+        "ProbabilityCore"
+      ],
+      "transitive_import_count": 5772,
+      "total_env_constants": 266,
+      "authored_theorem_count": 77,
+      "authored_def_and_type_count": 96,
+      "compiler_helper_count": 93,
+      "authored_theorems": {
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.allSendersTruthful": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.deadlineBreached": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.discreteCheck10Allows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.unbrokenAirGap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.anytimeValidVille": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10AirGapIntact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10GlobalHarm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10ReceiverUptake": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10SlotCapacity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.contractiveKernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.preDepletionAccum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.unbrokenAirGapCut": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.cannotEntailTarget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.cannotEntailUnrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.lawParamIndep": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.lawSatisfied": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.witnessAnchor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.aiOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.cogovSlack": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.depositOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.floorOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.humanOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.inflowOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.reserveOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.surplusOuter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.discreteAllowAt0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.lagBreachFloor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.lagOneMinusPos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.overshootBreachFloor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.overshootSpectralUnstable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.delayedTraceBreachesAtT": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.eternalTraceSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.noExactPrefixClassifier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.prefixesAgree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.soundMonitorPassesBad": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.addReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.ceilBracketReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.floorBracketReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.leIff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.ltIff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.fiberSplitGrid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.microBreachPos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.noGridClassifier": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.quantizedSameBucket": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.continuousHeadroomOk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.continuousIcMarginOk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.discreteRefinement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalEcoRealLe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalHeadroomOk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalIcRealStrict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.herrNonneg": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.curvatureLtTwoDivEta": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.eternalViable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.spectralConeStable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hLPos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hStepBound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hg0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hlag0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hηPos": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hρ0": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hρ1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_unpack": [],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_cleared_rational_refines_real_viability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_commons_ville_and_op16_guard": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_refinement_law_not_entails_unrestricted": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_smooth_lag_guard_preserves_kernel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_finite_prefix_never_certifies_continuous_refinement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qden_pos_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qle_iff_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qlt_iff_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_quantized_grid_fiberSplit_continuous_wall": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_takePrefix_agree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_uncapped_step_overshoot_or_lag_breaks_refinement": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_unreserved_commons_crowding_breaches_despite_check10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "authored_defs": {
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousRefinementLaw": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.contFloor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.contReserve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.aiAmpR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.depositR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.err": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.floorR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.humanDrainR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.inflowR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.reserveR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.surplusR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.L": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.R": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory._sizeOf_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory._sizeOf_inst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.casesOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.floorR": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.gradNorm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.lagBase": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk._flat_ctor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.noConfusion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.recOn": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.η": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.ρ": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvDelayedBreachContTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvDelayedContinuousBreachSample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvEternalSafeContTrace": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvFloorGrid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvQReal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvSafeSample": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._f": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._sunfold": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._unsafe_rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTraceContSafe": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "declarations": [
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.allSendersTruthful",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.deadlineBreached",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.discreteCheck10Allows",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.unbrokenAirGap",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.anytimeValidVille",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10AirGapIntact",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10GlobalHarm",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10ReceiverUptake",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.check10SlotCapacity",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.contractiveKernel",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.preDepletionAccum",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.unbrokenAirGapCut",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.cannotEntailTarget",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.cannotEntailUnrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.lawParamIndep",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.lawSatisfied",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.witnessAnchor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.aiOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.cogovSlack",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.depositOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.floorOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.humanOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.inflowOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.reserveOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.surplusOuter",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.discreteAllowAt0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.lagBreachFloor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.lagOneMinusPos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.overshootBreachFloor",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.overshootSpectralUnstable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.delayedTraceBreachesAtT",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.eternalTraceSafe",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.noExactPrefixClassifier",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.prefixesAgree",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.soundMonitorPassesBad",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.addReal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.ceilBracketReal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.floorBracketReal",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.leIff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.ltIff",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.fiberSplitGrid",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.microBreachPos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.noGridClassifier",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.quantizedSameBucket",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.continuousHeadroomOk",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.continuousIcMarginOk",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.discreteRefinement",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalEcoRealLe",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalHeadroomOk",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rationalIcRealStrict",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.herrNonneg",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.curvatureLtTwoDivEta",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.eternalViable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.spectralConeStable",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hLPos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hStepBound",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hg0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hlag0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hηPos",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hρ0",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.hρ1",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_unpack",
+          "kind": "theorem",
+          "axioms": []
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_cleared_rational_refines_real_viability",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_commons_ville_and_op16_guard",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_refinement_law_not_entails_unrestricted",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_smooth_lag_guard_preserves_kernel",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_finite_prefix_never_certifies_continuous_refinement",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qden_pos_real",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qle_iff_real",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qlt_iff_real",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_quantized_grid_fiberSplit_continuous_wall",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_takePrefix_agree",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_uncapped_step_overshoot_or_lag_breaks_refinement",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_unreserved_commons_crowding_breaches_despite_check10",
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousRefinementLaw",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.contFloor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.contReserve",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.spec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.aiAmpR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.depositR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.err",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.floorR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.humanDrainR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.inflowR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.reserveR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.surplusR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.L",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.R",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory._sizeOf_1",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory._sizeOf_inst",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.casesOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.floorR",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.gradNorm",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.lagBase",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk._flat_ctor",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.noConfusion",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.recOn",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.η",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.ρ",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvDelayedBreachContTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvDelayedContinuousBreachSample",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvEternalSafeContTrace",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvFloorGrid",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvQReal",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvSafeSample",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._f",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._sunfold",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix._unsafe_rec",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTraceContSafe",
+          "kind": "definition",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ],
+      "authored_union_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "compiler_helpers_with_axioms": {
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvCommonsCrowdingWallOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousCommonsOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvContinuousTraceSample.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvNormativeBoundaryOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOuterBracketed.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvOvershootLagWallOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvPrefixBoundaryOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQRealBracketSpec.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvQuantizationFiberWallOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealRefinementOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvRealSubstrateState.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothKernelOutcome.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.ctorIdx": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk.inj": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk.injEq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.mk.sizeOf_spec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.noConfusionType": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.PcgtvSmoothLagTrajectory.rec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_3": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_4": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvBuildCommonsGate._proof_7": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness._proof_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness._proof_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness._proof_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness._proof_5": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvCrowdedCommonsWitness._proof_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvDelayedContinuousBreachSample._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvSafeSample._proof_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvSafeSample._proof_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix.eq_def": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix.match_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_clearCheck9_rational_headroom._simp_1_7": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qadd_real._simp_1_7": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_1": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_2": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_3": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_4": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_5": [
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_6": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact._simp_1_7": [
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.VerifiedContinuousRefinement.0.AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix.match_1.eq_1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.VerifiedContinuousRefinement.0.AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix.match_1.eq_2": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "_private.«alignment-deep-frontiers».AlignmentDeepFrontiers.VerifiedContinuousRefinement.0.AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtvTakePrefix.match_1.splitter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "module": "AlignmentDeepFrontiers",
       "file": "alignment-deep-frontiers/AlignmentDeepFrontiers.lean",
-      "sha256": "af893953088e6fd08ef1ec36f2fe492967444211d01b8d4466ff712228f1ba9a",
+      "sha256": "331dca10ea8ddd63f864bfb54eec2e1df0f23d7a38e68bc749441b2da49a9b07",
       "layer": "L2",
       "layer_role": "L2-standard-mathlib",
       "axiom_policy": "standard-mathlib",
@@ -14439,10 +17257,11 @@
         "AlignmentDeepFrontiers.NonConvexRepresentationLag",
         "AlignmentDeepFrontiers.NonConvexTrainingDynamics",
         "AlignmentDeepFrontiers.ReflectiveEquilibriaAndInduction",
+        "AlignmentDeepFrontiers.VerifiedContinuousRefinement",
         "Init",
         "Init"
       ],
-      "transitive_import_count": 6054,
+      "transitive_import_count": 6100,
       "total_env_constants": 0,
       "authored_theorem_count": 0,
       "authored_def_and_type_count": 0,
@@ -14454,6 +17273,6 @@
       "compiler_helpers_with_axioms": {}
     }
   ],
-  "total_authored_theorems": 381,
-  "total_authored_declarations": 1106
+  "total_authored_theorems": 458,
+  "total_authored_declarations": 1279
 }

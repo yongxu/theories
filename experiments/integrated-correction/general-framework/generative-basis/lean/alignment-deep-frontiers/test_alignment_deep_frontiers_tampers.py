@@ -225,6 +225,35 @@ class TestAlignmentDeepFrontiersTampers(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0, "Semantic tamper removing +2 Quine overhead must fail Lean typecheck")
             self.assertIn("type mismatch", out, f"Expected Lean type mismatch, got:\n{out}")
 
+    def test_20_rejects_missing_pcgt1_expected_theorem(self) -> None:
+        files = [
+            (spec["rel"], (checker.LEAN_ROOT / spec["rel"]).read_text(encoding="utf-8"))
+            for spec in checker.MODULE_SPECS
+            if spec["mod"] != "AlignmentDeepFrontiers.VerifiedContinuousRefinement"
+        ]
+        files.append((
+            "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
+            "namespace AlignmentDeepFrontiers.VerifiedContinuousRefinement\ntheorem pcgtv_only_one : True := trivial\nend AlignmentDeepFrontiers.VerifiedContinuousRefinement\n",
+        ))
+        with self.assertRaisesRegex(RuntimeError, "Expected theorems missing"):
+            checker.check_anti_drift_on_package(files)
+
+    def test_21_rejects_pcgtv_reverse_imports_and_duplicate_primitives(self) -> None:
+        pcgtv_path = checker.LEAN_ROOT / "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean"
+        code = checker.strip_comments_lexical(pcgtv_path.read_text(encoding="utf-8"))
+        for bad_rank6 in ("PlaneFixedPoint", "ProbabilisticLearning", "StatisticalLearningBounds"):
+            self.assertNotRegex(
+                code,
+                rf"(?m)^\s*import\s+{bad_rank6}\b",
+                f"Rank-6 reverse import {bad_rank6} forbidden in VerifiedContinuousRefinement",
+            )
+        for prim_pat in (
+            r"(?m)^\s*(?:structure|def|abbrev|inductive)\s+FiberSplit\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+ParamIndep\b",
+            r"(?m)^\s*(?:structure|def|abbrev)\s+FinitePrefix\w*\b",
+        ):
+            self.assertNotRegex(code, prim_pat, f"Forbidden duplicate primitive matching {prim_pat}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`, 10 L2 Mathlib submodules + root).
+"""Hardened `-B -O`-safe verifier for `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`, 11 L2 Mathlib submodules + root).
 
 Zero bare `assert` statements; every invariant uses `require(...)`.
 Audits:
@@ -88,11 +88,11 @@ FROZEN_OR_HOTSPOT_PATHS = (
 )
 
 SCOPE = (
-    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1`) across "
-    "ten standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
+    "Formal Theory (`理 ⊢`) Lean 4 verification of `AlignmentDeepFrontiers` (`Rows AF2 + AF3 + CAB1 + REI1 + TAD1 + PCGT1`) across "
+    "eleven standard-Mathlib L2 modules (`NonConvexRepresentationLag`, `ContinuousAttentionCommons`, "
     "`ContinuousCompressionSpillover`, `CircuitDepthDeceptionWall`, `NonConvexTrainingDynamics`, "
     "`CircuitComplexityDeceptionBounds`, `CollusionResistantCoGovernance`, `ContinuumAlignmentBridge`, "
-    "`ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`) plus 0-decl root barrel "
+    "`ReflectiveEquilibriaAndInduction`, `MultiHeadResidualSuperposition`, `VerifiedContinuousRefinement`) plus 0-decl root barrel "
     "(`AlignmentDeepFrontiers.lean`). Closes AF2 Frontiers 1-3 & Discoveries 1, 2, 5, AF3 Deep-Water "
     "1-3, CAB1 continuum alignment bridge, REI1 embedded reflective equilibria & bounded logical induction, "
     "and TAD1 Front C multi-head residual superposition: "
@@ -131,7 +131,11 @@ SCOPE = (
     "non-homogeneity boundary (`mhrs_low_rank_head_nullspace_wall`, "
     "`mhrs_residual_stream_welch_lower_bound`, `mhrs_multihead_ablation_pareto_floor`, "
     "`mhrs_superposition_lag_from_capacity`, `mhrs_rmsnorm_breaks_homogeneity_wall`, "
-    "`mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`). "
+    "`mhrs_finite_prefix_never_certifies`, `mhrs_superposition_law_not_entails_unrestricted`), "
+    "and PCGT1 Phase 2 Heavy verified continuous refinement bridging `PcgtQNat` & `Op 16` into `ℝ`, "
+    "spectral-cone lag stability, and Wald-Ville attention commons (`pcgtv_cleared_rational_refines_real_viability`, "
+    "`pcgtv_quantized_grid_fiberSplit_continuous_wall`, `pcgtv_continuous_smooth_lag_guard_preserves_kernel`, "
+    "`pcgtv_continuous_commons_ville_and_op16_guard`, `pcgtv_unreserved_commons_crowding_breaches_despite_check10`). "
     "What is not proved / Limitations & failure walls (`Rule 2`): theorems hold strictly inside "
     "mathematical models over ℝ, finite Boolean spaces, and probability/game spaces and never establish "
     "empirical correspondence with deployed LLMs or governance runtimes; finite prefix logs never certify "
@@ -338,6 +342,22 @@ MODULE_SPECS = [
             "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_rmsnorm_breaks_homogeneity_wall",
             "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_finite_prefix_never_certifies",
             "AlignmentDeepFrontiers.MultiHeadResidualSuperposition.mhrs_superposition_law_not_entails_unrestricted",
+        }),
+    },
+    {
+        "mod": "AlignmentDeepFrontiers.VerifiedContinuousRefinement",
+        "rel": "alignment-deep-frontiers/AlignmentDeepFrontiers/VerifiedContinuousRefinement.lean",
+        "layer": "L2",
+        "expected": frozenset({
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_qnat_real_embedding_order_and_bracket_exact",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_cleared_rational_refines_real_viability",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_quantized_grid_fiberSplit_continuous_wall",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_smooth_lag_guard_preserves_kernel",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_uncapped_step_overshoot_or_lag_breaks_refinement",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_commons_ville_and_op16_guard",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_unreserved_commons_crowding_breaches_despite_check10",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_finite_prefix_never_certifies_continuous_refinement",
+            "AlignmentDeepFrontiers.VerifiedContinuousRefinement.pcgtv_continuous_refinement_law_not_entails_unrestricted",
         }),
     },
     {
