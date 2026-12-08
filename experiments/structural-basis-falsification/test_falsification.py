@@ -252,10 +252,11 @@ class TestStructuralBasisFalsification(unittest.TestCase):
         self.assertGreaterEqual(exp3_tampered["treatise_40_summary"]["fw2_alert_count"], 1)
         self.assertGreaterEqual(exp3_tampered["native_kernel_bindings_summary"]["hijack_alert_count"], 1)
 
-        # 2. Mock v2.6.0 DAG schema compatibility
+        # 2. Mock v2.6.0+ DAG schema compatibility (preferring structural_relators, fallback pure_grammar)
         v26_dag = copy.deepcopy(base_dag)
         v26_dag["schema_version"] = "2.6.0"
-        v26_dag["lexical_substrate"]["pure_grammar"] = "乃之以为于从其亦在故既由然虽至"
+        v26_dag["lexical_substrate"].pop("pure_grammar", None)
+        v26_dag["lexical_substrate"]["structural_relators"] = "乃之以为于从其亦在故既由然虽至"
         v26_dag["normative_modals_fw2"] = "勿应宜欲敢"
         v26_dag["fw2_dual_guard"] = {ch: {"s1_role": "structural", "s3_role": "normative"} for ch in rf.FW2_WATCHLIST_CHARS}
         v26_dag["three_tier_boundary_law"] = {

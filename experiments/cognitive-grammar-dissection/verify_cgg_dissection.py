@@ -159,10 +159,10 @@ def verify_all(
             promoted_chars = set(mig.get("promoted_to_derived", []))
             unmapped_chars = set(mig.get("unmapped_yet", []))
             sub = dag["lexical_substrate"]
-            sub_str = "".join(
+            relator_str = sub.get("structural_relators") or sub.get("pure_grammar", "")
+            sub_str = relator_str + "".join(
                 sub.get(k, "")
                 for k in (
-                    "pure_grammar",
                     "logic_combinators",
                     "order_polarity",
                     "finite_numerals",
@@ -170,6 +170,12 @@ def verify_all(
                 )
             )
             sub_set = set(sub_str)
+            all_sub_set = {
+                ch
+                for val in sub.values()
+                if isinstance(val, str)
+                for ch in val
+            }
             derived_chars = {d["char"] for d in dag.get("derived", [])}
             if len(sub_set) != len(sub_str):
                 errors.append("Duplicate characters inside live dag lexical_substrate")
@@ -182,9 +188,9 @@ def verify_all(
                 errors.append(
                     f"Unmapped-yet characters silently dropped from live lexical_substrate.unmapped_yet: {sorted(missing_unmapped)}"
                 )
-            missing_promoted = promoted_chars - derived_chars
+            missing_promoted = promoted_chars - (derived_chars | all_sub_set)
             if missing_promoted:
-                errors.append(f"Promoted glyphs missing from live dag derived: {sorted(missing_promoted)}")
+                errors.append(f"Promoted glyphs missing from live dag derived/substrate: {sorted(missing_promoted)}")
             v3_dang_split_ok = (
                 "当" not in sub_set
                 and "即" in sub_set
@@ -224,7 +230,9 @@ def verify_all(
         else:
             glue_class_counter[gcls] += 1
         targets = item.get("target_sort_or_algebra", [])
-        if not isinstance(targets, list) or (not targets and gcls != "Class_IV_RhetoricalSurface"):
+        if not isinstance(targets, list) or (
+            not targets and not (gcls == "Class_IV_RhetoricalSurface" and ch == "如")
+        ):
             errors.append(f"Glue char {ch!r} missing target_sort_or_algebra")
         else:
             for t in targets:

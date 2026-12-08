@@ -1196,9 +1196,9 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         "",
         "覆盖语料：`《墨经》六篇`（`MI1-S-{JS,JX,SS,SX,DQ,XQ}`）+ `《春秋左氏传·宣公》` + `06-CLASSICAL-TEXTS.md` 直接引文。",
         "",
-        "### 1.1 汇总覆盖对比（总字频 & 古汉语结构虚字 `FW` 覆盖）",
+        "### 1.1 汇总覆盖对比（总字频 & 域无关结构算子 (FW) 覆盖）",
         "",
-        "| 词集层级 | 词数 | 总字频覆盖 | `FW` 结构虚字覆盖 | 独立字种覆盖 |",
+        "| 词集层级 | 词数 | 总字频覆盖 | 域无关结构算子 (FW) 覆盖 | 独立字种覆盖 |",
         "|---|---:|---:|---:|---:|",
         f"| 现行 DAG 基底 (`baseline_substrate`) | {exp1['vocab_sizes']['baseline_substrate']} | {agg['baseline_substrate']['token_coverage_pct']}% | {agg['baseline_substrate']['fw_coverage_pct']}% | {agg['baseline_substrate']['type_coverage_pct']}% |",
         f"| 现行 DAG 闭集 (`baseline_closed_vocab`) | {exp1['vocab_sizes']['baseline_closed_vocab']} | {agg['baseline_closed_vocab']['token_coverage_pct']}% | {agg['baseline_closed_vocab']['fw_coverage_pct']}% | {agg['baseline_closed_vocab']['type_coverage_pct']}% |",
@@ -1228,7 +1228,7 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         "",
         f"- **`deadwood_count`：** `{exp1['unmapped_yet_frontier']['deadwood_count']}`（全部逃逸与零命中候选一律标注为 `unmapped_yet`）",
         f"- **残余 OOV 字种 / 词元：** `{exp1['unmapped_yet_frontier']['total_oov_types']}` 种 / `{exp1['unmapped_yet_frontier']['total_oov_tokens']}` 次",
-        f"- **结构/虚字逃逸前沿（`structural_candidates`，前 15 项）：** "
+        f"- **结构算子逃逸前沿（`structural_candidates`，前 15 项）：** "
         + ", ".join(
             f"`{x['char']}`({x['count']}{'·禁用表冲突' if x['banned_nickname_collision'] else ''})"
             for x in exp1["unmapped_yet_frontier"]["structural_candidates"][:15]

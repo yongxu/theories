@@ -17,7 +17,7 @@
 
 2026 年 5 月的早期尝试（[wen-handoff.md](../sources/08-jian-wen-language/downloads-2026-05/wen-handoff.md)、[ziwen-spec.md](../sources/07-shengsheng-buxi/ssbx-repo/ziwen-spec.md)、[ssbx-repo/README.md](../sources/07-shengsheng-buxi/ssbx-repo/README.md)，归档复盘见 [jian-and-wenyan-as-formal-language crosswalk](../theories/becoming/results/atlas/crosswalk/jian-and-wenyan-as-formal-language.md)）指向了一个极深的直觉——**「代码可以同时是哲学与规律论述，因为能跑、能检」**——但当时四块地基尚未打穿：
 
-1. **把特定载体当成了通用定律**：当时试图用 `R₀..R₈`（$\mathbb{F}_2^n$ / 六十四卦 / `Cell256`）和 9 个古文虚词承托一切形式系统（`Claim Z`）。今天 `Core Kernel I`（`Becoming.Kernel.*`）、`Core Kernel II`（`OperationalSpace`）与 `«码易律不异»` 已经证明：不变的是关系、商盲、耗散、对角与竞争时钟结构，而不是某一种有限载体或某套特定字符。
+1. **把特定载体当成了通用定律**：当时试图用 `R₀..R₈`（$\mathbb{F}_2^n$ / 六十四卦 / `Cell256`）和 9 个古文虚词（历史 `Claim Z` 提法，现重定为域无关结构/关系算子）承托一切形式系统（`Claim Z`）。今天 `Core Kernel I`（`Becoming.Kernel.*`）、`Core Kernel II`（`OperationalSpace`）与 `«码易律不异»` 已经证明：不变的是关系、商盲、耗散、对角与竞争时钟结构，而不是某一种有限载体或某套特定字符。
 2. **缺少两道防火墙**：当时希望类型系统直接把「格物先于诚意」或「仁义礼智信」编译成必真定理。今天我们已严格证明 **Firewall 1（`«窗验不证全»` / Rule 2）** 与 **Firewall 2（`«独不推义»` / `ParamIndep`）**——任何纯形式编译器既不能从有限运行发永恒绿灯，也不能从无价值前提的纯动力学推导出规范“应当”。
 3. **把「读法」混同为「证明」**：[第六章 06-CLASSICAL-TEXTS.md](../theories/becoming/chapters/06-CLASSICAL-TEXTS.md) 对近四千条古文语料的逐句审计表明，自然语言到形式命题之间必然隔着一层建模与定域选择；证明核验证的是*给定读法下的推导*，不是原文无条件为真。
 4. **从零重复造编译器前端而脱离证明核**：`ziwen-spec.md` 用 775 行写词法/缩进/归一化却将 IR 与 Lean 形式化划出范围，最终与真实定理证明脱节。
