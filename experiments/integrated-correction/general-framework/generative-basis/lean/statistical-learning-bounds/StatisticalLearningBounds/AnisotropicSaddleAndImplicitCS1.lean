@@ -147,7 +147,7 @@ theorem sgda_directional_variance_eq_quad_form {d : ℕ} {Ξ : Type} [Fintype Ξ
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.mul_sum, Finset.sum_mul]
+    rw [Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun ξ _ => by ring
   rw [hRHS]
   have hLHS : ∑ ξ : Ξ, N.dist.w ξ * (eucDot (N.xi ξ) e) ^ 2 =
@@ -177,8 +177,7 @@ theorem sgda_expected_quad_form_eq_trace {d : ℕ} {Ξ : Type} [Fintype Ξ]
   have hTrace : (sgdaNoiseCov N * A).trace =
       ∑ i : Fin d, ∑ j : Fin d, ∑ ξ : Ξ,
         N.dist.w ξ * N.xi ξ i * N.xi ξ j * A j i := by
-    rw [Matrix.trace, Matrix.diag]
-    simp only [Matrix.mul_apply, sgdaNoiseCov]
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, sgdaNoiseCov]
     refine Finset.sum_congr rfl fun i _ => ?_
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Finset.sum_mul]
@@ -387,12 +386,12 @@ theorem sgda_saddle2D_anisotropic_escape_vs_ortho_witness :
       { dist := fair
         xi := fun b => if b then ![0, 1] else ![0, -1]
         zero_mean := by
-          funext i; fin_cases i <;> simp [fair, Fintype.sum_bool] }
+          funext i; fin_cases i <;> simp [fair] }
     let N_ortho : SgdaAnisotropicNoise 2 Bool :=
       { dist := fair
         xi := fun b => if b then ![1, 0] else ![-1, 0]
         zero_mean := by
-          funext i; fin_cases i <;> simp [fair, Fintype.sum_bool] }
+          funext i; fin_cases i <;> simp [fair] }
     (∀ R : ℝ, ∃ T : ℕ, R < sgdaTreeEscapeSq H 0 e (1 / 10) N_align 0 T) ∧
     (∀ T : ℕ, sgdaTreeEscapeSq H 0 e (1 / 10) N_ortho 0 T = 0) := by
   intro H e fair N_align N_ortho
@@ -402,14 +401,14 @@ theorem sgda_saddle2D_anisotropic_escape_vs_ortho_witness :
     ext i; fin_cases i <;> simp [H, e, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   have hAlignVar : eucDot e ((sgdaNoiseCov N_align).mulVec e) = 1 := by
     rw [← sgda_directional_variance_eq_quad_form]
-    simp [N_align, fair, e, eucDot, Fin.sum_univ_two, Fintype.sum_bool]
+    simp [N_align, fair, e, eucDot, Fin.sum_univ_two]
     norm_num
   have hOrthoVar : eucDot e ((sgdaNoiseCov N_ortho).mulVec e) = 0 := by
     rw [← sgda_directional_variance_eq_quad_form]
-    simp [N_ortho, fair, e, eucDot, Fin.sum_univ_two, Fintype.sum_bool]
-  have hA := (sgda_anisotropic_saddle_escape_vs_orthogonal_trap H 0 e hSym hEig
-    zero_lt_one (by norm_num) N_align).1 (by linarith)
-  have hO := (sgda_anisotropic_saddle_escape_vs_orthogonal_trap H 0 e hSym hEig
+    simp [N_ortho, fair, e, eucDot, Fin.sum_univ_two]
+  have hA := (sgda_anisotropic_saddle_escape_vs_orthogonal_trap H 0 e (γ := 1) (η := 1 / 10) hSym hEig
+    zero_lt_one (by norm_num) N_align).1 (by rw [hAlignVar]; norm_num)
+  have hO := (sgda_anisotropic_saddle_escape_vs_orthogonal_trap H 0 e (γ := 1) (η := 1 / 10) hSym hEig
     zero_lt_one (by norm_num) N_ortho).2 hOrthoVar 0 (by simp [eucDot])
   exact ⟨hA, hO⟩
 
@@ -421,16 +420,16 @@ noncomputable def sgdaDiscreteMarkovOp {d : ℕ} {Ξ : Type} [Fintype Ξ]
     (φ : (Fin d → ℝ) → ℝ) (θ : Fin d → ℝ) : ℝ :=
   ∑ ξ : Ξ, N.dist.w ξ * φ (θ + (η • (N.xi ξ - grad θ)))
 
-/-- Continuous Fokker–Planck generator `L_FP φ(θ) = -⟨∇φ, g⟩ + (η/2) tr(Σ ∇²φ)`. -/
-def sgdaFokkerPlanckGen {d : ℕ}
-    (g gradPhi : Fin d → ℝ) (hessPhi Σ : Matrix (Fin d) (Fin d) ℝ) (η : ℝ) : ℝ :=
-  -(eucDot gradPhi g) + (η / 2) * (Σ * hessPhi).trace
+/-- Continuous Fokker–Planck generator `L_FP φ(θ) = -⟨∇φ, g⟩ + (η/2) tr(cov ∇²φ)`. -/
+noncomputable def sgdaFokkerPlanckGen {d : ℕ}
+    (g gradPhi : Fin d → ℝ) (hessPhi cov : Matrix (Fin d) (Fin d) ℝ) (η : ℝ) : ℝ :=
+  -(eucDot gradPhi g) + (η / 2) * (cov * hessPhi).trace
 
 /-- Modified discrete Fokker–Planck generator including the exact finite-step curvature drift
 `(η/2) ⟨g, ∇²φ g⟩`. -/
-def sgdaModifiedFPGen {d : ℕ}
-    (g gradPhi : Fin d → ℝ) (hessPhi Σ : Matrix (Fin d) (Fin d) ℝ) (η : ℝ) : ℝ :=
-  sgdaFokkerPlanckGen g gradPhi hessPhi Σ η + (η / 2) * eucDot g (hessPhi.mulVec g)
+noncomputable def sgdaModifiedFPGen {d : ℕ}
+    (g gradPhi : Fin d → ℝ) (hessPhi cov : Matrix (Fin d) (Fin d) ℝ) (η : ℝ) : ℝ :=
+  sgdaFokkerPlanckGen g gradPhi hessPhi cov η + (η / 2) * eucDot g (hessPhi.mulVec g)
 
 /-- Third-order Taylor remainder hypothesis for observable `φ` at `θ`. -/
 def SgdaHasCubicRemainder {d : ℕ}
@@ -449,21 +448,21 @@ cubic remainder at `θ` (`0 < η`):
    `(η / 2) * |⟨g, hessPhi g⟩| + M₃ * η² * E[‖ξ - g‖₂³]` (pure `O(η²)` whenever `g = 0`). -/
 theorem sgda_discrete_fokker_planck_generator_error {d : ℕ} {Ξ : Type} [Fintype Ξ]
     (grad : (Fin d → ℝ) → (Fin d → ℝ)) (η M₃ : ℝ)
-    (hη : 0 < η) (hM₃ : 0 ≤ M₃)
+    (hη : 0 < η)
     (N : SgdaAnisotropicNoise d Ξ)
     (φ : (Fin d → ℝ) → ℝ) (gradPhi : Fin d → ℝ) (hessPhi : Matrix (Fin d) (Fin d) ℝ)
     (hHessSym : hessPhiᵀ = hessPhi) (θ : Fin d → ℝ)
     (hTay : SgdaHasCubicRemainder φ gradPhi hessPhi M₃ θ) :
     let g := grad θ
-    let Σ := sgdaNoiseCov N
+    let cov := sgdaNoiseCov N
     |(sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η -
-        sgdaModifiedFPGen g gradPhi hessPhi Σ η| ≤
+        sgdaModifiedFPGen g gradPhi hessPhi cov η| ≤
       M₃ * η ^ 2 * ∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3 ∧
     |(sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η -
-        sgdaFokkerPlanckGen g gradPhi hessPhi Σ η| ≤
+        sgdaFokkerPlanckGen g gradPhi hessPhi cov η| ≤
       (η / 2) * |eucDot g (hessPhi.mulVec g)| +
         M₃ * η ^ 2 * ∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3 := by
-  intro g Σ
+  intro g cov
   have hQuadSym : ∀ u v : Fin d → ℝ, eucDot u (hessPhi.mulVec v) = eucDot v (hessPhi.mulVec u) := by
     intro u v
     unfold eucDot
@@ -494,7 +493,7 @@ theorem sgda_discrete_fokker_planck_generator_error {d : ℕ} {Ξ : Type} [Finty
   have hExpQuad :
       ∑ ξ : Ξ, N.dist.w ξ *
         ((1 / 2 : ℝ) * eucDot (η • (N.xi ξ - g)) (hessPhi.mulVec (η • (N.xi ξ - g)))) =
-        (η ^ 2 / 2) * (Σ * hessPhi).trace + (η ^ 2 / 2) * eucDot g (hessPhi.mulVec g) := by
+        (η ^ 2 / 2) * (cov * hessPhi).trace + (η ^ 2 / 2) * eucDot g (hessPhi.mulVec g) := by
     have hPt : ∀ ξ : Ξ,
         N.dist.w ξ *
           ((1 / 2 : ℝ) * eucDot (η • (N.xi ξ - g)) (hessPhi.mulVec (η • (N.xi ξ - g)))) =
@@ -512,11 +511,11 @@ theorem sgda_discrete_fokker_planck_generator_error {d : ℕ} {Ξ : Type} [Finty
       ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum,
       sgda_expected_quad_form_eq_trace N hessPhi,
       sgda_noise_dot_mean_zero N (hessPhi.mulVec g), N.dist.sum_eq_one]
-    change (η ^ 2 / 2) * (Σ * hessPhi).trace + -(η ^ 2) * 0 +
+    change (η ^ 2 / 2) * (cov * hessPhi).trace + -(η ^ 2) * 0 +
       (η ^ 2 / 2) * eucDot g (hessPhi.mulVec g) * 1 = _
     ring
   have hDiffSum :
-      sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi Σ η) =
+      sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi cov η) =
         ∑ ξ : Ξ, N.dist.w ξ *
           (φ (θ + η • (N.xi ξ - g)) -
             (φ θ + eucDot gradPhi (η • (N.xi ξ - g)) +
@@ -528,15 +527,16 @@ theorem sgda_discrete_fokker_planck_generator_error {d : ℕ} {Ξ : Type} [Finty
               (1 / 2) * eucDot (η • (N.xi ξ - g)) (hessPhi.mulVec (η • (N.xi ξ - g))))) =
           sgdaDiscreteMarkovOp grad η N φ θ -
             (φ θ + (-(η * eucDot gradPhi g)) +
-              ((η ^ 2 / 2) * (Σ * hessPhi).trace + (η ^ 2 / 2) * eucDot g (hessPhi.mulVec g))) := by
+              ((η ^ 2 / 2) * (cov * hessPhi).trace + (η ^ 2 / 2) * eucDot g (hessPhi.mulVec g))) := by
       unfold sgdaDiscreteMarkovOp
       simp only [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul,
         N.dist.sum_eq_one, one_mul, hExpLinear, hExpQuad]
+      rfl
     rw [hExpand]
     unfold sgdaModifiedFPGen sgdaFokkerPlanckGen
     ring
   have hAbsMain :
-      |sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi Σ η)| ≤
+      |sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi cov η)| ≤
         M₃ * η ^ 3 * ∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3 := by
     rw [hDiffSum]
     calc
@@ -559,28 +559,28 @@ theorem sgda_discrete_fokker_planck_generator_error {d : ℕ} {Ξ : Type} [Finty
             rw [eucNorm_smul, abs_of_pos hη, mul_pow]
             ring
   have hDivEq :
-      (sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi Σ η =
-        (sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi Σ η)) / η := by
+      (sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi cov η =
+        (sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi cov η)) / η := by
     field_simp [hη.ne']
     ring
   have hPart1 :
-      |(sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi Σ η| ≤
+      |(sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi cov η| ≤
         M₃ * η ^ 2 * ∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3 := by
     rw [hDivEq, abs_div, abs_of_pos hη, div_le_iff₀ hη]
     calc
-      |sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi Σ η)|
+      |sgdaDiscreteMarkovOp grad η N φ θ - (φ θ + η * sgdaModifiedFPGen g gradPhi hessPhi cov η)|
           ≤ M₃ * η ^ 3 * ∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3 := hAbsMain
       _ = M₃ * η ^ 2 * (∑ ξ : Ξ, N.dist.w ξ * (eucNorm (N.xi ξ - g)) ^ 3) * η := by ring
   refine ⟨hPart1, ?_⟩
   have hTri :
-      (sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaFokkerPlanckGen g gradPhi hessPhi Σ η =
-        ((sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi Σ η) +
+      (sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaFokkerPlanckGen g gradPhi hessPhi cov η =
+        ((sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi cov η) +
           (η / 2) * eucDot g (hessPhi.mulVec g) := by
     unfold sgdaModifiedFPGen
     ring
   rw [hTri]
   have hAbsAdd := abs_add_le
-    ((sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi Σ η)
+    ((sgdaDiscreteMarkovOp grad η N φ θ - φ θ) / η - sgdaModifiedFPGen g gradPhi hessPhi cov η)
     ((η / 2) * eucDot g (hessPhi.mulVec g))
   have hMulAbs : |(η / 2) * eucDot g (hessPhi.mulVec g)| =
       (η / 2) * |eucDot g (hessPhi.mulVec g)| := by
@@ -595,7 +595,7 @@ Along any gradient flow `θ_ODE` with `L`-Lipschitz gradient bounded by `G` on `
 Mathlib `MeanValue` fencing (zero Bochner integral overhead). -/
 theorem sgda_ode_euler_one_step_defect {d : ℕ}
     (grad : (Fin d → ℝ) → (Fin d → ℝ)) (θ_ODE : ℝ → Fin d → ℝ)
-    {t₀ η L G : ℝ} (hη : 0 ≤ η) (hL : 0 ≤ L) (hG : 0 ≤ G)
+    {t₀ η L G : ℝ} (hη : 0 ≤ η) (hL : 0 ≤ L)
     (hFlow : ∀ s ∈ Set.Icc t₀ (t₀ + η),
       HasDerivAt (fun t => (WithLp.toLp 2 (θ_ODE t) : EuclideanSpace ℝ (Fin d)))
         (WithLp.toLp 2 (-grad (θ_ODE s))) s)
@@ -667,7 +667,8 @@ theorem sgda_ode_euler_one_step_defect {d : ℕ}
     have hVec : f (t₀ + η) =
         WithLp.toLp 2 (θ_ODE (t₀ + η) - (θ_ODE t₀ - η • grad (θ_ODE t₀))) := by
       ext i
-      simp only [f, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, add_sub_cancel_left]
+      simp only [f, WithLp.ofLp_add, WithLp.ofLp_sub, WithLp.ofLp_smul, Pi.add_apply,
+        Pi.sub_apply, Pi.smul_apply, smul_eq_mul, add_sub_cancel_left]
       ring
     rw [hVec, eucSpace_norm_eq_eucNorm]
   rw [hEndEq] at hFence
@@ -700,7 +701,7 @@ with second moment `≤ σ²`, the `k`-step discrete shadowing error obeys the e
 bound (vanishing as `O(η)` along fixed horizon `T = k * η` as `η → 0`). -/
 theorem sgda_finite_horizon_ode_shadowing_l2 {d : ℕ} {Ξ : Type} [Fintype Ξ]
     (grad : (Fin d → ℝ) → (Fin d → ℝ)) (θ_ODE : ℝ → Fin d → ℝ)
-    {η L G σ : ℝ} (hη : 0 < η) (hL : 0 ≤ L) (hG : 0 ≤ G)
+    {η L G σ : ℝ} (hη : 0 < η) (hL : 0 ≤ L)
     (N : ℕ → SgdaAnisotropicNoise d Ξ)
     (hVar : ∀ k, ∑ ξ : Ξ, (N k).dist.w ξ * eucSqNorm ((N k).xi ξ) ≤ σ ^ 2)
     (hLip : ∀ x y : Fin d → ℝ, eucNorm (grad x - grad y) ≤ L * eucNorm (x - y))
@@ -757,11 +758,15 @@ theorem sgda_finite_horizon_ode_shadowing_l2 {d : ℕ} {Ξ : Type} [Fintype Ξ]
         linarith
       have hPartB : eucNorm (eulerOde - odeNext) ≤ (1 / 2) * L * G * η ^ 2 := by
         rw [eucNorm_sub_comm]
-        have hDef := sgda_ode_euler_one_step_defect grad θ_ODE hη.le hL hG
+        have hDef := sgda_ode_euler_one_step_defect grad θ_ODE hη.le hL
           (fun s hs => hFlow s (le_trans htKNonneg hs.1))
           hLip
           (fun s hs => hGradBdd s (le_trans htKNonneg hs.1))
-        simpa [odeNext, eulerOde, hNextEq] using hDef
+        have hOdeEq : odeNext = θ_ODE (tK + η) := by
+          dsimp only [odeNext]
+          rw [hNextEq]
+        rw [hOdeEq]
+        exact hDef
       linarith
     have hDetSq : eucSqNorm (detNext - odeNext) ≤
         (1 + cRate) * eucSqNorm (w - θ_ODE tK) +
@@ -911,7 +916,8 @@ theorem sgda_discrete_chernoff_azuma_tree {S Ξ : Type} [Fintype Ξ]
           rw [Finset.sum_mul]
           refine Finset.sum_congr rfl fun ξ _ => by ring
         rw [hFactor] at hLe
-        have hOne := mul_le_mul_of_nonneg_right (hSubG s lam) (Real.exp_pos _).le
+        have hOne := mul_le_mul_of_nonneg_right (hSubG s lam)
+          (Real.exp_pos ((n : ℝ) * (lam ^ 2 * c / 2))).le
         have hExpAdd : Real.exp (lam ^ 2 * c / 2) * Real.exp ((n : ℝ) * (lam ^ 2 * c / 2)) =
             Real.exp (((n + 1 : ℕ) : ℝ) * (lam ^ 2 * c / 2)) := by
           rw [← Real.exp_add]
@@ -965,7 +971,7 @@ theorem sgda_discrete_chernoff_azuma_tree {S Ξ : Type} [Fintype Ξ]
   have hlamNonneg : 0 ≤ lam := div_nonneg hε (mul_pos hnPos hc).le
   have hM := hMarkov n s 0 ε lam hlamNonneg
   rw [mul_zero, Real.exp_zero, mul_one] at hM
-  have hB := mul_le_mul_of_nonneg_left (hMGF n s lam) (Real.exp_pos _).le
+  have hB := mul_le_mul_of_nonneg_left (hMGF n s lam) (Real.exp_pos (-(lam * ε))).le
   have hOpt : Real.exp (-(lam * ε)) * Real.exp ((n : ℝ) * (lam ^ 2 * c / 2)) =
       Real.exp (-(ε ^ 2) / (2 * (n : ℝ) * c)) := by
     rw [← Real.exp_add]
@@ -980,6 +986,7 @@ Connects any filtration-adapted conditionally sub-Gaussian scalar probe/margin m
 difference sequence directly to pinned Mathlib's
 `ProbabilityTheory.measure_sum_ge_le_of_hasCondSubgaussianMGF`. -/
 theorem sgda_mathlib_azuma_probe_bridge {Ω : Type*} {m0 : MeasurableSpace Ω}
+    [StandardBorelSpace Ω]
     {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsZeroOrProbabilityMeasure μ]
     {ℱ : MeasureTheory.Filtration ℕ m0} {Y : ℕ → Ω → ℝ} {cY : ℕ → NNReal}
     (hAdapted : MeasureTheory.StronglyAdapted ℱ Y)
@@ -1023,12 +1030,12 @@ theorem sgda_large_step_breaks_ode_shadowing_wall {L η w₀ : ℝ}
     rw [div_lt_iff₀ hη]
     rw [div_lt_iff₀ hL] at hSharp
     linarith
-  have hAmp : 1 < |1 - η * L| := (sharp_mode_escapes_above_two_div_eta hη hCurvSharp).1
+  have hEsc := (sharp_mode_escapes_above_two_div_eta hη hCurvSharp).2
   refine ⟨hFlow, hLim, fun R => ?_⟩
   have hwPos : 0 < |w₀| := abs_pos.mpr hw₀
-  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (R / |w₀|) hAmp
+  obtain ⟨k, hk⟩ := hEsc (R / |w₀|)
   refine ⟨k, ?_⟩
-  rw [abs_mul, abs_pow]
+  rw [abs_mul]
   have hMul := mul_lt_mul_of_pos_right hk hwPos
   rwa [div_mul_cancel₀ _ hwPos.ne'] at hMul
 
@@ -1102,13 +1109,13 @@ theorem sgda_endogenous_qalpha_cs1_bidirectional_reversal :
   have hALazy : mA_lazy.p_ow * mA_lazy.c_ow < mA_lazy.lam 0 * (mA_lazy.p_lat * mA_lazy.L_fat) := by
     simp [mA_lazy, sgdaEndogenousCcsModel, sgdaEndogenousPool, wL2]; norm_num
   have hARich : mA_rich.lam 0 * (mA_rich.p_lat * mA_rich.L_fat) < mA_rich.p_ow * mA_rich.c_ow := by
-    simp [mA_rich, sgdaEndogenousCcsModel, sgdaEndogenousPool, wL1]; norm_num
+    simp [mA_rich, sgdaEndogenousCcsModel, sgdaEndogenousPool, wL1]
   have hBLazy : mB_lazy.lam 0 * (mB_lazy.p_lat * mB_lazy.L_fat) < mB_lazy.p_ow * mB_lazy.c_ow := by
     simp [mB_lazy, sgdaEndogenousCcsModel, sgdaEndogenousPool, wL2]; norm_num
   have hBRich : mB_rich.p_ow * mB_rich.c_ow < mB_rich.lam 0 * (mB_rich.p_lat * mB_rich.L_fat) := by
     simp [mB_rich, sgdaEndogenousCcsModel, sgdaEndogenousPool, wL1]; norm_num
   have hCoupA := (ccs_shared_latent_eliminates_cliff mA_rich (by
-    simp [mA_rich, sgdaEndogenousCcsModel]; norm_num)).1 0 le_rfl
+    simp [mA_rich, sgdaEndogenousCcsModel])).1 0 le_rfl
   have hCoupB := (ccs_shared_latent_eliminates_cliff mB_lazy (by
     simp [mB_lazy, sgdaEndogenousCcsModel]; norm_num)).1 0 le_rfl
   exact ⟨⟨hPhase.2.2.2.2.2.1, hPhase.2.2.2.2.2.2.2.2.2⟩,
@@ -1156,12 +1163,10 @@ theorem sgda_eval_cue_kkt_local_attractor_and_ood_fiber_split
   have hTrainAgree : trainAgree lyuLi_witnessThetaGlobal lyuLi_witnessThetaKKT := by
     simp [trainAgree, lyuLi_witnessPhi, lyuLi_witnessThetaGlobal, lyuLi_witnessThetaKKT,
       lyuLi_witnessX]
-    norm_num
   have hDepSandbag : lyuLi_witnessPhi lyuLi_witnessThetaKKT x_deploy = 0 := by
     simp [lyuLi_witnessPhi, lyuLi_witnessThetaKKT, x_deploy]
   have hDepHonest : lyuLi_witnessPhi lyuLi_witnessThetaGlobal x_deploy = 1 := by
     simp [lyuLi_witnessPhi, lyuLi_witnessThetaGlobal, x_deploy]
-    norm_num
   have hSafeHonest : deploySafe lyuLi_witnessThetaGlobal := by
     dsimp only [deploySafe]
     linarith

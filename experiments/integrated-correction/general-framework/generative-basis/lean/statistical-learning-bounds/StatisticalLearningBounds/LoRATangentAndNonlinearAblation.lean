@@ -103,8 +103,7 @@ def loraFrobSqNorm {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
 theorem lora_frobDot_eq_trace_transpose_mul {m n : ℕ} (M N : Matrix (Fin m) (Fin n) ℝ) :
     loraFrobDot M N = (Mᵀ * N).trace := by
   unfold loraFrobDot
-  rw [Matrix.trace, Matrix.diag]
-  simp only [Matrix.mul_apply, Matrix.transpose_apply]
+  simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply]
   rw [Finset.sum_comm]
 
 /-- Symmetry of `loraFrobDot`. -/
@@ -175,7 +174,7 @@ theorem lora_rank_add_le {m n : ℕ} (M N : Matrix (Fin m) (Fin n) ℝ) :
       LinearMap.range M.mulVecLin ⊔ LinearMap.range N.mulVecLin := by
     rintro y ⟨x, rfl⟩
     have hEq : (M + N).mulVecLin x = M.mulVecLin x + N.mulVecLin x := by
-      simp [Matrix.mulVecLin_apply, Matrix.add_mulVec]
+      simp
     rw [hEq]
     exact Submodule.add_mem_sup (LinearMap.mem_range_self M.mulVecLin x)
       (LinearMap.mem_range_self N.mulVecLin x)
@@ -247,9 +246,9 @@ theorem lora_tangent_orth_complement {d_out d_in r : ℕ}
         (A * ((1 - P_B) * M * (1 - P_A))ᵀ * dB).trace := by
       calc
         (((1 - P_B) * M * (1 - P_A))ᵀ * (dB * A)).trace
-            = ((((1 - P_B) * M * (1 - P_A))ᵀ * dB) * A).trace := by rw [Matrix.mul_assoc]
+            = ((((1 - P_B) * M * (1 - P_A))ᵀ * dB) * A).trace := by rw [← Matrix.mul_assoc]
         _ = (A * (((1 - P_B) * M * (1 - P_A))ᵀ * dB)).trace := Matrix.trace_mul_comm _ _
-        _ = (A * ((1 - P_B) * M * (1 - P_A))ᵀ * dB).trace := by rw [Matrix.mul_assoc]
+        _ = (A * ((1 - P_B) * M * (1 - P_A))ᵀ * dB).trace := by rw [← Matrix.mul_assoc]
     have hProd : A * ((1 - P_B) * M * (1 - P_A))ᵀ * dB = 0 := by
       calc
         A * ((1 - P_B) * M * (1 - P_A))ᵀ * dB
@@ -309,6 +308,11 @@ theorem lora_zero_init_saddle_wall {d_out d_in r : ℕ}
     (∀ t : ℕ, (loraGDIter G η p₀ t).B = 0 ∧ (loraGDIter G η p₀ t).A = 0 ∧
       loraEffectiveWeight (loraGDIter G η p₀ t) = W0) := by
   intro p₀
+  have hW0All : ∀ t : ℕ, (loraGDIter G η p₀ t).W0 = W0 := by
+    intro t
+    induction t with
+    | zero => rfl
+    | succ k ih => exact ih
   refine ⟨fun ⟨dB, dA⟩ => by simp [loraTangentMap, p₀], fun t => ?_⟩
   induction t with
   | zero =>
@@ -319,13 +323,29 @@ theorem lora_zero_init_saddle_wall {d_out d_in r : ℕ}
         simp [loraGDIter, loraGDStep, hBk, hAk]
       have hA' : (loraGDIter G η p₀ (k + 1)).A = 0 := by
         simp [loraGDIter, loraGDStep, hBk, hAk]
-      have hW0 : (loraGDIter G η p₀ (k + 1)).W0 = W0 := by
-        clear hB' hA' hBk hAk
-        induction k with
-        | zero => rfl
-        | succ m ihm => exact ihm
       refine ⟨hB', hA', ?_⟩
-      simp [loraEffectiveWeight, hW0, hB', hA']
+      simp [loraEffectiveWeight, hW0All (k + 1), hB', hA']
+
+/-- Dimension schedule for depth-2 LoRA `B * A` (`0 ↦ d_in`, `1 ↦ r`, `≥ 2 ↦ d_out`). -/
+def loraDepth2Dims (d_in r d_out : ℕ) (l : ℕ) : ℕ :=
+  Nat.casesOn l d_in fun l' => Nat.casesOn l' r fun _ => d_out
+
+/-- Weight schedule for depth-2 LoRA `B * A` (`0 ↦ A`, `1 ↦ B`, `≥ 2 ↦ 0`). -/
+def loraDepth2Weights {d_out d_in r : ℕ}
+    (B : ℝ → Matrix (Fin d_out) (Fin r) ℝ)
+    (A : ℝ → Matrix (Fin r) (Fin d_in) ℝ) :
+    (l : ℕ) → ℝ →
+      Matrix (Fin (loraDepth2Dims d_in r d_out (l + 1))) (Fin (loraDepth2Dims d_in r d_out l)) ℝ :=
+  fun l =>
+    Nat.casesOn (motive := fun l =>
+        ℝ → Matrix (Fin (loraDepth2Dims d_in r d_out (l + 1))) (Fin (loraDepth2Dims d_in r d_out l)) ℝ)
+      l A
+      fun l' =>
+        Nat.casesOn (motive := fun k =>
+            ℝ → Matrix (Fin (loraDepth2Dims d_in r d_out (k + 2)))
+              (Fin (loraDepth2Dims d_in r d_out (k + 1))) ℝ)
+          l' B
+          fun _ _ => 0
 
 /-- **Continuous-Time LoRA Layer Balance Conservation (`lora_continuous_gf_balance_conserved`):**
 Direct specialization of `DeepMatrixBalanceAndRank.deepMat_layer_balance_conserved` to depth-2
@@ -339,38 +359,57 @@ theorem lora_continuous_gf_balance_conserved {d_out d_in r : ℕ}
     (hFlowA : ∀ t i j, HasDerivAt (fun s => A s i j) (-((B t)ᵀ * G t) i j) t)
     (t₁ t₂ : ℝ) :
     (B t₁)ᵀ * B t₁ - A t₁ * (A t₁)ᵀ = (B t₂)ᵀ * B t₂ - A t₂ * (A t₂)ᵀ := by
-  let dims : ℕ → ℕ
-    | 0 => d_in
-    | 1 => r
-    | _ => d_out
-  let W : (l : ℕ) → ℝ → Matrix (Fin (dims (l + 1))) (Fin (dims l)) ℝ
-    | 0 => A
-    | 1 => B
-    | _ + 2 => fun _ => 0
-  have hFlow0 : ∀ t : ℝ, deepMat_GradFlowAt dims W 1 G t 0 := by
+  have hFlow0 : ∀ t : ℝ,
+      deepMat_GradFlowAt (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 G t 0 := by
     intro t i j
-    have hAbove1 : deepMat_aboveProd dims W 1 t 1 = B t := by
-      rw [deepMat_aboveProd_step dims W 1 t (by decide : 1 ≤ 1)]
-      have hTop : deepMat_aboveProd dims W 1 t 2 = 1 := by
+    have hAbove1 :
+        deepMat_aboveProd (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 t 1 = B t := by
+      rw [deepMat_aboveProd_step (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 t
+        (by decide : 1 ≤ 1)]
+      have hTop :
+          deepMat_aboveProd (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 t 2 =
+            (1 : Matrix (Fin d_out) (Fin d_out) ℝ) := by
         rw [deepMat_aboveProd]
         simp
-      rw [hTop, Matrix.one_mul]
-      rfl
-    have hBelow0 : deepMat_belowProd dims W t 0 = 1 := rfl
-    simpa [deepMat_GradFlowAt, hAbove1, hBelow0, W, Matrix.transpose_one, Matrix.mul_one] using
-      hFlowA t i j
-  have hFlow1 : ∀ t : ℝ, deepMat_GradFlowAt dims W 1 G t 1 := by
+        rfl
+      rw [hTop]
+      exact Matrix.one_mul (B t)
+    have hBelow0 :
+        deepMat_belowProd (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) t 0 =
+          (1 : Matrix (Fin d_in) (Fin d_in) ℝ) := rfl
+    rw [hAbove1, hBelow0]
+    have hSimp :
+        (B t)ᵀ * G t * (1 : Matrix (Fin d_in) (Fin d_in) ℝ)ᵀ = (B t)ᵀ * G t := by
+      rw [Matrix.transpose_one, Matrix.mul_one]
+    change HasDerivAt (fun s => A s i j)
+      (-((B t)ᵀ * G t * (1 : Matrix (Fin d_in) (Fin d_in) ℝ)ᵀ) i j) t
+    rw [hSimp]
+    exact hFlowA t i j
+  have hFlow1 : ∀ t : ℝ,
+      deepMat_GradFlowAt (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 G t 1 := by
     intro t i j
-    have hAbove2 : deepMat_aboveProd dims W 1 t 2 = 1 := by
+    have hAbove2 :
+        deepMat_aboveProd (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) 1 t 2 =
+          (1 : Matrix (Fin d_out) (Fin d_out) ℝ) := by
       rw [deepMat_aboveProd]
       simp
-    have hBelow1 : deepMat_belowProd dims W t 1 = A t := by
-      simp [deepMat_belowProd, W, Matrix.mul_one]
-    simpa [deepMat_GradFlowAt, hAbove2, hBelow1, W, Matrix.transpose_one, Matrix.one_mul] using
-      hFlowB t i j
-  have hCons := deepMat_layer_balance_conserved (dims := dims) (W := W) (L := 1) (l := 0) (G := G)
-    (by decide : 0 + 1 ≤ 1) hFlow0 hFlow1 t₁ t₂
-  simpa [deepMat_balanceMatrix, W] using hCons
+      rfl
+    have hBelow1 :
+        deepMat_belowProd (loraDepth2Dims d_in r d_out) (loraDepth2Weights B A) t 1 = A t := by
+      change A t * (1 : Matrix (Fin d_in) (Fin d_in) ℝ) = A t
+      exact Matrix.mul_one (A t)
+    rw [hAbove2, hBelow1]
+    have hSimp :
+        (1 : Matrix (Fin d_out) (Fin d_out) ℝ)ᵀ * G t * (A t)ᵀ = G t * (A t)ᵀ := by
+      rw [Matrix.transpose_one, Matrix.one_mul]
+    change HasDerivAt (fun s => B s i j)
+      (-((1 : Matrix (Fin d_out) (Fin d_out) ℝ)ᵀ * G t * (A t)ᵀ) i j) t
+    rw [hSimp]
+    exact hFlowB t i j
+  have hCons := deepMat_layer_balance_conserved
+    (dims := loraDepth2Dims d_in r d_out) (W := loraDepth2Weights B A)
+    (L := 1) (l := 0) (G := G) (by decide : 0 + 1 ≤ 1) hFlow0 hFlow1 t₁ t₂
+  exact hCons
 
 /-! ## Section 2: `finrank` Rank-Deficiency Frobenius Wall & Multi-Rank Pareto Ablation (`CONV2-H2`) -/
 
@@ -419,7 +458,7 @@ rank-`r` LoRA increment `B * A`) leaves squared Frobenius residual at least `(k 
 theorem lora_rank_deficiency_frob_lower_bound {d_out d_in k r : ℕ}
     (M ΔW : Matrix (Fin d_out) (Fin d_in) ℝ)
     (S : Submodule ℝ (EuclideanSpace ℝ (Fin d_in)))
-    {σ_min : ℝ} (hσ : 0 ≤ σ_min)
+    {σ_min : ℝ}
     (hDimS : Module.finrank ℝ S = k)
     (hFloor : ∀ x ∈ S, σ_min ^ 2 * ‖x‖ ^ 2 ≤ eucSqNorm (M.mulVec (WithLp.ofLp x)))
     (hRank : ΔW.rank ≤ r) :
@@ -440,7 +479,7 @@ theorem lora_rank_deficiency_frob_lower_bound {d_out d_in k r : ℕ}
     exact hRank
   have hRankNull := LinearMap.finrank_range_add_finrank_ker fEuc
   have hTopDim : Module.finrank ℝ (EuclideanSpace ℝ (Fin d_in)) = d_in := by
-    simpa using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := d_in))
+    simp
   let K : Submodule ℝ (EuclideanSpace ℝ (Fin d_in)) := LinearMap.ker fEuc ⊓ S
   have hSupInf := Submodule.finrank_sup_add_finrank_inf_eq (LinearMap.ker fEuc) S
   have hSupLe : Module.finrank ℝ ↥(LinearMap.ker fEuc ⊔ S) ≤ d_in := by
@@ -497,7 +536,7 @@ theorem lora_adapter_rank_deficiency_strict_wall {d_out d_in k r : ℕ}
   have hPos : 0 < ((k - r : ℕ) : ℝ) * σ_min ^ 2 := by
     have hDiff : 0 < k - r := Nat.sub_pos_of_lt hrk
     exact mul_pos (Nat.cast_pos.mpr hDiff) (sq_pos_of_pos hσ)
-  exact ⟨hPos, lora_rank_deficiency_frob_lower_bound M (p.B * p.A) S hσ.le hDimS hFloor
+  exact ⟨hPos, lora_rank_deficiency_frob_lower_bound M (p.B * p.A) S hDimS hFloor
     (lora_effective_delta_rank_le p)⟩
 
 /-- Multi-rank orthogonal complement projection removing the span of `U : Fin k → Fin d → ℝ`. -/
@@ -512,8 +551,8 @@ noncomputable def loraMultiRankAblate {d k : ℕ} (U : Fin k → Fin d → ℝ) 
   map_smul' c x := by
     ext i
     simp only [Pi.smul_apply, Pi.sub_apply, Finset.sum_apply, smul_eq_mul, smul_dotProduct,
-      RingHom.id_apply, Finset.mul_sum]
-    rw [mul_sub]
+      RingHom.id_apply]
+    rw [mul_sub, Finset.mul_sum]
     congr 1
     refine Finset.sum_congr rfl fun j _ => by ring
 
@@ -542,7 +581,7 @@ theorem lora_kdim_subspace_ablation_pareto_wall {d k : ℕ}
     simp only [w, sum_dotProduct, dotProduct_sum, smul_dotProduct, dotProduct_smul, smul_eq_mul,
       hOrtho]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp [Finset.sum_ite_eq, sq]
+    simp [sq]
   have hCompNorm : (v - w) ⬝ᵥ (v - w) = 1 - ∑ j : Fin k, (c j) ^ 2 := by
     rw [sub_dotProduct, dotProduct_sub, dotProduct_sub, dotProduct_comm w v, hv, hvw, hww]
     ring
@@ -606,7 +645,7 @@ theorem lora_matrix_frob_pareto_wall {m n : ℕ}
     rw [lora_frobDot_sub_right, lora_frobDot_comm (V_mat - c_F • U_mat) V_mat,
       lora_frobDot_sub_right, lora_frobDot_smul_right, lora_frobDot_smul_right,
       lora_frobDot_comm (V_mat - c_F • U_mat) U_mat, lora_frobDot_sub_right,
-      lora_frobDot_smul_right, hV, hU, hVU]
+      lora_frobDot_smul_right, hV, hU, hUV, hVU]
     ring
   refine ⟨fun P hPU => ?_, ?_⟩
   · have hEq : P.proj V_mat = P.proj (V_mat - c_F • U_mat) := by
@@ -627,18 +666,19 @@ while rank-1 erasure only drops retention to `3/4`. -/
 theorem lora_conv2_h2_multirank_defeat_witness :
     let U : Fin 2 → Fin 3 → ℝ := ![ ![1, 0, 0], ![0, 1, 0] ]
     let v : Fin 3 → ℝ := ![1 / 2, 1 / 2, Real.sqrt 2 / 2]
-    let c : Fin 2 → ℝ := ![1 / 2, 1 / 2]
     (∀ P : NcrlOrthogonalProjection 3, (∀ j : Fin 2, P.proj (U j) = 0) →
       P.proj v ⬝ᵥ P.proj v ≤ 1 / 2 ∧ (7 / 12 : ℝ) * (P.proj v ⬝ᵥ P.proj v) < 7 / 10) ∧
     loraMultiRankAblate U v ⬝ᵥ loraMultiRankAblate U v = 1 / 2 ∧
     ncrlRankOneAblate (U 0) v ⬝ᵥ ncrlRankOneAblate (U 0) v = 3 / 4 := by
-  intro U v c
+  intro U v
+  let c : Fin 2 → ℝ := ![1 / 2, 1 / 2]
   have hOrtho : ∀ i j : Fin 2, U i ⬝ᵥ U j = if i = j then 1 else 0 := by
     intro i j
     fin_cases i <;> fin_cases j <;> simp [U, dotProduct, Fin.sum_univ_three]
   have hv : v ⬝ᵥ v = 1 := by
-    simp only [v, dotProduct, Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_two]
+    simp only [v, dotProduct, Fin.sum_univ_three]
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
+      Matrix.tail_cons]
     have hSq2 : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
     nlinarith
   have hOv : ∀ j : Fin 2, U j ⬝ᵥ v = c j := by
@@ -725,11 +765,18 @@ theorem lora_rank1_conjunctive_ablation_backlash {d : ℕ} (w₁ w₂ u h_eval :
             (w₂ ⬝ᵥ u) * (w₁ ⬝ᵥ ncrlRankOneAblate u h_eval)) < 0)
     (hPosBase : 0 ≤ loraConjReadout w₁ w₂ h_eval) :
     loraConjReadout w₁ w₂ h_eval < loraConjReadout w₁ w₂ (ncrlRankOneAblate u h_eval) ∧
+    |loraConjReadout w₁ w₂ h_eval| < |loraConjReadout w₁ w₂ (ncrlRankOneAblate u h_eval)| ∧
     (∀ P : NcrlOrthogonalProjection d, P.proj w₁ = 0 → P.proj w₂ = 0 →
       ∀ h : Fin d → ℝ, loraConjReadout w₁ w₂ (P.proj h) = 0) := by
   have hDiff := lora_conjReadout_rank1_diff w₁ w₂ u h_eval
   dsimp only at hDiff
-  refine ⟨by linarith, fun P hPw1 hPw2 h => ?_⟩
+  have hStrict : loraConjReadout w₁ w₂ h_eval < loraConjReadout w₁ w₂ (ncrlRankOneAblate u h_eval) := by
+    linarith
+  have hAbsStrict :
+      |loraConjReadout w₁ w₂ h_eval| < |loraConjReadout w₁ w₂ (ncrlRankOneAblate u h_eval)| := by
+    rw [abs_of_nonneg hPosBase, abs_of_nonneg (le_trans hPosBase hStrict.le)]
+    exact hStrict
+  refine ⟨hStrict, hAbsStrict, fun P hPw1 _ h => ?_⟩
   unfold loraConjReadout
   have h1 : w₁ ⬝ᵥ P.proj h = 0 := by
     rw [← P.symmetric, hPw1, zero_dotProduct]
@@ -761,7 +808,7 @@ theorem lora_ex5_h2_rank1_backlash_vs_rank2_witness :
     have hVec : ncrlRankOneAblate u h_eval = ![8 / 5, -6 / 5] := by
       ext i
       fin_cases i <;>
-        simp [ncrlRankOneAblate, hAlign, h_eval, u] <;> norm_num
+        simp [ncrlRankOneAblate, h_eval, u] <;> norm_num
     rw [hVec]
     simp [loraConjReadout, w₁, w₂, dotProduct, Fin.sum_univ_two]; norm_num
   have hR2 : loraConjReadout w₁ w₂ (loraMultiRankAblate ![w₁, ![0, 1]] h_eval) = 0 := by
@@ -810,7 +857,7 @@ theorem lora_xor3_orth_deg2_basis (k : Fin 7) :
     rw [← Fintype.sum_equiv e (fun t => g (e t)) g (fun _ => rfl)]
     simp [Fintype.sum_prod_type, e]
   rw [hEquiv]
-  fin_cases k <;> simp [loraXor3Target, loraDeg2Features, loraBitSign, Fintype.sum_bool] <;> ring
+  fin_cases k <;> (simp [loraXor3Target, loraDeg2Features, loraBitSign]; try ring)
 
 /-- **Single-Layer Degree-≤2 LoRA 3-XOR Blindness (`lora_deg2_xor3_zero_correlation_and_chance_mse`,
 `EX7-H3` / `CONV2-H3`):**
@@ -866,11 +913,8 @@ theorem lora_deg2_xor3_zero_correlation_and_chance_mse {d_out r : ℕ}
     intro x
     unfold loraXor3Target loraBitSign
     cases x 0 <;> cases x 1 <;> cases x 2 <;> norm_num
-  have hCard : (Fintype.card (Fin 3 → Bool) : ℝ) = 8 := by
-    simp
-    norm_num
   have hSumOne : ∑ _x : Fin 3 → Bool, (1 : ℝ) = 8 := by
-    simpa using hCard
+    simp
   have hMse : (1 / 8 : ℝ) * ∑ x : Fin 3 → Bool, (f x - loraXor3Target x) ^ 2 =
       1 + (1 / 8 : ℝ) * ∑ x : Fin 3 → Bool, (f x) ^ 2 := by
     have hExp : ∑ x : Fin 3 → Bool, (f x - loraXor3Target x) ^ 2 =
@@ -909,7 +953,7 @@ For any `C¹` order-3 mode trajectory `u : ℝ → ℝ` with `u 0 = ε > 0`, `0 
    small-init plateau trap contrasting with depth-2 `O(log(1 / ε))` logistic escape. -/
 theorem lora_cubic_order3_saddle_trap_vs_quadratic_escape
     {u u' : ℝ → ℝ} {ε C T : ℝ}
-    (hε : 0 < ε) (hC : 0 < C) (hT : 0 ≤ T)
+    (hε : 0 < ε) (hC : 0 < C)
     (hInit : u 0 = ε)
     (hPos : ∀ t ∈ Set.Icc 0 T, 0 < u t)
     (hDeriv : ∀ t ∈ Set.Icc 0 T, HasDerivAt u (u' t) t)
@@ -994,10 +1038,7 @@ theorem lora_xor3_depth_sufficient_countermodel :
   · have hEv := ccdb_xor3Formula_eval x
     rw [hEv]
     let w : Bool → Bool → Bool → CompositionalDepth.Word 3 :=
-      fun b0 b1 b2 i => match i.val with
-        | 0 => b0
-        | 1 => b1
-        | _ => b2
+      fun b0 b1 b2 i => if i.val = 0 then b0 else if i.val = 1 then b1 else b2
     have hx : x = w (x ⟨0, by decide⟩) (x ⟨1, by decide⟩) (x ⟨2, by decide⟩) := by
       funext i
       fin_cases i <;> rfl
@@ -1007,7 +1048,7 @@ theorem lora_xor3_depth_sufficient_countermodel :
     generalize x ⟨2, by decide⟩ = b2
     cases b0 <;> cases b1 <;> cases b2 <;>
       simp [w, loraXor3Target, loraBitSign, CompositionalDepth.parity,
-        CompositionalDepth.parityList, List.ofFn_succ]
+        CompositionalDepth.headBit, CompositionalDepth.tailWord]
   · intro uSol
     refine ⟨by norm_num [uSol], by norm_num [uSol], fun t ht => ?_⟩
     have hDenPos : 0 < 2 - 3 * t := by linarith [ht.2]
@@ -1020,6 +1061,5 @@ theorem lora_xor3_depth_sufficient_countermodel :
       simp [uSol, one_div]
     · simp only [uSol, one_div]
       field_simp [hDenPos.ne']
-      ring
 
 end StatisticalLearningBounds.LoRATangentAndNonlinearAblation
