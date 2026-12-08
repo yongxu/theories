@@ -164,7 +164,8 @@ theorem liveHandleShiftOrbit_before (h : LiveHandle) (tShift shiftDrain r₀ : N
   | 0, _ => rfl
   | k + 1, ht => by
     change liveHandleShiftStep h tShift shiftDrain k _ = r₀
-    unfold liveHandleShiftStep; rw [if_pos ht]
+    have hLt : k < tShift := ht
+    unfold liveHandleShiftStep; rw [if_pos hLt]
     exact liveHandleShiftOrbit_before h tShift shiftDrain r₀ k (Nat.le_of_lt ht)
 
 theorem liveHandleShiftOrbit_during (h : LiveHandle) (tShift shiftDrain r₀ : Nat)
@@ -175,7 +176,7 @@ theorem liveHandleShiftOrbit_during (h : LiveHandle) (tShift shiftDrain r₀ : N
     rw [Nat.add_zero, Nat.zero_mul, Nat.sub_zero]
     exact liveHandleShiftOrbit_before h tShift shiftDrain r₀ tShift (Nat.le_refl tShift)
   | m + 1, hk => by
-    rw [Nat.add_assoc tShift m 1]
+    rw [← Nat.add_assoc tShift m 1]
     change liveHandleShiftStep h tShift shiftDrain (tShift + m) _ = r₀ - (m + 1) * shiftDrain
     unfold liveHandleShiftStep
     rw [if_neg (Nat.not_lt.mpr (Nat.le_add_right tShift m)), if_pos hPass,
@@ -189,7 +190,7 @@ theorem liveHandleShiftOrbit_after (h : LiveHandle) (tShift shiftDrain r₀ : Na
       liveHandleShiftOrbit h tShift shiftDrain r₀ (tShift + h.recalBound)
   | 0 => rfl
   | j + 1 => by
-    rw [Nat.add_assoc (tShift + h.recalBound) j 1]
+    rw [← Nat.add_assoc (tShift + h.recalBound) j 1]
     change liveHandleShiftStep h tShift shiftDrain (tShift + h.recalBound + j) _ = _
     unfold liveHandleShiftStep
     rw [if_neg (Nat.not_lt.mpr (Nat.le_trans (Nat.le_add_right tShift h.recalBound) (Nat.le_add_right _ j))),
@@ -222,7 +223,8 @@ theorem frozenSymbolShiftOrbit_before (tShift shiftDrain r₀ : Nat) :
   | 0, _ => rfl
   | k + 1, ht => by
     change frozenSymbolShiftStep tShift shiftDrain k _ = r₀
-    unfold frozenSymbolShiftStep; rw [if_pos ht]
+    have hLt : k < tShift := ht
+    unfold frozenSymbolShiftStep; rw [if_pos hLt]
     exact frozenSymbolShiftOrbit_before tShift shiftDrain r₀ k (Nat.le_of_lt ht)
 
 theorem frozenSymbolShiftOrbit_upper_bound (tShift shiftDrain r₀ : Nat) (hDrain : 0 < shiftDrain) :
@@ -231,7 +233,7 @@ theorem frozenSymbolShiftOrbit_upper_bound (tShift shiftDrain r₀ : Nat) (hDrai
     rw [Nat.add_zero, Nat.sub_zero, frozenSymbolShiftOrbit_before tShift shiftDrain r₀ tShift (Nat.le_refl _)]
     exact Nat.le_refl r₀
   | m + 1 => by
-    rw [Nat.add_assoc tShift m 1]
+    rw [← Nat.add_assoc tShift m 1]
     change frozenSymbolShiftStep tShift shiftDrain (tShift + m) _ ≤ r₀ - (m + 1)
     unfold frozenSymbolShiftStep; rw [if_neg (Nat.not_lt.mpr (Nat.le_add_right tShift m))]
     exact sub_drain_step hDrain (frozenSymbolShiftOrbit_upper_bound tShift shiftDrain r₀ hDrain m)

@@ -85,9 +85,7 @@ theorem workDepthFiber_valid :
   · rintro ⟨wa, da⟩ ⟨wb, db⟩ ⟨wc, dc⟩ ⟨wd, dd⟩
     dsimp [WorkDepthFiber]
     refine congr (congrArg WorkDepthPoint.mk (Nat.add_add_add_comm wa wb wc wd)) ?_
-    rw [CognitiveSubstrate.nmax_assoc da db (natMax dc dd), ← CognitiveSubstrate.nmax_assoc db dc dd,
-        CognitiveSubstrate.nmax_comm db dc, CognitiveSubstrate.nmax_assoc dc db dd,
-        ← CognitiveSubstrate.nmax_assoc da dc (natMax db dd)]
+    exact CognitiveSubstrate.natMaxBase_interchange da db dc dd
 
 theorem workDepthFiber_not_idempotent : ¬ Idempotent WorkDepthFiber := by
   intro hIdem
@@ -164,7 +162,9 @@ theorem lossTag_join_mono {a b c d : LossTag}
     (hab : LossTag.le a b = true) (hcd : LossTag.le c d = true) :
     LossTag.le (LossTag.join a c) (LossTag.join b d) = true := by
   cases a <;> cases b <;> cases c <;> cases d <;>
-    first | rfl | exact hab | exact hcd | cases hab | cases hcd
+    first | rfl | exact hab | exact hcd | exact Bool.noConfusion hab | exact Bool.noConfusion hcd
+          | exact CognitiveSubstrate.natLe_min_right _ _
+          | exact CognitiveSubstrate.natLe_min_left _ _
           | exact CognitiveSubstrate.natLe_trans (CognitiveSubstrate.natLe_min_right _ _) hcd
           | exact CognitiveSubstrate.natLe_trans (CognitiveSubstrate.natLe_min_left _ _) hab
           | exact CognitiveSubstrate.natMin_mono hab hcd

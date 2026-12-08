@@ -132,7 +132,7 @@ abbrev natEqBase : ValueBase Nat :=
   Becoming.Kernel.DissipativeOpen.natEqScale
 
 theorem natEqBase_rightCancellative : RightCancellative natEqBase :=
-  fun _ _ c h => Becoming.add_right_cancel c h
+  fun h => Becoming.add_right_cancel _ h
 
 theorem natEqBase_interchange : Interchange natEqBase :=
   Nat.add_add_add_comm

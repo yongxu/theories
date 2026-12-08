@@ -170,12 +170,26 @@ def TimeAtom.parity : TimeAtom → Bool
   | .wei => true
 
 def TimeAtom.xor (a b : TimeAtom) : TimeAtom :=
-  match a, b with
-  | .dao, x | x, .dao => x
-  | .ji, .ji | .jin, .jin | .wei, .wei => .dao
-  | .ji, .jin | .jin, .ji => .wei
-  | .ji, .wei | .wei, .ji => .jin
-  | .jin, .wei | .wei, .jin => .ji
+  match a with
+  | .dao => b
+  | .ji =>
+    match b with
+    | .dao => .ji
+    | .ji => .dao
+    | .jin => .wei
+    | .wei => .jin
+  | .jin =>
+    match b with
+    | .dao => .jin
+    | .ji => .wei
+    | .jin => .dao
+    | .wei => .ji
+  | .wei =>
+    match b with
+    | .dao => .wei
+    | .ji => .jin
+    | .jin => .ji
+    | .wei => .dao
 
 theorem TimeAtom.xor_self (a : TimeAtom) : a.xor a = .dao := by
   cases a <;> rfl
@@ -229,13 +243,45 @@ inductive DiffSubgroup : Type
   | fullV4
 
 def TimeSupport.diffSubgroup (s : TimeSupport) : DiffSubgroup :=
-  match s.hasDao, s.hasJi, s.hasJin, s.hasWei with
-  | false, false, false, _ | false, false, true, false | false, true, false, false
-  | true, false, false, false => .trivial
-  | false, false, true, true | true, true, false, false => .daoJi
-  | false, true, false, true | true, false, true, false => .daoJin
-  | false, true, true, false | true, false, false, true => .daoWei
-  | _, _, _, _ => .fullV4
+  match s.hasDao with
+  | false =>
+    match s.hasJi with
+    | false =>
+      match s.hasJin with
+      | false => .trivial
+      | true =>
+        match s.hasWei with
+        | false => .trivial
+        | true => .daoJi
+    | true =>
+      match s.hasJin with
+      | false =>
+        match s.hasWei with
+        | false => .trivial
+        | true => .daoJin
+      | true =>
+        match s.hasWei with
+        | false => .daoWei
+        | true => .fullV4
+  | true =>
+    match s.hasJi with
+    | false =>
+      match s.hasJin with
+      | false =>
+        match s.hasWei with
+        | false => .trivial
+        | true => .daoWei
+      | true =>
+        match s.hasWei with
+        | false => .daoJin
+        | true => .fullV4
+    | true =>
+      match s.hasJin with
+      | false =>
+        match s.hasWei with
+        | false => .daoJi
+        | true => .fullV4
+      | true => .fullV4
 
 /-- Three linear F₂ queries on `(YinBit, GuoBit)` coordinates. -/
 inductive TimeQuery : Type
@@ -250,9 +296,24 @@ def TimeAtom.evalQuery (q : TimeQuery) (a : TimeAtom) : Bool :=
   | .parityYinXorGuo => a.parity
 
 def DiffSubgroup.preservesQuery (g : DiffSubgroup) (q : TimeQuery) : Bool :=
-  match g, q with
-  | .trivial, _ | .daoJi, .guoFuture | .daoWei, .yinPast | .daoJin, .parityYinXorGuo => true
-  | _, _ => false
+  match g with
+  | .trivial => true
+  | .daoJi =>
+    match q with
+    | .yinPast => false
+    | .guoFuture => true
+    | .parityYinXorGuo => false
+  | .daoWei =>
+    match q with
+    | .yinPast => true
+    | .guoFuture => false
+    | .parityYinXorGuo => false
+  | .daoJin =>
+    match q with
+    | .yinPast => false
+    | .guoFuture => false
+    | .parityYinXorGuo => true
+  | .fullV4 => false
 
 def DiffSubgroup.preservedBits : DiffSubgroup → Nat
   | .trivial => 2

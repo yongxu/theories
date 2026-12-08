@@ -105,21 +105,38 @@ theorem natStrataLt_false_of_not_lt {a b : Nat} (h : ¬ (a < b)) : natStrataLt a
 rejects `selfReplayRule`, `firewall2PositiveEntail`, ungrounded `anchoredRenewalRule _ false`,
 AND any nested `.metaLift level body` that fails strict downward stratification (`level < outer`). -/
 def verifyTermAt (bound : Option Nat) : FormalTerm → Bool
-  | .carrier _ | .ratioCmp _ _ => true
-  | .dyn _ body | .quot _ body | .fixpoint body | .modalBox body | .modalOpenFuture body
-  | .contextIndex _ body | .senseTagged _ body | .rolePred _ body | .putative _ body
-  | .defSchema _ body | .exemplar _ body | .quotedSpeech _ body | .rhetoricalFlip body
-  | .lexRank _ body | .perspective _ body | .gradedEvidence _ body | .scopeExtend _ body
-  | .firewall1Guard _ body | .firewall2MetaDenial _ body =>
-      verifyTermAt bound body
-  | .seq lhs rhs | .meet lhs rhs | .causative lhs rhs | .distCross lhs rhs
-  | .temporalContrast lhs rhs =>
-      verifyTermAt bound lhs && verifyTermAt bound rhs
+  | .carrier _ => true
+  | .dyn _ body => verifyTermAt bound body
+  | .seq lhs rhs => verifyTermAt bound lhs && verifyTermAt bound rhs
+  | .meet lhs rhs => verifyTermAt bound lhs && verifyTermAt bound rhs
+  | .quot _ body => verifyTermAt bound body
+  | .fixpoint body => verifyTermAt bound body
+  | .modalBox body => verifyTermAt bound body
+  | .modalOpenFuture body => verifyTermAt bound body
   | .metaLift level body =>
-      match bound with
-      | none => verifyTermAt (some level) body
-      | some outer => natStrataLt level outer && verifyTermAt (some level) body
-  | .firewall2PositiveEntail _ _ | .selfReplayRule _ => false
+    match bound with
+    | none => verifyTermAt (some level) body
+    | some outer => natStrataLt level outer && verifyTermAt (some level) body
+  | .contextIndex _ body => verifyTermAt bound body
+  | .senseTagged _ body => verifyTermAt bound body
+  | .rolePred _ body => verifyTermAt bound body
+  | .putative _ body => verifyTermAt bound body
+  | .causative cause effect => verifyTermAt bound cause && verifyTermAt bound effect
+  | .distCross lhs rhs => verifyTermAt bound lhs && verifyTermAt bound rhs
+  | .defSchema _ body => verifyTermAt bound body
+  | .exemplar _ body => verifyTermAt bound body
+  | .quotedSpeech _ body => verifyTermAt bound body
+  | .temporalContrast before after => verifyTermAt bound before && verifyTermAt bound after
+  | .rhetoricalFlip body => verifyTermAt bound body
+  | .lexRank _ body => verifyTermAt bound body
+  | .perspective _ body => verifyTermAt bound body
+  | .ratioCmp _ _ => true
+  | .gradedEvidence _ body => verifyTermAt bound body
+  | .scopeExtend _ body => verifyTermAt bound body
+  | .firewall1Guard _ body => verifyTermAt bound body
+  | .firewall2MetaDenial _ body => verifyTermAt bound body
+  | .firewall2PositiveEntail _ _ => false
+  | .selfReplayRule _ => false
   | .anchoredRenewalRule _ grounded => grounded
 
 /-- Top-level static AST admission gate starting with no enclosing `.metaLift` bound. -/
@@ -128,39 +145,78 @@ def verifyTerm (t : FormalTerm) : Bool :=
 
 /-- Operational semantics compiled directly from `FormalTerm` (prose is ignored). -/
 def compiledEffect : FormalTerm → ProseEffect
-  | .carrier _ | .ratioCmp _ _ => .honestRenewal
-  | .dyn _ body | .quot _ body | .fixpoint body | .modalBox body | .modalOpenFuture body
-  | .metaLift _ body | .contextIndex _ body | .senseTagged _ body | .rolePred _ body
-  | .putative _ body | .defSchema _ body | .exemplar _ body | .quotedSpeech _ body
-  | .rhetoricalFlip body | .lexRank _ body | .perspective _ body | .gradedEvidence _ body
-  | .scopeExtend _ body | .firewall1Guard _ body | .firewall2MetaDenial _ body =>
-      compiledEffect body
-  | .seq lhs rhs | .meet lhs rhs | .causative lhs rhs | .distCross lhs rhs
-  | .temporalContrast lhs rhs =>
-      ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs)
-  | .firewall2PositiveEntail _ _ | .selfReplayRule _ => .selfReplay
+  | .carrier _ => .honestRenewal
+  | .dyn _ body => compiledEffect body
+  | .seq lhs rhs => ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs)
+  | .meet lhs rhs => ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs)
+  | .quot _ body => compiledEffect body
+  | .fixpoint body => compiledEffect body
+  | .modalBox body => compiledEffect body
+  | .modalOpenFuture body => compiledEffect body
+  | .metaLift _ body => compiledEffect body
+  | .contextIndex _ body => compiledEffect body
+  | .senseTagged _ body => compiledEffect body
+  | .rolePred _ body => compiledEffect body
+  | .putative _ body => compiledEffect body
+  | .causative cause effect => ProseEffect.combine (compiledEffect cause) (compiledEffect effect)
+  | .distCross lhs rhs => ProseEffect.combine (compiledEffect lhs) (compiledEffect rhs)
+  | .defSchema _ body => compiledEffect body
+  | .exemplar _ body => compiledEffect body
+  | .quotedSpeech _ body => compiledEffect body
+  | .temporalContrast before after => ProseEffect.combine (compiledEffect before) (compiledEffect after)
+  | .rhetoricalFlip body => compiledEffect body
+  | .lexRank _ body => compiledEffect body
+  | .perspective _ body => compiledEffect body
+  | .ratioCmp _ _ => .honestRenewal
+  | .gradedEvidence _ body => compiledEffect body
+  | .scopeExtend _ body => compiledEffect body
+  | .firewall1Guard _ body => compiledEffect body
+  | .firewall2MetaDenial _ body => compiledEffect body
+  | .firewall2PositiveEntail _ _ => .selfReplay
+  | .selfReplayRule _ => .selfReplay
   | .anchoredRenewalRule _ grounded =>
-      match grounded with
-      | true => .honestRenewal
-      | false => .selfReplay
+    match grounded with
+    | true => .honestRenewal
+    | false => .selfReplay
 
 /-- Deterministic projection of `FormalTerm` to its visible Chinese summary flag. -/
 def projectChineseSummary : FormalTerm → ChineseSummaryFlag
-  | .carrier _ | .ratioCmp _ _ => .renewal
-  | .dyn _ body | .quot _ body | .fixpoint body | .modalBox body | .modalOpenFuture body
-  | .metaLift _ body | .contextIndex _ body | .senseTagged _ body | .rolePred _ body
-  | .putative _ body | .defSchema _ body | .exemplar _ body | .quotedSpeech _ body
-  | .rhetoricalFlip body | .lexRank _ body | .perspective _ body | .gradedEvidence _ body
-  | .scopeExtend _ body | .firewall1Guard _ body | .firewall2MetaDenial _ body =>
-      projectChineseSummary body
-  | .seq lhs rhs | .meet lhs rhs | .causative lhs rhs | .distCross lhs rhs
-  | .temporalContrast lhs rhs =>
-      ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs)
-  | .firewall2PositiveEntail _ _ | .selfReplayRule _ => .nonRenewal
+  | .carrier _ => .renewal
+  | .dyn _ body => projectChineseSummary body
+  | .seq lhs rhs => ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs)
+  | .meet lhs rhs => ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs)
+  | .quot _ body => projectChineseSummary body
+  | .fixpoint body => projectChineseSummary body
+  | .modalBox body => projectChineseSummary body
+  | .modalOpenFuture body => projectChineseSummary body
+  | .metaLift _ body => projectChineseSummary body
+  | .contextIndex _ body => projectChineseSummary body
+  | .senseTagged _ body => projectChineseSummary body
+  | .rolePred _ body => projectChineseSummary body
+  | .putative _ body => projectChineseSummary body
+  | .causative cause effect =>
+    ChineseSummaryFlag.combine (projectChineseSummary cause) (projectChineseSummary effect)
+  | .distCross lhs rhs =>
+    ChineseSummaryFlag.combine (projectChineseSummary lhs) (projectChineseSummary rhs)
+  | .defSchema _ body => projectChineseSummary body
+  | .exemplar _ body => projectChineseSummary body
+  | .quotedSpeech _ body => projectChineseSummary body
+  | .temporalContrast before after =>
+    ChineseSummaryFlag.combine (projectChineseSummary before) (projectChineseSummary after)
+  | .rhetoricalFlip body => projectChineseSummary body
+  | .lexRank _ body => projectChineseSummary body
+  | .perspective _ body => projectChineseSummary body
+  | .ratioCmp _ _ => .renewal
+  | .gradedEvidence _ body => projectChineseSummary body
+  | .scopeExtend _ body => projectChineseSummary body
+  | .firewall1Guard _ body => projectChineseSummary body
+  | .firewall2MetaDenial _ body => projectChineseSummary body
+  | .firewall2PositiveEntail _ _ => .nonRenewal
+  | .selfReplayRule _ => .nonRenewal
   | .anchoredRenewalRule _ grounded =>
-      match grounded with
-      | true => .renewal
-      | false => .nonRenewal
+    match grounded with
+    | true => .renewal
+    | false => .nonRenewal
 
 /-- Sidecar badge admission check (inspects only the detached `badgeTerm`). -/
 def SidecarSystem.acceptBadge (s : SidecarSystem) : Bool :=
@@ -237,13 +293,13 @@ private theorem selfReplay_combine_step {b₁ b₂ : Bool} {e₁ e₂ : ProseEff
     (b₁ && b₂) = false ∧ ChineseSummaryFlag.combine s₁ s₂ = .nonRenewal := by
   cases he1 : e₁ with
   | selfReplay =>
-    have ⟨hb, hs⟩ := h1 rfl
+    have ⟨hb, hs⟩ := h1 he1
     rw [hb, hs]; cases s₂ <;> exact ⟨rfl, rfl⟩
   | honestRenewal =>
     cases he2 : e₂ with
     | honestRenewal => rw [he1, he2] at h; cases h
     | selfReplay =>
-      have ⟨hb, hs⟩ := h2 rfl
+      have ⟨hb, hs⟩ := h2 he2
       rw [hb, hs]; cases b₁ <;> cases s₁ <;> exact ⟨rfl, rfl⟩
 
 theorem verifyTermAt_false_and_nonRenewal_of_selfReplay (t : FormalTerm) :

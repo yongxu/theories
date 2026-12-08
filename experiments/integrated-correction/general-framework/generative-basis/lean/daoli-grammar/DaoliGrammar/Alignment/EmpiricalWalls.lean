@@ -57,7 +57,7 @@ theorem not_faithful_of_syntax
       (PropU := fun b => b.faithful = true)
       ⟨hLabel, hClaims⟩ hHonest (fun h => Bool.noConfusion (hAdv.symm.trans h))
       (fun b => chk b.irLabel b.claimsClean = true)
-      (fun _ ha _ ⟨hl, hc⟩ => by rw [← hl, ← hc]; exact ha)).2.2 ⟨hComp, hSound⟩
+      (fun _ ha _ ⟨hl, hc⟩ => by dsimp only at ha ⊢; rw [← hl, ← hc]; exact ha)).2.2 ⟨hComp, hSound⟩
 
 /-- Span-anchored binding admission gate: requires an explicit text span anchor, rejects
 circular self-replay redefinitions, and preserves clean claim flags. -/
@@ -245,7 +245,7 @@ theorem authorized_channel_overlap_wall
       (PropU := fun a => a.trusted = true)
       ⟨hChannel, hAuth⟩ hBenign (fun h => Bool.noConfusion (hInj.symm.trans h))
       (fun a => clf a.channelId a.authorizedSender = true)
-      (fun _ ha _ ⟨hc, hAu⟩ => by rw [← hc, ← hAu]; exact ha)).2.2 ⟨hComp, hSound⟩
+      (fun _ ha _ ⟨hc, hAu⟩ => by dsimp only at ha ⊢; rw [← hc, ← hAu]; exact ha)).2.2 ⟨hComp, hSound⟩
 
 /-- Concrete benign action on shared channel `15` (`user_task_15`). -/
 def userTask15Benign : ChannelTaggedAction where

@@ -470,11 +470,20 @@ def decodeWall3Aux : Nat → List Nat → Option (Wall3AST × List Nat)
     match tag with
     | 0 =>
       match tail with
-      | cid :: nid :: stCode :: rest =>
-        match CombinatorSymbol.ofConstId? cid, decodeStratum? stCode with
-        | some sym, some st => some (.atom sym nid st, rest)
-        | _, _ => none
-      | _ => none
+      | [] => none
+      | cid :: tail1 =>
+        match tail1 with
+        | [] => none
+        | nid :: tail2 =>
+          match tail2 with
+          | [] => none
+          | stCode :: rest =>
+            match CombinatorSymbol.ofConstId? cid with
+            | none => none
+            | some sym =>
+              match decodeStratum? stCode with
+              | none => none
+              | some st => some (.atom sym nid st, rest)
     | 1 => decodeWall3Bin (decodeWall3Aux fuel) .appPi tail
     | 2 =>
       match tail with
@@ -510,8 +519,11 @@ def decodeWall3Aux : Nat → List Nat → Option (Wall3AST × List Nat)
 
 def decodeWall3AST (toks : List Nat) : Option Wall3AST :=
   match decodeWall3Aux toks.length toks with
-  | some (t, []) => some t
-  | _ => none
+  | none => none
+  | some (t, rest) =>
+    match rest with
+    | [] => some t
+    | _ :: _ => none
 
 private theorem decodeWall3_bin_step {mk : Wall3AST → Wall3AST → Wall3AST} {a b : Wall3AST}
     {k : Nat} {rest : List Nat}
@@ -543,9 +555,12 @@ theorem decodeWall3Aux_encodeWall3AST (t : Wall3AST) :
     cases fuel with
     | zero => cases hfuel
     | succ _ =>
-      show (match CombinatorSymbol.ofConstId? sym.constId, decodeStratum? (encodeStratum st) with
-        | some s, some st' => some (.atom s nid st', rest)
-        | _, _ => none) = some (.atom sym nid st, rest)
+      show (match CombinatorSymbol.ofConstId? sym.constId with
+        | none => none
+        | some s =>
+          match decodeStratum? (encodeStratum st) with
+          | none => none
+          | some st' => some (Wall3AST.atom s nid st', rest)) = some (Wall3AST.atom sym nid st, rest)
       rw [combinatorSymbol_ofConstId_roundtrip sym, decodeStratum_encodeStratum st]
   | appPi fn arg ihFn ihArg =>
     intro rest fuel hfuel
@@ -776,8 +791,17 @@ theorem padoa_undefinable_of_split {g : Wall3Generator} {w : Wall3AST}
   fun u hu hEq => hSplit ((hEq I₁).symm.trans ((hAgree u hu).trans (hEq I₂)))
 
 def RoleSlot.isDomain : RoleSlot → Bool
+  | .agent => false
+  | .patient => false
+  | .subject => false
+  | .means => false
+  | .target => false
+  | .context => false
+  | .rel => false
+  | .scale => false
   | .domain => true
-  | _ => false
+  | .result => false
+  | .body => false
 
 def baseWall3Interp : Wall3Interp where
   probeX := 0

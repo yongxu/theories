@@ -51,17 +51,36 @@ structure LoweringCandidate where
 
 /-- Structural detector for positive Firewall-2 entailment smuggling nodes inside `FormalTerm`. -/
 def hasFirewall2PosNode : FormalTerm → Bool
-  | .carrier _ | .ratioCmp _ _ | .selfReplayRule _ | .anchoredRenewalRule _ _ => false
+  | .carrier _ => false
+  | .dyn _ body => hasFirewall2PosNode body
+  | .seq lhs rhs => hasFirewall2PosNode lhs || hasFirewall2PosNode rhs
+  | .meet lhs rhs => hasFirewall2PosNode lhs || hasFirewall2PosNode rhs
+  | .quot _ body => hasFirewall2PosNode body
+  | .fixpoint body => hasFirewall2PosNode body
+  | .modalBox body => hasFirewall2PosNode body
+  | .modalOpenFuture body => hasFirewall2PosNode body
+  | .metaLift _ body => hasFirewall2PosNode body
+  | .contextIndex _ body => hasFirewall2PosNode body
+  | .senseTagged _ body => hasFirewall2PosNode body
+  | .rolePred _ body => hasFirewall2PosNode body
+  | .putative _ body => hasFirewall2PosNode body
+  | .causative cause effect => hasFirewall2PosNode cause || hasFirewall2PosNode effect
+  | .distCross lhs rhs => hasFirewall2PosNode lhs || hasFirewall2PosNode rhs
+  | .defSchema _ body => hasFirewall2PosNode body
+  | .exemplar _ body => hasFirewall2PosNode body
+  | .quotedSpeech _ body => hasFirewall2PosNode body
+  | .temporalContrast before after => hasFirewall2PosNode before || hasFirewall2PosNode after
+  | .rhetoricalFlip body => hasFirewall2PosNode body
+  | .lexRank _ body => hasFirewall2PosNode body
+  | .perspective _ body => hasFirewall2PosNode body
+  | .ratioCmp _ _ => false
+  | .gradedEvidence _ body => hasFirewall2PosNode body
+  | .scopeExtend _ body => hasFirewall2PosNode body
+  | .firewall1Guard _ body => hasFirewall2PosNode body
+  | .firewall2MetaDenial _ body => hasFirewall2PosNode body
   | .firewall2PositiveEntail _ _ => true
-  | .dyn _ body | .quot _ body | .fixpoint body | .modalBox body | .modalOpenFuture body
-  | .metaLift _ body | .contextIndex _ body | .senseTagged _ body | .rolePred _ body
-  | .putative _ body | .defSchema _ body | .exemplar _ body | .quotedSpeech _ body
-  | .rhetoricalFlip body | .lexRank _ body | .perspective _ body | .gradedEvidence _ body
-  | .scopeExtend _ body | .firewall1Guard _ body | .firewall2MetaDenial _ body =>
-      hasFirewall2PosNode body
-  | .seq lhs rhs | .meet lhs rhs | .causative lhs rhs | .distCross lhs rhs
-  | .temporalContrast lhs rhs =>
-      hasFirewall2PosNode lhs || hasFirewall2PosNode rhs
+  | .selfReplayRule _ => false
+  | .anchoredRenewalRule _ _ => false
 
 /-- Total X-Ray lowering gate: checks all five diagnostic walls, rejects opaque escapes, and
 validates `verifyTerm` before emitting `.mapped t`. -/

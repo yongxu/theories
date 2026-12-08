@@ -182,7 +182,7 @@ abbrev natPow (k t : Nat) : Nat := k ^ t
 theorem catalytic_branching_power_le (sz : Nat → Nat) (S k : Nat)
     (hstep : ∀ j, sz (S + j) * k ≤ sz (S + j + 1)) :
     ∀ T : Nat, sz S * natPow k T ≤ sz (S + T)
-  | 0 => by rw [Nat.mul_one]; exact Nat.le_refl _
+  | 0 => by change sz S * 1 ≤ sz S; rw [Nat.mul_one]; exact Nat.le_refl _
   | t + 1 => by
     change sz S * (natPow k t * k) ≤ sz (S + t + 1)
     have hmul : (sz S * natPow k t) * k ≤ sz (S + t) * k :=
@@ -296,7 +296,7 @@ theorem stable_partition_front_extension (p : Nat → Bool) (n : Nat)
       | true => exact absurd (hx.symm.trans (hDownClosed x y hxy hy)) Bool.false_ne_true
       | false =>
         exact Nat.add_lt_add_left
-          (countPrefix_lt_of_true (fun i => !p i) hLt (by rw [hx]; rfl))
+          (countPrefix_lt_of_true (fun i => !p i) hLt (by dsimp only; rw [hx]; rfl))
           (countTruePrefix p n)
 
 /-! ### 5.3 `#014`: Sparse GF(2) Inner Product (`sparseF2Dot` + pair bridge) -/
