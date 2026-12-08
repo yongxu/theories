@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import tempfile
 import unittest
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from daoli.alignment_limits_audit import (
     check_alignment_limits,
