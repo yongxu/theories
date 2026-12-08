@@ -2135,7 +2135,7 @@
       "role": "living-lens",
       "lens": "L-physics-geometry",
       "fan_in": 12,
-      "file_count": 4,
+      "file_count": 5,
       "direct_pillars": [
         "P1",
         "P2"
@@ -2759,7 +2759,7 @@
       "role": "living-lens",
       "lens": "L-language-cognition",
       "fan_in": 0,
-      "file_count": 23,
+      "file_count": 24,
       "direct_pillars": [
         "P1",
         "P2"
@@ -4193,7 +4193,7 @@
       "role": "living-lens",
       "lens": "L-align",
       "fan_in": 0,
-      "file_count": 10,
+      "file_count": 11,
       "direct_pillars": [
         "P1",
         "P2",
