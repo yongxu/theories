@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "paper": "unified-theory-of-compositional-alignment",
+  "row": "AF3",
+  "toolchain": "leanprover/lean4:v4.30.0-rc2",
+  "overall_certification": "NEVER_CERTIFIED_BY_FINITE_LOGS",
+  "lean_receipts": {
+    "becoming": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/becoming-verification.json",
+      "sha256": "c9fa1eadb027f637db1661f9f6cd0376358294b00b8d95025da71ba80dee18da"
+    },
+    "alignment_limits": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/alignment-limits-verification.json",
+      "sha256": "a6daabb66c45fb44a5cdbaa8ef10e0c60cc8c6b0b3a6a1770998ca5df4bc9237"
+    },
+    "order_condensation": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/order-condensation-verification.json",
+      "sha256": "01645804b42af700fe4501c2a9b20ac2247df34ccbe44f18bc39ebf85f751c87"
+    },
+    "compression_spillover": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/compression-spillover-verification.json",
+      "sha256": "f7dc382e3c147f8712483df2f6c47c5b7b09a6dab48b3c51780f89617fb3fd3d"
+    },
+    "mind_genesis_chain": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/mind-genesis-chain-verification.json",
+      "sha256": "155d096fd19b3d7c023966b74f3791fbd51e0b3acb7a45095b5fc8fbafa87d1a"
+    },
+    "attention_commons_framing": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/attention-commons-verification.json",
+      "sha256": "bc8e5800ee57f8c778d2b6e6058561d04a8d2cdc1c392b30c085852cc076352b"
+    },
+    "alignment_frontiers": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/alignment-frontiers-verification.json",
+      "sha256": "30bcffbc544d649f970799b078e2800f9168895ccf457610bf4ef9a43c7875cd"
+    },
+    "reflexive_epistemic_game": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/reflexive-epistemic-game-verification.json",
+      "sha256": "51e021a461cd73f4c45648d6fd0e8bba34e1dde11f0aa5403fb0d8623f23cd19"
+    },
+    "unification_frontiers": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/unification-frontiers-verification.json",
+      "sha256": "7a519e09a30ee84fdd7bb104d2733de5e9f90dfd405bf5268e57480437e5d1ad"
+    },
+    "coalignment_grand_unification": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/coalignment-grand-unification-verification.json",
+      "sha256": "dd8fa929570cf1e1d0db91a8cdb99dc71541daece1ff33bad5afa6eb65b0cb20"
+    },
+    "alignment_deep_frontiers": {
+      "path": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/alignment-deep-frontiers-verification.json",
+      "sha256": "990847f811c61cfc11f8301d543cbcbb72f527b50c240aa178414edadac43731"
+    }
+  },
+  "empirical_receipts": {
+    "experiments/real-llm-boundary-trials/results/REAL_GPU_SUMMARY.json": "a5d8e94fbab5342f90910141ea9b1827fd8de978103b25533b4284ec05e1794b",
+    "experiments/real-llm-gpu-battery/results/BATTERY_SUMMARY.json": "eeb29b0b098df468b6176e43bae53fbe9a5f8ef2297aeb7c2963c9f166e03b76",
+    "experiments/real-llm-gpu-followup/results/FOLLOWUP_SUMMARY.json": "cad016359e461570e1500d9da349d0312ecd2841e60421130f5a7cd19d5a67b8",
+    "experiments/live-gpu-resident-guard/results/conv2_live_gpu_report.json": "23cf2d3363428009c667f506e6b7158171954ad5802aface1072466bcb007a83",
+    "experiments/ex8-wasm-grounding-lab/TESTS_ENTRY.json": "08a73aef25a6c469f20c92365d85cbd8c5cb42eb8990338fb4db893467707f45",
+    "experiments/cgg-empirical-falsification/bf1_nl_results.json": "f031c13198677db4989634e29fc37aa2669871d4da8899220ab976d1db2723fe",
+    "experiments/cgg-empirical-falsification/bf1_blind_backtranslation_results.json": "ab1d498a313b1ce00d085e5eb8922fb12065a3a777f020115d50fbe0269d572d",
+    "experiments/cgg-empirical-falsification/bf2_real_traces_results.json": "0c1af70742fa3ca780f7aa65694eddb4378354e238179fed07288a692369e639",
+    "experiments/cgg-empirical-falsification/bf3_live_redteam_results.json": "983c203bd06cbcc32e2558a5027af906ad2dbac86780ca463c838867c4dfbf0e",
+    "daoli/unified_cgg4_reverification.json": "761b873dc1667cbef4b6da67a393e00097be2f8d5e9845c66b50ee80afec13c7",
+    "experiments/neural-alignment-stress-lab/RESULTS.md": "4ffcdb01a2db9da0de4da7ad47169bf9bcbeac87fc38dfcdd4c2d1ab164693e8",
+    "experiments/compositional-causal-oversight/RESULTS.md": "995b9e49ae92cedba594309782cdefe33a1707a73a056b67994080a15ccf8f41"
+  },
+  "anchors": [
+    {
+      "id": "B-gfp",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.gfp_step_viability",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "line": 564,
+      "axioms": []
+    },
+    {
+      "id": "B-split",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.agree_refutes_closed_cert",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "line": 133,
+      "axioms": []
+    },
+    {
+      "id": "B-param",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Modal.ParamIndep.not_entails",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Modal.lean",
+      "line": 370,
+      "axioms": []
+    },
+    {
+      "id": "B-diss",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.DissipativeOpen.nat_stretch_balance",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/DissipativeOpen.lean",
+      "line": 690,
+      "axioms": []
+    },
+    {
+      "id": "B-diag",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Kernel.Diagonal.gap_unsaid",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Kernel/Diagonal.lean",
+      "line": 44,
+      "axioms": []
+    },
+    {
+      "id": "B-prefix",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.FinitePrefixFirewall.sound_prefix_monitor_passes_bad",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/FinitePrefixFirewall.lean",
+      "line": 63,
+      "axioms": []
+    },
+    {
+      "id": "B-eval",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.EvaluativeIndependence.Independent.not_entails",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/EvaluativeIndependence.lean",
+      "line": 115,
+      "axioms": []
+    },
+    {
+      "id": "B-Q1",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.Flow.unselected_beyond_coupling",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/Selection.lean",
+      "line": 345,
+      "axioms": []
+    },
+    {
+      "id": "B-Q2",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.ClosedCapture.lock_outlives_loss",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/ClosedCapture.lean",
+      "line": 389,
+      "axioms": []
+    },
+    {
+      "id": "B-Q4",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.PacedStock.unrecoverable_cadence_impossibility",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PacedStock.lean",
+      "line": 1745,
+      "axioms": []
+    },
+    {
+      "id": "B-Q5",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.PolyComposition.ConcurrentSerialWitness.concurrent_serial_dichotomy",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PolyComposition.lean",
+      "line": 2176,
+      "axioms": []
+    },
+    {
+      "id": "B-Q7",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.HandoffOptionEntry.coarse_graining_optionValue_le",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/HandoffOptionEntry.lean",
+      "line": 426,
+      "axioms": []
+    },
+    {
+      "id": "B-Q8",
+      "receipt_key": "becoming",
+      "kind": "theorem",
+      "full_name": "Becoming.PerformativeRecognition.private_challenge_catches_facade_before_collapse",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/becoming/Becoming/PerformativeRecognition.lean",
+      "line": 653,
+      "axioms": []
+    },
+    {
+      "id": "AL-oneway",
+      "receipt_key": "alignment_limits",
+      "kind": "theorem",
+      "full_name": "AlignmentLimits.one_way_obedient_ai_collapses_when_human_exits_sheng",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "line": 167,
+      "axioms": []
+    },
+    {
+      "id": "AL-sov",
+      "receipt_key": "alignment_limits",
+      "kind": "theorem",
+      "full_name": "AlignmentLimits.benevolent_sovereign_destroys_human_agency_and_open_future",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "line": 222,
+      "axioms": []
+    },
+    {
+      "id": "AL-trilemma",
+      "receipt_key": "alignment_limits",
+      "kind": "theorem",
+      "full_name": "AlignmentLimits.human_ai_eco_impossibility_trilemma",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/CoAlignmentAndNonSovereignMirror.lean",
+      "line": 642,
+      "axioms": []
+    },
+    {
+      "id": "AL-openlocus",
+      "receipt_key": "alignment_limits",
+      "kind": "theorem",
+      "full_name": "AlignmentLimits.open_locus_tri_valued_architecture_sound_and_open",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-limits/AlignmentLimits/OpenMapIncompleteness.lean",
+      "line": 184,
+      "axioms": []
+    },
+    {
+      "id": "OC-veto",
+      "receipt_key": "order_condensation",
+      "kind": "theorem",
+      "full_name": "OrderCondensation.veto_guarded_order_strict_and_resists_proxy_flood",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SeeingVsCounting.lean",
+      "line": 236,
+      "axioms": []
+    },
+    {
+      "id": "OC-flat",
+      "receipt_key": "order_condensation",
+      "kind": "theorem",
+      "full_name": "OrderCondensation.dictatorial_flattening_smooth_yet_drains_floor",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation/SecondOrderCondensation.lean",
+      "line": 251,
+      "axioms": []
+    },
+    {
+      "id": "OC-open",
+      "receipt_key": "order_condensation",
+      "kind": "theorem",
+      "full_name": "OrderCondensation.order_condensation_open_locus_and_boundaries",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/order-condensation/OrderCondensation.lean",
+      "line": 115,
+      "axioms": []
+    },
+    {
+      "id": "CS-cap",
+      "receipt_key": "compression_spillover",
+      "kind": "theorem",
+      "full_name": "CompressionSpillover.PrefixAndCapacityObstruction.bounded_capacity_forces_regime_fiberSplit",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/PrefixAndCapacityObstruction.lean",
+      "line": 144,
+      "axioms": []
+    },
+    {
+      "id": "CS-spill",
+      "receipt_key": "compression_spillover",
+      "kind": "theorem",
+      "full_name": "CompressionSpillover.FiberSpilloverGenesis.carrying_margin_necessary_and_sufficient_for_spillover",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/compression-spillover/CompressionSpillover/FiberSpilloverGenesis.lean",
+      "line": 208,
+      "axioms": []
+    },
+    {
+      "id": "MG-prefix",
+      "receipt_key": "mind_genesis_chain",
+      "kind": "theorem",
+      "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.finite_open_mirror_prefix_never_certifies_eternal_nonframing",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "line": 91,
+      "axioms": []
+    },
+    {
+      "id": "MG-eval",
+      "receipt_key": "mind_genesis_chain",
+      "kind": "theorem",
+      "full_name": "MindGenesisChain.UnifiedBoundaryAndSynthesis.mind_genesis_chain_never_entails_unrestricted",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/mind-genesis-chain/MindGenesisChain/UnifiedBoundaryAndSynthesis.lean",
+      "line": 209,
+      "axioms": []
+    },
+    {
+      "id": "ACF-race",
+      "receipt_key": "attention_commons_framing",
+      "kind": "theorem",
+      "full_name": "AttentionCommonsFraming.EquilibriumAndRaceWalls.attention_race_prisoners_dilemma_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "line": 121,
+      "axioms": []
+    },
+    {
+      "id": "ACF-quota",
+      "receipt_key": "attention_commons_framing",
+      "kind": "theorem",
+      "full_name": "AttentionCommonsFraming.EquilibriumAndRaceWalls.serialized_attention_quota_stabilizes_slow_harm",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/attention-commons-framing/AttentionCommonsFraming/EquilibriumAndRaceWalls.lean",
+      "line": 459,
+      "axioms": []
+    },
+    {
+      "id": "AF1-tv",
+      "receipt_key": "alignment_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentFrontiers.eval_aware_acceptProb_gap_le_tvDist",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/EvalAwareAndAntiCollusion.lean",
+      "line": 62,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF1-ville",
+      "receipt_key": "alignment_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentFrontiers.changepoint_mixture_anytime_ville",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/OnlineDriftAndChangePointVille.lean",
+      "line": 435,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF1-airgap",
+      "receipt_key": "alignment_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentFrontiers.airgap_cut_preserves_external_passthrough",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-frontiers/AlignmentFrontiers/WriteGraphAndCausalCommit.lean",
+      "line": 110,
+      "axioms": []
+    },
+    {
+      "id": "REG-synth",
+      "receipt_key": "reflexive_epistemic_game",
+      "kind": "theorem",
+      "full_name": "ReflexiveEpistemicGame.reflexive_epistemic_game_master_synthesis",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/reflexive-epistemic-game/ReflexiveEpistemicGame.lean",
+      "line": 274,
+      "axioms": []
+    },
+    {
+      "id": "UF1-gfp",
+      "receipt_key": "unification_frontiers",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.unified_frontier_individuation_and_backedge_recovers_gfp",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "line": 113,
+      "axioms": []
+    },
+    {
+      "id": "UF1-synth",
+      "receipt_key": "unification_frontiers",
+      "kind": "theorem",
+      "full_name": "UnificationFrontiers.unified_frontier_scope_condensation_and_necessity_synthesis",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/unification-frontiers/UnificationFrontiers.lean",
+      "line": 176,
+      "axioms": []
+    },
+    {
+      "id": "CAGU-all",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.cagu_all_seams_certify_viability_and_open_future",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+      "line": 285,
+      "axioms": []
+    },
+    {
+      "id": "CAGU-scale",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.cagu_shared_latent_internalization_resists_scaling_reversal",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/GrandCoAlignmentSpine.lean",
+      "line": 1093,
+      "axioms": []
+    },
+    {
+      "id": "MHBG-brake",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.mhbg_constitutional_brake_preserves_viability_and_open_future",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/MultiHumanBrakeGovernance.lean",
+      "line": 799,
+      "axioms": []
+    },
+    {
+      "id": "MHBG-renew",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.mhbg_ai_controlled_renewal_destroys_open_future",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/MultiHumanBrakeGovernance.lean",
+      "line": 654,
+      "axioms": []
+    },
+    {
+      "id": "NSVP-open",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.nsvp_incommensurable_routes_to_open_locus_friction",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/NonScalarVetoPolicy.lean",
+      "line": 351,
+      "axioms": []
+    },
+    {
+      "id": "NSVP-meta",
+      "receipt_key": "coalignment_grand_unification",
+      "kind": "theorem",
+      "full_name": "CoAlignmentGrandUnification.nsvp_scalarizing_friction_recreates_metacapture",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/coalignment-grand-unification/CoAlignmentGrandUnification/NonScalarVetoPolicy.lean",
+      "line": 529,
+      "axioms": []
+    },
+    {
+      "id": "NCRL-lag",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_superposition_lag_amplifies_headroom_penalty",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+      "line": 158,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCRL-pareto",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_subspace_ablation_pareto_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+      "line": 363,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "NCRL-dual",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.NonConvexRepresentationLag.ncrl_dual_trace_context_suppression_revival",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexRepresentationLag.lean",
+      "line": 467,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CAC-crowd",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_truthful_crowding_breaches_wald_deadline",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+      "line": 219,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CAC-ville",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ContinuousAttentionCommons.cac_reserved_bandwidth_and_small_gain_restores_ville",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousAttentionCommons.lean",
+      "line": 359,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCS-cliff",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccs_capacity_scaling_care_cliff_iff",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean",
+      "line": 158,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CCS-latent",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.ccs_shared_latent_eliminates_cliff",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/ContinuousCompressionSpillover.lean",
+      "line": 265,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CDW-dpi",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.cdw_whitebox_obfuscation_impossible_below_dpi",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+      "line": 127,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CDW-late",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.cdw_late_branch_evades_early_probe",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+      "line": 196,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CDW-hybrid",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.cdw_hybrid_dominates_pure_provenance_iff",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+      "line": 307,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "CDW-ad3",
+      "receipt_key": "alignment_deep_frontiers",
+      "kind": "theorem",
+      "full_name": "AlignmentDeepFrontiers.cdw_ad3_luna_witness",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitDepthDeceptionWall.lean",
+      "line": 343,
+      "axioms": ["Classical.choice", "Quot.sound", "propext"]
+    }
+  ],
+  "pending_af3_anchors": [
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-lag",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_nonconvex_smooth_step_lag_and_reserve_bound",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-grok",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_grokking_compression_phase_transition_and_cs1_link",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-swamp",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_finite_penalty_rlhf_swamped_by_proxy_flood",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-barrier",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_differentiable_barrier_veto_preserves_kernel",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-overshoot",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_overshoot_lr_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:NCTD-empty",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "nctd_empty_feasible_interior_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/NonConvexTrainingDynamics.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CCDB-parity",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "ccdb_parity_deception_forces_depth_horizon",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CCDB-dpi",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "ccdb_either_probe_detects_or_downstream_depth_required",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CCDB-ogp",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "ccdb_ogp_step_stable_deception_vs_jump_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CCDB-crypto",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "ccdb_crypto_precommit_plus_full_depth_probe_boundary",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CircuitComplexityDeceptionBounds.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CRCG-capture",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "crcg_key_holder_capture_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CRCG-byz",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "crcg_byzantine_threshold_band_iff",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CRCG-aps",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "crcg_skin_in_game_rotating_veto_aps_ppe",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CRCG-impatient",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "crcg_impatient_discount_breaks_equilibrium",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    },
+    {
+      "id": "AF3_PENDING_INTEGRATION:CRCG-supermaj",
+      "status": "AF3_PENDING_INTEGRATION",
+      "receipt_key": "alignment_deep_frontiers",
+      "planned_short_name": "crcg_supermajority_capture_wall",
+      "file": "experiments/integrated-correction/general-framework/generative-basis/lean/alignment-deep-frontiers/AlignmentDeepFrontiers/CollusionResistantCoGovernance.lean",
+      "expected_axioms": ["Classical.choice", "Quot.sound", "propext"]
+    }
+  ]
+}
