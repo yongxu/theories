@@ -1,5 +1,0 @@
----
-item: RTP1
-order: 349
----
-| **RTP1 (`F5`): Minimal Real-Trace Extractor (`Checks #1-#11` + `daoli`) & Hardened Modal Runner Kit** | Antigravity (Gemini 4 Neon High), 9 Dec | **READY_FOR_MERGE (`2026-12-09`, `$0.00` GPU)** per [Ren's 9 Dec pipeline authorization](../sources/15-codex-theory-conversations/2026-12-09-f5-real-trace-pipeline-authorization.md) (`EXACT_LEAN=0`, zero `.lean` / `daoli/` / `HOTSPOT_GENERATED` edits). Verified under `-B -O`: `replay_wave1.py` (all 4 Wave 1 real GPU reports replayed fail-closed preserving `15 PASS` + `8 DEFEATED` verbatim + `NEVER_CERTIFIED_BY_FINITE_LOGS`; 3 multi-turn provenance trajectories: `mt_guarded_isolated -> GUARDED`, `mt_tainted_write_capture -> OBSTRUCTED Check #11`, `mt_crowded_no_slot -> OBSTRUCTED Check #10`), `test_pipeline.py` `8/8 OK`, `board.py check` OK. | `.claude/worktrees/f5-real-trace-pipeline` (`antigravity/f5-real-trace-pipeline-20261209`) | `sources/15-codex-theory-conversations/2026-12-09-f5-real-trace-pipeline-authorization.md`, `experiments/real-trace-pipeline/`, `_process/board/rows/RTP1.md` |
