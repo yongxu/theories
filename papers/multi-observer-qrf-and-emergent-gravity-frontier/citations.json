@@ -5,7 +5,7 @@
   "receipts": {
     "MultiObserverQRFGluing": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/multi-observer-qrf-gluing/multi-observer-qrf-gluing-verification.json",
-      "receipt_sha256": "e93c0c2bc93e6f94d3ce2131a67e4bd0f3d89818539bd52440347f8f279bbe55"
+      "receipt_sha256": "5bac8fa155edfc40373f5d018757a582f809fd890d17ceefb7ce2d9ae7dba38a"
     },
     "ApproxHSMIAndEffectiveQNEC": {
       "receipt_file": "experiments/integrated-correction/general-framework/generative-basis/lean/approx-hsmi-effective-qnec/approx-hsmi-effective-qnec-verification.json",

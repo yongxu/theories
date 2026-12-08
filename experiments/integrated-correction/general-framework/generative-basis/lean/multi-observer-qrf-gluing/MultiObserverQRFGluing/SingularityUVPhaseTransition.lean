@@ -44,6 +44,7 @@ namespace MultiObserverQRFGluing
 open Becoming
 open Becoming.Kernel.Modal
 open QuantumOperatorLayer
+open UmegakiDPI
 open Filter
 open scoped Matrix Topology
 
@@ -159,25 +160,16 @@ noncomputable def sw2AreaOp (p : SW2FiniteCapacityParams) : Matrix (Fin 2) (Fin 
 theorem sw2_areaOp_sub_floor_psd (p : SW2FiniteCapacityParams) :
     IsPosSemidef (sw2AreaOp p - ((sw2AreaFloor p : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ)) := by
   have hEq : sw2AreaOp p - ((sw2AreaFloor p : ℝ) : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) =
-      Matrix.diagonal ![((0 : ℝ) : ℂ), ((sw2AreaFloor p : ℝ) : ℂ)] := by
+      Matrix.diagonal (fun i : Fin 2 => ((if i = 0 then (0 : ℝ) else sw2AreaFloor p : ℝ) : ℂ)) := by
     ext i j
-    fin_cases i <;> fin_cases j <;> simp [sw2AreaOp] <;> ring
+    fin_cases i <;> fin_cases j <;> (simp [sw2AreaOp]; try ring)
   rw [hEq]
-  refine ⟨?_, ?_⟩
-  · ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  · intro v
-    simp only [dotProduct, Matrix.mulVec_diagonal, Fin.sum_univ_two, Fin.isValue,
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Complex.ofReal_zero, zero_mul, mul_zero, zero_add, Complex.add_re]
-    have hTerm : (star (v 1) * (((sw2AreaFloor p : ℝ) : ℂ) * v 1)).re =
-        sw2AreaFloor p * (star (v 1) * v 1).re := by
-      rw [mul_left_comm, Complex.re_ofReal_mul]
-    have hSqNonneg : 0 ≤ (star (v 1) * v 1).re := by
-      simp [Complex.mul_re]
-      positivity
-    rw [hTerm]
-    exact mul_nonneg (le_of_lt (sw2_areaFloor_pos p)) hSqNonneg
+  exact IsPosSemidef.diagonal
+    (d := fun i : Fin 2 => if i = 0 then (0 : ℝ) else sw2AreaFloor p)
+    (fun i => by
+      fin_cases i
+      · exact le_rfl
+      · exact le_of_lt (sw2_areaFloor_pos p))
 
 theorem sw2_areaOp_expectation_ge_floor (p : SW2FiniteCapacityParams) (ρ : DensityState (Fin 2)) :
     sw2AreaFloor p ≤ (sw2AreaOp p * ρ.mat).trace.re := by
@@ -185,7 +177,7 @@ theorem sw2_areaOp_expectation_ge_floor (p : SW2FiniteCapacityParams) (ρ : Dens
       ρ.mat).trace.re :=
     (sw2_areaOp_sub_floor_psd p).trace_mul_nonneg ρ.psd
   rw [Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.trace_sub, Matrix.trace_smul,
-    Complex.sub_re, Complex.re_ofReal_mul, ρ.trace_re, mul_one] at hNonneg
+    Complex.sub_re, smul_eq_mul, Complex.re_ofReal_mul, ρ.trace_re, mul_one] at hNonneg
   linarith
 
 set_option genSizeOfSpec false in
@@ -236,11 +228,13 @@ theorem sw2_micro_relational_continuation_beyond_quotient_breakdown
       sw2MicroUVFloorLive p sNext) := by
   have hDeadlock : ∀ s, ∃ s', sw2MicroCPTPStep s s' := by
     intro s
-    let idCh : KrausChannel (Fin 1) (Fin 2) (Fin 2) := unitaryKrausChannel 1 (by simp)
+    let idCh : KrausChannel (Fin 1) (Fin 2) (Fin 2) :=
+      { kraus := fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ)
+        tp := by simp }
     refine ⟨s, 1, idCh, ?_, le_rfl⟩
     apply DensityState.ext
     change s.ρ.mat = idCh.apply s.ρ.mat
-    simp [idCh, KrausChannel.apply, unitaryKrausChannel]
+    simp [idCh, KrausChannel.apply]
   have hClosed : Closed sw2MicroCPTPStep (sw2MicroUVFloorLive p) := by
     intro s₁ ⟨_, hdA₁⟩ s₂ ⟨_, _, _, hdALe⟩
     exact ⟨sw2_areaOp_expectation_ge_floor p s₂.ρ, le_trans hdA₁ hdALe⟩
@@ -270,7 +264,9 @@ theorem sw2_micro_relational_continuation_beyond_quotient_breakdown
     ⟨sw2_areaOp_expectation_ge_floor p sBounce.ρ, le_rfl⟩
   let U_bounce : Matrix (Fin 2) (Fin 2) ℂ := su2Exp pauliX (Real.pi / 4)
   have hU_unit : IsUnitary U_bounce := su2Exp_isUnitary pauliX_isHermitian pauliX_sq (Real.pi / 4)
-  let Φ_bounce : KrausChannel (Fin 1) (Fin 2) (Fin 2) := unitaryKrausChannel U_bounce hU_unit.1
+  let Φ_bounce : KrausChannel (Fin 1) (Fin 2) (Fin 2) :=
+    { kraus := fun _ => U_bounce
+      tp := by simpa using hU_unit.1 }
   let sNext : SW2MicroBounceState :=
     { ρ := Φ_bounce.applyDensity sBounce.ρ
       dA := sw2AreaFloor p

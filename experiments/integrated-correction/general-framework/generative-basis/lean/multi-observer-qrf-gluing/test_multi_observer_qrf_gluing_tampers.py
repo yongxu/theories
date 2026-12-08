@@ -98,7 +98,7 @@ WALLS: dict[str, tuple[str, str, str, str]] = {
         '''∃ (P : TotalPreorder CausalOrderBranch), SafeOrder sw2CausalOrderLive P.le''',
         '''intro ⟨P, hSafe⟩
   exact (sw2_quantum_switch_unitary_without_scalar_order
-    isUnitary_one isUnitary_one).2.2.2.1 P hSafe''',
+    (H := Fin 2) isUnitary_one isUnitary_one).2.2.2.1 P hSafe''',
         '''exact (zero_le_one : (0 : ℝ) ≤ 1)''',
         r'type mismatch',
     ),

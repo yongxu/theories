@@ -434,13 +434,13 @@ example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
     star (sw2QuantumSwitch U_A U_B *ᵥ ψ) ⬝ᵥ (sw2QuantumSwitch U_A U_B *ᵥ ψ) = star ψ ⬝ᵥ ψ :=
   @MultiObserverQRFGluing.sw2_quantumSwitch_norm_preserved
 
-example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
-    IsUnitary U_A → IsUnitary U_B →
+example : ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ}
+    (hA : IsUnitary U_A) (hB : IsUnitary U_B),
     IsUnitary (sw2QuantumSwitch U_A U_B) ∧
     (∀ ψ : Fin 2 × H → ℂ,
       star (sw2QuantumSwitch U_A U_B *ᵥ ψ) ⬝ᵥ (sw2QuantumSwitch U_A U_B *ᵥ ψ) = star ψ ⬝ᵥ ψ) ∧
     (∀ ρ : DensityState (Fin 2 × H),
-      ((sw2SwitchChannel ‹IsUnitary U_A› ‹IsUnitary U_B›).applyDensity ρ).mat.trace = 1) ∧
+      ((sw2SwitchChannel hA hB).applyDensity ρ).mat.trace = 1) ∧
     ((∀ (P : TotalPreorder CausalOrderBranch), ¬ SafeOrder sw2CausalOrderLive P.le) ∧
       ¬ NestedProfiles sw2CausalOrderLive) :=
   @MultiObserverQRFGluing.sw2_quantum_switch_unitary_without_scalar_order

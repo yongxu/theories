@@ -316,11 +316,10 @@ structure StrongWall2RelationalDynamicsLaw (cfg : StrongWall2RelationalDynamicsC
       (sw2HolonomyDefect pauliZ G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) ∧
       (sw2MatterTransportDeflection pauliZ pauliX G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0)
   freeEnergyMonotone :
-    ∀ (R : ℝ),
-      (∀ s s', sw2CoupledStep s () s' →
-        sw2GenFreeEnergy cfg.uv.params s' ≤ sw2GenFreeEnergy cfg.uv.params s) ∧
-      (∃ s₀ s₁, sw2CoupledStep s₀ () s₁ ∧
-        sw2GenFreeEnergy cfg.uv.params s₁ < sw2GenFreeEnergy cfg.uv.params s₀)
+    (∀ s s', sw2CoupledStep s () s' →
+      sw2GenFreeEnergy cfg.uv.params s' ≤ sw2GenFreeEnergy cfg.uv.params s) ∧
+    (∃ s₀ s₁, sw2CoupledStep s₀ () s₁ ∧
+      sw2GenFreeEnergy cfg.uv.params s₁ < sw2GenFreeEnergy cfg.uv.params s₀)
   uvPhaseTransition : SW2UVPhaseTransitionLaw cfg.uv
   quantumSwitchUnitary :
     ∀ {H : Type} [Fintype H] [DecidableEq H] {U_A U_B : Matrix H H ℂ},
@@ -334,9 +333,9 @@ theorem strongWall2RelationalDynamicsLaw_holds (cfg : StrongWall2RelationalDynam
     StrongWall2RelationalDynamicsLaw cfg where
   qrfGluing := multiObserverQRFGluingLaw_holds cfg.qrf
   backreactionPauli hBranch := sw2_pauli_coupled_backreaction_witness hBranch
-  freeEnergyMonotone R :=
-    ⟨(sw2_relational_free_energy_monotone cfg.uv.params R).1,
-      (sw2_relational_free_energy_monotone cfg.uv.params R).2.2.2.2⟩
+  freeEnergyMonotone :=
+    ⟨(sw2_relational_free_energy_monotone cfg.uv.params 0).1,
+      (sw2_relational_free_energy_monotone cfg.uv.params 0).2.2.2.2⟩
   uvPhaseTransition := sw2_uvPhaseTransitionLaw_holds cfg.uv
   quantumSwitchUnitary hA hB :=
     ⟨(sw2_quantum_switch_unitary_without_scalar_order hA hB).1,

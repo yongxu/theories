@@ -1,5 +1,7 @@
 import MultiObserverQRFGluing.NonAbelianQRFHolonomy
 import MultiObserverQRFGluing.CLPWMultiObserverBridge
+import TypeIIIQNEC.HalfSidedModularInclusion
+import TypeIIIQNEC.ArakiQNECAndCLPWBridge
 import UmegakiDPI.Corollaries
 import Becoming.Kernel.DissipativeOpen
 import Becoming.Kernel.Modal
@@ -51,6 +53,8 @@ open Becoming.Kernel.DissipativeOpen
 open Generative
 open OperationalSpace
 open QuantumOperatorLayer
+open QuantumFrontierFoundations
+open TypeIIIQNEC
 open UmegakiDPI
 open scoped Matrix
 
@@ -133,7 +137,8 @@ theorem sw2_cos_eq_one_of_abs_le_pi {x : ℝ} (hx : |x| ≤ Real.pi)
   have hSinSq : Real.sin (x / 2) ^ 2 = 0 := by
     have hDouble : Real.cos x = 1 - 2 * Real.sin (x / 2) ^ 2 := by
       have h := Real.cos_two_mul (x / 2)
-      rw [show 2 * (x / 2) = x by ring, Real.cos_sq] at h
+      rw [show 2 * (x / 2) = x by ring] at h
+      have hs := Real.sin_sq_add_cos_sq (x / 2)
       linarith
     linarith
   have hSin0 : Real.sin (x / 2) = 0 := sq_eq_zero_iff.mp hSinSq
@@ -158,16 +163,19 @@ theorem sw2_su2Exp_conjTranspose {Q : Matrix (Fin 2) (Fin 2) ℂ}
   rw [su2_exp_formula hQ t]
   rw [Matrix.conjTranspose_add, Matrix.conjTranspose_smul, Matrix.conjTranspose_smul,
     Matrix.conjTranspose_one, hHerm.eq]
-  have hConjCos : star ((Real.cos t : ℝ) : ℂ) = (Real.cos t : ℂ) := by simp
+  have hConjCos : star ((Real.cos t : ℝ) : ℂ) = (Real.cos t : ℂ) :=
+    Complex.conj_ofReal _
   have hConjISin : star (Complex.I * ((Real.sin t : ℝ) : ℂ)) = -(Complex.I * (Real.sin t : ℂ)) := by
-    simp [mul_comm]
+    change (starRingEnd ℂ) (Complex.I * (Real.sin t : ℂ)) = -(Complex.I * (Real.sin t : ℂ))
+    rw [map_mul, Complex.conj_I, Complex.conj_ofReal]
+    ring
   rw [hConjCos, hConjISin, neg_smul, sub_eq_add_neg]
 
 theorem sw2_matter_deflection_formula {Q M : Matrix (Fin 2) (Fin 2) ℂ}
     (hHerm : IsHermitian Q) (hQ : Q * Q = 1) (hAnticomm : Q * M = -(M * Q)) (t : ℝ) :
     su2Exp Q t * M * (su2Exp Q t)ᴴ - M =
       ((Real.cos (2 * t) - 1 : ℝ) : ℂ) • M + (Complex.I * (Real.sin (2 * t) : ℂ)) • (Q * M) := by
-  rw [su2_exp_formula hQ t, sw2_su2Exp_conjTranspose hHerm hQ t]
+  rw [sw2_su2Exp_conjTranspose hHerm hQ t, su2_exp_formula hQ t]
   have hMQ : M * Q = -(Q * M) := by rw [hAnticomm, neg_neg]
   have hQMQ : Q * M * Q = -M := by
     calc Q * M * Q
@@ -182,12 +190,17 @@ theorem sw2_matter_deflection_formula {Q M : Matrix (Fin 2) (Fin 2) ℂ}
   have hLeft : (c • (1 : Matrix (Fin 2) (Fin 2) ℂ) + s • Q) * M =
       c • M + s • (Q * M) := by
     rw [add_mul, smul_mul_assoc, one_mul, smul_mul_assoc]
+  have hT1 : (c • M) * (c • (1 : Matrix (Fin 2) (Fin 2) ℂ)) = (c * c) • M := by
+    rw [smul_mul_assoc, mul_smul_comm, mul_one, smul_smul]
+  have hT2 : (s • (Q * M)) * (c • (1 : Matrix (Fin 2) (Fin 2) ℂ)) = (s * c) • (Q * M) := by
+    rw [smul_mul_assoc, mul_smul_comm, mul_one, smul_smul]
+  have hT3 : (c • M) * (s • Q) = -((c * s) • (Q * M)) := by
+    rw [smul_mul_assoc, mul_smul_comm, smul_smul, hMQ, smul_neg]
+  have hT4 : (s • (Q * M)) * (s • Q) = -((s * s) • M) := by
+    rw [smul_mul_assoc, mul_smul_comm, smul_smul, hQMQ, smul_neg]
   have hFull : (c • M + s • (Q * M)) * (c • (1 : Matrix (Fin 2) (Fin 2) ℂ) - s • Q) =
       (c * c + s * s) • M + (s * c + c * s) • (Q * M) := by
-    rw [mul_sub, add_mul, add_mul,
-      mul_smul_comm, mul_smul_comm, smul_mul_assoc, smul_mul_assoc,
-      mul_one, mul_one, smul_smul, smul_smul, smul_smul, smul_smul,
-      hMQ, ← Matrix.mul_assoc, hQMQ, smul_neg, smul_neg]
+    rw [mul_sub, add_mul, add_mul, hT1, hT2, hT3, hT4]
     module
   have hConjEq : (c • (1 : Matrix (Fin 2) (Fin 2) ℂ) + s • Q) * M *
       (c • (1 : Matrix (Fin 2) (Fin 2) ℂ) - s • Q) - M =
@@ -197,14 +210,16 @@ theorem sw2_matter_deflection_formula {Q M : Matrix (Fin 2) (Fin 2) ℂ}
   have hCoeff1 : c * c + s * s - 1 = ((Real.cos (2 * t) - 1 : ℝ) : ℂ) := by
     dsimp [c, s]
     have hCos2 : Real.cos (2 * t) = Real.cos t * Real.cos t - Real.sin t * Real.sin t := by
-      rw [Real.cos_two_mul, Real.cos_sq, Real.sin_sq]; ring
+      have h := Real.cos_two_mul t
+      have hs := Real.sin_sq_add_cos_sq t
+      linarith
     rw [hCos2]
-    push_cast
     calc (Real.cos t : ℂ) * Real.cos t + Complex.I * Real.sin t * (Complex.I * Real.sin t) - 1
         = (Real.cos t : ℂ) * Real.cos t + (Complex.I * Complex.I) * (Real.sin t * Real.sin t) - 1 := by ring
-      _ = (Real.cos t : ℂ) * Real.cos t + (-1) * (Real.sin t * Real.sin t) - 1 := by
-          rw [Complex.I_mul_I]
-      _ = (Real.cos t : ℂ) * Real.cos t - Real.sin t * Real.sin t - 1 := by ring
+      _ = (Real.cos t : ℂ) * Real.cos t - Real.sin t * Real.sin t - 1 := by
+          rw [Complex.I_mul_I]; ring
+      _ = ((Real.cos t * Real.cos t - Real.sin t * Real.sin t - 1 : ℝ) : ℂ) := by
+          simp only [Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_one]
   have hCoeff2 : s * c + c * s = Complex.I * (Real.sin (2 * t) : ℂ) := by
     dsimp [c, s]
     rw [Real.sin_two_mul]
@@ -240,18 +255,24 @@ theorem sw2_coupled_backreaction_nonzero_iff
     · intro hNe ht0
       apply hNe
       change qubitOp (su2Exp Q t - 1) = 0
+      have hZeroOp : qubitOp 0 = 0 := map_zero (matrixToEuclideanCLMStarAlgEquiv 2)
       rw [show t = 0 from ht0, su2_exp_formula hQ 0, Real.cos_zero, Real.sin_zero,
         Complex.ofReal_one, Complex.ofReal_zero, mul_zero, one_smul, zero_smul, add_zero,
-        sub_self, map_zero]
+        sub_self, hZeroOp]
     · intro htNe hOp0
-      have hMat0 : su2Exp Q t - 1 = 0 := qubitOp_injective (hOp0.trans (map_zero qubitOp).symm)
+      have hZeroOp : qubitOp 0 = 0 := map_zero (matrixToEuclideanCLMStarAlgEquiv 2)
+      have hMat0 : su2Exp Q t - 1 = 0 := qubitOp_injective (hOp0.trans hZeroOp.symm)
       have hTr0 : (su2Exp Q t - 1).trace = 0 := by rw [hMat0, Matrix.trace_zero]
       rw [su2_exp_formula hQ t, Matrix.trace_sub, Matrix.trace_add, Matrix.trace_smul,
         Matrix.trace_smul, Matrix.trace_one, hTrQ, smul_zero, add_zero,
         Fintype.card_fin] at hTr0
-      have hRe := congrArg Complex.re hTr0
-      simp [smul_eq_mul] at hRe
-      have hCos1 : Real.cos t = 1 := by linarith
+      have hEqRealC : ((Real.cos t * 2 - 2 : ℝ) : ℂ) = 0 := by
+        convert hTr0 using 1
+        push_cast
+        simp [smul_eq_mul]
+      have hCos1 : Real.cos t = 1 := by
+        have hReal : Real.cos t * 2 - 2 = 0 := Complex.ofReal_eq_zero.mp hEqRealC
+        linarith
       exact htNe (sw2_cos_eq_one_of_abs_le_pi htAbs hCos1)
   have hDefIff : sw2MatterTransportDeflection Q M G flux ≠ 0 ↔ t ≠ 0 := by
     unfold sw2MatterTransportDeflection sw2HolonomyResponseUnitary
@@ -272,9 +293,13 @@ theorem sw2_coupled_backreaction_nonzero_iff
         rw [hMul0, Matrix.trace_zero]
       rw [Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, Matrix.trace_one, hTrQ,
         smul_zero, add_zero, Fintype.card_fin] at hTr0
-      have hRe := congrArg Complex.re hTr0
-      simp [smul_eq_mul] at hRe
-      have hCos1 : Real.cos (2 * t) = 1 := by linarith
+      have hEqRealC : (((Real.cos (2 * t) - 1) * 2 : ℝ) : ℂ) = 0 := by
+        convert hTr0 using 1
+        push_cast
+        simp [smul_eq_mul]
+      have hCos1 : Real.cos (2 * t) = 1 := by
+        have hReal : (Real.cos (2 * t) - 1) * 2 = 0 := Complex.ofReal_eq_zero.mp hEqRealC
+        linarith
       have h2t0 := sw2_cos_eq_one_of_abs_le_pi h2tAbs hCos1
       exact htNe (by linarith)
   have hProd : t ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0 := mul_ne_zero_iff
@@ -288,7 +313,7 @@ theorem sw2_pauli_coupled_backreaction_witness {G flux : ℝ}
     (sw2MatterTransportDeflection pauliZ pauliX G flux ≠ 0 ↔ G ≠ 0 ∧ flux ≠ 0) := by
   have hTrZ : pauliZ.trace = 0 := by simp [Matrix.trace, Fin.sum_univ_two, pauliZ]
   have hAnti : pauliZ * pauliX = -(pauliX * pauliZ) := by
-    rw [pauliZ_mul_pauliX, pauliX_mul_pauliZ, neg_smul]
+    rw [pauliZ_mul_pauliX, pauliX_mul_pauliZ, neg_smul, neg_neg]
   have hMain := sw2_coupled_backreaction_nonzero_iff pauliZ_isHermitian pauliZ_sq hTrZ
     pauliX_sq hAnti hBranch
   exact ⟨hMain.1, hMain.2.1⟩
@@ -317,12 +342,15 @@ theorem sw2_decoupled_flat_limit_recovers_clpw
       (∀ {Obs : Type}, Obs → ∀ (cover : QRFPatchCover Obs Int intQRFGroup),
         cover.CycleHolonomyVanishes → cover.GluesToGlobalFrame)) := by
   have hProd0 : cfg.G * cfg.triangleFlux = 0 := by
-    rcases hFlat with hG | hPhi <;> simp [hG, hPhi]
+    rcases hFlat with hG | hPhi
+    · simp [hG]
+    · simp [hPhi]
   have hHol0 : sw2HolonomyDefect Q cfg.G cfg.triangleFlux = 0 := by
+    have hZeroOp : qubitOp 0 = 0 := map_zero (matrixToEuclideanCLMStarAlgEquiv 2)
     unfold sw2HolonomyDefect sw2HolonomyResponseUnitary
     rw [hProd0, su2_exp_formula hQ 0, Real.cos_zero, Real.sin_zero,
       Complex.ofReal_one, Complex.ofReal_zero, mul_zero, one_smul, zero_smul, add_zero,
-      sub_self, map_zero, norm_zero]
+      sub_self, hZeroOp, norm_zero]
   have hDef0 : sw2MatterTransportDeflection Q M cfg.G cfg.triangleFlux = 0 := by
     unfold sw2MatterTransportDeflection sw2HolonomyResponseUnitary
     rw [hProd0, sw2_matter_deflection_formula hHermQ hQ hAnticomm 0, mul_zero,
@@ -414,7 +442,9 @@ theorem sw2_relational_free_energy_monotone (p : SW2FiniteCapacityParams) (R : �
         ρ := DensityState.maxMixed (Fin 2)
         σ := DensityState.maxMixed (Fin 2)
         supp := supportLe_self _ }
-    let idKraus : KrausChannel (Fin 1) (Fin 2) (Fin 2) := unitaryKrausChannel 1 (by simp)
+    let idKraus : KrausChannel (Fin 1) (Fin 2) (Fin 2) :=
+      { kraus := fun _ => (1 : Matrix (Fin 2) (Fin 2) ℂ)
+        tp := by simp }
     let s₁ : SW2CoupledQRFState :=
       { D_hol := 0
         hD := le_rfl
@@ -446,7 +476,7 @@ theorem sw2_maxMixed_fin2_isPosDef : IsPosDef (DensityState.maxMixed (Fin 2)).ma
     ext i j
     fin_cases i <;> fin_cases j <;> simp [DensityState.maxMixed]
   rw [hEq]
-  exact IsPosDef.diagonal (fun _ => by norm_num : (0 : ℝ) < 1 / 2)
+  exact IsPosDef.diagonal (d := fun _ : Fin 2 => (1 / 2 : ℝ)) (fun _ => by norm_num)
 
 /-- **Frozen-Cut Breaks Backreaction Balance (`sw2_frozen_cut_breaks_backreaction_balance`):**
 Starting from `ρ₀ = σ₀ = maxMixed (Fin 2)` and evolving `ρ` via `amplitudeDampingHalf`:
@@ -503,18 +533,8 @@ theorem sw2_frozen_cut_breaks_backreaction_balance (p : SW2FiniteCapacityParams)
     have h00 := congrArg (fun d : DensityState (Fin 2) => d.mat 0 0) hEq
     change (Φ.apply (DensityState.maxMixed (Fin 2)).mat) 0 0 =
         (DensityState.maxMixed (Fin 2)).mat 0 0 at h00
-    simp only [Φ, KrausChannel.apply, amplitudeDampingHalf, Fin.sum_univ_two,
-      DensityState.maxMixed, Models.QuantumL3.elemMat, Matrix.mul_apply] at h00
-    simp only [Fin.isValue, cond_true, beq_self_eq_true, cond_false, Matrix.add_apply,
-      Matrix.smul_apply, Matrix.diagonal_apply, Matrix.one_apply, smul_eq_mul,
-      Fintype.card_fin] at h00
-    norm_num at h00
-    have hInvC : ((Real.sqrt 2 : ℂ)⁻¹ * (Real.sqrt 2 : ℂ)⁻¹) = (1 / 2 : ℂ) := by
-      simpa using inv_sqrt_two_inv_C
-    have h00' : (1 / 2 : ℂ) + (Real.sqrt 2 : ℂ)⁻¹ * (Real.sqrt 2 : ℂ)⁻¹ * (1 / 2 : ℂ) = 1 / 2 := by
-      simpa [mul_assoc, mul_left_comm, mul_comm] using h00
-    rw [hInvC] at h00'
-    norm_num at h00'
+    simp only [Φ, KrausChannel.apply, amplitudeDampingHalf, Fin.sum_univ_two] at h00
+    simp [DensityState.maxMixed, Models.QuantumL3.elemMat, Matrix.mul_apply] at h00
   have hRelNonneg : 0 ≤ umegakiRelEnt sFrozen.ρ sFrozen.σ :=
     umegakiRelEnt_nonneg sFrozen.ρ sFrozen.σ sFrozen.supp
   have hRelNeZero : umegakiRelEnt sFrozen.ρ sFrozen.σ ≠ 0 := by
